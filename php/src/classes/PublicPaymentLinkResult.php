@@ -16,11 +16,12 @@ namespace Flint;
  * @property-read string $resolution_context
  * @property-read string $resolution_context_expires_at
  * @property-read ?list<PublicResolvedLineItemInfo> $resolved_line_items
+ * @property-read ?string $sale_prices_refresh_at
  * @property-read bool $show_flint_mark
  * @property-read ?PaymentLinkSubscriptionPreview $subscription_preview
  * Presence-aware response; omitted optional fields return null. */
 final class PublicPaymentLinkResult extends Model {
-    /** @param array{'checkout_start_due_at': string, 'checkout_theme'?: mixed, 'is_before_sales_start'?: bool, 'is_past_sales_end': bool, 'is_sold_out': bool, 'merchant_icon'?: mixed, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'payment_link': mixed, 'remaining_quantity'?: int, 'resolution_context': string, 'resolution_context_expires_at': string, 'resolved_line_items'?: list<mixed>, 'show_flint_mark': bool, 'subscription_preview'?: mixed, ...}|object $values */
+    /** @param array{'checkout_start_due_at': string, 'checkout_theme'?: mixed, 'is_before_sales_start'?: bool, 'is_past_sales_end': bool, 'is_sold_out': bool, 'merchant_icon'?: mixed, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'payment_link': mixed, 'remaining_quantity'?: int, 'resolution_context': string, 'resolution_context_expires_at': string, 'resolved_line_items'?: list<mixed>, 'sale_prices_refresh_at'?: string, 'show_flint_mark': bool, 'subscription_preview'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PublicPaymentLinkResult')); }
     /** Start a new checkout before this instant. At or after it, read the public payment link again for a new resolution_context; its credential expiry is resolution_context_expires_at. Format: date-time.
      * @return string
@@ -42,7 +43,7 @@ final class PublicPaymentLinkResult extends Model {
      */
     public function getIsPastSalesEnd(): bool { return $this->get('is_past_sales_end'); }
     public function hasIsPastSalesEnd(): bool { return $this->has('is_past_sales_end'); }
-    /** True for an event when its overall capacity or every tier's capacity is exhausted. For other active links with tracked demand, true when any catalog line cannot be bought at its minimum quantity from the effective routing source, including the single-Location fallback. Untracked and ad hoc lines do not count. A choice line counts only when every offered variant is sold out. Fixed locations use available stock; policies use their allocatable locations. Stock is not reserved by this read.
+    /** True for an event when its overall capacity is exhausted or every tier is sold out. For other active links, true when any catalog line cannot be bought at its minimum quantity. Flint checks tracked inventory from the effective routing source and available keys from the license key pool. A choice line counts only when every offered variant is sold out. This read holds no stock.
      * @return bool
      */
     public function getIsSoldOut(): bool { return $this->get('is_sold_out'); }
@@ -92,6 +93,11 @@ final class PublicPaymentLinkResult extends Model {
      */
     public function getResolvedLineItems(): ?array { return $this->get('resolved_line_items'); }
     public function hasResolvedLineItems(): bool { return $this->has('resolved_line_items'); }
+    /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time.
+     * @return ?string
+     */
+    public function getSalePricesRefreshAt(): ?string { return $this->get('sale_prices_refresh_at'); }
+    public function hasSalePricesRefreshAt(): bool { return $this->has('sale_prices_refresh_at'); }
     /** Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when the merchant's agreement with Flint removes it.
      * @return bool
      */

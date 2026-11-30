@@ -22,6 +22,7 @@ namespace Flint;
  * @property-read TaxIdentityPreviousAttributes|null $seller_tax_identity
  * @property-read string|null $status
  * @property-read list<string>|null $supported_actions
+ * @property-read list<\stdClass>|null $tax_breakdowns
  * @property-read list<TaxCurrencyConversionPreviousAttributes>|null $tax_currency_conversions
  * @property-read MoneyValuePreviousAttributes|null $total_money
  * @property-read string|null $updated_at
@@ -29,7 +30,7 @@ namespace Flint;
  * @property-read string|null $voided_at
  * Presence-aware response; omitted optional fields return null. */
 final class CreditNoteIssuedMerchantEventDataPreviousAttributes extends Model {
-    /** @param array{'allocated_money'?: mixed, 'available_money'?: mixed, 'buyer_tax_identity'?: mixed, 'created_at'?: mixed, 'credit_note_id'?: mixed, 'credit_note_number'?: mixed, 'external_reference_id'?: mixed, 'invoice'?: mixed, 'invoice_id'?: mixed, 'issued_at'?: mixed, 'latest_refund_status'?: mixed, 'line_items'?: mixed, 'memo'?: mixed, 'merchant_id'?: mixed, 'pending_refund_money'?: mixed, 'reason'?: mixed, 'refunded_money'?: mixed, 'seller_tax_identity'?: mixed, 'status'?: mixed, 'supported_actions'?: mixed, 'tax_currency_conversions'?: mixed, 'total_money'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, 'voided_at'?: mixed, ...}|object $values */
+    /** @param array{'allocated_money'?: mixed, 'available_money'?: mixed, 'buyer_tax_identity'?: mixed, 'created_at'?: mixed, 'credit_note_id'?: mixed, 'credit_note_number'?: mixed, 'external_reference_id'?: mixed, 'invoice'?: mixed, 'invoice_id'?: mixed, 'issued_at'?: mixed, 'latest_refund_status'?: mixed, 'line_items'?: mixed, 'memo'?: mixed, 'merchant_id'?: mixed, 'pending_refund_money'?: mixed, 'reason'?: mixed, 'refunded_money'?: mixed, 'seller_tax_identity'?: mixed, 'status'?: mixed, 'supported_actions'?: mixed, 'tax_breakdowns'?: mixed, 'tax_currency_conversions'?: mixed, 'total_money'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, 'voided_at'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreditNoteIssuedMerchantEventDataPreviousAttributes')); }
     /** Credit applied to the invoice, net of reversed allocations. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
@@ -81,7 +82,7 @@ final class CreditNoteIssuedMerchantEventDataPreviousAttributes extends Model {
      */
     public function getIssuedAt(): string|null { return $this->get('issued_at'); }
     public function hasIssuedAt(): bool { return $this->has('issued_at'); }
-    /** Status of the most recent refund linked to this credit note. Absent when no refund has been requested. Value enum: "pending", "succeeded", "partially_succeeded", "failed". anyOf[1] (Value): string. Status of the most recent refund linked to this credit note. Absent when no refund has been requested. Value enum: "pending", "succeeded", "partially_succeeded", "failed". anyOf[2] (Value): null.
+    /** Status of the latest refund requested through this credit note. Absent when the note has no requested refund. Value enum: "pending", "succeeded", "partially_succeeded", "failed". anyOf[1] (Value): string. Status of the latest refund requested through this credit note. Absent when the note has no requested refund. Value enum: "pending", "succeeded", "partially_succeeded", "failed". anyOf[2] (Value): null.
      * @return string|null
      */
     public function getLatestRefundStatus(): string|null { return $this->get('latest_refund_status'); }
@@ -131,6 +132,11 @@ final class CreditNoteIssuedMerchantEventDataPreviousAttributes extends Model {
      */
     public function getSupportedActions(): array|null { return $this->get('supported_actions'); }
     public function hasSupportedActions(): bool { return $this->has('supported_actions'); }
+    /** Tax credited on the corrected lines, apportioned from the invoice's frozen tax breakdowns. Empty when no frozen tax rows match the corrections. anyOf[1] (Value): Array of {@see CreditNoteTaxBreakdownPreviousAttributes}. Tax credited on the corrected lines, apportioned from the invoice's frozen tax breakdowns. Empty when no frozen tax rows match the corrections. anyOf[1][] (Value): {@see CreditNoteTaxBreakdownPreviousAttributes}. anyOf[2] (Value): null.
+     * @return list<\stdClass>|null
+     */
+    public function getTaxBreakdowns(): array|null { return $this->get('tax_breakdowns'); }
+    public function hasTaxBreakdowns(): bool { return $this->has('tax_breakdowns'); }
     /** The credit note's VAT stated in the currency of the country that charges it, frozen at issue. Each entry reuses the invoice's currency, exchange_rate, rate_date, and rate_source from snapshot.tax_currency_conversions, with this note's credited VAT and taxable amount converted the same way. Always [] on drafts and when the invoice froze no conversion. The credit note PDF prints the same figures. anyOf[1] (Value): Array of {@see TaxCurrencyConversionPreviousAttributes}. The credit note's VAT stated in the currency of the country that charges it, frozen at issue. Each entry reuses the invoice's currency, exchange_rate, rate_date, and rate_source from snapshot.tax_currency_conversions, with this note's credited VAT and taxable amount converted the same way. Always [] on drafts and when the invoice froze no conversion. The credit note PDF prints the same figures. anyOf[1][] (Value): {@see TaxCurrencyConversionPreviousAttributes}. anyOf[2] (Value): null.
      * @return list<TaxCurrencyConversionPreviousAttributes>|null
      */

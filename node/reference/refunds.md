@@ -325,13 +325,14 @@ Signature: `list(params?: RefundsListParams, options?: _SdkWithoutIdempotency<Re
 | `order_id` | Optional | string | Filter by order ID. pattern: `^ord_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `payment_intent_id` | Optional | string | Filter by payment intent ID. pattern: `^pi_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `customer_id` | Optional | string | Filter by customer ID. pattern: `^cus_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `origin` | Optional | string | Exact match on the refund origin. Values: `"flint"`, `"provider_dashboard"`. |
 | `status` | Optional | Array of string or string | Filter by refund status. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"pending"`, `"succeeded"`, `"partially_succeeded"`, `"failed"`. Values: `"pending"`, `"succeeded"`, `"partially_succeeded"`, `"failed"`. |
 | `reason` | Optional | Array of string or string | Filter by refund reasons. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [14 declared values](#refundslist-input-reason--values). Values: [14 declared values](#refundslist-input-reason--values). |
 | `min_amount` | Optional | integer | Inclusive lower bound on amount_money.amount. Requires currency. Format: `int64`. minimum: `1`. |
 | `max_amount` | Optional | integer | Inclusive upper bound on amount_money.amount. Requires currency. Format: `int64`. minimum: `1`. |
 | `currency` | Optional | string | ISO 4217 currency code. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. |
 | `external_reference_id` | Optional | string | Exact-match filter on the caller-owned external reference ID. minLength: `1`. maxLength: `255`. |
-| `credit_note_id` | Optional | string | Exact match on the credit note whose credit was refunded. Unknown or other-merchant IDs return an empty page. pattern: `^cn_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `credit_note_id` | Optional | string | Exact match on the credit note through which the refund was requested. Unknown or other-merchant IDs return an empty page. pattern: `^cn_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `return_id` | Optional | string | Filter by linked Return ID. pattern: `^ret_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `return_resolution_id` | Optional | string | Filter by linked ReturnResolution ID. pattern: `^retres_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `query` | Optional | string | Search across refund_id, external_reference_id, and reason_message. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as ord_01. |

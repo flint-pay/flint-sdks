@@ -76,7 +76,7 @@ final class PaymentMethodInput extends Model {
      */
     public function getMerchantId(): string { return $this->get('merchant_id'); }
     public function hasMerchantId(): bool { return $this->has('merchant_id'); }
-    /** `imported` for a saved card that Flint migrated from another processor account. Omitted for other cards. Value enum: "imported".
+    /** `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. Value enum: "imported".
      * @return string
      * @throws SdkError When origin is omitted; use hasOrigin() or valueOrDefault().
      */

@@ -48,12 +48,12 @@ final class BalanceTransactionUpdatedInstalledMerchantsEventDataPreviousAttribut
      */
     public function getDescription(): string|null { return $this->get('description'); }
     public function hasDescription(): bool { return $this->has('description'); }
-    /** Fee sources on a payment charged a platform fee. Amounts are zero or positive and sum to the magnitude of fee_money. These are the original charges; later refunds do not reduce them. Absent on movements without a platform fee or without a payment Flint accepted. anyOf[1] (Value): Array of {@see BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on a payment charged a platform fee. Amounts are zero or positive and sum to the magnitude of fee_money. These are the original charges; later refunds do not reduce them. Absent on movements without a platform fee or without a payment Flint accepted. anyOf[1][] (Value): {@see BalanceTransactionFeeDetailPreviousAttributes}. anyOf[2] (Value): null.
+    /** Fee sources on a payment charged a platform fee or a processor fee billed directly to the connected account. Amounts are zero or positive and sum to the magnitude of fee_money. These are the original charges; later refunds do not reduce them. Absent on other movements. anyOf[1] (Value): Array of {@see BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on a payment charged a platform fee or a processor fee billed directly to the connected account. Amounts are zero or positive and sum to the magnitude of fee_money. These are the original charges; later refunds do not reduce them. Absent on other movements. anyOf[1][] (Value): {@see BalanceTransactionFeeDetailPreviousAttributes}. anyOf[2] (Value): null.
      * @return list<BalanceTransactionFeeDetailPreviousAttributes>|null
      */
     public function getFeeDetails(): array|null { return $this->get('fee_details'); }
     public function hasFeeDetails(): bool { return $this->has('fee_details'); }
-    /** Fee deducted from this balance movement. On payments, this is processing_fee_money plus every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app charged a platform fee; the payment intent carries the breakdown. On disputes and dispute reversals, this includes the processor's dispute fee charged to your balance or actually returned to it. Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won dispute does not by itself return the fee. anyOf[1] (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
+    /** Fee deducted from this balance movement. On payments, this is processing_fee_money plus every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app charged a platform fee; the payment intent carries Flint's breakdown. When your processor bills the connected account directly, this also includes the processor's processing fee. On disputes and dispute reversals, this includes the processor's dispute fee charged to your balance or actually returned to it. Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won dispute does not by itself return the fee. anyOf[1] (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
      * @return SignedMoneyPreviousAttributes|null
      */
     public function getFeeMoney(): SignedMoneyPreviousAttributes|null { return $this->get('fee_money'); }
@@ -63,7 +63,7 @@ final class BalanceTransactionUpdatedInstalledMerchantsEventDataPreviousAttribut
      */
     public function getMerchantId(): string|null { return $this->get('merchant_id'); }
     public function hasMerchantId(): bool { return $this->has('merchant_id'); }
-    /** Signed net effect on your Flint balance: amount_money minus fee_money in the same currency. anyOf[1] (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
+    /** Signed net amount of the movement: amount_money minus fee_money in the same currency. anyOf[1] (Value): {@see SignedMoneyPreviousAttributes}. anyOf[2] (Value): null.
      * @return SignedMoneyPreviousAttributes|null
      */
     public function getNetMoney(): SignedMoneyPreviousAttributes|null { return $this->get('net_money'); }

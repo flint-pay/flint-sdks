@@ -16,6 +16,7 @@ namespace Flint;
  * @property-read ImageAttachmentPreviousAttributes|null $logo
  * @property-read string|null $merchant_id
  * @property-read array<array-key, string>|null $metadata
+ * @property-read PaymentsAccountPreviousAttributes|null $payments_account
  * @property-read string|null $phone
  * @property-read MerchantReadinessPreviousAttributes|null $readiness
  * @property-read string|null $status
@@ -28,7 +29,7 @@ namespace Flint;
  * @property-read string|null $website_url
  * Presence-aware response; omitted optional fields return null. */
 final class MerchantReadinessUpdatedMerchantEventDataPreviousAttributes extends Model {
-    /** @param array{'address'?: mixed, 'api_version'?: mixed, 'api_version_changed_at'?: mixed, 'api_version_pinned_at'?: mixed, 'api_version_previous'?: mixed, 'api_version_rollback_expires_at'?: mixed, 'business_name'?: mixed, 'business_type'?: mixed, 'created_at'?: mixed, 'email'?: mixed, 'icon'?: mixed, 'logo'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'phone'?: mixed, 'readiness'?: mixed, 'status'?: mixed, 'support_email'?: mixed, 'support_phone'?: mixed, 'support_url'?: mixed, 'timezone'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, 'website_url'?: mixed, ...}|object $values */
+    /** @param array{'address'?: mixed, 'api_version'?: mixed, 'api_version_changed_at'?: mixed, 'api_version_pinned_at'?: mixed, 'api_version_previous'?: mixed, 'api_version_rollback_expires_at'?: mixed, 'business_name'?: mixed, 'business_type'?: mixed, 'created_at'?: mixed, 'email'?: mixed, 'icon'?: mixed, 'logo'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'payments_account'?: mixed, 'phone'?: mixed, 'readiness'?: mixed, 'status'?: mixed, 'support_email'?: mixed, 'support_phone'?: mixed, 'support_url'?: mixed, 'timezone'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, 'website_url'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('MerchantReadinessUpdatedMerchantEventDataPreviousAttributes')); }
     /** The merchant's business address. anyOf[1] (Value): {@see AddressPreviousAttributes}. anyOf[2] (Value): null.
      * @return AddressPreviousAttributes|null
@@ -100,6 +101,11 @@ final class MerchantReadinessUpdatedMerchantEventDataPreviousAttributes extends 
      */
     public function getMetadata(): array|null { return $this->get('metadata'); }
     public function hasMetadata(): bool { return $this->has('metadata'); }
+    /** The account payments run on in the environment selected by the credential. anyOf[1] (Value): {@see PaymentsAccountPreviousAttributes}. anyOf[2] (Value): null.
+     * @return PaymentsAccountPreviousAttributes|null
+     */
+    public function getPaymentsAccount(): PaymentsAccountPreviousAttributes|null { return $this->get('payments_account'); }
+    public function hasPaymentsAccount(): bool { return $this->has('payments_account'); }
     /** The account's contact phone number, in international format such as +12125551234. anyOf[1] (Value): string. The account's contact phone number, in international format such as +12125551234. anyOf[2] (Value): null.
      * @return string|null
      */
@@ -140,7 +146,7 @@ final class MerchantReadinessUpdatedMerchantEventDataPreviousAttributes extends 
      */
     public function getUpdatedAt(): string|null { return $this->get('updated_at'); }
     public function hasUpdatedAt(): bool { return $this->has('updated_at'); }
-    /** Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Readiness updates alone do not. anyOf[1] (Value): integer. Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Readiness updates alone do not. Format: int64. minimum: 1. anyOf[2] (Value): null.
+    /** Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Payments account ownership changes also advance the version. Readiness updates alone do not. anyOf[1] (Value): integer. Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Payments account ownership changes also advance the version. Readiness updates alone do not. Format: int64. minimum: 1. anyOf[2] (Value): null.
      * @return int|null
      */
     public function getVersion(): int|null { return $this->get('version'); }

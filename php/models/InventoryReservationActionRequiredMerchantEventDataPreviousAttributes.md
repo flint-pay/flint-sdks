@@ -118,12 +118,7 @@ anyOf variant 2.
 
 How Flint chooses the Locations that serve the reservation: one fixed Location, an allocation policy, or a specific policy revision.
 
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `inventory_allocation_policy_id` | Conditional | string or null | ID of the allocation policy that routes demand. `inventory_allocation_policy_id`: [declared alternatives](../models/InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.md#inventoryreservationactionrequiredmerchanteventdatapreviousattributesinventory_routing_source-variant-1inventory_allocation_policy_id). |
-| `inventory_allocation_policy_revision_id` | Conditional | string or null | ID of the allocation policy revision that routes demand. `inventory_allocation_policy_revision_id`: [declared alternatives](../models/InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.md#inventoryreservationactionrequiredmerchanteventdatapreviousattributesinventory_routing_source-variant-1inventory_allocation_policy_revision_id). |
-| `location_id` | Conditional | string or null | ID of the fixed Location that serves all demand. `location_id`: [declared alternatives](../models/InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.md#inventoryreservationactionrequiredmerchanteventdatapreviousattributesinventory_routing_source-variant-1location_id). |
-| `type` | Conditional | string or null | How Flint routes demand to Locations. Values: `"fixed_location"`, `"policy"`, `"policy_revision"`. `type`: [declared alternatives](../models/InventoryRoutingSourcePreviousAttributes.md#inventoryroutingsourcepreviousattributestype). |
+Field definitions: [shared fields](LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1
 
@@ -140,45 +135,15 @@ anyOf variant 2.
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_id
 
-### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_id variant 1
-
-anyOf variant 1: ID of the allocation policy that routes demand..
-
-- Value shape: string. ID of the allocation policy that routes demand. ID of the allocation policy that routes demand. Example: `"invp_01KEZF7C0076BZX855WAGC5SQK"`. 
-
-### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. ID of the allocation policy that routes demand. 
+Declared alternatives: [LicenseKeyInventoryAvailabilityPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_id](../models/LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source-variant-1inventory_allocation_policy_id).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id
 
-### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id variant 1
-
-anyOf variant 1: ID of the allocation policy revision that routes demand..
-
-- Value shape: string. ID of the allocation policy revision that routes demand. ID of the allocation policy revision that routes demand. Example: `"invpv_01KEZF7C00JSFTTBKC1JY614JJ"`. 
-
-### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. ID of the allocation policy revision that routes demand. 
+Declared alternatives: [LicenseKeyInventoryAvailabilityPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id](../models/LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source-variant-1inventory_allocation_policy_revision_id).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.location_id
 
-### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.location_id variant 1
-
-anyOf variant 1: ID of the fixed Location that serves all demand..
-
-- Value shape: string. ID of the fixed Location that serves all demand. ID of the fixed Location that serves all demand. Example: `"loc_01KEZF7C00CMHRRYA3MV996JB2"`. 
-
-### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.location_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. ID of the fixed Location that serves all demand. 
+Declared alternatives: [LicenseKeyInventoryAvailabilityPreviousAttributes.inventory_routing_source variant 1.location_id](../models/LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source-variant-1location_id).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.type
 

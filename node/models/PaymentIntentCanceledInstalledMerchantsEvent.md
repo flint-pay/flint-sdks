@@ -28,7 +28,7 @@ The resource snapshot recorded for this event and rendered at the delivery API v
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `actor` | Optional | [ReturnActor](../models/ReturnActor.md#returnactor) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. |
-| `object` | Required | object and [WebhookPaymentIntent](../models/WebhookPaymentIntent.md#webhookpaymentintent) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `processing_fee_money`, `processing_fee_details`, `add_on_fees`, `merchant_net_money`, `payment_collection`, `remaining_refundable_money`. `object`: [field definitions](../models/PaymentIntentAuthorizationExpiringInstalledMerchantsEvent.md#paymentintentauthorizationexpiringinstalledmerchantseventdataobject). |
+| `object` | Required | object and [WebhookPaymentIntent](../models/WebhookPaymentIntent.md#webhookpaymentintent) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `processing_fee_money`, `processing_fee_details`, `provider_fee_money`, `add_on_fees`, `merchant_net_money`, `payment_collection`, `remaining_refundable_money`. `object`: [field definitions](../models/PaymentIntentAuthorizationExpiringInstalledMerchantsEvent.md#paymentintentauthorizationexpiringinstalledmerchantseventdataobject). |
 | `previous_attributes` | Optional | object | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. `previous_attributes`: [field definitions](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributes). |
 
 ### PaymentIntentCanceledInstalledMerchantsEvent.data.object
@@ -72,6 +72,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `order` | Optional | [ExpandedOrderSummaryPreviousAttributes](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributes) or null | The linked order. Returned only with expand=order. Present only when `expand` includes `order`; `null` when expanded and there is no related order. |
 | `order_edit_id` | Optional | string or null | The order edit whose balance this payment collects. Omitted when this payment doesn't collect an edit's balance. `order_edit_id`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributesorder_edit_id). |
 | `order_id` | Optional | string or null | Order this payment intent belongs to. Create it through the order and confirm it with POST /v1/orders/{order_id}/pay. Capture and cancel use POST /v1/payment-intents/{payment_intent_id}/capture or /cancel for every payment intent. Order-owned intents accept PATCH for metadata and external_reference_id. `order_id`: [declared alternatives](../models/BuyerExpandedPaymentIntentSummaryPreviousAttributes.md#buyerexpandedpaymentintentsummarypreviousattributesorder_id). |
+| `origin` | Optional | string or null | Always `flint`. Flint created this payment intent, even if the payment was later captured outside Flint. Values: `"flint"`, `"provider_dashboard"`, `"imported"`. `origin`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributesorigin). |
 | `overcapture` | Optional | [PaymentIntentOvercapturePreviousAttributes](../models/PaymentIntentOvercapturePreviousAttributes.md#paymentintentovercapturepreviousattributes) or null | Whether one capture can collect more than the authorization, and the most it can collect. Present once a payment with request_overcapture true is authorized. Read it to show the limit; capture enforces it. |
 | `payment_flow` | Optional | string or null | How the payment was started. Fixed when the payment intent is created. Values: `"checkout"`, `"payment_link"`, `"shop"`, `"invoice"`, `"subscription_initial"`, `"subscription_renewal"`, `"virtual_terminal"`, `"api"`. `payment_flow`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributespayment_flow). |
 | `payment_intent_id` | Optional | string or null | Flint payment intent ID. `payment_intent_id`: [declared alternatives](../models/BuyerExpandedPaymentIntentSummaryPreviousAttributes.md#buyerexpandedpaymentintentsummarypreviousattributespayment_intent_id). |
@@ -81,8 +82,8 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `reader_id` | Optional | string or null | The reader the payment is or was last presented on. Set when Flint presents it and kept afterward. While processing or requires_action with a reader_id and no payment_source.card.card_present, the payment is on that reader now. After a card is read, the payment can stay processing while Flint captures it. `reader_id`: [declared alternatives](../models/PaymentAttemptPaymentIntentPreviousAttributes.md#paymentattemptpaymentintentpreviousattributesreader_id). |
 | `receipt_email` | Optional | string or null | Email address for this payment's receipt. When it isn't set, Flint uses the customer's email. `null` when no receipt email has been set on the payment intent. `receipt_email`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributesreceipt_email). |
 | `refund_expires_at` | Optional | string or null | Last time Flint can refund this payment through the original payment method. A refund submitted at exactly this time is accepted; after it, refunds through the original payment method are refused. Today only Affirm has a refund window: 120 days after the payment settles. `null` when the method has no refund window, the payment has not succeeded with captured money, or its capture time is missing. Always present with merchant credentials. `refund_expires_at`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributesrefund_expires_at). |
-| `refund_status` | Optional | string or null | How much of captured_money has been refunded, including value issued as store credit, based on refunded_money. Values: `"none"`, `"partially_refunded"`, `"refunded"`. `refund_status`: [declared alternatives](../models/BuyerExpandedPaymentIntentSummaryPreviousAttributes.md#buyerexpandedpaymentintentsummarypreviousattributesrefund_status). |
-| `refunded_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Total refunded against captured_money, including value issued as store credit and processor refunds still pending. Failed and canceled refunds aren't counted. Zero when nothing has been refunded. `refunded_money`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributesrefunded_money). |
+| `refund_status` | Optional | string or null | How much of captured_money has been refunded to the original payment method, based on refunded_money. Values: `"none"`, `"partially_refunded"`, `"refunded"`. `refund_status`: [declared alternatives](../models/BuyerExpandedPaymentIntentSummaryPreviousAttributes.md#buyerexpandedpaymentintentsummarypreviousattributesrefund_status). |
+| `refunded_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Total refunded to the original payment method against captured_money, including processor refunds still pending. Failed and canceled refunds aren't counted. Zero when nothing has been refunded. `refunded_money`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributesrefunded_money). |
 | `released_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The part of the authorization returned to the buyer without being charged: the uncaptured remainder after a partial capture, or the whole authorization after a cancellation or expiry. It was never collected, so it needs no refund and can't be captured later. Zero after a capture at or above the authorization. Absent until the payment is authorized. `released_money`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributesreleased_money). |
 | `request_overcapture` | Optional | boolean or null | Whether one capture may collect more than the authorization where the card network allows it. Fixed at create. Always present with merchant credentials; omitted with buyer and checkout credentials. `request_overcapture`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributesrequest_overcapture). |
 | `return_id` | Optional | string or null | Flint return ID associated with this payment, when present. `return_id`: [declared alternatives](../models/PaymentIntentCanceledInstalledMerchantsEvent.md#paymentintentcanceledinstalledmerchantseventdataprevious_attributesreturn_id). |
@@ -471,6 +472,20 @@ anyOf variant 2.
 
 Declared alternatives: [BuyerExpandedPaymentIntentSummaryPreviousAttributes.order_id](../models/BuyerExpandedPaymentIntentSummaryPreviousAttributes.md#buyerexpandedpaymentintentsummarypreviousattributesorder_id).
 
+### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.origin
+
+### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.origin variant 1
+
+anyOf variant 1: Always `flint`. Flint created this payment intent, even if the payment was later captured outside Flint..
+
+- Value shape: string. Always `flint`. Flint created this payment intent, even if the payment was later captured outside Flint. Values: `"flint"`, `"provider_dashboard"`, `"imported"`.
+
+### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.origin variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Always `flint`. Flint created this payment intent, even if the payment was later captured outside Flint. 
+
 ### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.payment_flow
 
 ### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.payment_flow variant 1
@@ -541,7 +556,7 @@ Declared alternatives: [BuyerExpandedPaymentIntentSummaryPreviousAttributes.refu
 
 ### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.refunded_money
 
-Total refunded against captured_money, including value issued as store credit and processor refunds still pending. Failed and canceled refunds aren't counted. Zero when nothing has been refunded.
+Total refunded to the original payment method against captured_money, including processor refunds still pending. Failed and canceled refunds aren't counted. Zero when nothing has been refunded.
 
 Field definitions: [shared fields](PromotionRuleValuePreviousAttributes.md#promotionrulevaluepreviousattributes).
 
@@ -556,7 +571,7 @@ anyOf MoneyValuePreviousAttributes.
 anyOf variant 2.
 
 - Undeclared: `amount`, `currency`.
-- Value shape: null. Total refunded against captured_money, including value issued as store credit and processor refunds still pending. Failed and canceled refunds aren't counted. Zero when nothing has been refunded. 
+- Value shape: null. Total refunded to the original payment method against captured_money, including processor refunds still pending. Failed and canceled refunds aren't counted. Zero when nothing has been refunded. 
 
 ### PaymentIntentCanceledInstalledMerchantsEvent.data.previous_attributes.refunded_money variant 1.amount
 

@@ -1,12 +1,10 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
+import type { CheckoutSession } from '../declarations/types-6.js';
 import type {
-    CheckoutSession,
     CheckoutSessionCustomerVerification,
     CheckoutSessionCustomerVerificationConfirmationResponse,
     CheckoutSessionCustomerVerificationListResponse,
-    CheckoutSessionCustomerVerificationResponse
-} from '../declarations/types-6.js';
-import type {
+    CheckoutSessionCustomerVerificationResponse,
     CheckoutSessionLaunch,
     CheckoutSessionLaunchResponse,
     CheckoutSessionListResponse,
@@ -20,11 +18,11 @@ import type {
     CheckoutSessionsGetParams,
     CheckoutSessionsListCustomerVerificationsParams,
     CheckoutSessionsListParams,
-    CheckoutSessionsUpdateParams,
-    ClientOptions
+    CheckoutSessionsUpdateParams
 } from '../declarations/types-7.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -44,18 +42,20 @@ export type {
     CheckoutSessionResponse,
     CheckoutSessionsConfirmCustomerVerificationParams,
     CheckoutSessionWithSecret,
+    CheckoutSessionCustomerVerificationConfirmationResponse,
     CheckoutSessionsCreateParams,
     CheckoutSessionLaunch,
     CheckoutSessionLaunchResponse,
     CheckoutSessionsCreateCustomerVerificationParams,
+    CheckoutSessionCustomerVerification,
+    CheckoutSessionCustomerVerificationResponse,
     CheckoutSessionsGetParams,
     CheckoutSessionsGetCustomerVerificationParams,
     CheckoutSessionsListCustomerVerificationsParams,
+    CheckoutSessionCustomerVerificationListResponse,
     CheckoutSessionsListParams,
     CheckoutSessionListResponse,
     CheckoutSessionsUpdateParams,
-    ClientOptions,
-    CloseCheckoutSessionRequestInput,
     CheckoutSessionPlatformFee,
     CheckoutSubscriptionTerms,
     CheckoutSubscriptionPricePhase,
@@ -68,17 +68,15 @@ export type {
     CheckoutTaxConfigRequestInput,
     CheckoutTaxCalculationRequestInput,
     CheckoutTipConfigRequestInput,
-    CloseCheckoutSessionRequest
+    CheckoutSessionBuyerContactRequestInput,
+    CheckoutSessionBuyerContactRequest
 } from '../declarations/types-7.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     CheckoutSession,
-    CheckoutSessionCustomerVerificationConfirmationResponse,
-    CheckoutSessionCustomerVerification,
-    CheckoutSessionCustomerVerificationResponse,
-    CheckoutSessionCustomerVerificationListResponse,
     CheckoutBuyerContact,
     CheckoutBuyerFields,
+    CheckoutMarketingOptIn,
     CheckoutCustomTextConfig,
     CheckoutCustomerPrefill,
     CheckoutDerivedDeliveryResource,
@@ -91,37 +89,43 @@ export type {
     CheckoutPromotionConfig,
     CheckoutRedirects,
     CheckoutBuyerFieldsRequestInput,
+    CheckoutMarketingOptInInput,
     CheckoutCustomTextWriteConfigInput,
     CheckoutLegalConfigRequestInput,
     CheckoutPaymentConfigRequestInput,
     CheckoutPrefillRequestInput,
     CheckoutPromotionConfigRequestInput,
     CheckoutQuickPayItemRequestInput,
-    CheckoutRedirectsRequestInput,
-    CheckoutBuyerContactRequestInput,
-    CheckoutBuyerContactRequest
+    CheckoutRedirectsRequestInput
 } from '../declarations/types-6.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type {
+    ClientOptions,
+    CloseCheckoutSessionRequestInput,
+    ConfirmCheckoutSessionCustomerVerificationRequestInput,
+    CreateCheckoutSessionDiscountInput,
+    CreateCheckoutSessionInvoiceInput,
+    CreateCheckoutSessionCustomerVerificationRequestInput,
+    CreateCheckoutSessionGiftCardPurchaseVerificationRequestInput,
+    CreateCheckoutSessionIdentifyCustomerVerificationRequestInput,
+    CreateCheckoutSessionConfirmSavedPaymentMethodVerificationRequestInput,
+    CloseCheckoutSessionRequest,
+    ConfirmCheckoutSessionCustomerVerificationRequest
+} from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
+export type { OrderPaymentAttempt, OrderPaymentAttemptPaymentMethodSave, OrderSettlementAmounts } from '../declarations/types-49.js';
+export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-46.js';
+export type { PaymentAttemptGiftCardRedemption, PaymentAttemptPaymentIntent } from '../declarations/types-52.js';
 export type {
-    OrderPaymentAttempt,
-    OrderPaymentAttemptPaymentMethodSave,
-    OrderSettlementAmounts,
-    OrderLineItemTaxRequestInput
-} from '../declarations/types-47.js';
-export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-44.js';
-export type {
-    PaymentAttemptGiftCardRedemption,
     PaymentErrorSummary,
-    PaymentAttemptPaymentIntent,
     PaymentClientAction,
     PaymentClientActionURL,
     PaymentClientActionStripe,
     PaymentCollection,
     PaymentCollectionStripe,
     PaymentCollectionStripeElements
-} from '../declarations/types-51.js';
+} from '../declarations/types-53.js';
 export type {
     ErrorRemediation,
     ExpandedCustomerSummary,
@@ -129,78 +133,64 @@ export type {
     ExpandedOrderSummary,
     ExpandedPaymentIntentSummary,
     ExpandedPaymentLinkSummary
-} from '../declarations/types-26.js';
-export type { ReadinessMerchantAccountSession, RefundAdjustmentReason } from '../declarations/types-60.js';
+} from '../declarations/types-27.js';
+export type { ReadinessMerchantAccountSession, RefundAdjustmentReason } from '../declarations/types-62.js';
 export type {
     PendingPaymentAction,
     PendingPaymentActionSubject,
     PendingPaymentActionPaymentIntentSubject,
     PendingPaymentActionSetupPaymentSourceSubject
-} from '../declarations/types-55.js';
-export type {
-    StripePaymentClientAction,
-    StripeSetupIntentClientAction,
-    StripeTerminalPaymentIntentClientAction
-} from '../declarations/types-69.js';
-export type {
-    CustomFieldAnswer,
-    CustomFieldAnswerText,
-    CustomFieldAnswerTextarea,
-    CustomFieldAnswerDropdown,
-    CustomFieldAnswerCheckbox
-} from '../declarations/types-16.js';
+} from '../declarations/types-57.js';
+export type { StripePaymentClientAction, StripeSetupIntentClientAction } from '../declarations/types-71.js';
+export type { StripeTerminalPaymentIntentClientAction } from '../declarations/types-72.js';
+export type { CustomFieldAnswer, CustomFieldAnswerDropdown, CustomFieldAnswerCheckbox, CustomField } from '../declarations/types-16.js';
+export type { CustomFieldAnswerText, CustomFieldAnswerTextarea, CustomFieldRequestInput } from '../declarations/types-17.js';
 export type { Address, AddressRequestInput, AddressRequest } from '../declarations/types-0.js';
 export type {
     DeliveryQuoteChoiceGroupResource,
     DeliveryQuoteExecutionLegResource,
     DeliveryQuoteLineItemResource
-} from '../declarations/types-22.js';
+} from '../declarations/types-23.js';
+export type { DeliveryAddressAdvisoryResource, DeliveryArrivalEstimate, DeferredPromotion } from '../declarations/types-18.js';
 export type {
-    DeliveryAddressAdvisoryResource,
     DeliveryCandidateOutcomeResource,
-    DeliveryArrivalEstimate,
     DeliveryCandidateOutcomeResourceAvailable,
     DeliveryCandidateOutcomeResourceUnavailable,
     DeliveryCandidateOutcomeResourceInputRequired,
     DeliveryCandidateOutcomeResourceCannotCalculate,
     DeliveryCandidateOutcomeResourceRequiresCheckoutContext,
-    DeferredPromotion
-} from '../declarations/types-18.js';
+    DeliveryEligibilityMismatch
+} from '../declarations/types-19.js';
 export type {
     DeliveryInputRequirement,
     DeliveryInputConstraint,
     DeliveryLocationSummaryResource,
-    DeliveryMerchantDiagnostic,
-    DeliveryEligibilityMismatch
-} from '../declarations/types-19.js';
-export type { DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-24.js';
-export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails } from '../declarations/types-20.js';
+    DeliveryMerchantDiagnostic
+} from '../declarations/types-20.js';
+export type { DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-25.js';
+export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails } from '../declarations/types-21.js';
 export type { BuyerInstructionsConfig, BuyerExpandedOrderSummary, BuyerExpandedPaymentIntentSummary } from '../declarations/types-2.js';
-export type { DeliveryRecipientRequirement } from '../declarations/types-23.js';
-export type {
-    PricingAmounts,
-    PlatformFeeRule,
-    PlatformFeeRequestInput,
-    PlatformFeeMoneyInput,
-    PlatformFeeRuleRequestInput
-} from '../declarations/types-56.js';
-export type { InvoiceSettlementAmounts } from '../declarations/types-38.js';
+export type { DeliveryRecipientRequirement } from '../declarations/types-24.js';
+export type { LicenseKeyInventoryAvailability, LegalSettings } from '../declarations/types-40.js';
+export type { InventoryRoutingSource } from '../declarations/types-35.js';
+export type { PricingAmounts } from '../declarations/types-59.js';
+export type { InvoiceSettlementAmounts } from '../declarations/types-39.js';
 export type {
     SettlementAmounts,
     SelectableOrderPaymentIntent,
     SelectedProductOption,
     SetupCollection,
     SetupCollectionStripe
-} from '../declarations/types-68.js';
-export type { LegalSettings } from '../declarations/types-39.js';
-export type { Image } from '../declarations/types-31.js';
-export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-43.js';
+} from '../declarations/types-70.js';
+export type { Image } from '../declarations/types-32.js';
+export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
-} from '../declarations/types-54.js';
+} from '../declarations/types-56.js';
+export type { PlatformFeeRule, PlatformFeeRequestInput, PlatformFeeMoneyInput, PlatformFeeRuleRequestInput } from '../declarations/types-58.js';
 export type { BuyerRefund, BuyerPaymentRefund } from '../declarations/types-3.js';
 export type {
     RefundLineItemAllocation,
@@ -210,63 +200,58 @@ export type {
     RefundLineItemModifierAllocation,
     RefundTaxBreakdownRefund,
     RefundTenderAllocation
-} from '../declarations/types-61.js';
+} from '../declarations/types-63.js';
 export type { CategoryReference } from '../declarations/types-5.js';
-export type { OrderGiftCardAllocation } from '../declarations/types-46.js';
+export type { OrderGiftCardAllocation, OrderLineItemTaxRequestInput } from '../declarations/types-48.js';
 export type {
     SubscriptionIntervalOption,
     SubscriptionEndAfterCycles,
     SubscriptionGiftRecipient,
     SubscriptionGiftRecipientRequestInput,
     SubscriptionGiftRecipientRequest
-} from '../declarations/types-71.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
+} from '../declarations/types-73.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type {
-    ConfirmCheckoutSessionCustomerVerificationRequestInput,
     CreateCheckoutSessionRequestInput,
-    CreateCheckoutSessionDiscountInput,
     CreateCheckoutSessionOrderInput,
     CreateCheckoutSessionQuickPayInput,
     CreateCheckoutSessionSubscriptionPlanInput,
     CreateCheckoutSessionReturnResolutionInput,
-    CreateCheckoutSessionInvoiceInput,
-    CreateCheckoutSessionCustomerVerificationRequestInput,
-    CreateCheckoutSessionGiftCardPurchaseVerificationRequestInput,
     CreateCheckoutSessionSavePaymentMethodVerificationRequestInput,
+    CreateCheckoutSessionUseSavedPaymentMethodsVerificationRequestInput,
     CreateCheckoutSessionUseSavedPaymentMethodsByEmailRequestInput,
     CreateCheckoutSessionUseSavedPaymentMethodsByRememberedBuyerRequestInput,
-    CreateCheckoutSessionPayToNewAddressVerificationRequestInput,
-    CreateCheckoutSessionConfirmSavedPaymentMethodVerificationRequestInput,
-    ConfirmCheckoutSessionCustomerVerificationRequest
-} from '../declarations/types-8.js';
-export type { PromotionRefRequestInput, PromotionRefInputPromotionIDInput, PromotionRefInputPromotionCodeInput } from '../declarations/types-59.js';
-export type { SubscriptionPlanChangeLineItemRequestInput, SubscriptionPlanChangeLineItemRequest } from '../declarations/types-72.js';
-export type { ThemeConfigRequestInput, UpdateCheckoutSessionRequestInput } from '../declarations/types-76.js';
-export type { CreateCheckoutSessionUseSavedPaymentMethodsVerificationRequestInput } from '../declarations/types-9.js';
-export { makeAddressRequest } from '../declarations/types-81.js';
+    CreateCheckoutSessionPayToNewAddressVerificationRequestInput
+} from '../declarations/types-9.js';
+export type { PromotionRefRequestInput, PromotionRefInputPromotionIDInput, PromotionRefInputPromotionCodeInput } from '../declarations/types-61.js';
+export type { SubscriptionPlanChangeLineItemRequestInput, SubscriptionPlanChangeLineItemRequest } from '../declarations/types-74.js';
+export type { ThemeConfigRequestInput, UpdateCheckoutSessionRequestInput } from '../declarations/types-78.js';
+export { makeAddressRequest } from '../declarations/types-83.js';
 export {
-    makeCheckoutBuyerContactRequest,
     makeCheckoutBuyerFieldsRequest,
     makeCheckoutCustomTextWriteConfig,
     makeCheckoutLegalConfigRequest,
+    makeCheckoutMarketingOptIn,
     makeCheckoutPaymentConfigRequest,
     makeCheckoutPrefillRequest,
     makeCheckoutPromotionConfigRequest,
     makeCheckoutQuickPayItemRequest,
     makeCheckoutRedirectsRequest,
+    makeCheckoutSessionBuyerContactRequest,
     makeCheckoutSubscriptionTermsRequest,
     makeCheckoutTaxCalculationRequest,
     makeCheckoutTaxConfigRequest,
     makeCheckoutTipConfigRequest,
     makeCloseCheckoutSessionRequest,
-    makeConfirmCheckoutSessionCustomerVerificationRequest,
+    makeConfirmCheckoutSessionCustomerVerificationRequest
+} from '../declarations/types-84.js';
+export {
     makeCreateCheckoutSessionConfirmSavedPaymentMethodVerificationRequest,
     makeCreateCheckoutSessionCustomerVerificationRequest,
     makeCreateCheckoutSessionDiscount,
     makeCreateCheckoutSessionGiftCardPurchaseVerificationRequest,
-    makeCreateCheckoutSessionInvoice
-} from '../declarations/types-82.js';
-export {
+    makeCreateCheckoutSessionIdentifyCustomerVerificationRequest,
+    makeCreateCheckoutSessionInvoice,
     makeCreateCheckoutSessionOrder,
     makeCreateCheckoutSessionPayToNewAddressVerificationRequest,
     makeCreateCheckoutSessionQuickPay,
@@ -277,10 +262,11 @@ export {
     makeCreateCheckoutSessionUseSavedPaymentMethodsByEmailRequest,
     makeCreateCheckoutSessionUseSavedPaymentMethodsByRememberedBuyerRequest,
     makeCreateCheckoutSessionUseSavedPaymentMethodsVerificationRequest
-} from '../declarations/types-83.js';
-export { makeDeliveryWindowRequest } from '../declarations/types-87.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-89.js';
-export { makeOrderLineItemTaxRequest } from '../declarations/types-90.js';
+} from '../declarations/types-85.js';
+export { makeCustomFieldRequest } from '../declarations/types-88.js';
+export { makeDeliveryWindowRequest } from '../declarations/types-90.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
+export { makeOrderLineItemTaxRequest } from '../declarations/types-93.js';
 export {
     makePlatformFeeMoney,
     makePlatformFeeRequest,
@@ -288,16 +274,13 @@ export {
     makePromotionRefInputPromotionCode,
     makePromotionRefInputPromotionID,
     makePromotionRefRequest
-} from '../declarations/types-91.js';
-export {
-    makeSubscriptionGiftRecipientRequest,
-    makeSubscriptionPlanChangeLineItemRequest,
-    makeThemeConfigRequest,
-    makeUpdateCheckoutSessionRequest
 } from '../declarations/types-94.js';
+export { makeSubscriptionGiftRecipientRequest, makeSubscriptionPlanChangeLineItemRequest } from '../declarations/types-96.js';
+export { makeThemeConfigRequest, makeUpdateCheckoutSessionRequest } from '../declarations/types-97.js';
 export interface CheckoutSessionsResource {
     /**
- * Closes an open checkout session before it naturally expires.
+ * Closes an open checkout session before it expires. For a shop checkout, this also closes its
+ * unpaid order when no payment or other open checkout owns the order.
  *
  * `POST /v1/checkout-sessions/{checkout_session_id}/close`
  * @param checkout_session_id Flint checkout session ID. Must be a valid ID with prefix cs_.
@@ -316,39 +299,43 @@ export interface CheckoutSessionsResource {
  * Checks the code the buyer typed. A right code makes the checkout act for the customer with that
  * email, and creates the customer, with a customer.created event, when none exists. The checkout
  * can then save the buyer's card with save_payment_method on `client.orders.pay`, and list and pay
- * with that customer's saved cards. The order's customer does not change until the payment
- * succeeds. Only the checkout_auth_token in the response acts for that customer. Send it as the
- * Bearer credential from then on. Every other credential for the session, including earlier
- * checkout_auth_token values and hosted checkout links, keeps working for the checkout and acts
- * for no customer, so it lists no saved cards and pays with none. A buyer who opens the link on
- * another device confirms an email there to use them, and from then on only that device's new
- * credential acts for a customer. If the response is lost after the code was accepted, the
- * credential you sent still works. Send the same code again with it while the code is valid, which
- * counts as another try and returns a new credential for the same customer, or request a new code.
- * A wrong, expired, or replaced code fails with `INVALID_REQUEST` and an `INVALID_VALUE` detail on
- * `code`, and so does a used code once the checkout was confirmed again, any code after its 5th
- * try, any code for an email past its limit on wrong tries, or a code whose email's customer
- * changed its email or was deleted after the code was sent. If the checkout stops offering saved
- * payment details before the code is confirmed, such as when the merchant turns them off, the
- * request fails with `ACTION_NOT_ALLOWED` and reason `not_offered`. A credential that already acts
- * for a customer fails with `ACTION_NOT_ALLOWED` and reason `already_applied`, and confirming
- * never replaces a customer the merchant named. Once the customer whose email the buyer confirmed
- * changes that email or is deleted, the checkout acts for no customer, and the buyer can confirm
- * the customer's new email or another one. A checkout opened from a checkout reminder link acts
- * for no customer the buyer confirmed earlier, so its buyer confirms an email again. A texted code
- * for saved details binds the checkout the same way, but the new credential opens only the cards
- * saved with that number: it lists and pays with no card saved by email, and reads no customer
- * details. A texted code checks once, so after a lost answer request a new code. A code for
- * purpose pay_to_new_address keeps the credential and its proof, omits checkout_auth_token, and
- * refreshes the last confirmed code for 15 minutes. A code for purpose
- * confirm_saved_payment_method keeps the session's credential, so the response omits
- * checkout_auth_token and carries payment_method_save on the checkout session. A texted code saves
- * the card with the number when the number already opens the customer's saved details or the
- * customer has none yet; otherwise payment_method_save.email_confirmation_required turns true, and
- * an emailed code finishes the save. An emailed code alone saves the card by email. After success,
- * a retry with the same idempotency key and code returns the stored answer and credential to any
- * credential of the session. After failure, a retry checks the code again and counts as another
- * try.
+ * with that customer's saved cards. The order's customer is assigned when the payment succeeds.
+ * Binding by email can apply the customer's price list to eligible catalog lines and update
+ * promotions, tax and delivery. Read the returned checkout and reread its order. Show the buyer
+ * the current total before taking payment. If a payment is in progress, wait for it to finish or
+ * be canceled and confirm the same code again. If the checkout cannot replace a previous
+ * customer's prices, confirmation returns 503 and preserves the earlier binding. Only the
+ * checkout_auth_token in the response acts for that customer. Send it as the Bearer credential
+ * from then on. Every other credential for the session, including earlier checkout_auth_token
+ * values and hosted checkout links, keeps working for the checkout and acts for no customer, so it
+ * lists no saved cards and pays with none. A buyer who opens the link on another device confirms
+ * an email there to use them, and from then on only that device's new credential acts for a
+ * customer. If the response is lost after the code was accepted, the credential you sent still
+ * works. Send the same code again with it while the code is valid, which counts as another try and
+ * returns a new credential for the same customer, or request a new code. A wrong, expired, or
+ * replaced code fails with `INVALID_REQUEST` and an `INVALID_VALUE` detail on `code`, and so does
+ * a used code once the checkout was confirmed again, any code after its 5th try, any code for an
+ * email past its limit on wrong tries, or a code whose email's customer changed its email or was
+ * deleted after the code was sent. If the checkout stops offering saved payment details before the
+ * code is confirmed, such as when the merchant turns them off, the request fails with
+ * `ACTION_NOT_ALLOWED` and reason `not_offered`. A credential that already acts for a customer
+ * fails with `ACTION_NOT_ALLOWED` and reason `already_applied`, and confirming never replaces a
+ * customer the merchant named. Once the customer whose email the buyer confirmed changes that
+ * email or is deleted, the checkout acts for no customer, and the buyer can confirm the customer's
+ * new email or another one. A checkout opened from a checkout reminder link acts for no customer
+ * the buyer confirmed earlier, so its buyer confirms an email again. A texted code for saved
+ * details binds the checkout the same way, but the new credential opens only the cards saved with
+ * that number: it lists and pays with no card saved by email, and reads no customer details. A
+ * texted code checks once, so after a lost answer request a new code. A code for purpose
+ * pay_to_new_address keeps the credential and its proof, omits checkout_auth_token, and refreshes
+ * the last confirmed code for 15 minutes. A code for purpose confirm_saved_payment_method keeps
+ * the session's credential, so the response omits checkout_auth_token and carries
+ * payment_method_save on the checkout session. A texted code saves the card with the number when
+ * the number already opens the customer's saved details or the customer has none yet; otherwise
+ * payment_method_save.email_confirmation_required turns true, and an emailed code finishes the
+ * save. An emailed code alone saves the card by email. After success, a retry with the same
+ * idempotency key and code returns the stored answer and credential to any credential of the
+ * session. After failure, a retry checks the code again and counts as another try.
  *
  * `POST
  * /v1/checkout-sessions/{checkout_session_id}/customer-verifications/{checkout_session_customer_verification_id}/confirm`
@@ -394,9 +381,9 @@ export interface CheckoutSessionsResource {
     create(params: CheckoutSessionsCreateParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<CheckoutSessionLaunch, CheckoutSessionLaunchResponse>>;
     /**
  * Sends a six-digit code to prove the buyer controls an email address or mobile phone number, so
- * this checkout can save a card, use saved details, or confirm a saved card. Only the session's
- * own checkout credential can call it. A retry with the same idempotency key returns the same code
- * request without sending another email or text. See the [headless checkout
+ * the buyer can get their prices, use customer-only promotions, or verify saved payment details.
+ * Only the session's own checkout credential can call it. A retry with the same idempotency key
+ * returns the same code request without sending another email or text. See the [headless checkout
  * guide](https://developers.withflintpay.com/docs/guides/headless-checkout) for limits, sandbox
  * codes, SMS copy, and what each answer reveals. To link guest purchases, use
  * `client.customerVerifications.create`.
@@ -416,7 +403,9 @@ export interface CheckoutSessionsResource {
  */
     createCustomerVerification(checkout_session_id: InputValue<string>, params: CheckoutSessionsCreateCustomerVerificationParams, options?: RequestOptions<"checkout">): Promise<WithResponseInfo<CheckoutSessionCustomerVerification, CheckoutSessionCustomerVerificationResponse>>;
     /**
- * Returns a single checkout session by ID.
+ * Returns a single checkout session by ID. When you read an open session with the checkout
+ * credential and the store's own payment provider account is disconnected, the session includes
+ * payment_account_disconnected in problems.
  *
  * `GET /v1/checkout-sessions/{checkout_session_id}`
  * @param checkout_session_id Flint checkout session ID. Must be a valid ID with prefix cs_.
@@ -507,8 +496,9 @@ export interface CheckoutSessionsResource {
  * either credential can send subscription_terms with the buyer's billing interval and quantity
  * while the session is open and no payment is in progress; a change reprices the signup order and
  * releases the delivery selection. The session's own checkout credential can also send
- * buyer_contact and timezone while the session is open. The buyer_contact field saves the email
- * and phone the buyer entered; send a contact field as null to clear it. The timezone field
+ * buyer_contact, custom_field_values and timezone while the session is open. Answers can be saved
+ * until a payment is in progress. The buyer_contact field saves the buyer’s email, phone, company
+ * name and marketing choice. Send null to clear email, phone or company_name. The timezone field
  * records the buyer's IANA time zone, which Flint uses for times in the emails it sends the buyer.
  * Saving the same values again changes nothing.
  *

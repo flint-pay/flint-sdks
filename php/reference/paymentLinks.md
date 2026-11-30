@@ -25,7 +25,7 @@ Body model: [CreatePaymentLinkRequestInput](../models/CreatePaymentLinkRequestIn
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `buyer_fields` | Optional | [CheckoutBuyerFieldsRequestInput](../models/CheckoutBuyerFieldsRequestInput.md#checkoutbuyerfieldsrequestinput) | What checkout asks the buyer for. Each field you leave out uses your checkout settings. |
+| `buyer_fields` | Optional | [CheckoutBuyerFieldsRequestInput](../models/CheckoutBuyerFieldsRequestInput.md#checkoutbuyerfieldsrequestinput) | What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here. |
 | `checkout_session_expires_in_seconds` | Optional | integer | Seconds each checkout session the link starts stays open, from 60 to 86,400. Omit it to use your checkout settings, or 24 hours. It doesn't end the link; use sales_end_at for that. Format: `int64`. minimum: `60`. maximum: `86400`. |
 | `custom_fields` | Optional | Array of [PaymentLinkCustomFieldRequestInput](../models/PaymentLinkCustomFieldRequestInput.md#paymentlinkcustomfieldrequestinput) | Questions buyers answer before paying. Answers are recorded on the order and checkout session in `custom_field_answers`. maxItems: `20`. |
 | `custom_text` | Optional | [PaymentLinkCustomTextConfigInput](../models/PaymentLinkCustomTextConfigInput.md#paymentlinkcustomtextconfiginput) | Custom text for checkouts started from this link. Custom text shown on a payment link's checkout, such as the order summary message and shipping address label. |
@@ -168,6 +168,7 @@ Signature: `getPublic(string|Model $payment_link_id, array|Model|null $params = 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `payment_link_id` | Required | string | Flint payment link ID. Must be a valid ID with prefix pl_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
+| `sale_price_quantity` | Optional | integer | Quantity for an additional automatic sale price preview. Defaults to the listing or link line's starting quantity. minimum: `1`. maximum: `9999`. |
 
 #### Response
 
@@ -281,7 +282,7 @@ Signature: `resolve(string|Model $payment_link_id, array|Model $params, ?Request
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `payment_link_id` | Required | string | Flint payment link ID. Must be a valid ID with prefix pl_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
-| `include_checkout` | Optional | boolean | Include the buyer checkout read fields when a new hosted session is created. Replays return the launch fields. |
+| `include_checkout` | Optional | boolean | Include the buyer checkout read fields when a new hosted session is created. `can_identify_customer` and `can_apply_customer_prices` match a read with the issued checkout credential. Replays return the launch fields. |
 | `body` | Required | [ResolvePaymentLinkRequestInput](../models/ResolvePaymentLinkRequestInput.md#resolvepaymentlinkrequestinput) | The request body for: Resolve payment link. |
 
 Body model: [ResolvePaymentLinkRequestInput](../models/ResolvePaymentLinkRequestInput.md#resolvepaymentlinkrequestinput).
@@ -292,7 +293,7 @@ Body model: [ResolvePaymentLinkRequestInput](../models/ResolvePaymentLinkRequest
 | --- | --- | --- | --- |
 | `attendee_names` | Optional | Array of string | One attendee name per ticket on an event payment link, in line_items order: each tier's tickets in turn, skipping tiers with quantity 0. The count must equal the tickets being bought. Required when event_config.collect_attendee_names is true, and optional otherwise. Flint trims each name, which must then be 1 to 200 characters. Duplicate names are allowed. Flint copies the names onto the tickets when the order is paid, as each ticket's attendee_name, and never stores them in metadata. minItems: `1`. Items: minLength: `1`. |
 | `client_reference` | Optional | string | Your reference for the buyer or cart this checkout is for, such as your user ID. It cannot contain the NUL character. Copied to the checkout session and order, preserving all characters exactly. Anyone with the link can change it, so do not use it as proof of who paid. minLength: `1`. maxLength: `255`. |
-| `custom_field_values` | Optional | Map of string | Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as strings, and a required checkbox must be true. Flint records the answers on the order and checkout session in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. Map values: minLength: `1`. |
+| `custom_field_values` | Optional | Map of string | Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as strings, and a required checkbox must be true. Text and textarea answers containing card numbers return INVALID_REQUEST. Flint records the answers on the order and checkout session in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. Map values: minLength: `1`. |
 | `modifiers` | Optional | Map of [ResolvePaymentLinkLineItemModifiersInput](../models/ResolvePaymentLinkLineItemModifiersInput.md#resolvepaymentlinklineitemmodifiersinput) | Modifier choices keyed by line item key, for catalog items. |
 | `prefill` | Optional | [PaymentLinkResolvePrefillRequestInput](../models/PaymentLinkResolvePrefillRequestInput.md#paymentlinkresolveprefillrequestinput) | Email to fill in on the next checkout step. The buyer can change it; it never links an existing customer. Buyer-editable email prefill for payment-link checkout. It never identifies a customer. |
 | `quantity_overrides` | Optional | Map of integer | Quantities keyed by line item key (line_items[].key), each within that item's min_quantity and max_quantity. Event tiers accept 0. Whole-number quantities; fractional quantities are not supported. Map values: Whole-number quantity value; fractional quantities are not supported. Format: `int32`. |
@@ -394,7 +395,7 @@ Body model: [UpdatePaymentLinkRequestInput](../models/UpdatePaymentLinkRequestIn
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `buyer_fields` | Optional | [CheckoutBuyerFieldsRequestInput](../models/CheckoutBuyerFieldsRequestInput.md#checkoutbuyerfieldsrequestinput) | What checkout asks the buyer for. Each field you leave out uses your checkout settings. |
+| `buyer_fields` | Optional | [CheckoutBuyerFieldsPatchRequestInput](../models/CheckoutBuyerFieldsPatchRequestInput.md#checkoutbuyerfieldspatchrequestinput) | What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here. |
 | `checkout_session_expires_in_seconds` | Optional | integer | Seconds each checkout session the link starts stays open, from 60 to 86,400. Omit it to use your checkout settings, or 24 hours. It doesn't end the link; use sales_end_at for that. Format: `int64`. minimum: `60`. maximum: `86400`. |
 | `custom_fields` | Optional | Array of [PaymentLinkCustomFieldPatchRequestInput](../models/PaymentLinkCustomFieldPatchRequestInput.md#paymentlinkcustomfieldpatchrequestinput) | Replaces all custom fields atomically. Include an existing payment_link_custom_field_id to retain that member, omit the ID to create a member, and omit a previous member to remove it. Send an empty array to clear all custom fields, omit custom_fields to leave it unchanged, and do not send null. maxItems: `20`. |
 | `custom_text` | Optional | [PaymentLinkCustomTextPatchRequestInput](../models/PaymentLinkCustomTextPatchRequestInput.md#paymentlinkcustomtextpatchrequestinput) | Custom text for checkouts started from this link. Changes to a payment link's custom checkout text. Send null to clear a field. |

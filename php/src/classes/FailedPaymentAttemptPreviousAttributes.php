@@ -11,9 +11,10 @@ namespace Flint;
  * @property-read string|null $created_at
  * @property-read string|null $decline_code
  * @property-read string|null $payment_attempt_id
+ * @property-read string|null $shop_id
  * Presence-aware response; omitted optional fields return null. */
 final class FailedPaymentAttemptPreviousAttributes extends Model {
-    /** @param array{'buyer_email'?: mixed, 'buyer_ip_address'?: mixed, 'card_brand'?: mixed, 'card_country'?: mixed, 'card_fingerprint'?: mixed, 'card_last4'?: mixed, 'created_at'?: mixed, 'decline_code'?: mixed, 'payment_attempt_id'?: mixed, ...}|object $values */
+    /** @param array{'buyer_email'?: mixed, 'buyer_ip_address'?: mixed, 'card_brand'?: mixed, 'card_country'?: mixed, 'card_fingerprint'?: mixed, 'card_last4'?: mixed, 'created_at'?: mixed, 'decline_code'?: mixed, 'payment_attempt_id'?: mixed, 'shop_id'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('FailedPaymentAttemptPreviousAttributes')); }
     /** Email used for risk evaluation at admission. anyOf[1] (Value): string. Email used for risk evaluation at admission. anyOf[2] (Value): null.
      * @return string|null
@@ -60,4 +61,9 @@ final class FailedPaymentAttemptPreviousAttributes extends Model {
      */
     public function getPaymentAttemptId(): string|null { return $this->get('payment_attempt_id'); }
     public function hasPaymentAttemptId(): bool { return $this->has('payment_attempt_id'); }
+    /** Shop that created the order, when present. anyOf[1] (Value): string. Shop that created the order, when present. anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getShopId(): string|null { return $this->get('shop_id'); }
+    public function hasShopId(): bool { return $this->has('shop_id'); }
 }

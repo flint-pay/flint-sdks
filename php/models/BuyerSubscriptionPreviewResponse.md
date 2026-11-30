@@ -83,7 +83,7 @@ oneOf with mode: "quantity_change": Estimated pricing for a quantity change that
 - Required: `billing_starts`, `credit_adjustment_money`, `deliveries_per_period`, `delivery_interval`, `delivery_interval_count`, `effective_at`, `interval`, `interval_count`, `recurring_subtotal_money`, `renewal`, `subscription_id`.
 - Undeclared: `address_verification`, `currency`, `delivery_methods`, `destination_address`, `shipping_countries`, `shipping_countries_complete`, `billing_at_if_resumed_now`, `billing_interval`, `billing_interval_count`, `subscription_plan_id`.
 - Constraints for `billing_starts`: When this quantity change is billed. Values: `"prorated_now"`.
-- Constraints for `credit_adjustment_money`: Credit for unused paid subscription time. Null when there is no paid period to credit.
+- Constraints for `credit_adjustment_money`: Credit for unused paid subscription time applied to this estimate. Null when there is no paid period to credit.
 - Constraints for `effective_at`: When the quantities are expected to take effect. Null when no billing time is available.
 - Constraints for `mode`: The kind of subscription pricing estimate. Values: `"quantity_change"`.
 - Constraints for `recurring_subtotal_money`: The full-period recurring item subtotal after the quantity change, before discounts, tax, or shipping.

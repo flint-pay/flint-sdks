@@ -1,0 +1,1 @@
+{"shared":"CustomerImportEntryRequest","dependencies":["AddressRequest","CreateCustomerAddressRequest","CreateCustomerRequest","CustomerImportEntryRequest","DocumentTaxIDRequest","ImportEntryRejection","MetadataRequest","SharedCodec1814","SharedCodec1815","SharedCodec2","SharedCodec3","SharedCodec377","TaxIdentityPatch"]}

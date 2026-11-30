@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read MoneyValuePreviousAttributes|null $amount_money
+ * @property-read string|null $capture_method
  * @property-read list<string>|null $digital_wallets
  * @property-read string|null $mode
  * @property-read string|null $next_step
@@ -14,13 +15,18 @@ namespace Flint;
  * @property-read string|null $submit_to
  * Presence-aware response; omitted optional fields return null. */
 final class PaymentCollectionStripeElementsPreviousAttributes extends Model {
-    /** @param array{'amount_money'?: mixed, 'digital_wallets'?: mixed, 'mode'?: mixed, 'next_step'?: mixed, 'payment_method_creation'?: mixed, 'payment_method_options'?: mixed, 'payment_method_types'?: mixed, 'payment_options'?: mixed, 'selectable_payment_intents'?: mixed, 'submit_to'?: mixed, ...}|object $values */
+    /** @param array{'amount_money'?: mixed, 'capture_method'?: mixed, 'digital_wallets'?: mixed, 'mode'?: mixed, 'next_step'?: mixed, 'payment_method_creation'?: mixed, 'payment_method_options'?: mixed, 'payment_method_types'?: mixed, 'payment_options'?: mixed, 'selectable_payment_intents'?: mixed, 'submit_to'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentCollectionStripeElementsPreviousAttributes')); }
     /** Amount and currency used to initialize the payment form. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getAmountMoney(): MoneyValuePreviousAttributes|null { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
+    /** Present on payments that use manual capture. Pass this value as captureMethod when you create Stripe Elements. Value enum: "manual". anyOf[1] (Value): string. Present on payments that use manual capture. Pass this value as captureMethod when you create Stripe Elements. Value enum: "manual". anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getCaptureMethod(): string|null { return $this->get('capture_method'); }
+    public function hasCaptureMethod(): bool { return $this->has('capture_method'); }
     /** Deprecated: use payment_options. Digital wallets that the payment form can offer. Removed in a later release. anyOf[1] (Value): Array of string. Deprecated: use payment_options. Digital wallets that the payment form can offer. Removed in a later release. anyOf[1][] (Value): string. anyOf[2] (Value): null.
      * @return list<string>|null
      */

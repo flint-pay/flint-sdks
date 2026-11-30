@@ -11,9 +11,10 @@ namespace Flint;
  * @property-read string $created_at
  * @property-read string $decline_code
  * @property-read string $payment_attempt_id
+ * @property-read ?string $shop_id
  * Presence-aware response; omitted optional fields return null. */
 final class FailedPaymentAttempt extends Model {
-    /** @param array{'buyer_email'?: string, 'buyer_ip_address'?: string, 'card_brand'?: string, 'card_country'?: string, 'card_fingerprint'?: string, 'card_last4'?: string, 'created_at': string, 'decline_code': string, 'payment_attempt_id': string, ...}|object $values */
+    /** @param array{'buyer_email'?: string, 'buyer_ip_address'?: string, 'card_brand'?: string, 'card_country'?: string, 'card_fingerprint'?: string, 'card_last4'?: string, 'created_at': string, 'decline_code': string, 'payment_attempt_id': string, 'shop_id'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('FailedPaymentAttempt')); }
     /** Email used for risk evaluation at admission.
      * @return ?string
@@ -60,4 +61,9 @@ final class FailedPaymentAttempt extends Model {
      */
     public function getPaymentAttemptId(): string { return $this->get('payment_attempt_id'); }
     public function hasPaymentAttemptId(): bool { return $this->has('payment_attempt_id'); }
+    /** Shop that created the order, when present.
+     * @return ?string
+     */
+    public function getShopId(): ?string { return $this->get('shop_id'); }
+    public function hasShopId(): bool { return $this->has('shop_id'); }
 }

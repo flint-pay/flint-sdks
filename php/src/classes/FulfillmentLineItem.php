@@ -7,9 +7,10 @@ namespace Flint;
  * @property-read string $order_id
  * @property-read string $order_line_item_id
  * @property-read int $quantity
+ * @property-read int $refunded_quantity
  * Presence-aware response; omitted optional fields return null. */
 final class FulfillmentLineItem extends Model {
-    /** @param array{'bundle_component_id': string|null, 'modifiers'?: list<mixed>, 'order_id': string, 'order_line_item_id': string, 'quantity': int, ...}|object $values */
+    /** @param array{'bundle_component_id': string|null, 'modifiers'?: list<mixed>, 'order_id': string, 'order_line_item_id': string, 'quantity': int, 'refunded_quantity': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('FulfillmentLineItem')); }
     /** Bundle component this row counts, in component units. `null` when the line isn't a bundle component. Look it up in the order line's bundle_components.
      * @return string|null
@@ -36,4 +37,9 @@ final class FulfillmentLineItem extends Model {
      */
     public function getQuantity(): int { return $this->get('quantity'); }
     public function hasQuantity(): bool { return $this->has('quantity'); }
+    /** Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. Format: int64. minimum: 0.
+     * @return int
+     */
+    public function getRefundedQuantity(): int { return $this->get('refunded_quantity'); }
+    public function hasRefundedQuantity(): bool { return $this->has('refunded_quantity'); }
 }

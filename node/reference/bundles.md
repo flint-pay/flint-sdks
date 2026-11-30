@@ -142,7 +142,7 @@ const result = await client.bundles.delete("bun_01KEZF7C00TQ6S76Z6CVQF5SVN", {},
 
 ### bundles.get
 
-Returns one bundle by ID, with its price, components, and whether it is available for sale.
+Returns one bundle by ID with its price, components, sale status, and stock availability.
 
 `GET /v1/bundles/{bundle_id}`
 

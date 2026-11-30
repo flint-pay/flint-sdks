@@ -22,7 +22,7 @@ Request input.
 | `payment_split_id` | Required | string | Unique identifier for the split. Example: `"psplit_01KEZF7C00Y5HA4Z8D4KRA07K8"`. |
 | `pending_reason` | Optional | string | Present when status is pending. Can gain values. Values: `"awaiting_payment"`, `"dispute_open"`, `"reversals_pending"`, `"awaiting_funds"`. |
 | `reversals` | Required | Array of [PaymentSplitReversalInput](../models/PaymentSplitReversalInput.md#paymentsplitreversalinput) | Read-only nested children created by Flint, embedded whole. Empty when none. At most one per refund and one per dispute. |
-| `reversed_money` | Required | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Reversals' total amount minus their reinstated amounts. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `reversed_money` | Required | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Reversals' total amount minus their reinstated amounts, capped at the split amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `seller_merchant_id` | Required | string | The merchant receiving the split. Example: `"mer_01KEZF7C00KPYH1DDFPCCX3B6E"`. |
 | `shortfall_money` | Required | [MoneyValueInput](../models/MoneyValueInput.md#moneyvalueinput) | Reversed funds the collecting merchant covered for the seller, less reinstatements. The seller's net is amount_money minus reversed_money plus shortfall_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `status` | Required | string | The split lifecycle status. Values: `"pending"`, `"processing"`, `"succeeded"`, `"failed"`, `"canceled"`. |

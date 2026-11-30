@@ -71,7 +71,7 @@ final class EnvironmentGrantUpdatedEventDataObject extends Model {
      */
     public function getRevokedAt(): ?string { return $this->get('revoked_at'); }
     public function hasRevokedAt(): bool { return $this->has('revoked_at'); }
-    /** ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke.
+    /** Flint omits this field to protect merchant identities.
      * @return ?string
      */
     public function getRevokedByUserId(): ?string { return $this->get('revoked_by_user_id'); }

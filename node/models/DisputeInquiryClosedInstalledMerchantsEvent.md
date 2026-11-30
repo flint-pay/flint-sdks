@@ -72,15 +72,15 @@ Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_mon
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.can_respond_with_evidence variant 1
 
-anyOf variant 1: Whether this dispute has an evidence response window. It stays true after the window closes or a decision is made. Use is_action_required to know whether a response is needed now..
+anyOf variant 1: Whether Flint supports submitting evidence for this open dispute. It turns false when the dispute closes. Use is_action_required to know whether a response is needed now..
 
-- Value shape: boolean. Whether this dispute has an evidence response window. It stays true after the window closes or a decision is made. Use is_action_required to know whether a response is needed now. 
+- Value shape: boolean. Whether Flint supports submitting evidence for this open dispute. It turns false when the dispute closes. Use is_action_required to know whether a response is needed now. 
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.can_respond_with_evidence variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Whether this dispute has an evidence response window. It stays true after the window closes or a decision is made. Use is_action_required to know whether a response is needed now. 
+- Value shape: null. Whether Flint supports submitting evidence for this open dispute. It turns false when the dispute closes. Use is_action_required to know whether a response is needed now. 
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.case_type
 
@@ -202,29 +202,29 @@ anyOf variant 2.
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.is_action_required variant 1
 
-anyOf variant 1: True when status is needs_response or inquiry_needs_response, can_respond_with_evidence is true, and evidence_due_at hasn't passed. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event..
+anyOf variant 1: True when status is needs_response or inquiry_needs_response and the response window is open. When response_unavailable_reason is managed_externally, the merchant responds in the payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event..
 
-- Value shape: boolean. True when status is needs_response or inquiry_needs_response, can_respond_with_evidence is true, and evidence_due_at hasn't passed. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event. 
+- Value shape: boolean. True when status is needs_response or inquiry_needs_response and the response window is open. When response_unavailable_reason is managed_externally, the merchant responds in the payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event. 
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.is_action_required variant 2
 
 anyOf variant 2.
 
-- Value shape: null. True when status is needs_response or inquiry_needs_response, can_respond_with_evidence is true, and evidence_due_at hasn't passed. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event. 
+- Value shape: null. True when status is needs_response or inquiry_needs_response and the response window is open. When response_unavailable_reason is managed_externally, the merchant responds in the payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event. 
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.is_evidence_deadline_passed
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.is_evidence_deadline_passed variant 1
 
-anyOf variant 1: Whether evidence_due_at has passed on a dispute with a response window. Always false when can_respond_with_evidence is false. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event..
+anyOf variant 1: Whether evidence_due_at has passed on a dispute that had a response window, including after the dispute closes. False when the dispute never had one (no deadline, or a bank return). Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event..
 
-- Value shape: boolean. Whether evidence_due_at has passed on a dispute with a response window. Always false when can_respond_with_evidence is false. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event. 
+- Value shape: boolean. Whether evidence_due_at has passed on a dispute that had a response window, including after the dispute closes. False when the dispute never had one (no deadline, or a bank return). Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event. 
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.is_evidence_deadline_passed variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Whether evidence_due_at has passed on a dispute with a response window. Always false when can_respond_with_evidence is false. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event. 
+- Value shape: null. Whether evidence_due_at has passed on a dispute that had a response window, including after the dispute closes. False when the dispute never had one (no deadline, or a bank return). Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event. 
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.merchant_id
 
@@ -257,6 +257,20 @@ anyOf variant 1: ID of the order the disputed payment was for. Absent when Flint
 anyOf variant 2.
 
 - Value shape: null. ID of the order the disputed payment was for. Absent when Flint can't link the dispute to an order. 
+
+### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.origin
+
+### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.origin variant 1
+
+anyOf variant 1: Always `flint`. Flint recorded this dispute on a payment it created..
+
+- Value shape: string. Always `flint`. Flint recorded this dispute on a payment it created. Values: `"flint"`, `"provider_dashboard"`, `"imported"`.
+
+### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.origin variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Always `flint`. Flint recorded this dispute on a payment it created. 
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.payment_intent_id
 
@@ -318,15 +332,15 @@ anyOf variant 2.
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.response_unavailable_reason variant 1
 
-anyOf variant 1: Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. Current values are bank_return_not_contestable and response_window_unavailable. response_window_unavailable means no evidence deadline was supplied..
+anyOf variant 1: Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. response_window_unavailable means no evidence deadline was supplied. managed_externally means the merchant responds in the payment provider's dashboard..
 
-- Value shape: string. Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. Current values are bank_return_not_contestable and response_window_unavailable. response_window_unavailable means no evidence deadline was supplied. Values: `"bank_return_not_contestable"`, `"response_window_unavailable"`.
+- Value shape: string. Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. response_window_unavailable means no evidence deadline was supplied. managed_externally means the merchant responds in the payment provider's dashboard. Values: `"bank_return_not_contestable"`, `"response_window_unavailable"`, `"managed_externally"`.
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.response_unavailable_reason variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. Current values are bank_return_not_contestable and response_window_unavailable. response_window_unavailable means no evidence deadline was supplied. 
+- Value shape: null. Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. response_window_unavailable means no evidence deadline was supplied. managed_externally means the merchant responds in the payment provider's dashboard. 
 
 ### DisputeInquiryClosedInstalledMerchantsEvent.data.previous_attributes.split_reversals
 

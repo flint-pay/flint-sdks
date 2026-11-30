@@ -1,5 +1,5 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     PartnerAppInstall,
     PartnerAppInstallListResponse,
@@ -7,9 +7,9 @@ import type {
     PartnerAppInstallWithEndedAccessResponse,
     PartnerAppInstallsListParams,
     PartnerAppInstallsRevokeParams
-} from '../declarations/types-49.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-51.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -31,25 +31,22 @@ export type {
     PartnerAppInstallsRevokeParams,
     PartnerAppInstallWithEndedAccess,
     PartnerAppInstallWithEndedAccessResponse,
+    PartnerAppPermissionManifestEntry,
     PartnerAppMerchantReadiness,
-    PartnerAppMerchantReadinessAxis
-} from '../declarations/types-49.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+    PartnerAppMerchantReadinessAxis,
+    PartnerAppPlatformContact
+} from '../declarations/types-51.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { NextAction, MoneyValue } from '../declarations/types-44.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type {
-    PartnerEnvironmentGrant,
-    PartnerAppPermissionManifestEntry,
-    PartnerEnvironmentGrantPaymentSplits,
-    PartnerAppPlatformContact
-} from '../declarations/types-50.js';
-export type { PlatformFeeCap } from '../declarations/types-56.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { NextAction, MoneyValue } from '../declarations/types-46.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { PartnerEnvironmentGrant, PartnerEnvironmentGrantPaymentSplits } from '../declarations/types-52.js';
+export type { PlatformFeeCap } from '../declarations/types-58.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
 export interface PartnerAppInstallsResource {
     /**
  * Lists partner app installs on the authenticated merchant, across live and test mode. Requires a
@@ -78,8 +75,9 @@ export interface PartnerAppInstallsResource {
  * Disconnects a partner app from the authenticated merchant: revokes the install, its environment
  * grants, its refresh tokens and linked API keys, and deletes linked webhook endpoints. The app is
  * sent partner_app_install.revoked with revoked_by: merchant. A new request against an already
- * revoked install returns empty ended-access arrays. Unlinked API keys and webhook endpoints keep
- * working. To reconnect, install the app again.
+ * revoked install returns empty ended-access arrays. A Dashboard user must verify their identity
+ * before removal revokes a sensitive live key created by someone else. Unlinked API keys and
+ * webhook endpoints keep working. To reconnect, install the app again.
  *
  * `POST /v1/partner-app-installs/{partner_app_install_id}/revoke`
  * @param partner_app_install_id Flint partner app install ID. Must be a valid ID with prefix

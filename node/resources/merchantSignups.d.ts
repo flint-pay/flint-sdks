@@ -1,10 +1,12 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     MerchantSignup,
     MerchantSignupListResponse,
     MerchantSignupResponse,
-    MerchantSignupWithAuthorizationCodes,
+    MerchantSignupWithAuthorizationCodes
+} from '../declarations/types-44.js';
+import type {
     MerchantSignupWithAuthorizationCodesResponse,
     MerchantSignupsCancelParams,
     MerchantSignupsCreateParams,
@@ -13,9 +15,9 @@ import type {
     MerchantSignupsResendCodeParams,
     MerchantSignupsRotateAuthorizationCodesParams,
     MerchantSignupsVerifyParams
-} from '../declarations/types-43.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-45.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -32,17 +34,20 @@ export type {
 } from '../runtime.js';
 export type {
     MerchantSignupsCancelParams,
-    MerchantSignup,
-    MerchantSignupResponse,
     MerchantSignupsCreateParams,
     MerchantSignupsGetParams,
     MerchantSignupsListParams,
-    MerchantSignupListResponse,
     MerchantSignupsResendCodeParams,
     MerchantSignupsRotateAuthorizationCodesParams,
-    MerchantSignupWithAuthorizationCodes,
     MerchantSignupWithAuthorizationCodesResponse,
-    MerchantSignupsVerifyParams,
+    MerchantSignupsVerifyParams
+} from '../declarations/types-45.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    MerchantSignup,
+    MerchantSignupResponse,
+    MerchantSignupListResponse,
+    MerchantSignupWithAuthorizationCodes,
     MerchantSignupVersionRequestInput,
     MerchantSignupTerms,
     MerchantSignupOwner,
@@ -51,28 +56,27 @@ export type {
     MerchantSignupOwnerRequestInput,
     MerchantSignupTermsAcceptanceRequestInput,
     MerchantSignupTermsAcceptanceRequest
-} from '../declarations/types-43.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-44.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { PlatformFeeCap } from '../declarations/types-56.js';
-export type { MoneyValue, NextAction } from '../declarations/types-44.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { CreateMerchantSignupRequestInput } from '../declarations/types-11.js';
-export type { VerifyMerchantSignupRequestInput } from '../declarations/types-79.js';
-export type { LicenseKeyVersionRequestInput } from '../declarations/types-40.js';
-export { makeCreateMerchantSignupRequest } from '../declarations/types-84.js';
+export type { PlatformFeeCap } from '../declarations/types-58.js';
+export type { MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { CreateMerchantSignupRequestInput } from '../declarations/types-12.js';
+export type { VerifyMerchantSignupRequestInput } from '../declarations/types-81.js';
+export type { LicenseKeyVersionRequestInput } from '../declarations/types-41.js';
+export { makeCreateMerchantSignupRequest } from '../declarations/types-86.js';
+export { makeLicenseKeyVersionRequest } from '../declarations/types-91.js';
 export {
-    makeLicenseKeyVersionRequest,
     makeMerchantSignupOwnerRequest,
     makeMerchantSignupTermsAcceptanceRequest,
     makeMerchantSignupVersionRequest,
     makeMoneyValue
-} from '../declarations/types-89.js';
-export { makeVerifyMerchantSignupRequest } from '../declarations/types-96.js';
+} from '../declarations/types-92.js';
+export { makeVerifyMerchantSignupRequest } from '../declarations/types-98.js';
 export interface MerchantSignupsResource {
     /**
  * Cancels a `pending` signup and voids its code, so a code email still queued is never sent. A

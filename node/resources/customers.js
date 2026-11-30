@@ -5,9 +5,9 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/customers.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
+import r0 from '../descriptors/resources/customers.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
+import settings from '../descriptors/settings.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
 
 const _sdkDescriptors = new DescriptorSource(settings, {["cancelCustomerEmailChangeRequest"]:r0,["createCustomer"]:r0,["createCustomerAccessLink"]:r0,["createCustomerAddress"]:r0,["createCustomerEmailChangeRequest"]:r0,["createCustomerTaxExemption"]:r0,["deleteCustomerAddress"]:r0,["deleteCustomerTaxExemption"]:r0,["getCustomer"]:r0,["getCustomerAddress"]:r0,["getCustomerEmailChangeRequest"]:r0,["getCustomerEmailPreferences"]:r0,["getCustomerTaxExemption"]:r0,["linkCustomerGuestPurchases"]:r0,["listCustomerAddresses"]:r0,["listCustomerEmailChangeRequests"]:r0,["listCustomers"]:r0,["listCustomerTaxExemptions"]:r0,["revokeCustomerSessions"]:r0,["updateCustomer"]:r0,["updateCustomerAddress"]:r0,["updateCustomerTaxExemption"]:r0});
 export class Client {
@@ -228,6 +228,7 @@ this.customers = Object.freeze({
   "X-Request-Id"
 ]), options),
       list: async (params, options) => this.#runtime.request("listCustomers", _sdkRequestInput([], [], [
+  "origin",
   "status",
   "page_size",
   "page_token",
@@ -254,6 +255,7 @@ this.customers = Object.freeze({
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listCustomers", result, path))),
       listPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listCustomers", _sdkRequestInput([], [], [
+  "origin",
   "status",
   "page_size",
   "page_token",
@@ -280,6 +282,7 @@ this.customers = Object.freeze({
   "X-Request-Id"
 ]), options), [], (result, path) => this.#runtime.decodePayload("listCustomers", result, path)),
       listItems: (params, options) => this.#runtime.items("listCustomers", _sdkRequestInput([], [], [
+  "origin",
   "status",
   "page_size",
   "page_token",
@@ -389,6 +392,9 @@ export { makeCustomerTaxExemptionCoverageRequest } from '../models/CustomerTaxEx
 export { makeCustomerTaxExemptionCoverageStatesRequest } from '../models/CustomerTaxExemptionCoverageStatesRequest.js';
 export { makeDocumentTaxIDRequest } from '../models/DocumentTaxIDRequest.js';
 export { makeLinkCustomerGuestPurchasesRequest } from '../models/LinkCustomerGuestPurchasesRequest.js';
+export { makeMarketingConsentGrantRequest } from '../models/MarketingConsentGrantRequest.js';
+export { makeMarketingConsentRequest } from '../models/MarketingConsentRequest.js';
+export { makeMarketingConsentWithdrawalRequest } from '../models/MarketingConsentWithdrawalRequest.js';
 export { makeMetadataPatchRequest } from '../models/MetadataPatchRequest.js';
 export { makeMetadataRequest } from '../models/MetadataRequest.js';
 export { makeMoneyValue } from '../models/MoneyValue.js';

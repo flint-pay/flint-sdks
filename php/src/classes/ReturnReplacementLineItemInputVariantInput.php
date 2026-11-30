@@ -8,13 +8,13 @@ namespace Flint;
  * @property-read string $name
  * @property-read int $quantity
  * @property-read string $sku
- * @property-read ReturnReplacementTaxRequestInput|array<array-key, mixed>|\stdClass $tax
+ * @property-read array{'calculation': array{'components': list<array{'calculation_type'?: string, 'flat_money'?: array{'amount': string, 'currency': string}|object, 'jurisdiction': array{'code': string, 'country': string, 'level': string, 'name': string, 'state'?: string}|object, 'percent': int|float, 'tax_type': string, 'taxability_reason'?: string}|object>, 'price_mode': string}|object, 'taxable'?: bool}|object $tax
  * @property-read string $type
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $unit_price_money
  * @property-read string $variant_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnReplacementLineItemInputVariantInput extends Model {
-    /** @param array{'bundle_id'?: string, 'description'?: string, 'fulfillment'?: LineItemFulfillmentRequestModelInput|array<array-key, mixed>|\stdClass, 'name'?: string, 'quantity': int, 'sku'?: string, 'tax'?: ReturnReplacementTaxRequestInput|array<array-key, mixed>|\stdClass, 'type': string, 'unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'variant_id': string}|object $values */
+    /** @param array{'bundle_id'?: string, 'description'?: string, 'fulfillment'?: LineItemFulfillmentRequestModelInput|array<array-key, mixed>|\stdClass, 'name'?: string, 'quantity': int, 'sku'?: string, 'tax'?: array{'calculation': array{'components': list<array{'calculation_type'?: string, 'flat_money'?: array{'amount': string, 'currency': string}|object, 'jurisdiction': array{'code': string, 'country': string, 'level': string, 'name': string, 'state'?: string}|object, 'percent': int|float, 'tax_type': string, 'taxability_reason'?: string}|object>, 'price_mode': string}|object, 'taxable'?: bool}|object, 'type': string, 'unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'variant_id': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnReplacementLineItemInputVariantInput')); }
     /** ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
      * @return string
@@ -52,11 +52,11 @@ final class ReturnReplacementLineItemInputVariantInput extends Model {
      */
     public function getSku(): string { return $this->get('sku'); }
     public function hasSku(): bool { return $this->has('sku'); }
-    /** Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse an unambiguous original calculation for matching returned merchandise at the original destination. Automatic and callback orders calculate their own tax. External tax for replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     * @return ReturnReplacementTaxRequestInput|array<array-key, mixed>|\stdClass
+    /** Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse an unambiguous original calculation for matching returned merchandise at the original destination. Automatic and callback orders calculate their own tax. External tax for replacement merchandise. Allowed only on merchant requests for external-tax orders. External tax calculation for this catalog replacement. Its taxability comes from the catalog. calculation (Required): {@see OrderDraftLineItemTaxCalculationRequestModelInput}. External percentage tax components and price mode for this replacement line. A tax calculation you supply for a draft order line item, made of tax components and a price mode. calculation.components (Required): Array of {@see OrderDraftTaxComponentRequestModelInput}. The tax for this line item or charge, one component per jurisdiction and tax type. Each is a `percentage` tax. minItems: 1. calculation.components[] (Value): {@see OrderDraftTaxComponentRequestModelInput}. One tax component of a draft line item calculation, with its jurisdiction, tax type, and percentage or flat amount. calculation.price_mode (Required): string. Whether the price this tax applies to already includes the tax. Value enum: "additive", "inclusive". taxable (Optional): boolean. Whether custom replacement merchandise is taxable. Defaults to true for custom merchandise with this calculation. Omit for catalog merchandise, which uses the catalog's taxability.
+     * @return array{'calculation': array{'components': list<array{'calculation_type'?: string, 'flat_money'?: array{'amount': string, 'currency': string}|object, 'jurisdiction': array{'code': string, 'country': string, 'level': string, 'name': string, 'state'?: string}|object, 'percent': int|float, 'tax_type': string, 'taxability_reason'?: string}|object>, 'price_mode': string}|object, 'taxable'?: bool}|object
      * @throws SdkError When tax is omitted; use hasTax() or valueOrDefault().
      */
-    public function getTax(): mixed { return $this->get('tax'); }
+    public function getTax(): array|object { return $this->get('tax'); }
     public function hasTax(): bool { return $this->has('tax'); }
     /** The source of the replacement merchandise: variant, bundle, or custom. Value enum: "variant".
      * @return string

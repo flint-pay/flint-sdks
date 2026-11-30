@@ -29,7 +29,7 @@ final class CustomFieldAnswerPreviousAttributesInput extends Model {
      */
     public function getLabel(): mixed { return $this->get('label'); }
     public function hasLabel(): bool { return $this->has('label'); }
-    /** ID of the payment link custom field the buyer answered. The link may have changed or removed the field since. anyOf[1] (Value): string. ID of the payment link custom field the buyer answered. The link may have changed or removed the field since. pattern: ^plcf_[0-9A-HJKMNP-TV-Z]{26}$. Example: "plcf_01KEZF7C00JBQMP98WBXZA3RHS". anyOf[2] (Value): null.
+    /** Present for payment link answers. Identifies the payment link field the buyer answered, even if the link has since changed. anyOf[1] (Value): string. Present for payment link answers. Identifies the payment link field the buyer answered, even if the link has since changed. pattern: ^plcf_[0-9A-HJKMNP-TV-Z]{26}$. Example: "plcf_01KEZF7C00JBQMP98WBXZA3RHS". anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When payment_link_custom_field_id is omitted; use hasPaymentLinkCustomFieldId() or valueOrDefault().
      */

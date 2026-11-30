@@ -54,6 +54,7 @@ Response model.
 | `requested_quantity` | Optional | integer or null | Units the request asked to return. Whole-number quantity; fractional quantities are not supported. `requested_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_quantity). |
 | `requested_resolution_type` | Optional | string or null | Outcome requested for this line when it was created. Absent when none was requested. Values: `"refund"`, `"exchange"`, `"replacement"`, `"no_monetary_action"`, `"store_credit"`. `requested_resolution_type`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_resolution_type). |
 | `requested_variant` | Optional | string or null | ID of the variant requested for this exchange. The merchant chooses the replacement and confirms its price during resolution. `requested_variant`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_variant). |
+| `requested_variant_name` | Optional | string or null | Catalog name of the variant requested for this exchange, when available on a return detail read. `requested_variant_name`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_variant_name). |
 | `resolution_status` | Optional | string or null | Whether the value for this line's approved quantity has been delivered. Values: `"not_selected"`, `"pending"`, `"requires_action"`, `"completed"`, `"failed"`. `resolution_status`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesresolution_status). |
 | `resolved_quantity` | Optional | integer or null | Units whose resolution has finished. Whole-number quantity; fractional quantities are not supported. `resolved_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesresolved_quantity). |
 | `return_id` | Optional | string or null | ID of the Return this line belongs to. `return_id`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesreturn_id). |
@@ -1043,6 +1044,20 @@ anyOf variant 1: ID of the variant requested for this exchange. The merchant cho
 anyOf variant 2.
 
 - Value shape: null. ID of the variant requested for this exchange. The merchant chooses the replacement and confirms its price during resolution. 
+
+### ReturnLineItemPreviousAttributes.requested_variant_name
+
+### ReturnLineItemPreviousAttributes.requested_variant_name variant 1
+
+anyOf variant 1: Catalog name of the variant requested for this exchange, when available on a return detail read..
+
+- Value shape: string. Catalog name of the variant requested for this exchange, when available on a return detail read. 
+
+### ReturnLineItemPreviousAttributes.requested_variant_name variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Catalog name of the variant requested for this exchange, when available on a return detail read. 
 
 ### ReturnLineItemPreviousAttributes.resolution_status
 

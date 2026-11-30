@@ -8,7 +8,7 @@ namespace Flint;
 final class PaymentMethodConsentInput extends Model {
     /** @param array{'accepted_at': string|\DateTimeInterface, 'text': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentMethodConsentInput')); }
-    /** When the buyer accepted the wording, recorded when the payment attempt or card setup started. Format: date-time. Example: "2026-08-02T16:00:00Z".
+    /** When the buyer accepted the wording, recorded when the payment attempt began or the buyer submitted the card setup. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When accepted_at is omitted; use hasAcceptedAt() or valueOrDefault().
      */

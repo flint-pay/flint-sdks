@@ -1,5 +1,5 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     Product,
     ProductListResponse,
@@ -22,9 +22,9 @@ import type {
     ProductsListVariantsParams,
     ProductsUpdateParams,
     ProductsUpdateVariantParams
-} from '../declarations/types-57.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-59.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -65,92 +65,89 @@ export type {
     ProductVariantSelectedOptionRequestInput,
     ProductVariantMatch,
     ProductPriceRange,
-    ProductVariantInventoryAvailability,
     ProductOptionValue,
     ProductVariantSelectedOptionRequest
-} from '../declarations/types-57.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-59.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreateProductRequestInput,
     CreateProductOptionRequestInput,
     CreateProductOptionValueRequestInput,
     CreateProductRequestSimpleInput,
     CreateProductRequestOptionedInput
-} from '../declarations/types-12.js';
-export type { MoneyValueInput, ModifierSet, ModifierSetGroup, MoneyValue, NextAction } from '../declarations/types-44.js';
-export type { GiftCardProductConfigurationRequestInput, GiftCardProductConfiguration } from '../declarations/types-30.js';
+} from '../declarations/types-13.js';
+export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { GiftCardProductConfigurationRequestInput, GiftCardProductConfiguration } from '../declarations/types-31.js';
 export type {
     GiftCardCustomAmountBoundsRequestInput,
     GeneratedLicenseKeyConfigurationRequestInput,
     GiftCardCustomAmountBounds,
     GeneratedLicenseKeyConfiguration
-} from '../declarations/types-28.js';
-export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment } from '../declarations/types-31.js';
-export type { InventoryItemCreateRequestInput } from '../declarations/types-32.js';
+} from '../declarations/types-29.js';
+export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment } from '../declarations/types-32.js';
+export type { InventoryItemCreateRequestInput, InventoryAvailability } from '../declarations/types-33.js';
 export type {
     MetadataRequestInput,
     MetadataMap,
+    ModifierSet,
+    ModifierSetGroup,
     ModifierGroup,
     Modifier,
     ModifierOverride,
     MetadataPatchRequestInput,
     MetadataPatchRequest
-} from '../declarations/types-43.js';
-export type { LicenseKeyConfigurationRequestInput, LicenseKeyConfiguration } from '../declarations/types-39.js';
-export type { PoolLicenseKeyConfigurationRequestInput, PoolLicenseKeyConfiguration } from '../declarations/types-56.js';
-export type { QuantityPriceBreakRequestInput, ReadinessMerchantAccountSession, QuantityPriceBreak } from '../declarations/types-60.js';
-export type { DimensionsRequestInput, Dimensions } from '../declarations/types-25.js';
+} from '../declarations/types-45.js';
+export type { LicenseKeyConfigurationRequestInput, LicenseKeyConfiguration } from '../declarations/types-40.js';
+export type { PoolLicenseKeyConfigurationRequestInput, PoolLicenseKeyConfiguration } from '../declarations/types-58.js';
+export type { QuantityPriceBreakRequestInput, ReadinessMerchantAccountSession, QuantityPriceBreak } from '../declarations/types-62.js';
+export type { DimensionsRequestInput, Dimensions } from '../declarations/types-26.js';
 export type { AuthMode, BundlesGetParams } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { CategoryReference } from '../declarations/types-5.js';
-export type { TextModifierConfig } from '../declarations/types-75.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { InventoryRoutingSource } from '../declarations/types-33.js';
-export type { SelectedProductOption } from '../declarations/types-68.js';
+export type { TextModifierConfig } from '../declarations/types-77.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { InventoryRoutingSource } from '../declarations/types-35.js';
+export type { SelectedProductOption } from '../declarations/types-70.js';
 export type {
     UpdateProductRequestInput,
     UpdateProductOptionRequestInput,
     UpdateProductOptionValueRequestInput,
     UpdateProductVariantRequestInput
-} from '../declarations/types-78.js';
-export type { DisputesAcceptParams } from '../declarations/types-26.js';
+} from '../declarations/types-80.js';
+export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export {
     makeCreateProductOptionRequest,
     makeCreateProductOptionValueRequest,
     makeCreateProductRequest,
     makeCreateProductRequestOptioned,
     makeCreateProductRequestSimple
-} from '../declarations/types-85.js';
-export { makeDimensionsRequest, makeGeneratedLicenseKeyConfigurationRequest } from '../declarations/types-87.js';
+} from '../declarations/types-87.js';
 export {
+    makeDimensionsRequest,
+    makeGeneratedLicenseKeyConfigurationRequest,
     makeGiftCardCustomAmountBoundsRequest,
     makeGiftCardProductConfigurationRequest,
     makeImageInputFile,
     makeImageInputSourceURL,
-    makeImageRequest,
-    makeInventoryItemCreateRequest
-} from '../declarations/types-88.js';
-export {
-    makeLicenseKeyConfigurationRequest,
-    makeMetadataPatchRequest,
-    makeMetadataRequest,
-    makeMoneyValue
-} from '../declarations/types-89.js';
+    makeImageRequest
+} from '../declarations/types-90.js';
+export { makeInventoryItemCreateRequest, makeLicenseKeyConfigurationRequest } from '../declarations/types-91.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
 export {
     makePoolLicenseKeyConfigurationRequest,
     makeProductVariantRequest,
-    makeProductVariantSelectedOptionRequest
-} from '../declarations/types-91.js';
-export { makeQuantityPriceBreakRequest } from '../declarations/types-92.js';
+    makeProductVariantSelectedOptionRequest,
+    makeQuantityPriceBreakRequest
+} from '../declarations/types-94.js';
 export {
     makeUpdateProductOptionRequest,
     makeUpdateProductOptionValueRequest,
     makeUpdateProductRequest,
     makeUpdateProductVariantRequest
-} from '../declarations/types-95.js';
-export { makeWeightRequest } from '../declarations/types-96.js';
+} from '../declarations/types-98.js';
+export { makeWeightRequest } from '../declarations/types-99.js';
 export interface ProductsResource {
     /**
  * Creates a product, the catalog item buyers purchase through orders, checkout, payment links, and

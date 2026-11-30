@@ -6,9 +6,10 @@ namespace Flint;
  * @property-read list<ResolveShopLineItemRequestInput|array<array-key, mixed>|\stdClass> $line_items
  * @property-read PaymentLinkResolvePrefillRequestInput|array<array-key, mixed>|\stdClass $prefill
  * @property-read string $resolution_context
+ * @property-read bool $include_checkout
  * Presence-aware input; omitted fields throw when accessed. */
 final class ShopsResolveParams extends Model {
-    /** @param array{'client_reference'?: string, 'line_items': list<ResolveShopLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'prefill'?: PaymentLinkResolvePrefillRequestInput|array<array-key, mixed>|\stdClass, 'resolution_context': string}|object $values */
+    /** @param array{'client_reference'?: string, 'line_items': list<ResolveShopLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'prefill'?: PaymentLinkResolvePrefillRequestInput|array<array-key, mixed>|\stdClass, 'resolution_context': string, 'include_checkout'?: bool}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ShopsResolveParams')); }
     /** Buyer or cart reference copied to the order and checkout session. minLength: 1. maxLength: 255.
      * @return string
@@ -34,4 +35,10 @@ final class ShopsResolveParams extends Model {
      */
     public function getResolutionContext(): string { return $this->get('resolution_context'); }
     public function hasResolutionContext(): bool { return $this->has('resolution_context'); }
+    /** Include the buyer checkout read fields and `checkout_order` when a new hosted session is created. The fields match a read with the issued checkout credential. Replays return the launch fields.
+     * @return bool
+     * @throws SdkError When include_checkout is omitted; use hasIncludeCheckout() or valueOrDefault().
+     */
+    public function getIncludeCheckout(): bool { return $this->get('include_checkout'); }
+    public function hasIncludeCheckout(): bool { return $this->has('include_checkout'); }
 }

@@ -8,7 +8,7 @@ namespace Flint;
 final class PaymentMethodConsent extends Model {
     /** @param array{'accepted_at': string, 'text': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentMethodConsent')); }
-    /** When the buyer accepted the wording, recorded when the payment attempt or card setup started. Format: date-time.
+    /** When the buyer accepted the wording, recorded when the payment attempt began or the buyer submitted the card setup. Format: date-time.
      * @return string
      */
     public function getAcceptedAt(): string { return $this->get('accepted_at'); }

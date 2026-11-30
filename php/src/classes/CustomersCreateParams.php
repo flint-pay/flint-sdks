@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read list<CreateCustomerAddressRequestInput|array<array-key, mixed>|\stdClass> $addresses
+ * @property-read string|\DateTimeInterface|null $customer_since_at
  * @property-read string $default_invoice_payment_term_id
  * @property-read string $email
  * @property-read string $external_reference_id
@@ -19,7 +20,7 @@ namespace Flint;
  * @property-read string $test_clock_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class CustomersCreateParams extends Model {
-    /** @param array{'addresses'?: list<CreateCustomerAddressRequestInput|array<array-key, mixed>|\stdClass>, 'default_invoice_payment_term_id'?: string, 'email'?: string, 'external_reference_id'?: string, 'internal_note'?: string, 'is_merchant_verified'?: bool, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'name'?: string, 'on_email_conflict'?: string, 'phone'?: string, 'price_list_id'?: string|null, 'segment'?: string, 'tax_exempt'?: bool, 'tax_identity'?: TaxIdentityPatchInput|array<array-key, mixed>|\stdClass, 'test_clock_id'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'addresses'?: list<CreateCustomerAddressRequestInput|array<array-key, mixed>|\stdClass>, 'customer_since_at'?: string|\DateTimeInterface|null, 'default_invoice_payment_term_id'?: string, 'email'?: string, 'external_reference_id'?: string, 'internal_note'?: string, 'is_merchant_verified'?: bool, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'name'?: string, 'on_email_conflict'?: string, 'phone'?: string, 'price_list_id'?: string|null, 'segment'?: string, 'tax_exempt'?: bool, 'tax_identity'?: TaxIdentityPatchInput|array<array-key, mixed>|\stdClass, 'test_clock_id'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CustomersCreateParams')); }
     /** Initial saved addresses, created atomically with the customer. Each entry uses the address-book create shape. At most one entry may be the billing default and one the shipping default. Defaults populate billing_address and shipping_address. Omit or send [] for none. When on_email_conflict is return_existing, an existing customer and its addresses stay unchanged. [] (Value): {@see CreateCustomerAddressRequestInput}. The request body for: Create a customer address; Create an address for the current buyer.
      * @return list<CreateCustomerAddressRequestInput|array<array-key, mixed>|\stdClass>
@@ -27,6 +28,12 @@ final class CustomersCreateParams extends Model {
      */
     public function getAddresses(): array { return $this->get('addresses'); }
     public function hasAddresses(): bool { return $this->has('addresses'); }
+    /** When this person became your customer. Send an RFC 3339 timestamp at or before the current time. Flint stores the instant in UTC at second precision. Omit or send null to leave it unset. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * @return string|\DateTimeInterface|null
+     * @throws SdkError When customer_since_at is omitted; use hasCustomerSinceAt() or valueOrDefault().
+     */
+    public function getCustomerSinceAt(): string|\DateTimeInterface|null { return $this->get('customer_since_at'); }
+    public function hasCustomerSinceAt(): bool { return $this->has('customer_since_at'); }
     /** ID of the invoice payment term that applies to this customer's invoices created with `payment_due.type` set to `customer_default`. minLength: 1. Example: "ipt_01KEZF7C0064N1V301BBMQ37R4".
      * @return string
      * @throws SdkError When default_invoice_payment_term_id is omitted; use hasDefaultInvoicePaymentTermId() or valueOrDefault().

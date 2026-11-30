@@ -31,6 +31,10 @@ Field definitions: [OrderResponse.data.line_items[].bundle_components[]](../mode
 
 Field definitions: [BundleResponse.data.images[]](../models/BundleResponse.md#bundleresponsedataimages).
 
+### BundleListResponse.data[].inventory_availability
+
+Field definitions: [BundleResponse.data.inventory_availability](../models/BundleResponse.md#bundleresponsedatainventory_availability).
+
 ### BundleListResponse.data[].metadata
 
 Field definitions: [BundleResponse.data.metadata](../models/BundleResponse.md#bundleresponsedatametadata).

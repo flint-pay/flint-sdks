@@ -27,6 +27,10 @@ Declared alternatives: [CustomerResponse.data.billing_address](../models/Custome
 
 Declared alternatives: [CustomerResponse.data.default_payment_method](../models/CustomerResponse.md#customerresponsedatadefault_payment_method).
 
+### CustomerListResponse.data[].marketing_consent
+
+Field definitions: [CustomerResponse.data.marketing_consent](../models/CustomerResponse.md#customerresponsedatamarketing_consent).
+
 ### CustomerListResponse.data[].metadata
 
 Field definitions: [OrderResponse.data.charges[].metadata](../models/OrderResponse.md#orderresponsedatachargesmetadata).

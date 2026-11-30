@@ -1,1 +1,1 @@
-{"shared":"PublicShopResult","dependencies":["CheckoutLegalConfig","CheckoutMerchantSupport","CheckoutTheme","Image","MoneyValue","ProductPriceRange","PublicShop","PublicShopCategory","PublicShopListingSummary","PublicShopResult","SharedCodec138"]}
+{"shared":"PublicShopResult","dependencies":["CatalogSalePrice","CheckoutLegalConfig","CheckoutMerchantSupport","CheckoutTheme","Image","InventoryAvailability","MoneyValue","ProductPriceRange","PublicShop","PublicShopCategory","PublicShopListingSummary","PublicShopResult","SharedCodec140","SharedCodec1497","SharedCodec1498"]}

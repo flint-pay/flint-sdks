@@ -1,22 +1,22 @@
-import type { APIKeyAuthContext } from './types-0.js';
-import type { CLILoginAuthContext, BuyerSkipCapability, BuyerSkipCapabilityInput, BuyerSetupCollection } from './types-4.js';
-import type { OnboardingSessionAuthContext } from './types-45.js';
-import type { PartnerAppAuthContext } from './types-49.js';
-import type { WorkloadIdentityAuthContext } from './types-81.js';
+import type { AssessInvoiceLateFeeRequest, APIKeyAuthContext } from './types-0.js';
+import type { CLILoginAuthContext, BuyerSkipCapability, BuyerSkipCapabilityInput } from './types-4.js';
+import type { OnboardingSessionAuthContext, MoneyValue, MoneyMovementListMeta, MoneyValuePreviousAttributes } from './types-46.js';
+import type { PartnerAppAuthContext } from './types-51.js';
+import type { WorkloadIdentityAuthContext } from './types-83.js';
 import type { InputValue } from '../runtime.js';
-import type { DisputesAcceptParams, ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-26.js';
-import type { ResponseMeta } from './types-63.js';
+import type { DisputesAcceptParams, ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-27.js';
+import type { ResponseMeta, ReturnActor } from './types-65.js';
 import type { Credentials } from './types-15.js';
-import type { MoneyValue, MoneyMovementListMeta, MoneyValuePreviousAttributes, ModifierSet } from './types-44.js';
-import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-62.js';
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-43.js';
-import type { PartnerWebhookEnvelope } from './types-50.js';
+import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-64.js';
+import type { MerchantWebhookEnvelope, MetadataMap, ModifierSet } from './types-45.js';
+import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { CategoryReference, CategoryReferencePreviousAttributes } from './types-5.js';
-import type { ImageAttachment, ImageAttachmentPreviousAttributes, Image } from './types-31.js';
-import type { WebhookBundle } from './types-79.js';
-import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-68.js';
+import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-32.js';
+import type { InventoryAvailability } from './types-33.js';
+import type { WebhookBundle } from './types-81.js';
+import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-70.js';
 import type { CreateBundleRequestInput } from './types-8.js';
-import type { UpdateBundleRequestInput } from './types-76.js';
+import type { UpdateBundleRequestInput } from './types-78.js';
 import type {
     BuyerPauseActionOptions,
     BuyerPayBalanceActionOptions,
@@ -24,33 +24,64 @@ import type {
     BuyerPauseCapability,
     BuyerRetentionOffer,
     BuyerPauseCapabilityInput,
-    BuyerRetentionOfferRequestInput,
-    BuyerOrderPaymentAttempt,
-    BuyerPaymentCollection,
-    BuyerRefund
+    BuyerRetentionOfferRequestInput
 } from './types-3.js';
 import type { BuyerErrorRemediation } from './types-2.js';
-import type {
-    CheckoutBuyerContact,
-    CheckoutBuyerFields,
-    CheckoutCustomTextConfig,
-    CheckoutCustomerPrefill,
-    CheckoutDerivedDeliveryResource,
-    CheckoutGiftCardChallenge,
-    CheckoutMerchantSupport,
-    CheckoutPaymentConfig,
-    CheckoutPaymentMethodSave,
-    CheckoutPrefill,
-    CheckoutPromotionConfig,
-    CheckoutRedirects
-} from './types-6.js';
-import type { CheckoutSessionTax, CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-7.js';
-import type { LegalSettings } from './types-39.js';
+/** The request body for: Assess an invoice late fee. */
+export type AssessInvoiceLateFeeRequestInput = AssessInvoiceLateFeeRequest;
 /** The request body for: Assign unconfigured catalog entries. */
 export type AssignToUnconfiguredDeliveryProfileRequestInput = {
     /** Current version of the delivery profile. Format: uint64. minimum: 1. */
     "expected_version"?: number;
 };
+/** Non-secret metadata for the calling credential, selected by auth_type. */
+export type AssistantConnectionAuthContext = ({
+    /**
+     * Access level; scoped tokens always have restricted access. Value enum: "full", "read_only",
+     * "restricted".
+     */
+    "access": "full" | "read_only" | "restricted" | (string & {});
+    /** Credential type that selects this object's fields. Value enum: "assistant_connection". */
+    "auth_type": "assistant_connection" | (string & {});
+    /**
+     * Registered OAuth client ID for the assistant. Example:
+     * "https://claude.ai/oauth/mcp-oauth-client-metadata".
+     */
+    "client_id": string;
+    /** Flint’s display name for the assistant. */
+    "client_name": string;
+    /** Merchant the credential acts for. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /** Whether the credential acts in test or live mode. Value enum: "test", "live". */
+    "mode": "test" | "live" | (string & {});
+    /**
+     * ID of the authorization grant backing the CLI login or assistant connection. Example:
+     * "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31".
+     */
+    "oauth_grant_id": string;
+    /**
+     * Stable ID of the CLI session or assistant connection. It matches oauth_session_id in the
+     * token response. Example:
+     * "session_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".
+     */
+    "oauth_session_id": string;
+    /**
+     * Sandbox the credential is bound to, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "sandbox_id"?: string;
+    /**
+     * Current granted API scopes, resolved at request time for full and read_only keys. []
+     * (Value): string.
+     */
+    "scopes": Array<string>;
+    /** User the session acts for. Example: "usr_01KEZF7C00YC8757ZYP9727JM0". */
+    "user_id": string;
+})
+    & ({
+    /** Value enum: "restricted". */
+    "access"?: unknown;
+});
 /** Non-secret metadata for the calling credential, selected by auth_type. */
 export type AuthContext = ({
     /**
@@ -62,11 +93,24 @@ export type AuthContext = ({
     "api_key_id"?: string;
     /**
      * Credential type that selects this object's fields. Value enum: "api_key", "cli_login",
-     * "workload_identity", "partner_app", "onboarding_session".
+     * "workload_identity", "partner_app", "onboarding_session", "assistant_connection".
      */
-    "auth_type": "api_key" | "cli_login" | "workload_identity" | "partner_app" | "onboarding_session" | (string & {});
+    "auth_type": "api_key"
+        | "cli_login"
+        | "workload_identity"
+        | "partner_app"
+        | "onboarding_session"
+        | "assistant_connection"
+        | (string & {});
     /** Whether the onboarding user's role permits managing API keys. */
     "can_manage_api_keys"?: boolean;
+    /**
+     * Registered OAuth client ID for the assistant. Example:
+     * "https://claude.ai/oauth/mcp-oauth-client-metadata".
+     */
+    "client_id"?: string;
+    /** Flint’s display name for the assistant. */
+    "client_name"?: string;
     /**
      * ID of the selected CLI context. Example:
      * "ctx_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb".
@@ -91,10 +135,14 @@ export type AuthContext = ({
     "mode": "test" | "live" | (string & {});
     /** Name of the key, CLI context, or workload identity. */
     "name"?: string;
-    /** ID of the CLI login grant. Example: "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31". */
+    /**
+     * ID of the authorization grant backing the CLI login or assistant connection. Example:
+     * "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31".
+     */
     "oauth_grant_id"?: string;
     /**
-     * ID of the CLI session. Example:
+     * Stable ID of the CLI session or assistant connection. It matches oauth_session_id in the
+     * token response. Example:
      * "session_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".
      */
     "oauth_session_id"?: string;
@@ -126,6 +174,7 @@ export type AuthContext = ({
     "workload_identity_id"?: string;
 })
     & ((Exclude<APIKeyAuthContext & object, readonly unknown[]>)
+    | (Exclude<AssistantConnectionAuthContext & object, readonly unknown[]>)
     | (Exclude<CLILoginAuthContext & object, readonly unknown[]>)
     | (Exclude<WorkloadIdentityAuthContext & object, readonly unknown[]>)
     | (Exclude<PartnerAppAuthContext & object, readonly unknown[]>)
@@ -290,29 +339,31 @@ export type BalanceTransaction = {
      */
     "description"?: string;
     /**
-     * Fee sources on a payment charged a platform fee. Amounts are zero or positive and sum to the
-     * magnitude of fee_money. These are the original charges; later refunds do not reduce them.
-     * Absent on movements without a platform fee or without a payment Flint accepted. [] (Value):
-     * {@link BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with
-     * its original charged amount and the platform fee and partner app identifiers when
-     * applicable.
+     * Fee sources on a payment charged a platform fee or a processor fee billed directly to the
+     * connected account. Amounts are zero or positive and sum to the magnitude of fee_money. These
+     * are the original charges; later refunds do not reduce them. Absent on other movements. []
+     * (Value): {@link BalanceTransactionFeeDetail}. One fee source on a payment's balance
+     * transaction, with its original charged amount and the platform fee and partner app
+     * identifiers when applicable.
      */
     "fee_details"?: Array<BalanceTransactionFeeDetail>;
     /**
      * Fee deducted from this balance movement. On payments, this is processing_fee_money plus
      * every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app charged a
-     * platform fee; the payment intent carries the breakdown. On disputes and dispute reversals,
-     * this includes the processor's dispute fee charged to your balance or actually returned to
-     * it. Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500
-     * has a net amount of -5700. A won dispute does not by itself return the fee. Signed monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
+     * platform fee; the payment intent carries Flint's breakdown. When your processor bills the
+     * connected account directly, this also includes the processor's processing fee. On disputes
+     * and dispute reversals, this includes the processor's dispute fee charged to your balance or
+     * actually returned to it. Charges are positive; returned fees are negative. A dispute of
+     * -4200 with a fee of 1500 has a net amount of -5700. A won dispute does not by itself return
+     * the fee. Signed monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
      */
     "fee_money": MoneyValue;
     /** Merchant whose balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
     "merchant_id": string;
     /**
-     * Signed net effect on your Flint balance: amount_money minus fee_money in the same currency.
-     * Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * Signed net amount of the movement: amount_money minus fee_money in the same currency. Signed
+     * monetary amount represented as integer minor units plus an ISO 4217 currency code.
      */
     "net_money": MoneyValue;
     /** When the balance movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z". */
@@ -537,41 +588,43 @@ export type BalanceTransactionCreatedInstalledMerchantsEvent = (Exclude<PartnerW
      * Example: "USD". object.description (Optional): string. Short text describing the movement,
      * from Flint or your processor. Use it for display, not for matching. object.fee_details
      * (Optional): Array of {@link BalanceTransactionFeeDetail}. Fee sources on a payment charged a
-     * platform fee. Amounts are zero or positive and sum to the magnitude of fee_money. These are
-     * the original charges; later refunds do not reduce them. Absent on movements without a
-     * platform fee or without a payment Flint accepted. object.fee_details[] (Value): {@link
+     * platform fee or a processor fee billed directly to the connected account. Amounts are zero
+     * or positive and sum to the magnitude of fee_money. These are the original charges; later
+     * refunds do not reduce them. Absent on other movements. object.fee_details[] (Value): {@link
      * BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its
      * original charged amount and the platform fee and partner app identifiers when applicable.
      * object.fee_money (Required): {@link MoneyValue}. Fee deducted from this balance movement. On
      * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
-     * carries the breakdown. On disputes and dispute reversals, this includes the processor's
-     * dispute fee charged to your balance or actually returned to it. Charges are positive;
-     * returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700.
-     * A won dispute does not by itself return the fee. Signed monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. object.merchant_id (Required): string.
-     * Merchant whose balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * object.net_money (Required): {@link MoneyValue}. Signed net effect on your Flint balance:
-     * amount_money minus fee_money in the same currency. Signed monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. object.occurred_at (Required): string.
-     * When the balance movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.order (Optional): {@link ExpandedOrderSummary} or null. The order, inlined when you
-     * request expand=order. null when expanded and the transaction has no order_id. Present only
-     * when `expand` includes `order`; `null` when expanded and there is no related order.
-     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
-     * including status, payment and refund status, and pricing and settlement amounts, returned
-     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Optional):
-     * string. The Flint order this movement relates to, such as the order a payment was for.
-     * Absent when the movement isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * object.payout_id (Optional): string. The payout that carried this balance transaction to
-     * your bank. Set once, when that payout's contents are prepared, and never changed afterward,
-     * including if the payout later fails or is reversed. Absent until then, and on transactions
-     * no payout carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
-     * object.related_balance_transaction_ids (Required): Array of string. Earlier balance
-     * transactions this one is linked to, including the exact payment principal a refund returns,
-     * the payout transaction that a payout_failure, payout_cancellation, or payout_reversal
-     * returns, or the collection a merchant_billing_collection_reversal reverses. Empty when there
-     * are none. object.related_balance_transaction_ids[] (Value): string. Example:
+     * carries Flint's breakdown. When your processor bills the connected account directly, this
+     * also includes the processor's processing fee. On disputes and dispute reversals, this
+     * includes the processor's dispute fee charged to your balance or actually returned to it.
+     * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has
+     * a net amount of -5700. A won dispute does not by itself return the fee. Signed monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. object.merchant_id
+     * (Required): string. Merchant whose balance this transaction moved. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.net_money (Required): {@link MoneyValue}. Signed
+     * net amount of the movement: amount_money minus fee_money in the same currency. Signed
+     * monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.occurred_at (Required): string. When the balance movement happened. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.order (Optional): {@link
+     * ExpandedOrderSummary} or null. The order, inlined when you request expand=order. null when
+     * expanded and the transaction has no order_id. Present only when `expand` includes `order`;
+     * `null` when expanded and there is no related order. object.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummary}. An order's summary fields, including status, payment and refund
+     * status, and pricing and settlement amounts, returned when the order is expanded.
+     * object.order.anyOf[2] (Value): null. object.order_id (Optional): string. The Flint order
+     * this movement relates to, such as the order a payment was for. Absent when the movement
+     * isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.payout_id
+     * (Optional): string. The payout that carried this balance transaction to your bank. Set once,
+     * when that payout's contents are prepared, and never changed afterward, including if the
+     * payout later fails or is reversed. Absent until then, and on transactions no payout carries.
+     * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.related_balance_transaction_ids (Required):
+     * Array of string. Earlier balance transactions this one is linked to, including the exact
+     * payment principal a refund returns, the payout transaction that a payout_failure,
+     * payout_cancellation, or payout_reversal returns, or the collection a
+     * merchant_billing_collection_reversal reverses. Empty when there are none.
+     * object.related_balance_transaction_ids[] (Value): string. Example:
      * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". object.related_resource (Optional): {@link
      * ResourceReference}. The Flint resource behind this movement: a payment_intent,
      * payment_split, refund, dispute, payout, payout_destination, merchant_billing_invoice, or
@@ -604,22 +657,24 @@ export type BalanceTransactionCreatedInstalledMerchantsEvent = (Exclude<PartnerW
          * ^[A-Z]{3}$. Example: "USD". description (Optional): string. Short text describing the
          * movement, from Flint or your processor. Use it for display, not for matching.
          * fee_details (Optional): Array of {@link BalanceTransactionFeeDetail}. Fee sources on a
-         * payment charged a platform fee. Amounts are zero or positive and sum to the magnitude of
-         * fee_money. These are the original charges; later refunds do not reduce them. Absent on
-         * movements without a platform fee or without a payment Flint accepted. fee_details[]
-         * (Value): {@link BalanceTransactionFeeDetail}. One fee source on a payment's balance
-         * transaction, with its original charged amount and the platform fee and partner app
-         * identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee deducted from
-         * this balance movement. On payments, this is processing_fee_money plus every add-on fee
-         * in add_on_fees plus platform_fee.amount_money when a partner app charged a platform fee;
-         * the payment intent carries the breakdown. On disputes and dispute reversals, this
-         * includes the processor's dispute fee charged to your balance or actually returned to it.
-         * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500
-         * has a net amount of -5700. A won dispute does not by itself return the fee. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * merchant_id (Required): string. Merchant whose balance this transaction moved. Example:
+         * payment charged a platform fee or a processor fee billed directly to the connected
+         * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
+         * the original charges; later refunds do not reduce them. Absent on other movements.
+         * fee_details[] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
+         * payment's balance transaction, with its original charged amount and the platform fee and
+         * partner app identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee
+         * deducted from this balance movement. On payments, this is processing_fee_money plus
+         * every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app
+         * charged a platform fee; the payment intent carries Flint's breakdown. When your
+         * processor bills the connected account directly, this also includes the processor's
+         * processing fee. On disputes and dispute reversals, this includes the processor's dispute
+         * fee charged to your balance or actually returned to it. Charges are positive; returned
+         * fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A
+         * won dispute does not by itself return the fee. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
+         * Merchant whose balance this transaction moved. Example:
          * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money (Required): {@link MoneyValue}. Signed net
-         * effect on your Flint balance: amount_money minus fee_money in the same currency. Signed
+         * amount of the movement: amount_money minus fee_money in the same currency. Signed
          * monetary amount represented as integer minor units plus an ISO 4217 currency code.
          * occurred_at (Required): string. When the balance movement happened. Format: date-time.
          * Example: "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary} or null.
@@ -686,23 +741,24 @@ export type BalanceTransactionCreatedInstalledMerchantsEvent = (Exclude<PartnerW
              */
             "description"?: string;
             /**
-             * Fee sources on a payment charged a platform fee. Amounts are zero or positive and
-             * sum to the magnitude of fee_money. These are the original charges; later refunds do
-             * not reduce them. Absent on movements without a platform fee or without a payment
-             * Flint accepted. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
-             * payment's balance transaction, with its original charged amount and the platform fee
-             * and partner app identifiers when applicable.
+             * Fee sources on a payment charged a platform fee or a processor fee billed directly
+             * to the connected account. Amounts are zero or positive and sum to the magnitude of
+             * fee_money. These are the original charges; later refunds do not reduce them. Absent
+             * on other movements. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source
+             * on a payment's balance transaction, with its original charged amount and the
+             * platform fee and partner app identifiers when applicable.
              */
             "fee_details"?: Array<BalanceTransactionFeeDetail>;
             /**
              * Fee deducted from this balance movement. On payments, this is processing_fee_money
              * plus every add-on fee in add_on_fees plus platform_fee.amount_money when a partner
-             * app charged a platform fee; the payment intent carries the breakdown. On disputes
-             * and dispute reversals, this includes the processor's dispute fee charged to your
-             * balance or actually returned to it. Charges are positive; returned fees are
-             * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won
-             * dispute does not by itself return the fee. Signed monetary amount represented as
-             * integer minor units plus an ISO 4217 currency code.
+             * app charged a platform fee; the payment intent carries Flint's breakdown. When your
+             * processor bills the connected account directly, this also includes the processor's
+             * processing fee. On disputes and dispute reversals, this includes the processor's
+             * dispute fee charged to your balance or actually returned to it. Charges are
+             * positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has a
+             * net amount of -5700. A won dispute does not by itself return the fee. Signed
+             * monetary amount represented as integer minor units plus an ISO 4217 currency code.
              */
             "fee_money": MoneyValue;
             /**
@@ -711,7 +767,7 @@ export type BalanceTransactionCreatedInstalledMerchantsEvent = (Exclude<PartnerW
              */
             "merchant_id": string;
             /**
-             * Signed net effect on your Flint balance: amount_money minus fee_money in the same
+             * Signed net amount of the movement: amount_money minus fee_money in the same
              * currency. Signed monetary amount represented as integer minor units plus an ISO 4217
              * currency code.
              */
@@ -866,41 +922,43 @@ export type BalanceTransactionCreatedMerchantEvent = (Exclude<MerchantWebhookEnv
      * Example: "USD". object.description (Optional): string. Short text describing the movement,
      * from Flint or your processor. Use it for display, not for matching. object.fee_details
      * (Optional): Array of {@link BalanceTransactionFeeDetail}. Fee sources on a payment charged a
-     * platform fee. Amounts are zero or positive and sum to the magnitude of fee_money. These are
-     * the original charges; later refunds do not reduce them. Absent on movements without a
-     * platform fee or without a payment Flint accepted. object.fee_details[] (Value): {@link
+     * platform fee or a processor fee billed directly to the connected account. Amounts are zero
+     * or positive and sum to the magnitude of fee_money. These are the original charges; later
+     * refunds do not reduce them. Absent on other movements. object.fee_details[] (Value): {@link
      * BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its
      * original charged amount and the platform fee and partner app identifiers when applicable.
      * object.fee_money (Required): {@link MoneyValue}. Fee deducted from this balance movement. On
      * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
-     * carries the breakdown. On disputes and dispute reversals, this includes the processor's
-     * dispute fee charged to your balance or actually returned to it. Charges are positive;
-     * returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700.
-     * A won dispute does not by itself return the fee. Signed monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. object.merchant_id (Required): string.
-     * Merchant whose balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * object.net_money (Required): {@link MoneyValue}. Signed net effect on your Flint balance:
-     * amount_money minus fee_money in the same currency. Signed monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. object.occurred_at (Required): string.
-     * When the balance movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.order (Optional): {@link ExpandedOrderSummary} or null. The order, inlined when you
-     * request expand=order. null when expanded and the transaction has no order_id. Present only
-     * when `expand` includes `order`; `null` when expanded and there is no related order.
-     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
-     * including status, payment and refund status, and pricing and settlement amounts, returned
-     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Optional):
-     * string. The Flint order this movement relates to, such as the order a payment was for.
-     * Absent when the movement isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * object.payout_id (Optional): string. The payout that carried this balance transaction to
-     * your bank. Set once, when that payout's contents are prepared, and never changed afterward,
-     * including if the payout later fails or is reversed. Absent until then, and on transactions
-     * no payout carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
-     * object.related_balance_transaction_ids (Required): Array of string. Earlier balance
-     * transactions this one is linked to, including the exact payment principal a refund returns,
-     * the payout transaction that a payout_failure, payout_cancellation, or payout_reversal
-     * returns, or the collection a merchant_billing_collection_reversal reverses. Empty when there
-     * are none. object.related_balance_transaction_ids[] (Value): string. Example:
+     * carries Flint's breakdown. When your processor bills the connected account directly, this
+     * also includes the processor's processing fee. On disputes and dispute reversals, this
+     * includes the processor's dispute fee charged to your balance or actually returned to it.
+     * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has
+     * a net amount of -5700. A won dispute does not by itself return the fee. Signed monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. object.merchant_id
+     * (Required): string. Merchant whose balance this transaction moved. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.net_money (Required): {@link MoneyValue}. Signed
+     * net amount of the movement: amount_money minus fee_money in the same currency. Signed
+     * monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.occurred_at (Required): string. When the balance movement happened. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.order (Optional): {@link
+     * ExpandedOrderSummary} or null. The order, inlined when you request expand=order. null when
+     * expanded and the transaction has no order_id. Present only when `expand` includes `order`;
+     * `null` when expanded and there is no related order. object.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummary}. An order's summary fields, including status, payment and refund
+     * status, and pricing and settlement amounts, returned when the order is expanded.
+     * object.order.anyOf[2] (Value): null. object.order_id (Optional): string. The Flint order
+     * this movement relates to, such as the order a payment was for. Absent when the movement
+     * isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.payout_id
+     * (Optional): string. The payout that carried this balance transaction to your bank. Set once,
+     * when that payout's contents are prepared, and never changed afterward, including if the
+     * payout later fails or is reversed. Absent until then, and on transactions no payout carries.
+     * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.related_balance_transaction_ids (Required):
+     * Array of string. Earlier balance transactions this one is linked to, including the exact
+     * payment principal a refund returns, the payout transaction that a payout_failure,
+     * payout_cancellation, or payout_reversal returns, or the collection a
+     * merchant_billing_collection_reversal reverses. Empty when there are none.
+     * object.related_balance_transaction_ids[] (Value): string. Example:
      * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". object.related_resource (Optional): {@link
      * ResourceReference}. The Flint resource behind this movement: a payment_intent,
      * payment_split, refund, dispute, payout, payout_destination, merchant_billing_invoice, or
@@ -933,22 +991,24 @@ export type BalanceTransactionCreatedMerchantEvent = (Exclude<MerchantWebhookEnv
          * ^[A-Z]{3}$. Example: "USD". description (Optional): string. Short text describing the
          * movement, from Flint or your processor. Use it for display, not for matching.
          * fee_details (Optional): Array of {@link BalanceTransactionFeeDetail}. Fee sources on a
-         * payment charged a platform fee. Amounts are zero or positive and sum to the magnitude of
-         * fee_money. These are the original charges; later refunds do not reduce them. Absent on
-         * movements without a platform fee or without a payment Flint accepted. fee_details[]
-         * (Value): {@link BalanceTransactionFeeDetail}. One fee source on a payment's balance
-         * transaction, with its original charged amount and the platform fee and partner app
-         * identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee deducted from
-         * this balance movement. On payments, this is processing_fee_money plus every add-on fee
-         * in add_on_fees plus platform_fee.amount_money when a partner app charged a platform fee;
-         * the payment intent carries the breakdown. On disputes and dispute reversals, this
-         * includes the processor's dispute fee charged to your balance or actually returned to it.
-         * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500
-         * has a net amount of -5700. A won dispute does not by itself return the fee. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * merchant_id (Required): string. Merchant whose balance this transaction moved. Example:
+         * payment charged a platform fee or a processor fee billed directly to the connected
+         * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
+         * the original charges; later refunds do not reduce them. Absent on other movements.
+         * fee_details[] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
+         * payment's balance transaction, with its original charged amount and the platform fee and
+         * partner app identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee
+         * deducted from this balance movement. On payments, this is processing_fee_money plus
+         * every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app
+         * charged a platform fee; the payment intent carries Flint's breakdown. When your
+         * processor bills the connected account directly, this also includes the processor's
+         * processing fee. On disputes and dispute reversals, this includes the processor's dispute
+         * fee charged to your balance or actually returned to it. Charges are positive; returned
+         * fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A
+         * won dispute does not by itself return the fee. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
+         * Merchant whose balance this transaction moved. Example:
          * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money (Required): {@link MoneyValue}. Signed net
-         * effect on your Flint balance: amount_money minus fee_money in the same currency. Signed
+         * amount of the movement: amount_money minus fee_money in the same currency. Signed
          * monetary amount represented as integer minor units plus an ISO 4217 currency code.
          * occurred_at (Required): string. When the balance movement happened. Format: date-time.
          * Example: "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary} or null.
@@ -1015,23 +1075,24 @@ export type BalanceTransactionCreatedMerchantEvent = (Exclude<MerchantWebhookEnv
              */
             "description"?: string;
             /**
-             * Fee sources on a payment charged a platform fee. Amounts are zero or positive and
-             * sum to the magnitude of fee_money. These are the original charges; later refunds do
-             * not reduce them. Absent on movements without a platform fee or without a payment
-             * Flint accepted. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
-             * payment's balance transaction, with its original charged amount and the platform fee
-             * and partner app identifiers when applicable.
+             * Fee sources on a payment charged a platform fee or a processor fee billed directly
+             * to the connected account. Amounts are zero or positive and sum to the magnitude of
+             * fee_money. These are the original charges; later refunds do not reduce them. Absent
+             * on other movements. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source
+             * on a payment's balance transaction, with its original charged amount and the
+             * platform fee and partner app identifiers when applicable.
              */
             "fee_details"?: Array<BalanceTransactionFeeDetail>;
             /**
              * Fee deducted from this balance movement. On payments, this is processing_fee_money
              * plus every add-on fee in add_on_fees plus platform_fee.amount_money when a partner
-             * app charged a platform fee; the payment intent carries the breakdown. On disputes
-             * and dispute reversals, this includes the processor's dispute fee charged to your
-             * balance or actually returned to it. Charges are positive; returned fees are
-             * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won
-             * dispute does not by itself return the fee. Signed monetary amount represented as
-             * integer minor units plus an ISO 4217 currency code.
+             * app charged a platform fee; the payment intent carries Flint's breakdown. When your
+             * processor bills the connected account directly, this also includes the processor's
+             * processing fee. On disputes and dispute reversals, this includes the processor's
+             * dispute fee charged to your balance or actually returned to it. Charges are
+             * positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has a
+             * net amount of -5700. A won dispute does not by itself return the fee. Signed
+             * monetary amount represented as integer minor units plus an ISO 4217 currency code.
              */
             "fee_money": MoneyValue;
             /**
@@ -1040,7 +1101,7 @@ export type BalanceTransactionCreatedMerchantEvent = (Exclude<MerchantWebhookEnv
              */
             "merchant_id": string;
             /**
-             * Signed net effect on your Flint balance: amount_money minus fee_money in the same
+             * Signed net amount of the movement: amount_money minus fee_money in the same
              * currency. Signed monetary amount represented as integer minor units plus an ISO 4217
              * currency code.
              */
@@ -1162,11 +1223,8 @@ export type BalanceTransactionFeeDetail = {
      * "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
      */
     "platform_fee_id"?: string;
-    /**
-     * Who charged this fee. flint includes Flint's processing and add-on fees; platform_fee is the
-     * partner app's fee. Value enum: "flint", "platform_fee".
-     */
-    "type": "flint" | "platform_fee" | (string & {});
+    /** Who charged this fee. Value enum: "flint", "platform_fee", "processor_fee". */
+    "type": "flint" | "platform_fee" | "processor_fee" | (string & {});
 };
 export type BalanceTransactionFeeDetailPreviousAttributes = {
     /**
@@ -1187,12 +1245,11 @@ export type BalanceTransactionFeeDetailPreviousAttributes = {
      */
     "platform_fee_id"?: ((string) | (null));
     /**
-     * Who charged this fee. flint includes Flint's processing and add-on fees; platform_fee is the
-     * partner app's fee. Value enum: "flint", "platform_fee". anyOf[1] (Value): string. Who
-     * charged this fee. flint includes Flint's processing and add-on fees; platform_fee is the
-     * partner app's fee. Value enum: "flint", "platform_fee". anyOf[2] (Value): null.
+     * Who charged this fee. Value enum: "flint", "platform_fee", "processor_fee". anyOf[1]
+     * (Value): string. Who charged this fee. Value enum: "flint", "platform_fee", "processor_fee".
+     * anyOf[2] (Value): null.
      */
-    "type"?: (("flint" | "platform_fee" | (string & {})) | (null));
+    "type"?: (("flint" | "platform_fee" | "processor_fee" | (string & {})) | (null));
 };
 /** A page of `BalanceTransaction` objects. */
 export type BalanceTransactionListResponse = {
@@ -1478,41 +1535,43 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
      * Example: "USD". object.description (Optional): string. Short text describing the movement,
      * from Flint or your processor. Use it for display, not for matching. object.fee_details
      * (Optional): Array of {@link BalanceTransactionFeeDetail}. Fee sources on a payment charged a
-     * platform fee. Amounts are zero or positive and sum to the magnitude of fee_money. These are
-     * the original charges; later refunds do not reduce them. Absent on movements without a
-     * platform fee or without a payment Flint accepted. object.fee_details[] (Value): {@link
+     * platform fee or a processor fee billed directly to the connected account. Amounts are zero
+     * or positive and sum to the magnitude of fee_money. These are the original charges; later
+     * refunds do not reduce them. Absent on other movements. object.fee_details[] (Value): {@link
      * BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its
      * original charged amount and the platform fee and partner app identifiers when applicable.
      * object.fee_money (Required): {@link MoneyValue}. Fee deducted from this balance movement. On
      * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
-     * carries the breakdown. On disputes and dispute reversals, this includes the processor's
-     * dispute fee charged to your balance or actually returned to it. Charges are positive;
-     * returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700.
-     * A won dispute does not by itself return the fee. Signed monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. object.merchant_id (Required): string.
-     * Merchant whose balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * object.net_money (Required): {@link MoneyValue}. Signed net effect on your Flint balance:
-     * amount_money minus fee_money in the same currency. Signed monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. object.occurred_at (Required): string.
-     * When the balance movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.order (Optional): {@link ExpandedOrderSummary} or null. The order, inlined when you
-     * request expand=order. null when expanded and the transaction has no order_id. Present only
-     * when `expand` includes `order`; `null` when expanded and there is no related order.
-     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
-     * including status, payment and refund status, and pricing and settlement amounts, returned
-     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Optional):
-     * string. The Flint order this movement relates to, such as the order a payment was for.
-     * Absent when the movement isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * object.payout_id (Optional): string. The payout that carried this balance transaction to
-     * your bank. Set once, when that payout's contents are prepared, and never changed afterward,
-     * including if the payout later fails or is reversed. Absent until then, and on transactions
-     * no payout carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
-     * object.related_balance_transaction_ids (Required): Array of string. Earlier balance
-     * transactions this one is linked to, including the exact payment principal a refund returns,
-     * the payout transaction that a payout_failure, payout_cancellation, or payout_reversal
-     * returns, or the collection a merchant_billing_collection_reversal reverses. Empty when there
-     * are none. object.related_balance_transaction_ids[] (Value): string. Example:
+     * carries Flint's breakdown. When your processor bills the connected account directly, this
+     * also includes the processor's processing fee. On disputes and dispute reversals, this
+     * includes the processor's dispute fee charged to your balance or actually returned to it.
+     * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has
+     * a net amount of -5700. A won dispute does not by itself return the fee. Signed monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. object.merchant_id
+     * (Required): string. Merchant whose balance this transaction moved. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.net_money (Required): {@link MoneyValue}. Signed
+     * net amount of the movement: amount_money minus fee_money in the same currency. Signed
+     * monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.occurred_at (Required): string. When the balance movement happened. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.order (Optional): {@link
+     * ExpandedOrderSummary} or null. The order, inlined when you request expand=order. null when
+     * expanded and the transaction has no order_id. Present only when `expand` includes `order`;
+     * `null` when expanded and there is no related order. object.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummary}. An order's summary fields, including status, payment and refund
+     * status, and pricing and settlement amounts, returned when the order is expanded.
+     * object.order.anyOf[2] (Value): null. object.order_id (Optional): string. The Flint order
+     * this movement relates to, such as the order a payment was for. Absent when the movement
+     * isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.payout_id
+     * (Optional): string. The payout that carried this balance transaction to your bank. Set once,
+     * when that payout's contents are prepared, and never changed afterward, including if the
+     * payout later fails or is reversed. Absent until then, and on transactions no payout carries.
+     * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.related_balance_transaction_ids (Required):
+     * Array of string. Earlier balance transactions this one is linked to, including the exact
+     * payment principal a refund returns, the payout transaction that a payout_failure,
+     * payout_cancellation, or payout_reversal returns, or the collection a
+     * merchant_billing_collection_reversal reverses. Empty when there are none.
+     * object.related_balance_transaction_ids[] (Value): string. Example:
      * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". object.related_resource (Optional): {@link
      * ResourceReference}. The Flint resource behind this movement: a payment_intent,
      * payment_split, refund, dispute, payout, payout_destination, merchant_billing_invoice, or
@@ -1557,35 +1616,37 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
      * for display, not for matching. previous_attributes.description.anyOf[2] (Value): null.
      * previous_attributes.fee_details (Optional): Array of {@link
      * BalanceTransactionFeeDetailPreviousAttributes} or null. Fee sources on a payment charged a
-     * platform fee. Amounts are zero or positive and sum to the magnitude of fee_money. These are
-     * the original charges; later refunds do not reduce them. Absent on movements without a
-     * platform fee or without a payment Flint accepted. previous_attributes.fee_details.anyOf[1]
-     * (Value): Array of {@link BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on a
-     * payment charged a platform fee. Amounts are zero or positive and sum to the magnitude of
-     * fee_money. These are the original charges; later refunds do not reduce them. Absent on
-     * movements without a platform fee or without a payment Flint accepted.
+     * platform fee or a processor fee billed directly to the connected account. Amounts are zero
+     * or positive and sum to the magnitude of fee_money. These are the original charges; later
+     * refunds do not reduce them. Absent on other movements.
+     * previous_attributes.fee_details.anyOf[1] (Value): Array of {@link
+     * BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on a payment charged a platform
+     * fee or a processor fee billed directly to the connected account. Amounts are zero or
+     * positive and sum to the magnitude of fee_money. These are the original charges; later
+     * refunds do not reduce them. Absent on other movements.
      * previous_attributes.fee_details.anyOf[1][] (Value): {@link
      * BalanceTransactionFeeDetailPreviousAttributes}. previous_attributes.fee_details.anyOf[2]
      * (Value): null. previous_attributes.fee_money (Optional): {@link
      * MoneyValuePreviousAttributes} or null. Fee deducted from this balance movement. On payments,
      * this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
-     * carries the breakdown. On disputes and dispute reversals, this includes the processor's
-     * dispute fee charged to your balance or actually returned to it. Charges are positive;
-     * returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700.
-     * A won dispute does not by itself return the fee. previous_attributes.fee_money.anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.fee_money.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. Merchant whose
-     * balance this transaction moved. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * Merchant whose balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * carries Flint's breakdown. When your processor bills the connected account directly, this
+     * also includes the processor's processing fee. On disputes and dispute reversals, this
+     * includes the processor's dispute fee charged to your balance or actually returned to it.
+     * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has
+     * a net amount of -5700. A won dispute does not by itself return the fee.
+     * previous_attributes.fee_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.fee_money.anyOf[2] (Value): null. previous_attributes.merchant_id
+     * (Optional): string or null. Merchant whose balance this transaction moved.
+     * previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose balance this
+     * transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.net_money
-     * (Optional): {@link MoneyValuePreviousAttributes} or null. Signed net effect on your Flint
-     * balance: amount_money minus fee_money in the same currency.
-     * previous_attributes.net_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.net_money.anyOf[2] (Value): null. previous_attributes.occurred_at
-     * (Optional): string or null. When the balance movement happened.
-     * previous_attributes.occurred_at.anyOf[1] (Value): string. When the balance movement
-     * happened. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Signed net amount of the movement:
+     * amount_money minus fee_money in the same currency. previous_attributes.net_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.net_money.anyOf[2]
+     * (Value): null. previous_attributes.occurred_at (Optional): string or null. When the balance
+     * movement happened. previous_attributes.occurred_at.anyOf[1] (Value): string. When the
+     * balance movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * previous_attributes.occurred_at.anyOf[2] (Value): null. previous_attributes.order
      * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The order, inlined when
      * you request expand=order. null when expanded and the transaction has no order_id. Present
@@ -1663,22 +1724,24 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
          * ^[A-Z]{3}$. Example: "USD". description (Optional): string. Short text describing the
          * movement, from Flint or your processor. Use it for display, not for matching.
          * fee_details (Optional): Array of {@link BalanceTransactionFeeDetail}. Fee sources on a
-         * payment charged a platform fee. Amounts are zero or positive and sum to the magnitude of
-         * fee_money. These are the original charges; later refunds do not reduce them. Absent on
-         * movements without a platform fee or without a payment Flint accepted. fee_details[]
-         * (Value): {@link BalanceTransactionFeeDetail}. One fee source on a payment's balance
-         * transaction, with its original charged amount and the platform fee and partner app
-         * identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee deducted from
-         * this balance movement. On payments, this is processing_fee_money plus every add-on fee
-         * in add_on_fees plus platform_fee.amount_money when a partner app charged a platform fee;
-         * the payment intent carries the breakdown. On disputes and dispute reversals, this
-         * includes the processor's dispute fee charged to your balance or actually returned to it.
-         * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500
-         * has a net amount of -5700. A won dispute does not by itself return the fee. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * merchant_id (Required): string. Merchant whose balance this transaction moved. Example:
+         * payment charged a platform fee or a processor fee billed directly to the connected
+         * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
+         * the original charges; later refunds do not reduce them. Absent on other movements.
+         * fee_details[] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
+         * payment's balance transaction, with its original charged amount and the platform fee and
+         * partner app identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee
+         * deducted from this balance movement. On payments, this is processing_fee_money plus
+         * every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app
+         * charged a platform fee; the payment intent carries Flint's breakdown. When your
+         * processor bills the connected account directly, this also includes the processor's
+         * processing fee. On disputes and dispute reversals, this includes the processor's dispute
+         * fee charged to your balance or actually returned to it. Charges are positive; returned
+         * fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A
+         * won dispute does not by itself return the fee. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
+         * Merchant whose balance this transaction moved. Example:
          * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money (Required): {@link MoneyValue}. Signed net
-         * effect on your Flint balance: amount_money minus fee_money in the same currency. Signed
+         * amount of the movement: amount_money minus fee_money in the same currency. Signed
          * monetary amount represented as integer minor units plus an ISO 4217 currency code.
          * occurred_at (Required): string. When the balance movement happened. Format: date-time.
          * Example: "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary} or null.
@@ -1745,23 +1808,24 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
              */
             "description"?: string;
             /**
-             * Fee sources on a payment charged a platform fee. Amounts are zero or positive and
-             * sum to the magnitude of fee_money. These are the original charges; later refunds do
-             * not reduce them. Absent on movements without a platform fee or without a payment
-             * Flint accepted. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
-             * payment's balance transaction, with its original charged amount and the platform fee
-             * and partner app identifiers when applicable.
+             * Fee sources on a payment charged a platform fee or a processor fee billed directly
+             * to the connected account. Amounts are zero or positive and sum to the magnitude of
+             * fee_money. These are the original charges; later refunds do not reduce them. Absent
+             * on other movements. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source
+             * on a payment's balance transaction, with its original charged amount and the
+             * platform fee and partner app identifiers when applicable.
              */
             "fee_details"?: Array<BalanceTransactionFeeDetail>;
             /**
              * Fee deducted from this balance movement. On payments, this is processing_fee_money
              * plus every add-on fee in add_on_fees plus platform_fee.amount_money when a partner
-             * app charged a platform fee; the payment intent carries the breakdown. On disputes
-             * and dispute reversals, this includes the processor's dispute fee charged to your
-             * balance or actually returned to it. Charges are positive; returned fees are
-             * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won
-             * dispute does not by itself return the fee. Signed monetary amount represented as
-             * integer minor units plus an ISO 4217 currency code.
+             * app charged a platform fee; the payment intent carries Flint's breakdown. When your
+             * processor bills the connected account directly, this also includes the processor's
+             * processing fee. On disputes and dispute reversals, this includes the processor's
+             * dispute fee charged to your balance or actually returned to it. Charges are
+             * positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has a
+             * net amount of -5700. A won dispute does not by itself return the fee. Signed
+             * monetary amount represented as integer minor units plus an ISO 4217 currency code.
              */
             "fee_money": MoneyValue;
             /**
@@ -1770,7 +1834,7 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
              */
             "merchant_id": string;
             /**
-             * Signed net effect on your Flint balance: amount_money minus fee_money in the same
+             * Signed net amount of the movement: amount_money minus fee_money in the same
              * currency. Signed monetary amount represented as integer minor units plus an ISO 4217
              * currency code.
              */
@@ -1891,80 +1955,81 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
          * your processor. Use it for display, not for matching. description.anyOf[2] (Value):
          * null. fee_details (Optional): Array of {@link
          * BalanceTransactionFeeDetailPreviousAttributes} or null. Fee sources on a payment charged
-         * a platform fee. Amounts are zero or positive and sum to the magnitude of fee_money.
-         * These are the original charges; later refunds do not reduce them. Absent on movements
-         * without a platform fee or without a payment Flint accepted. fee_details.anyOf[1]
+         * a platform fee or a processor fee billed directly to the connected account. Amounts are
+         * zero or positive and sum to the magnitude of fee_money. These are the original charges;
+         * later refunds do not reduce them. Absent on other movements. fee_details.anyOf[1]
          * (Value): Array of {@link BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on
-         * a payment charged a platform fee. Amounts are zero or positive and sum to the magnitude
-         * of fee_money. These are the original charges; later refunds do not reduce them. Absent
-         * on movements without a platform fee or without a payment Flint accepted.
+         * a payment charged a platform fee or a processor fee billed directly to the connected
+         * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
+         * the original charges; later refunds do not reduce them. Absent on other movements.
          * fee_details.anyOf[1][] (Value): {@link BalanceTransactionFeeDetailPreviousAttributes}.
          * fee_details.anyOf[2] (Value): null. fee_money (Optional): {@link
          * MoneyValuePreviousAttributes} or null. Fee deducted from this balance movement. On
          * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
          * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
-         * carries the breakdown. On disputes and dispute reversals, this includes the processor's
-         * dispute fee charged to your balance or actually returned to it. Charges are positive;
-         * returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of
-         * -5700. A won dispute does not by itself return the fee. fee_money.anyOf[1] (Value):
-         * {@link MoneyValuePreviousAttributes}. fee_money.anyOf[2] (Value): null. merchant_id
-         * (Optional): string or null. Merchant whose balance this transaction moved.
-         * merchant_id.anyOf[1] (Value): string. Merchant whose balance this transaction moved.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. net_money
-         * (Optional): {@link MoneyValuePreviousAttributes} or null. Signed net effect on your
-         * Flint balance: amount_money minus fee_money in the same currency. net_money.anyOf[1]
-         * (Value): {@link MoneyValuePreviousAttributes}. net_money.anyOf[2] (Value): null.
-         * occurred_at (Optional): string or null. When the balance movement happened.
-         * occurred_at.anyOf[1] (Value): string. When the balance movement happened. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". occurred_at.anyOf[2] (Value): null. order
-         * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The order, inlined
-         * when you request expand=order. null when expanded and the transaction has no order_id.
-         * Present only when `expand` includes `order`; `null` when expanded and there is no
-         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
-         * order.anyOf[2] (Value): null. order_id (Optional): string or null. The Flint order this
-         * movement relates to, such as the order a payment was for. Absent when the movement isn't
-         * tied to an order. order_id.anyOf[1] (Value): string. The Flint order this movement
-         * relates to, such as the order a payment was for. Absent when the movement isn't tied to
-         * an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
-         * payout_id (Optional): string or null. The payout that carried this balance transaction
-         * to your bank. Set once, when that payout's contents are prepared, and never changed
-         * afterward, including if the payout later fails or is reversed. Absent until then, and on
-         * transactions no payout carries. payout_id.anyOf[1] (Value): string. The payout that
-         * carried this balance transaction to your bank. Set once, when that payout's contents are
-         * prepared, and never changed afterward, including if the payout later fails or is
-         * reversed. Absent until then, and on transactions no payout carries. Example:
-         * "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_id.anyOf[2] (Value): null.
-         * related_balance_transaction_ids (Optional): Array of string or null. Earlier balance
-         * transactions this one is linked to, including the exact payment principal a refund
-         * returns, the payout transaction that a payout_failure, payout_cancellation, or
-         * payout_reversal returns, or the collection a merchant_billing_collection_reversal
-         * reverses. Empty when there are none. related_balance_transaction_ids.anyOf[1] (Value):
-         * Array of string. Earlier balance transactions this one is linked to, including the exact
+         * carries Flint's breakdown. When your processor bills the connected account directly,
+         * this also includes the processor's processing fee. On disputes and dispute reversals,
+         * this includes the processor's dispute fee charged to your balance or actually returned
+         * to it. Charges are positive; returned fees are negative. A dispute of -4200 with a fee
+         * of 1500 has a net amount of -5700. A won dispute does not by itself return the fee.
+         * fee_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. fee_money.anyOf[2]
+         * (Value): null. merchant_id (Optional): string or null. Merchant whose balance this
+         * transaction moved. merchant_id.anyOf[1] (Value): string. Merchant whose balance this
+         * transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2]
+         * (Value): null. net_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * Signed net amount of the movement: amount_money minus fee_money in the same currency.
+         * net_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. net_money.anyOf[2]
+         * (Value): null. occurred_at (Optional): string or null. When the balance movement
+         * happened. occurred_at.anyOf[1] (Value): string. When the balance movement happened.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". occurred_at.anyOf[2] (Value): null.
+         * order (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The order,
+         * inlined when you request expand=order. null when expanded and the transaction has no
+         * order_id. Present only when `expand` includes `order`; `null` when expanded and there is
+         * no related order. order.anyOf[1] (Value): {@link
+         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
+         * (Optional): string or null. The Flint order this movement relates to, such as the order
+         * a payment was for. Absent when the movement isn't tied to an order. order_id.anyOf[1]
+         * (Value): string. The Flint order this movement relates to, such as the order a payment
+         * was for. Absent when the movement isn't tied to an order. Example:
+         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. payout_id (Optional):
+         * string or null. The payout that carried this balance transaction to your bank. Set once,
+         * when that payout's contents are prepared, and never changed afterward, including if the
+         * payout later fails or is reversed. Absent until then, and on transactions no payout
+         * carries. payout_id.anyOf[1] (Value): string. The payout that carried this balance
+         * transaction to your bank. Set once, when that payout's contents are prepared, and never
+         * changed afterward, including if the payout later fails or is reversed. Absent until
+         * then, and on transactions no payout carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+         * payout_id.anyOf[2] (Value): null. related_balance_transaction_ids (Optional): Array of
+         * string or null. Earlier balance transactions this one is linked to, including the exact
          * payment principal a refund returns, the payout transaction that a payout_failure,
          * payout_cancellation, or payout_reversal returns, or the collection a
          * merchant_billing_collection_reversal reverses. Empty when there are none.
-         * related_balance_transaction_ids.anyOf[1][] (Value): string. Example:
-         * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". related_balance_transaction_ids.anyOf[2] (Value):
-         * null. related_resource (Optional): {@link ResourceReferencePreviousAttributes} or null.
-         * The Flint resource behind this movement: a payment_intent, payment_split, refund,
-         * dispute, payout, payout_destination, merchant_billing_invoice, or platform_fee_payout.
-         * Absent when the movement has none. related_resource.anyOf[1] (Value): {@link
-         * ResourceReferencePreviousAttributes}. related_resource.anyOf[2] (Value): null. status
-         * (Optional): string or null. Whether the funds can be paid out yet: pending until they
-         * become available, then available. Only these two values appear, and the change to
-         * available sends balance_transaction.updated. Value enum: "pending", "available".
-         * status.anyOf[1] (Value): string. Whether the funds can be paid out yet: pending until
-         * they become available, then available. Only these two values appear, and the change to
-         * available sends balance_transaction.updated. Value enum: "pending", "available".
-         * status.anyOf[2] (Value): null. type (Optional): string or null. Kind of balance
-         * movement. Unmapped movement types are returned as other. Value enum: "inbound_payout",
-         * "inbound_payout_failure", "payment", "refund", "dispute", "dispute_reversal", "return",
-         * "recovery", "payout", "payout_failure", "payout_cancellation", "payout_reversal",
-         * "payout_advance", "payout_advance_funding", "reserve_hold", "reserve_release",
-         * "adjustment", "merchant_billing_collection", "merchant_billing_collection_reversal",
-         * "platform_fee_refund", "platform_fee_payout", "platform_fee_payout_reversal",
-         * "payment_split", "payment_split_reversal", "payment_split_reinstatement",
-         * "payment_split_failure", "seller_shortfall_coverage",
+         * related_balance_transaction_ids.anyOf[1] (Value): Array of string. Earlier balance
+         * transactions this one is linked to, including the exact payment principal a refund
+         * returns, the payout transaction that a payout_failure, payout_cancellation, or
+         * payout_reversal returns, or the collection a merchant_billing_collection_reversal
+         * reverses. Empty when there are none. related_balance_transaction_ids.anyOf[1][] (Value):
+         * string. Example: "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ".
+         * related_balance_transaction_ids.anyOf[2] (Value): null. related_resource (Optional):
+         * {@link ResourceReferencePreviousAttributes} or null. The Flint resource behind this
+         * movement: a payment_intent, payment_split, refund, dispute, payout, payout_destination,
+         * merchant_billing_invoice, or platform_fee_payout. Absent when the movement has none.
+         * related_resource.anyOf[1] (Value): {@link ResourceReferencePreviousAttributes}.
+         * related_resource.anyOf[2] (Value): null. status (Optional): string or null. Whether the
+         * funds can be paid out yet: pending until they become available, then available. Only
+         * these two values appear, and the change to available sends balance_transaction.updated.
+         * Value enum: "pending", "available". status.anyOf[1] (Value): string. Whether the funds
+         * can be paid out yet: pending until they become available, then available. Only these two
+         * values appear, and the change to available sends balance_transaction.updated. Value
+         * enum: "pending", "available". status.anyOf[2] (Value): null. type (Optional): string or
+         * null. Kind of balance movement. Unmapped movement types are returned as other. Value
+         * enum: "inbound_payout", "inbound_payout_failure", "payment", "refund", "dispute",
+         * "dispute_reversal", "return", "recovery", "payout", "payout_failure",
+         * "payout_cancellation", "payout_reversal", "payout_advance", "payout_advance_funding",
+         * "reserve_hold", "reserve_release", "adjustment", "merchant_billing_collection",
+         * "merchant_billing_collection_reversal", "platform_fee_refund", "platform_fee_payout",
+         * "platform_fee_payout_reversal", "payment_split", "payment_split_reversal",
+         * "payment_split_reinstatement", "payment_split_failure", "seller_shortfall_coverage",
          * "seller_shortfall_coverage_reversal", "other". type.anyOf[1] (Value): string. Kind of
          * balance movement. Unmapped movement types are returned as other. Value enum:
          * "inbound_payout", "inbound_payout_failure", "payment", "refund", "dispute",
@@ -2013,14 +2078,14 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
              */
             "description"?: ((string) | (null));
             /**
-             * Fee sources on a payment charged a platform fee. Amounts are zero or positive and
-             * sum to the magnitude of fee_money. These are the original charges; later refunds do
-             * not reduce them. Absent on movements without a platform fee or without a payment
-             * Flint accepted. anyOf[1] (Value): Array of {@link
+             * Fee sources on a payment charged a platform fee or a processor fee billed directly
+             * to the connected account. Amounts are zero or positive and sum to the magnitude of
+             * fee_money. These are the original charges; later refunds do not reduce them. Absent
+             * on other movements. anyOf[1] (Value): Array of {@link
              * BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on a payment charged a
-             * platform fee. Amounts are zero or positive and sum to the magnitude of fee_money.
-             * These are the original charges; later refunds do not reduce them. Absent on
-             * movements without a platform fee or without a payment Flint accepted. anyOf[1][]
+             * platform fee or a processor fee billed directly to the connected account. Amounts
+             * are zero or positive and sum to the magnitude of fee_money. These are the original
+             * charges; later refunds do not reduce them. Absent on other movements. anyOf[1][]
              * (Value): {@link BalanceTransactionFeeDetailPreviousAttributes}. anyOf[2] (Value):
              * null.
              */
@@ -2028,12 +2093,13 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
             /**
              * Fee deducted from this balance movement. On payments, this is processing_fee_money
              * plus every add-on fee in add_on_fees plus platform_fee.amount_money when a partner
-             * app charged a platform fee; the payment intent carries the breakdown. On disputes
-             * and dispute reversals, this includes the processor's dispute fee charged to your
-             * balance or actually returned to it. Charges are positive; returned fees are
-             * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won
-             * dispute does not by itself return the fee. anyOf[1] (Value): {@link
-             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             * app charged a platform fee; the payment intent carries Flint's breakdown. When your
+             * processor bills the connected account directly, this also includes the processor's
+             * processing fee. On disputes and dispute reversals, this includes the processor's
+             * dispute fee charged to your balance or actually returned to it. Charges are
+             * positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has a
+             * net amount of -5700. A won dispute does not by itself return the fee. anyOf[1]
+             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
@@ -2043,7 +2109,7 @@ export type BalanceTransactionUpdatedInstalledMerchantsEvent = (Exclude<PartnerW
              */
             "merchant_id"?: ((string) | (null));
             /**
-             * Signed net effect on your Flint balance: amount_money minus fee_money in the same
+             * Signed net amount of the movement: amount_money minus fee_money in the same
              * currency. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value):
              * null.
              */
@@ -2223,41 +2289,43 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
      * Example: "USD". object.description (Optional): string. Short text describing the movement,
      * from Flint or your processor. Use it for display, not for matching. object.fee_details
      * (Optional): Array of {@link BalanceTransactionFeeDetail}. Fee sources on a payment charged a
-     * platform fee. Amounts are zero or positive and sum to the magnitude of fee_money. These are
-     * the original charges; later refunds do not reduce them. Absent on movements without a
-     * platform fee or without a payment Flint accepted. object.fee_details[] (Value): {@link
+     * platform fee or a processor fee billed directly to the connected account. Amounts are zero
+     * or positive and sum to the magnitude of fee_money. These are the original charges; later
+     * refunds do not reduce them. Absent on other movements. object.fee_details[] (Value): {@link
      * BalanceTransactionFeeDetail}. One fee source on a payment's balance transaction, with its
      * original charged amount and the platform fee and partner app identifiers when applicable.
      * object.fee_money (Required): {@link MoneyValue}. Fee deducted from this balance movement. On
      * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
-     * carries the breakdown. On disputes and dispute reversals, this includes the processor's
-     * dispute fee charged to your balance or actually returned to it. Charges are positive;
-     * returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700.
-     * A won dispute does not by itself return the fee. Signed monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. object.merchant_id (Required): string.
-     * Merchant whose balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * object.net_money (Required): {@link MoneyValue}. Signed net effect on your Flint balance:
-     * amount_money minus fee_money in the same currency. Signed monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. object.occurred_at (Required): string.
-     * When the balance movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.order (Optional): {@link ExpandedOrderSummary} or null. The order, inlined when you
-     * request expand=order. null when expanded and the transaction has no order_id. Present only
-     * when `expand` includes `order`; `null` when expanded and there is no related order.
-     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
-     * including status, payment and refund status, and pricing and settlement amounts, returned
-     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Optional):
-     * string. The Flint order this movement relates to, such as the order a payment was for.
-     * Absent when the movement isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * object.payout_id (Optional): string. The payout that carried this balance transaction to
-     * your bank. Set once, when that payout's contents are prepared, and never changed afterward,
-     * including if the payout later fails or is reversed. Absent until then, and on transactions
-     * no payout carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
-     * object.related_balance_transaction_ids (Required): Array of string. Earlier balance
-     * transactions this one is linked to, including the exact payment principal a refund returns,
-     * the payout transaction that a payout_failure, payout_cancellation, or payout_reversal
-     * returns, or the collection a merchant_billing_collection_reversal reverses. Empty when there
-     * are none. object.related_balance_transaction_ids[] (Value): string. Example:
+     * carries Flint's breakdown. When your processor bills the connected account directly, this
+     * also includes the processor's processing fee. On disputes and dispute reversals, this
+     * includes the processor's dispute fee charged to your balance or actually returned to it.
+     * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has
+     * a net amount of -5700. A won dispute does not by itself return the fee. Signed monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. object.merchant_id
+     * (Required): string. Merchant whose balance this transaction moved. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.net_money (Required): {@link MoneyValue}. Signed
+     * net amount of the movement: amount_money minus fee_money in the same currency. Signed
+     * monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.occurred_at (Required): string. When the balance movement happened. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.order (Optional): {@link
+     * ExpandedOrderSummary} or null. The order, inlined when you request expand=order. null when
+     * expanded and the transaction has no order_id. Present only when `expand` includes `order`;
+     * `null` when expanded and there is no related order. object.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummary}. An order's summary fields, including status, payment and refund
+     * status, and pricing and settlement amounts, returned when the order is expanded.
+     * object.order.anyOf[2] (Value): null. object.order_id (Optional): string. The Flint order
+     * this movement relates to, such as the order a payment was for. Absent when the movement
+     * isn't tied to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". object.payout_id
+     * (Optional): string. The payout that carried this balance transaction to your bank. Set once,
+     * when that payout's contents are prepared, and never changed afterward, including if the
+     * payout later fails or is reversed. Absent until then, and on transactions no payout carries.
+     * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.related_balance_transaction_ids (Required):
+     * Array of string. Earlier balance transactions this one is linked to, including the exact
+     * payment principal a refund returns, the payout transaction that a payout_failure,
+     * payout_cancellation, or payout_reversal returns, or the collection a
+     * merchant_billing_collection_reversal reverses. Empty when there are none.
+     * object.related_balance_transaction_ids[] (Value): string. Example:
      * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". object.related_resource (Optional): {@link
      * ResourceReference}. The Flint resource behind this movement: a payment_intent,
      * payment_split, refund, dispute, payout, payout_destination, merchant_billing_invoice, or
@@ -2302,35 +2370,37 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
      * for display, not for matching. previous_attributes.description.anyOf[2] (Value): null.
      * previous_attributes.fee_details (Optional): Array of {@link
      * BalanceTransactionFeeDetailPreviousAttributes} or null. Fee sources on a payment charged a
-     * platform fee. Amounts are zero or positive and sum to the magnitude of fee_money. These are
-     * the original charges; later refunds do not reduce them. Absent on movements without a
-     * platform fee or without a payment Flint accepted. previous_attributes.fee_details.anyOf[1]
-     * (Value): Array of {@link BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on a
-     * payment charged a platform fee. Amounts are zero or positive and sum to the magnitude of
-     * fee_money. These are the original charges; later refunds do not reduce them. Absent on
-     * movements without a platform fee or without a payment Flint accepted.
+     * platform fee or a processor fee billed directly to the connected account. Amounts are zero
+     * or positive and sum to the magnitude of fee_money. These are the original charges; later
+     * refunds do not reduce them. Absent on other movements.
+     * previous_attributes.fee_details.anyOf[1] (Value): Array of {@link
+     * BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on a payment charged a platform
+     * fee or a processor fee billed directly to the connected account. Amounts are zero or
+     * positive and sum to the magnitude of fee_money. These are the original charges; later
+     * refunds do not reduce them. Absent on other movements.
      * previous_attributes.fee_details.anyOf[1][] (Value): {@link
      * BalanceTransactionFeeDetailPreviousAttributes}. previous_attributes.fee_details.anyOf[2]
      * (Value): null. previous_attributes.fee_money (Optional): {@link
      * MoneyValuePreviousAttributes} or null. Fee deducted from this balance movement. On payments,
      * this is processing_fee_money plus every add-on fee in add_on_fees plus
      * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
-     * carries the breakdown. On disputes and dispute reversals, this includes the processor's
-     * dispute fee charged to your balance or actually returned to it. Charges are positive;
-     * returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700.
-     * A won dispute does not by itself return the fee. previous_attributes.fee_money.anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.fee_money.anyOf[2]
-     * (Value): null. previous_attributes.merchant_id (Optional): string or null. Merchant whose
-     * balance this transaction moved. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * Merchant whose balance this transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * carries Flint's breakdown. When your processor bills the connected account directly, this
+     * also includes the processor's processing fee. On disputes and dispute reversals, this
+     * includes the processor's dispute fee charged to your balance or actually returned to it.
+     * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has
+     * a net amount of -5700. A won dispute does not by itself return the fee.
+     * previous_attributes.fee_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * previous_attributes.fee_money.anyOf[2] (Value): null. previous_attributes.merchant_id
+     * (Optional): string or null. Merchant whose balance this transaction moved.
+     * previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose balance this
+     * transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.net_money
-     * (Optional): {@link MoneyValuePreviousAttributes} or null. Signed net effect on your Flint
-     * balance: amount_money minus fee_money in the same currency.
-     * previous_attributes.net_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.net_money.anyOf[2] (Value): null. previous_attributes.occurred_at
-     * (Optional): string or null. When the balance movement happened.
-     * previous_attributes.occurred_at.anyOf[1] (Value): string. When the balance movement
-     * happened. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Signed net amount of the movement:
+     * amount_money minus fee_money in the same currency. previous_attributes.net_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.net_money.anyOf[2]
+     * (Value): null. previous_attributes.occurred_at (Optional): string or null. When the balance
+     * movement happened. previous_attributes.occurred_at.anyOf[1] (Value): string. When the
+     * balance movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * previous_attributes.occurred_at.anyOf[2] (Value): null. previous_attributes.order
      * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The order, inlined when
      * you request expand=order. null when expanded and the transaction has no order_id. Present
@@ -2408,22 +2478,24 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
          * ^[A-Z]{3}$. Example: "USD". description (Optional): string. Short text describing the
          * movement, from Flint or your processor. Use it for display, not for matching.
          * fee_details (Optional): Array of {@link BalanceTransactionFeeDetail}. Fee sources on a
-         * payment charged a platform fee. Amounts are zero or positive and sum to the magnitude of
-         * fee_money. These are the original charges; later refunds do not reduce them. Absent on
-         * movements without a platform fee or without a payment Flint accepted. fee_details[]
-         * (Value): {@link BalanceTransactionFeeDetail}. One fee source on a payment's balance
-         * transaction, with its original charged amount and the platform fee and partner app
-         * identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee deducted from
-         * this balance movement. On payments, this is processing_fee_money plus every add-on fee
-         * in add_on_fees plus platform_fee.amount_money when a partner app charged a platform fee;
-         * the payment intent carries the breakdown. On disputes and dispute reversals, this
-         * includes the processor's dispute fee charged to your balance or actually returned to it.
-         * Charges are positive; returned fees are negative. A dispute of -4200 with a fee of 1500
-         * has a net amount of -5700. A won dispute does not by itself return the fee. Signed
-         * monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * merchant_id (Required): string. Merchant whose balance this transaction moved. Example:
+         * payment charged a platform fee or a processor fee billed directly to the connected
+         * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
+         * the original charges; later refunds do not reduce them. Absent on other movements.
+         * fee_details[] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
+         * payment's balance transaction, with its original charged amount and the platform fee and
+         * partner app identifiers when applicable. fee_money (Required): {@link MoneyValue}. Fee
+         * deducted from this balance movement. On payments, this is processing_fee_money plus
+         * every add-on fee in add_on_fees plus platform_fee.amount_money when a partner app
+         * charged a platform fee; the payment intent carries Flint's breakdown. When your
+         * processor bills the connected account directly, this also includes the processor's
+         * processing fee. On disputes and dispute reversals, this includes the processor's dispute
+         * fee charged to your balance or actually returned to it. Charges are positive; returned
+         * fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A
+         * won dispute does not by itself return the fee. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. merchant_id (Required): string.
+         * Merchant whose balance this transaction moved. Example:
          * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". net_money (Required): {@link MoneyValue}. Signed net
-         * effect on your Flint balance: amount_money minus fee_money in the same currency. Signed
+         * amount of the movement: amount_money minus fee_money in the same currency. Signed
          * monetary amount represented as integer minor units plus an ISO 4217 currency code.
          * occurred_at (Required): string. When the balance movement happened. Format: date-time.
          * Example: "2026-08-02T16:00:00Z". order (Optional): {@link ExpandedOrderSummary} or null.
@@ -2490,23 +2562,24 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
              */
             "description"?: string;
             /**
-             * Fee sources on a payment charged a platform fee. Amounts are zero or positive and
-             * sum to the magnitude of fee_money. These are the original charges; later refunds do
-             * not reduce them. Absent on movements without a platform fee or without a payment
-             * Flint accepted. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source on a
-             * payment's balance transaction, with its original charged amount and the platform fee
-             * and partner app identifiers when applicable.
+             * Fee sources on a payment charged a platform fee or a processor fee billed directly
+             * to the connected account. Amounts are zero or positive and sum to the magnitude of
+             * fee_money. These are the original charges; later refunds do not reduce them. Absent
+             * on other movements. [] (Value): {@link BalanceTransactionFeeDetail}. One fee source
+             * on a payment's balance transaction, with its original charged amount and the
+             * platform fee and partner app identifiers when applicable.
              */
             "fee_details"?: Array<BalanceTransactionFeeDetail>;
             /**
              * Fee deducted from this balance movement. On payments, this is processing_fee_money
              * plus every add-on fee in add_on_fees plus platform_fee.amount_money when a partner
-             * app charged a platform fee; the payment intent carries the breakdown. On disputes
-             * and dispute reversals, this includes the processor's dispute fee charged to your
-             * balance or actually returned to it. Charges are positive; returned fees are
-             * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won
-             * dispute does not by itself return the fee. Signed monetary amount represented as
-             * integer minor units plus an ISO 4217 currency code.
+             * app charged a platform fee; the payment intent carries Flint's breakdown. When your
+             * processor bills the connected account directly, this also includes the processor's
+             * processing fee. On disputes and dispute reversals, this includes the processor's
+             * dispute fee charged to your balance or actually returned to it. Charges are
+             * positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has a
+             * net amount of -5700. A won dispute does not by itself return the fee. Signed
+             * monetary amount represented as integer minor units plus an ISO 4217 currency code.
              */
             "fee_money": MoneyValue;
             /**
@@ -2515,7 +2588,7 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
              */
             "merchant_id": string;
             /**
-             * Signed net effect on your Flint balance: amount_money minus fee_money in the same
+             * Signed net amount of the movement: amount_money minus fee_money in the same
              * currency. Signed monetary amount represented as integer minor units plus an ISO 4217
              * currency code.
              */
@@ -2636,80 +2709,81 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
          * your processor. Use it for display, not for matching. description.anyOf[2] (Value):
          * null. fee_details (Optional): Array of {@link
          * BalanceTransactionFeeDetailPreviousAttributes} or null. Fee sources on a payment charged
-         * a platform fee. Amounts are zero or positive and sum to the magnitude of fee_money.
-         * These are the original charges; later refunds do not reduce them. Absent on movements
-         * without a platform fee or without a payment Flint accepted. fee_details.anyOf[1]
+         * a platform fee or a processor fee billed directly to the connected account. Amounts are
+         * zero or positive and sum to the magnitude of fee_money. These are the original charges;
+         * later refunds do not reduce them. Absent on other movements. fee_details.anyOf[1]
          * (Value): Array of {@link BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on
-         * a payment charged a platform fee. Amounts are zero or positive and sum to the magnitude
-         * of fee_money. These are the original charges; later refunds do not reduce them. Absent
-         * on movements without a platform fee or without a payment Flint accepted.
+         * a payment charged a platform fee or a processor fee billed directly to the connected
+         * account. Amounts are zero or positive and sum to the magnitude of fee_money. These are
+         * the original charges; later refunds do not reduce them. Absent on other movements.
          * fee_details.anyOf[1][] (Value): {@link BalanceTransactionFeeDetailPreviousAttributes}.
          * fee_details.anyOf[2] (Value): null. fee_money (Optional): {@link
          * MoneyValuePreviousAttributes} or null. Fee deducted from this balance movement. On
          * payments, this is processing_fee_money plus every add-on fee in add_on_fees plus
          * platform_fee.amount_money when a partner app charged a platform fee; the payment intent
-         * carries the breakdown. On disputes and dispute reversals, this includes the processor's
-         * dispute fee charged to your balance or actually returned to it. Charges are positive;
-         * returned fees are negative. A dispute of -4200 with a fee of 1500 has a net amount of
-         * -5700. A won dispute does not by itself return the fee. fee_money.anyOf[1] (Value):
-         * {@link MoneyValuePreviousAttributes}. fee_money.anyOf[2] (Value): null. merchant_id
-         * (Optional): string or null. Merchant whose balance this transaction moved.
-         * merchant_id.anyOf[1] (Value): string. Merchant whose balance this transaction moved.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. net_money
-         * (Optional): {@link MoneyValuePreviousAttributes} or null. Signed net effect on your
-         * Flint balance: amount_money minus fee_money in the same currency. net_money.anyOf[1]
-         * (Value): {@link MoneyValuePreviousAttributes}. net_money.anyOf[2] (Value): null.
-         * occurred_at (Optional): string or null. When the balance movement happened.
-         * occurred_at.anyOf[1] (Value): string. When the balance movement happened. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". occurred_at.anyOf[2] (Value): null. order
-         * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The order, inlined
-         * when you request expand=order. null when expanded and the transaction has no order_id.
-         * Present only when `expand` includes `order`; `null` when expanded and there is no
-         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
-         * order.anyOf[2] (Value): null. order_id (Optional): string or null. The Flint order this
-         * movement relates to, such as the order a payment was for. Absent when the movement isn't
-         * tied to an order. order_id.anyOf[1] (Value): string. The Flint order this movement
-         * relates to, such as the order a payment was for. Absent when the movement isn't tied to
-         * an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
-         * payout_id (Optional): string or null. The payout that carried this balance transaction
-         * to your bank. Set once, when that payout's contents are prepared, and never changed
-         * afterward, including if the payout later fails or is reversed. Absent until then, and on
-         * transactions no payout carries. payout_id.anyOf[1] (Value): string. The payout that
-         * carried this balance transaction to your bank. Set once, when that payout's contents are
-         * prepared, and never changed afterward, including if the payout later fails or is
-         * reversed. Absent until then, and on transactions no payout carries. Example:
-         * "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_id.anyOf[2] (Value): null.
-         * related_balance_transaction_ids (Optional): Array of string or null. Earlier balance
-         * transactions this one is linked to, including the exact payment principal a refund
-         * returns, the payout transaction that a payout_failure, payout_cancellation, or
-         * payout_reversal returns, or the collection a merchant_billing_collection_reversal
-         * reverses. Empty when there are none. related_balance_transaction_ids.anyOf[1] (Value):
-         * Array of string. Earlier balance transactions this one is linked to, including the exact
+         * carries Flint's breakdown. When your processor bills the connected account directly,
+         * this also includes the processor's processing fee. On disputes and dispute reversals,
+         * this includes the processor's dispute fee charged to your balance or actually returned
+         * to it. Charges are positive; returned fees are negative. A dispute of -4200 with a fee
+         * of 1500 has a net amount of -5700. A won dispute does not by itself return the fee.
+         * fee_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. fee_money.anyOf[2]
+         * (Value): null. merchant_id (Optional): string or null. Merchant whose balance this
+         * transaction moved. merchant_id.anyOf[1] (Value): string. Merchant whose balance this
+         * transaction moved. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2]
+         * (Value): null. net_money (Optional): {@link MoneyValuePreviousAttributes} or null.
+         * Signed net amount of the movement: amount_money minus fee_money in the same currency.
+         * net_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. net_money.anyOf[2]
+         * (Value): null. occurred_at (Optional): string or null. When the balance movement
+         * happened. occurred_at.anyOf[1] (Value): string. When the balance movement happened.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". occurred_at.anyOf[2] (Value): null.
+         * order (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The order,
+         * inlined when you request expand=order. null when expanded and the transaction has no
+         * order_id. Present only when `expand` includes `order`; `null` when expanded and there is
+         * no related order. order.anyOf[1] (Value): {@link
+         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
+         * (Optional): string or null. The Flint order this movement relates to, such as the order
+         * a payment was for. Absent when the movement isn't tied to an order. order_id.anyOf[1]
+         * (Value): string. The Flint order this movement relates to, such as the order a payment
+         * was for. Absent when the movement isn't tied to an order. Example:
+         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. payout_id (Optional):
+         * string or null. The payout that carried this balance transaction to your bank. Set once,
+         * when that payout's contents are prepared, and never changed afterward, including if the
+         * payout later fails or is reversed. Absent until then, and on transactions no payout
+         * carries. payout_id.anyOf[1] (Value): string. The payout that carried this balance
+         * transaction to your bank. Set once, when that payout's contents are prepared, and never
+         * changed afterward, including if the payout later fails or is reversed. Absent until
+         * then, and on transactions no payout carries. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+         * payout_id.anyOf[2] (Value): null. related_balance_transaction_ids (Optional): Array of
+         * string or null. Earlier balance transactions this one is linked to, including the exact
          * payment principal a refund returns, the payout transaction that a payout_failure,
          * payout_cancellation, or payout_reversal returns, or the collection a
          * merchant_billing_collection_reversal reverses. Empty when there are none.
-         * related_balance_transaction_ids.anyOf[1][] (Value): string. Example:
-         * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ". related_balance_transaction_ids.anyOf[2] (Value):
-         * null. related_resource (Optional): {@link ResourceReferencePreviousAttributes} or null.
-         * The Flint resource behind this movement: a payment_intent, payment_split, refund,
-         * dispute, payout, payout_destination, merchant_billing_invoice, or platform_fee_payout.
-         * Absent when the movement has none. related_resource.anyOf[1] (Value): {@link
-         * ResourceReferencePreviousAttributes}. related_resource.anyOf[2] (Value): null. status
-         * (Optional): string or null. Whether the funds can be paid out yet: pending until they
-         * become available, then available. Only these two values appear, and the change to
-         * available sends balance_transaction.updated. Value enum: "pending", "available".
-         * status.anyOf[1] (Value): string. Whether the funds can be paid out yet: pending until
-         * they become available, then available. Only these two values appear, and the change to
-         * available sends balance_transaction.updated. Value enum: "pending", "available".
-         * status.anyOf[2] (Value): null. type (Optional): string or null. Kind of balance
-         * movement. Unmapped movement types are returned as other. Value enum: "inbound_payout",
-         * "inbound_payout_failure", "payment", "refund", "dispute", "dispute_reversal", "return",
-         * "recovery", "payout", "payout_failure", "payout_cancellation", "payout_reversal",
-         * "payout_advance", "payout_advance_funding", "reserve_hold", "reserve_release",
-         * "adjustment", "merchant_billing_collection", "merchant_billing_collection_reversal",
-         * "platform_fee_refund", "platform_fee_payout", "platform_fee_payout_reversal",
-         * "payment_split", "payment_split_reversal", "payment_split_reinstatement",
-         * "payment_split_failure", "seller_shortfall_coverage",
+         * related_balance_transaction_ids.anyOf[1] (Value): Array of string. Earlier balance
+         * transactions this one is linked to, including the exact payment principal a refund
+         * returns, the payout transaction that a payout_failure, payout_cancellation, or
+         * payout_reversal returns, or the collection a merchant_billing_collection_reversal
+         * reverses. Empty when there are none. related_balance_transaction_ids.anyOf[1][] (Value):
+         * string. Example: "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ".
+         * related_balance_transaction_ids.anyOf[2] (Value): null. related_resource (Optional):
+         * {@link ResourceReferencePreviousAttributes} or null. The Flint resource behind this
+         * movement: a payment_intent, payment_split, refund, dispute, payout, payout_destination,
+         * merchant_billing_invoice, or platform_fee_payout. Absent when the movement has none.
+         * related_resource.anyOf[1] (Value): {@link ResourceReferencePreviousAttributes}.
+         * related_resource.anyOf[2] (Value): null. status (Optional): string or null. Whether the
+         * funds can be paid out yet: pending until they become available, then available. Only
+         * these two values appear, and the change to available sends balance_transaction.updated.
+         * Value enum: "pending", "available". status.anyOf[1] (Value): string. Whether the funds
+         * can be paid out yet: pending until they become available, then available. Only these two
+         * values appear, and the change to available sends balance_transaction.updated. Value
+         * enum: "pending", "available". status.anyOf[2] (Value): null. type (Optional): string or
+         * null. Kind of balance movement. Unmapped movement types are returned as other. Value
+         * enum: "inbound_payout", "inbound_payout_failure", "payment", "refund", "dispute",
+         * "dispute_reversal", "return", "recovery", "payout", "payout_failure",
+         * "payout_cancellation", "payout_reversal", "payout_advance", "payout_advance_funding",
+         * "reserve_hold", "reserve_release", "adjustment", "merchant_billing_collection",
+         * "merchant_billing_collection_reversal", "platform_fee_refund", "platform_fee_payout",
+         * "platform_fee_payout_reversal", "payment_split", "payment_split_reversal",
+         * "payment_split_reinstatement", "payment_split_failure", "seller_shortfall_coverage",
          * "seller_shortfall_coverage_reversal", "other". type.anyOf[1] (Value): string. Kind of
          * balance movement. Unmapped movement types are returned as other. Value enum:
          * "inbound_payout", "inbound_payout_failure", "payment", "refund", "dispute",
@@ -2758,14 +2832,14 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
              */
             "description"?: ((string) | (null));
             /**
-             * Fee sources on a payment charged a platform fee. Amounts are zero or positive and
-             * sum to the magnitude of fee_money. These are the original charges; later refunds do
-             * not reduce them. Absent on movements without a platform fee or without a payment
-             * Flint accepted. anyOf[1] (Value): Array of {@link
+             * Fee sources on a payment charged a platform fee or a processor fee billed directly
+             * to the connected account. Amounts are zero or positive and sum to the magnitude of
+             * fee_money. These are the original charges; later refunds do not reduce them. Absent
+             * on other movements. anyOf[1] (Value): Array of {@link
              * BalanceTransactionFeeDetailPreviousAttributes}. Fee sources on a payment charged a
-             * platform fee. Amounts are zero or positive and sum to the magnitude of fee_money.
-             * These are the original charges; later refunds do not reduce them. Absent on
-             * movements without a platform fee or without a payment Flint accepted. anyOf[1][]
+             * platform fee or a processor fee billed directly to the connected account. Amounts
+             * are zero or positive and sum to the magnitude of fee_money. These are the original
+             * charges; later refunds do not reduce them. Absent on other movements. anyOf[1][]
              * (Value): {@link BalanceTransactionFeeDetailPreviousAttributes}. anyOf[2] (Value):
              * null.
              */
@@ -2773,12 +2847,13 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
             /**
              * Fee deducted from this balance movement. On payments, this is processing_fee_money
              * plus every add-on fee in add_on_fees plus platform_fee.amount_money when a partner
-             * app charged a platform fee; the payment intent carries the breakdown. On disputes
-             * and dispute reversals, this includes the processor's dispute fee charged to your
-             * balance or actually returned to it. Charges are positive; returned fees are
-             * negative. A dispute of -4200 with a fee of 1500 has a net amount of -5700. A won
-             * dispute does not by itself return the fee. anyOf[1] (Value): {@link
-             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             * app charged a platform fee; the payment intent carries Flint's breakdown. When your
+             * processor bills the connected account directly, this also includes the processor's
+             * processing fee. On disputes and dispute reversals, this includes the processor's
+             * dispute fee charged to your balance or actually returned to it. Charges are
+             * positive; returned fees are negative. A dispute of -4200 with a fee of 1500 has a
+             * net amount of -5700. A won dispute does not by itself return the fee. anyOf[1]
+             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
              */
             "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
             /**
@@ -2788,7 +2863,7 @@ export type BalanceTransactionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnv
              */
             "merchant_id"?: ((string) | (null));
             /**
-             * Signed net effect on your Flint balance: amount_money minus fee_money in the same
+             * Signed net amount of the movement: amount_money minus fee_money in the same
              * currency. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value):
              * null.
              */
@@ -3103,7 +3178,7 @@ export type BalanceTransactionsListParams = {
         | "payment_split")[]>;
     /**
      * Filter by related_resource.resource_id. pattern:
-     * ^((ad|afri|ba|bag|bal|bam|baoa|basa|bav|bepevt|betr|bses|btxn|bue|bun|bunc|bup|busrc|caddr|cagr|capsnap|catid|ccaevt|ccop|cdel|cdom|cecr|ch|clg|clla|cn|cna|cnart|cnlease|cnli|cnmut|cof|cpoc|cpop|cs|cscv|cses|cslimr|csrt|ctex|ctg|cus|cver|dca|dcb|dcbr|dcgrp|ddiag|defc|deff|demo|dev|dleg|dls|dlsr|dmet|dmetr|dms|dmsevt|dmslink|dmsopen|dopt|dp|dprof|dprofr|dqt|drate|drev|dreval|dsel|dsle|dti|du|dzone|dzoner|edat|edel|egrt|fbc|fbr|fev|file|fnt|frw|fsu|ful|fw|fwad|fwcmd|fwcon|fwph|fwpm|fwss|gc|gcg|gcl|gcn|gcpra|gcr|gct|gfd|hat|hce|hcr|hev|hin|hlk|hnt|hrp|hsl|hsr|hth|hwm|iacr|iaevt|iksevt|iksop|img|indel|inevt|inlf|inv|inv_cmd|invadj|invapp|invart|invc|invcln|invi|invl|invlease|invli|invm|invp|invpa|invpay|invpv|invr|invrea|invrec|invrecln|invrln|invse|invt|invtr|invtrln|iomevt|ipt|ivat|key|li|lk|lka|lkp|lkpa|lkpk|lkr|loc|mac|mace|mbbal|mbclaim|mbe|mbin|mbout|mca|mcdchg|mcdsub|mcfr|mcr|mcra|mcrecon|mcrve|menv|mer|mfa|mfce|mg|mod|mpafc|mpagr|mpfa|mpfc|mre|mrecv|mrp|ms|msa|msg|msinv|msinvl|mso|msu|mtac|ntc|ntf|oacr|oact|oalk|och|ocra|oed|olim|olimas|olra|omp|opahold|opaleg|opaobs|opaop|opard|oparp|opasd|opasgen|opasm|opasp|opat|opaum|opcred|opra|oprhold|opsa|opt|optv|ord|ordisp|org|orp|orr|otpial|otra|ovst|pac|pacr|pact|paog|papp|pasg|pat|patok|pava|pavc|pcae|pcal|pcb|pcfg|pchkr|pcode|pcri|pcrr|pcsch|pdest|peat|pendact|pfbal|pfbt|pfee|pfhi|pfhold|pfi|pfinc|pfloss|pflrec|pfpo|pfr|pfrb|pfrf|pfrl|pfs|phold|pi|pia|pilm|pinst|piop|pipf|pkg|pki|pl|plan|plcf|ple|plli|plog|pm|pmcr|pmdom|po|poe|polog|ppac|ppd|pppa|pppr|ppta|pra|pref|prl|prlp|prod|promo|prrc|prt|prtn|psact|pses|pset|psetop|psinc|psplit|psrev|psu|pvimg|pvlaunch|pvscn|pvses|pvshare|pvw|ra|rbuy|rcaa|rcs|rdl|rdr|rdrcfg|rdrpres|recon|ref|rep|ret|retact|retadj|retcmd|retdsp|retfx|retinli|retins|retli|retrc|retrcli|retrepli|retres|retresli|retshli|rev|rl|rli|rlia|rliar|rlima|rlog|rpoe|rpol|rpolv|rprev|rra|rrq|rrsn|rta|rtba|rule|saa|sdmig|sdts|sdtu|set|sfba|sfpd|shl|shop|shp|sli|smf|soffer|spc|spcc|spli|spol|sppd|spr|ssu|sub|tac|tae|tcae|tcb|tcbr|tce|tclk|tcn|test|tip|tkt|trg|txb|usr|var|watt|wdel|whcl|whep|whev|whout|whrc|wid|ws)_[0-9A-HJKMNP-TV-Z]{26}|fwa_[A-Z2-7]+|fwc_[A-Z2-7]+|fwin_[0-9a-f]+|req_([0-9a-f]+|caller_supplied_rate|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$.
+     * ^((ad|afri|ba|bag|bal|bam|baoa|basa|bav|bepevt|betr|bses|btxn|bue|bun|bunc|bup|busrc|caddr|cagr|capsnap|catid|ccaevt|ccop|cdel|cdom|cecr|ch|clg|clla|cn|cna|cnart|cnlease|cnli|cnmut|cof|cpoc|cpop|cs|cscv|cses|cslimr|csrt|ctex|ctg|cus|cver|dca|dcb|dcbr|dcgrp|ddiag|defc|deff|demo|dev|dleg|dls|dlsr|dmet|dmetr|dms|dmsevt|dmslink|dmsopen|dopt|dp|dprof|dprofr|dqt|drate|drev|dreval|dsel|dsle|dti|du|dzone|dzoner|edat|edel|egrt|fbc|fbr|fev|file|fnt|frw|fsu|ful|fw|fwad|fwcmd|fwcon|fwph|fwpm|fwss|gc|gcg|gcia|gcl|gcn|gcpra|gcr|gct|gfd|hat|hce|hcr|hev|hin|hlk|hnt|hrp|hsl|hsr|hth|hwm|iacr|iaevt|iksevt|iksop|img|imp|impe|indel|inevt|inlf|inv|inv_cmd|invadj|invapp|invart|invc|invcln|invi|invl|invlease|invli|invm|invp|invpa|invpay|invpv|invr|invrea|invrec|invrecln|invrln|invse|invt|invtr|invtrln|iomevt|ipt|ivat|key|li|lk|lka|lkp|lkpa|lkpk|lkr|loc|mac|mace|mbbal|mbclaim|mbe|mbin|mbout|mca|mcdchg|mcdsub|mcfr|mcr|mcra|mcrecon|mcrve|menv|mer|mfa|mfce|mg|mod|mpafc|mpagr|mpfa|mpfc|mre|mrecv|mrp|ms|msa|msg|msinv|msinvl|mso|msu|mtac|ntc|ntf|oacr|oact|oalk|och|ocra|oed|olim|olimas|olra|omp|opahold|opaleg|opaobs|opaop|opard|oparp|opasd|opasgen|opasm|opasp|opat|opaum|opcred|opra|oprhold|opsa|opt|optv|ord|ordisp|org|orp|orr|otpial|otra|ovst|pac|pacr|pact|paog|papp|pasg|pat|patok|pava|pavc|pcae|pcal|pcb|pcfg|pchkr|pcode|pcri|pcrr|pcsch|pdest|peat|pendact|pfbal|pfbt|pfee|pfhi|pfhold|pfi|pfinc|pfloss|pflrec|pfpo|pfr|pfrb|pfrf|pfrl|pfs|phold|pi|pia|pilm|pinst|piop|pipf|pkg|pki|pl|plan|plcf|ple|plli|plog|pm|pmcr|pmdom|po|poe|polog|ppac|ppd|pppa|pppr|ppta|pra|pref|prl|prlp|prod|promo|prrc|prt|prtn|psact|pses|pset|psetop|psinc|psplit|psrev|psu|pvimg|pvlaunch|pvscn|pvses|pvshare|pvw|ra|rbuy|rcaa|rcs|rdl|rdr|rdrcfg|rdrpres|recon|ref|rep|ret|retact|retadj|retcmd|retdsp|retfx|retinli|retins|retli|retrc|retrcli|retrepli|retres|retresli|retshli|rev|rl|rli|rlia|rliar|rlima|rlog|rpoe|rpol|rpolv|rprev|rra|rrq|rrsn|rta|rtba|rule|saa|sdmig|sdts|sdtu|set|sfba|sfpd|shl|shop|shp|sli|smf|soffer|spc|spcc|spli|spol|sppd|spr|ssu|sub|tac|tae|tcae|tcb|tcbr|tce|tclk|tcn|test|tip|tkt|trg|txb|usr|var|watt|wdel|whcl|whep|whev|whout|whrc|wid|ws)_[0-9A-HJKMNP-TV-Z]{26}|fwa_[A-Z2-7]+|fwc_[A-Z2-7]+|fwin_[0-9a-f]+|req_([0-9a-f]+|caller_supplied_rate|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$.
      * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
     "related_resource_id"?: InputValue<string>;
@@ -4191,6 +4266,22 @@ export type Bundle = {
      */
     "images": Array<ImageAttachment>;
     /**
+     * Stock availability for one order line, returned on bundle reads and list rows.
+     * `available_quantity` counts whole bundles, up to 9,999 bundles and 9,999 license keys on the
+     * line. Flint routes tracked components together and checks each license key pool against the
+     * total quantity its components need per bundle. Both generated and pool-backed keys count
+     * toward the line's key limit. `status` is `routing_source_required` if tracked components
+     * need a usable routing source, `not_tracked` if no component tracks inventory or uses a
+     * license key pool, `out_of_stock` if the available quantity is zero, `low_stock` if at least
+     * one bundle is available and any pool is at or below its low-stock threshold, and `in_stock`
+     * otherwise. `inventory_routing_source` reports the source evaluated for tracked components
+     * and is `null` when there are none. Reading availability holds no stock and has no effect on
+     * `version`. Write responses and webhooks omit this field. See `is_available_for_sale` for
+     * sale status. Routed inventory and license key stock for one order line, computed at read
+     * time. Reads hold no stock.
+     */
+    "inventory_availability"?: InventoryAvailability;
+    /**
      * Whether the bundle can be sold now: it is `active`, has at least one component, every
      * component's variant and product are `active`, and `delivery_configuration_status` isn't
      * `action_required`. Stock isn't considered.
@@ -4249,6 +4340,7 @@ export type Bundle = {
 export type BundleArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
+        "actor"?: ReturnActor;
         "object": WebhookBundle;
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -4282,6 +4374,7 @@ export type BundleArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, 
     | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
+        "actor"?: ReturnActor;
         "object": WebhookBundle;
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -4329,14 +4422,18 @@ export type BundleArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, 
 export type BundleArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookBundle}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `modifier_set`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.barcode (Optional): string or null. Barcode
-     * assigned to this sellable item. previous_attributes.barcode.anyOf[1] (Value): string.
-     * Barcode assigned to this sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
      * previous_attributes.bundle_id (Optional): string or null. Stable identifier of the bundle.
      * previous_attributes.bundle_id.anyOf[1] (Value): string. Stable identifier of the bundle.
      * Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". previous_attributes.bundle_id.anyOf[2] (Value):
@@ -4427,7 +4524,14 @@ export type BundleArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`.
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
          */
         "object": WebhookBundle;
         /**
@@ -4689,14 +4793,18 @@ export type BundleArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvel
 export type BundleArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookBundle}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `modifier_set`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.barcode (Optional): string or null. Barcode
-     * assigned to this sellable item. previous_attributes.barcode.anyOf[1] (Value): string.
-     * Barcode assigned to this sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
      * previous_attributes.bundle_id (Optional): string or null. Stable identifier of the bundle.
      * previous_attributes.bundle_id.anyOf[1] (Value): string. Stable identifier of the bundle.
      * Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". previous_attributes.bundle_id.anyOf[2] (Value):
@@ -4787,7 +4895,14 @@ export type BundleArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obj
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`.
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
          */
         "object": WebhookBundle;
         /**
@@ -5202,6 +5317,7 @@ export type BundleComponentVariantSummaryPreviousAttributes = {
 export type BundleCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
+        "actor"?: ReturnActor;
         "object": WebhookBundle;
     };
     "event_source"?: ("merchant") & ("merchant");
@@ -5210,6 +5326,7 @@ export type BundleCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
     | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
+        "actor"?: ReturnActor;
         "object": WebhookBundle;
     };
     "event_source"?: ("installed_merchants") & ("installed_merchants");
@@ -5232,12 +5349,22 @@ export type BundleCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
 export type BundleCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookBundle}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `modifier_set`.
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`.
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
          */
         "object": WebhookBundle;
     };
@@ -5287,12 +5414,22 @@ export type BundleCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
 export type BundleCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookBundle}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `modifier_set`.
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`.
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
          */
         "object": WebhookBundle;
     };
@@ -5346,6 +5483,7 @@ export type BundleResponse = {
 export type BundleUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
+        "actor"?: ReturnActor;
         "object": WebhookBundle;
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -5379,6 +5517,7 @@ export type BundleUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
     | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
+        "actor"?: ReturnActor;
         "object": WebhookBundle;
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -5426,14 +5565,18 @@ export type BundleUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
 export type BundleUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookBundle}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `modifier_set`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.barcode (Optional): string or null. Barcode
-     * assigned to this sellable item. previous_attributes.barcode.anyOf[1] (Value): string.
-     * Barcode assigned to this sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
      * previous_attributes.bundle_id (Optional): string or null. Stable identifier of the bundle.
      * previous_attributes.bundle_id.anyOf[1] (Value): string. Stable identifier of the bundle.
      * Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". previous_attributes.bundle_id.anyOf[2] (Value):
@@ -5524,7 +5667,14 @@ export type BundleUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`.
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
          */
         "object": WebhookBundle;
         /**
@@ -5786,14 +5936,18 @@ export type BundleUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
 export type BundleUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): {@link WebhookBundle}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `modifier_set`. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.barcode (Optional): string or null. Barcode
-     * assigned to this sellable item. previous_attributes.barcode.anyOf[1] (Value): string.
-     * Barcode assigned to this sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
+     *  actor (Optional): {@link ReturnActor}. Who caused this event, captured when the change
+     * commits. Omitted when the event predates actor attribution or attribution is unavailable.
+     * Who performed a return action: a buyer, merchant, integration, or the system, with an
+     * optional ID. object (Required): {@link WebhookBundle}. The resource snapshot, without
+     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
+     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
+     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
      * previous_attributes.bundle_id (Optional): string or null. Stable identifier of the bundle.
      * previous_attributes.bundle_id.anyOf[1] (Value): string. Stable identifier of the bundle.
      * Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". previous_attributes.bundle_id.anyOf[2] (Value):
@@ -5884,7 +6038,14 @@ export type BundleUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      */
     "data"?: {
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`.
+         * Who caused this event, captured when the change commits. Omitted when the event predates
+         * actor attribution or attribution is unavailable. Who performed a return action: a buyer,
+         * merchant, integration, or the system, with an optional ID.
+         */
+        "actor"?: ReturnActor;
+        /**
+         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+         * `inventory_availability`.
          */
         "object": WebhookBundle;
         /**
@@ -6626,13 +6787,14 @@ export type BuyerCheckoutProblemResource = {
     /**
      * Which condition affects the checkout. Value enum: "delivery_selection_stale",
      * "delivery_selection_invalid", "delivery_unreadable", "payment_in_progress",
-     * "processor_payments_paused".
+     * "processor_payments_paused", "payment_account_disconnected".
      */
     "code": "delivery_selection_stale"
         | "delivery_selection_invalid"
         | "delivery_unreadable"
         | "payment_in_progress"
         | "processor_payments_paused"
+        | "payment_account_disconnected"
         | (string & {});
     /**
      * What the caller can do about the problem, and whether retrying the same request can help.
@@ -6643,840 +6805,3 @@ export type BuyerCheckoutProblemResource = {
     /** How serious the problem is. Value enum: "error". */
     "severity": "error" | (string & {});
 };
-/** A session in which a buyer completes an order's payment. */
-export type BuyerCheckoutSession = {
-    /**
-     * The payment attempt now collecting this checkout's order, the same attempt as the order's
-     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
-     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
-     * URL are left out; the pay response carries them. An attempt to pay an order.
-     */
-    "active_payment_attempt"?: BuyerOrderPaymentAttempt;
-    /**
-     * Contact the buyer entered in checkout before paying, saved with the session's checkout
-     * credential. Separate from merchant-supplied prefill and customer_prefill from the customer
-     * record. Omitted until the buyer saves or clears a field. When a checkout session payment
-     * omits buyer_contact.email or buyer_contact.phone, Flint uses these values. Flint clears the
-     * contact 30 days after the session ends, and when a customer linked to the session is
-     * deleted. Buyer contact supplied with payment or saved during checkout.
-     */
-    "buyer_contact"?: CheckoutBuyerContact;
-    /** What checkout asks the buyer for. Each field you leave out uses your checkout settings. */
-    "buyer_fields"?: CheckoutBuyerFields;
-    /**
-     * Whether to offer promotion-code entry now. True only while the session is open, is not in
-     * recovery, and merchant promotion policy allows codes. An explicit
-     * promotion_config.codes_enabled wins; null offers entry only when this merchant has an active
-     * code promotion whose schedule includes now, in the session's environment. Recomputed on each
-     * read. This hint does not change code admission: checkout lifecycle, promotion_config, and
-     * merchant policy still apply.
-     */
-    "can_apply_promotion_code": boolean;
-    /**
-     * Whether checkout offers the buyer the option to save the card they type for faster checkout
-     * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
-     * collected card. False when the merchant turned checkout.saved_payment_details off, customer
-     * accounts are merchant hosted, card is not an available payment option, the checkout collects
-     * an invoice, a subscription, or a return, or the checkout acts for no customer and Flint
-     * cannot email the buyer a verification code. Returned only to the checkout credential; never
-     * in webhook payloads.
-     */
-    "can_save_payment_method"?: boolean;
-    /**
-     * Whether the buyer can save the card they type by giving a US or Canadian mobile phone number
-     * with the payment, in save_payment_method_phone on POST /v1/orders/{order_id}/pay, and
-     * confirming it with a texted code after paying. True while Flint can send texts and either
-     * save_payment_method_requires_verification is true, so the number replaces confirming an
-     * email before paying, or the checkout acts for the customer whose email the buyer confirmed
-     * with this credential, so the number joins that customer's saved details once the buyer
-     * confirms it. Returned only to the checkout credential; never in webhook payloads.
-     */
-    "can_save_payment_method_with_phone"?: boolean;
-    /**
-     * Unique identifier for this checkout session, prefixed `cs_`. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN".
-     */
-    "checkout_session_id": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The custom text this session shows in checkout. Custom text shown in checkout: an order
-     * summary message and a shipping address label.
-     */
-    "custom_text"?: CheckoutCustomTextConfig;
-    /**
-     * The store's customer account, where the buyer can see this purchase and manage a
-     * subscription it starts. A stable link that opens the account wherever the merchant's
-     * `customer_account` settings put it; the buyer signs in there if needed. Pass it as Apple
-     * Pay's `managementURL` for a subscription. Omitted from webhooks, and when the account can't
-     * be resolved. Format: uri. Example: "https://example.com/receipt".
-     */
-    "customer_account_url"?: string;
-    /**
-     * The customer of the session's order. Omitted when the order has none. A checkout credential
-     * issued for this session acts for this customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Contact and default addresses of the customer the checkout acts for, with the recipient name
-     * on its default shipping address: the customer the merchant created the session for, or the
-     * customer whose email the buyer confirmed in it. Present on GET and PATCH responses while the
-     * session is open and acts for a customer. Separate from merchant-supplied prefill and
-     * buyer_contact saved by the buyer. Returned only to the checkout credential; never in webhook
-     * payloads. Details the buyer's checkout can prefill from the customer it acts for.
-     */
-    "customer_prefill"?: CheckoutCustomerPrefill;
-    /**
-     * Current delivery choices for Flint-owned pricing. External pricing reports
-     * requires_explicit_quote; reading this field does not request a delivery quote. Omitted when
-     * the session is not open, has no order, or Flint cannot read its delivery. The delivery
-     * options Flint derived for a checkout as a buyer sees them: choice groups, input
-     * requirements, and evaluation status.
-     */
-    "delivery"?: CheckoutDerivedDeliveryResource;
-    /**
-     * Immutable delivery method assignment captured when the checkout was created. [] (Value):
-     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "delivery_method_ids": Array<string>;
-    /**
-     * Whether the order has at least one remaining quote-resolved fulfillment choice that must be
-     * selected before payment.
-     */
-    "delivery_selection_required": boolean;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /**
-     * The lifetime the session got. expires_at is its deadline. Omitted for invoice sessions,
-     * which take their deadline from the invoice. Format: int64.
-     */
-    "expires_in_seconds"?: number;
-    /**
-     * Where the buyer completes a gift card challenge for this checkout. Returned on
-     * single-session reads, session create and update responses, checkout launch results, and
-     * customer verification confirmation results while the session is open and can show the
-     * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection results.
-     * A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`.
-     */
-    "gift_card_challenge"?: CheckoutGiftCardChallenge;
-    /**
-     * ID of the invoice a session of type `invoice` collects payment for. Absent for other types.
-     * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id"?: string;
-    /**
-     * Whether the checkout is in its payment recovery window after its deadline. The checkout
-     * credential can recover only an attempt it started. Merchant reads can also report a
-     * merchant-started attempt.
-     */
-    "is_in_recovery": boolean;
-    /**
-     * The terms and policy links this session shows the buyer, and whether the buyer must accept
-     * the terms. Legal settings for a checkout: whether buyers must accept terms, and links to the
-     * terms, refund policy, shipping policy, and contract.
-     */
-    "legal"?: LegalSettings;
-    /**
-     * The merchant's square icon, shown in browser tabs and compact headers. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}` when the merchant has one; other responses and
-     * webhooks omit it. An image with its URL, size, and alt text.
-     */
-    "merchant_icon"?: Image;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * The merchant's logo. Returned by `GET /v1/checkout-sessions/{checkout_session_id}` when the
-     * merchant has one; other responses and webhooks omit it. An image with its URL, size, and alt
-     * text.
-     */
-    "merchant_logo"?: Image;
-    /**
-     * The merchant's business name, which hosted checkout shows when `theme.title` is unset. Reads
-     * `Merchant` when the merchant has not set a business name. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
-     */
-    "merchant_name"?: string;
-    /**
-     * How the buyer can reach the merchant for help: the support email, phone, and URL the
-     * merchant set. Present on GET and PATCH responses when the merchant set at least one of them.
-     * Show it where your checkout tells the buyer to contact the merchant, such as an expired or
-     * closed checkout, or your receipt. Returned only to the checkout credential; never in webhook
-     * payloads. The merchant's support contact. Each field is omitted when the merchant has not
-     * set it.
-     */
-    "merchant_support"?: CheckoutMerchantSupport;
-    /**
-     * ID of the order the session collects payment for, fixed at creation. Absent when the session
-     * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: string;
-    /** Origin of the page that renders this headless checkout. Omitted when not set. */
-    "page_origin"?: string;
-    /**
-     * Whether at least one saved card this checkout lists would be refused for the current
-     * delivery destination because the paying credential last confirmed a code more than 15
-     * minutes ago. Request a code with purpose pay_to_new_address, without email or channel, and
-     * confirm it with this credential before paying. A Flint wallet card can still pay to an
-     * address in that wallet while this is true for a store saved card. Pickup and orders that
-     * ship nothing never require this verification. Returned only to the checkout credential.
-     * Returned only to the checkout credential; never in webhook payloads.
-     */
-    "pay_to_new_address_requires_verification"?: boolean;
-    /**
-     * Guidance for collecting a payment source. Checkout-credential reads include it only while
-     * the session is open. Returned only to the checkout credential; never in webhook payloads.
-     * What a client needs to collect payment for a buyer's order. The `stripe` field holds the
-     * Stripe values.
-     */
-    "payment_collection"?: BuyerPaymentCollection;
-    /**
-     * IDs of the payment intents for the session's order. Absent when the order has none. []
-     * (Value): string. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_ids"?: Array<string>;
-    /**
-     * ID of the payment link the session was started from. Absent when it was not started from a
-     * payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
-     */
-    "payment_link_id"?: string;
-    /**
-     * The current image of the payment link that opened this session. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}` when that link has an image; other responses
-     * and webhooks omit it. An image with its URL, size, and alt text.
-     */
-    "payment_link_image"?: Image;
-    /**
-     * The card the buyer saved pending with this checkout's payment, and whether they confirmed
-     * it. Present on GET and PATCH responses after a payment that paid the order in full, or that
-     * was approved for the merchant to capture later, and saved a card this way. Without a number,
-     * confirmation requires an emailed code. A checkout whose payment is approved stays open until
-     * the capture. Returned only to the checkout credential; never in webhook payloads. A card the
-     * buyer saved with this checkout's payment that waits for a code. It works for nothing until
-     * the buyer confirms it with a code: request one with POST
-     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications and purpose
-     * confirm_saved_payment_method.
-     */
-    "payment_method_save"?: CheckoutPaymentMethodSave;
-    /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "payment_return_url"?: string;
-    /**
-     * Configured payment options for merchant credentials; currently available payment options for
-     * the checkout credential. Payment settings for a checkout: the enabled payment options and a
-     * note shown with payment.
-     */
-    "payments"?: CheckoutPaymentConfig;
-    /**
-     * Contact details and addresses to fill in for the buyer, who can change them. For a customer
-     * with saved addresses, Flint fills in any address you leave out, and reads include it. With
-     * quick_pay or subscription_plan and automatic tax on, a prefilled address sets the order's
-     * tax location. Not changed by what the buyer types; for that, read buyer_contact.
-     * customer_prefill is what the checkout credential reads from the customer record.
-     */
-    "prefill"?: CheckoutPrefill;
-    /**
-     * Named conditions that affect checkout completion. Follow each problem's remediation action
-     * instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means
-     * another payment for the order must finish before this checkout can complete. When Flint
-     * cannot read the checkout's delivery, the read still succeeds and reports
-     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
-     * its next action's reason_code names the error. [] (Value): {@link
-     * BuyerCheckoutProblemResource}. A checkout problem shown to the buyer, including whether it
-     * blocks completion and how to resolve it.
-     */
-    "problems": Array<BuyerCheckoutProblemResource>;
-    /**
-     * Whether automatic promotions apply to this session and whether the buyer can enter promotion
-     * codes. Promotion settings for a checkout: whether automatic promotions apply and whether the
-     * buyer can apply promotion codes.
-     */
-    "promotion_config"?: CheckoutPromotionConfig;
-    /**
-     * When the restricted payment-attempt recovery window ends. `null` when the session has no
-     * recovery window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "recovery_expires_at"?: string | null;
-    /**
-     * The payment attempt in the recovery window. Only merchant reads report a merchant-started
-     * attempt. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
-     */
-    "recovery_payment_attempt_id"?: string;
-    /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
-     */
-    "redirects"?: CheckoutRedirects;
-    /**
-     * All buyer-visible refunds on this session’s order, including refunds made by the store. Uses
-     * the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an
-     * array, with [] when there are none, and omitted from other responses and webhooks. A failed
-     * refund with failure_reason refund_abandoned could not be completed: tell the buyer to
-     * contact the store to get their money back. [] (Value): {@link BuyerRefund}. Money returned
-     * against a collected payment.
-     */
-    "refunds"?: Array<BuyerRefund>;
-    /**
-     * Whether saving a new card or using saved cards needs the buyer to confirm their email with a
-     * code. A new card can be saved pending with the payment and confirmed on the receipt; using
-     * saved cards still needs the code before paying. True when can_save_payment_method is true
-     * and the checkout acts for no customer for this credential: the merchant created it without
-     * one, and either the buyer has not confirmed an email with this credential, or the customer
-     * whose email they confirmed has since changed that email or been deleted. A credential other
-     * than the one a confirmation returned, such as the hosted checkout link opened on another
-     * device, reads true. Send the code with POST
-     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications. False while the checkout
-     * acts for a customer, and whenever can_save_payment_method is false. Returned only to the
-     * checkout credential; never in webhook payloads.
-     */
-    "save_payment_method_requires_verification"?: boolean;
-    /**
-     * What save_payment_method keeps, present when can_save_payment_method is true: card, a card
-     * the buyer types into checkout. Show the save option with that payment method only. A pay
-     * request that sends save_payment_method: true with Apple Pay, Google Pay, a bank account, or
-     * Affirm, through a confirmation token created with setup_future_usage none, still pays, and
-     * its payment attempt's payment_method_save reports not_saved. The values can grow. Returned
-     * only to the checkout credential; never in webhook payloads. [] enum: "card". [] (Value):
-     * string. Value enum: "card".
-     */
-    "save_payment_method_types"?: Array<"card" | (string & {})>;
-    /**
-     * Guidance for collecting a payment method to save. Checkout-credential reads include it only
-     * while the session is open. Returned only to the checkout credential; never in webhook
-     * payloads. Client guidance for saving a payment method on the merchant's connected account.
-     */
-    "setup_collection"?: BuyerSetupCollection;
-    /** ID of the shop that started checkout. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
-    "shop_id"?: string;
-    /**
-     * Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when
-     * the merchant's agreement with Flint removes it. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
-     */
-    "show_flint_mark"?: boolean;
-    /**
-     * Where the session is in its lifecycle. Only an `open` session accepts payment.
-     * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
-     * "partially_paid", "expired", "closed", "invalidated".
-     */
-    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | (string & {});
-    /**
-     * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
-     * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id"?: string;
-    /**
-     * Renewal terms a subscription checkout commits the buyer to. Frozen when the session's order
-     * was created, so later plan changes do not alter them. Absent when the checkout starts no
-     * subscription. Renewal terms a subscription checkout commits the buyer to. Frozen when the
-     * session's order was created, so later plan changes do not alter them.
-     */
-    "subscription_terms"?: CheckoutSubscriptionTerms;
-    /**
-     * ID of the session that replaced this one. Present when `terminal_reason` is `superseded`.
-     * Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     */
-    "superseding_checkout_session_id"?: string;
-    /**
-     * How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-     * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-     */
-    "surface": "hosted" | "headless" | (string & {});
-    /**
-     * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
-     * session: whether it collects tax and any tax location the merchant fixed.
-     */
-    "tax"?: CheckoutSessionTax;
-    /**
-     * Why the session ended. The checkout credential can still read its own closed or expired
-     * session; every other call is refused because the session is not open. order_paid_elsewhere
-     * applies only to invalidated sessions when payment succeeds or partially succeeds outside the
-     * session. order_mutated applies when an edit closes or completes its order, or ends an
-     * invoice, return-resolution, or subscription-plan session. Other merchant edits keep hosted
-     * and headless sessions open. A session already past expires_at ends with expired before the
-     * edit is applied. Value enum: "payment_succeeded", "payment_partially_succeeded", "expired",
-     * "closed_by_merchant", "order_mutated", "superseded", "order_paid_elsewhere",
-     * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
-     * "invoice_balance_changed".
-     */
-    "terminal_reason"?: "payment_succeeded"
-        | "payment_partially_succeeded"
-        | "expired"
-        | "closed_by_merchant"
-        | "order_mutated"
-        | "superseded"
-        | "order_paid_elsewhere"
-        | "invoice_paid_elsewhere"
-        | "invoice_voided"
-        | "invoice_uncollectible"
-        | "invoice_balance_changed"
-        | (string & {});
-    /**
-     * The theme checkout renders with: your branding settings, with the session's `title`,
-     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
-     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
-     * radius, font family, and title that style a checkout, taken from the session or link theme
-     * or the merchant's branding settings.
-     */
-    "theme"?: CheckoutTheme;
-    /**
-     * The tip options this session offers the buyer. Tip settings for a checkout: whether tips are
-     * enabled, the percent or fixed amount options, the default tip, and custom tips.
-     */
-    "tip"?: CheckoutTipConfig;
-    /**
-     * What the session collects payment for, fixed at creation. Value enum: "order", "quick_pay",
-     * "subscription_plan", "invoice", "payment_link", "shop".
-     */
-    "type": "order" | "quick_pay" | "subscription_plan" | "invoice" | "payment_link" | "shop" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Hosted checkout URL that carries a one-time launch credential. Send the buyer here to pay.
-     * Present only for hosted sessions read with a merchant credential that can manage checkout
-     * sessions. Launch results include it for hosted sessions: create, payment-link resolve, and
-     * invoice and return-resolution checkout. Omitted for headless sessions.
-     */
-    "url"?: string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-/**
- * The session returned when launching checkout. Use `url` for hosted checkout or
- * `checkout_auth_token` for headless checkout. A session in which a buyer completes an order's
- * payment.
- */
-export type BuyerCheckoutSessionLaunch = ({
-    /**
-     * The payment attempt now collecting this checkout's order, the same attempt as the order's
-     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
-     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
-     * URL are left out; the pay response carries them. An attempt to pay an order.
-     */
-    "active_payment_attempt"?: BuyerOrderPaymentAttempt;
-    /**
-     * Contact the buyer entered in checkout before paying, saved with the session's checkout
-     * credential. Separate from merchant-supplied prefill and customer_prefill from the customer
-     * record. Omitted until the buyer saves or clears a field. When a checkout session payment
-     * omits buyer_contact.email or buyer_contact.phone, Flint uses these values. Flint clears the
-     * contact 30 days after the session ends, and when a customer linked to the session is
-     * deleted. Buyer contact supplied with payment or saved during checkout.
-     */
-    "buyer_contact"?: CheckoutBuyerContact;
-    /** What checkout asks the buyer for. Each field you leave out uses your checkout settings. */
-    "buyer_fields"?: CheckoutBuyerFields;
-    /**
-     * Whether to offer promotion-code entry now. True only while the session is open, is not in
-     * recovery, and merchant promotion policy allows codes. An explicit
-     * promotion_config.codes_enabled wins; null offers entry only when this merchant has an active
-     * code promotion whose schedule includes now, in the session's environment. Recomputed on each
-     * read. This hint does not change code admission: checkout lifecycle, promotion_config, and
-     * merchant policy still apply.
-     */
-    "can_apply_promotion_code": boolean;
-    /**
-     * Whether checkout offers the buyer the option to save the card they type for faster checkout
-     * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
-     * collected card. False when the merchant turned checkout.saved_payment_details off, customer
-     * accounts are merchant hosted, card is not an available payment option, the checkout collects
-     * an invoice, a subscription, or a return, or the checkout acts for no customer and Flint
-     * cannot email the buyer a verification code. Returned only to the checkout credential; never
-     * in webhook payloads.
-     */
-    "can_save_payment_method"?: boolean;
-    /**
-     * Whether the buyer can save the card they type by giving a US or Canadian mobile phone number
-     * with the payment, in save_payment_method_phone on POST /v1/orders/{order_id}/pay, and
-     * confirming it with a texted code after paying. True while Flint can send texts and either
-     * save_payment_method_requires_verification is true, so the number replaces confirming an
-     * email before paying, or the checkout acts for the customer whose email the buyer confirmed
-     * with this credential, so the number joins that customer's saved details once the buyer
-     * confirms it. Returned only to the checkout credential; never in webhook payloads.
-     */
-    "can_save_payment_method_with_phone"?: boolean;
-    /**
-     * Unique identifier for this checkout session, prefixed `cs_`. Example:
-     * "cs_01KEZF7C004JRWFW43H037MQRN".
-     */
-    "checkout_session_id": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The custom text this session shows in checkout. Custom text shown in checkout: an order
-     * summary message and a shipping address label.
-     */
-    "custom_text"?: CheckoutCustomTextConfig;
-    /**
-     * The store's customer account, where the buyer can see this purchase and manage a
-     * subscription it starts. A stable link that opens the account wherever the merchant's
-     * `customer_account` settings put it; the buyer signs in there if needed. Pass it as Apple
-     * Pay's `managementURL` for a subscription. Omitted from webhooks, and when the account can't
-     * be resolved. Format: uri. Example: "https://example.com/receipt".
-     */
-    "customer_account_url"?: string;
-    /**
-     * The customer of the session's order. Omitted when the order has none. A checkout credential
-     * issued for this session acts for this customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Contact and default addresses of the customer the checkout acts for, with the recipient name
-     * on its default shipping address: the customer the merchant created the session for, or the
-     * customer whose email the buyer confirmed in it. Present on GET and PATCH responses while the
-     * session is open and acts for a customer. Separate from merchant-supplied prefill and
-     * buyer_contact saved by the buyer. Returned only to the checkout credential; never in webhook
-     * payloads. Details the buyer's checkout can prefill from the customer it acts for.
-     */
-    "customer_prefill"?: CheckoutCustomerPrefill;
-    /**
-     * Current delivery choices for Flint-owned pricing. External pricing reports
-     * requires_explicit_quote; reading this field does not request a delivery quote. Omitted when
-     * the session is not open, has no order, or Flint cannot read its delivery. The delivery
-     * options Flint derived for a checkout as a buyer sees them: choice groups, input
-     * requirements, and evaluation status.
-     */
-    "delivery"?: CheckoutDerivedDeliveryResource;
-    /**
-     * Immutable delivery method assignment captured when the checkout was created. [] (Value):
-     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "delivery_method_ids": Array<string>;
-    /**
-     * Whether the order has at least one remaining quote-resolved fulfillment choice that must be
-     * selected before payment.
-     */
-    "delivery_selection_required": boolean;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /**
-     * The lifetime the session got. expires_at is its deadline. Omitted for invoice sessions,
-     * which take their deadline from the invoice. Format: int64.
-     */
-    "expires_in_seconds"?: number;
-    /**
-     * Where the buyer completes a gift card challenge for this checkout. Returned on
-     * single-session reads, session create and update responses, checkout launch results, and
-     * customer verification confirmation results while the session is open and can show the
-     * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection results.
-     * A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`.
-     */
-    "gift_card_challenge"?: CheckoutGiftCardChallenge;
-    /**
-     * ID of the invoice a session of type `invoice` collects payment for. Absent for other types.
-     * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id"?: string;
-    /**
-     * Whether the checkout is in its payment recovery window after its deadline. The checkout
-     * credential can recover only an attempt it started. Merchant reads can also report a
-     * merchant-started attempt.
-     */
-    "is_in_recovery": boolean;
-    /**
-     * The terms and policy links this session shows the buyer, and whether the buyer must accept
-     * the terms. Legal settings for a checkout: whether buyers must accept terms, and links to the
-     * terms, refund policy, shipping policy, and contract.
-     */
-    "legal"?: LegalSettings;
-    /**
-     * The merchant's square icon, shown in browser tabs and compact headers. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}` when the merchant has one; other responses and
-     * webhooks omit it. An image with its URL, size, and alt text.
-     */
-    "merchant_icon"?: Image;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * The merchant's logo. Returned by `GET /v1/checkout-sessions/{checkout_session_id}` when the
-     * merchant has one; other responses and webhooks omit it. An image with its URL, size, and alt
-     * text.
-     */
-    "merchant_logo"?: Image;
-    /**
-     * The merchant's business name, which hosted checkout shows when `theme.title` is unset. Reads
-     * `Merchant` when the merchant has not set a business name. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
-     */
-    "merchant_name"?: string;
-    /**
-     * How the buyer can reach the merchant for help: the support email, phone, and URL the
-     * merchant set. Present on GET and PATCH responses when the merchant set at least one of them.
-     * Show it where your checkout tells the buyer to contact the merchant, such as an expired or
-     * closed checkout, or your receipt. Returned only to the checkout credential; never in webhook
-     * payloads. The merchant's support contact. Each field is omitted when the merchant has not
-     * set it.
-     */
-    "merchant_support"?: CheckoutMerchantSupport;
-    /**
-     * ID of the order the session collects payment for, fixed at creation. Absent when the session
-     * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: string;
-    /** Origin of the page that renders this headless checkout. Omitted when not set. */
-    "page_origin"?: string;
-    /**
-     * Whether at least one saved card this checkout lists would be refused for the current
-     * delivery destination because the paying credential last confirmed a code more than 15
-     * minutes ago. Request a code with purpose pay_to_new_address, without email or channel, and
-     * confirm it with this credential before paying. A Flint wallet card can still pay to an
-     * address in that wallet while this is true for a store saved card. Pickup and orders that
-     * ship nothing never require this verification. Returned only to the checkout credential.
-     * Returned only to the checkout credential; never in webhook payloads.
-     */
-    "pay_to_new_address_requires_verification"?: boolean;
-    /**
-     * Guidance for collecting a payment source. Checkout-credential reads include it only while
-     * the session is open. Returned only to the checkout credential; never in webhook payloads.
-     * What a client needs to collect payment for a buyer's order. The `stripe` field holds the
-     * Stripe values.
-     */
-    "payment_collection"?: BuyerPaymentCollection;
-    /**
-     * IDs of the payment intents for the session's order. Absent when the order has none. []
-     * (Value): string. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_ids"?: Array<string>;
-    /**
-     * ID of the payment link the session was started from. Absent when it was not started from a
-     * payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
-     */
-    "payment_link_id"?: string;
-    /**
-     * The current image of the payment link that opened this session. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}` when that link has an image; other responses
-     * and webhooks omit it. An image with its URL, size, and alt text.
-     */
-    "payment_link_image"?: Image;
-    /**
-     * The card the buyer saved pending with this checkout's payment, and whether they confirmed
-     * it. Present on GET and PATCH responses after a payment that paid the order in full, or that
-     * was approved for the merchant to capture later, and saved a card this way. Without a number,
-     * confirmation requires an emailed code. A checkout whose payment is approved stays open until
-     * the capture. Returned only to the checkout credential; never in webhook payloads. A card the
-     * buyer saved with this checkout's payment that waits for a code. It works for nothing until
-     * the buyer confirms it with a code: request one with POST
-     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications and purpose
-     * confirm_saved_payment_method.
-     */
-    "payment_method_save"?: CheckoutPaymentMethodSave;
-    /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "payment_return_url"?: string;
-    /**
-     * Configured payment options for merchant credentials; currently available payment options for
-     * the checkout credential. Payment settings for a checkout: the enabled payment options and a
-     * note shown with payment.
-     */
-    "payments"?: CheckoutPaymentConfig;
-    /**
-     * Contact details and addresses to fill in for the buyer, who can change them. For a customer
-     * with saved addresses, Flint fills in any address you leave out, and reads include it. With
-     * quick_pay or subscription_plan and automatic tax on, a prefilled address sets the order's
-     * tax location. Not changed by what the buyer types; for that, read buyer_contact.
-     * customer_prefill is what the checkout credential reads from the customer record.
-     */
-    "prefill"?: CheckoutPrefill;
-    /**
-     * Named conditions that affect checkout completion. Follow each problem's remediation action
-     * instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means
-     * another payment for the order must finish before this checkout can complete. When Flint
-     * cannot read the checkout's delivery, the read still succeeds and reports
-     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
-     * its next action's reason_code names the error. [] (Value): {@link
-     * BuyerCheckoutProblemResource}. A checkout problem shown to the buyer, including whether it
-     * blocks completion and how to resolve it.
-     */
-    "problems": Array<BuyerCheckoutProblemResource>;
-    /**
-     * Whether automatic promotions apply to this session and whether the buyer can enter promotion
-     * codes. Promotion settings for a checkout: whether automatic promotions apply and whether the
-     * buyer can apply promotion codes.
-     */
-    "promotion_config"?: CheckoutPromotionConfig;
-    /**
-     * When the restricted payment-attempt recovery window ends. `null` when the session has no
-     * recovery window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "recovery_expires_at"?: string | null;
-    /**
-     * The payment attempt in the recovery window. Only merchant reads report a merchant-started
-     * attempt. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
-     */
-    "recovery_payment_attempt_id"?: string;
-    /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
-     */
-    "redirects"?: CheckoutRedirects;
-    /**
-     * All buyer-visible refunds on this session’s order, including refunds made by the store. Uses
-     * the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an
-     * array, with [] when there are none, and omitted from other responses and webhooks. A failed
-     * refund with failure_reason refund_abandoned could not be completed: tell the buyer to
-     * contact the store to get their money back. [] (Value): {@link BuyerRefund}. Money returned
-     * against a collected payment.
-     */
-    "refunds"?: Array<BuyerRefund>;
-    /**
-     * Whether saving a new card or using saved cards needs the buyer to confirm their email with a
-     * code. A new card can be saved pending with the payment and confirmed on the receipt; using
-     * saved cards still needs the code before paying. True when can_save_payment_method is true
-     * and the checkout acts for no customer for this credential: the merchant created it without
-     * one, and either the buyer has not confirmed an email with this credential, or the customer
-     * whose email they confirmed has since changed that email or been deleted. A credential other
-     * than the one a confirmation returned, such as the hosted checkout link opened on another
-     * device, reads true. Send the code with POST
-     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications. False while the checkout
-     * acts for a customer, and whenever can_save_payment_method is false. Returned only to the
-     * checkout credential; never in webhook payloads.
-     */
-    "save_payment_method_requires_verification"?: boolean;
-    /**
-     * What save_payment_method keeps, present when can_save_payment_method is true: card, a card
-     * the buyer types into checkout. Show the save option with that payment method only. A pay
-     * request that sends save_payment_method: true with Apple Pay, Google Pay, a bank account, or
-     * Affirm, through a confirmation token created with setup_future_usage none, still pays, and
-     * its payment attempt's payment_method_save reports not_saved. The values can grow. Returned
-     * only to the checkout credential; never in webhook payloads. [] enum: "card". [] (Value):
-     * string. Value enum: "card".
-     */
-    "save_payment_method_types"?: Array<"card" | (string & {})>;
-    /**
-     * Guidance for collecting a payment method to save. Checkout-credential reads include it only
-     * while the session is open. Returned only to the checkout credential; never in webhook
-     * payloads. Client guidance for saving a payment method on the merchant's connected account.
-     */
-    "setup_collection"?: BuyerSetupCollection;
-    /** ID of the shop that started checkout. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
-    "shop_id"?: string;
-    /**
-     * Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when
-     * the merchant's agreement with Flint removes it. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
-     */
-    "show_flint_mark"?: boolean;
-    /**
-     * Where the session is in its lifecycle. Only an `open` session accepts payment.
-     * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
-     * "partially_paid", "expired", "closed", "invalidated".
-     */
-    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | (string & {});
-    /**
-     * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
-     * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id"?: string;
-    /**
-     * Renewal terms a subscription checkout commits the buyer to. Frozen when the session's order
-     * was created, so later plan changes do not alter them. Absent when the checkout starts no
-     * subscription. Renewal terms a subscription checkout commits the buyer to. Frozen when the
-     * session's order was created, so later plan changes do not alter them.
-     */
-    "subscription_terms"?: CheckoutSubscriptionTerms;
-    /**
-     * ID of the session that replaced this one. Present when `terminal_reason` is `superseded`.
-     * Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     */
-    "superseding_checkout_session_id"?: string;
-    /**
-     * How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-     * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-     */
-    "surface": "hosted" | "headless" | (string & {});
-    /**
-     * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
-     * session: whether it collects tax and any tax location the merchant fixed.
-     */
-    "tax"?: CheckoutSessionTax;
-    /**
-     * Why the session ended. The checkout credential can still read its own closed or expired
-     * session; every other call is refused because the session is not open. order_paid_elsewhere
-     * applies only to invalidated sessions when payment succeeds or partially succeeds outside the
-     * session. order_mutated applies when an edit closes or completes its order, or ends an
-     * invoice, return-resolution, or subscription-plan session. Other merchant edits keep hosted
-     * and headless sessions open. A session already past expires_at ends with expired before the
-     * edit is applied. Value enum: "payment_succeeded", "payment_partially_succeeded", "expired",
-     * "closed_by_merchant", "order_mutated", "superseded", "order_paid_elsewhere",
-     * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
-     * "invoice_balance_changed".
-     */
-    "terminal_reason"?: "payment_succeeded"
-        | "payment_partially_succeeded"
-        | "expired"
-        | "closed_by_merchant"
-        | "order_mutated"
-        | "superseded"
-        | "order_paid_elsewhere"
-        | "invoice_paid_elsewhere"
-        | "invoice_voided"
-        | "invoice_uncollectible"
-        | "invoice_balance_changed"
-        | (string & {});
-    /**
-     * The theme checkout renders with: your branding settings, with the session's `title`,
-     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
-     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
-     * radius, font family, and title that style a checkout, taken from the session or link theme
-     * or the merchant's branding settings.
-     */
-    "theme"?: CheckoutTheme;
-    /**
-     * The tip options this session offers the buyer. Tip settings for a checkout: whether tips are
-     * enabled, the percent or fixed amount options, the default tip, and custom tips.
-     */
-    "tip"?: CheckoutTipConfig;
-    /**
-     * What this launch collects. A return balance launch reports `return_resolution`. Later reads
-     * and checkout session events report `order` for that session. Value enum: "order",
-     * "quick_pay", "subscription_plan", "invoice", "payment_link", "shop", "return_resolution".
-     */
-    "type": "order"
-        | "quick_pay"
-        | "subscription_plan"
-        | "invoice"
-        | "payment_link"
-        | "shop"
-        | "return_resolution"
-        | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Hosted checkout URL with a one-time launch credential. Send the buyer here to pay. Omitted
-     * when the session is headless or another credential replays the request.
-     */
-    "url"?: string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
-})
-    & ({
-    /**
-     * Headless checkout credential. Send it as Authorization: Bearer <checkout_auth_token>.
-     * Omitted when the session is hosted or another credential replays the request.
-     */
-    "checkout_auth_token"?: string;
-    /**
-     * One-time identity token returned only when a successful code confirmation remembered the
-     * buyer. Store it on your backend or in an HttpOnly cookie. It never opens saved cards.
-     * minLength: 47. maxLength: 47. pattern: ^rbt_[A-Za-z0-9_-]{43}$.
-     */
-    "remembered_buyer_token"?: string;
-});

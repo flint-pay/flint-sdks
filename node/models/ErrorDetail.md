@@ -10,15 +10,15 @@ One specific failure within an error, with a `code` and `message` plus fields th
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `accepted_auth_types` | Optional | Array of string | Credential types this endpoint accepts, on INVALID_CREDENTIAL with reason wrong_credential_type. The list excludes first-party dashboard sessions and secrets that cannot authenticate requests. Items values: [14 declared values](#errordetail-accepted_auth_types--values). |
+| `accepted_auth_types` | Optional | Array of string | Credential types this endpoint accepts, on INVALID_CREDENTIAL with reason wrong_credential_type. The list excludes first-party dashboard sessions and secrets that cannot authenticate requests. Items values: [17 declared values](#errordetail-accepted_auth_types--values). |
 | `allowed_key_modes` | Optional | Array of string | API key modes in which this scope may be granted. Items values: `"live"`, `"test"`. |
-| `auth_type` | Optional | string | Recognized credential type on INVALID_CREDENTIAL with reason unknown, expired, revoked, or wrong_credential_type. Omitted for malformed headers and first-party dashboard sessions. Values: [14 declared values](#errordetail-accepted_auth_types--values). |
+| `auth_type` | Optional | string | Recognized credential type on INVALID_CREDENTIAL with reason unknown, expired, revoked, or wrong_credential_type. Omitted for malformed headers and first-party dashboard sessions. Values: [17 declared values](#errordetail-accepted_auth_types--values). |
 | `available_by_source_type` | Optional | Map of [MoneyValue](../models/MoneyValue.md#moneyvalue) | Signed available amounts grouped by balance source type on LIMIT_EXCEEDED when the requested amount exceeds the available balance. Keys are an open set; US accounts use card and bank_account. An empty object means no per-source amounts are reported. `available_by_source_type{}`: [field definitions](../models/Balance.md#balanceavailable_by_source_type). |
 | `available_quantity` | Optional | integer | Whole-number quantity currently available for the requested operation; fractional quantities are not supported. On INVENTORY_INSUFFICIENT with reason backorder_limit_reached, this counts sellable stock and excludes backorder capacity. Format: `int64`. |
 | `blocking_resource_count` | Optional | integer | Total number of blocking resources when a dependency refusal publishes a count. blocking_resources lists up to 25 of them. Invoice ownership conflicts use current_resource instead. Format: `int64`. |
 | `blocking_resources` | Optional | Array of [ErrorResourceReference](../models/ErrorResourceReference.md#errorresourcereference) | Resources that must transition or be corrected before the operation can succeed. Dependency conflicts list up to 25 resources, with blocking_resource_count as the total when present. OPERATION_IN_PROGRESS identifies work Flint is finishing, and PAYMENT_ATTEMPT_ACTIVE identifies the active attempt. Buyer credentials do not receive merchant-only blocking resources. On ACTION_NOT_ALLOWED with reason in_progress, a subscription payment retry is included when the buyer can read it. Manual payment conflicts identify their owning invoices. |
 | `bundle_component_id` | Optional | string | Bundle component whose inventory demand cannot be satisfied. Present on INVENTORY_INSUFFICIENT when the demand belongs to a bundle component. Example: `"bunc_01KEZF7C00CQASEZGAPEANTGD1"`. |
-| `capability` | Optional | string | Flint capability associated with this error. On merchant_role_insufficient, the capability the caller needs. Values: [76 declared values](#errordetail-capability-values). |
+| `capability` | Optional | string | Flint capability associated with this error. On merchant_role_insufficient, the capability the caller needs. Values: [78 declared values](#errordetail-capability-values). |
 | `captured_physical_version` | Optional | integer | Physical basis submitted with the observation, or saved on the count line when apply refuses it. Read the current level and physically recount this item before replacing the basis. Format: `int64`. minimum: `0`. |
 | `closed_reason` | Optional | string | How the inventory reservation ended on ACTION_NOT_ALLOWED with reason terminal_status. Values: `"consumed"`, `"released"`, `"expired"`, `"reallocated"`, `"mixed"`, `"adopted"`. |
 | `code` | Required | [ErrorDetailCode](../models/ErrorDetailCode.md#errordetailcode) | On INVALID_REQUEST, one of the detail codes; on every other error, repeats the top-level code. One of the four validation detail codes on INVALID_REQUEST. Other details repeat the top-level code. Values: [45 declared values](#errordetail-code-values). |
@@ -29,7 +29,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 | `current_delivery_selection_id` | Optional | string or null | Current effective delivery selection ID on VERSION_CONFLICT when expected_delivery_selection_id is stale. `null` when no delivery selection is current. Example: `"dsel_01KEZF7C00QC35XBXVXQSCEB2D"`. |
 | `current_disclosure_version` | Optional | string | Current disclosure version. Show the seller the current disclosure from GET /v1/tax-connection and get their agreement before sending its version. |
 | `current_interval` | Optional | string | Current payout schedule interval on ACTION_NOT_ALLOWED with reason configuration_required. Change the payout schedule to manual before creating a standard payout. Values: `"daily"`, `"weekly"`, `"monthly"`. |
-| `current_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Current money amount counted toward the threshold, when the error is threshold-based. On VERSION_CONFLICT, the order's current outstanding balance. On ACTION_NOT_ALLOWED with reason already_applied after a capture amount mismatch, the amount already captured. On an order total floor refusal, the resulting order total. Retained errors keep their captured values. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `current_money`: [field definitions](../models/ErrorDetail.md#errordetailcurrent_money). |
+| `current_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Current money amount counted toward the threshold, when the error is threshold-based. On VERSION_CONFLICT for expected_outstanding_money, the amount the payment would collect, including any gift card share. For a scheduled invoice, this can be one installment. On ACTION_NOT_ALLOWED with reason already_applied after a capture amount mismatch, the amount already captured. On an order total floor refusal, the resulting order total. Retained errors keep their captured values. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `current_money`: [field definitions](../models/ErrorDetail.md#errordetailcurrent_money). |
 | `current_physical_version` | Optional | integer | Current physical version of the inventory level. This is a physical-value assertion, not the resource version in current_version. Format: `int64`. minimum: `0`. |
 | `current_resource` | Optional | object and [ErrorResourceReference](../models/ErrorResourceReference.md#errorresourcereference) or object and [Fulfillment](../models/Fulfillment.md#fulfillment) or object and [Shipment](../models/Shipment.md#shipment) or object and [Package](../models/Package.md#package) or object and [CustomDomain](../models/CustomDomain.md#customdomain) or object and [DeliveryRevocation](../models/DeliveryRevocation.md#deliveryrevocation) | The existing resource reference, custom domain, or delivery revocation on ALREADY_EXISTS. On VERSION_CONFLICT when replace_checkout_session_id is stale, the current checkout session reference. On ACTION_NOT_ALLOWED with reason in_progress when a checkout surface cannot change, the existing checkout session reference. Also the current fulfillment, shipment, or package when a conditional write conflicts with resource state. |
 | `current_selection_id` | Optional | string | Current effective delivery selection ID returned with a selection concurrency conflict. Example: `"dsel_01KEZF7C00QC35XBXVXQSCEB2D"`. |
@@ -64,7 +64,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 | `payout_terms_expires_at` | Optional | string | RFC 3339 timestamp in UTC when new account payout terms end on ACTION_NOT_ALLOWED with reason payout_frequency or payout_delay. Sent at second precision. Choose an allowed schedule or delay, or make the change after this time. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `previous_key_expires_at` | Optional | string | RFC 3339 timestamp when the previous signing key expires on ACTION_NOT_ALLOWED with reason in_progress. Retry after this time, or revoke the current key before rotating if it leaked. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `quota` | Optional | [QuotaDetails](../models/QuotaDetails.md#quotadetails) | Structured resource quota state when the error is caused by quota exhaustion. Storage usage and limits for a resource, returned in the error details when an image quota is exhausted. |
-| `reason` | Optional | string | Stable Flint reason associated with this error. When code is ACTION_NOT_ALLOWED, one of: advance_limit_exceeded, already_applied, archived, authorization_expired, bank_return_not_contestable, cancellation_scheduled, choice_group_unavailable, configuration_required, confirmation_token_unusable, credit_exceeds_charge, credit_note_tax_reconciliation_required, customer_account_mode_conflict, delivery_hold, delivery_requirement_changes, dependency_revoked, derived_from_packages, destination_not_served, disclosure_changed, dispute_payment_unavailable, end_after_reached, environment_not_granted, existing_order_checkout, external_billing_schedule, field_locked, first_period_unpaid, frozen_at_not_later, image_ingestion_restart_required, in_progress, inventory_wait, invoice_finalized, jwt_signing_not_enabled, managed_by_owner, managed_externally, merchant_hosted_customer_accounts, merchant_managed_email, method_unavailable, minimum_charge, mixed_tax_treatment, not_itemized, not_offered, not_paused, offer_subscription, on_hold, order_edit_pending, out_of_order, owner_identity_conflict, package_empty, paid_period_required, payload_expired, payment_attempts_exhausted, payment_collected, payment_disputed, payment_method_not_reusable, payment_method_required, payment_required, payment_split_consent_required, payout_defaults_managed_externally, payout_delay, payout_frequency, period_end_unavailable, plan_change_scheduled, platform_capability_inactive, platform_fee_consent_required, platform_onboarding_required, platform_pending_review, platform_rejected, prepaid_deliveries_remaining, previous_refund_failed, provider_action_unsupported, quantity_not_carried, quantity_unavailable, reader_offline, reader_type_not_supported, reader_unavailable, reconciliation_required, refund_created, refund_unavailable, refund_window_expired, restricted, return_checkout, return_owned, return_tax_mismatch, sales_not_started, sandbox_reset_failed, secret_not_issued, seller_not_ready, simulated_reader_required, status_not_reached, stock_at_risk, store_credit_unavailable, subscription_owned, subscription_terms_locked, terminal_status, test_event, trial_in_progress, unsupported_state, variant_not_targeted, verification_required. When code is ALREADY_EXISTS, one of: dashboard_sign_in_required, device_reader_already_exists, hardware_fingerprint_already_exists. When code is CONCURRENT_MODIFICATION, one of: credit_note_refund_retry_exhausted. When code is DELIVERY_REQUOTE_REQUIRED, one of: calculation_expired, caller_rates_required, destination_changed, input_required, option_expired, quote_expired, quote_revoked, quote_stale, selection_changed, selection_expired, window_expired. When code is EXTERNAL_SERVICE_ERROR, one of: issuer_unavailable, outcome_unknown, rate_callback_failed, rate_unavailable, tax_callback_failed. When code is FORBIDDEN, one of: checkout_launch_token_restricted, checkout_recovery_attempt_mismatch, checkout_recovery_restricted, checkout_session_order_mismatch, checkout_session_payment_required, context_mismatch, demo_session_route_not_allowed, direct_owner_required, environment_grant_required, environment_mismatch, expansion_not_permitted, full_access_required, linked_key_not_allowed, live_mode_required, merchant_access_required, merchant_credential_required, merchant_role_insufficient, not_checkout_session, not_permitted, organization_membership_required, organization_role_insufficient, owner_workflow_required, request_blocked, role_not_assignable, sandbox_not_accessible, sandbox_selection_forbidden, self_role_edit_forbidden, test_mode_required. When code is GIFT_CARD_CHALLENGE_REQUIRED, one of: page_origin_required, proof_rejected, proof_required. When code is IDEMPOTENCY_KEY_REUSED, one of: transport_mismatch. When code is INSUFFICIENT_SCOPE, one of: install_scope_not_granted, scope_not_granted, scope_not_held. When code is INTERNAL_ERROR, one of: repair_required. When code is INVALID_CREDENTIAL, one of: expired, malformed, mode_mismatch, revoked, session_ended, unknown, wrong_credential_type. When code is INVENTORY_INSUFFICIENT, one of: backorder_limit_reached, location_ineligible, location_limit. When code is LIMIT_EXCEEDED, one of: buyer_daily, card_balance, card_daily, insufficient_available_value, merchant_adjustments_daily, merchant_imports_daily, order_edit_balance_due. When code is LIMIT_REACHED, one of: active_readers, checkout_tax_calculations, consecutive_skips, customer_tax_exemptions, daily_demo_sessions, daily_gift_card_purchases, delivery_selection_replacements, enabled_risk_rules, external_paid_orders, image_storage, license_key_activations, merchant_signups, monthly_tax_calculations, owned_merchants, partner_app_credentials, partner_app_install_links, payment_intents_per_order, payment_link_completions, payment_retries_per_period, pending_reports, price_list_prices, product_variants, receipt_recipients, saved_card_codes, shops, test_clock_subscriptions, verification_attempts, verification_codes, webhook_event_streams, webhook_listener_signatures_daily, workload_identities. When code is MERCHANT_NOT_READY, one of: account_rejected, account_sessions_unavailable, account_setup_repair_required, account_setup_unavailable, billing_suspended, business_address_required, capability_blocked, capability_not_requested, capability_pending, capability_unavailable, default_environment_required, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, onboarding_required, payment_account_context_invalid, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, payment_splits_unavailable, platform_funding_unavailable, platform_review, pricing_amount_below_minimum, pricing_fee_at_or_above_amount, pricing_not_authorized, pricing_not_configured, processing_not_enabled, processing_restricted, processor_not_configured, provisioning, requirements_due, seller_origin_unsupported, tax_category_required. When code is OPERATION_IN_PROGRESS, one of: delivery_selection_materializing, reader_busy, reader_screen_clear_unresolved, sandbox_resetting. When code is PAYMENT_OPTION_UNAVAILABLE, one of: action_window_too_short, amount_out_of_range, bounded_inventory_guarantee_not_supported, capability_blocked, capability_pending, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, payment_account_context_invalid, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, platform_funding_unavailable, requirements_due, risk_action_unsupported, transaction_purpose_unresolved. When code is PAYMENT_PROCESSING_UNAVAILABLE, one of: platform_funding_unavailable. When code is PROMOTION_DECLINED, one of: already_applied, automatic_disabled, buy_item_missing, code_invalid, code_required, codes_disabled, currency_mismatch, customer_limit_reached, customer_mismatch, customer_required, exhausted, expired, inactive, max_promotions_reached, minimum_not_met, no_discountable_balance, not_combinable, not_eligible, not_yet_started, recurrence_completed, superseded, superseded_by_better_offer, superseded_by_higher_priority, unknown_type. When code is RATE_LIMIT_EXCEEDED, one of: card_payments_in_progress. When code is RESOURCE_IN_USE, one of: selected_by_active_variants, subscription_balance_due, subscription_payment_pending, subscription_renewal. When code is RESOURCE_NOT_FOUND, one of: email_missing, resource_in_different_environment. When code is SERVICE_UNAVAILABLE, one of: outcome_unknown, processor_unavailable, repair_required, template_not_configured. Additional reasons may be added. Values: [278 declared values](#errordetail-reason-values). |
+| `reason` | Optional | string | Stable Flint reason associated with this error. When code is ACTION_NOT_ALLOWED, one of: advance_limit_exceeded, already_applied, archived, attempt_superseded, authorization_expired, bank_return_not_contestable, cancellation_scheduled, choice_group_unavailable, configuration_required, confirmation_token_unusable, credit_exceeds_charge, credit_note_tax_reconciliation_required, customer_account_mode_conflict, delivery_hold, delivery_requirement_changes, dependency_revoked, derived_from_packages, destination_not_served, disclosure_changed, dispute_payment_unavailable, end_after_reached, environment_not_granted, existing_order_checkout, external_billing_schedule, field_locked, final_sale, first_period_unpaid, frozen_at_not_later, funded_by_exchange, gift_card_tender_ineligible, holds_refunded_units, image_ingestion_restart_required, in_progress, inventory_wait, invoice_collection_unavailable, invoice_finalized, jwt_signing_not_enabled, managed_by_owner, managed_externally, merchant_hosted_customer_accounts, merchant_managed_email, method_unavailable, minimum_charge, mixed_tax_treatment, no_balance_due, non_returnable_item, not_itemized, not_offered, not_paused, offer_subscription, on_hold, order_edit_pending, out_of_order, owner_identity_conflict, package_empty, paid_period_required, payload_expired, payment_attempts_exhausted, payment_collected, payment_disputed, payment_method_not_reusable, payment_method_required, payment_required, payment_split_consent_required, payout_defaults_managed_externally, payout_delay, payout_frequency, period_end_unavailable, plan_change_scheduled, platform_capability_inactive, platform_fee_consent_required, platform_onboarding_required, platform_pending_review, platform_rejected, prepaid_deliveries_remaining, previous_refund_failed, provider_action_unsupported, quantity_not_carried, quantity_unavailable, reader_offline, reader_type_not_supported, reader_unavailable, reconciliation_required, refund_created, refund_unavailable, refund_window_expired, restricted, return_checkout, return_owned, return_tax_mismatch, sales_not_started, sandbox_reset_failed, secret_not_issued, seller_not_ready, simulated_reader_required, status_not_reached, stock_at_risk, store_credit_unavailable, subscription_owned, subscription_terms_locked, tax_destination_committed, terminal_status, test_event, trial_in_progress, unsupported_state, variant_not_targeted, verification_required. When code is ALREADY_EXISTS, one of: dashboard_sign_in_required, device_reader_already_exists, hardware_fingerprint_already_exists. When code is CONCURRENT_MODIFICATION, one of: credit_note_refund_retry_exhausted. When code is DELIVERY_REQUOTE_REQUIRED, one of: calculation_expired, caller_rates_required, destination_changed, input_required, option_expired, quote_expired, quote_revoked, quote_stale, selection_changed, selection_expired, window_expired. When code is EXTERNAL_SERVICE_ERROR, one of: issuer_unavailable, outcome_unknown, rate_callback_failed, rate_unavailable, tax_callback_failed. When code is FORBIDDEN, one of: checkout_launch_token_restricted, checkout_recovery_attempt_mismatch, checkout_recovery_restricted, checkout_session_order_mismatch, checkout_session_payment_required, context_mismatch, demo_session_route_not_allowed, direct_owner_required, environment_grant_required, environment_mismatch, expansion_not_permitted, full_access_required, linked_key_not_allowed, live_mode_required, merchant_access_required, merchant_credential_required, merchant_role_insufficient, not_checkout_session, not_permitted, organization_membership_required, organization_role_insufficient, owner_workflow_required, request_blocked, role_not_assignable, sandbox_not_accessible, sandbox_selection_forbidden, self_role_edit_forbidden, test_mode_required. When code is GIFT_CARD_CHALLENGE_REQUIRED, one of: page_origin_required, proof_rejected, proof_required. When code is IDEMPOTENCY_KEY_REUSED, one of: transport_mismatch. When code is INSUFFICIENT_SCOPE, one of: install_scope_not_granted, scope_not_granted, scope_not_held. When code is INTERNAL_ERROR, one of: repair_required. When code is INVALID_CREDENTIAL, one of: audience_mismatch, expired, malformed, mode_mismatch, revoked, session_ended, unknown, wrong_credential_type. When code is INVALID_REQUEST, one of: image_fetch_failed, image_format_unsupported, image_too_large, image_url_invalid. When code is INVENTORY_INSUFFICIENT, one of: backorder_limit_reached, location_ineligible, location_limit. When code is LIMIT_EXCEEDED, one of: buyer_daily, card_balance, card_daily, insufficient_available_value, merchant_adjustments_daily, merchant_imports_daily, order_edit_balance_due, rejected_entries. When code is LIMIT_REACHED, one of: active_imports, active_readers, checkout_tax_calculations, consecutive_skips, customer_tax_exemptions, daily_demo_sessions, daily_gift_card_purchases, delivery_selection_replacements, enabled_risk_rules, external_paid_orders, image_storage, license_key_activations, merchant_signups, monthly_tax_calculations, notification_contact_confirmations, notification_contacts, owned_merchants, partner_app_credentials, partner_app_install_links, payment_intents_per_order, payment_link_completions, payment_retries_per_period, pending_reports, price_list_prices, product_variants, reader_declines_per_payment, receipt_recipients, sandbox_email_recipients, saved_card_codes, shops, test_clock_subscriptions, verification_attempts, verification_codes, webhook_event_streams, webhook_listener_signatures_daily, workload_identities. When code is MERCHANT_NOT_READY, one of: account_rejected, account_sessions_unavailable, account_setup_repair_required, account_setup_unavailable, billing_suspended, business_address_required, capability_blocked, capability_not_requested, capability_pending, capability_unavailable, default_environment_required, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, onboarding_required, payment_account_context_invalid, payment_account_disconnected, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, payment_splits_unavailable, platform_funding_unavailable, platform_review, pricing_amount_below_minimum, pricing_fee_at_or_above_amount, pricing_not_authorized, pricing_not_configured, processing_not_enabled, processing_restricted, processor_not_configured, provisioning, requirements_due, seller_origin_unsupported, tax_category_required. When code is OPERATION_IN_PROGRESS, one of: delivery_selection_materializing, reader_busy, reader_screen_clear_unresolved, sandbox_resetting. When code is PAYMENT_OPTION_UNAVAILABLE, one of: action_window_too_short, amount_out_of_range, bounded_inventory_guarantee_not_supported, capability_blocked, capability_pending, disabled_by_merchant_settings, disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled, payment_account_context_invalid, payment_account_setup_incomplete, payment_option_access_not_provisioned, payment_option_activation_pending, payment_option_not_available, payment_option_not_in_plan, platform_funding_unavailable, requirements_due, risk_action_unsupported, transaction_purpose_unresolved. When code is PAYMENT_PROCESSING_UNAVAILABLE, one of: platform_funding_unavailable. When code is PROMOTION_DECLINED, one of: already_applied, automatic_disabled, buy_item_missing, code_invalid, code_required, codes_disabled, currency_mismatch, customer_limit_reached, customer_mismatch, customer_required, exhausted, expired, inactive, max_promotions_reached, minimum_not_met, no_discountable_balance, not_combinable, not_eligible, not_yet_started, recurrence_completed, superseded, superseded_by_better_offer, superseded_by_higher_priority, unknown_type. When code is RATE_LIMIT_EXCEEDED, one of: card_payments_in_progress. When code is RESOURCE_IN_USE, one of: selected_by_active_variants, subscription_balance_due, subscription_payment_pending, subscription_renewal. When code is RESOURCE_NOT_FOUND, one of: email_missing, resource_in_different_environment. When code is SERVICE_UNAVAILABLE, one of: outcome_unknown, processor_unavailable, repair_required, template_not_configured. Additional reasons may be added. Values: [299 declared values](#errordetail-reason-values). |
 | `remediation` | Optional | [ErrorRemediation](../models/ErrorRemediation.md#errorremediation) | Recovery guidance for this failure: whether retrying can succeed and what to do next. Omitted on the details of INVALID_REQUEST, where the error's own remediation applies to every input. Recovery guidance for an error: whether and how to `retry`, plus next steps and suggested actions. |
 | `requested_quantity` | Optional | integer | Whole-number quantity submitted by the caller when a quantity-bearing operation conflicts with current capacity; fractional quantities are not supported. Format: `int64`. |
 | `required_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The amount required by the failed check. On INVALID_REQUEST for a refund tender allocation total mismatch, this is the amount the allocations must add up to. On PROMOTION_DECLINED with reason minimum_not_met, this is the minimum purchase amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `required_money`: [field definitions](../models/ErrorDetail.md#errordetailrequired_money). |
@@ -95,6 +95,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 #### ErrorDetail accepted_auth_types [] values
 
 - `"api_key"`
+- `"assistant_connection"`
 - `"cli_login"`
 - `"workload_identity"`
 - `"partner_app"`
@@ -103,6 +104,8 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"checkout_launch"`
 - `"customer_session"`
 - `"invoice_access"`
+- `"assistant_refresh"`
+- `"assistant_code"`
 - `"cli_refresh"`
 - `"customer_refresh"`
 - `"cli_device_code"`
@@ -130,6 +133,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"commerce.credit_notes.manage"`
 - `"commerce.credit_notes.read"`
 - `"commerce.delivery.manage"`
+- `"commerce.gift_card_import_allowances.approve"`
 - `"commerce.gift_cards.manage"`
 - `"commerce.inventory.locations.manage"`
 - `"commerce.inventory.manage"`
@@ -158,6 +162,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"developer.partner_apps.manage"`
 - `"developer.request_logs.read"`
 - `"developer.request_logs.self.read"`
+- `"developer.resource_timelines.read"`
 - `"developer.sandboxes.manage"`
 - `"manage_payout_destinations"`
 - `"manage_payout_settings"`
@@ -283,11 +288,14 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"account_setup_repair_required"`
 - `"account_setup_unavailable"`
 - `"action_window_too_short"`
+- `"active_imports"`
 - `"active_readers"`
 - `"advance_limit_exceeded"`
 - `"already_applied"`
 - `"amount_out_of_range"`
 - `"archived"`
+- `"attempt_superseded"`
+- `"audience_mismatch"`
 - `"authorization_expired"`
 - `"automatic_disabled"`
 - `"backorder_limit_reached"`
@@ -362,18 +370,27 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"external_billing_schedule"`
 - `"external_paid_orders"`
 - `"field_locked"`
+- `"final_sale"`
 - `"first_period_unpaid"`
 - `"frozen_at_not_later"`
 - `"full_access_required"`
+- `"funded_by_exchange"`
+- `"gift_card_tender_ineligible"`
 - `"hardware_fingerprint_already_exists"`
+- `"holds_refunded_units"`
+- `"image_fetch_failed"`
+- `"image_format_unsupported"`
 - `"image_ingestion_restart_required"`
 - `"image_storage"`
+- `"image_too_large"`
+- `"image_url_invalid"`
 - `"in_progress"`
 - `"inactive"`
 - `"input_required"`
 - `"install_scope_not_granted"`
 - `"insufficient_available_value"`
 - `"inventory_wait"`
+- `"invoice_collection_unavailable"`
 - `"invoice_finalized"`
 - `"issuer_unavailable"`
 - `"jwt_signing_not_enabled"`
@@ -402,7 +419,9 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"mixed_tax_treatment"`
 - `"mode_mismatch"`
 - `"monthly_tax_calculations"`
+- `"no_balance_due"`
 - `"no_discountable_balance"`
+- `"non_returnable_item"`
 - `"not_checkout_session"`
 - `"not_combinable"`
 - `"not_eligible"`
@@ -411,6 +430,8 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"not_paused"`
 - `"not_permitted"`
 - `"not_yet_started"`
+- `"notification_contact_confirmations"`
+- `"notification_contacts"`
 - `"offer_subscription"`
 - `"on_hold"`
 - `"onboarding_required"`
@@ -431,6 +452,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"partner_app_install_links"`
 - `"payload_expired"`
 - `"payment_account_context_invalid"`
+- `"payment_account_disconnected"`
 - `"payment_account_setup_incomplete"`
 - `"payment_attempts_exhausted"`
 - `"payment_collected"`
@@ -484,6 +506,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"rate_callback_failed"`
 - `"rate_unavailable"`
 - `"reader_busy"`
+- `"reader_declines_per_payment"`
 - `"reader_offline"`
 - `"reader_screen_clear_unresolved"`
 - `"reader_type_not_supported"`
@@ -494,6 +517,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"refund_created"`
 - `"refund_unavailable"`
 - `"refund_window_expired"`
+- `"rejected_entries"`
 - `"repair_required"`
 - `"request_blocked"`
 - `"requirements_due"`
@@ -506,6 +530,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"risk_action_unsupported"`
 - `"role_not_assignable"`
 - `"sales_not_started"`
+- `"sandbox_email_recipients"`
 - `"sandbox_not_accessible"`
 - `"sandbox_reset_failed"`
 - `"sandbox_resetting"`
@@ -536,6 +561,7 @@ One specific failure within an error, with a `code` and `message` plus fields th
 - `"superseded_by_higher_priority"`
 - `"tax_callback_failed"`
 - `"tax_category_required"`
+- `"tax_destination_committed"`
 - `"template_not_configured"`
 - `"terminal_status"`
 - `"test_clock_subscriptions"`
@@ -575,7 +601,7 @@ Field definitions: [Balance.available_by_source_type{}](../models/Balance.md#bal
 
 ### ErrorDetail.current_money
 
-Current money amount counted toward the threshold, when the error is threshold-based. On VERSION_CONFLICT, the order's current outstanding balance. On ACTION_NOT_ALLOWED with reason already_applied after a capture amount mismatch, the amount already captured. On an order total floor refusal, the resulting order total. Retained errors keep their captured values. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+Current money amount counted toward the threshold, when the error is threshold-based. On VERSION_CONFLICT for expected_outstanding_money, the amount the payment would collect, including any gift card share. For a scheduled invoice, this can be one installment. On ACTION_NOT_ALLOWED with reason already_applied after a capture amount mismatch, the amount already captured. On an order total floor refusal, the resulting order total. Retained errors keep their captured values. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
 Field definitions: [shared fields](MoneyValueInput.md#moneyvalueinput).
 

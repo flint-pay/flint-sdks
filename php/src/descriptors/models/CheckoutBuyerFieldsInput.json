@@ -1,1 +1,1 @@
-{"shared":"CheckoutBuyerFields","dependencies":["CheckoutBuyerFields"]}
+{"shared":"CheckoutBuyerFields","dependencies":["CheckoutBuyerFields","CheckoutMarketingOptIn"]}

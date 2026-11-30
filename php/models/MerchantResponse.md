@@ -32,6 +32,7 @@ Resource, collection, or operation result returned by this request. The business
 | `logo` | Optional | [ImageAttachment](../models/ImageAttachment.md#imageattachment) | The merchant's public brand mark. An image attached to a resource, with its display properties and attachment metadata. `logo`: [field definitions](../models/MerchantResponse.md#merchantresponsedatalogo). |
 | `merchant_id` | Required | string | Stable identifier of the merchant. Example: `"mer_01KEZF7C00KPYH1DDFPCCX3B6E"`. |
 | `metadata` | Optional | Map of string | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them. Map values: maxLength: `4096`. `metadata`: [field definitions](../models/OrderResponse.md#orderresponsedatachargesmetadata). |
+| `payments_account` | Required | [PaymentsAccount](../models/PaymentsAccount.md#paymentsaccount) | The account payments run on in the environment selected by the credential. The account used to process payments in the environment selected by the credential. |
 | `phone` | Optional | string | The account's contact phone number, in international format such as +12125551234. |
 | `readiness` | Required | [MerchantReadiness](../models/MerchantReadiness.md#merchantreadiness) | Whether the merchant can accept payments and receive payouts, and what is still needed. A merchant's readiness to accept payments and receive payouts, with per-capability status and outstanding requirements. `readiness`: [field definitions](../models/MerchantResponse.md#merchantresponsedatareadiness). |
 | `status` | Required | string | Whether Flint lets the account operate. `readiness` says whether payments and payouts are available. Values: `"active"`, `"suspended"`, `"restricted"`, `"closed"`. |
@@ -41,7 +42,7 @@ Resource, collection, or operation result returned by this request. The business
 | `timezone` | Optional | string | Business IANA time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from live business geography when one is available, and omits the field otherwise. Existing resources keep their saved time zone. |
 | `timezone_inferred` | Optional | boolean | True when GET /v1/merchant inferred timezone because the merchant has no saved business time zone. Omitted otherwise. |
 | `updated_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `version` | Required | integer | Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Readiness updates alone do not. Format: `int64`. minimum: `1`. |
+| `version` | Required | integer | Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Payments account ownership changes also advance the version. Readiness updates alone do not. Format: `int64`. minimum: `1`. |
 | `website_url` | Optional | string | The business's website. |
 
 ### MerchantResponse.data.address
@@ -86,23 +87,12 @@ Merchant capability readiness for a payment or money movement capability.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `blocked_since` | Optional | string or null | Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to the reason preserves the start. Flint may treat a brief unblock that it didn't publish as part of the same blocked period. Omitted when the status is not blocked or the start is unknown. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `capability` | Required | string | Flint-owned capability name. Payment capabilities describe transaction acceptance readiness; money movement capabilities describe payout and balance movement readiness. Values: [8 declared values](#merchantresponsedatareadinesscapabilities-capability-values). |
+| `capability` | Required | string | Flint-owned capability name. Payment capabilities describe transaction acceptance readiness; money movement capabilities describe payout and balance movement readiness. Values: [9 declared values](CapabilityReadinessInput.md#capabilityreadinessinput-capability-values). |
 | `domain` | Required | string | Product domain this capability belongs to: payments for payment acceptance or money_movement for balances and payouts. Values: `"money_movement"`, `"payments"`. |
 | `next_actions` | Required | Array of [ReadinessAction](../models/ReadinessAction.md#readinessaction) | Actions that can remediate or refresh this capability when Flint can suggest one. |
 | `requirements` | Required | [ReadinessRequirements](../models/ReadinessRequirements.md#readinessrequirements) | Merchant requirements that affect this capability. Account information requirements for a merchant, grouped as currently due, eventually due, past due, and pending verification. `requirements`: [field definitions](../models/MerchantResponse.md#merchantresponsedatareadinesscapabilitiesrequirements). |
 | `status` | Required | string | Current readiness status for this capability. Values: `"ready"`, `"pending"`, `"blocked"`, `"not_requested"`, `"not_available"`. |
-| `status_reason` | Optional | string | Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review for Flint's own review. `null` when no reason applies. Values: [19 declared values](CapabilityReadinessInput.md#capabilityreadinessinput-status_reason-values). |
-
-#### MerchantResponse.data.readiness.capabilities[] capability values
-
-- `"accept_card_payments"`
-- `"save_payment_methods"`
-- `"accept_affirm_payments"`
-- `"accept_ach_debit_payments"`
-- `"receive_payouts"`
-- `"create_standard_payouts"`
-- `"manage_payout_destinations"`
-- `"manage_payout_settings"`
+| `status_reason` | Optional | string | Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review when Flint pauses payments, payouts, or both for its own review. `null` when no reason applies. Values: [22 declared values](CapabilityReadinessInput.md#capabilityreadinessinput-status_reason-values). |
 
 ### MerchantResponse.data.readiness.capabilities[].requirements
 
@@ -140,9 +130,9 @@ Readiness to accept payments. Readiness for one area of a merchant account, with
 | `blocked_since` | Optional | string or null | Start of the current continuous blocked period, as an RFC 3339 UTC timestamp. A change to the reason preserves the start. Flint may treat a brief unblock that it didn't publish as part of the same blocked period. Omitted when the status is not blocked or the start is unknown. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `next_actions` | Required | Array of [ReadinessAction](../models/ReadinessAction.md#readinessaction) | Steps that move this area toward `ready`. Empty when there is nothing to do. |
 | `status` | Required | string | Whether this area works now. `status_reason` says why when the status is neither `ready` nor `not_requested`. Values: `"ready"`, `"pending"`, `"blocked"`, `"not_requested"`, `"not_available"`. |
-| `status_reason` | Optional | string | Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review for Flint's own review. `null` when no reason applies. Values: [19 declared values](CapabilityReadinessInput.md#capabilityreadinessinput-status_reason-values). |
+| `status_reason` | Optional | string | Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review when Flint pauses payments, payouts, or both for its own review. `null` when no reason applies. Values: [22 declared values](CapabilityReadinessInput.md#capabilityreadinessinput-status_reason-values). |
 | `upcoming_block_at` | Optional | string or null | When the next scheduled block takes effect, as an RFC 3339 UTC timestamp. Omitted when this area is already blocked or no block is expected. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `upcoming_block_reason` | Optional | string or null | The readiness reason expected when a scheduled block takes effect. Omitted when this area is already blocked or no block is expected. Values: [20 declared values](ReadinessAxisInput.md#readinessaxisinput-upcoming_block_reason-values). |
+| `upcoming_block_reason` | Optional | string or null | The readiness reason expected when a scheduled block takes effect. Omitted when this area is already blocked or no block is expected. Values: [23 declared values](ReadinessAxisInput.md#readinessaxisinput-upcoming_block_reason-values). |
 
 ### MerchantResponse.data.readiness.payouts
 

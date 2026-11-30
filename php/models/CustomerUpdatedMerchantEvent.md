@@ -59,6 +59,10 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.cre
 
 Declared alternatives: [ExpandedCustomerSummaryPreviousAttributes.customer_id](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributescustomer_id).
 
+### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.customer_since_at
+
+Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.customer_since_at](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributescustomer_since_at).
+
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.default_invoice_payment_term_id
 
 Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.default_invoice_payment_term_id](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesdefault_invoice_payment_term_id).
@@ -87,6 +91,10 @@ Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.inter
 
 Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.is_merchant_verified](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesis_merchant_verified).
 
+### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.marketing_consent
+
+Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesmarketing_consent).
+
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.merchant_id
 
 Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.merchant_id](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributesmerchant_id).
@@ -98,6 +106,10 @@ Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.name
 
 Declared alternatives: [ExpandedCustomerSummaryPreviousAttributes.name](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributesname).
+
+### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.origin
+
+Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.origin](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesorigin).
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.phone
 

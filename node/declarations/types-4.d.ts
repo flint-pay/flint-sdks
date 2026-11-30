@@ -1,7 +1,8 @@
+import type { MoneyValue, MoneyValueInput } from './types-46.js';
+import type { ReturnRefundTenderEstimate, ReturnReplacementLineItem } from './types-67.js';
+import type { ReturnResolutionLineItem } from './types-68.js';
+import type { ResponseMeta, ReturnHandoffRequirementLineItem } from './types-65.js';
 import type {
-    BuyerReturnReplacementLineItemInputBundle,
-    BuyerReturnReplacementLineItemInputVariant,
-    BuyerReturnReplacementLineItemInputBundleInput,
     BuyerReturn,
     BuyerPaymentMethodWithSetup,
     BuyerPaymentCollection,
@@ -11,31 +12,165 @@ import type {
     BuyerOrder,
     BuyerOrderPaymentAttempt
 } from './types-3.js';
-import type { MoneyValue, MoneyValueInput } from './types-44.js';
-import type { ReturnReplacementLineItem, ReturnRefundTenderEstimate } from './types-65.js';
-import type { ReturnResolutionLineItem } from './types-66.js';
-import type { ResponseMeta, ReturnHandoffRequirementLineItem } from './types-63.js';
 import type { BuyerAction } from './types-1.js';
 import type { BuyerExpandedSubscriptionPlanSummary } from './types-2.js';
-import type { SubscriptionDelivery, SubscriptionDeliveryHold } from './types-70.js';
-import type { SubscriptionEndAfter, SubscriptionGiftRecipient, SubscriptionIntervalOption } from './types-71.js';
-import type { SubscriptionPausedDeliveryHold, SubscriptionPlanSwapVariant, SubscriptionPlanChangePreview } from './types-72.js';
+import type { SubscriptionDelivery } from './types-72.js';
+import type {
+    SubscriptionDeliveryHold,
+    SubscriptionEndAfter,
+    SubscriptionGiftRecipient,
+    SubscriptionIntervalOption
+} from './types-73.js';
+import type { SubscriptionPausedDeliveryHold, SubscriptionPlanChangePreview } from './types-74.js';
 import type {
     SubscriptionPromotion,
-    SubscriptionUpcomingDeliveryHold,
+    SubscriptionPlanSwapVariant,
     SubscriptionPreview,
     SubscriptionQuantityChangePreview,
     SubscriptionRenewalPreview
-} from './types-73.js';
-import type { CategoryReference } from './types-5.js';
-import type { Image } from './types-31.js';
-import type { SelectedProductOption } from './types-68.js';
-import type { PaymentErrorSummary } from './types-51.js';
-import type { OrderLineItemTax } from './types-47.js';
+} from './types-75.js';
+import type { SubscriptionUpcomingDeliveryHold } from './types-76.js';
+import type {
+    CategoryReference,
+    CallerSuppliedDeliveryOutcomeRequestInput,
+    CallerSuppliedDeliveryOutcomeRequestUnavailable
+} from './types-5.js';
+import type { Image } from './types-32.js';
+import type { SelectedProductOption } from './types-70.js';
+import type { PaymentErrorSummary } from './types-53.js';
+import type { OrderLineItemTax } from './types-48.js';
 import type { Address } from './types-0.js';
-import type { TipPaymentIntentAllocation, TipValueSettlementAllocation } from './types-76.js';
+import type { TipPaymentIntentAllocation, TipValueSettlementAllocation } from './types-78.js';
 import type { ContextSummary } from './types-8.js';
-import type { DeliveryWindowRequest, DeliveryWindowRequestInput } from './types-24.js';
+import type { DeliveryWindowRequest, DeliveryWindowRequestInput } from './types-25.js';
+/**
+ * Estimated refund for the selected eligible quantities. The store's inspection and its final
+ * decision can change the refund. Nothing is reserved.
+ */
+export type BuyerReturnRefundEstimate = {
+    /**
+     * Returned total less policy deductions, floored at zero. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "buyer_refund_amount_money": MoneyValue;
+    /**
+     * Net store credit for explicitly selected eligible store-credit quantities after policy
+     * deductions, floored per line at zero. Separate from returned_total_money, deduction_money,
+     * and buyer_refund_amount_money, which cover refund quantities only. Zero when no store credit
+     * qualifies. Monetary amount represented as integer minor units plus an ISO 4217 currency
+     * code.
+     */
+    "buyer_store_credit_amount_money": MoneyValue;
+    /**
+     * Sum of the policy deduction proposals for this selection. Zero when none apply. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "deduction_money": MoneyValue;
+    /**
+     * What the buyer paid for these quantities after discounts, including tax. Uses the same
+     * allocation as a return resolution. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "returned_total_money": MoneyValue;
+    /**
+     * Store credit is issued as a new gift card by email. Applies to
+     * buyer_store_credit_amount_money. Value enum: "new_gift_card".
+     */
+    "store_credit_destination": "new_gift_card" | (string & {});
+    /**
+     * Estimated original-payment destinations for the payable part of buyer_refund_amount_money,
+     * in refund order. Excludes store credit. Empty when no refund is payable. [] (Value): {@link
+     * ReturnRefundTenderEstimate}. One original tender and its estimated share of a return refund.
+     */
+    "tender_estimates": Array<ReturnRefundTenderEstimate>;
+};
+/** The `bundle` variant of `BuyerReturnReplacementLineItemInput`. */
+export type BuyerReturnReplacementLineItemInputBundle = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 1.
+     */
+    "quantity": number;
+    /** The catalog source of the replacement merchandise. Value enum: "bundle". */
+    "type": "bundle" | (string & {});
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /** The catalog source of the replacement merchandise. Value enum: "bundle". */
+    "type": unknown;
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+}));
+/** The `bundle` variant of `BuyerReturnReplacementLineItemInput`. */
+export type BuyerReturnReplacementLineItemInputBundleInput = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 1.
+     */
+    "quantity": number;
+    /** The catalog source of the replacement merchandise. Value enum: "bundle". */
+    "type": "bundle";
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /** The catalog source of the replacement merchandise. Value enum: "bundle". */
+    "type": "bundle";
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id": string;
+})
+    & (({
+    "variant_id"?: never;
+})));
+/** The `variant` variant of `BuyerReturnReplacementLineItemInput`. */
+export type BuyerReturnReplacementLineItemInputVariant = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 1.
+     */
+    "quantity": number;
+    /** The catalog source of the replacement merchandise. Value enum: "variant". */
+    "type": "variant" | (string & {});
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    /** The catalog source of the replacement merchandise. Value enum: "variant". */
+    "type": unknown;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+}));
 /** The `variant` variant of `BuyerReturnReplacementLineItemInput`. */
 export type BuyerReturnReplacementLineItemInputVariantInput = ({
     /**
@@ -510,9 +645,10 @@ export type BuyerReturnResponse = {
 /** A response containing `BuyerPaymentMethodWithSetup` data. */
 export type BuyerSavePaymentMethodResponse = {
     /**
-     * Resource, collection, or operation result returned by this request. The saved payment
-     * method, with `client_setup` when the buyer must still complete processor setup before the
-     * payment method can be used. A customer's saved payment details.
+     * Resource, collection, or operation result returned by this request. The payment method setup
+     * result, with `client_setup` for Stripe.js collection or issuer authentication. A declined
+     * setup has status `failed` and returns `last_payment_error`. A customer's saved payment
+     * details.
      */
     "data": BuyerPaymentMethodWithSetup;
     /**
@@ -745,6 +881,19 @@ export type BuyerSubscription = {
      * schedules. Format: int32. minimum: 1. maximum: 31.
      */
     "billing_anchor_day"?: number;
+    /**
+     * Why billing is delayed. Null when there is no current billing hold. A hold does not mean the
+     * card was declined. reason (Required): string. The reported cause of the billing hold. Value
+     * enum: "payment_account_disconnected", "other".
+     */
+    "billing_hold"?: {
+        /**
+         * The reported cause of the billing hold. Value enum: "payment_account_disconnected",
+         * "other".
+         */
+        "reason": "payment_account_disconnected" | "other" | (string & {});
+    }
+        | null;
     /**
      * How often the subscription bills now. Read with billing_interval_count: monthly with a count
      * of 3 bills quarterly. A change applies from the next renewal that has not been paid;
@@ -1026,10 +1175,10 @@ export type BuyerSubscription = {
      */
     "next_retry_at": string | null;
     /**
-     * ID of the paid renewal order whose shipment has not been dispatched. It keeps its committed
-     * delivery destination after preference changes and cancellation. Absent when no such renewal
-     * order exists. Only renewal orders count; the signup order is not included. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     * ID of the latest paid subscription order whose shipment has not been dispatched, including a
+     * signup order created by subscription billing. The order keeps its committed delivery
+     * destination after preference changes and cancellation. Absent when no such order exists.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
     "open_renewal_order_id"?: string;
     /**
@@ -1199,6 +1348,11 @@ export type BuyerSubscription = {
      * "subscription_offer".
      */
     "terms_type": "subscription_plan" | "subscription_offer" | (string & {});
+    /**
+     * The subscription's effective current time when read. Present only for a subscription bound
+     * to a sandbox test clock. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "test_clock_time_at"?: string;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "trial_end_at"?: string;
     /**
@@ -1409,9 +1563,9 @@ export type BuyerSubscriptionPaymentRetry = {
      */
     "idempotency_key": string | null;
     /**
-     * Why the payment failed. Present only when the retry's status is `failed` and a payment
-     * attempt was made. A summary of why a payment attempt failed, with a normalized error code, a
-     * message, the failure time, and remediation.
+     * Why the retry failed. Present for a recorded payment failure or a temporary card protection
+     * refusal before an attempt. A summary of why a payment attempt failed, with a normalized
+     * error code, a message, the failure time, and remediation.
      */
     "last_payment_error"?: PaymentErrorSummary;
     /**
@@ -2539,10 +2693,14 @@ export type CLILoginAuthContext = ({
     "mode": "test" | "live" | (string & {});
     /** Name of the key, CLI context, or workload identity. */
     "name": string;
-    /** ID of the CLI login grant. Example: "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31". */
+    /**
+     * ID of the authorization grant backing the CLI login or assistant connection. Example:
+     * "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31".
+     */
     "oauth_grant_id": string;
     /**
-     * ID of the CLI session. Example:
+     * Stable ID of the CLI session or assistant connection. It matches oauth_session_id in the
+     * token response. Example:
      * "session_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".
      */
     "oauth_session_id": string;
@@ -3110,351 +3268,3 @@ export type CallerSuppliedDeliveryOutcomeRequestCannotCalculate = ({
     /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
     "retryable": boolean;
 }));
-/** The `cannot_calculate` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
-export type CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput = ({
-    /**
-     * Why Flint could not calculate the method and the action that can make calculation succeed. -
-     * `dependency_failure`: Retry after the dependent service recovers. - `timeout`: Retry after
-     * the timed-out dependency recovers. - `malformed_response`: Fix the callback response so it
-     * matches the documented response schema, then retry. - `pricing_failure`: Fix the method
-     * pricing configuration or matching rate, then retry. - `schedule_failure`: Fix the method
-     * schedule, timezone, or requested window, then retry. - `geography_failure`: Fix the
-     * destination, origin, or geographic configuration, then retry. - `routing_failure`: Fix
-     * inventory routing or origin assignment, then retry. - `address_verification_failed`: Correct
-     * the address fields rejected by verification, then retry. - `address_could_not_be_verified`:
-     * Confirm or correct the address, or retry when address verification is available. Value enum:
-     * "dependency_failure", "timeout", "malformed_response", "pricing_failure",
-     * "schedule_failure", "geography_failure", "routing_failure", "address_verification_failed",
-     * "address_could_not_be_verified".
-     */
-    "failure_category": "dependency_failure"
-        | "timeout"
-        | "malformed_response"
-        | "pricing_failure"
-        | "schedule_failure"
-        | "geography_failure"
-        | "routing_failure"
-        | "address_verification_failed"
-        | "address_could_not_be_verified";
-    /**
-     * Your private reference for this rate, up to 500 characters, with no leading or trailing
-     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
-     * 1. maxLength: 500.
-     */
-    "merchant_reference"?: string;
-    /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
-    "retryable": boolean;
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "cannot_calculate".
-     */
-    "type": "cannot_calculate";
-})
-    & (({
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "cannot_calculate".
-     */
-    "type": "cannot_calculate";
-    /**
-     * Why Flint could not calculate the method and the action that can make calculation succeed. -
-     * `dependency_failure`: Retry after the dependent service recovers. - `timeout`: Retry after
-     * the timed-out dependency recovers. - `malformed_response`: Fix the callback response so it
-     * matches the documented response schema, then retry. - `pricing_failure`: Fix the method
-     * pricing configuration or matching rate, then retry. - `schedule_failure`: Fix the method
-     * schedule, timezone, or requested window, then retry. - `geography_failure`: Fix the
-     * destination, origin, or geographic configuration, then retry. - `routing_failure`: Fix
-     * inventory routing or origin assignment, then retry. - `address_verification_failed`: Correct
-     * the address fields rejected by verification, then retry. - `address_could_not_be_verified`:
-     * Confirm or correct the address, or retry when address verification is available. Value enum:
-     * "dependency_failure", "timeout", "malformed_response", "pricing_failure",
-     * "schedule_failure", "geography_failure", "routing_failure", "address_verification_failed",
-     * "address_could_not_be_verified".
-     */
-    "failure_category": "dependency_failure"
-        | "timeout"
-        | "malformed_response"
-        | "pricing_failure"
-        | "schedule_failure"
-        | "geography_failure"
-        | "routing_failure"
-        | "address_verification_failed"
-        | "address_could_not_be_verified";
-    /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
-    "retryable": boolean;
-})
-    & (({
-    "amount_money"?: never;
-})
-    & ({
-    "expires_at"?: never;
-})
-    & ({
-    "selection_guarantee_expires_at"?: never;
-})
-    & ({
-    "window_start_at"?: never;
-})
-    & ({
-    "window_end_at"?: never;
-})
-    & ({
-    "offered_windows"?: never;
-})
-    & ({
-    "service_level"?: never;
-})
-    & ({
-    "unavailable_reason"?: never;
-})));
-/**
- * Your outcome for a caller-priced delivery method, selected by `type`: available with a price and
- * windows, unavailable with a reason, or cannot calculate.
- */
-export type CallerSuppliedDeliveryOutcomeRequestInput = ({
-    /**
-     * Price of the delivery. Send it with type `available`. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "amount_money"?: MoneyValueInput;
-    /**
-     * Last moment this rate can be offered in the quote. It must be later than the evaluation time
-     * plus the method's minimum_option_lifetime_seconds and no later than the quote's expires_at.
-     * Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string | globalThis.Date;
-    /**
-     * Why Flint could not calculate the method and the action that can make calculation succeed. -
-     * `dependency_failure`: Retry after the dependent service recovers. - `timeout`: Retry after
-     * the timed-out dependency recovers. - `malformed_response`: Fix the callback response so it
-     * matches the documented response schema, then retry. - `pricing_failure`: Fix the method
-     * pricing configuration or matching rate, then retry. - `schedule_failure`: Fix the method
-     * schedule, timezone, or requested window, then retry. - `geography_failure`: Fix the
-     * destination, origin, or geographic configuration, then retry. - `routing_failure`: Fix
-     * inventory routing or origin assignment, then retry. - `address_verification_failed`: Correct
-     * the address fields rejected by verification, then retry. - `address_could_not_be_verified`:
-     * Confirm or correct the address, or retry when address verification is available. Value enum:
-     * "dependency_failure", "timeout", "malformed_response", "pricing_failure",
-     * "schedule_failure", "geography_failure", "routing_failure", "address_verification_failed",
-     * "address_could_not_be_verified".
-     */
-    "failure_category"?: "dependency_failure"
-        | "timeout"
-        | "malformed_response"
-        | "pricing_failure"
-        | "schedule_failure"
-        | "geography_failure"
-        | "routing_failure"
-        | "address_verification_failed"
-        | "address_could_not_be_verified";
-    /**
-     * Your private reference for this rate, up to 500 characters, with no leading or trailing
-     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
-     * 1. maxLength: 500.
-     */
-    "merchant_reference"?: string;
-    /**
-     * Delivery windows the buyer can choose from. Send either `offered_windows` or both
-     * `window_start_at` and `window_end_at` with type `available`. [] (Value): {@link
-     * DeliveryWindowRequestInput}. A delivery window you supply in a caller-supplied delivery
-     * outcome, with its time range, price, and the last moment a buyer can choose it.
-     */
-    "offered_windows"?: Array<DeliveryWindowRequestInput>;
-    /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
-    "retryable"?: boolean;
-    /**
-     * Last moment a delivery selection can lock this rate for payment. It must be at or after
-     * expires_at. Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "selection_guarantee_expires_at"?: string | globalThis.Date;
-    /** Buyer-visible service level of the rate. Send it with type `available`. minLength: 1. */
-    "service_level"?: string;
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "available", "unavailable", "cannot_calculate".
-     */
-    "type": "available" | "unavailable" | "cannot_calculate";
-    /**
-     * Why the method is unavailable and the action that can make it eligible. -
-     * `destination_not_served`: Use a destination covered by this method or choose another method.
-     * - `pickup_unavailable`: Choose an available pickup method or location. -
-     * `no_window_available`: Choose another offered window or a method with availability for the
-     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
-     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
-     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
-     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
-     * replenish inventory, or choose another origin or method. Value enum:
-     * "destination_not_served", "pickup_unavailable", "no_window_available",
-     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
-     */
-    "unavailable_reason"?: "destination_not_served"
-        | "pickup_unavailable"
-        | "no_window_available"
-        | "eligibility_no_match"
-        | "pricing_unavailable"
-        | "inventory_unavailable";
-    /**
-     * End of the delivery window for this rate. When present, send it with window_start_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_end_at"?: string | globalThis.Date;
-    /**
-     * Start of the delivery window for this rate. When present, send it with window_end_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_start_at"?: string | globalThis.Date;
-})
-    & ((Exclude<CallerSuppliedDeliveryOutcomeRequestAvailableInput & object, readonly unknown[]>)
-    | (Exclude<CallerSuppliedDeliveryOutcomeRequestUnavailableInput & object, readonly unknown[]>)
-    | (Exclude<CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput & object, readonly unknown[]>));
-/** The `unavailable` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
-export type CallerSuppliedDeliveryOutcomeRequestUnavailable = ({
-    /**
-     * Your private reference for this rate, up to 500 characters, with no leading or trailing
-     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
-     * 1. maxLength: 500.
-     */
-    "merchant_reference"?: string;
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "unavailable".
-     */
-    "type": "unavailable" | (string & {});
-    /**
-     * Why the method is unavailable and the action that can make it eligible. -
-     * `destination_not_served`: Use a destination covered by this method or choose another method.
-     * - `pickup_unavailable`: Choose an available pickup method or location. -
-     * `no_window_available`: Choose another offered window or a method with availability for the
-     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
-     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
-     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
-     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
-     * replenish inventory, or choose another origin or method. Value enum:
-     * "destination_not_served", "pickup_unavailable", "no_window_available",
-     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
-     */
-    "unavailable_reason": "destination_not_served"
-        | "pickup_unavailable"
-        | "no_window_available"
-        | "eligibility_no_match"
-        | "pricing_unavailable"
-        | "inventory_unavailable"
-        | (string & {});
-})
-    & (({
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "unavailable".
-     */
-    "type": "unavailable" | (string & {});
-    /**
-     * Why the method is unavailable and the action that can make it eligible. -
-     * `destination_not_served`: Use a destination covered by this method or choose another method.
-     * - `pickup_unavailable`: Choose an available pickup method or location. -
-     * `no_window_available`: Choose another offered window or a method with availability for the
-     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
-     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
-     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
-     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
-     * replenish inventory, or choose another origin or method. Value enum:
-     * "destination_not_served", "pickup_unavailable", "no_window_available",
-     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
-     */
-    "unavailable_reason": "destination_not_served"
-        | "pickup_unavailable"
-        | "no_window_available"
-        | "eligibility_no_match"
-        | "pricing_unavailable"
-        | "inventory_unavailable"
-        | (string & {});
-}));
-/** The `unavailable` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
-export type CallerSuppliedDeliveryOutcomeRequestUnavailableInput = ({
-    /**
-     * Your private reference for this rate, up to 500 characters, with no leading or trailing
-     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
-     * 1. maxLength: 500.
-     */
-    "merchant_reference"?: string;
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "unavailable".
-     */
-    "type": "unavailable";
-    /**
-     * Why the method is unavailable and the action that can make it eligible. -
-     * `destination_not_served`: Use a destination covered by this method or choose another method.
-     * - `pickup_unavailable`: Choose an available pickup method or location. -
-     * `no_window_available`: Choose another offered window or a method with availability for the
-     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
-     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
-     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
-     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
-     * replenish inventory, or choose another origin or method. Value enum:
-     * "destination_not_served", "pickup_unavailable", "no_window_available",
-     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
-     */
-    "unavailable_reason": "destination_not_served"
-        | "pickup_unavailable"
-        | "no_window_available"
-        | "eligibility_no_match"
-        | "pricing_unavailable"
-        | "inventory_unavailable";
-})
-    & (({
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "unavailable".
-     */
-    "type": "unavailable";
-    /**
-     * Why the method is unavailable and the action that can make it eligible. -
-     * `destination_not_served`: Use a destination covered by this method or choose another method.
-     * - `pickup_unavailable`: Choose an available pickup method or location. -
-     * `no_window_available`: Choose another offered window or a method with availability for the
-     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
-     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
-     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
-     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
-     * replenish inventory, or choose another origin or method. Value enum:
-     * "destination_not_served", "pickup_unavailable", "no_window_available",
-     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
-     */
-    "unavailable_reason": "destination_not_served"
-        | "pickup_unavailable"
-        | "no_window_available"
-        | "eligibility_no_match"
-        | "pricing_unavailable"
-        | "inventory_unavailable";
-})
-    & (({
-    "amount_money"?: never;
-})
-    & ({
-    "expires_at"?: never;
-})
-    & ({
-    "selection_guarantee_expires_at"?: never;
-})
-    & ({
-    "window_start_at"?: never;
-})
-    & ({
-    "window_end_at"?: never;
-})
-    & ({
-    "offered_windows"?: never;
-})
-    & ({
-    "service_level"?: never;
-})
-    & ({
-    "failure_category"?: never;
-})
-    & ({
-    "retryable"?: never;
-})));

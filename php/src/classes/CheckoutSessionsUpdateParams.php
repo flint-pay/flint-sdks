@@ -2,7 +2,8 @@
 declare(strict_types=1);
 namespace Flint;
 /**
- * @property-read CheckoutBuyerContactRequestInput|array<array-key, mixed>|\stdClass $buyer_contact
+ * @property-read CheckoutSessionBuyerContactRequestInput|array<array-key, mixed>|\stdClass $buyer_contact
+ * @property-read array<array-key, string|null>|\stdClass $custom_field_values
  * @property-read int $expected_version
  * @property-read string|null $external_reference_id
  * @property-read array<array-key, string|null>|\stdClass|null $metadata
@@ -10,14 +11,20 @@ namespace Flint;
  * @property-read string $timezone
  * Presence-aware input; omitted fields throw when accessed. */
 final class CheckoutSessionsUpdateParams extends Model {
-    /** @param array{'buyer_contact'?: CheckoutBuyerContactRequestInput|array<array-key, mixed>|\stdClass, 'expected_version'?: int, 'external_reference_id'?: string|null, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'subscription_terms'?: CheckoutSubscriptionTermsRequestInput|array<array-key, mixed>|\stdClass, 'timezone'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'buyer_contact'?: CheckoutSessionBuyerContactRequestInput|array<array-key, mixed>|\stdClass, 'custom_field_values'?: array<array-key, string|null>|\stdClass, 'expected_version'?: int, 'external_reference_id'?: string|null, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'subscription_terms'?: CheckoutSubscriptionTermsRequestInput|array<array-key, mixed>|\stdClass, 'timezone'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutSessionsUpdateParams')); }
-    /** Checkout session credentials only. Saves the contact the buyer entered while the session is open. A patch object: omitted fields are unchanged, and null clears a field. A merchant credential that sends buyer_contact fails with `INVALID_REQUEST` and a `NOT_ALLOWED` detail on `buyer_contact`. Buyer contact to supply with payment or save during checkout. Send at least one field. Values are stored exactly as sent, so an email with surrounding spaces is rejected. Checkout session updates keep omitted fields and accept null to clear a field. Payment requests do not accept null. minProperties: 1.
-     * @return CheckoutBuyerContactRequestInput|array<array-key, mixed>|\stdClass
+    /** Checkout session credentials only. Saves the buyer’s contact and marketing choice while the session is open. Omitted fields are unchanged. Send null to clear email, phone, or company_name. A merchant credential that sends buyer_contact fails with `INVALID_REQUEST` and a `NOT_ALLOWED` detail on `buyer_contact`. Contact details and marketing choice the buyer saves during checkout. Send at least one field. Omitted fields are unchanged. Send null to clear email, phone, or company_name. minProperties: 1.
+     * @return CheckoutSessionBuyerContactRequestInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When buyer_contact is omitted; use hasBuyerContact() or valueOrDefault().
      */
     public function getBuyerContact(): mixed { return $this->get('buyer_contact'); }
     public function hasBuyerContact(): bool { return $this->has('buyer_contact'); }
+    /** Merged by key. Send a non-empty string to save an answer or null to remove that key. Checkbox answers are exactly true or false as strings. An empty object leaves all answers unchanged. Text and textarea answers containing card numbers return INVALID_REQUEST. Only the session’s own checkout credential can save answers, while the session is open and no payment is in progress. * (Value): string or null. minLength: 1. maxLength: 4096.
+     * @return array<array-key, string|null>|\stdClass
+     * @throws SdkError When custom_field_values is omitted; use hasCustomFieldValues() or valueOrDefault().
+     */
+    public function getCustomFieldValues(): array|object { return $this->get('custom_field_values'); }
+    public function hasCustomFieldValues(): bool { return $this->has('custom_field_values'); }
     /** Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with the current version. Retrieve the resource and rebuild the request before retrying. Format: uint64. minimum: 1.
      * @return int
      * @throws SdkError When expected_version is omitted; use hasExpectedVersion() or valueOrDefault().

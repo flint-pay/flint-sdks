@@ -12,7 +12,7 @@ namespace Flint;
  * @property-read string|null $external_reference_id
  * @property-read GiftCardProductConfigurationPreviousAttributes|null $gift_card_configuration
  * @property-read list<ImageAttachmentPreviousAttributes>|null $images
- * @property-read ProductVariantInventoryAvailabilityPreviousAttributes|null $inventory_availability
+ * @property-read InventoryAvailabilityPreviousAttributes|null $inventory_availability
  * @property-read string|null $inventory_item_id
  * @property-read string|null $inventory_tracking
  * @property-read bool|null $is_available_for_sale
@@ -92,10 +92,10 @@ final class ProductVariantPreviousAttributes extends Model {
      */
     public function getImages(): array|null { return $this->get('images'); }
     public function hasImages(): bool { return $this->has('images'); }
-    /** Whether one order line can buy this variant now. Flint uses `settings.inventory.default_routing_source` when it is set. With no default, Flint uses the active Location in the current environment that has had inventory allocation enabled the longest. Returned by `GET /v1/products/{product_id}/variants/{variant_id}`, `GET /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find the stock gone. Variants that share an inventory item are each evaluated alone. Check `is_available_for_sale` for the variant's sale status. Availability has no effect on `version`. Read the variant again after `inventory_level.updated`. anyOf[1] (Value): {@see ProductVariantInventoryAvailabilityPreviousAttributes}. anyOf[2] (Value): null.
-     * @return ProductVariantInventoryAvailabilityPreviousAttributes|null
+    /** Whether one order line can buy this variant now. Imported license keys draw from the pool's available keys. Generated keys have no stock limit of their own. For tracked inventory, Flint uses `settings.inventory.default_routing_source` when set or the active Location in the current environment that has had inventory allocation enabled the longest. Returned by `GET /v1/products/{product_id}/variants/{variant_id}`, `GET /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find the stock gone. Variants that share an inventory item or pool are each evaluated alone. Check `is_available_for_sale` for the variant's sale status. Availability has no effect on `version`. anyOf[1] (Value): {@see InventoryAvailabilityPreviousAttributes}. anyOf[2] (Value): null.
+     * @return InventoryAvailabilityPreviousAttributes|null
      */
-    public function getInventoryAvailability(): ProductVariantInventoryAvailabilityPreviousAttributes|null { return $this->get('inventory_availability'); }
+    public function getInventoryAvailability(): InventoryAvailabilityPreviousAttributes|null { return $this->get('inventory_availability'); }
     public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** The inventory item this variant consumes. Present exactly when inventory_tracking is tracked. Several variants may share one inventory item. anyOf[1] (Value): string. The inventory item this variant consumes. Present exactly when inventory_tracking is tracked. Several variants may share one inventory item. anyOf[2] (Value): null.
      * @return string|null
@@ -117,7 +117,7 @@ final class ProductVariantPreviousAttributes extends Model {
      */
     public function getIsInheritingProductImages(): bool|null { return $this->get('is_inheriting_product_images'); }
     public function hasIsInheritingProductImages(): bool { return $this->has('is_inheriting_product_images'); }
-    /** License key terms. Null when the variant has no license key setting. Replaced as a whole: send every field you want to keep. Only product_type digital supports this setting. It adds no delivery requirement and is independent of the delivery profile. Send null to remove every value you set in this section. Omission preserves it on update. anyOf[1] (Value): ({@see LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the variant has no license key setting. Replaced as a whole: send every field you want to keep. Only product_type digital supports this setting. It adds no delivery requirement and is independent of the delivery profile. Send null to remove every value you set in this section. Omission preserves it on update. anyOf[1].anyOf[1] (Value): {@see LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null. anyOf[2] (Value): null.
+    /** License key terms. Null when the variant has no license key setting. Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and service products. Payment triggers issuance for one-time orders, independent of delivery. Subscription plans accept generated keys. A pool variant can also track an inventory item. Both sources must have stock for checkout. Send null to clear the setting. Omission preserves it on update. anyOf[1] (Value): ({@see LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the variant has no license key setting. Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and service products. Payment triggers issuance for one-time orders, independent of delivery. Subscription plans accept generated keys. A pool variant can also track an inventory item. Both sources must have stock for checkout. Send null to clear the setting. Omission preserves it on update. anyOf[1].anyOf[1] (Value): {@see LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null. anyOf[2] (Value): null.
      * @return mixed
      */
     public function getLicenseKeyConfiguration(): mixed { return $this->get('license_key_configuration'); }

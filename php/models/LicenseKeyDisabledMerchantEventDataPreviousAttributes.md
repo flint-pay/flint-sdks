@@ -10,6 +10,7 @@ Response model.
 | --- | --- | --- | --- |
 | `activation_limit` | Optional | integer or null | Maximum active installations. Null when activations are unlimited. `activation_limit`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesactivation_limit). |
 | `active_activation_count` | Optional | integer or null | Number of currently active installations. `active_activation_count`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesactive_activation_count). |
+| `bundle_component_id` | Optional | string or null | ID of the component in the order line's bundle_components that this key was issued for. Null when the key belongs to a non-bundle order line or a subscription line. `bundle_component_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesbundle_component_id). |
 | `created_at` | Optional | string or null | When the license key was issued. `created_at`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributescreated_at). |
 | `customer` | Optional | [ExpandedCustomerSummaryPreviousAttributes](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributes) or null | The linked customer. Present only when `expand` includes `customer`; `null` when expanded and there is no related customer. `customer`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributescustomer). |
 | `customer_id` | Optional | string or null | The current customer of the owning order or subscription. Null when the order has no linked customer. `customer_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributescustomer_id). |
@@ -21,16 +22,16 @@ Response model.
 | `order` | Optional | [ExpandedOrderSummaryPreviousAttributes](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributes) or null | The linked order. Present only when `expand` includes `order`; `null` when expanded and there is no related order. `order`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesorder). |
 | `order_id` | Optional | string or null | The owning order or the order that started the subscription. Null when a subscription has no starting order. `order_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesorder_id). |
 | `order_line_item_id` | Optional | string or null | The owning order line. Null when the key belongs to a subscription line. `order_line_item_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesorder_line_item_id). |
-| `product_id` | Optional | string or null | The product ID. `product_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesproduct_id). |
+| `product_id` | Optional | string or null | The product ID. For a bundle key, this identifies the component's product. `product_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesproduct_id). |
 | `restrictions` | Optional | Array of [LicenseKeyRestrictionPreviousAttributes](../models/LicenseKeyRestrictionPreviousAttributes.md#licensekeyrestrictionpreviousattributes) or null | Restrictions currently in force. `restrictions`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesrestrictions). |
 | `source` | Optional | string or null | How the key was supplied. Values: `"generated"`, `"pool"`. `source`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributessource). |
 | `status` | Optional | string or null | Whether the key is usable. Expiry takes effect at expires_at. Values: `"pending"`, `"active"`, `"disabled"`, `"expired"`. `status`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesstatus). |
 | `subscription_id` | Optional | string or null | The owning subscription. Null when the key belongs to an order line. `subscription_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributessubscription_id). |
 | `subscription_line_item_id` | Optional | string or null | The owning subscription line. Null when the key belongs to an order line. `subscription_line_item_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributessubscription_line_item_id). |
 | `supported_actions` | Optional | Array of string or null | Lifecycle actions currently available for this key. Items values: `"disable"`, `"reinstate"`. `supported_actions`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributessupported_actions). |
-| `unit_ordinal` | Optional | integer or null | The unit of the owning line, starting at 1. `unit_ordinal`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesunit_ordinal). |
+| `unit_ordinal` | Optional | integer or null | The key's position on the owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id to identify the component. `unit_ordinal`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesunit_ordinal). |
 | `updated_at` | Optional | string or null | When the license key version last changed. `updated_at`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesupdated_at). |
-| `variant_id` | Optional | string or null | The product variant ID. `variant_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesvariant_id). |
+| `variant_id` | Optional | string or null | The product variant ID. For a bundle key, this identifies the component's variant. `variant_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesvariant_id). |
 | `version` | Optional | integer or null | Persisted version of this resource's owned state. Expanded resources and external observations can change independently. `version`: [declared alternatives](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion). |
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.activation_limit
@@ -61,6 +62,20 @@ anyOf variant 2.
 
 - Value shape: null. Number of currently active installations. 
 
+### LicenseKeyDisabledMerchantEventDataPreviousAttributes.bundle_component_id
+
+### LicenseKeyDisabledMerchantEventDataPreviousAttributes.bundle_component_id variant 1
+
+anyOf variant 1: ID of the component in the order line's bundle_components that this key was issued for. Null when the key belongs to a non-bundle order line or a subscription line..
+
+- Value shape: string. ID of the component in the order line's bundle_components that this key was issued for. Null when the key belongs to a non-bundle order line or a subscription line. 
+
+### LicenseKeyDisabledMerchantEventDataPreviousAttributes.bundle_component_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. ID of the component in the order line's bundle_components that this key was issued for. Null when the key belongs to a non-bundle order line or a subscription line. 
+
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.created_at
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.created_at variant 1
@@ -79,7 +94,7 @@ anyOf variant 2.
 
 The linked customer. Present only when `expand` includes `customer`; `null` when expanded and there is no related customer.
 
-Field definitions: [shared fields](BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributescustomer).
+Field definitions: [shared fields](WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributescustomer).
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.customer variant 1
 
@@ -100,7 +115,7 @@ Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.p
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.customer variant 1.customer_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.customer variant 1.customer_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributescustomer-variant-1customer_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.customer variant 1.customer_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributescustomer-variant-1customer_id).
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.customer variant 1.email
 
@@ -325,15 +340,15 @@ anyOf variant 2.
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.product_id variant 1
 
-anyOf variant 1: The product ID..
+anyOf variant 1: The product ID. For a bundle key, this identifies the component's product..
 
-- Value shape: string. The product ID. 
+- Value shape: string. The product ID. For a bundle key, this identifies the component's product. 
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.product_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. The product ID. 
+- Value shape: null. The product ID. For a bundle key, this identifies the component's product. 
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.restrictions
 
@@ -358,8 +373,9 @@ anyOf variant 2.
 | `dispute_status` | Optional | string or null | Whether the dispute is open or lost. Values: `"open"`, `"lost"`. `dispute_status`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributes.md#licensekeyrestrictionpreviousattributesdispute_status). |
 | `reason` | Optional | string or null | Reason for a merchant or subscription restriction. `reason`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributes.md#licensekeyrestrictionpreviousattributesreason). |
 | `refund_id` | Optional | string or null | The refund that restricted the key. `refund_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesrestrictions-variant-1-fields-1refund_id). |
+| `return_resolution_id` | Optional | string or null | The exchange or replacement resolution that restricted the key. `return_resolution_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesrestrictions-variant-1-fields-1return_resolution_id). |
 | `subscription_id` | Optional | string or null | The subscription that restricted the key. `subscription_id`: [declared alternatives](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesrestrictions-variant-1-fields-1subscription_id). |
-| `type` | Optional | string or null | What caused the restriction. Values: `"merchant"`, `"refund"`, `"dispute"`, `"subscription"`, `"payment_reversal"`. `type`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributes.md#licensekeyrestrictionpreviousattributestype). |
+| `type` | Optional | string or null | What caused the restriction. Values: `"merchant"`, `"refund"`, `"dispute"`, `"subscription"`, `"payment_reversal"`, `"return"`. `type`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributes.md#licensekeyrestrictionpreviousattributestype). |
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.restrictions variant 1.[] fields 1.created_at
 
@@ -410,6 +426,20 @@ anyOf variant 1: The refund that restricted the key..
 anyOf variant 2.
 
 - Value shape: null. The refund that restricted the key. 
+
+### LicenseKeyDisabledMerchantEventDataPreviousAttributes.restrictions variant 1.[] fields 1.return_resolution_id
+
+### LicenseKeyDisabledMerchantEventDataPreviousAttributes.restrictions variant 1.[] fields 1.return_resolution_id variant 1
+
+anyOf variant 1: The exchange or replacement resolution that restricted the key..
+
+- Value shape: string. The exchange or replacement resolution that restricted the key. The exchange or replacement resolution that restricted the key. Example: `"retres_01KEZF7C00C7RZJN31W9SGMEQ3"`. 
+
+### LicenseKeyDisabledMerchantEventDataPreviousAttributes.restrictions variant 1.[] fields 1.return_resolution_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The exchange or replacement resolution that restricted the key. 
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.restrictions variant 1.[] fields 1.subscription_id
 
@@ -503,15 +533,15 @@ anyOf variant 2.
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.unit_ordinal variant 1
 
-anyOf variant 1: The unit of the owning line, starting at 1..
+anyOf variant 1: The key's position on the owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id to identify the component..
 
-- Value shape: integer. The unit of the owning line, starting at 1. The unit of the owning line, starting at 1. Format: `int32`. 
+- Value shape: integer. The key's position on the owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id to identify the component. The key's position on the owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id to identify the component. Format: `int32`. 
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.unit_ordinal variant 2
 
 anyOf variant 2.
 
-- Value shape: null. The unit of the owning line, starting at 1. 
+- Value shape: null. The key's position on the owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id to identify the component. 
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.updated_at
 
@@ -531,15 +561,15 @@ anyOf variant 2.
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.variant_id variant 1
 
-anyOf variant 1: The product variant ID..
+anyOf variant 1: The product variant ID. For a bundle key, this identifies the component's variant..
 
-- Value shape: string. The product variant ID. 
+- Value shape: string. The product variant ID. For a bundle key, this identifies the component's variant. 
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.variant_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. The product variant ID. 
+- Value shape: null. The product variant ID. For a bundle key, this identifies the component's variant. 
 
 ### LicenseKeyDisabledMerchantEventDataPreviousAttributes.version
 

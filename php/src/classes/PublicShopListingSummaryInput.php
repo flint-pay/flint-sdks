@@ -6,16 +6,19 @@ namespace Flint;
  * @property-read list<string> $category_handles
  * @property-read array{'amount': string, 'currency': string}|object|null $compare_at_price_money
  * @property-read ImageInput|array<array-key, mixed>|\stdClass $image
+ * @property-read InventoryAvailabilityInput|array<array-key, mixed>|\stdClass $inventory_availability
  * @property-read bool $is_sold_out
  * @property-read string $name
  * @property-read ProductPriceRangeInput|array<array-key, mixed>|\stdClass $price_range
  * @property-read string $product_id
  * @property-read bool $requires_selection
+ * @property-read ProductPriceRangeInput|array<array-key, mixed>|\stdClass $sale_price_range
+ * @property-read list<CatalogSalePriceInput|array<array-key, mixed>|\stdClass> $sale_prices
  * @property-read string $shop_listing_id
  * @property-read string $type
  * Presence-aware input; omitted fields throw when accessed. */
 final class PublicShopListingSummaryInput extends Model {
-    /** @param array{'bundle_id'?: string, 'category_handles': list<string>, 'compare_at_price_money': array{'amount': string, 'currency': string}|object|null, 'image'?: ImageInput|array<array-key, mixed>|\stdClass, 'is_sold_out': bool, 'name': string, 'price_range': ProductPriceRangeInput|array<array-key, mixed>|\stdClass, 'product_id'?: string, 'requires_selection': bool, 'shop_listing_id': string, 'type': string, ...}|object $values */
+    /** @param array{'bundle_id'?: string, 'category_handles': list<string>, 'compare_at_price_money': array{'amount': string, 'currency': string}|object|null, 'image'?: ImageInput|array<array-key, mixed>|\stdClass, 'inventory_availability'?: InventoryAvailabilityInput|array<array-key, mixed>|\stdClass, 'is_sold_out': bool, 'name': string, 'price_range': ProductPriceRangeInput|array<array-key, mixed>|\stdClass, 'product_id'?: string, 'requires_selection': bool, 'sale_price_range'?: ProductPriceRangeInput|array<array-key, mixed>|\stdClass, 'sale_prices'?: list<CatalogSalePriceInput|array<array-key, mixed>|\stdClass>, 'shop_listing_id': string, 'type': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PublicShopListingSummaryInput')); }
     /** Listed bundle ID. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
      * @return string
@@ -41,6 +44,12 @@ final class PublicShopListingSummaryInput extends Model {
      */
     public function getImage(): mixed { return $this->get('image'); }
     public function hasImage(): bool { return $this->has('image'); }
+    /** Current stock in whole bundles for a bundle listing. A product listing reports backorder here when all sellable variants are on backorder. See listing details for each variant's stock. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock.
+     * @return InventoryAvailabilityInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When inventory_availability is omitted; use hasInventoryAvailability() or valueOrDefault().
+     */
+    public function getInventoryAvailability(): mixed { return $this->get('inventory_availability'); }
+    public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** Whether all sellable choices are sold out.
      * @return bool
      * @throws SdkError When is_sold_out is omitted; use hasIsSoldOut() or valueOrDefault().
@@ -71,6 +80,18 @@ final class PublicShopListingSummaryInput extends Model {
      */
     public function getRequiresSelection(): bool { return $this->get('requires_selection'); }
     public function hasRequiresSelection(): bool { return $this->has('requires_selection'); }
+    /** Unit price range after eligible automatic line promotions. Omitted when no choice is on sale. The lowest and highest unit prices across a product's variants.
+     * @return ProductPriceRangeInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When sale_price_range is omitted; use hasSalePriceRange() or valueOrDefault().
+     */
+    public function getSalePriceRange(): mixed { return $this->get('sale_price_range'); }
+    public function hasSalePriceRange(): bool { return $this->has('sale_price_range'); }
+    /** Automatic line promotion price previews for a bundle, before modifiers and tax. Checkout evaluates eligibility and totals for the full order. [] (Value): {@see CatalogSalePriceInput}. Pre-tax price previews for current automatic promotions that apply to this line on its own, before modifiers and other cart adjustments. Omitted when there is no preview. Checkout evaluates eligibility and totals for the full order.
+     * @return list<CatalogSalePriceInput|array<array-key, mixed>|\stdClass>
+     * @throws SdkError When sale_prices is omitted; use hasSalePrices() or valueOrDefault().
+     */
+    public function getSalePrices(): array { return $this->get('sale_prices'); }
+    public function hasSalePrices(): bool { return $this->has('sale_prices'); }
     /** Shop listing ID. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA".
      * @return string
      * @throws SdkError When shop_listing_id is omitted; use hasShopListingId() or valueOrDefault().

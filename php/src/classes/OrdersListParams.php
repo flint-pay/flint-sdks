@@ -132,7 +132,7 @@ final class OrdersListParams extends Model {
      */
     public function getHasUnassignedFulfillmentQuantity(): bool { return $this->get('has_unassigned_fulfillment_quantity'); }
     public function hasHasUnassignedFulfillmentQuantity(): bool { return $this->has('has_unassigned_fulfillment_quantity'); }
-    /** Filter by whether invoice_id is set, including a voided invoice. False includes orders with no invoice.
+    /** Filter by whether invoice_id is set. True includes orders whose link points to a voided invoice. False includes orders without a current link, even if they have historical invoices. To find those invoices, filter the invoice list by order_id.
      * @return bool
      * @throws SdkError When has_invoice is omitted; use hasHasInvoice() or valueOrDefault().
      */

@@ -1,5 +1,5 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     Reader,
     ReaderConnectionSession,
@@ -13,9 +13,9 @@ import type {
     ReadersListParams,
     ReadersSimulateParams,
     ReadersUpdateParams
-} from '../declarations/types-60.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-62.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -47,24 +47,25 @@ export type {
     ReadinessMerchantAccountSession,
     ReaderConnectionSessionClientSession,
     ReaderConnectionSessionStripe
-} from '../declarations/types-60.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-62.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateReaderRequestInput } from '../declarations/types-13.js';
-export type { CreateSmartReaderRequestInput, CreateTapToPayReaderRequestInput } from '../declarations/types-14.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-43.js';
+export type { CreateSmartReaderRequestInput } from '../declarations/types-14.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { CreateTapToPayReaderRequestInput, Credentials } from '../declarations/types-15.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { NextAction, MoneyValue, MoneyValueInput } from '../declarations/types-44.js';
-export type { SimulateReaderRequestInput } from '../declarations/types-69.js';
-export type { UpdateReaderRequestInput } from '../declarations/types-78.js';
-export type { DisputesAcceptParams } from '../declarations/types-26.js';
-export { makeCreateReaderRequest, makeCreateSmartReaderRequest, makeCreateTapToPayReaderRequest } from '../declarations/types-85.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-89.js';
-export { makeSimulateReaderRequest } from '../declarations/types-93.js';
-export { makeUpdateReaderRequest } from '../declarations/types-95.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { NextAction, MoneyValue, MoneyValueInput } from '../declarations/types-46.js';
+export type { SimulateReaderRequestInput } from '../declarations/types-71.js';
+export type { UpdateReaderRequestInput } from '../declarations/types-80.js';
+export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export { makeCreateReaderRequest } from '../declarations/types-87.js';
+export { makeCreateSmartReaderRequest, makeCreateTapToPayReaderRequest } from '../declarations/types-88.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
+export { makeSimulateReaderRequest } from '../declarations/types-96.js';
+export { makeUpdateReaderRequest } from '../declarations/types-98.js';
 export interface ReadersResource {
     /**
  * Readers are payment hardware at a location: a Stripe Reader S710 or S700 your server sends
@@ -73,7 +74,9 @@ export interface ReadersResource {
  * register or phone that runs your app. Registers a smart reader with its pairing code, or a Tap
  * to Pay reader for a phone, at a location with a complete US address. A pairing code works once,
  * so send an `Idempotency-Key`: a retry with the same key returns the same reader. Registering
- * needs no live payment readiness; payments on the reader do. Sends `reader.created`.
+ * needs no live payment readiness; payments on the reader do. Sends `reader.created`. When
+ * payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason
+ * managed_externally. Manage it in the payment provider's dashboard.
  *
  * `POST /v1/readers`
  * @see https://developers.withflintpay.com/docs/api/readers#createReader
@@ -93,7 +96,8 @@ export interface ReadersResource {
  * `TapToPayConnectionConfiguration`. Each call creates a new token, including a retry with the
  * same `Idempotency-Key`. The token works with readers at the reader's location, not only this
  * phone, so your server decides which phone gets which session. Keep your credential on your
- * server.
+ * server. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED
+ * with reason managed_externally. Manage it in the payment provider's dashboard.
  *
  * `POST /v1/readers/{reader_id}/connection-sessions`
  * @param reader_id Flint reader ID. Must be a valid ID with prefix rdr_. Malformed IDs return 400
@@ -112,7 +116,9 @@ export interface ReadersResource {
  * Archives a reader and returns it with `status: archived`. A smart reader is unregistered from
  * Stripe shortly after, so its hardware can be paired again; a Tap to Pay reader stops getting
  * connection sessions at once. Refused with `RESOURCE_IN_USE` while a payment is presented on the
- * reader. Archiving an archived reader returns it unchanged. Sends `reader.archived`.
+ * reader. Archiving an archived reader returns it unchanged. Sends `reader.archived`. When
+ * payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason
+ * managed_externally. Manage it in the payment provider's dashboard.
  *
  * `DELETE /v1/readers/{reader_id}`
  * @param reader_id Flint reader ID. Must be a valid ID with prefix rdr_. Malformed IDs return 400
@@ -128,7 +134,9 @@ export interface ReadersResource {
     delete(reader_id: InputValue<string>, params?: ReadersDeleteParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<Reader, ReaderResponse>>;
     /**
  * Returns a reader, including an archived one, with the payment presented on it now in
- * `active_payment_intent_id`.
+ * `active_payment_intent_id`. When payments_account.owner is merchant, this operation returns 409
+ * ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's
+ * dashboard.
  *
  * `GET /v1/readers/{reader_id}`
  * @param reader_id Flint reader ID. Must be a valid ID with prefix rdr_. Malformed IDs return 400
@@ -142,8 +150,9 @@ export interface ReadersResource {
     get(reader_id: InputValue<string>, params?: ReadersGetParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<Reader, ReaderResponse>>;
     /**
  * Lists readers newest first, then by `reader_id`. Archived readers are listed only when the
- * `status` filter names `archived`. Default order: created_at descending, then reader_id
- * descending.
+ * `status` filter names `archived`. When payments_account.owner is merchant, this operation
+ * returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment
+ * provider's dashboard. Default order: created_at descending, then reader_id descending.
  *
  * `GET /v1/readers`
  * @see https://developers.withflintpay.com/docs/api/readers#listReaders
@@ -184,7 +193,9 @@ export interface ReadersResource {
     /**
  * Changes a reader's `name`, `device_id` (`null` clears it) and `metadata` (merged by key). A
  * reader's `type` and `location_id` never change: to move a reader, archive it and register it
- * again at the new location. An archived reader can't change. Sends `reader.updated`.
+ * again at the new location. An archived reader can't change. Sends `reader.updated`. When
+ * payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason
+ * managed_externally. Manage it in the payment provider's dashboard.
  *
  * `PATCH /v1/readers/{reader_id}`
  * @param reader_id Flint reader ID. Must be a valid ID with prefix rdr_. Malformed IDs return 400

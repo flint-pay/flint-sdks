@@ -241,7 +241,7 @@ Body model: [CreateGiftCardRequestInput](../models/CreateGiftCardRequestInput.md
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `code` | Optional | string | Existing gift card code, accepted only with funding.source.funding_source_type import. Must contain 16 gift card alphabet characters after removing spaces and hyphens; O maps to 0 and I/L to 1. The supplied code is never returned. minLength: `1`. maxLength: `64`. Input only. |
+| `code` | Optional | string | Existing gift card code, accepted only with funding.source.funding_source_type import. Must contain 8 to 32 letters and digits after removing spaces and hyphens, and at least 12 when it has only digits. Matching ignores case. A 16-character code in Flint's own alphabet also reads O as 0 and I or L as 1. The supplied code is never returned. minLength: `1`. maxLength: `64`. Input only. |
 | `currency` | Required | string | ISO 4217 currency code. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Values: `"USD"`. |
 | `customer_id` | Optional | string | ID of the customer to associate with the card. minLength: `1`. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. minLength: `1`. maxLength: `255`. |
@@ -475,7 +475,7 @@ $result = $client->giftCards->list([], new RequestOptions());
 
 ### giftCards.lookup
 
-Evaluates a full bearer code in a request body. Codes contain 16 ASCII Crockford base32 characters, accept lowercase and hyphens, and normalize O to 0 and I/L to 1. Lookup is side-effect-free and never reserves funds. Unknown, other-merchant and unusable codes return the same error.
+Evaluates a full bearer code in a request body. Codes match without case; spaces and hyphens are ignored. Lookup never reserves funds. By default it finds only active cards. Check available_money before offering the card as tender. Unknown and other-merchant codes return the same error. Set include_inactive to true to find the merchant's card in any status.
 
 `POST /v1/gift-cards/lookup`
 
@@ -494,9 +494,7 @@ Body model: [LookupGiftCardRequestInput](../models/LookupGiftCardRequestInput.md
 
 #### giftCards.lookup body fields
 
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `code` | Required | string | The gift card's code. Spaces and hyphens are ignored. minLength: `1`. |
+Field definitions: [shared fields](../models/LookupGiftCardRequestInput.md#lookupgiftcardrequestinput).
 
 #### Response
 

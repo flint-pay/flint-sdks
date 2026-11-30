@@ -401,7 +401,7 @@ anyOf variant 2.
 | `automatic_resolution_type` | Optional | string or null | The refund, store_credit, or no_monetary_action resolution Flint creates and confirms automatically. Absent when the merchant resolves manually. Values: `"refund"`, `"store_credit"`, `"no_monetary_action"`. `automatic_resolution_type`: [declared alternatives](../models/ReturnCanceledMerchantEventDataPreviousAttributes.md#returncanceledmerchanteventdatapreviousattributesline_items-variant-1-fields-1automatic_resolution_type). |
 | `available_resolution_quantity` | Optional | integer or null | Approved quantity that can still be assigned to a new resolution. Every non-canceled resolution reserves its line quantity, including proposed, pending, action-required, failed, and completed resolutions. Whole-number quantity; fractional quantities are not supported. `available_resolution_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesavailable_resolution_quantity). |
 | `bundle_components` | Optional | Array of [BundleComponentPreviousAttributes](../models/BundleComponentPreviousAttributes.md#bundlecomponentpreviousattributes) or null | Components of the bundle the line was sold from. `bundle_components`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesbundle_components). |
-| `bundle_id` | Optional | string or null | ID of the bundle the line was sold from. `bundle_id`: [declared alternatives](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesline_item_allocations-variant-1-fields-1bundle_id). |
+| `bundle_id` | Optional | string or null | ID of the bundle the line was sold from. `bundle_id`: [declared alternatives](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesline_item_allocations-variant-1-fields-1bundle_id). |
 | `buyer_note` | Optional | string or null | Note the buyer gave about this line. Some return reasons require one. `buyer_note`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesbuyer_note). |
 | `canceled_quantity` | Optional | integer or null | Approved units canceled later. Whole-number quantity; fractional quantities are not supported. `canceled_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributescanceled_quantity). |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at). |
@@ -441,6 +441,7 @@ anyOf variant 2.
 | `requested_quantity` | Optional | integer or null | Units the request asked to return. Whole-number quantity; fractional quantities are not supported. `requested_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_quantity). |
 | `requested_resolution_type` | Optional | string or null | Outcome requested for this line when it was created. Absent when none was requested. Values: `"refund"`, `"exchange"`, `"replacement"`, `"no_monetary_action"`, `"store_credit"`. `requested_resolution_type`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_resolution_type). |
 | `requested_variant` | Optional | string or null | ID of the variant requested for this exchange. The merchant chooses the replacement and confirms its price during resolution. `requested_variant`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_variant). |
+| `requested_variant_name` | Optional | string or null | Catalog name of the variant requested for this exchange, when available on a return detail read. `requested_variant_name`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_variant_name). |
 | `resolution_status` | Optional | string or null | Whether the value for this line's approved quantity has been delivered. Values: `"not_selected"`, `"pending"`, `"requires_action"`, `"completed"`, `"failed"`. `resolution_status`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesresolution_status). |
 | `resolved_quantity` | Optional | integer or null | Units whose resolution has finished. Whole-number quantity; fractional quantities are not supported. `resolved_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesresolved_quantity). |
 | `return_id` | Optional | string or null | ID of the Return this line belongs to. `return_id`: [declared alternatives](../models/ReturnCanceledMerchantEventDataPreviousAttributes.md#returncanceledmerchanteventdatapreviousattributesline_items-variant-1-fields-1return_id). |
@@ -508,7 +509,7 @@ Declared alternatives: [ReturnLineItemPreviousAttributes.bundle_components](../m
 
 ### ReturnCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.bundle_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.line_item_allocations variant 1.[] fields 1.bundle_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesline_item_allocations-variant-1-fields-1bundle_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.line_item_allocations variant 1.[] fields 1.bundle_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesline_item_allocations-variant-1-fields-1bundle_id).
 
 ### ReturnCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.buyer_note
 
@@ -671,6 +672,10 @@ Declared alternatives: [ReturnLineItemPreviousAttributes.requested_resolution_ty
 ### ReturnCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.requested_variant
 
 Declared alternatives: [ReturnLineItemPreviousAttributes.requested_variant](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_variant).
+
+### ReturnCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.requested_variant_name
+
+Declared alternatives: [ReturnLineItemPreviousAttributes.requested_variant_name](../models/ReturnLineItemPreviousAttributes.md#returnlineitempreviousattributesrequested_variant_name).
 
 ### ReturnCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.resolution_status
 

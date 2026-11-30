@@ -10,7 +10,7 @@ namespace Flint;
 final class SaveMeGiftCardRequestRecipientAccessInput extends Model {
     /** @param array{'code'?: string, 'credential_type': string, 'grant_id': string, 'recipient_access_token': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('SaveMeGiftCardRequestRecipientAccessInput')); }
-    /** The gift card's code. Spaces and hyphens are ignored. minLength: 1.
+    /** The gift card's code. Case, spaces and hyphens are ignored. minLength: 1.
      * @return string
      * @throws SdkError When code is omitted; use hasCode() or valueOrDefault().
      */

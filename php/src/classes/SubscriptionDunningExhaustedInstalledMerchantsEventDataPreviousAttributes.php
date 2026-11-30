@@ -85,7 +85,7 @@ final class SubscriptionDunningExhaustedInstalledMerchantsEventDataPreviousAttri
      */
     public function getBillingAnchorDay(): int|null { return $this->get('billing_anchor_day'); }
     public function hasBillingAnchorDay(): bool { return $this->has('billing_anchor_day'); }
-    /** Configuration issue or automatic retry delaying billing, with the first detection time. Flint retries automatically without starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Included only in merchant responses. anyOf[1] (Value): {@see SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
+    /** Why billing is delayed, with the first detection time. Flint retries automatically without starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason. anyOf[1] (Value): {@see SubscriptionBillingHoldPreviousAttributes}. anyOf[2] (Value): null.
      * @return SubscriptionBillingHoldPreviousAttributes|null
      */
     public function getBillingHold(): SubscriptionBillingHoldPreviousAttributes|null { return $this->get('billing_hold'); }
@@ -280,7 +280,7 @@ final class SubscriptionDunningExhaustedInstalledMerchantsEventDataPreviousAttri
      */
     public function getNextRetryAt(): string|null { return $this->get('next_retry_at'); }
     public function hasNextRetryAt(): bool { return $this->has('next_retry_at'); }
-    /** ID of the paid renewal order whose shipment has not been dispatched. It keeps its committed delivery destination after preference changes and cancellation. Absent when no such renewal order exists. Only renewal orders count; the signup order is not included. anyOf[1] (Value): string. ID of the paid renewal order whose shipment has not been dispatched. It keeps its committed delivery destination after preference changes and cancellation. Absent when no such renewal order exists. Only renewal orders count; the signup order is not included. anyOf[2] (Value): null.
+    /** ID of the latest paid subscription order whose shipment has not been dispatched, including a signup order created by subscription billing. The order keeps its committed delivery destination after preference changes and cancellation. Absent when no such order exists. anyOf[1] (Value): string. ID of the latest paid subscription order whose shipment has not been dispatched, including a signup order created by subscription billing. The order keeps its committed delivery destination after preference changes and cancellation. Absent when no such order exists. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getOpenRenewalOrderId(): string|null { return $this->get('open_renewal_order_id'); }

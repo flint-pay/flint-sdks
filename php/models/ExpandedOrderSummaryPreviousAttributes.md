@@ -14,7 +14,7 @@ Response model.
 | `created_at` | Optional | string or null | When the order was created, in RFC3339 format. `created_at`: [declared alternatives](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributescreated_at). |
 | `customer_id` | Optional | string or null | Customer associated with the order, when one is set. `customer_id`: [declared alternatives](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributescustomer_id). |
 | `deferred_promotions` | Optional | Array of [DeferredPromotionPreviousAttributes](../models/DeferredPromotionPreviousAttributes.md#deferredpromotionpreviousattributes) or null | Promotions accepted at subscription signup. They attach when the subscription is provisioned and first discount its first charged cycle. They do not discount this order and are separate from discounts and order totals. Always present; empty when no promotions are deferred. `deferred_promotions`: [declared alternatives](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributesdeferred_promotions). |
-| `fulfillment_status` | Optional | string or null | Aggregate progress across the order's fulfillment quantities. Values: `"not_fulfilled"`, `"partially_fulfilled"`, `"fulfilled"`, `"canceled"`, `"not_applicable"`, `"closed"`. `fulfillment_status`: [declared alternatives](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributesfulfillment_status). |
+| `fulfillment_status` | Optional | string or null | Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required. Values: `"not_fulfilled"`, `"partially_fulfilled"`, `"fulfilled"`, `"canceled"`, `"not_applicable"`, `"closed"`. `fulfillment_status`: [declared alternatives](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributesfulfillment_status). |
 | `governing_delivery_selection_id` | Optional | string or null | ID of the delivery selection that governs this order. Null when no selection governs the order. `governing_delivery_selection_id`: [declared alternatives](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributesgoverning_delivery_selection_id). |
 | `order_id` | Optional | string or null | Stable identifier of the expanded order. `order_id`: [declared alternatives](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributesorder_id). |
 | `order_number` | Optional | string or null | Human-readable order number for receipts and merchant reference. `order_number`: [declared alternatives](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributesorder_number). |
@@ -34,6 +34,8 @@ Buyer contact recorded on the order, including guest contact when retained. Omit
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
+| `accepts_marketing` | Conditional | boolean or null | Whether the buyer opted into marketing during checkout. On an order, this is the choice recorded when payment started. An omitted value in an older response means false. `accepts_marketing`: [declared alternatives](../models/CheckoutBuyerContactPreviousAttributes.md#checkoutbuyercontactpreviousattributesaccepts_marketing). |
+| `company_name` | Conditional | string or null | Company name saved in checkout or recorded when payment started. Null when no company name was saved. Older stored responses may omit it. `company_name`: [declared alternatives](../models/CheckoutBuyerContactPreviousAttributes.md#checkoutbuyercontactpreviousattributescompany_name). |
 | `email` | Conditional | string or null | Email supplied for the buyer, exactly as sent. Null when no email is saved; is_email_cleared distinguishes an explicit clear. `email`: [declared alternatives](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributesbuyer_contact-variant-1email). |
 | `is_email_cleared` | Conditional | boolean or null | True when the buyer explicitly cleared the email, including before entering one. Saving an email resets it to false. Do not restore a prefilled email while true. `is_email_cleared`: [declared alternatives](../models/CheckoutBuyerContactPreviousAttributes.md#checkoutbuyercontactpreviousattributesis_email_cleared). |
 | `is_phone_cleared` | Conditional | boolean or null | True when the buyer explicitly cleared the phone, including before entering one. Saving a phone resets it to false. Do not restore a prefilled phone while true. `is_phone_cleared`: [declared alternatives](../models/CheckoutBuyerContactPreviousAttributes.md#checkoutbuyercontactpreviousattributesis_phone_cleared). |
@@ -44,14 +46,22 @@ Buyer contact recorded on the order, including guest contact when retained. Omit
 
 anyOf CheckoutBuyerContactPreviousAttributes.
 
-- Optional: `email`, `is_email_cleared`, `is_phone_cleared`, `phone`, `updated_at`.
+- Optional: `accepts_marketing`, `company_name`, `email`, `is_email_cleared`, `is_phone_cleared`, `phone`, `updated_at`.
 
 ### ExpandedOrderSummaryPreviousAttributes.buyer_contact variant 2
 
 anyOf variant 2.
 
-- Undeclared: `email`, `is_email_cleared`, `is_phone_cleared`, `phone`, `updated_at`.
+- Undeclared: `accepts_marketing`, `company_name`, `email`, `is_email_cleared`, `is_phone_cleared`, `phone`, `updated_at`.
 - Value shape: null. Buyer contact recorded on the order, including guest contact when retained. Omitted when the order has no recorded contact. 
+
+### ExpandedOrderSummaryPreviousAttributes.buyer_contact variant 1.accepts_marketing
+
+Declared alternatives: [CheckoutBuyerContactPreviousAttributes.accepts_marketing](../models/CheckoutBuyerContactPreviousAttributes.md#checkoutbuyercontactpreviousattributesaccepts_marketing).
+
+### ExpandedOrderSummaryPreviousAttributes.buyer_contact variant 1.company_name
+
+Declared alternatives: [CheckoutBuyerContactPreviousAttributes.company_name](../models/CheckoutBuyerContactPreviousAttributes.md#checkoutbuyercontactpreviousattributescompany_name).
 
 ### ExpandedOrderSummaryPreviousAttributes.buyer_contact variant 1.email
 
@@ -212,15 +222,15 @@ anyOf variant 2.
 
 ### ExpandedOrderSummaryPreviousAttributes.fulfillment_status variant 1
 
-anyOf variant 1: Aggregate progress across the order's fulfillment quantities..
+anyOf variant 1: Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required..
 
-- Value shape: string. Aggregate progress across the order's fulfillment quantities. Values: `"not_fulfilled"`, `"partially_fulfilled"`, `"fulfilled"`, `"canceled"`, `"not_applicable"`, `"closed"`.
+- Value shape: string. Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required. Values: `"not_fulfilled"`, `"partially_fulfilled"`, `"fulfilled"`, `"canceled"`, `"not_applicable"`, `"closed"`.
 
 ### ExpandedOrderSummaryPreviousAttributes.fulfillment_status variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Aggregate progress across the order's fulfillment quantities. 
+- Value shape: null. Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required. 
 
 ### ExpandedOrderSummaryPreviousAttributes.governing_delivery_selection_id
 

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# BuyerCheckoutSessionLaunchResponse to BuyerRefundListResponse
+# BuyerCheckoutSession to BuyerPaymentRefundPreviousAttributes
 
+- [BuyerCheckoutSession](BuyerCheckoutSession.md)
+- [BuyerCheckoutSessionLaunch](BuyerCheckoutSessionLaunch.md)
 - [BuyerCheckoutSessionLaunchResponse](BuyerCheckoutSessionLaunchResponse.md)
 - [BuyerCheckoutSessionWithSecret](BuyerCheckoutSessionWithSecret.md)
 - [BuyerCreateReturnPreviewRequest](BuyerCreateReturnPreviewRequest.md)
@@ -100,6 +102,4 @@
 - [BuyerPaymentMethodWithSetup](BuyerPaymentMethodWithSetup.md)
 - [BuyerPaymentRefund](BuyerPaymentRefund.md)
 - [BuyerPaymentRefundPreviousAttributes](BuyerPaymentRefundPreviousAttributes.md)
-- [BuyerRefund](BuyerRefund.md)
-- [BuyerRefundListResponse](BuyerRefundListResponse.md)
 

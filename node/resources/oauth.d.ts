@@ -1,6 +1,6 @@
 import type { Result, WithResponseInfo } from '../runtime.js';
 import type { CLIContextsResponse, CLIDeviceResponse } from '../declarations/types-4.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     OAuthTokenResponse,
     OauthAuthorizeCLIDeviceParams,
@@ -10,10 +10,10 @@ import type {
     OauthReauthorizeCLIDeviceParams,
     OauthRevokeTokenParams,
     OauthRevokeTokenResponse
-} from '../declarations/types-44.js';
-import type { PartnerAuthorizePreview, PartnerAuthorizePreviewResponse } from '../declarations/types-50.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-46.js';
+import type { PartnerAuthorizePreview, PartnerAuthorizePreviewResponse } from '../declarations/types-52.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -46,9 +46,9 @@ export type {
     MoneyValue,
     NextAction,
     OAuthRevokeRequestInput
-} from '../declarations/types-44.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
+} from '../declarations/types-46.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     CLIDeviceResponse,
     CLIContextsResponse,
@@ -56,21 +56,15 @@ export type {
     CLIContextsRequestInput,
     CLIReauthorizeRequestInput
 } from '../declarations/types-4.js';
-export type {
-    PartnerAuthorizePreview,
-    PartnerAuthorizePreviewResponse,
-    PartnerAppPlatformContact,
-    PartnerAppPermissionManifestEntry
-} from '../declarations/types-50.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+export type { PartnerAuthorizePreview, PartnerAuthorizePreviewResponse } from '../declarations/types-52.js';
+export type { ClientOptions, ContextSummary } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { ContextSummary } from '../declarations/types-8.js';
-export type { PartnerAppPaymentSplits } from '../declarations/types-49.js';
-export type { PlatformFeeCap } from '../declarations/types-56.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export { makeCLIContextsRequest, makeCLIDeviceRequest, makeCLIReauthorizeRequest } from '../declarations/types-81.js';
+export type { PartnerAppPaymentSplits, PartnerAppPlatformContact, PartnerAppPermissionManifestEntry } from '../declarations/types-51.js';
+export type { PlatformFeeCap } from '../declarations/types-58.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export { makeCLIContextsRequest, makeCLIDeviceRequest, makeCLIReauthorizeRequest } from '../declarations/types-84.js';
 export {
     makeMoneyValue,
     makeOAuthRevokeRequest,
@@ -80,7 +74,7 @@ export {
     makeOAuthTokenRequestDeviceCode,
     makeOAuthTokenRequestRefreshToken,
     makeOAuthTokenRequestTokenExchange
-} from '../declarations/types-89.js';
+} from '../declarations/types-92.js';
 export interface OauthResource {
     /**
  * First-party public client flint-cli. Uses application/x-www-form-urlencoded and flat OAuth JSON.
@@ -163,7 +157,22 @@ export interface OauthResource {
  * and server_error. Limits are 300 requests per minute per IP and 600 per minute per identity
  * after signature verification; exceeding either returns HTTP 429 temporarily_unavailable with
  * Retry-After and Flint-Rate-Limited-Reason. No usable external issuer keys returns HTTP 503
- * temporarily_unavailable.
+ * temporarily_unavailable. Assistant clients use authorization_code with code, code_verifier,
+ * client_id, redirect_uri and resource. The code expires after 120 seconds and succeeds once. The
+ * resource is the Flint MCP URL. An incorrect resource returns invalid_target. ChatGPT can
+ * authenticate with an RS256 client assertion signed by a pinned key, with aud equal to the issuer
+ * or token endpoint, or use no client authentication. Claude clients use no client authentication.
+ * The response includes an fmat_ access token for MCP and a rotating fmrt_ refresh token, bound to
+ * one merchant and mode for the connection. Refresh accepts optional resource and scope. A refresh
+ * with scope narrows only the new access token. The refresh token keeps the full consented scope
+ * set. A later refresh without scope restores the full set on the new access token. Assistant
+ * requests ignore unrecognized form parameters and treat empty values as omitted. Reusing the
+ * immediately previous refresh token in the first 60 seconds after rotation returns invalid_grant
+ * and leaves the connection active. Later reuse revokes the connection. Current assistant codes
+ * and refresh tokens have per-credential limits. The per-client limit applies after lookup and
+ * successful client authentication. Failed lookups, expired or already used credentials, and
+ * failed client authentication use a per-IP limit. Once that budget is exhausted, Flint returns
+ * 429 for the IP before looking up credentials.
  *
  * `POST /v1/oauth/token`
  * @see https://developers.withflintpay.com/docs/api/oauth#exchangeOAuthToken
@@ -236,21 +245,23 @@ export interface OauthResource {
  */
     reauthorizeCLIDevice(params: OauthReauthorizeCLIDeviceParams, options?: _SdkWithoutIdempotency<RequestOptions<never>>): Promise<WithResponseInfo<CLIDeviceResponse, CLIDeviceResponse>>;
     /**
- * RFC 7009 token revocation for partner apps and flint-cli. Partner apps authenticate with client
- * assertions, HTTP Basic, or client_secret. Assertion rules match the token endpoint. Self-signed
- * private_key_jwt assertions (iss=sub=client_id; ES256, ES384, PS256, RS256, or EdDSA; a
- * single-use jti; exp at most five minutes ahead) are verified against public_key or jwks_url
- * credentials, so sign a fresh one with a new jti for each request. Workload identity assertions
- * have the external issuer as iss and are verified with that issuer's published keys; they use
- * RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, or ES512, expire no more than one hour
- * and 60 seconds ahead, and need no jti. Revoking a partner app token ends that token only;
- * token_type_hint is only a hint. Unknown, expired, and other clients' tokens return 200 with no
- * change. Revoking a token never changes an install or grant. For flint-cli, revoking an access or
- * refresh token ends its CLI session and invalidates the session's tokens. The public client sends
- * client_id=flint-cli without a secret or Authorization header. Send
- * application/x-www-form-urlencoded; success has an empty body. Repeated Authorization fields
- * return 400 INVALID_REQUEST with a NOT_ALLOWED detail at Authorization in the Flint error
- * envelope.
+ * RFC 7009 token revocation for partner apps, flint-cli, and assistant clients. Partner apps
+ * authenticate with client assertions, HTTP Basic, or client_secret. Assertion rules match the
+ * token endpoint. Self-signed private_key_jwt assertions (iss=sub=client_id; ES256, ES384, PS256,
+ * RS256, or EdDSA; a single-use jti; exp at most five minutes ahead) are verified against
+ * public_key or jwks_url credentials, so sign a fresh one with a new jti for each request.
+ * Workload identity assertions have the external issuer as iss and are verified with that issuer's
+ * published keys; they use RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, or ES512,
+ * expire no more than one hour and 60 seconds ahead, and need no jti. Revoking a partner app token
+ * ends that token only; token_type_hint is only a hint. Unknown, expired, and other clients'
+ * tokens return 200 with no change. Partner token revocation leaves the install and its grant in
+ * place. For flint-cli, revoking an access or refresh token ends its CLI session and invalidates
+ * the session's tokens. The public client sends client_id=flint-cli without a secret or
+ * Authorization header. Send application/x-www-form-urlencoded; success has an empty body.
+ * Assistant clients can revoke the access or refresh token using the same client authentication as
+ * the token endpoint. Either token ends the connection and invalidates its tokens. Repeated
+ * Authorization fields return 400 INVALID_REQUEST with a NOT_ALLOWED detail at Authorization in
+ * the Flint error envelope.
  *
  * `POST /v1/oauth/revoke`
  * @see https://developers.withflintpay.com/docs/api/oauth#revokeOAuthToken

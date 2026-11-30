@@ -4,6 +4,7 @@ namespace Flint;
 /**
  * @property-read MoneyValuePreviousAttributes|null $amount_money
  * @property-read list<RefundChargeAllocationPreviousAttributes>|null $charge_allocations
+ * @property-read list<string>|null $claimed_credit_note_ids
  * @property-read string|null $created_at
  * @property-read MoneyValuePreviousAttributes|null $credit_adjustment_money
  * @property-read string|null $credit_note_id
@@ -20,6 +21,7 @@ namespace Flint;
  * @property-read ExpandedOrderSummaryPreviousAttributes|null $order
  * @property-read string|null $order_edit_id
  * @property-read string|null $order_id
+ * @property-read string|null $origin
  * @property-read ExpandedPaymentIntentSummaryPreviousAttributes|null $payment_intent
  * @property-read string|null $payment_intent_id
  * @property-read list<PaymentRefundPreviousAttributes>|null $payment_refunds
@@ -44,7 +46,7 @@ namespace Flint;
  * @property-read int|null $version
  * Presence-aware response; omitted optional fields return null. */
 final class RefundPreviousAttributes extends Model {
-    /** @param array{'amount_money'?: mixed, 'charge_allocations'?: mixed, 'created_at'?: mixed, 'credit_adjustment_money'?: mixed, 'credit_note_id'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'external_reference_id'?: mixed, 'failure_reason'?: mixed, 'idempotency_key'?: mixed, 'initiated_by'?: mixed, 'invoice_id'?: mixed, 'line_item_allocations'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'order'?: mixed, 'order_edit_id'?: mixed, 'order_id'?: mixed, 'payment_intent'?: mixed, 'payment_intent_id'?: mixed, 'payment_refunds'?: mixed, 'payment_review_id'?: mixed, 'pending_reason'?: mixed, 'processed_by'?: mixed, 'reason'?: mixed, 'reason_message'?: mixed, 'refund_id'?: mixed, 'refund_platform_fee'?: mixed, 'refund_reference'?: mixed, 'refunded_at'?: mixed, 'refunded_tip_money'?: mixed, 'return_id'?: mixed, 'return_resolution_id'?: mixed, 'status'?: mixed, 'succeeded_at'?: mixed, 'tax_breakdown_refunds'?: mixed, 'tender_allocations'?: mixed, 'unissued_gift_card_recoveries'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
+    /** @param array{'amount_money'?: mixed, 'charge_allocations'?: mixed, 'claimed_credit_note_ids'?: mixed, 'created_at'?: mixed, 'credit_adjustment_money'?: mixed, 'credit_note_id'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'external_reference_id'?: mixed, 'failure_reason'?: mixed, 'idempotency_key'?: mixed, 'initiated_by'?: mixed, 'invoice_id'?: mixed, 'line_item_allocations'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'order'?: mixed, 'order_edit_id'?: mixed, 'order_id'?: mixed, 'origin'?: mixed, 'payment_intent'?: mixed, 'payment_intent_id'?: mixed, 'payment_refunds'?: mixed, 'payment_review_id'?: mixed, 'pending_reason'?: mixed, 'processed_by'?: mixed, 'reason'?: mixed, 'reason_message'?: mixed, 'refund_id'?: mixed, 'refund_platform_fee'?: mixed, 'refund_reference'?: mixed, 'refunded_at'?: mixed, 'refunded_tip_money'?: mixed, 'return_id'?: mixed, 'return_resolution_id'?: mixed, 'status'?: mixed, 'succeeded_at'?: mixed, 'tax_breakdown_refunds'?: mixed, 'tender_allocations'?: mixed, 'unissued_gift_card_recoveries'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('RefundPreviousAttributes')); }
     /** Total refunded across all tenders, including `refunded_tip_money`. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
@@ -56,6 +58,11 @@ final class RefundPreviousAttributes extends Model {
      */
     public function getChargeAllocations(): array|null { return $this->get('charge_allocations'); }
     public function hasChargeAllocations(): bool { return $this->has('charge_allocations'); }
+    /** Credit notes whose balances the direct refund claimed. Omitted when the refund was issued through a credit note. anyOf[1] (Value): Array of string. Credit notes whose balances the direct refund claimed. Omitted when the refund was issued through a credit note. anyOf[1][] (Value): string. anyOf[2] (Value): null.
+     * @return list<string>|null
+     */
+    public function getClaimedCreditNoteIds(): array|null { return $this->get('claimed_credit_note_ids'); }
+    public function hasClaimedCreditNoteIds(): bool { return $this->has('claimed_credit_note_ids'); }
     /** RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
      */
@@ -66,7 +73,7 @@ final class RefundPreviousAttributes extends Model {
      */
     public function getCreditAdjustmentMoney(): MoneyValuePreviousAttributes|null { return $this->get('credit_adjustment_money'); }
     public function hasCreditAdjustmentMoney(): bool { return $this->has('credit_adjustment_money'); }
-    /** ID of the credit note this refund paid out. Present only on refunds issued through a credit note. anyOf[1] (Value): string. ID of the credit note this refund paid out. Present only on refunds issued through a credit note. anyOf[2] (Value): null.
+    /** The credit note that requested the refund or whose balance the direct refund claimed. Omitted if a direct refund claimed more than one note. anyOf[1] (Value): string. The credit note that requested the refund or whose balance the direct refund claimed. Omitted if a direct refund claimed more than one note. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getCreditNoteId(): string|null { return $this->get('credit_note_id'); }
@@ -101,7 +108,7 @@ final class RefundPreviousAttributes extends Model {
      */
     public function getInitiatedBy(): string|null { return $this->get('initiated_by'); }
     public function hasInitiatedBy(): bool { return $this->has('initiated_by'); }
-    /** ID of the invoice whose credit note this refund paid out. Present only on refunds issued through a credit note. anyOf[1] (Value): string. ID of the invoice whose credit note this refund paid out. Present only on refunds issued through a credit note. anyOf[2] (Value): null.
+    /** The invoice for a refund issued through a credit note or a direct refund that claimed credit from a note. anyOf[1] (Value): string. The invoice for a refund issued through a credit note or a direct refund that claimed credit from a note. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getInvoiceId(): string|null { return $this->get('invoice_id'); }
@@ -136,6 +143,11 @@ final class RefundPreviousAttributes extends Model {
      */
     public function getOrderId(): string|null { return $this->get('order_id'); }
     public function hasOrderId(): bool { return $this->has('order_id'); }
+    /** `flint` for a refund created in Flint, or `provider_dashboard` for a refund made outside Flint on a payment Flint created. Value enum: "flint", "provider_dashboard", "imported". anyOf[1] (Value): string. `flint` for a refund created in Flint, or `provider_dashboard` for a refund made outside Flint on a payment Flint created. Value enum: "flint", "provider_dashboard", "imported". anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getOrigin(): string|null { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Present only when `expand` includes `payment_intent`; `null` when expanded and there is no related payment intent. anyOf[1] (Value): {@see ExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value): null.
      * @return ExpandedPaymentIntentSummaryPreviousAttributes|null
      */
@@ -156,7 +168,7 @@ final class RefundPreviousAttributes extends Model {
      */
     public function getPaymentReviewId(): string|null { return $this->get('payment_review_id'); }
     public function hasPaymentReviewId(): bool { return $this->has('payment_review_id'); }
-    /** Why a pending refund is waiting. `null` when `status` isn't `pending`, or when the refund is on its way without review. Value enum: "manual_review", null. anyOf[1] (Value): string. Why a pending refund is waiting. `null` when `status` isn't `pending`, or when the refund is on its way without review. Value enum: "manual_review", null. anyOf[2] (Value): null.
+    /** Why a pending refund is waiting. `null` when the refund has no reported hold or its status is no longer `pending`. Value enum: "manual_review", "awaiting_split_recovery", null. anyOf[1] (Value): string. Why a pending refund is waiting. `null` when the refund has no reported hold or its status is no longer `pending`. Value enum: "manual_review", "awaiting_split_recovery", null. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getPendingReason(): string|null { return $this->get('pending_reason'); }

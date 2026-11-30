@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read bool $allow_refunded_units
  * @property-read string $direction
  * @property-read int $expected_fulfillment_version
  * @property-read string $external_reference_id
@@ -13,8 +14,14 @@ namespace Flint;
  * @property-read list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass> $return_line_items
  * Presence-aware input; omitted fields throw when accessed. */
 final class CreateShipmentRequestInput extends Model {
-    /** @param array{'direction': string, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'fulfillment_id': string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'packages'?: list<PackageCreateRequestInput|array<array-key, mixed>|\stdClass>, 'return_id'?: string, 'return_line_items'?: list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>}|object|array{'direction': string, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'fulfillment_id'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'packages'?: list<PackageCreateRequestInput|array<array-key, mixed>|\stdClass>, 'return_id': string, 'return_line_items': list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>}|object $values */
+    /** @param array{'allow_refunded_units'?: bool, 'direction': string, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'fulfillment_id': string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'packages'?: list<PackageCreateRequestInput|array<array-key, mixed>|\stdClass>, 'return_id'?: string, 'return_line_items'?: list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>}|object|array{'allow_refunded_units'?: bool, 'direction': string, 'expected_fulfillment_version'?: int, 'external_reference_id'?: string, 'external_system'?: string, 'fulfillment_id'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'packages'?: list<PackageCreateRequestInput|array<array-key, mixed>|\stdClass>, 'return_id': string, 'return_line_items': list<ReturnShipmentLineItemAllocationRequestInput|array<array-key, mixed>|\stdClass>}|object $values */
     public function __construct(mixed $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateShipmentRequestInput')); }
+    /** Set to true to hand over units the buyer no longer paid for. Defaults to false.
+     * @return bool
+     * @throws SdkError When allow_refunded_units is omitted; use hasAllowRefundedUnits() or valueOrDefault().
+     */
+    public function getAllowRefundedUnits(): bool { return $this->get('allow_refunded_units'); }
+    public function hasAllowRefundedUnits(): bool { return $this->has('allow_refunded_units'); }
     /** Whether the shipment sends items to the buyer or returns items to the merchant. Value enum: "outbound", "return".
      * @return string
      * @throws SdkError When direction is omitted; use hasDirection() or valueOrDefault().

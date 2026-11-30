@@ -1,6 +1,6 @@
 # SDK 8.0.0
 
-This guide covers upgrading from `7.0.0` to the `8.0.0-beta.13` prerelease. The breaking changes have no deprecated aliases or compatibility overloads. Install `@flintpay/node@8.0.0-beta.13` or `flintpay/flint:8.0.0-beta.13`. The API date is `2026-09-07`; see `sdk.lock.json` for the pinned Flint `main` revision. Stable releases pin the backend commit serving production.
+This guide covers upgrading from `7.0.0` to the `8.0.0-beta.14` prerelease. The breaking changes have no deprecated aliases or compatibility overloads. Install `@flintpay/node@8.0.0-beta.14` or `flintpay/flint:8.0.0-beta.14`. The API date is `2026-09-07`; see `sdk.lock.json` for the pinned Flint `main` revision. Stable releases pin the backend commit serving production.
 
 TypeScript reports most of these changes as compile errors, so run `tsc` after upgrading and work through the output. PHP reports them when the call runs; use the search patterns in [Finding call sites](#finding-call-sites).
 
@@ -14,6 +14,16 @@ What changed, most common first:
 - [Results](#results-carry-lastresponse): results carry `lastResponse`, and the `*WithResponse` methods are removed.
 - [Credentials](#credentials): a credential option passed empty throws instead of falling back to the environment.
 - [Type names](#type-names), [examples](#examples-and-the-default-host), [packaging](#packaging) and [API contract changes](#api-contract-changes-in-800).
+
+## Changes in 8.0.0-beta.14
+
+- Use this prerelease with a backend that serves the pinned contract. Update mocks and recorded responses with the newly required fields, including customer, payment intent, refund and dispute `origin` and merchant `payments_account`.
+- Handle `payment_account_disconnected` in checkout problem and buyer subscription billing-hold states. Treat `provider_fee_money` as optional.
+- Use the generated references for the import, notification contact and preview methods. The buyer catalog price preview requires a customer-session credential.
+- Narrow the auth-context result by `auth_type` before accessing credential-specific fields. Recheck OAuth and webhook stream variant dispatch, PHP nested response access, and the resource ID formats for request logs, balance transactions, and webhook events.
+- Remove imports and factories for `ProductVariantInventoryAvailability` and `ProductVariantInventoryAvailabilityPreviousAttributes`. Review the current inventory fields on `ProductVariant`.
+- Stop sending `receiving_location_id` on ineligible return-policy revisions. Handle absent `payment_link_custom_field_id` on checkout custom-field answers and use the generated gift card application request variants.
+
 
 ## Changes in 8.0.0-beta.13
 

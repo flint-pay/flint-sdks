@@ -111,7 +111,7 @@ final class PlatformFeeInput extends Model {
      */
     public function getRefundedMoney(): mixed { return $this->get('refunded_money'); }
     public function hasRefundedMoney(): bool { return $this->has('refunded_money'); }
-    /** The fee the request asked for. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** The amount sent in platform_fee or, for a fee priced by a rule, the latest positive amount the rule calculated before applying the merchant's cap and Flint's fees. The rule can recalculate this amount at confirmation and capture. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When requested_amount_money is omitted; use hasRequestedAmountMoney() or valueOrDefault().
      */

@@ -16,6 +16,7 @@ namespace Flint;
  * @property-read ?ImageAttachment $logo
  * @property-read string $merchant_id
  * @property-read ?array<array-key, string> $metadata
+ * @property-read ?PaymentsAccount $payments_account
  * @property-read ?string $phone
  * @property-read MerchantReadiness $readiness
  * @property-read string $status
@@ -28,7 +29,7 @@ namespace Flint;
  * @property-read ?string $website_url
  * Presence-aware response; omitted optional fields return null. */
 final class MerchantUpdatedInstalledMerchantsEventDataObject extends Model {
-    /** @param array{'address'?: mixed, 'api_version'?: string, 'api_version_changed_at'?: string, 'api_version_pinned_at'?: string, 'api_version_previous'?: string, 'api_version_rollback_expires_at'?: string, 'business_name'?: string, 'business_type'?: string, 'created_at': string, 'email': string|null, 'icon'?: mixed, 'logo'?: mixed, 'merchant_id': string, 'metadata'?: mixed, 'phone'?: string, 'readiness': mixed, 'status': string, 'support_email'?: string, 'support_phone'?: string, 'support_url'?: string, 'timezone'?: string, 'updated_at': string, 'version': int, 'website_url'?: string, ...}|object $values */
+    /** @param array{'address'?: mixed, 'api_version'?: string, 'api_version_changed_at'?: string, 'api_version_pinned_at'?: string, 'api_version_previous'?: string, 'api_version_rollback_expires_at'?: string, 'business_name'?: string, 'business_type'?: string, 'created_at': string, 'email': string|null, 'icon'?: mixed, 'logo'?: mixed, 'merchant_id': string, 'metadata'?: mixed, 'payments_account'?: mixed, 'phone'?: string, 'readiness': mixed, 'status': string, 'support_email'?: string, 'support_phone'?: string, 'support_url'?: string, 'timezone'?: string, 'updated_at': string, 'version': int, 'website_url'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('MerchantUpdatedInstalledMerchantsEventDataObject')); }
     /** The merchant's business address. A postal address. Every address has country. Addresses Flint checked as complete (customer and saved addresses, merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient and pickup addresses) always have line1 and city, and US ones always have state and postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold only what was provided, such as postal_code and country.
      * @return ?Address
@@ -100,6 +101,11 @@ final class MerchantUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getMetadata(): ?array { return $this->get('metadata'); }
     public function hasMetadata(): bool { return $this->has('metadata'); }
+    /** The account payments run on in the environment selected by the credential. The account used to process payments in the environment selected by the credential.
+     * @return ?PaymentsAccount
+     */
+    public function getPaymentsAccount(): ?PaymentsAccount { return $this->get('payments_account'); }
+    public function hasPaymentsAccount(): bool { return $this->has('payments_account'); }
     /** The account's contact phone number, in international format such as +12125551234.
      * @return ?string
      */
@@ -140,7 +146,7 @@ final class MerchantUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getUpdatedAt(): string { return $this->get('updated_at'); }
     public function hasUpdatedAt(): bool { return $this->has('updated_at'); }
-    /** Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Readiness updates alone do not. Format: int64. minimum: 1.
+    /** Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Payments account ownership changes also advance the version. Readiness updates alone do not. Format: int64. minimum: 1.
      * @return int
      */
     public function getVersion(): int { return $this->get('version'); }

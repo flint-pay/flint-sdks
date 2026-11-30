@@ -58,7 +58,7 @@ test("historical creating-key projection is confined to webhook snapshot schemas
     assert.equal(projected[name], schemas[name]);
   }
   const refund = projected.WebhookSnapshotRefund;
-  assert.deepEqual(refund.required, schemas.Refund.required.filter((field) => field !== "idempotency_key"));
+  assert.deepEqual(refund.required, schemas.Refund.required.filter((field) => !["idempotency_key", "origin"].includes(field)));
   assert.deepEqual(refund.properties, schemas.Refund.properties);
   assert.ok(!projected.WebhookSnapshotOrderPaymentAttempt.required.includes("idempotency_key"));
   assert.match(JSON.stringify(projected.WebhookCheckoutSession), /#\/components\/schemas\/WebhookSnapshotOrderPaymentAttempt/);

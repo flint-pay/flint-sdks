@@ -68,7 +68,7 @@ Authentication modes: `merchant`. [Credential setup](../RUNTIME.md#authenticatio
 // Persist this key with the action before sending; reuse it for every resubmission.
 const idempotencyKey = crypto.randomUUID();
 
-const result = await client.returnPolicies.create({name: "example", revision: {approval_mode: "automatic", eligibility_result: "ineligible", is_merchandise_return_required: true, priority: 0, scope: {match_type: "all"}, ineligibility_reason: "final_sale"}}, { idempotencyKey: idempotencyKey });
+const result = await client.returnPolicies.create({name: "example", revision: {eligibility_result: "ineligible", priority: 0, scope: {match_type: "all"}, ineligibility_reason: "final_sale"}}, { idempotencyKey: idempotencyKey });
 ```
 
 [Complete runnable example](../examples/returnPolicies-create.mjs)
@@ -137,7 +137,7 @@ Authentication modes: `merchant`. [Credential setup](../RUNTIME.md#authenticatio
 // Persist this key with the action before sending; reuse it for every resubmission.
 const idempotencyKey = crypto.randomUUID();
 
-const result = await client.returnPolicies.createRevision("rpol_01KEZF7C00H8C042BEK6HBRANX", {expected_return_policy_version: 1, revision: {approval_mode: "automatic", eligibility_result: "ineligible", is_merchandise_return_required: true, priority: 0, scope: {match_type: "all"}, ineligibility_reason: "final_sale"}}, { idempotencyKey: idempotencyKey });
+const result = await client.returnPolicies.createRevision("rpol_01KEZF7C00H8C042BEK6HBRANX", {expected_return_policy_version: 1, revision: {eligibility_result: "ineligible", priority: 0, scope: {match_type: "all"}, ineligibility_reason: "final_sale"}}, { idempotencyKey: idempotencyKey });
 ```
 
 [Complete runnable example](../examples/returnPolicies-createRevision.mjs)

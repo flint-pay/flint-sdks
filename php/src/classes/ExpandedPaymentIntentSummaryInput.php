@@ -67,7 +67,7 @@ final class ExpandedPaymentIntentSummaryInput extends Model {
      */
     public function getPaymentSource(): mixed { return $this->get('payment_source'); }
     public function hasPaymentSource(): bool { return $this->has('payment_source'); }
-    /** How much of captured_money has been refunded, including value issued as store credit, based on refunded_money. Value enum: "none", "partially_refunded", "refunded".
+    /** How much of captured_money has been refunded to the original payment method, based on refunded_money. Value enum: "none", "partially_refunded", "refunded".
      * @return string
      * @throws SdkError When refund_status is omitted; use hasRefundStatus() or valueOrDefault().
      */

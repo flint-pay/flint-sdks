@@ -33,7 +33,7 @@ final class PartnerAppInstallWithEndedAccess extends Model {
      */
     public function getEnvironmentGrants(): ?array { return $this->get('environment_grants'); }
     public function hasEnvironmentGrants(): bool { return $this->has('environment_grants'); }
-    /** ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded.
+    /** ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries.
      * @return ?string
      */
     public function getInstalledByUserId(): ?string { return $this->get('installed_by_user_id'); }
@@ -78,7 +78,7 @@ final class PartnerAppInstallWithEndedAccess extends Model {
      */
     public function getRevokedBy(): ?string { return $this->get('revoked_by'); }
     public function hasRevokedBy(): bool { return $this->has('revoked_by'); }
-    /** ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it.
+    /** ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries.
      * @return ?string
      */
     public function getRevokedByUserId(): ?string { return $this->get('revoked_by_user_id'); }

@@ -33,7 +33,7 @@ namespace Flint;
 final class ShopArchivedInstalledMerchantsEventDataObject extends Model {
     /** @param array{'buyer_fields'?: mixed, 'checkout_session_expires_in_seconds': int|null, 'created_at': string, 'currency': string|null, 'custom_text'?: mixed, 'delivery_method_ids': list<string>, 'description': string|null, 'external_reference_id': string|null, 'handle': string|null, 'image': mixed, 'inactive_message': string|null, 'inventory_routing_source': mixed, 'legal'?: mixed, 'listing_count': int, 'merchant_id': string, 'metadata': mixed, 'name': string, 'payments'?: mixed, 'promotion_config'?: mixed, 'redirects': mixed, 'shop_id': string, 'status': string, 'tax'?: mixed, 'tip'?: mixed, 'updated_at': string, 'url': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ShopArchivedInstalledMerchantsEventDataObject')); }
-    /** Buyer information requested at checkout. Omitted when the shop has no override. What checkout asks the buyer for. Each field you leave out uses your checkout settings.
+    /** Buyer information requested at checkout. Omitted when the shop has no override. What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here.
      * @return ?CheckoutBuyerFields
      */
     public function getBuyerFields(): ?CheckoutBuyerFields { return $this->get('buyer_fields'); }

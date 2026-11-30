@@ -4,13 +4,13 @@ namespace Flint;
 /**
  * @internal
  *
- * @property-read array{'type'?: string}|object $body
+ * @property-read array{'return_url'?: string, 'stripe_payment_method'?: string, 'type'?: string}|object $body
  * Presence-aware input; omitted fields throw when accessed. */
 final class MeCreatePaymentMethodInput extends Model {
-    /** @param array{'body'?: array{'type'?: string}|object}|object $values */
+    /** @param array{'body'?: array{'return_url'?: string, 'stripe_payment_method'?: string, 'type'?: string}|object}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('MeCreatePaymentMethodInput')); }
     /** The request body for: Create a payment method for the current buyer. Example: {"type":"card"}.
-     * @return array{'type'?: string}|object
+     * @return array{'return_url'?: string, 'stripe_payment_method'?: string, 'type'?: string}|object
      * @throws SdkError When body is omitted; use hasBody() or valueOrDefault().
      */
     public function getBody(): array|object { return $this->get('body'); }

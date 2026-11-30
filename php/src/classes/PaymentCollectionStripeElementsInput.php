@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $amount_money
+ * @property-read string $capture_method
  * @property-read list<string> $digital_wallets
  * @property-read string $mode
  * @property-read string $next_step
@@ -14,7 +15,7 @@ namespace Flint;
  * @property-read string $submit_to
  * Presence-aware input; omitted fields throw when accessed. */
 final class PaymentCollectionStripeElementsInput extends Model {
-    /** @param array{'amount_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'digital_wallets'?: list<string>, 'mode': string, 'next_step': string, 'payment_method_creation': string, 'payment_method_options'?: array<array-key, mixed>|\stdClass, 'payment_method_types': list<string>, 'payment_options': list<string>, 'selectable_payment_intents'?: list<array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'last_payment_error'?: PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass, 'payment_collection'?: PaymentCollectionInput|array<array-key, mixed>|\stdClass, 'payment_intent_id': string, 'status': string, 'tip_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object>, 'submit_to': string, ...}|object $values */
+    /** @param array{'amount_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'capture_method'?: string, 'digital_wallets'?: list<string>, 'mode': string, 'next_step': string, 'payment_method_creation': string, 'payment_method_options'?: array<array-key, mixed>|\stdClass, 'payment_method_types': list<string>, 'payment_options': list<string>, 'selectable_payment_intents'?: list<array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'last_payment_error'?: PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass, 'payment_collection'?: PaymentCollectionInput|array<array-key, mixed>|\stdClass, 'payment_intent_id': string, 'status': string, 'tip_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object>, 'submit_to': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentCollectionStripeElementsInput')); }
     /** Amount and currency used to initialize the payment form. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
@@ -22,6 +23,12 @@ final class PaymentCollectionStripeElementsInput extends Model {
      */
     public function getAmountMoney(): mixed { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
+    /** Present on payments that use manual capture. Pass this value as captureMethod when you create Stripe Elements. Value enum: "manual".
+     * @return string
+     * @throws SdkError When capture_method is omitted; use hasCaptureMethod() or valueOrDefault().
+     */
+    public function getCaptureMethod(): string { return $this->get('capture_method'); }
+    public function hasCaptureMethod(): bool { return $this->has('capture_method'); }
     /** Deprecated: use payment_options. Digital wallets that the payment form can offer. Removed in a later release. [] (Value): string.
      * @return list<string>
      * @throws SdkError When digital_wallets is omitted; use hasDigitalWallets() or valueOrDefault().

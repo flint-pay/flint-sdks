@@ -15,7 +15,7 @@ final class PriceListPriceRequestInput extends Model {
      */
     public function getQuantityPriceBreaks(): array { return $this->get('quantity_price_breaks'); }
     public function hasQuantityPriceBreaks(): bool { return $this->has('quantity_price_breaks'); }
-    /** Positive base net unit price, in the price list's currency. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Base net unit price in the price list's currency. Use zero for a free line. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When unit_price_money is omitted; use hasUnitPriceMoney() or valueOrDefault().
      */

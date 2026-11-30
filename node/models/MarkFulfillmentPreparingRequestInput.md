@@ -10,5 +10,5 @@ Records that preparation of a pickup or delivery fulfillment has begun.
 
 
 
-Fields, types, descriptions and enum values: [DispatchFulfillmentRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput).
+Fields, types, descriptions and enum values: [MarkFulfillmentReadyRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput).
 

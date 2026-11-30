@@ -6,16 +6,19 @@ namespace Flint;
  * @property-read list<string> $category_handles
  * @property-read MoneyValue|null $compare_at_price_money
  * @property-read ?Image $image
+ * @property-read ?InventoryAvailability $inventory_availability
  * @property-read bool $is_sold_out
  * @property-read string $name
  * @property-read ProductPriceRange $price_range
  * @property-read ?string $product_id
  * @property-read bool $requires_selection
+ * @property-read ?ProductPriceRange $sale_price_range
+ * @property-read ?list<CatalogSalePrice> $sale_prices
  * @property-read string $shop_listing_id
  * @property-read string $type
  * Presence-aware response; omitted optional fields return null. */
 final class PublicShopListingSummary extends Model {
-    /** @param array{'bundle_id'?: string, 'category_handles': list<string>, 'compare_at_price_money': mixed, 'image'?: mixed, 'is_sold_out': bool, 'name': string, 'price_range': mixed, 'product_id'?: string, 'requires_selection': bool, 'shop_listing_id': string, 'type': string, ...}|object $values */
+    /** @param array{'bundle_id'?: string, 'category_handles': list<string>, 'compare_at_price_money': mixed, 'image'?: mixed, 'inventory_availability'?: mixed, 'is_sold_out': bool, 'name': string, 'price_range': mixed, 'product_id'?: string, 'requires_selection': bool, 'sale_price_range'?: mixed, 'sale_prices'?: list<mixed>, 'shop_listing_id': string, 'type': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PublicShopListingSummary')); }
     /** Listed bundle ID.
      * @return ?string
@@ -37,6 +40,11 @@ final class PublicShopListingSummary extends Model {
      */
     public function getImage(): ?Image { return $this->get('image'); }
     public function hasImage(): bool { return $this->has('image'); }
+    /** Current stock in whole bundles for a bundle listing. A product listing reports backorder here when all sellable variants are on backorder. See listing details for each variant's stock. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock.
+     * @return ?InventoryAvailability
+     */
+    public function getInventoryAvailability(): ?InventoryAvailability { return $this->get('inventory_availability'); }
+    public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** Whether all sellable choices are sold out.
      * @return bool
      */
@@ -62,6 +70,16 @@ final class PublicShopListingSummary extends Model {
      */
     public function getRequiresSelection(): bool { return $this->get('requires_selection'); }
     public function hasRequiresSelection(): bool { return $this->has('requires_selection'); }
+    /** Unit price range after eligible automatic line promotions. Omitted when no choice is on sale. The lowest and highest unit prices across a product's variants.
+     * @return ?ProductPriceRange
+     */
+    public function getSalePriceRange(): ?ProductPriceRange { return $this->get('sale_price_range'); }
+    public function hasSalePriceRange(): bool { return $this->has('sale_price_range'); }
+    /** Automatic line promotion price previews for a bundle, before modifiers and tax. Checkout evaluates eligibility and totals for the full order. [] (Value): {@see CatalogSalePrice}. Pre-tax price previews for current automatic promotions that apply to this line on its own, before modifiers and other cart adjustments. Omitted when there is no preview. Checkout evaluates eligibility and totals for the full order.
+     * @return ?list<CatalogSalePrice>
+     */
+    public function getSalePrices(): ?array { return $this->get('sale_prices'); }
+    public function hasSalePrices(): bool { return $this->has('sale_prices'); }
     /** Shop listing ID.
      * @return string
      */

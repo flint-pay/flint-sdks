@@ -5,6 +5,7 @@ namespace Flint;
  * @property-read array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null $billing_address
  * @property-read string|\DateTimeInterface $created_at
  * @property-read string $customer_id
+ * @property-read string|\DateTimeInterface|null $customer_since_at
  * @property-read string $default_invoice_payment_term_id
  * @property-read array{'card'?: CardDetailsInput|array<array-key, mixed>|\stdClass, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'payment_method_id': string, 'status': string, 'type': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null $default_payment_method
  * @property-read string|null $default_payment_method_id
@@ -12,9 +13,11 @@ namespace Flint;
  * @property-read string|null $external_reference_id
  * @property-read string|null $internal_note
  * @property-read bool $is_merchant_verified
+ * @property-read MarketingConsentInput|array<array-key, mixed>|\stdClass $marketing_consent
  * @property-read string $merchant_id
  * @property-read MetadataMapInput|array<array-key, mixed>|\stdClass $metadata
  * @property-read string|null $name
+ * @property-read string $origin
  * @property-read string|null $phone
  * @property-read string|null $price_list_id
  * @property-read CustomerReceivablesInput|array<array-key, mixed>|\stdClass $receivables
@@ -28,7 +31,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class CustomerInput extends Model {
-    /** @param array{'billing_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'created_at': string|\DateTimeInterface, 'customer_id': string, 'default_invoice_payment_term_id'?: string, 'default_payment_method'?: array{'card'?: CardDetailsInput|array<array-key, mixed>|\stdClass, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'payment_method_id': string, 'status': string, 'type': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'default_payment_method_id': string|null, 'email': string|null, 'external_reference_id': string|null, 'internal_note': string|null, 'is_merchant_verified'?: bool, 'merchant_id': string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'name': string|null, 'phone': string|null, 'price_list_id': string|null, 'receivables'?: CustomerReceivablesInput|array<array-key, mixed>|\stdClass, 'segment': string|null, 'shipping_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'status': string, 'tax_exempt'?: bool, 'tax_identity': array{'legal_name': string|null, 'registered_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'tax_ids': list<DocumentTaxIDInput|array<array-key, mixed>|\stdClass>, ...}|object|null, 'test_clock_id'?: string, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
+    /** @param array{'billing_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'created_at': string|\DateTimeInterface, 'customer_id': string, 'customer_since_at': string|\DateTimeInterface|null, 'default_invoice_payment_term_id'?: string, 'default_payment_method'?: array{'card'?: CardDetailsInput|array<array-key, mixed>|\stdClass, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'payment_method_id': string, 'status': string, 'type': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'default_payment_method_id': string|null, 'email': string|null, 'external_reference_id': string|null, 'internal_note': string|null, 'is_merchant_verified'?: bool, 'marketing_consent'?: MarketingConsentInput|array<array-key, mixed>|\stdClass, 'merchant_id': string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'name': string|null, 'origin': string, 'phone': string|null, 'price_list_id': string|null, 'receivables'?: CustomerReceivablesInput|array<array-key, mixed>|\stdClass, 'segment': string|null, 'shipping_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'status': string, 'tax_exempt'?: bool, 'tax_identity': array{'legal_name': string|null, 'registered_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'tax_ids': list<DocumentTaxIDInput|array<array-key, mixed>|\stdClass>, ...}|object|null, 'test_clock_id'?: string, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CustomerInput')); }
     /** The customer's default billing address: a copy of the address of the saved address marked is_default_billing. Read-only; change it through /v1/customers/{customer_id}/addresses. Flint taxes orders with no other tax location at this address. `null` when no saved address is the billing default. anyOf[1] (Value): {@see AddressInput}. A postal address. Every address has country. Addresses Flint checked as complete (customer and saved addresses, merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient and pickup addresses) always have line1 and city, and US ones always have state and postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold only what was provided, such as postal_code and country. anyOf[2] (Value): null.
      * @return array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null
@@ -48,6 +51,12 @@ final class CustomerInput extends Model {
      */
     public function getCustomerId(): string { return $this->get('customer_id'); }
     public function hasCustomerId(): bool { return $this->has('customer_id'); }
+    /** When this person became your customer. Null when unset. Available on merchant responses. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * @return string|\DateTimeInterface|null
+     * @throws SdkError When customer_since_at is omitted; use hasCustomerSinceAt() or valueOrDefault().
+     */
+    public function getCustomerSinceAt(): string|\DateTimeInterface|null { return $this->get('customer_since_at'); }
+    public function hasCustomerSinceAt(): bool { return $this->has('customer_since_at'); }
     /** ID of the invoice payment term that applies to this customer's invoices created with `payment_due.type` set to `customer_default`. Absent when none is set. Example: "ipt_01KEZF7C0064N1V301BBMQ37R4".
      * @return string
      * @throws SdkError When default_invoice_payment_term_id is omitted; use hasDefaultInvoicePaymentTermId() or valueOrDefault().
@@ -90,6 +99,12 @@ final class CustomerInput extends Model {
      */
     public function getIsMerchantVerified(): bool { return $this->get('is_merchant_verified'); }
     public function hasIsMerchantVerified(): bool { return $this->has('is_merchant_verified'); }
+    /** Current consent to receive the merchant’s marketing email. Absent until a grant is recorded. A withdrawal retains the grant evidence. The buyer's recorded consent to receive marketing email at a specific address.
+     * @return MarketingConsentInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When marketing_consent is omitted; use hasMarketingConsent() or valueOrDefault().
+     */
+    public function getMarketingConsent(): mixed { return $this->get('marketing_consent'); }
+    public function hasMarketingConsent(): bool { return $this->has('marketing_consent'); }
     /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * @return string
      * @throws SdkError When merchant_id is omitted; use hasMerchantId() or valueOrDefault().
@@ -108,6 +123,12 @@ final class CustomerInput extends Model {
      */
     public function getName(): string|null { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
+    /** `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Value enum: "flint", "provider_dashboard", "imported".
+     * @return string
+     * @throws SdkError When origin is omitted; use hasOrigin() or valueOrDefault().
+     */
+    public function getOrigin(): string { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Customer phone number. `null` when none is set.
      * @return string|null
      * @throws SdkError When phone is omitted; use hasPhone() or valueOrDefault().

@@ -11,9 +11,10 @@ namespace Flint;
  * @property-read string|\DateTimeInterface $created_at
  * @property-read string $decline_code
  * @property-read string $payment_attempt_id
+ * @property-read string $shop_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class FailedPaymentAttemptInput extends Model {
-    /** @param array{'buyer_email'?: string, 'buyer_ip_address'?: string, 'card_brand'?: string, 'card_country'?: string, 'card_fingerprint'?: string, 'card_last4'?: string, 'created_at': string|\DateTimeInterface, 'decline_code': string, 'payment_attempt_id': string, ...}|object $values */
+    /** @param array{'buyer_email'?: string, 'buyer_ip_address'?: string, 'card_brand'?: string, 'card_country'?: string, 'card_fingerprint'?: string, 'card_last4'?: string, 'created_at': string|\DateTimeInterface, 'decline_code': string, 'payment_attempt_id': string, 'shop_id'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('FailedPaymentAttemptInput')); }
     /** Email used for risk evaluation at admission.
      * @return string
@@ -69,4 +70,10 @@ final class FailedPaymentAttemptInput extends Model {
      */
     public function getPaymentAttemptId(): string { return $this->get('payment_attempt_id'); }
     public function hasPaymentAttemptId(): bool { return $this->has('payment_attempt_id'); }
+    /** Shop that created the order, when present. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
+     * @return string
+     * @throws SdkError When shop_id is omitted; use hasShopId() or valueOrDefault().
+     */
+    public function getShopId(): string { return $this->get('shop_id'); }
+    public function hasShopId(): bool { return $this->has('shop_id'); }
 }

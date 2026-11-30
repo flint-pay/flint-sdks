@@ -33,7 +33,7 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 ### CreditNoteCreatedInstalledMerchantsEvent.data fields 1.object
 
-Field definitions: [CreditNoteCreatedMerchantEvent.data fields 1.object](../models/CreditNoteCreatedMerchantEvent.md#creditnotecreatedmerchanteventdata-fields-1object).
+Field definitions: [CreditNoteBalanceUpdatedMerchantEvent.data fields 1.object](../models/CreditNoteBalanceUpdatedMerchantEvent.md#creditnotebalanceupdatedmerchanteventdata-fields-1object).
 
 ### CreditNoteCreatedInstalledMerchantsEvent.source fields 1
 

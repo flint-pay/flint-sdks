@@ -13,11 +13,12 @@ namespace Flint;
  * @property-read CheckoutMerchantSupportInput|array<array-key, mixed>|\stdClass $merchant_support
  * @property-read string $resolution_context
  * @property-read string|\DateTimeInterface $resolution_context_expires_at
+ * @property-read string|\DateTimeInterface $sale_prices_refresh_at
  * @property-read PublicShopInput|array<array-key, mixed>|\stdClass $shop
  * @property-read bool $show_flint_mark
  * Presence-aware input; omitted fields throw when accessed. */
 final class PublicShopResultInput extends Model {
-    /** @param array{'categories': list<PublicShopCategoryInput|array<array-key, mixed>|\stdClass>, 'checkout_start_due_at': string|\DateTimeInterface, 'checkout_theme'?: CheckoutThemeInput|array<array-key, mixed>|\stdClass, 'legal'?: CheckoutLegalConfigInput|array<array-key, mixed>|\stdClass, 'listings': list<PublicShopListingSummaryInput|array<array-key, mixed>|\stdClass>, 'merchant_icon'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_logo'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_name'?: string, 'merchant_support'?: CheckoutMerchantSupportInput|array<array-key, mixed>|\stdClass, 'resolution_context': string, 'resolution_context_expires_at': string|\DateTimeInterface, 'shop': PublicShopInput|array<array-key, mixed>|\stdClass, 'show_flint_mark': bool, ...}|object $values */
+    /** @param array{'categories': list<PublicShopCategoryInput|array<array-key, mixed>|\stdClass>, 'checkout_start_due_at': string|\DateTimeInterface, 'checkout_theme'?: CheckoutThemeInput|array<array-key, mixed>|\stdClass, 'legal'?: CheckoutLegalConfigInput|array<array-key, mixed>|\stdClass, 'listings': list<PublicShopListingSummaryInput|array<array-key, mixed>|\stdClass>, 'merchant_icon'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_logo'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_name'?: string, 'merchant_support'?: CheckoutMerchantSupportInput|array<array-key, mixed>|\stdClass, 'resolution_context': string, 'resolution_context_expires_at': string|\DateTimeInterface, 'sale_prices_refresh_at'?: string|\DateTimeInterface, 'shop': PublicShopInput|array<array-key, mixed>|\stdClass, 'show_flint_mark': bool, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PublicShopResultInput')); }
     /** Active categories of the returned listings, sorted by name. [] (Value): {@see PublicShopCategoryInput}. Category shown on the shop.
      * @return list<PublicShopCategoryInput|array<array-key, mixed>|\stdClass>
@@ -85,6 +86,12 @@ final class PublicShopResultInput extends Model {
      */
     public function getResolutionContextExpiresAt(): string|\DateTimeInterface { return $this->get('resolution_context_expires_at'); }
     public function hasResolutionContextExpiresAt(): bool { return $this->has('resolution_context_expires_at'); }
+    /** When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * @return string|\DateTimeInterface
+     * @throws SdkError When sale_prices_refresh_at is omitted; use hasSalePricesRefreshAt() or valueOrDefault().
+     */
+    public function getSalePricesRefreshAt(): string|\DateTimeInterface { return $this->get('sale_prices_refresh_at'); }
+    public function hasSalePricesRefreshAt(): bool { return $this->has('sale_prices_refresh_at'); }
     /** Shop details. Buyer-facing shop.
      * @return PublicShopInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When shop is omitted; use hasShop() or valueOrDefault().

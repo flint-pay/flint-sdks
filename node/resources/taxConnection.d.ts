@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { DisconnectTaxConnectionResponse, DisconnectTaxConnectionResult } from '../declarations/types-25.js';
-import type { RequestOptions } from '../declarations/types-62.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { DisconnectTaxConnectionResponse, DisconnectTaxConnectionResult } from '../declarations/types-26.js';
+import type { RequestOptions } from '../declarations/types-64.js';
 import type {
     TaxConnection,
     TaxConnectionConnectParams,
@@ -20,8 +20,8 @@ import type {
     TaxRegistration,
     TaxRegistrationListResponse,
     TaxRegistrationResponse
-} from '../declarations/types-75.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-77.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -60,58 +60,57 @@ export type {
     TaxIdentity,
     TaxDisclosureStatement,
     TaxDisclosureStatementPreviousAttributes
-} from '../declarations/types-75.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
+} from '../declarations/types-77.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     DisconnectTaxConnectionResult,
     DisconnectTaxConnectionResponse,
     DisconnectTaxConnectionRequestInput
-} from '../declarations/types-25.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions, CheckoutSettings } from '../declarations/types-7.js';
-export type { ConnectTaxConnectionRequestInput } from '../declarations/types-8.js';
+} from '../declarations/types-26.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions, ConnectTaxConnectionRequestInput } from '../declarations/types-8.js';
 export type { AddressRequestInput, Address, AddressRequest } from '../declarations/types-0.js';
-export type { SellerTaxAttestationRequestInput, Settings, SellerTaxAttestationRequest } from '../declarations/types-68.js';
+export type { SellerTaxAttestationRequestInput, Settings, SellerTaxAttestationRequest } from '../declarations/types-70.js';
 export type { AuthMode, BrandingSettings, BuyerCapabilities } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { NextAction, MoneyValue } from '../declarations/types-44.js';
-export type { ReadinessMerchantAccountSession, ReceiptSettings } from '../declarations/types-60.js';
-export type { CreateTaxRegistrationRequestInput } from '../declarations/types-14.js';
+export type { Credentials, CreateTaxRegistrationRequestInput } from '../declarations/types-15.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { NextAction, MoneyValue } from '../declarations/types-46.js';
+export type { ReadinessMerchantAccountSession, ReceiptSettings } from '../declarations/types-62.js';
+export type { CheckoutSettings } from '../declarations/types-7.js';
 export type { CheckoutRecoveryEmailSettings, CheckoutSavedPaymentDetailsSettings } from '../declarations/types-6.js';
 export type {
     CustomerAccountSettings,
     CustomerAccountPresentation,
     CustomerAccountRouteTemplates,
     CustomerEmailDeliverySettings
-} from '../declarations/types-16.js';
+} from '../declarations/types-17.js';
 export type { BuyerPauseCapability, BuyerRetentionOffer } from '../declarations/types-3.js';
 export type { BuyerSkipCapability } from '../declarations/types-4.js';
-export type { FulfillmentSettings } from '../declarations/types-28.js';
-export type { InventorySettings, InvoiceAutopayRetryPolicy } from '../declarations/types-34.js';
-export type { InventoryRoutingSource } from '../declarations/types-33.js';
-export type { InventoryOriginPolicy } from '../declarations/types-32.js';
-export type { InvoiceSettings } from '../declarations/types-38.js';
-export type { InvoicePaymentPolicy, InvoiceReminderPolicy, InvoiceReminderRule } from '../declarations/types-37.js';
-export type { InvoicePaymentOptionLimit } from '../declarations/types-36.js';
-export type { LegalSettings } from '../declarations/types-39.js';
-export type { MetadataMap } from '../declarations/types-43.js';
-export type { PaymentLimitSettings } from '../declarations/types-52.js';
-export type { PaymentSettings } from '../declarations/types-54.js';
-export type { StatementDescriptorStatus } from '../declarations/types-69.js';
-export type { PromotionSettings } from '../declarations/types-59.js';
-export type { SubscriptionSettings } from '../declarations/types-73.js';
-export type { DocumentTaxID } from '../declarations/types-26.js';
-export type { TippingSettings } from '../declarations/types-76.js';
-export type { UpdateTaxRegistrationRequestInput } from '../declarations/types-79.js';
-export { makeAddressRequest, makeBuyerPauseCapability, makeBuyerSkipCapability } from '../declarations/types-81.js';
-export { makeConnectTaxConnectionRequest } from '../declarations/types-82.js';
-export { makeCreateTaxRegistrationRequest } from '../declarations/types-85.js';
-export { makeDisconnectTaxConnectionRequest } from '../declarations/types-87.js';
-export { makeInvoiceAutopayRetryPolicy } from '../declarations/types-88.js';
-export { makeInvoiceReminderPolicy, makeInvoiceReminderRule, makeMoneyValue } from '../declarations/types-89.js';
-export { makeSellerTaxAttestationRequest } from '../declarations/types-93.js';
-export { makeUpdateTaxRegistrationRequest } from '../declarations/types-96.js';
+export type { FulfillmentSettings } from '../declarations/types-29.js';
+export type { InventorySettings, InventoryRoutingSource } from '../declarations/types-35.js';
+export type { InventoryOriginPolicy } from '../declarations/types-34.js';
+export type { InvoiceSettings, InvoiceReminderPolicy, InvoiceReminderRule } from '../declarations/types-39.js';
+export type { InvoiceAutopayRetryPolicy } from '../declarations/types-36.js';
+export type { InvoicePaymentPolicy, InvoicePaymentOptionLimit } from '../declarations/types-38.js';
+export type { LegalSettings } from '../declarations/types-40.js';
+export type { MetadataMap } from '../declarations/types-45.js';
+export type { PaymentLimitSettings } from '../declarations/types-54.js';
+export type { PaymentSettings } from '../declarations/types-56.js';
+export type { StatementDescriptorStatus } from '../declarations/types-71.js';
+export type { PromotionSettings } from '../declarations/types-61.js';
+export type { SubscriptionSettings } from '../declarations/types-75.js';
+export type { DocumentTaxID } from '../declarations/types-27.js';
+export type { TippingSettings } from '../declarations/types-78.js';
+export type { UpdateTaxRegistrationRequestInput } from '../declarations/types-81.js';
+export { makeAddressRequest, makeBuyerPauseCapability } from '../declarations/types-83.js';
+export { makeBuyerSkipCapability } from '../declarations/types-84.js';
+export { makeConnectTaxConnectionRequest } from '../declarations/types-85.js';
+export { makeCreateTaxRegistrationRequest } from '../declarations/types-88.js';
+export { makeDisconnectTaxConnectionRequest } from '../declarations/types-90.js';
+export { makeInvoiceAutopayRetryPolicy, makeInvoiceReminderPolicy, makeInvoiceReminderRule } from '../declarations/types-91.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
+export { makeSellerTaxAttestationRequest } from '../declarations/types-96.js';
+export { makeUpdateTaxRegistrationRequest } from '../declarations/types-98.js';
 export interface TaxConnectionResource {
     /**
  * Records the seller's attestation and creates or completes the tax account from business details
@@ -125,8 +124,9 @@ export interface TaxConnectionResource {
  * or country. The connection can become active if another registration is usable. Read the
  * connection and registration statuses after a refusal. Successful configuration marks open
  * calculated automatic-tax orders without an issued invoice incomplete and advances their
- * versions. A same-key retry resumes setup without creating another account; unconfirmed account
- * creation requires support. Retrieve the connection after a lost response.
+ * versions. After a lost response, retrieve the connection. If supported_actions includes connect,
+ * retry with the same key. Flint checks with the tax provider before retrying account creation.
+ * Contact support if status_reason is support_required.
  *
  * `POST /v1/tax-connection/connect`
  * @see https://developers.withflintpay.com/docs/api/tax-connection#connectTaxConnection

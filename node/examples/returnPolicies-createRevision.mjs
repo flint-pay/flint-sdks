@@ -12,9 +12,7 @@ const result = await client.returnPolicies.createRevision(
   {
     expected_return_policy_version: 1,
     revision: {
-      approval_mode: "automatic",
       eligibility_result: "ineligible",
-      is_merchandise_return_required: true,
       priority: 0,
       scope: {
         match_type: "all",

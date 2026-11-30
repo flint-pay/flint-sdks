@@ -4,6 +4,7 @@ namespace Flint;
 /**
  * @property-read int|null $activation_limit
  * @property-read int $active_activation_count
+ * @property-read string|null $bundle_component_id
  * @property-read list<BuyerActionInput|array<array-key, mixed>|\stdClass> $buyer_actions
  * @property-read string|\DateTimeInterface $created_at
  * @property-read string|null $customer_id
@@ -24,7 +25,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class BuyerLicenseKeyInput extends Model {
-    /** @param array{'activation_limit': int|null, 'active_activation_count': int, 'buyer_actions': list<BuyerActionInput|array<array-key, mixed>|\stdClass>, 'created_at': string|\DateTimeInterface, 'customer_id': string|null, 'expires_at': string|\DateTimeInterface|null, 'key'?: string, 'key_last4': string|null, 'license_key_id': string, 'order_id': string|null, 'order_line_item_id': string|null, 'product_id': string, 'source': string, 'status': string, 'subscription_id': string|null, 'subscription_line_item_id': string|null, 'unit_ordinal': int, 'updated_at': string|\DateTimeInterface, 'variant_id': string, 'version': int, ...}|object $values */
+    /** @param array{'activation_limit': int|null, 'active_activation_count': int, 'bundle_component_id': string|null, 'buyer_actions': list<BuyerActionInput|array<array-key, mixed>|\stdClass>, 'created_at': string|\DateTimeInterface, 'customer_id': string|null, 'expires_at': string|\DateTimeInterface|null, 'key'?: string, 'key_last4': string|null, 'license_key_id': string, 'order_id': string|null, 'order_line_item_id': string|null, 'product_id': string, 'source': string, 'status': string, 'subscription_id': string|null, 'subscription_line_item_id': string|null, 'unit_ordinal': int, 'updated_at': string|\DateTimeInterface, 'variant_id': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerLicenseKeyInput')); }
     /** Maximum active installations. Null when activations are unlimited. Format: int32.
      * @return int|null
@@ -38,6 +39,12 @@ final class BuyerLicenseKeyInput extends Model {
      */
     public function getActiveActivationCount(): int { return $this->get('active_activation_count'); }
     public function hasActiveActivationCount(): bool { return $this->has('active_activation_count'); }
+    /** ID of the component in the order line's bundle_components that this key was issued for. Null when the key belongs to a non-bundle order line or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * @return string|null
+     * @throws SdkError When bundle_component_id is omitted; use hasBundleComponentId() or valueOrDefault().
+     */
+    public function getBundleComponentId(): string|null { return $this->get('bundle_component_id'); }
+    public function hasBundleComponentId(): bool { return $this->has('bundle_component_id'); }
     /** Whether the buyer can resend the license key email. The resend request checks cooldown and deliverability. [] (Value): {@see BuyerActionInput}. One thing a buyer can do with an order, subscription, invoice or return they read through /v1/me. Show the actions with is_required as what needs the buyer's attention, and the first available action as the primary action on the resource's page in your account.
      * @return list<BuyerActionInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When buyer_actions is omitted; use hasBuyerActions() or valueOrDefault().
@@ -92,7 +99,7 @@ final class BuyerLicenseKeyInput extends Model {
      */
     public function getOrderLineItemId(): string|null { return $this->get('order_line_item_id'); }
     public function hasOrderLineItemId(): bool { return $this->has('order_line_item_id'); }
-    /** The product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+    /** The product ID. For a bundle key, this identifies the component's product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
      * @return string
      * @throws SdkError When product_id is omitted; use hasProductId() or valueOrDefault().
      */
@@ -122,7 +129,7 @@ final class BuyerLicenseKeyInput extends Model {
      */
     public function getSubscriptionLineItemId(): string|null { return $this->get('subscription_line_item_id'); }
     public function hasSubscriptionLineItemId(): bool { return $this->has('subscription_line_item_id'); }
-    /** The unit of the owning line, starting at 1. Format: int32.
+    /** The key's position on the owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id to identify the component. Format: int32.
      * @return int
      * @throws SdkError When unit_ordinal is omitted; use hasUnitOrdinal() or valueOrDefault().
      */
@@ -134,7 +141,7 @@ final class BuyerLicenseKeyInput extends Model {
      */
     public function getUpdatedAt(): string|\DateTimeInterface { return $this->get('updated_at'); }
     public function hasUpdatedAt(): bool { return $this->has('updated_at'); }
-    /** The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+    /** The product variant ID. For a bundle key, this identifies the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
      * @return string
      * @throws SdkError When variant_id is omitted; use hasVariantId() or valueOrDefault().
      */

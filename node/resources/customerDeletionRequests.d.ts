@@ -1,5 +1,5 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     CustomerDeletionRequest,
     CustomerDeletionRequestListResponse,
@@ -8,9 +8,9 @@ import type {
     CustomerDeletionRequestsGetParams,
     CustomerDeletionRequestsListParams,
     CustomerDeletionRequestsResolveParams
-} from '../declarations/types-16.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-17.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -33,20 +33,20 @@ export type {
     CustomerDeletionRequestsListParams,
     CustomerDeletionRequestListResponse,
     CustomerDeletionRequestsResolveParams
-} from '../declarations/types-16.js';
-export type { RequestOptions, ResourceReference, ResolveCustomerDeletionRequestInput } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-17.js';
+export type { RequestOptions, ResourceReference, ResolveCustomerDeletionRequestInput } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateCustomerDeletionRequestInput, CreateCustomerDeletionRequest } from '../declarations/types-9.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { ErrorResourceReference } from '../declarations/types-26.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { NextAction, MoneyValue } from '../declarations/types-44.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export { makeCreateCustomerDeletionRequest } from '../declarations/types-83.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
-export { makeResolveCustomerDeletionRequest } from '../declarations/types-92.js';
+export type { ErrorResourceReference } from '../declarations/types-27.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { NextAction, MoneyValue } from '../declarations/types-46.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export { makeCreateCustomerDeletionRequest } from '../declarations/types-85.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
+export { makeResolveCustomerDeletionRequest } from '../declarations/types-95.js';
 export interface CustomerDeletionRequestsResource {
     /**
  * Creates a deletion request for merchant review, or returns the customer's open request

@@ -9,7 +9,7 @@ namespace Flint;
 final class ResolveShopResponse extends Model {
     /** @param array{'data': mixed, 'meta'?: mixed, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ResolveShopResponse')); }
-    /** Resource, collection, or operation result returned by this request. The hosted checkout launch and its order ID.
+    /** Resource, collection, or operation result returned by this request. The hosted checkout launch with optional buyer checkout details and order.
      * @return ResolvedShopCheckout
      */
     public function getData(): ResolvedShopCheckout { return $this->get('data'); }

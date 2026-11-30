@@ -1,14 +1,13 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { CancelReturnResolutionResponse } from '../declarations/types-5.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { ConfirmReturnResolutionResponse } from '../declarations/types-8.js';
-import type { CreateReturnResolutionResponse } from '../declarations/types-13.js';
-import type { GetReturnResolutionResponse } from '../declarations/types-28.js';
-import type { ListReturnResolutionsResponse } from '../declarations/types-40.js';
-import type { ReleaseReturnResolutionResponse } from '../declarations/types-61.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { RetryReturnResolutionResponse } from '../declarations/types-63.js';
-import type { ReturnResolution } from '../declarations/types-65.js';
+import type { ClientOptions, ConfirmReturnResolutionResponse } from '../declarations/types-8.js';
+import type { CreateReturnResolutionResponse } from '../declarations/types-14.js';
+import type { GetReturnResolutionResponse } from '../declarations/types-29.js';
+import type { ListReturnResolutionsResponse } from '../declarations/types-42.js';
+import type { ReleaseReturnResolutionResponse } from '../declarations/types-63.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { RetryReturnResolutionResponse } from '../declarations/types-65.js';
+import type { ReturnResolution } from '../declarations/types-67.js';
 import type {
     ReturnResolutionsCancelParams,
     ReturnResolutionsConfirmParams,
@@ -18,9 +17,9 @@ import type {
     ReturnResolutionsReleaseParams,
     ReturnResolutionsRetryParams,
     ReturnResolutionsUpdateParams
-} from '../declarations/types-66.js';
-import type { UpdateReturnResolutionResponse } from '../declarations/types-78.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-68.js';
+import type { UpdateReturnResolutionResponse } from '../declarations/types-80.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -49,8 +48,8 @@ export type {
     ReturnResolutionAdjustmentRequestInput,
     ReturnResolutionLineItemRequestInput,
     ReturnResolutionLineItemRequest
-} from '../declarations/types-66.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
+} from '../declarations/types-68.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     ReturnResolution,
     ReturnResolutionAdjustment,
@@ -60,27 +59,23 @@ export type {
     ReturnReplacementLineItemInputVariantInput,
     ReturnReplacementLineItemInputBundleInput,
     ReturnReplacementLineItemInputCustomInput
-} from '../declarations/types-65.js';
+} from '../declarations/types-67.js';
 export type {
     CancelReturnResolutionResponse,
     CancelReturnResolutionRequestInput,
     CategoryReference,
     CancelReturnRequestInput
 } from '../declarations/types-5.js';
-export type { ConfirmReturnResolutionResponse, ConfirmReturnResolutionRequestInput } from '../declarations/types-8.js';
+export type { ConfirmReturnResolutionResponse, ClientOptions, ConfirmReturnResolutionRequestInput } from '../declarations/types-8.js';
 export type {
     CreateReturnResolutionResponse,
     CreateReturnResolutionRequestInput,
     CreateReturnResolutionRequestStandardInput,
     CreateReturnResolutionRequestCorrectionInput
-} from '../declarations/types-13.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { GetReturnResolutionResponse } from '../declarations/types-28.js';
-export type {
-    ListReturnResolutionsResponse,
-    LineItemFulfillmentRequestModelInput,
-    LineItemFulfillmentOriginRequestModelInput
-} from '../declarations/types-40.js';
+} from '../declarations/types-14.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { GetReturnResolutionResponse } from '../declarations/types-29.js';
+export type { ListReturnResolutionsResponse } from '../declarations/types-42.js';
 export type {
     ReleaseReturnResolutionResponse,
     RefundLineItemAllocation,
@@ -92,14 +87,14 @@ export type {
     RefundTenderAllocation,
     RefundUnissuedGiftCardRecovery,
     ReleaseReturnResolutionRequestInput
-} from '../declarations/types-61.js';
+} from '../declarations/types-63.js';
 export type {
     RetryReturnResolutionResponse,
     ReturnActor,
     ResponseMeta,
     ResponseWarning,
     RetryReturnResolutionRequestInput
-} from '../declarations/types-63.js';
+} from '../declarations/types-65.js';
 export type {
     UpdateReturnResolutionResponse,
     UpdateReturnResolutionRequestInput,
@@ -110,49 +105,52 @@ export type {
     UpdateReturnReplacementLineItemInputBundleInput,
     UpdateReturnReplacementLineItemInputCustomInput,
     UpdateReturnResolutionLineItemRequest
-} from '../declarations/types-78.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-80.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { MoneyValue, MoneyValueInput, NextAction } from '../declarations/types-44.js';
-export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-43.js';
-export type { ExpandedPaymentIntentSummary, ExpandedCustomerSummary, ExpandedOrderSummary } from '../declarations/types-26.js';
+export type { MoneyValue, MoneyValueInput, NextAction } from '../declarations/types-46.js';
+export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { ExpandedPaymentIntentSummary, ExpandedCustomerSummary, ExpandedOrderSummary } from '../declarations/types-27.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
-} from '../declarations/types-54.js';
-export type { Refund, RefundChargeAllocation, RefundAdjustmentReason, ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { SelectedProductOption, SettlementAmounts } from '../declarations/types-68.js';
+} from '../declarations/types-56.js';
+export type { Refund, RefundChargeAllocation, RefundAdjustmentReason, ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { SelectedProductOption, SettlementAmounts } from '../declarations/types-70.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-18.js';
-export type { PricingAmounts } from '../declarations/types-56.js';
-export type { OrderSettlementAmounts } from '../declarations/types-47.js';
-export type { PaymentRefund } from '../declarations/types-53.js';
-export type { SplitReversalReference } from '../declarations/types-69.js';
-export type { OrderGiftCardAllocation, OrderDraftTaxJurisdictionRequestModelInput } from '../declarations/types-46.js';
-export type { OrderDraftLineItemTaxCalculationRequestModelInput, OrderDraftTaxComponentRequestModelInput } from '../declarations/types-45.js';
-export { makeCancelReturnRequest, makeCancelReturnResolutionRequest, makeConfirmReturnResolutionRequest } from '../declarations/types-82.js';
+export type { PricingAmounts } from '../declarations/types-59.js';
+export type { OrderSettlementAmounts } from '../declarations/types-49.js';
+export type { PaymentRefund } from '../declarations/types-55.js';
+export type { SplitReversalReference } from '../declarations/types-71.js';
+export type { OrderGiftCardAllocation } from '../declarations/types-48.js';
+export type { LineItemFulfillmentRequestModelInput, LineItemFulfillmentOriginRequestModelInput } from '../declarations/types-41.js';
+export type {
+    OrderDraftLineItemTaxCalculationRequestModelInput,
+    OrderDraftTaxComponentRequestModelInput,
+    OrderDraftTaxJurisdictionRequestModelInput
+} from '../declarations/types-47.js';
+export { makeCancelReturnRequest, makeCancelReturnResolutionRequest } from '../declarations/types-84.js';
+export { makeConfirmReturnResolutionRequest } from '../declarations/types-85.js';
 export {
     makeCreateReturnResolutionRequest,
     makeCreateReturnResolutionRequestCorrection,
     makeCreateReturnResolutionRequestStandard
-} from '../declarations/types-85.js';
+} from '../declarations/types-87.js';
+export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-91.js';
 export {
-    makeLineItemFulfillmentOriginRequestModel,
-    makeLineItemFulfillmentRequestModel,
     makeMetadataPatchRequest,
     makeMetadataRequest,
-    makeMoneyValue
-} from '../declarations/types-89.js';
-export {
+    makeMoneyValue,
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftTaxComponentRequestModel,
     makeOrderDraftTaxJurisdictionRequestModel
-} from '../declarations/types-90.js';
-export { makeReleaseReturnResolutionRequest, makeRetryReturnResolutionRequest } from '../declarations/types-92.js';
+} from '../declarations/types-92.js';
 export {
+    makeReleaseReturnResolutionRequest,
+    makeRetryReturnResolutionRequest,
     makeReturnReplacementLineItemInputBundle,
     makeReturnReplacementLineItemInputCustom,
     makeReturnReplacementLineItemInputVariant,
@@ -160,7 +158,7 @@ export {
     makeReturnReplacementTaxRequest,
     makeReturnResolutionAdjustmentRequest,
     makeReturnResolutionLineItemRequest
-} from '../declarations/types-93.js';
+} from '../declarations/types-95.js';
 export {
     makeUpdateReturnReplacementLineItemInputBundle,
     makeUpdateReturnReplacementLineItemInputCustom,
@@ -169,7 +167,7 @@ export {
     makeUpdateReturnResolutionAdjustmentRequest,
     makeUpdateReturnResolutionLineItemRequest,
     makeUpdateReturnResolutionRequest
-} from '../declarations/types-95.js';
+} from '../declarations/types-98.js';
 export interface ReturnResolutionsResource {
     /**
  * Cancel a resolution and release the line value it reserved. A failed resolution can be canceled

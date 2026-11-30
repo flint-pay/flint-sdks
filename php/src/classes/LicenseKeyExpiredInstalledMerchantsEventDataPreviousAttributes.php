@@ -4,6 +4,7 @@ namespace Flint;
 /**
  * @property-read int|null $activation_limit
  * @property-read int|null $active_activation_count
+ * @property-read string|null $bundle_component_id
  * @property-read string|null $created_at
  * @property-read ExpandedCustomerSummaryPreviousAttributes|null $customer
  * @property-read string|null $customer_id
@@ -28,7 +29,7 @@ namespace Flint;
  * @property-read int|null $version
  * Presence-aware response; omitted optional fields return null. */
 final class LicenseKeyExpiredInstalledMerchantsEventDataPreviousAttributes extends Model {
-    /** @param array{'activation_limit'?: mixed, 'active_activation_count'?: mixed, 'created_at'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'expires_at'?: mixed, 'key_last4'?: mixed, 'license_key_id'?: mixed, 'license_key_pool_id'?: mixed, 'metadata'?: mixed, 'order'?: mixed, 'order_id'?: mixed, 'order_line_item_id'?: mixed, 'product_id'?: mixed, 'restrictions'?: mixed, 'source'?: mixed, 'status'?: mixed, 'subscription_id'?: mixed, 'subscription_line_item_id'?: mixed, 'supported_actions'?: mixed, 'unit_ordinal'?: mixed, 'updated_at'?: mixed, 'variant_id'?: mixed, 'version'?: mixed, ...}|object $values */
+    /** @param array{'activation_limit'?: mixed, 'active_activation_count'?: mixed, 'bundle_component_id'?: mixed, 'created_at'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'expires_at'?: mixed, 'key_last4'?: mixed, 'license_key_id'?: mixed, 'license_key_pool_id'?: mixed, 'metadata'?: mixed, 'order'?: mixed, 'order_id'?: mixed, 'order_line_item_id'?: mixed, 'product_id'?: mixed, 'restrictions'?: mixed, 'source'?: mixed, 'status'?: mixed, 'subscription_id'?: mixed, 'subscription_line_item_id'?: mixed, 'supported_actions'?: mixed, 'unit_ordinal'?: mixed, 'updated_at'?: mixed, 'variant_id'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('LicenseKeyExpiredInstalledMerchantsEventDataPreviousAttributes')); }
     /** Maximum active installations. Null when activations are unlimited. anyOf[1] (Value): integer. Maximum active installations. Null when activations are unlimited. Format: int32. anyOf[2] (Value): null.
      * @return int|null
@@ -40,6 +41,11 @@ final class LicenseKeyExpiredInstalledMerchantsEventDataPreviousAttributes exten
      */
     public function getActiveActivationCount(): int|null { return $this->get('active_activation_count'); }
     public function hasActiveActivationCount(): bool { return $this->has('active_activation_count'); }
+    /** ID of the component in the order line's bundle_components that this key was issued for. Null when the key belongs to a non-bundle order line or a subscription line. anyOf[1] (Value): string. ID of the component in the order line's bundle_components that this key was issued for. Null when the key belongs to a non-bundle order line or a subscription line. anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getBundleComponentId(): string|null { return $this->get('bundle_component_id'); }
+    public function hasBundleComponentId(): bool { return $this->has('bundle_component_id'); }
     /** When the license key was issued. anyOf[1] (Value): string. When the license key was issued. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
      */
@@ -95,7 +101,7 @@ final class LicenseKeyExpiredInstalledMerchantsEventDataPreviousAttributes exten
      */
     public function getOrderLineItemId(): string|null { return $this->get('order_line_item_id'); }
     public function hasOrderLineItemId(): bool { return $this->has('order_line_item_id'); }
-    /** The product ID. anyOf[1] (Value): string. The product ID. anyOf[2] (Value): null.
+    /** The product ID. For a bundle key, this identifies the component's product. anyOf[1] (Value): string. The product ID. For a bundle key, this identifies the component's product. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getProductId(): string|null { return $this->get('product_id'); }
@@ -130,7 +136,7 @@ final class LicenseKeyExpiredInstalledMerchantsEventDataPreviousAttributes exten
      */
     public function getSupportedActions(): array|null { return $this->get('supported_actions'); }
     public function hasSupportedActions(): bool { return $this->has('supported_actions'); }
-    /** The unit of the owning line, starting at 1. anyOf[1] (Value): integer. The unit of the owning line, starting at 1. Format: int32. anyOf[2] (Value): null.
+    /** The key's position on the owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id to identify the component. anyOf[1] (Value): integer. The key's position on the owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id to identify the component. Format: int32. anyOf[2] (Value): null.
      * @return int|null
      */
     public function getUnitOrdinal(): int|null { return $this->get('unit_ordinal'); }
@@ -140,7 +146,7 @@ final class LicenseKeyExpiredInstalledMerchantsEventDataPreviousAttributes exten
      */
     public function getUpdatedAt(): string|null { return $this->get('updated_at'); }
     public function hasUpdatedAt(): bool { return $this->has('updated_at'); }
-    /** The product variant ID. anyOf[1] (Value): string. The product variant ID. anyOf[2] (Value): null.
+    /** The product variant ID. For a bundle key, this identifies the component's variant. anyOf[1] (Value): string. The product variant ID. For a bundle key, this identifies the component's variant. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getVariantId(): string|null { return $this->get('variant_id'); }

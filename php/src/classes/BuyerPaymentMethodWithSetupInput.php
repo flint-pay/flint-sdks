@@ -16,9 +16,11 @@ namespace Flint;
  * @property-read string|\DateTimeInterface $updated_at
  * @property-read string $usage
  * @property-read StripeClientSetupInput|array<array-key, mixed>|\stdClass $client_setup
+ * @property-read BuyerPaymentErrorSummaryInput|array<array-key, mixed>|\stdClass $last_payment_error
+ * @property-read string $setup_consent_text
  * Presence-aware input; omitted fields throw when accessed. */
 final class BuyerPaymentMethodWithSetupInput extends Model {
-    /** @param array{'card'?: CardDetailsInput|array<array-key, mixed>|\stdClass, 'consent': array{'accepted_at': string|\DateTimeInterface, 'text': string, ...}|object|null, 'created_at': string|\DateTimeInterface, 'customer_id': string, 'is_default': bool, 'is_removing': bool, 'merchant_id': string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string|\DateTimeInterface, 'usage': string, 'client_setup'?: StripeClientSetupInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'card'?: CardDetailsInput|array<array-key, mixed>|\stdClass, 'consent': array{'accepted_at': string|\DateTimeInterface, 'text': string, ...}|object|null, 'created_at': string|\DateTimeInterface, 'customer_id': string, 'is_default': bool, 'is_removing': bool, 'merchant_id': string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string|\DateTimeInterface, 'usage': string, 'client_setup'?: StripeClientSetupInput|array<array-key, mixed>|\stdClass, 'last_payment_error'?: BuyerPaymentErrorSummaryInput|array<array-key, mixed>|\stdClass, 'setup_consent_text'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerPaymentMethodWithSetupInput')); }
     /** Brand, expiry and last four digits. Present when `type` is `card`. Card details on a payment method: brand, expiration month and year, last four digits, and the wallet when one was used.
      * @return CardDetailsInput|array<array-key, mixed>|\stdClass
@@ -98,10 +100,22 @@ final class BuyerPaymentMethodWithSetupInput extends Model {
      */
     public function getUsage(): string { return $this->get('usage'); }
     public function hasUsage(): bool { return $this->has('usage'); }
-    /** Present when the buyer must complete processor setup before using this payment method. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret.
+    /** Stripe.js collection configuration or an issuer authentication action. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret.
      * @return StripeClientSetupInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When client_setup is omitted; use hasClientSetup() or valueOrDefault().
      */
     public function getClientSetup(): mixed { return $this->get('client_setup'); }
     public function hasClientSetup(): bool { return $this->has('client_setup'); }
+    /** The reason a card confirmation failed. Present when the card was declined. Why a payment attempt failed: a normalized `code`, a message, when it failed, and recovery guidance.
+     * @return BuyerPaymentErrorSummaryInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When last_payment_error is omitted; use hasLastPaymentError() or valueOrDefault().
+     */
+    public function getLastPaymentError(): mixed { return $this->get('last_payment_error'); }
+    public function hasLastPaymentError(): bool { return $this->has('last_payment_error'); }
+    /** Wording to show the buyer before they submit this card setup. Present when Flint supplies the wording. After the card becomes active, consent records the wording and when the buyer submitted it.
+     * @return string
+     * @throws SdkError When setup_consent_text is omitted; use hasSetupConsentText() or valueOrDefault().
+     */
+    public function getSetupConsentText(): string { return $this->get('setup_consent_text'); }
+    public function hasSetupConsentText(): bool { return $this->has('setup_consent_text'); }
 }

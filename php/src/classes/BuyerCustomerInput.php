@@ -7,8 +7,10 @@ namespace Flint;
  * @property-read string $customer_id
  * @property-read string|null $default_payment_method_id
  * @property-read string|null $email
+ * @property-read MarketingConsentInput|array<array-key, mixed>|\stdClass $marketing_consent
  * @property-read string $merchant_id
  * @property-read string|null $name
+ * @property-read string $origin
  * @property-read string|null $phone
  * @property-read array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null $shipping_address
  * @property-read string $status
@@ -17,7 +19,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class BuyerCustomerInput extends Model {
-    /** @param array{'billing_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'created_at': string|\DateTimeInterface, 'customer_id': string, 'default_payment_method_id': string|null, 'email': string|null, 'merchant_id': string, 'name': string|null, 'phone': string|null, 'shipping_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'status': string, 'tax_identity': null, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
+    /** @param array{'billing_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'created_at': string|\DateTimeInterface, 'customer_id': string, 'default_payment_method_id': string|null, 'email': string|null, 'marketing_consent'?: MarketingConsentInput|array<array-key, mixed>|\stdClass, 'merchant_id': string, 'name': string|null, 'origin': string, 'phone': string|null, 'shipping_address': array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null, 'status': string, 'tax_identity': null, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerCustomerInput')); }
     /** The customer's default billing address: a copy of the saved address marked is_default_billing. Read-only; change it with is_default_billing through /v1/me/addresses. `null` when no saved address is the billing default. anyOf[1] (Value): {@see AddressInput}. A postal address. Every address has country. Addresses Flint checked as complete (customer and saved addresses, merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient and pickup addresses) always have line1 and city, and US ones always have state and postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold only what was provided, such as postal_code and country. anyOf[2] (Value): null.
      * @return array{'city'?: string, 'country': string, 'line1'?: string, 'line2'?: string, 'postal_code'?: string, 'state'?: string, ...}|object|null
@@ -49,6 +51,12 @@ final class BuyerCustomerInput extends Model {
      */
     public function getEmail(): string|null { return $this->get('email'); }
     public function hasEmail(): bool { return $this->has('email'); }
+    /** Current consent to receive the merchant’s marketing email. Absent until a grant is recorded. A withdrawal retains the grant evidence. The buyer's recorded consent to receive marketing email at a specific address.
+     * @return MarketingConsentInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When marketing_consent is omitted; use hasMarketingConsent() or valueOrDefault().
+     */
+    public function getMarketingConsent(): mixed { return $this->get('marketing_consent'); }
+    public function hasMarketingConsent(): bool { return $this->has('marketing_consent'); }
     /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * @return string
      * @throws SdkError When merchant_id is omitted; use hasMerchantId() or valueOrDefault().
@@ -61,6 +69,12 @@ final class BuyerCustomerInput extends Model {
      */
     public function getName(): string|null { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
+    /** `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Value enum: "flint", "provider_dashboard", "imported".
+     * @return string
+     * @throws SdkError When origin is omitted; use hasOrigin() or valueOrDefault().
+     */
+    public function getOrigin(): string { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Customer phone number. `null` when none is set.
      * @return string|null
      * @throws SdkError When phone is omitted; use hasPhone() or valueOrDefault().

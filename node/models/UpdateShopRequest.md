@@ -10,7 +10,7 @@ Send at least one field to update.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `buyer_fields` | Optional | [CheckoutBuyerFields](../models/CheckoutBuyerFields.md#checkoutbuyerfields) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout buyer fields. Send null to remove every value you set in this section. `buyer_fields`: [declared alternatives](../models/CreateShopRequest.md#createshoprequestbuyer_fields). |
+| `buyer_fields` | Optional | [CheckoutBuyerFieldsPatchRequest](../models/CheckoutBuyerFieldsPatchRequest.md#checkoutbuyerfieldspatchrequest) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout buyer fields. Send null to remove every value you set in this section. |
 | `checkout_session_expires_in_seconds` | Optional | integer or null | Checkout lifetime in seconds. Send null to clear it. Format: `int64`. minimum: `60`. maximum: `86400`. |
 | `custom_text` | Optional | [CheckoutCustomTextConfig](../models/CheckoutCustomTextConfig.md#checkoutcustomtextconfig) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout text. Send null to remove every value you set in this section. `custom_text`: [declared alternatives](../models/CreateShopRequest.md#createshoprequestcustom_text). |
 | `delivery_method_ids` | Optional | Array of string | The complete selection. Send an empty array to follow checkout settings. maxItems: `25`. uniqueItems: `true`. Items: Delivery method ID. minLength: `1`. pattern: `^dmet_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"dmet_01KEZF7C00YSG3X2D1TZJ36TM0"`. |
@@ -30,10 +30,6 @@ Send at least one field to update.
 | `status` | Optional | string | Setting inactive closes open, unpaid checkouts. Payments in progress can finish. Values: `"active"`, `"inactive"`. |
 | `tax` | Optional | [CheckoutTaxConfig](../models/CheckoutTaxConfig.md#checkouttaxconfig) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout tax configuration. Send null to remove every value you set in this section. `tax`: [declared alternatives](../models/CreateShopRequest.md#createshoprequesttax). |
 | `tip` | Optional | [CheckoutTipConfig](../models/CheckoutTipConfig.md#checkouttipconfig) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout tipping configuration. Send null to remove every value you set in this section. `tip`: [declared alternatives](../models/CreateShopRequest.md#createshoprequesttip). |
-
-### UpdateShopRequest.buyer_fields
-
-Declared alternatives: [CreateShopRequest.buyer_fields](../models/CreateShopRequest.md#createshoprequestbuyer_fields).
 
 ### UpdateShopRequest.custom_text
 

@@ -8,5 +8,5 @@ The resource snapshot, without expansions. Webhooks omit no additional fields.
 
 Response model.
 
-Fields, types, descriptions and enum values: [CreditNoteCreatedMerchantEventDataObject](../models/CreditNoteCreatedMerchantEventDataObject.md#creditnotecreatedmerchanteventdataobject).
+Fields, types, descriptions and enum values: [CreditNoteBalanceUpdatedMerchantEventDataObject](../models/CreditNoteBalanceUpdatedMerchantEventDataObject.md#creditnotebalanceupdatedmerchanteventdataobject).
 

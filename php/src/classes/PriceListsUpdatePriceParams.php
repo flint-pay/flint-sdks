@@ -21,7 +21,7 @@ final class PriceListsUpdatePriceParams extends Model {
      */
     public function getQuantityPriceBreaks(): array { return $this->get('quantity_price_breaks'); }
     public function hasQuantityPriceBreaks(): bool { return $this->has('quantity_price_breaks'); }
-    /** New positive base net unit price in the list's currency. The resulting complete schedule must remain valid. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** New base net unit price in the list's currency. Use zero for a free line. The resulting complete schedule must remain valid. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When unit_price_money is omitted; use hasUnitPriceMoney() or valueOrDefault().
      */

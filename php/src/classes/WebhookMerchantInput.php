@@ -16,6 +16,7 @@ namespace Flint;
  * @property-read ImageAttachmentInput|array<array-key, mixed>|\stdClass $logo
  * @property-read string $merchant_id
  * @property-read MetadataMapInput|array<array-key, mixed>|\stdClass $metadata
+ * @property-read PaymentsAccountInput|array<array-key, mixed>|\stdClass $payments_account
  * @property-read string $phone
  * @property-read MerchantReadinessInput|array<array-key, mixed>|\stdClass $readiness
  * @property-read string $status
@@ -28,7 +29,7 @@ namespace Flint;
  * @property-read string $website_url
  * Presence-aware input; omitted fields throw when accessed. */
 final class WebhookMerchantInput extends Model {
-    /** @param array{'address'?: AddressInput|array<array-key, mixed>|\stdClass, 'api_version'?: string, 'api_version_changed_at'?: string|\DateTimeInterface, 'api_version_pinned_at'?: string|\DateTimeInterface, 'api_version_previous'?: string, 'api_version_rollback_expires_at'?: string|\DateTimeInterface, 'business_name'?: string, 'business_type'?: string, 'created_at': string|\DateTimeInterface, 'email': string|null, 'icon'?: ImageAttachmentInput|array<array-key, mixed>|\stdClass, 'logo'?: ImageAttachmentInput|array<array-key, mixed>|\stdClass, 'merchant_id': string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'phone'?: string, 'readiness': MerchantReadinessInput|array<array-key, mixed>|\stdClass, 'status': string, 'support_email'?: string, 'support_phone'?: string, 'support_url'?: string, 'timezone'?: string, 'updated_at': string|\DateTimeInterface, 'version': int, 'website_url'?: string, ...}|object $values */
+    /** @param array{'address'?: AddressInput|array<array-key, mixed>|\stdClass, 'api_version'?: string, 'api_version_changed_at'?: string|\DateTimeInterface, 'api_version_pinned_at'?: string|\DateTimeInterface, 'api_version_previous'?: string, 'api_version_rollback_expires_at'?: string|\DateTimeInterface, 'business_name'?: string, 'business_type'?: string, 'created_at': string|\DateTimeInterface, 'email': string|null, 'icon'?: ImageAttachmentInput|array<array-key, mixed>|\stdClass, 'logo'?: ImageAttachmentInput|array<array-key, mixed>|\stdClass, 'merchant_id': string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'payments_account'?: PaymentsAccountInput|array<array-key, mixed>|\stdClass, 'phone'?: string, 'readiness': MerchantReadinessInput|array<array-key, mixed>|\stdClass, 'status': string, 'support_email'?: string, 'support_phone'?: string, 'support_url'?: string, 'timezone'?: string, 'updated_at': string|\DateTimeInterface, 'version': int, 'website_url'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookMerchantInput')); }
     /** The merchant's business address. A postal address. Every address has country. Addresses Flint checked as complete (customer and saved addresses, merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient and pickup addresses) always have line1 and city, and US ones always have state and postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold only what was provided, such as postal_code and country.
      * @return AddressInput|array<array-key, mixed>|\stdClass
@@ -114,6 +115,12 @@ final class WebhookMerchantInput extends Model {
      */
     public function getMetadata(): mixed { return $this->get('metadata'); }
     public function hasMetadata(): bool { return $this->has('metadata'); }
+    /** The account payments run on in the environment selected by the credential. The account used to process payments in the environment selected by the credential.
+     * @return PaymentsAccountInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When payments_account is omitted; use hasPaymentsAccount() or valueOrDefault().
+     */
+    public function getPaymentsAccount(): mixed { return $this->get('payments_account'); }
+    public function hasPaymentsAccount(): bool { return $this->has('payments_account'); }
     /** The account's contact phone number, in international format such as +12125551234.
      * @return string
      * @throws SdkError When phone is omitted; use hasPhone() or valueOrDefault().
@@ -162,7 +169,7 @@ final class WebhookMerchantInput extends Model {
      */
     public function getUpdatedAt(): string|\DateTimeInterface { return $this->get('updated_at'); }
     public function hasUpdatedAt(): bool { return $this->has('updated_at'); }
-    /** Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Readiness updates alone do not. Format: int64. minimum: 1.
+    /** Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Payments account ownership changes also advance the version. Readiness updates alone do not. Format: int64. minimum: 1.
      * @return int
      * @throws SdkError When version is omitted; use hasVersion() or valueOrDefault().
      */

@@ -43,6 +43,10 @@ Field definitions: [CheckoutSessionResponse.data.delivery](../models/CheckoutSes
 
 Field definitions: [CheckoutSessionResponse.data.gift_card_challenge](../models/CheckoutSessionResponse.md#checkoutsessionresponsedatagift_card_challenge).
 
+### CheckoutSessionListResponse.data[].inventory_availability
+
+Field definitions: [CheckoutSessionResponse.data.inventory_availability](../models/CheckoutSessionResponse.md#checkoutsessionresponsedatainventory_availability).
+
 ### CheckoutSessionListResponse.data[].invoice
 
 Declared alternatives: [CheckoutSessionResponse.data.invoice](../models/CheckoutSessionResponse.md#checkoutsessionresponsedatainvoice).

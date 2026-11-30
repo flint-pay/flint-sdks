@@ -8,6 +8,6 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `accepted_at` | Required | string | When the buyer accepted the wording, recorded when the payment attempt or card setup started. Format: `date-time`. |
+| `accepted_at` | Required | string | When the buyer accepted the wording, recorded when the payment attempt began or the buyer submitted the card setup. Format: `date-time`. |
 | `text` | Required | string | The wording the buyer agreed to when saving the card. |
 

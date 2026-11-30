@@ -1,7 +1,10 @@
 [Model index](../MODELS.md)
 
-# BuyerReturnPreviewInput to ChangeMeSubscriptionPlanRequestInput
+# BuyerReturnListResponseInput to CategoryReferencePreviousAttributesInput
 
+- [BuyerReturnListResponseInput](BuyerReturnListResponseInput.md)
+- [BuyerReturnPolicyEvaluationInput](BuyerReturnPolicyEvaluationInput.md)
+- [BuyerReturnPolicyEvaluationLineItemInput](BuyerReturnPolicyEvaluationLineItemInput.md)
 - [BuyerReturnPreviewInput](BuyerReturnPreviewInput.md)
 - [BuyerReturnPreviewEligibilityInput](BuyerReturnPreviewEligibilityInput.md)
 - [BuyerReturnPreviewResolutionInput](BuyerReturnPreviewResolutionInput.md)
@@ -90,6 +93,7 @@
 - [CashOutGiftCardResultResponseInput](CashOutGiftCardResultResponseInput.md)
 - [CatalogPricingInput](CatalogPricingInput.md)
 - [CatalogPricingPreviousAttributesInput](CatalogPricingPreviousAttributesInput.md)
+- [CatalogSalePriceInput](CatalogSalePriceInput.md)
 - [CategoryInput](CategoryInput.md)
 - [CategoryCreatedInstalledMerchantsEventInput](CategoryCreatedInstalledMerchantsEventInput.md)
 - [CategoryCreatedMerchantEventInput](CategoryCreatedMerchantEventInput.md)
@@ -98,8 +102,4 @@
 - [CategoryListResponseInput](CategoryListResponseInput.md)
 - [CategoryReferenceInput](CategoryReferenceInput.md)
 - [CategoryReferencePreviousAttributesInput](CategoryReferencePreviousAttributesInput.md)
-- [CategoryResponseInput](CategoryResponseInput.md)
-- [CategoryUpdatedInstalledMerchantsEventInput](CategoryUpdatedInstalledMerchantsEventInput.md)
-- [CategoryUpdatedMerchantEventInput](CategoryUpdatedMerchantEventInput.md)
-- [ChangeMeSubscriptionPlanRequestInput](ChangeMeSubscriptionPlanRequestInput.md)
 

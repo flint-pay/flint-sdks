@@ -13,7 +13,7 @@ final class StripeClientAuthority extends Model {
      */
     public function getClientSecret(): string { return $this->get('client_secret'); }
     public function hasClientSecret(): bool { return $this->has('client_secret'); }
-    /** Stripe.js operation to perform now. confirm_setup applies to client_setup. Standalone PaymentIntents use payment_collection plus server confirmation instead of initial confirm_payment authority. Value enum: "confirm_payment", "confirm_setup".
+    /** Stripe.js operation to perform now. Use handle_next_action to complete issuer authentication after Flint confirms the card setup. Value enum: "confirm_payment", "confirm_setup", "handle_next_action".
      * @return string
      */
     public function getStripeJsCall(): string { return $this->get('stripe_js_call'); }

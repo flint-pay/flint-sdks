@@ -9,7 +9,7 @@ namespace Flint;
 final class ResolveShopResponseInput extends Model {
     /** @param array{'data': ResolvedShopCheckoutInput|array<array-key, mixed>|\stdClass, 'meta'?: ResponseMetaInput|array<array-key, mixed>|\stdClass, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ResolveShopResponseInput')); }
-    /** Resource, collection, or operation result returned by this request. The hosted checkout launch and its order ID.
+    /** Resource, collection, or operation result returned by this request. The hosted checkout launch with optional buyer checkout details and order.
      * @return ResolvedShopCheckoutInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When data is omitted; use hasData() or valueOrDefault().
      */

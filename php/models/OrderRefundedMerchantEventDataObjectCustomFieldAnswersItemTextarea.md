@@ -2,7 +2,7 @@
 
 ## OrderRefundedMerchantEventDataObjectCustomFieldAnswersItemTextarea
 
-One answer to a payment link custom field, with the field as it was when checkout started. `custom_field_type` determines the type of `value`.
+One answer to a checkout session or payment link question. `custom_field_type` determines the type of `value`.
 
 Response model.
 

@@ -67,7 +67,7 @@ $result = $client->tickets->checkIn('tkt_01KEZF7C00AWVKS6GAX8RMEBZ8', null, new 
 
 ### tickets.get
 
-Returns an individual ticket. Merchant credentials never receive its admission code. The checkout credential of a paid checkout session reads only its own order's tickets, without expand, and receives admission_code unless the ticket is voided or the credential came from a launch URL a merchant read or requested after payment; another order's ticket returns 404 RESOURCE_NOT_FOUND.
+Returns an individual ticket. Merchant credentials never receive its admission code. The checkout credential of a paid checkout session reads only its own order's tickets, without expand, and receives admission_code on funded tickets that are still valid and whose attendee name and code have not changed, unless the credential came from a launch URL a merchant read or requested after payment; another order's ticket returns 404 RESOURCE_NOT_FOUND.
 
 `GET /v1/tickets/{ticket_id}`
 
@@ -120,7 +120,7 @@ $result = $client->tickets->get('tkt_01KEZF7C00AWVKS6GAX8RMEBZ8', [], new Reques
 
 ### tickets.list
 
-Lists individual event tickets, newest first by default. Merchant credentials never receive admission codes. The checkout credential of a paid checkout session lists only its own order's tickets: it must send that order_id, may not send other filters, search, sort or expand, and receives admission_code on every ticket that isn't voided, unless the credential came from a launch URL a merchant read or requested after payment. Any other order_id returns 403, as reading another order does. Default order: created_at descending, then ticket_id descending.
+Lists individual event tickets, newest first by default. Merchant credentials never receive admission codes. The checkout credential of a paid checkout session lists only its own order's tickets: it must send that order_id, may not send other filters, search, sort or expand, and receives admission_code on funded tickets that are still valid and whose attendee name and code have not changed, unless the credential came from a launch URL a merchant read or requested after payment. Any other order_id returns 403, as reading another order does. Default order: created_at descending, then ticket_id descending.
 
 `GET /v1/tickets`
 

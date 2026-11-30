@@ -1,11 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { Package } from '../declarations/types-48.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { Package, PackageItem, PackageItemListResponse, PackageItemResponse, PackageListResponse } from '../declarations/types-50.js';
 import type {
-    PackageItem,
-    PackageItemListResponse,
-    PackageItemResponse,
-    PackageListResponse,
     PackageResponse,
     PackagesCreateItemParams,
     PackagesCreateParams,
@@ -25,9 +21,9 @@ import type {
     PackagesUpdateItemParams,
     PackagesUpdateParams,
     PackagesVoidParams
-} from '../declarations/types-49.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-51.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -46,15 +42,11 @@ export type {
     PackagesCreateParams,
     PackageResponse,
     PackagesCreateItemParams,
-    PackageItem,
-    PackageItemResponse,
     PackagesDeleteItemParams,
     PackagesGetParams,
     PackagesGetItemParams,
     PackagesListPackageItemsParams,
-    PackageItemListResponse,
     PackagesListParams,
-    PackageListResponse,
     PackagesMarkDeliveredParams,
     PackagesMarkDeliveryAttemptedParams,
     PackagesMarkExceptionParams,
@@ -66,31 +58,31 @@ export type {
     PackagesUpdateParams,
     PackagesUpdateItemParams,
     PackagesVoidParams
-} from '../declarations/types-49.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { Package } from '../declarations/types-48.js';
-export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-51.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { Package, PackageItem, PackageItemResponse, PackageItemListResponse, PackageListResponse } from '../declarations/types-50.js';
+export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreatePackageRequestInput,
     CreatePackageItemRequestInput,
     CreatePackageRequestCreatedInput,
     CreatePackageRequestShippedInput
 } from '../declarations/types-12.js';
-export type { DimensionsRequestInput, Dimensions } from '../declarations/types-25.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-43.js';
-export type { ReturnShipmentLineItemAllocationRequestInput } from '../declarations/types-66.js';
+export type { DimensionsRequestInput, Dimensions } from '../declarations/types-26.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { ReturnShipmentLineItemAllocationRequestInput } from '../declarations/types-68.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { ExpandedOrderSummary } from '../declarations/types-26.js';
+export type { ExpandedOrderSummary } from '../declarations/types-27.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-18.js';
-export type { PricingAmounts } from '../declarations/types-56.js';
-export type { MoneyValue, NextAction } from '../declarations/types-44.js';
-export type { OrderSettlementAmounts } from '../declarations/types-47.js';
-export type { SettlementAmounts } from '../declarations/types-68.js';
-export type { ReturnHandoffRequirementLineItem, ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
+export type { PricingAmounts } from '../declarations/types-59.js';
+export type { MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { OrderSettlementAmounts } from '../declarations/types-49.js';
+export type { SettlementAmounts } from '../declarations/types-70.js';
+export type { ReturnHandoffRequirementLineItem, ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type {
     MarkPackageDeliveredRequestInput,
     MarkPackageDeliveryAttemptedRequestInput,
@@ -100,17 +92,17 @@ export type {
     MarkPackagePackedRequestInput,
     MarkPackageReturnedRequestInput,
     MarkPackageShippedRequestInput
-} from '../declarations/types-41.js';
-export type { UpdatePackageRequestInput, UpdatePackageItemRequestInput } from '../declarations/types-77.js';
-export type { VoidPackageRequestInput } from '../declarations/types-79.js';
-export type { FulfillmentEventsGetParams } from '../declarations/types-27.js';
+} from '../declarations/types-42.js';
+export type { UpdatePackageRequestInput, UpdatePackageItemRequestInput } from '../declarations/types-80.js';
+export type { VoidPackageRequestInput } from '../declarations/types-81.js';
+export type { FulfillmentEventsGetParams } from '../declarations/types-28.js';
 export {
     makeCreatePackageItemRequest,
     makeCreatePackageRequest,
     makeCreatePackageRequestCreated,
     makeCreatePackageRequestShipped
-} from '../declarations/types-84.js';
-export { makeDimensionsRequest } from '../declarations/types-87.js';
+} from '../declarations/types-87.js';
+export { makeDimensionsRequest } from '../declarations/types-90.js';
 export {
     makeMarkPackageDeliveredRequest,
     makeMarkPackageDeliveryAttemptedRequest,
@@ -123,15 +115,23 @@ export {
     makeMetadataPatchRequest,
     makeMetadataRequest,
     makeMoneyValue
-} from '../declarations/types-89.js';
-export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-93.js';
-export { makeUpdatePackageItemRequest, makeUpdatePackageRequest } from '../declarations/types-95.js';
-export { makeVoidPackageRequest, makeWeightRequest } from '../declarations/types-96.js';
+} from '../declarations/types-92.js';
+export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-95.js';
+export { makeUpdatePackageItemRequest, makeUpdatePackageRequest, makeVoidPackageRequest } from '../declarations/types-98.js';
+export { makeWeightRequest } from '../declarations/types-99.js';
 export interface PackagesResource {
     /**
  * Creates a package record under a shipment. For an outbound package created with status shipped,
  * send at least one item or set pack_fulfillment_items to true. Change package status after
- * creation through its lifecycle action routes. Read timeline events with
+ * creation through its lifecycle action routes. Creating a shipped outbound package for an unsent
+ * fulfillment that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason
+ * holds_refunded_units, even if the package covers only part of the fulfillment. If no parcel has
+ * shipped yet and all active shipments can be voided, void any active shipments with
+ * `client.shipments.void`. Then cancel the fulfillment if nothing is still owed, or fail it with
+ * release_quantity: true and create a new fulfillment for the units still owed. If a parcel has
+ * already shipped or an active shipment cannot be voided, you can stop an unsent package that
+ * lists void in supported_actions with `client.packages.void`. To continue the handoff with
+ * refunded units, send allow_refunded_units: true. Read timeline events with
  * `client.fulfillmentEvents.list` filtered by package_id, shipment_id, or fulfillment_id, and
  * notifications with `client.fulfillmentNotifications.list` filtered by fulfillment_event_id or
  * fulfillment_id.
@@ -265,11 +265,20 @@ export interface PackagesResource {
  * invalid. Other actions reject tracking fields. mark_shipped, mark_in_transit, and
  * mark_out_for_delivery optionally set expected_delivery_at; send null to clear it. Delivery
  * preserves the estimate as history. expected_version is optional and rejects a stale resource
- * version when supplied. Recording carrier progress on a created or packed package requires
- * contents. An empty package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item
- * before retrying. Read timeline events with `client.fulfillmentEvents.list` filtered by
- * package_id, shipment_id, or fulfillment_id, and notifications with
- * `client.fulfillmentNotifications.list` filtered by fulfillment_event_id or fulfillment_id.
+ * version when supplied. Recording an outbound package's first handoff for an unsent fulfillment
+ * that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units, even
+ * if the package covers only part of the fulfillment. Later updates to a package already handed
+ * over can proceed without allow_refunded_units. If no parcel has shipped yet and all active
+ * shipments can be voided, void any active shipments with `client.shipments.void`. Then cancel the
+ * fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new
+ * fulfillment for the units still owed. If a parcel has already shipped or an active shipment
+ * cannot be voided, you can stop an unsent package that lists void in supported_actions with
+ * `client.packages.void`. To continue the handoff with refunded units, send allow_refunded_units:
+ * true. Recording carrier progress on a created or packed package requires contents. An empty
+ * package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item before retrying.
+ * Read timeline events with `client.fulfillmentEvents.list` filtered by package_id, shipment_id,
+ * or fulfillment_id, and notifications with `client.fulfillmentNotifications.list` filtered by
+ * fulfillment_event_id or fulfillment_id.
  *
  * `POST /v1/packages/{package_id}/mark-delivered`
  * @param package_id Flint package ID. Must be a valid ID with prefix pkg_. Malformed IDs return
@@ -291,11 +300,20 @@ export interface PackagesResource {
  * invalid. Other actions reject tracking fields. mark_shipped, mark_in_transit, and
  * mark_out_for_delivery optionally set expected_delivery_at; send null to clear it. Delivery
  * preserves the estimate as history. expected_version is optional and rejects a stale resource
- * version when supplied. Recording carrier progress on a created or packed package requires
- * contents. An empty package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item
- * before retrying. Read timeline events with `client.fulfillmentEvents.list` filtered by
- * package_id, shipment_id, or fulfillment_id, and notifications with
- * `client.fulfillmentNotifications.list` filtered by fulfillment_event_id or fulfillment_id.
+ * version when supplied. Recording an outbound package's first handoff for an unsent fulfillment
+ * that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units, even
+ * if the package covers only part of the fulfillment. Later updates to a package already handed
+ * over can proceed without allow_refunded_units. If no parcel has shipped yet and all active
+ * shipments can be voided, void any active shipments with `client.shipments.void`. Then cancel the
+ * fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new
+ * fulfillment for the units still owed. If a parcel has already shipped or an active shipment
+ * cannot be voided, you can stop an unsent package that lists void in supported_actions with
+ * `client.packages.void`. To continue the handoff with refunded units, send allow_refunded_units:
+ * true. Recording carrier progress on a created or packed package requires contents. An empty
+ * package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item before retrying.
+ * Read timeline events with `client.fulfillmentEvents.list` filtered by package_id, shipment_id,
+ * or fulfillment_id, and notifications with `client.fulfillmentNotifications.list` filtered by
+ * fulfillment_event_id or fulfillment_id.
  *
  * `POST /v1/packages/{package_id}/mark-delivery-attempted`
  * @param package_id Flint package ID. Must be a valid ID with prefix pkg_. Malformed IDs return
@@ -343,11 +361,20 @@ export interface PackagesResource {
  * invalid. Other actions reject tracking fields. mark_shipped, mark_in_transit, and
  * mark_out_for_delivery optionally set expected_delivery_at; send null to clear it. Delivery
  * preserves the estimate as history. expected_version is optional and rejects a stale resource
- * version when supplied. Recording carrier progress on a created or packed package requires
- * contents. An empty package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item
- * before retrying. Reroutes from out_for_delivery or delivery_attempted require occurred_at at or
- * after the package's latest recorded status time. An older scan is refused before any write with
- * 409 ACTION_NOT_ALLOWED, reason out_of_order, param occurred_at, current_status, and
+ * version when supplied. Recording an outbound package's first handoff for an unsent fulfillment
+ * that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units, even
+ * if the package covers only part of the fulfillment. Later updates to a package already handed
+ * over can proceed without allow_refunded_units. If no parcel has shipped yet and all active
+ * shipments can be voided, void any active shipments with `client.shipments.void`. Then cancel the
+ * fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new
+ * fulfillment for the units still owed. If a parcel has already shipped or an active shipment
+ * cannot be voided, you can stop an unsent package that lists void in supported_actions with
+ * `client.packages.void`. To continue the handoff with refunded units, send allow_refunded_units:
+ * true. Recording carrier progress on a created or packed package requires contents. An empty
+ * package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item before retrying.
+ * Reroutes from out_for_delivery or delivery_attempted require occurred_at at or after the
+ * package's latest recorded status time. An older scan is refused before any write with 409
+ * ACTION_NOT_ALLOWED, reason out_of_order, param occurred_at, current_status, and
  * latest_status_occurred_at. Discard it or send an occurred_at at or after that time; equal
  * timestamps are accepted. Read timeline events with `client.fulfillmentEvents.list` filtered by
  * package_id, shipment_id, or fulfillment_id, and notifications with
@@ -373,11 +400,20 @@ export interface PackagesResource {
  * invalid. Other actions reject tracking fields. mark_shipped, mark_in_transit, and
  * mark_out_for_delivery optionally set expected_delivery_at; send null to clear it. Delivery
  * preserves the estimate as history. expected_version is optional and rejects a stale resource
- * version when supplied. Recording carrier progress on a created or packed package requires
- * contents. An empty package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item
- * before retrying. Read timeline events with `client.fulfillmentEvents.list` filtered by
- * package_id, shipment_id, or fulfillment_id, and notifications with
- * `client.fulfillmentNotifications.list` filtered by fulfillment_event_id or fulfillment_id.
+ * version when supplied. Recording an outbound package's first handoff for an unsent fulfillment
+ * that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units, even
+ * if the package covers only part of the fulfillment. Later updates to a package already handed
+ * over can proceed without allow_refunded_units. If no parcel has shipped yet and all active
+ * shipments can be voided, void any active shipments with `client.shipments.void`. Then cancel the
+ * fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new
+ * fulfillment for the units still owed. If a parcel has already shipped or an active shipment
+ * cannot be voided, you can stop an unsent package that lists void in supported_actions with
+ * `client.packages.void`. To continue the handoff with refunded units, send allow_refunded_units:
+ * true. Recording carrier progress on a created or packed package requires contents. An empty
+ * package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item before retrying.
+ * Read timeline events with `client.fulfillmentEvents.list` filtered by package_id, shipment_id,
+ * or fulfillment_id, and notifications with `client.fulfillmentNotifications.list` filtered by
+ * fulfillment_event_id or fulfillment_id.
  *
  * `POST /v1/packages/{package_id}/mark-out-for-delivery`
  * @param package_id Flint package ID. Must be a valid ID with prefix pkg_. Malformed IDs return
@@ -423,9 +459,18 @@ export interface PackagesResource {
  * invalid. Other actions reject tracking fields. mark_shipped, mark_in_transit, and
  * mark_out_for_delivery optionally set expected_delivery_at; send null to clear it. Delivery
  * preserves the estimate as history. expected_version is optional and rejects a stale resource
- * version when supplied. Read timeline events with `client.fulfillmentEvents.list` filtered by
- * package_id, shipment_id, or fulfillment_id, and notifications with
- * `client.fulfillmentNotifications.list` filtered by fulfillment_event_id or fulfillment_id.
+ * version when supplied. Recording an outbound package's first handoff for an unsent fulfillment
+ * that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units, even
+ * if the package covers only part of the fulfillment. Later updates to a package already handed
+ * over can proceed without allow_refunded_units. If no parcel has shipped yet and all active
+ * shipments can be voided, void any active shipments with `client.shipments.void`. Then cancel the
+ * fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new
+ * fulfillment for the units still owed. If a parcel has already shipped or an active shipment
+ * cannot be voided, you can stop an unsent package that lists void in supported_actions with
+ * `client.packages.void`. To continue the handoff with refunded units, send allow_refunded_units:
+ * true. Read timeline events with `client.fulfillmentEvents.list` filtered by package_id,
+ * shipment_id, or fulfillment_id, and notifications with `client.fulfillmentNotifications.list`
+ * filtered by fulfillment_event_id or fulfillment_id.
  *
  * `POST /v1/packages/{package_id}/mark-returned`
  * @param package_id Flint package ID. Must be a valid ID with prefix pkg_. Malformed IDs return
@@ -447,11 +492,20 @@ export interface PackagesResource {
  * invalid. Other actions reject tracking fields. mark_shipped, mark_in_transit, and
  * mark_out_for_delivery optionally set expected_delivery_at; send null to clear it. Delivery
  * preserves the estimate as history. expected_version is optional and rejects a stale resource
- * version when supplied. Recording carrier progress on a created or packed package requires
- * contents. An empty package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item
- * before retrying. Read timeline events with `client.fulfillmentEvents.list` filtered by
- * package_id, shipment_id, or fulfillment_id, and notifications with
- * `client.fulfillmentNotifications.list` filtered by fulfillment_event_id or fulfillment_id.
+ * version when supplied. Recording an outbound package's first handoff for an unsent fulfillment
+ * that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units, even
+ * if the package covers only part of the fulfillment. Later updates to a package already handed
+ * over can proceed without allow_refunded_units. If no parcel has shipped yet and all active
+ * shipments can be voided, void any active shipments with `client.shipments.void`. Then cancel the
+ * fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new
+ * fulfillment for the units still owed. If a parcel has already shipped or an active shipment
+ * cannot be voided, you can stop an unsent package that lists void in supported_actions with
+ * `client.packages.void`. To continue the handoff with refunded units, send allow_refunded_units:
+ * true. Recording carrier progress on a created or packed package requires contents. An empty
+ * package returns 409 ACTION_NOT_ALLOWED with reason package_empty. Add an item before retrying.
+ * Read timeline events with `client.fulfillmentEvents.list` filtered by package_id, shipment_id,
+ * or fulfillment_id, and notifications with `client.fulfillmentNotifications.list` filtered by
+ * fulfillment_event_id or fulfillment_id.
  *
  * `POST /v1/packages/{package_id}/mark-shipped`
  * @param package_id Flint package ID. Must be a valid ID with prefix pkg_. Malformed IDs return

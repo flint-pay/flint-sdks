@@ -41,7 +41,11 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields.
 
-Field definitions: [shared fields](Customer.md#customer).
+Field definitions: [shared fields](CustomerCreatedMerchantEventDataObject.md#customercreatedmerchanteventdataobject).
+
+### CustomerCreatedMerchantEvent.data fields 1.object.marketing_consent
+
+Field definitions: [CustomerResponse.data.marketing_consent](../models/CustomerResponse.md#customerresponsedatamarketing_consent).
 
 ### CustomerCreatedMerchantEvent.data fields 1.object.metadata
 

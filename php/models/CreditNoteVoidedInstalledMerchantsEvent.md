@@ -25,7 +25,7 @@ Response model.
 
 The resource snapshot recorded for this event and rendered at the delivery API version.
 
-Field definitions: [shared fields](CreditNoteIssuedMerchantEvent.md#creditnoteissuedmerchanteventdata-fields-1).
+Field definitions: [shared fields](CreditNoteBalanceUpdatedMerchantEvent.md#creditnotebalanceupdatedmerchanteventdata-fields-1).
 
 ### CreditNoteVoidedInstalledMerchantsEvent.data fields 1.actor
 
@@ -33,11 +33,11 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 ### CreditNoteVoidedInstalledMerchantsEvent.data fields 1.object
 
-Field definitions: [CreditNoteCreatedMerchantEvent.data fields 1.object](../models/CreditNoteCreatedMerchantEvent.md#creditnotecreatedmerchanteventdata-fields-1object).
+Field definitions: [CreditNoteBalanceUpdatedMerchantEvent.data fields 1.object](../models/CreditNoteBalanceUpdatedMerchantEvent.md#creditnotebalanceupdatedmerchanteventdata-fields-1object).
 
 ### CreditNoteVoidedInstalledMerchantsEvent.data fields 1.previous_attributes
 
-Field definitions: [CreditNoteIssuedMerchantEvent.data fields 1.previous_attributes](../models/CreditNoteIssuedMerchantEvent.md#creditnoteissuedmerchanteventdata-fields-1previous_attributes).
+Field definitions: [CreditNoteBalanceUpdatedMerchantEvent.data fields 1.previous_attributes](../models/CreditNoteBalanceUpdatedMerchantEvent.md#creditnotebalanceupdatedmerchanteventdata-fields-1previous_attributes).
 
 ### CreditNoteVoidedInstalledMerchantsEvent.source fields 1
 

@@ -17,6 +17,7 @@ Response model.
 | `created_at` | Optional | string or null | UTC time the attempt was created. `created_at`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributescreated_at). |
 | `decline_code` | Optional | string or null | Stable decline code recorded for this attempt. `decline_code`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesdecline_code). |
 | `payment_attempt_id` | Optional | string or null | Identity of the failed attempt. `payment_attempt_id`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributespayment_attempt_id). |
+| `shop_id` | Optional | string or null | Shop that created the order, when present. `shop_id`: [declared alternatives](../models/FailedPaymentAttemptPreviousAttributes.md#failedpaymentattemptpreviousattributesshop_id). |
 
 ### FailedPaymentAttemptPreviousAttributes.buyer_email
 
@@ -143,4 +144,18 @@ anyOf variant 1: Identity of the failed attempt..
 anyOf variant 2.
 
 - Value shape: null. Identity of the failed attempt. 
+
+### FailedPaymentAttemptPreviousAttributes.shop_id
+
+### FailedPaymentAttemptPreviousAttributes.shop_id variant 1
+
+anyOf variant 1: Shop that created the order, when present..
+
+- Value shape: string. Shop that created the order, when present. 
+
+### FailedPaymentAttemptPreviousAttributes.shop_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Shop that created the order, when present. 
 

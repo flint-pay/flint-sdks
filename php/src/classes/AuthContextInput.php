@@ -6,6 +6,8 @@ namespace Flint;
  * @property-read string $api_key_id
  * @property-read string $auth_type
  * @property-read bool $can_manage_api_keys
+ * @property-read string $client_id
+ * @property-read string $client_name
  * @property-read string $context_id
  * @property-read string|\DateTimeInterface $expires_at
  * @property-read string|\DateTimeInterface $fresh_verification_expires_at
@@ -23,7 +25,7 @@ namespace Flint;
  * @property-read string $workload_identity_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class AuthContextInput extends Model {
-    /** @param array{'access': string, 'api_key_id': string, 'auth_type': string, 'expires_at'?: string|\DateTimeInterface, 'merchant_id': string, 'mode': string, 'name': string, 'organization_id'?: string, 'partner_app_install_id': string|null, 'sandbox_id'?: string, 'scopes': list<string>}|object|array{'access': string, 'auth_type': string, 'context_id': string, 'merchant_id': string, 'mode': string, 'name': string, 'oauth_grant_id': string, 'oauth_session_id': string, 'sandbox_id'?: string, 'scopes': list<string>, 'user_id': string}|object|array{'access': string, 'auth_type': string, 'expires_at': string|\DateTimeInterface, 'merchant_id': string, 'mode': string, 'name': string, 'sandbox_id'?: string, 'scopes': list<string>, 'workload_identity_id': string}|object|array{'access': string, 'auth_type': string, 'expires_at': string|\DateTimeInterface, 'merchant_id': string, 'mode': string, 'partner_app_id': string, 'partner_app_install_id': string, 'sandbox_id'?: string, 'scopes': list<string>}|object|array{'auth_type': string, 'can_manage_api_keys': bool, 'expires_at': string|\DateTimeInterface, 'fresh_verification_expires_at': string|\DateTimeInterface, 'merchant_id': string|null, 'mode': string, 'sandbox_id': string|null, 'user_id': string}|object $values */
+    /** @param array{'access': string, 'api_key_id': string, 'auth_type': string, 'expires_at'?: string|\DateTimeInterface, 'merchant_id': string, 'mode': string, 'name': string, 'organization_id'?: string, 'partner_app_install_id': string|null, 'sandbox_id'?: string, 'scopes': list<string>}|object|array{'access': string, 'auth_type': string, 'client_id': string, 'client_name': string, 'merchant_id': string, 'mode': string, 'oauth_grant_id': string, 'oauth_session_id': string, 'sandbox_id'?: string, 'scopes': list<string>, 'user_id': string}|object|array{'access': string, 'auth_type': string, 'context_id': string, 'merchant_id': string, 'mode': string, 'name': string, 'oauth_grant_id': string, 'oauth_session_id': string, 'sandbox_id'?: string, 'scopes': list<string>, 'user_id': string}|object|array{'access': string, 'auth_type': string, 'expires_at': string|\DateTimeInterface, 'merchant_id': string, 'mode': string, 'name': string, 'sandbox_id'?: string, 'scopes': list<string>, 'workload_identity_id': string}|object|array{'access': string, 'auth_type': string, 'expires_at': string|\DateTimeInterface, 'merchant_id': string, 'mode': string, 'partner_app_id': string, 'partner_app_install_id': string, 'sandbox_id'?: string, 'scopes': list<string>}|object|array{'auth_type': string, 'can_manage_api_keys': bool, 'expires_at': string|\DateTimeInterface, 'fresh_verification_expires_at': string|\DateTimeInterface, 'merchant_id': string|null, 'mode': string, 'sandbox_id': string|null, 'user_id': string}|object $values */
     public function __construct(mixed $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('AuthContextInput')); }
     /** Access level; scoped tokens always have restricted access. Value enum: "full", "read_only", "restricted".
      * @return string
@@ -37,7 +39,7 @@ final class AuthContextInput extends Model {
      */
     public function getApiKeyId(): string { return $this->get('api_key_id'); }
     public function hasApiKeyId(): bool { return $this->has('api_key_id'); }
-    /** Credential type that selects this object's fields. Value enum: "api_key", "cli_login", "workload_identity", "partner_app", "onboarding_session".
+    /** Credential type that selects this object's fields. Value enum: "api_key", "cli_login", "workload_identity", "partner_app", "onboarding_session", "assistant_connection".
      * @return string
      * @throws SdkError When auth_type is omitted; use hasAuthType() or valueOrDefault().
      */
@@ -49,6 +51,18 @@ final class AuthContextInput extends Model {
      */
     public function getCanManageApiKeys(): bool { return $this->get('can_manage_api_keys'); }
     public function hasCanManageApiKeys(): bool { return $this->has('can_manage_api_keys'); }
+    /** Registered OAuth client ID for the assistant. Example: "https://claude.ai/oauth/mcp-oauth-client-metadata".
+     * @return string
+     * @throws SdkError When client_id is omitted; use hasClientId() or valueOrDefault().
+     */
+    public function getClientId(): string { return $this->get('client_id'); }
+    public function hasClientId(): bool { return $this->has('client_id'); }
+    /** Flint’s display name for the assistant.
+     * @return string
+     * @throws SdkError When client_name is omitted; use hasClientName() or valueOrDefault().
+     */
+    public function getClientName(): string { return $this->get('client_name'); }
+    public function hasClientName(): bool { return $this->has('client_name'); }
     /** ID of the selected CLI context. Example: "ctx_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb".
      * @return string
      * @throws SdkError When context_id is omitted; use hasContextId() or valueOrDefault().
@@ -85,13 +99,13 @@ final class AuthContextInput extends Model {
      */
     public function getName(): string { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
-    /** ID of the CLI login grant. Example: "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31".
+    /** ID of the authorization grant backing the CLI login or assistant connection. Example: "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31".
      * @return string
      * @throws SdkError When oauth_grant_id is omitted; use hasOauthGrantId() or valueOrDefault().
      */
     public function getOauthGrantId(): string { return $this->get('oauth_grant_id'); }
     public function hasOauthGrantId(): bool { return $this->has('oauth_grant_id'); }
-    /** ID of the CLI session. Example: "session_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".
+    /** Stable ID of the CLI session or assistant connection. It matches oauth_session_id in the token response. Example: "session_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".
      * @return string
      * @throws SdkError When oauth_session_id is omitted; use hasOauthSessionId() or valueOrDefault().
      */

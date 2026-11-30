@@ -14,6 +14,7 @@ The request body for: Pay order.
 | `action` | Required | string |  |
 | `buyer_contact` | Optional | [CheckoutBuyerContactRequest](../models/CheckoutBuyerContactRequest.md#checkoutbuyercontactrequest) | Buyer email and phone recorded on the order. A checkout session payment uses the session's saved contact for omitted fields. Email and phone cannot be null. minProperties: `1`. Buyer contact to supply with payment or save during checkout. Send at least one field. Values are stored exactly as sent, so an email with surrounding spaces is rejected. Checkout session updates keep omitted fields and accept null to clear a field. Payment requests do not accept null. Buyer email and phone recorded on the order. A checkout session payment uses the session's saved contact for omitted fields. Email and phone cannot be null. minProperties: `1`. Buyer contact to supply with payment or save during checkout. Send at least one field. Values are stored exactly as sent, so an email with surrounding spaces is rejected. Checkout session updates keep omitted fields and accept null to clear a field. Payment requests do not accept null. `buyer_contact`: [field definitions](../models/PayOrderRequest.md#payorderrequestbuyer_contact). |
 | `client_action_type` | Optional | string | How to complete the authentication step. Flint's API returns a Stripe client secret only for client_action_type stripe. A url action opens in a redirect, popup, or iframe; Stripe's authentication page receives what it needs to run the challenge, including the client secret for hosted 3DS2. If a payment is confirmed with a payment method Flint didn't approve, Flint doesn't count the charge, returns it to the buyer, and the payment intent ends canceled with cancellation_reason payment_returned. The Stripe secret can also confirm the payment with another card, so use it only with handleNextAction. Reader credentials do not support url; omit client_action_type or send stripe for reader payments. Defaults to url for a new confirmation; omission on a continuation keeps the existing type. Default: `"url"`. Values: `"url"`, `"stripe"`. |
+| `expected_checkout_buyer_inputs` | Conditional | object | The answers and choices the buyer reviewed. Send with the checkout session's own credential. If they differ from the saved checkout details, payment does not start and Flint returns VERSION_CONFLICT. `expected_checkout_buyer_inputs`: [field definitions](../models/PayOrderRequest.md#payorderrequest-variant-1expected_checkout_buyer_inputs). |
 | `expected_outstanding_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Monetary amount represented as integer minor units plus an ISO 4217 currency code. `expected_outstanding_money`: [field definitions](../models/PayOrderRequest.md#payorderrequest-variant-1expected_outstanding_money), [field definitions](../models/PayOrderRequest.md#payorderrequest-variant-4expected_outstanding_money). |
 | `expected_version` | Conditional | integer | Optional version from the order you reviewed. A mismatch returns VERSION_CONFLICT, even when the outstanding amount is unchanged. Starting a payment advances the order's version. After a declined or failed attempt, use the order returned in the pay response or read the order again before retrying. When accepted_gift_card_allocation is sent, its order_version must match this value. Format: `int64`. minimum: `1`. |
 | `payment_return_url` | Optional | string | Where Flint sends the buyer after a redirect or authentication step, adding only payment_intent_id for a payment, or payment_method_id for a setup. The completion message uses type flint.payment_action.completed and exactly that one subject key. Without it, the step ends on a Flint page that tells the parent or opener the step completed. Accepts an absolute HTTPS URL or an app return URL with a custom scheme other than http, javascript, data, file, blob, or about. Cannot contain credentials, a query, or a fragment. Query strings are deliberately excluded so credentials and provider state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as https://shop.example/return/sub_123. Test mode also accepts HTTP loopback URLs. With a checkout credential on order pay, omit payment_return_url; checkout sessions use their own configured return URL. minLength: `1`. maxLength: `2048`. |
@@ -35,36 +36,36 @@ oneOf with action: "pay": The `pay` variant of `PayOrderRequest`..
 - Condition: not (present(`splits`, `platform_fee`)).
 - Condition: not (present(`splits`, `save_payment_method`) and `save_payment_method`: Values: `true`.).
 - Condition: not (present(`splits`, `payment_source`) and `payment_source`: Alternative shapes (see declared variants)).
-- Optional: `accepted_gift_card_allocation`, `expected_version`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`.
+- Optional: `accepted_gift_card_allocation`, `expected_checkout_buyer_inputs`, `expected_version`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`.
 - Undeclared: `completion_behavior`, `payment_intents`, `setup_payment_source`, `order_payment_attempt_id`.
 - Constraints for `action`: Pay the order's outstanding balance with a payment source you send. Flint creates the payment for you. Values: `"pay"`.
-- Constraints for `expected_outstanding_money`: The outstanding balance you reviewed. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
+- Constraints for `expected_outstanding_money`: The amount the buyer approved for this payment. For a new invoice checkout payment, send payment_collection.expected_outstanding_money from the order read. When gift cards cover the whole collection, use gift_card_estimate.gift_card_money. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
 
 ### PayOrderRequest variant 2: `action` = `"confirm_payment_intents"`
 
 oneOf with action: "confirm_payment_intents": The `confirm_payment_intents` variant of `PayOrderRequest`..
 
 - Required: `payment_intents`.
-- Optional: `accepted_gift_card_allocation`, `completion_behavior`, `expected_version`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`.
+- Optional: `accepted_gift_card_allocation`, `completion_behavior`, `expected_checkout_buyer_inputs`, `expected_version`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`.
 - Undeclared: `payment_source`, `platform_fee`, `splits`, `setup_payment_source`, `order_payment_attempt_id`.
 - Constraints for `action`: Confirm payment intents you already created for the order. Values: `"confirm_payment_intents"`.
-- Constraints for `expected_outstanding_money`: The outstanding balance you reviewed. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
+- Constraints for `expected_outstanding_money`: The amount the buyer approved for this payment. For a new invoice checkout payment, send payment_collection.expected_outstanding_money from the order read. When gift cards cover the whole collection, use gift_card_estimate.gift_card_money. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
 
 ### PayOrderRequest variant 3: `action` = `"setup"`
 
 oneOf with action: "setup": The `setup` variant of `PayOrderRequest`..
 
-- Optional: `expected_version`, `setup_payment_source`.
+- Optional: `expected_checkout_buyer_inputs`, `expected_version`, `setup_payment_source`.
 - Undeclared: `accepted_gift_card_allocation`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`, `completion_behavior`, `payment_intents`, `order_payment_attempt_id`.
 - Constraints for `action`: Save a payment method on an order with no balance, without charging it. Send setup_payment_source to start; omit it to continue the same setup attempt after the buyer finishes its pending action. Values: `"setup"`.
-- Constraints for `expected_outstanding_money`: The outstanding balance you reviewed. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
+- Constraints for `expected_outstanding_money`: The amount the buyer approved for this payment. For a new invoice checkout payment, send payment_collection.expected_outstanding_money from the order read. When gift cards cover the whole collection, use gift_card_estimate.gift_card_money. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
 
 ### PayOrderRequest variant 4: `action` = `"resume"`
 
 oneOf with action: "resume": The `resume` variant of `PayOrderRequest`..
 
 - Required: `order_payment_attempt_id`.
-- Undeclared: `accepted_gift_card_allocation`, `expected_version`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`, `completion_behavior`, `payment_intents`, `setup_payment_source`.
+- Undeclared: `accepted_gift_card_allocation`, `expected_checkout_buyer_inputs`, `expected_version`, `payment_source`, `platform_fee`, `save_payment_method`, `save_payment_method_consent_text`, `save_payment_method_phone`, `splits`, `completion_behavior`, `payment_intents`, `setup_payment_source`.
 - Constraints for `action`: Continue a payment attempt after the buyer finishes its pending actions. Values: `"resume"`.
 - Constraints for `expected_outstanding_money`: Optional. When sent, Flint compares it with the amount fixed on the attempt, not the order's current balance.
 
@@ -77,15 +78,42 @@ Buyer email and phone recorded on the order. A checkout session payment uses the
 | `email` | Optional | (string or null) and string | Email for the buyer, such as buyer@example.com. On checkout session updates, null clears the saved email. The local part before @ must be at most 64 octets (UTF-8 bytes). Format: `email`. minLength: `1`. maxLength: `255`. Example: `"buyer@example.com"`. minLength: `1`. Email for the buyer, such as buyer@example.com. On checkout session updates, null clears the saved email. The local part before @ must be at most 64 octets (UTF-8 bytes). Format: `email`. minLength: `1`. maxLength: `255`. Example: `"buyer@example.com"`. minLength: `1`. |
 | `phone` | Optional | (string or null) and string | Phone for the buyer, in E.164 format, such as +14155551234. On checkout session updates, null clears the saved phone. minLength: `1`. pattern: `^\+[1-9][0-9]{1,14}$`. minLength: `1`. Phone for the buyer, in E.164 format, such as +14155551234. On checkout session updates, null clears the saved phone. minLength: `1`. pattern: `^\+[1-9][0-9]{1,14}$`. minLength: `1`. |
 
+### PayOrderRequest variant 1.expected_checkout_buyer_inputs
+
+The answers and choices the buyer reviewed. Send with the checkout session's own credential. If they differ from the saved checkout details, payment does not start and Flint returns VERSION_CONFLICT.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `company_name` | Optional | string | The company name the buyer saw. Omit when it was blank or the field was not shown. minLength: `1`. |
+| `custom_field_values` | Optional | Map of string | Answers by question key. Omit blank answers. Send true or false as a string for each checkbox, including unchecked ones. Map values: minLength: `1`. |
+| `marketing_opt_in` | Optional | object | The wording shown and the choice the buyer made. Omit if the checkbox was not shown. `marketing_opt_in`: [field definitions](../models/PayOrderRequest.md#payorderrequest-variant-1expected_checkout_buyer_inputsmarketing_opt_in). |
+
+### PayOrderRequest variant 1.expected_checkout_buyer_inputs.marketing_opt_in
+
+The wording shown and the choice the buyer made. Omit if the checkbox was not shown.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `accepted` | Required | boolean | Whether the buyer selected the marketing opt-in checkbox. |
+| `consent_text` | Required | string | The exact consent wording shown to the buyer. minLength: `1`. |
+
 ### PayOrderRequest variant 1.expected_outstanding_money
 
-The outstanding balance you reviewed. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+The amount the buyer approved for this payment. For a new invoice checkout payment, send payment_collection.expected_outstanding_money from the order read. When gift cards cover the whole collection, use gift_card_estimate.gift_card_money. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
 Field definitions: [shared fields](MoneyValueInput.md#moneyvalueinput).
+
+### PayOrderRequest variant 2.expected_checkout_buyer_inputs
+
+Field definitions: [PayOrderRequest variant 1.expected_checkout_buyer_inputs](../models/PayOrderRequest.md#payorderrequest-variant-1expected_checkout_buyer_inputs).
 
 ### PayOrderRequest variant 2.expected_outstanding_money
 
 Field definitions: [PayOrderRequest variant 1.expected_outstanding_money](../models/PayOrderRequest.md#payorderrequest-variant-1expected_outstanding_money).
+
+### PayOrderRequest variant 3.expected_checkout_buyer_inputs
+
+Field definitions: [PayOrderRequest variant 1.expected_checkout_buyer_inputs](../models/PayOrderRequest.md#payorderrequest-variant-1expected_checkout_buyer_inputs).
 
 ### PayOrderRequest variant 3.expected_outstanding_money
 

@@ -15,7 +15,7 @@ License key terms. Null limits mean unlimited activations or no expiry. A null g
 | `key_prefix` | Conditional | string or null | Prefix shown before each generated key. Null when no prefix is configured. minLength: `2`. maxLength: `8`. pattern: `^[A-Z0-9]{2,8}$`. |
 | `license_key_pool_id` | Conditional | string | Active pool in this merchant and environment. Required when source is pool. pattern: `^lkp_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"lkp_01KEZF7C00AQV1X2DPWG2NXS7H"`. |
 | `source` | Required | string | Source of the license keys. Values: `"generated"`, `"pool"`. |
-| `validity_period_days` | Required | integer or null | Days from issuance until expiry. Null when keys do not expire. Format: `int32`. minimum: `1`. maximum: `36500`. |
+| `validity_period_days` | Required | integer or null | Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Null when keys do not expire. Format: `int32`. minimum: `1`. maximum: `36500`. |
 
 ### LicenseKeyConfiguration variant 1: `source` = `"generated"`
 

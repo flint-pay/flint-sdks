@@ -58,7 +58,7 @@ final class BuyerExpandedPaymentIntentSummary extends Model {
      */
     public function getPaymentSource(): ?PaymentSourceSummary { return $this->get('payment_source'); }
     public function hasPaymentSource(): bool { return $this->has('payment_source'); }
-    /** How much of captured_money has been refunded, including value issued as store credit, based on refunded_money. Value enum: "none", "partially_refunded", "refunded".
+    /** How much of captured_money has been refunded to the original payment method, based on refunded_money. Value enum: "none", "partially_refunded", "refunded".
      * @return ?string
      */
     public function getRefundStatus(): ?string { return $this->get('refund_status'); }

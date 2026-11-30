@@ -11,6 +11,7 @@ namespace Flint;
  * @property-read string|null $closed_reason_message
  * @property-read string|null $created_at
  * @property-read list<\stdClass>|null $custom_field_answers
+ * @property-read list<CustomFieldPreviousAttributes>|null $custom_fields
  * @property-read CheckoutCustomTextConfigPreviousAttributes|null $custom_text
  * @property-read ExpandedCustomerSummaryPreviousAttributes|null $customer
  * @property-read string|null $customer_id
@@ -21,6 +22,7 @@ namespace Flint;
  * @property-read int|null $expires_in_seconds
  * @property-read string|null $external_reference_id
  * @property-read CheckoutGiftCardChallengePreviousAttributes|null $gift_card_challenge
+ * @property-read LicenseKeyInventoryAvailabilityPreviousAttributes|null $inventory_availability
  * @property-read list<string>|null $inventory_reservation_ids
  * @property-read ExpandedInvoiceSummaryPreviousAttributes|null $invoice
  * @property-read string|null $invoice_id
@@ -43,7 +45,7 @@ namespace Flint;
  * @property-read list<CheckoutProblemResourcePreviousAttributes>|null $problems
  * @property-read CheckoutPromotionConfigPreviousAttributes|null $promotion_config
  * @property-read CheckoutRedirectsPreviousAttributes|null $redirects
- * @property-read list<BuyerRefundPreviousAttributes>|null $refunds
+ * @property-read list<WebhookSnapshotBuyerRefundPreviousAttributes>|null $refunds
  * @property-read SetupCollectionPreviousAttributes|null $setup_collection
  * @property-read string|null $shop_id
  * @property-read string|null $status
@@ -61,7 +63,7 @@ namespace Flint;
  * @property-read int|null $version
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutSessionExpiredMerchantEventDataPreviousAttributes extends Model {
-    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_promotion_code'?: mixed, 'checkout_session_id'?: mixed, 'client_reference'?: mixed, 'closed_reason_message'?: mixed, 'created_at'?: mixed, 'custom_field_answers'?: mixed, 'custom_text'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'delivery'?: mixed, 'delivery_method_ids'?: mixed, 'delivery_selection_required'?: mixed, 'expires_at'?: mixed, 'expires_in_seconds'?: mixed, 'external_reference_id'?: mixed, 'gift_card_challenge'?: mixed, 'inventory_reservation_ids'?: mixed, 'invoice'?: mixed, 'invoice_id'?: mixed, 'is_in_recovery'?: mixed, 'legal'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'order'?: mixed, 'order_id'?: mixed, 'page_origin'?: mixed, 'payment_collection'?: mixed, 'payment_intent_ids'?: mixed, 'payment_intents'?: mixed, 'payment_link'?: mixed, 'payment_link_id'?: mixed, 'payment_return_url'?: mixed, 'payments'?: mixed, 'platform_fee_rule'?: mixed, 'prefill'?: mixed, 'problems'?: mixed, 'promotion_config'?: mixed, 'redirects'?: mixed, 'refunds'?: mixed, 'setup_collection'?: mixed, 'shop_id'?: mixed, 'status'?: mixed, 'subscription_plan_id'?: mixed, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: mixed, 'supported_actions'?: mixed, 'surface'?: mixed, 'tax'?: mixed, 'terminal_reason'?: mixed, 'theme'?: mixed, 'tip'?: mixed, 'type'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_promotion_code'?: mixed, 'checkout_session_id'?: mixed, 'client_reference'?: mixed, 'closed_reason_message'?: mixed, 'created_at'?: mixed, 'custom_field_answers'?: mixed, 'custom_fields'?: mixed, 'custom_text'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'delivery'?: mixed, 'delivery_method_ids'?: mixed, 'delivery_selection_required'?: mixed, 'expires_at'?: mixed, 'expires_in_seconds'?: mixed, 'external_reference_id'?: mixed, 'gift_card_challenge'?: mixed, 'inventory_availability'?: mixed, 'inventory_reservation_ids'?: mixed, 'invoice'?: mixed, 'invoice_id'?: mixed, 'is_in_recovery'?: mixed, 'legal'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'order'?: mixed, 'order_id'?: mixed, 'page_origin'?: mixed, 'payment_collection'?: mixed, 'payment_intent_ids'?: mixed, 'payment_intents'?: mixed, 'payment_link'?: mixed, 'payment_link_id'?: mixed, 'payment_return_url'?: mixed, 'payments'?: mixed, 'platform_fee_rule'?: mixed, 'prefill'?: mixed, 'problems'?: mixed, 'promotion_config'?: mixed, 'redirects'?: mixed, 'refunds'?: mixed, 'setup_collection'?: mixed, 'shop_id'?: mixed, 'status'?: mixed, 'subscription_plan_id'?: mixed, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: mixed, 'supported_actions'?: mixed, 'surface'?: mixed, 'tax'?: mixed, 'terminal_reason'?: mixed, 'theme'?: mixed, 'tip'?: mixed, 'type'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutSessionExpiredMerchantEventDataPreviousAttributes')); }
     /** The payment attempt now collecting this checkout's order, the same attempt as the order's active_payment_attempt. Read it to recover after losing a pay response, and resume it only when is_resumable is true. Omitted when no attempt is active. Pending actions that open a URL are left out; the pay response carries them. anyOf[1] (Value): {@see WebhookSnapshotOrderPaymentAttemptPreviousAttributes}. anyOf[2] (Value): null.
      * @return WebhookSnapshotOrderPaymentAttemptPreviousAttributes|null
@@ -73,7 +75,7 @@ final class CheckoutSessionExpiredMerchantEventDataPreviousAttributes extends Mo
      */
     public function getBuyerContact(): CheckoutBuyerContactPreviousAttributes|null { return $this->get('buyer_contact'); }
     public function hasBuyerContact(): bool { return $this->has('buyer_contact'); }
-    /** What checkout asks the buyer for. Each field you leave out uses your checkout settings. anyOf[1] (Value): {@see CheckoutBuyerFieldsPreviousAttributes}. anyOf[2] (Value): null.
+    /** What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here. anyOf[1] (Value): {@see CheckoutBuyerFieldsPreviousAttributes}. anyOf[2] (Value): null.
      * @return CheckoutBuyerFieldsPreviousAttributes|null
      */
     public function getBuyerFields(): CheckoutBuyerFieldsPreviousAttributes|null { return $this->get('buyer_fields'); }
@@ -103,11 +105,16 @@ final class CheckoutSessionExpiredMerchantEventDataPreviousAttributes extends Mo
      */
     public function getCreatedAt(): string|null { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
-    /** The buyer's answers to the payment link's custom fields, the same as the `custom_field_answers` of the session's order. Read-only. Empty when the session didn't start from a payment link, the buyer answered no custom fields, or the order was created before Flint recorded answers here. Returned only to merchant credentials; omitted for buyer credentials. Always present with merchant credentials. anyOf[1] (Value): Array of {@see CustomFieldAnswerPreviousAttributes}. The buyer's answers to the payment link's custom fields, the same as the `custom_field_answers` of the session's order. Read-only. Empty when the session didn't start from a payment link, the buyer answered no custom fields, or the order was created before Flint recorded answers here. Returned only to merchant credentials; omitted for buyer credentials. Always present with merchant credentials. maxItems: 20. anyOf[1][] (Value): {@see CustomFieldAnswerPreviousAttributes}. anyOf[2] (Value): null.
+    /** Saved answers in question order. An unchecked checkbox appears as false when that answer was saved. For payment link sessions, these are the answers recorded on the order when the link was resolved. Empty when there are no answers or the answers were erased. Returned only to merchant credentials; omitted for buyer credentials. Always present with merchant credentials. anyOf[1] (Value): Array of {@see CustomFieldAnswerPreviousAttributes}. Saved answers in question order. An unchecked checkbox appears as false when that answer was saved. For payment link sessions, these are the answers recorded on the order when the link was resolved. Empty when there are no answers or the answers were erased. Returned only to merchant credentials; omitted for buyer credentials. Always present with merchant credentials. maxItems: 20. anyOf[1][] (Value): {@see CustomFieldAnswerPreviousAttributes}. anyOf[2] (Value): null.
      * @return list<\stdClass>|null
      */
     public function getCustomFieldAnswers(): array|null { return $this->get('custom_field_answers'); }
     public function hasCustomFieldAnswers(): bool { return $this->has('custom_field_answers'); }
+    /** Questions defined for this session, in display order. Returns an empty list when there are no session questions. Older stored responses and webhook payloads may omit this field. anyOf[1] (Value): Array of {@see CustomFieldPreviousAttributes}. Questions defined for this session, in display order. Returns an empty list when there are no session questions. Older stored responses and webhook payloads may omit this field. maxItems: 20. anyOf[1][] (Value): {@see CustomFieldPreviousAttributes}. anyOf[2] (Value): null.
+     * @return list<CustomFieldPreviousAttributes>|null
+     */
+    public function getCustomFields(): array|null { return $this->get('custom_fields'); }
+    public function hasCustomFields(): bool { return $this->has('custom_fields'); }
     /** The custom text this session shows in checkout. anyOf[1] (Value): {@see CheckoutCustomTextConfigPreviousAttributes}. anyOf[2] (Value): null.
      * @return CheckoutCustomTextConfigPreviousAttributes|null
      */
@@ -158,6 +165,11 @@ final class CheckoutSessionExpiredMerchantEventDataPreviousAttributes extends Mo
      */
     public function getGiftCardChallenge(): CheckoutGiftCardChallengePreviousAttributes|null { return $this->get('gift_card_challenge'); }
     public function hasGiftCardChallenge(): bool { return $this->has('gift_card_challenge'); }
+    /** Stock for order lines that use imported license keys. Returned when reading an open or partially paid checkout session or launching an open session, while the order remains open and has not been paid in full. Keys held for the order count as available. For each pool, Flint divides available keys by the most keys any one line needs per unit, then rounds down. Components of a bundle that use the same pool count together. Flint checks each pool against the order's total demand. It reports the pool with the fewest purchase units within the highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check holds no stock. anyOf[1] (Value): {@see LicenseKeyInventoryAvailabilityPreviousAttributes}. anyOf[2] (Value): null.
+     * @return LicenseKeyInventoryAvailabilityPreviousAttributes|null
+     */
+    public function getInventoryAvailability(): LicenseKeyInventoryAvailabilityPreviousAttributes|null { return $this->get('inventory_availability'); }
+    public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** Immutable cart hold IDs authorized by the merchant at session creation. Omitted when empty and from checkout-credential responses. Buyer and merchant delivery requests that omit IDs use eligible bound holds; explicit merchant IDs replace the binding for that request. First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot adopt stock, and replacements never inherit the binding. Unused cart units retain their own release and expiration lifecycle. anyOf[1] (Value): Array of string. Immutable cart hold IDs authorized by the merchant at session creation. Omitted when empty and from checkout-credential responses. Buyer and merchant delivery requests that omit IDs use eligible bound holds; explicit merchant IDs replace the binding for that request. First adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot adopt stock, and replacements never inherit the binding. Unused cart units retain their own release and expiration lifecycle. anyOf[1][] (Value): string. anyOf[2] (Value): null.
      * @return list<string>|null
      */
@@ -268,8 +280,8 @@ final class CheckoutSessionExpiredMerchantEventDataPreviousAttributes extends Mo
      */
     public function getRedirects(): CheckoutRedirectsPreviousAttributes|null { return $this->get('redirects'); }
     public function hasRedirects(): bool { return $this->has('redirects'); }
-    /** All buyer-visible refunds on this session’s order, including refunds made by the store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are none, and omitted from other responses and webhooks. A failed refund with failure_reason refund_abandoned could not be completed: tell the buyer to contact the store to get their money back. anyOf[1] (Value): Array of {@see BuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s order, including refunds made by the store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are none, and omitted from other responses and webhooks. A failed refund with failure_reason refund_abandoned could not be completed: tell the buyer to contact the store to get their money back. anyOf[1][] (Value): {@see BuyerRefundPreviousAttributes}. anyOf[2] (Value): null.
-     * @return list<BuyerRefundPreviousAttributes>|null
+    /** All buyer-visible refunds on this session’s order, including refunds made by the store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are none, and omitted from other responses and webhooks. A failed refund with failure_reason refund_abandoned could not be completed: tell the buyer to contact the store to get their money back. anyOf[1] (Value): Array of {@see WebhookSnapshotBuyerRefundPreviousAttributes}. All buyer-visible refunds on this session’s order, including refunds made by the store. Uses the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an array, with [] when there are none, and omitted from other responses and webhooks. A failed refund with failure_reason refund_abandoned could not be completed: tell the buyer to contact the store to get their money back. anyOf[1][] (Value): {@see WebhookSnapshotBuyerRefundPreviousAttributes}. anyOf[2] (Value): null.
+     * @return list<WebhookSnapshotBuyerRefundPreviousAttributes>|null
      */
     public function getRefunds(): array|null { return $this->get('refunds'); }
     public function hasRefunds(): bool { return $this->has('refunds'); }

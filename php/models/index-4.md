@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# ChangeMeSubscriptionQuantityRequestInput to CloseGiftCardRequestInput
+# CategoryResponseInput to CheckoutTipConfigPreviousAttributesInput
 
+- [CategoryResponseInput](CategoryResponseInput.md)
+- [CategoryUpdatedInstalledMerchantsEventInput](CategoryUpdatedInstalledMerchantsEventInput.md)
+- [CategoryUpdatedMerchantEventInput](CategoryUpdatedMerchantEventInput.md)
+- [ChangeMeSubscriptionPlanRequestInput](ChangeMeSubscriptionPlanRequestInput.md)
 - [ChangeMeSubscriptionQuantityRequestInput](ChangeMeSubscriptionQuantityRequestInput.md)
 - [ChangeSubscriptionPlanRequestInput](ChangeSubscriptionPlanRequestInput.md)
 - [ChangeSubscriptionQuantityRequestInput](ChangeSubscriptionQuantityRequestInput.md)
@@ -12,6 +16,7 @@
 - [CheckoutBuyerContactPreviousAttributesInput](CheckoutBuyerContactPreviousAttributesInput.md)
 - [CheckoutBuyerContactRequestInput](CheckoutBuyerContactRequestInput.md)
 - [CheckoutBuyerFieldsInput](CheckoutBuyerFieldsInput.md)
+- [CheckoutBuyerFieldsPatchRequestInput](CheckoutBuyerFieldsPatchRequestInput.md)
 - [CheckoutBuyerFieldsPreviousAttributesInput](CheckoutBuyerFieldsPreviousAttributesInput.md)
 - [CheckoutBuyerFieldsRequestInput](CheckoutBuyerFieldsRequestInput.md)
 - [CheckoutCustomerPrefillInput](CheckoutCustomerPrefillInput.md)
@@ -26,6 +31,9 @@
 - [CheckoutLegalConfigPreviousAttributesInput](CheckoutLegalConfigPreviousAttributesInput.md)
 - [CheckoutLegalConfigRequestInput](CheckoutLegalConfigRequestInput.md)
 - [CheckoutLicenseKeyInput](CheckoutLicenseKeyInput.md)
+- [CheckoutMarketingOptInInput](CheckoutMarketingOptInInput.md)
+- [CheckoutMarketingOptInPatchRequestInput](CheckoutMarketingOptInPatchRequestInput.md)
+- [CheckoutMarketingOptInPreviousAttributesInput](CheckoutMarketingOptInPreviousAttributesInput.md)
 - [CheckoutMerchantSupportInput](CheckoutMerchantSupportInput.md)
 - [CheckoutPaymentConfigInput](CheckoutPaymentConfigInput.md)
 - [CheckoutPaymentConfigPreviousAttributesInput](CheckoutPaymentConfigPreviousAttributesInput.md)
@@ -48,6 +56,7 @@
 - [CheckoutSavedPaymentDetailsSettingsInput](CheckoutSavedPaymentDetailsSettingsInput.md)
 - [CheckoutSavedPaymentDetailsSettingsRequestInput](CheckoutSavedPaymentDetailsSettingsRequestInput.md)
 - [CheckoutSessionInput](CheckoutSessionInput.md)
+- [CheckoutSessionBuyerContactRequestInput](CheckoutSessionBuyerContactRequestInput.md)
 - [CheckoutSessionClosedInstalledMerchantsEventInput](CheckoutSessionClosedInstalledMerchantsEventInput.md)
 - [CheckoutSessionClosedMerchantEventInput](CheckoutSessionClosedMerchantEventInput.md)
 - [CheckoutSessionCreatedInstalledMerchantsEventInput](CheckoutSessionCreatedInstalledMerchantsEventInput.md)
@@ -93,13 +102,4 @@
 - [CheckoutThemePreviousAttributesInput](CheckoutThemePreviousAttributesInput.md)
 - [CheckoutTipConfigInput](CheckoutTipConfigInput.md)
 - [CheckoutTipConfigPreviousAttributesInput](CheckoutTipConfigPreviousAttributesInput.md)
-- [CheckoutTipConfigRequestInput](CheckoutTipConfigRequestInput.md)
-- [CLIContextsRequestInput](CLIContextsRequestInput.md)
-- [CLIContextsResponseInput](CLIContextsResponseInput.md)
-- [CLIDeviceRequestInput](CLIDeviceRequestInput.md)
-- [CLIDeviceResponseInput](CLIDeviceResponseInput.md)
-- [CLILoginAuthContextInput](CLILoginAuthContextInput.md)
-- [CLIReauthorizeRequestInput](CLIReauthorizeRequestInput.md)
-- [CloseCheckoutSessionRequestInput](CloseCheckoutSessionRequestInput.md)
-- [CloseGiftCardRequestInput](CloseGiftCardRequestInput.md)
 

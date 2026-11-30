@@ -71,7 +71,7 @@ Declared alternatives: [PriceListArchivedMerchantEventDataPreviousAttributes.cus
 
 ### PriceListArchivedMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
-Declared alternatives: [CreditNoteIssuedMerchantEventDataPreviousAttributes.external_reference_id](../models/CreditNoteIssuedMerchantEventDataPreviousAttributes.md#creditnoteissuedmerchanteventdatapreviousattributesexternal_reference_id).
+Declared alternatives: [CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.external_reference_id](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributesexternal_reference_id).
 
 ### PriceListArchivedMerchantEvent.data fields 1.previous_attributes.merchant_id
 

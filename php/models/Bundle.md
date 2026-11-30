@@ -18,6 +18,7 @@ Response model.
 | `description` | Optional | string | Description of the bundle shown to buyers. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. maxLength: `255`. |
 | `images` | Required | Array of [ImageAttachment](../models/ImageAttachment.md#imageattachment) | Images attached to this resource, in display order. The first image is primary. `images[]`: [field definitions](../models/BundleResponse.md#bundleresponsedataimages). |
+| `inventory_availability` | Optional | [InventoryAvailability](../models/InventoryAvailability.md#inventoryavailability) | Stock availability for one order line, returned on bundle reads and list rows. `available_quantity` counts whole bundles, up to 9,999 bundles and 9,999 license keys on the line. Flint routes tracked components together and checks each license key pool against the total quantity its components need per bundle. Both generated and pool-backed keys count toward the line's key limit. `status` is `routing_source_required` if tracked components need a usable routing source, `not_tracked` if no component tracks inventory or uses a license key pool, `out_of_stock` if the available quantity is zero, `low_stock` if at least one bundle is available and any pool is at or below its low-stock threshold, and `in_stock` otherwise. `inventory_routing_source` reports the source evaluated for tracked components and is `null` when there are none. Reading availability holds no stock and has no effect on `version`. Write responses and webhooks omit this field. See `is_available_for_sale` for sale status. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock. `inventory_availability`: [field definitions](../models/BundleResponse.md#bundleresponsedatainventory_availability). |
 | `is_available_for_sale` | Required | boolean | Whether the bundle can be sold now: it is `active`, has at least one component, every component's variant and product are `active`, and `delivery_configuration_status` isn't `action_required`. Stock isn't considered. |
 | `merchant_id` | Optional | string | Identifier of the merchant that owns this resource. |
 | `metadata` | Optional | Map of string | Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them. Map values: maxLength: `4096`. `metadata`: [field definitions](../models/BundleResponse.md#bundleresponsedatametadata). |
@@ -41,6 +42,10 @@ Field definitions: [OrderResponse.data.line_items[].bundle_components[]](../mode
 ### Bundle.images[]
 
 Field definitions: [BundleResponse.data.images[]](../models/BundleResponse.md#bundleresponsedataimages).
+
+### Bundle.inventory_availability
+
+Field definitions: [BundleResponse.data.inventory_availability](../models/BundleResponse.md#bundleresponsedatainventory_availability).
 
 ### Bundle.metadata
 

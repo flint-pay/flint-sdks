@@ -81,7 +81,7 @@ final class UpdateMerchantRequestInput extends Model {
      */
     public function getPhone(): string|null { return $this->get('phone'); }
     public function hasPhone(): bool { return $this->has('phone'); }
-    /** One bare support email address with no display name or whitespace, a valid host, and at most 320 characters. Send null to clear it. This field is shared across live and all sandboxes. Writing it requires a live-mode credential or a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+    /** One bare support email address with no display name or whitespace, a valid host, and at most 320 characters. Send null to clear it. Once the merchant can accept live payments, clearing is available only to merchants exempt from the support email requirement. This field is shared across live and all sandboxes. Writing it requires a live-mode credential or a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. minLength: 1.
      * @return string|null
      * @throws SdkError When support_email is omitted; use hasSupportEmail() or valueOrDefault().
      */

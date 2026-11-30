@@ -17,7 +17,7 @@ final class PaymentLinksResolveInput extends Model {
      */
     public function getPaymentLinkId(): string { return $this->get('payment_link_id'); }
     public function hasPaymentLinkId(): bool { return $this->has('payment_link_id'); }
-    /** Include the buyer checkout read fields when a new hosted session is created. Replays return the launch fields.
+    /** Include the buyer checkout read fields when a new hosted session is created. `can_identify_customer` and `can_apply_customer_prices` match a read with the issued checkout credential. Replays return the launch fields.
      * @return bool
      * @throws SdkError When include_checkout is omitted; use hasIncludeCheckout() or valueOrDefault().
      */

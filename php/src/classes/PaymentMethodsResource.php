@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 final class PaymentMethodsResource {
     public function __construct(private readonly Runtime $runtime) {}
-    /** Initiates saving a payment method and returns the client setup payload needed to complete setup on the frontend.
+    /** Gets Stripe.js collection configuration or saves a card collected on the connected account. Send stripe_payment_method after collection to confirm the setup. Complete issuer authentication if client_setup carries a handle_next_action action. A declined card returns status failed with the failure in last_payment_error.
      * @param PaymentMethodsCreateParams|array<array-key, mixed>|Model $params Flat body fields and query/header parameters; path arguments follow URL order.
      * @return PaymentMethodWithSetup
      */

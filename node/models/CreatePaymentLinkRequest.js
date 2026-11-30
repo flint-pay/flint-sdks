@@ -1,22 +1,23 @@
-import { d8353 as c0, d8354 as c1, d8347 as c2, d8352 as c20, d8343 as c21 } from '../descriptors/data/370.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d8358 as c3, d8356 as c4, d8357 as c5, d8359 as c12 } from '../descriptors/data/371.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d358 as c6 } from '../descriptors/data/21.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d8141 as c7, d8142 as c8, d8148 as c9 } from '../descriptors/data/358.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d8789 as c10, d8786 as c38, d8787 as c39, d8788 as c40 } from '../descriptors/data/393.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d8003 as c11 } from '../descriptors/data/348.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d10282 as c13, d10283 as c14, d10287 as c15, d10288 as c16 } from '../descriptors/data/480.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d10292 as c17, d10293 as c18, d10298 as c19 } from '../descriptors/data/481.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d10308 as c22, d10313 as c23 } from '../descriptors/data/482.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d10314 as c24, d10317 as c25, d10318 as c26, d10319 as c27, d10320 as c28, d10321 as c29 } from '../descriptors/data/483.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d10326 as c30, d10327 as c31, d10328 as c32 } from '../descriptors/data/484.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d10329 as c33 } from '../descriptors/data/485.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d8224 as c34 } from '../descriptors/data/363.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d10342 as c35, d10343 as c36, d10344 as c37 } from '../descriptors/data/486.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d358 as d358 } from '../descriptors/data/21.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
+import { d8531 as c0, d8532 as c2, d8538 as c4, d8534 as c5, d8535 as c6, d8539 as c13, d8536 as c42, d8537 as c43 } from '../descriptors/data/383.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d8476 as c1 } from '../descriptors/data/380.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d8526 as c3, d8521 as c21, d8522 as c22 } from '../descriptors/data/382.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d369 as c7 } from '../descriptors/data/21.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d8312 as c8, d8313 as c9, d8314 as c10 } from '../descriptors/data/369.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d8975 as c11, d8972 as c39, d8973 as c40, d8974 as c41 } from '../descriptors/data/406.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d8171 as c12 } from '../descriptors/data/359.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d10551 as c14, d10552 as c15, d10556 as c16, d10557 as c17 } from '../descriptors/data/496.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d10561 as c18, d10562 as c19, d10567 as c20 } from '../descriptors/data/497.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d10577 as c23 } from '../descriptors/data/498.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d10582 as c24, d10583 as c25, d10586 as c26, d10587 as c27, d10588 as c28, d10589 as c29, d10590 as c30 } from '../descriptors/data/499.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d10595 as c31 } from '../descriptors/data/500.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d10596 as c32, d10597 as c33, d10598 as c34 } from '../descriptors/data/501.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d8399 as c35 } from '../descriptors/data/375.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d10611 as c36, d10612 as c37, d10613 as c38 } from '../descriptors/data/502.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d369 as d369 } from '../descriptors/data/21.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d358;
+const read = d369;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["CheckoutBuyerFieldsRequest"]:c0(),["CheckoutPromotionConfigRequest"]:c1(),["CheckoutRedirectsRequest"]:c2(),["CheckoutTaxCalculationRequest"]:c3(),["CheckoutTaxConfigRequest"]:c4(),["CheckoutTipConfigRequest"]:c5(),["CreatePaymentLinkRequest"]:c6(),["ImageInputFile"]:c7(),["ImageInputSourceURL"]:c8(),["ImageRequest"]:c9(),["InventoryRoutingSourceRequest"]:c10(),["MoneyValue"]:c11(),["OrderLineItemTaxRequest"]:c12(),["PaymentLinkCustomFieldRequest"]:c13(),["PaymentLinkCustomTextConfig"]:c14(),["PaymentLinkEventConfigRequest"]:c15(),["PaymentLinkLegalConfig"]:c16(),["PaymentLinkLineItemRequest"]:c17(),["PaymentLinkPaymentConfig"]:c18(),["PaymentLinkThemeConfig"]:c19(),["PlatformFeeMoney"]:c20(),["PlatformFeeRuleRequest"]:c21(),["SharedCodec2173"]:c22(),["SharedCodec2178"]:c23(),["SharedCodec2179"]:c24(),["SharedCodec2197"]:c25(),["SharedCodec2198"]:c26(),["SharedCodec2199"]:c27(),["SharedCodec2200"]:c28(),["SharedCodec2201"]:c29(),["SharedCodec2208"]:c30(),["SharedCodec2209"]:c31(),["SharedCodec2210"]:c32(),["SharedCodec2211"]:c33(),["SharedCodec2393"]:c34(),["SharedCodec540"]:c35(),["SharedCodec541"]:c36(),["SharedCodec542"]:c37(),["SharedCodec599"]:c38(),["SharedCodec600"]:c39(),["SharedCodec601"]:c40()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["CheckoutBuyerFieldsRequest"]:c0(),["CheckoutMarketingOptIn"]:c1(),["CheckoutPromotionConfigRequest"]:c2(),["CheckoutRedirectsRequest"]:c3(),["CheckoutTaxCalculationRequest"]:c4(),["CheckoutTaxConfigRequest"]:c5(),["CheckoutTipConfigRequest"]:c6(),["CreatePaymentLinkRequest"]:c7(),["ImageInputFile"]:c8(),["ImageInputSourceURL"]:c9(),["ImageRequest"]:c10(),["InventoryRoutingSourceRequest"]:c11(),["MoneyValue"]:c12(),["OrderLineItemTaxRequest"]:c13(),["PaymentLinkCustomFieldRequest"]:c14(),["PaymentLinkCustomTextConfig"]:c15(),["PaymentLinkEventConfigRequest"]:c16(),["PaymentLinkLegalConfig"]:c17(),["PaymentLinkLineItemRequest"]:c18(),["PaymentLinkPaymentConfig"]:c19(),["PaymentLinkThemeConfig"]:c20(),["PlatformFeeMoney"]:c21(),["PlatformFeeRuleRequest"]:c22(),["SharedCodec2244"]:c23(),["SharedCodec2249"]:c24(),["SharedCodec2250"]:c25(),["SharedCodec2269"]:c26(),["SharedCodec2270"]:c27(),["SharedCodec2271"]:c28(),["SharedCodec2272"]:c29(),["SharedCodec2273"]:c30(),["SharedCodec2280"]:c31(),["SharedCodec2281"]:c32(),["SharedCodec2282"]:c33(),["SharedCodec2283"]:c34(),["SharedCodec2469"]:c35(),["SharedCodec549"]:c36(),["SharedCodec550"]:c37(),["SharedCodec551"]:c38(),["SharedCodec608"]:c39(),["SharedCodec609"]:c40(),["SharedCodec610"]:c41(),["SharedCodec799"]:c42(),["SharedCodec800"]:c43()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeCreatePaymentLinkRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

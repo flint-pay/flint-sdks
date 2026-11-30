@@ -1,8 +1,12 @@
 [Model index](../MODELS.md)
 
-# BuyerRefundPreviousAttributes to CancelReturnDispositionRequest
+# BuyerPricePreview to CancelPaymentIntentRequest
 
-- [BuyerRefundPreviousAttributes](BuyerRefundPreviousAttributes.md)
+- [BuyerPricePreview](BuyerPricePreview.md)
+- [BuyerPricePreviewLine](BuyerPricePreviewLine.md)
+- [BuyerPricePreviewResponse](BuyerPricePreviewResponse.md)
+- [BuyerRefund](BuyerRefund.md)
+- [BuyerRefundListResponse](BuyerRefundListResponse.md)
 - [BuyerRefundResponse](BuyerRefundResponse.md)
 - [BuyerRememberedBuyer](BuyerRememberedBuyer.md)
 - [BuyerRememberedBuyerListResponse](BuyerRememberedBuyerListResponse.md)
@@ -98,8 +102,4 @@
 - [CancelOrderPaymentAttemptRequest](CancelOrderPaymentAttemptRequest.md)
 - [CancelOrderPaymentAttemptRequestInput](CancelOrderPaymentAttemptRequestInput.md)
 - [CancelPaymentIntentRequest](CancelPaymentIntentRequest.md)
-- [CancelPaymentIntentRequestInput](CancelPaymentIntentRequestInput.md)
-- [CancelPayoutRequest](CancelPayoutRequest.md)
-- [CancelPayoutRequestInput](CancelPayoutRequestInput.md)
-- [CancelReturnDispositionRequest](CancelReturnDispositionRequest.md)
 

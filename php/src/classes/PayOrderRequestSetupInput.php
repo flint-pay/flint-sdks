@@ -5,13 +5,14 @@ namespace Flint;
  * @property-read string $action
  * @property-read array{'email'?: string, 'phone'?: string}|object $buyer_contact
  * @property-read string $client_action_type
+ * @property-read array{'company_name'?: string, 'custom_field_values'?: array<array-key, string>|\stdClass, 'marketing_opt_in'?: array{'accepted': bool, 'consent_text': string}|object}|object $expected_checkout_buyer_inputs
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $expected_outstanding_money
  * @property-read int $expected_version
  * @property-read string $payment_return_url
  * @property-read PaymentSourceCredentialStripePaymentMethodInput|array<array-key, mixed>|\stdClass $setup_payment_source
  * Presence-aware input; omitted fields throw when accessed. */
 final class PayOrderRequestSetupInput extends Model {
-    /** @param array{'action': string, 'buyer_contact'?: array{'email'?: string, 'phone'?: string}|object, 'client_action_type'?: string, 'expected_outstanding_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'expected_version'?: int, 'payment_return_url'?: string, 'setup_payment_source'?: PaymentSourceCredentialStripePaymentMethodInput|array<array-key, mixed>|\stdClass}|object $values */
+    /** @param array{'action': string, 'buyer_contact'?: array{'email'?: string, 'phone'?: string}|object, 'client_action_type'?: string, 'expected_checkout_buyer_inputs'?: array{'company_name'?: string, 'custom_field_values'?: array<array-key, string>|\stdClass, 'marketing_opt_in'?: array{'accepted': bool, 'consent_text': string}|object}|object, 'expected_outstanding_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'expected_version'?: int, 'payment_return_url'?: string, 'setup_payment_source'?: PaymentSourceCredentialStripePaymentMethodInput|array<array-key, mixed>|\stdClass}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PayOrderRequestSetupInput')); }
     /** Save a payment method on an order with no balance, without charging it. Send setup_payment_source to start; omit it to continue the same setup attempt after the buyer finishes its pending action. Value enum: "setup".
      * @return string
@@ -31,7 +32,13 @@ final class PayOrderRequestSetupInput extends Model {
      */
     public function getClientActionType(): string { return $this->get('client_action_type'); }
     public function hasClientActionType(): bool { return $this->has('client_action_type'); }
-    /** The outstanding balance you reviewed. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** The answers and choices the buyer reviewed. Send with the checkout session's own credential. If they differ from the saved checkout details, payment does not start and Flint returns VERSION_CONFLICT. company_name (Optional): string. The company name the buyer saw. Omit when it was blank or the field was not shown. minLength: 1. custom_field_values (Optional): Map of string. Answers by question key. Omit blank answers. Send true or false as a string for each checkbox, including unchecked ones. custom_field_values.* (Value): string. minLength: 1. marketing_opt_in (Optional): object. The wording shown and the choice the buyer made. Omit if the checkbox was not shown. marketing_opt_in.accepted (Required): boolean. Whether the buyer selected the marketing opt-in checkbox. marketing_opt_in.consent_text (Required): string. The exact consent wording shown to the buyer. minLength: 1.
+     * @return array{'company_name'?: string, 'custom_field_values'?: array<array-key, string>|\stdClass, 'marketing_opt_in'?: array{'accepted': bool, 'consent_text': string}|object}|object
+     * @throws SdkError When expected_checkout_buyer_inputs is omitted; use hasExpectedCheckoutBuyerInputs() or valueOrDefault().
+     */
+    public function getExpectedCheckoutBuyerInputs(): array|object { return $this->get('expected_checkout_buyer_inputs'); }
+    public function hasExpectedCheckoutBuyerInputs(): bool { return $this->has('expected_checkout_buyer_inputs'); }
+    /** The amount the buyer approved for this payment. For a new invoice checkout payment, send payment_collection.expected_outstanding_money from the order read. When gift cards cover the whole collection, use gift_card_estimate.gift_card_money. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When expected_outstanding_money is omitted; use hasExpectedOutstandingMoney() or valueOrDefault().
      */

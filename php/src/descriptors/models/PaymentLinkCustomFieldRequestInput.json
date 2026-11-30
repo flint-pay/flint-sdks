@@ -1,1 +1,1 @@
-{"shared":"PaymentLinkCustomFieldRequest","dependencies":["PaymentLinkCustomFieldRequest"]}
+{"shared":"PaymentLinkCustomFieldRequest","dependencies":["PaymentLinkCustomFieldRequest","SharedCodec799","SharedCodec800"]}

@@ -1,0 +1,1 @@
+{"shared":"BuyerPricePreview","phpRepresentation":{"kind":"record","fields":{"line_items":{"kind":"list","value":{"kind":"entity","name":"BuyerPricePreviewLine"}}}},"dependencies":["BuyerPricePreview","BuyerPricePreviewLine","MoneyValue","PricePreviewSchedule","QuantityPriceBreak"]}

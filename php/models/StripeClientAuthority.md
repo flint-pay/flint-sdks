@@ -2,7 +2,7 @@
 
 ## StripeClientAuthority
 
-One-time client authority for the named Stripe object. This payload always names the Stripe.js call and carries its client secret.
+Client authority for the named Stripe object. The payload names the Stripe.js call and carries its client secret.
 
 Response model.
 

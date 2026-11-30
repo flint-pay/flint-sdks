@@ -7,6 +7,7 @@ namespace Flint;
  * @property-read string|null $bundle_id
  * @property-read string|null $default_variant_id
  * @property-read string|null $description
+ * @property-read InventoryAvailabilityPreviousAttributesInput|array<array-key, mixed>|\stdClass|null $inventory_availability
  * @property-read bool|null $is_catalog_item_unavailable
  * @property-read bool|null $is_sold_out
  * @property-read string|null $key
@@ -64,13 +65,19 @@ final class PaymentLinkLineItemVariantPreviousAttributesInput extends Model {
      */
     public function getDescription(): mixed { return $this->get('description'); }
     public function hasDescription(): bool { return $this->has('description'); }
+    /** Current stock in purchase units for a fixed variant or bundle on merchant reads. Omitted for event tiers, ad hoc and variant choice lines, and when stock could not be read. anyOf[1] (Value): {@see InventoryAvailabilityPreviousAttributesInput}. anyOf[2] (Value): null.
+     * @return InventoryAvailabilityPreviousAttributesInput|array<array-key, mixed>|\stdClass|null
+     * @throws SdkError When inventory_availability is omitted; use hasInventoryAvailability() or valueOrDefault().
+     */
+    public function getInventoryAvailability(): mixed { return $this->get('inventory_availability'); }
+    public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** True when the referenced variant or bundle cannot be sold, or no listed variant in variant_ids can be sold in the line currency. Always false on ad hoc line items. anyOf[1] (Value): boolean. True when the referenced variant or bundle cannot be sold, or no listed variant in variant_ids can be sold in the line currency. Always false on ad hoc line items. anyOf[2] (Value): null.
      * @return bool|null
      * @throws SdkError When is_catalog_item_unavailable is omitted; use hasIsCatalogItemUnavailable() or valueOrDefault().
      */
     public function getIsCatalogItemUnavailable(): mixed { return $this->get('is_catalog_item_unavailable'); }
     public function hasIsCatalogItemUnavailable(): bool { return $this->has('is_catalog_item_unavailable'); }
-    /** Public event read: true when the tier or event has no capacity left. anyOf[1] (Value): boolean. Public event read: true when the tier or event has no capacity left. anyOf[2] (Value): null.
+    /** True when event capacity or catalog stock cannot supply the line minimum. For a choice line, true when every offered variant is sold out. anyOf[1] (Value): boolean. True when event capacity or catalog stock cannot supply the line minimum. For a choice line, true when every offered variant is sold out. anyOf[2] (Value): null.
      * @return bool|null
      * @throws SdkError When is_sold_out is omitted; use hasIsSoldOut() or valueOrDefault().
      */
@@ -142,7 +149,7 @@ final class PaymentLinkLineItemVariantPreviousAttributesInput extends Model {
      */
     public function getQuantity(): mixed { return $this->get('quantity'); }
     public function hasQuantity(): bool { return $this->has('quantity'); }
-    /** Public event read: whole-number admissions left after sales and payment holds; fractional quantities are not supported. This quantity is bounded by both the tier and event caps. Omitted when neither is capped. anyOf[1] (Value): integer. Public event read: whole-number admissions left after sales and payment holds; fractional quantities are not supported. This quantity is bounded by both the tier and event caps. Omitted when neither is capped. Format: int32. anyOf[2] (Value): null.
+    /** For an event tier, the whole number of admissions left after sales and payment holds, limited by both the tier and event caps. Omitted when neither cap applies. The count uses whole admissions because fractional quantities are not supported. anyOf[1] (Value): integer. For an event tier, the whole number of admissions left after sales and payment holds, limited by both the tier and event caps. Omitted when neither cap applies. The count uses whole admissions because fractional quantities are not supported. Format: int32. anyOf[2] (Value): null.
      * @return int|null
      * @throws SdkError When remaining_quantity is omitted; use hasRemainingQuantity() or valueOrDefault().
      */

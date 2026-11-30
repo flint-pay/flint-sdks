@@ -48,6 +48,8 @@ test("pagination follows cursors and bounds requests; reads and keyed writes ret
             shipping_address: null,
             merchant_id: "mer_01KEZF7C00MPP0T9S0KH5BB4CC",
             created_at: "2026-10-06T00:00:00Z",
+            customer_since_at: "2026-10-06T00:00:00Z",
+            origin: "flint",
             updated_at: "2026-10-06T00:00:00Z",
             external_reference_id: null,
             internal_note: null,

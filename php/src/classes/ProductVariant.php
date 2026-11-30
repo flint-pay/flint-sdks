@@ -12,7 +12,7 @@ namespace Flint;
  * @property-read ?string $external_reference_id
  * @property-read ?GiftCardProductConfiguration $gift_card_configuration
  * @property-read list<ImageAttachment> $images
- * @property-read ?ProductVariantInventoryAvailability $inventory_availability
+ * @property-read ?InventoryAvailability $inventory_availability
  * @property-read ?string $inventory_item_id
  * @property-read string $inventory_tracking
  * @property-read bool $is_available_for_sale
@@ -92,10 +92,10 @@ final class ProductVariant extends Model {
      */
     public function getImages(): array { return $this->get('images'); }
     public function hasImages(): bool { return $this->has('images'); }
-    /** Whether one order line can buy this variant now. Flint uses `settings.inventory.default_routing_source` when it is set. With no default, Flint uses the active Location in the current environment that has had inventory allocation enabled the longest. Returned by `GET /v1/products/{product_id}/variants/{variant_id}`, `GET /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find the stock gone. Variants that share an inventory item are each evaluated alone. Check `is_available_for_sale` for the variant's sale status. Availability has no effect on `version`. Read the variant again after `inventory_level.updated`. Stock availability of a variant for one order line, computed when the variant is read.
-     * @return ?ProductVariantInventoryAvailability
+    /** Whether one order line can buy this variant now. Imported license keys draw from the pool's available keys. Generated keys have no stock limit of their own. For tracked inventory, Flint uses `settings.inventory.default_routing_source` when set or the active Location in the current environment that has had inventory allocation enabled the longest. Returned by `GET /v1/products/{product_id}/variants/{variant_id}`, `GET /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find the stock gone. Variants that share an inventory item or pool are each evaluated alone. Check `is_available_for_sale` for the variant's sale status. Availability has no effect on `version`. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock.
+     * @return ?InventoryAvailability
      */
-    public function getInventoryAvailability(): ?ProductVariantInventoryAvailability { return $this->get('inventory_availability'); }
+    public function getInventoryAvailability(): ?InventoryAvailability { return $this->get('inventory_availability'); }
     public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** The inventory item this variant consumes. Present exactly when inventory_tracking is tracked. Several variants may share one inventory item.
      * @return ?string
@@ -117,7 +117,7 @@ final class ProductVariant extends Model {
      */
     public function getIsInheritingProductImages(): bool { return $this->get('is_inheriting_product_images'); }
     public function hasIsInheritingProductImages(): bool { return $this->has('is_inheriting_product_images'); }
-    /** License key terms. Null when the variant has no license key setting. Replaced as a whole: send every field you want to keep. Only product_type digital supports this setting. It adds no delivery requirement and is independent of the delivery profile. Send null to remove every value you set in this section. Omission preserves it on update. anyOf[1] (Value): {@see LicenseKeyConfiguration}. License key terms. Null limits mean unlimited activations or no expiry. A null generated key prefix means no prefix. anyOf[2] (Value): null.
+    /** License key terms. Null when the variant has no license key setting. Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and service products. Payment triggers issuance for one-time orders, independent of delivery. Subscription plans accept generated keys. A pool variant can also track an inventory item. Both sources must have stock for checkout. Send null to clear the setting. Omission preserves it on update. anyOf[1] (Value): {@see LicenseKeyConfiguration}. License key terms. Null limits mean unlimited activations or no expiry. A null generated key prefix means no prefix. anyOf[2] (Value): null.
      * @return mixed
      */
     public function getLicenseKeyConfiguration(): mixed { return $this->get('license_key_configuration'); }

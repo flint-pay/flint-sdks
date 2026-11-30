@@ -19,6 +19,7 @@ Request input.
 | `merchant_support` | Optional | [CheckoutMerchantSupportInput](../models/CheckoutMerchantSupportInput.md#checkoutmerchantsupportinput) | Merchant support contact information. The merchant's support contact. Each field is omitted when the merchant has not set it. |
 | `resolution_context` | Required | string | Private context for starting checkout from this shop. |
 | `resolution_context_expires_at` | Required | string | Resolution context expiry. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `sale_prices_refresh_at` | Optional | string | When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `shop` | Required | [PublicShopInput](../models/PublicShopInput.md#publicshopinput) | Shop details. Buyer-facing shop. |
 | `show_flint_mark` | Required | boolean | Whether the hosted shop shows the Flint mark. |
 

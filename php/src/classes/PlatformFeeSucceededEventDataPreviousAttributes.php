@@ -97,7 +97,7 @@ final class PlatformFeeSucceededEventDataPreviousAttributes extends Model {
      */
     public function getRefundedMoney(): MoneyValuePreviousAttributes|null { return $this->get('refunded_money'); }
     public function hasRefundedMoney(): bool { return $this->has('refunded_money'); }
-    /** The fee the request asked for. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+    /** The amount sent in platform_fee or, for a fee priced by a rule, the latest positive amount the rule calculated before applying the merchant's cap and Flint's fees. The rule can recalculate this amount at confirmation and capture. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getRequestedAmountMoney(): MoneyValuePreviousAttributes|null { return $this->get('requested_amount_money'); }

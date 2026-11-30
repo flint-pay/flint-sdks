@@ -7,11 +7,12 @@ namespace Flint;
  * @property-read string|null $dispute_status
  * @property-read string|null $reason
  * @property-read string|null $refund_id
+ * @property-read string|null $return_resolution_id
  * @property-read string|null $subscription_id
  * @property-read string|null $type
  * Presence-aware response; omitted optional fields return null. */
 final class LicenseKeyRestrictionPreviousAttributes extends Model {
-    /** @param array{'created_at'?: mixed, 'dispute_id'?: mixed, 'dispute_status'?: mixed, 'reason'?: mixed, 'refund_id'?: mixed, 'subscription_id'?: mixed, 'type'?: mixed, ...}|object $values */
+    /** @param array{'created_at'?: mixed, 'dispute_id'?: mixed, 'dispute_status'?: mixed, 'reason'?: mixed, 'refund_id'?: mixed, 'return_resolution_id'?: mixed, 'subscription_id'?: mixed, 'type'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('LicenseKeyRestrictionPreviousAttributes')); }
     /** When the restriction took effect. anyOf[1] (Value): string. When the restriction took effect. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
@@ -38,12 +39,17 @@ final class LicenseKeyRestrictionPreviousAttributes extends Model {
      */
     public function getRefundId(): string|null { return $this->get('refund_id'); }
     public function hasRefundId(): bool { return $this->has('refund_id'); }
+    /** The exchange or replacement resolution that restricted the key. anyOf[1] (Value): string. The exchange or replacement resolution that restricted the key. anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getReturnResolutionId(): string|null { return $this->get('return_resolution_id'); }
+    public function hasReturnResolutionId(): bool { return $this->has('return_resolution_id'); }
     /** The subscription that restricted the key. anyOf[1] (Value): string. The subscription that restricted the key. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getSubscriptionId(): string|null { return $this->get('subscription_id'); }
     public function hasSubscriptionId(): bool { return $this->has('subscription_id'); }
-    /** What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription", "payment_reversal". anyOf[1] (Value): string. What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription", "payment_reversal". anyOf[2] (Value): null.
+    /** What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription", "payment_reversal", "return". anyOf[1] (Value): string. What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription", "payment_reversal", "return". anyOf[2] (Value): null.
      * @return string|null
      */
     public function getType(): string|null { return $this->get('type'); }

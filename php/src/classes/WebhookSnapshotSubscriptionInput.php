@@ -86,7 +86,7 @@ final class WebhookSnapshotSubscriptionInput extends Model {
      */
     public function getBillingAnchorDay(): int { return $this->get('billing_anchor_day'); }
     public function hasBillingAnchorDay(): bool { return $this->has('billing_anchor_day'); }
-    /** Configuration issue or automatic retry delaying billing, with the first detection time. Flint retries automatically without starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Included only in merchant responses. Why subscription billing is delayed, with the time Flint first detected it. A billing hold does not mean the card was declined.
+    /** Why billing is delayed, with the first detection time. Flint retries automatically without starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason. Why subscription billing is delayed, with the time Flint first detected it. A billing hold does not mean the card was declined.
      * @return SubscriptionBillingHoldInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When billing_hold is omitted; use hasBillingHold() or valueOrDefault().
      */
@@ -320,7 +320,7 @@ final class WebhookSnapshotSubscriptionInput extends Model {
      */
     public function getNextRetryAt(): string|\DateTimeInterface|null { return $this->get('next_retry_at'); }
     public function hasNextRetryAt(): bool { return $this->has('next_retry_at'); }
-    /** ID of the paid renewal order whose shipment has not been dispatched. It keeps its committed delivery destination after preference changes and cancellation. Absent when no such renewal order exists. Only renewal orders count; the signup order is not included. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+    /** ID of the latest paid subscription order whose shipment has not been dispatched, including a signup order created by subscription billing. The order keeps its committed delivery destination after preference changes and cancellation. Absent when no such order exists. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      * @return string
      * @throws SdkError When open_renewal_order_id is omitted; use hasOpenRenewalOrderId() or valueOrDefault().
      */

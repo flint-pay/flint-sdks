@@ -7,9 +7,10 @@ namespace Flint;
  * @property-read string|null $order_id
  * @property-read string|null $order_line_item_id
  * @property-read int|null $quantity
+ * @property-read int|null $refunded_quantity
  * Presence-aware response; omitted optional fields return null. */
 final class FulfillmentLineItemPreviousAttributes extends Model {
-    /** @param array{'bundle_component_id'?: mixed, 'modifiers'?: mixed, 'order_id'?: mixed, 'order_line_item_id'?: mixed, 'quantity'?: mixed, ...}|object $values */
+    /** @param array{'bundle_component_id'?: mixed, 'modifiers'?: mixed, 'order_id'?: mixed, 'order_line_item_id'?: mixed, 'quantity'?: mixed, 'refunded_quantity'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('FulfillmentLineItemPreviousAttributes')); }
     /** Bundle component this row counts, in component units. `null` when the line isn't a bundle component. Look it up in the order line's bundle_components. anyOf[1] (Value): string. Bundle component this row counts, in component units. `null` when the line isn't a bundle component. Look it up in the order line's bundle_components. anyOf[2] (Value): null.
      * @return string|null
@@ -36,4 +37,9 @@ final class FulfillmentLineItemPreviousAttributes extends Model {
      */
     public function getQuantity(): int|null { return $this->get('quantity'); }
     public function hasQuantity(): bool { return $this->has('quantity'); }
+    /** Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. anyOf[1] (Value): integer. Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. Format: int64. minimum: 0. anyOf[2] (Value): null.
+     * @return int|null
+     */
+    public function getRefundedQuantity(): int|null { return $this->get('refunded_quantity'); }
+    public function hasRefundedQuantity(): bool { return $this->has('refunded_quantity'); }
 }

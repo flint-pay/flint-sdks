@@ -8,11 +8,12 @@ namespace Flint;
  * @property-read string|\DateTimeInterface $occurred_at
  * @property-read string $refund_id
  * @property-read string $resource_timeline_entry_id
+ * @property-read string $return_resolution_id
  * @property-read string $subscription_id
  * @property-read string $type
  * Presence-aware input; omitted fields throw when accessed. */
 final class ResourceTimelineLicenseKeyRestrictionChangeEntryInput extends Model {
-    /** @param array{'action': string, 'dispute_id'?: string, 'entry_type': string, 'occurred_at': string|\DateTimeInterface, 'refund_id'?: string, 'resource_timeline_entry_id': string, 'subscription_id'?: string, 'type': string}|object $values */
+    /** @param array{'action': string, 'dispute_id'?: string, 'entry_type': string, 'occurred_at': string|\DateTimeInterface, 'refund_id'?: string, 'resource_timeline_entry_id': string, 'return_resolution_id'?: string, 'subscription_id'?: string, 'type': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ResourceTimelineLicenseKeyRestrictionChangeEntryInput')); }
     /** How this restriction changed. Value enum: "added", "lifted".
      * @return string
@@ -50,13 +51,19 @@ final class ResourceTimelineLicenseKeyRestrictionChangeEntryInput extends Model 
      */
     public function getResourceTimelineEntryId(): string { return $this->get('resource_timeline_entry_id'); }
     public function hasResourceTimelineEntryId(): bool { return $this->has('resource_timeline_entry_id'); }
+    /** The exchange or replacement resolution that restricted the key. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     * @return string
+     * @throws SdkError When return_resolution_id is omitted; use hasReturnResolutionId() or valueOrDefault().
+     */
+    public function getReturnResolutionId(): string { return $this->get('return_resolution_id'); }
+    public function hasReturnResolutionId(): bool { return $this->has('return_resolution_id'); }
     /** The subscription that caused this restriction, when applicable. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
      * @return string
      * @throws SdkError When subscription_id is omitted; use hasSubscriptionId() or valueOrDefault().
      */
     public function getSubscriptionId(): string { return $this->get('subscription_id'); }
     public function hasSubscriptionId(): bool { return $this->has('subscription_id'); }
-    /** What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription", "payment_reversal".
+    /** What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription", "payment_reversal", "return".
      * @return string
      * @throws SdkError When type is omitted; use hasType() or valueOrDefault().
      */

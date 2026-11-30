@@ -54,7 +54,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `invoice_schedule_entry_id` | Optional | string or null | The schedule entry this attempt collects. Absent when the attempt collects the invoice balance. `invoice_schedule_entry_id`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributesinvoice_schedule_entry_id). |
 | `last_payment_error` | Optional | [PaymentErrorSummaryPreviousAttributesInput](../models/PaymentErrorSummaryPreviousAttributesInput.md#paymenterrorsummarypreviousattributesinput) or null | Why the payment failed. Present only when status is failed. |
 | `payment_intent_id` | Optional | string or null | The payment intent behind this attempt. Absent until payment starts, such as a hosted attempt the buyer hasn't paid yet. `payment_intent_id`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributespayment_intent_id). |
-| `rail` | Optional | string or null | How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Values: `"card"`, `"ach_debit"`. `rail`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributesrail). |
+| `rail` | Optional | string or null | How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Values: `"card"`, `"ach_debit"`, `"gift_card"`. `rail`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributesrail). |
 | `settled_at` | Optional | string or null | When this attempt first settled successfully. Duplicate payment notifications preserve this timestamp. `settled_at`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributessettled_at). |
 | `started_at` | Optional | string or null | When the attempt was created. `started_at`: [declared alternatives](../models/InvoiceDeliveryAttemptFailedInstalledMerchantsEventInput.md#invoicedeliveryattemptfailedinstalledmerchantseventinputdataprevious_attributescreated_at). |
 | `status` | Optional | string or null | Current payment attempt status. succeeded means this attempt completed successfully, even if the invoice still has an outstanding balance. invoice_payment_attempt.succeeded reports that completion. Values: `"open"`, `"succeeded"`, `"failed"`, `"canceled"`, `"expired"`, `"processing"`. `status`: [declared alternatives](../models/InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.md#invoicepaymentattemptcanceledinstalledmerchantseventinputdataprevious_attributesstatus). |
@@ -183,7 +183,7 @@ anyOf variant 2.
 
 anyOf variant 1: How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit..
 
-- Value shape: string. How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Values: `"card"`, `"ach_debit"`.
+- Value shape: string. How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Values: `"card"`, `"ach_debit"`, `"gift_card"`.
 
 ### InvoicePaymentAttemptCanceledInstalledMerchantsEventInput.data.previous_attributes.rail variant 2
 

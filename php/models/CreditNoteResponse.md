@@ -28,7 +28,7 @@ Resource, collection, or operation result returned by this request. A correction
 | `invoice` | Optional | [ExpandedInvoiceSummary](../models/ExpandedInvoiceSummary.md#expandedinvoicesummary) | Summary of the source invoice. Returned only with expand=invoice. An invoice's summary fields, including status, due date, and paid, outstanding, and refunded amounts, returned when the invoice is expanded. `invoice`: [field definitions](../models/CreditNoteResponse.md#creditnoteresponsedatainvoice). |
 | `invoice_id` | Required | string | The invoice this credit note corrects. Example: `"inv_01KEZF7C00A5GEBMWHEAJFSAR4"`. |
 | `issued_at` | Optional | string | When the credit note was issued. Absent on a draft. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `latest_refund_status` | Optional | string | Status of the most recent refund linked to this credit note. Absent when no refund has been requested. Values: `"pending"`, `"succeeded"`, `"partially_succeeded"`, `"failed"`. |
+| `latest_refund_status` | Optional | string | Status of the latest refund requested through this credit note. Absent when the note has no requested refund. Values: `"pending"`, `"succeeded"`, `"partially_succeeded"`, `"failed"`. |
 | `line_items` | Required | Array of [CreditNoteLineItem](../models/CreditNoteLineItem.md#creditnotelineitem) | Itemized corrections against frozen invoice lines. Amount and quantity corrections share each source line's remaining value, discount, and tax across issued credit notes that have not been voided. Drafts reserve no credit. `line_items[]`: [field definitions](../models/CreditNoteResponse.md#creditnoteresponsedataline_items). |
 | `memo` | Required | string or null | Free text shown on the credit note, up to 4096 characters. `null` when unset. |
 | `merchant_id` | Required | string | The merchant that owns the credit note. Example: `"mer_01KEZF7C00KPYH1DDFPCCX3B6E"`. |
@@ -38,6 +38,7 @@ Resource, collection, or operation result returned by this request. A correction
 | `seller_tax_identity` | Required | [TaxIdentity](../models/TaxIdentity.md#taxidentity) or null | Identity frozen on the source invoice at issue. Later profile edits do not change this document. `null` when no seller tax identity was captured. `seller_tax_identity`: [declared alternatives](../models/CreditNoteResponse.md#creditnoteresponsedataseller_tax_identity). |
 | `status` | Required | string | draft while the credit note is editable, issued once it is numbered and frozen, voided once withdrawn. Values: `"draft"`, `"issued"`, `"voided"`. |
 | `supported_actions` | Required | Array of string | Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of the caller's permissions; each action still requires its route's scope. Always [] when no action is available. Items values: `"issue"`, `"void"`. |
+| `tax_breakdowns` | Required | Array of (object and Alternative shapes (see declared variants)) | Tax credited on the corrected lines, apportioned from the invoice's frozen tax breakdowns. Empty when no frozen tax rows match the corrections. `tax_breakdowns[]`: [declared alternatives](../models/CreditNoteResponse.md#creditnoteresponsedatatax_breakdowns). |
 | `tax_currency_conversions` | Required | Array of [TaxCurrencyConversion](../models/TaxCurrencyConversion.md#taxcurrencyconversion) | The credit note's VAT stated in the currency of the country that charges it, frozen at issue. Each entry reuses the invoice's currency, exchange_rate, rate_date, and rate_source from snapshot.tax_currency_conversions, with this note's credited VAT and taxable amount converted the same way. Always [] on drafts and when the invoice froze no conversion. The credit note PDF prints the same figures. `tax_currency_conversions[]`: [field definitions](../models/CreditNoteResponse.md#creditnoteresponsedatatax_currency_conversions). |
 | `total_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The face value of the credit note, the sum of its lines. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `updated_at` | Required | string | When the credit note last changed. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
@@ -183,6 +184,42 @@ Declared alternatives: [CreditNoteResponse.data.buyer_tax_identity variant 1.reg
 ### CreditNoteResponse.data.seller_tax_identity variant 1.tax_ids[]
 
 Field definitions: [CreditNoteResponse.data.buyer_tax_identity variant 1.tax_ids[]](../models/CreditNoteResponse.md#creditnoteresponsedatabuyer_tax_identity-variant-1tax_ids).
+
+### CreditNoteResponse.data.tax_breakdowns[]
+
+The credited share of a frozen invoice tax row on a credit note line.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `calculation_type` | Required | string | How the invoice calculated this tax, using a percentage rate or a fixed amount. Values: `"percentage"`, `"flat_amount"`. |
+| `credit_note_line_item_id` | Required | string | The corrected line in this credit note's line_items. Example: `"cnli_01KEZF7C006N101PGMWKNHFD1J"`. |
+| `flat_money` | Conditional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The flat rate on the source invoice. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `invoice_tax_breakdown_id` | Required | string | The source tax_breakdown_id in the invoice snapshot. Example: `"txb_01KEZF7C00SHMN8QWCA8PT1HSB"`. |
+| `jurisdiction` | Required | [TaxJurisdiction](../models/TaxJurisdiction.md#taxjurisdiction) | The taxing authority that collected the tax on the invoice. A taxing jurisdiction with its level, such as state or city, name, state, and country. |
+| `percent` | Conditional | number | The original tax rate in percentage points, with up to four decimal places. Present on percentage rows. minimum: `0`. maximum: `100`. multipleOf: `0.0001`. |
+| `price_mode` | Required | string | Whether the invoice price already included the tax. Values: `"additive"`, `"inclusive"`. |
+| `tax_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The tax amount credited by this row in the invoice currency. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `tax_type` | Required | string | The kind of tax credited by this row. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`. |
+| `taxability_reason` | Required | string | Why the source invoice charged tax at this rate or charged no tax. Values: `"standard_rated"`, `"not_taxable"`, `"customer_exempt"`, `"tax_disabled"`, `"location_required"`, `"calculation_incomplete"`, `"reverse_charge"`. |
+| `taxable_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The taxable amount credited by this row in the invoice currency. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+
+### CreditNoteResponse.data.tax_breakdowns[] variant 1: `calculation_type` = `"percentage"`
+
+oneOf with calculation_type: "percentage": The credited share of a frozen invoice tax row on a credit note line..
+
+- Condition: not (present(`flat_money`)).
+- Required: `percent`.
+- Optional: `flat_money`.
+- Constraints for `calculation_type`: Values: `"percentage"`.
+
+### CreditNoteResponse.data.tax_breakdowns[] variant 2: `calculation_type` = `"flat_amount"`
+
+oneOf with calculation_type: "flat_amount": The credited share of a frozen invoice tax row on a credit note line..
+
+- Condition: not (present(`percent`)).
+- Required: `flat_money`.
+- Optional: `percent`.
+- Constraints for `calculation_type`: Values: `"flat_amount"`.
 
 ### CreditNoteResponse.data.tax_currency_conversions[]
 

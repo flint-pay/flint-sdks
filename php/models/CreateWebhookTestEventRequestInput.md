@@ -8,7 +8,7 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `event_type` | Required | string | Current event type to send. merchant delivers merchant events; partner_app delivers partner lifecycle events; installed_merchants delivers merchant events permitted by the install read scopes. The event catalog lists event_sources for each type. Values: [308 declared values](#createwebhooktesteventrequestinput-event_type-values). |
+| `event_type` | Required | string | Current event type to send. merchant delivers merchant events; partner_app delivers partner lifecycle events; installed_merchants delivers merchant events permitted by the install read scopes. The event catalog lists event_sources for each type. Values: [315 declared values](#createwebhooktesteventrequestinput-event_type-values). |
 
 #### CreateWebhookTestEventRequestInput event_type values
 
@@ -31,6 +31,7 @@ Request input.
 - `"checkout_session.paid"`
 - `"checkout_session.partially_paid"`
 - `"checkout_session.updated"`
+- `"credit_note.balance_updated"`
 - `"credit_note.created"`
 - `"credit_note.issued"`
 - `"credit_note.updated"`
@@ -89,6 +90,10 @@ Request input.
 - `"fulfillment_event.created"`
 - `"gift_card.created"`
 - `"gift_card.updated"`
+- `"gift_card_import_allowance.canceled"`
+- `"gift_card_import_allowance.created"`
+- `"gift_card_import_allowance.expired"`
+- `"gift_card_import_allowance.used_up"`
 - `"gift_card_load.created"`
 - `"gift_card_load.updated"`
 - `"gift_card_notification.created"`
@@ -96,6 +101,8 @@ Request input.
 - `"gift_card_redemption.created"`
 - `"gift_card_redemption.updated"`
 - `"gift_card_transaction.created"`
+- `"import.canceled"`
+- `"import.completed"`
 - `"inventory_count.applied"`
 - `"inventory_count.updated"`
 - `"inventory_level.shortage_detected"`

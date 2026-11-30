@@ -9,7 +9,7 @@ namespace Flint;
 final class SavePaymentMethodResponseInput extends Model {
     /** @param array{'data': PaymentMethodWithSetupInput|array<array-key, mixed>|\stdClass, 'meta'?: ResponseMetaInput|array<array-key, mixed>|\stdClass, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('SavePaymentMethodResponseInput')); }
-    /** Resource, collection, or operation result returned by this request. The saved payment method, with `client_setup` when the buyer must still complete processor setup before the payment method can be used. A customer's saved payment details.
+    /** Resource, collection, or operation result returned by this request. The payment method setup result, with `client_setup` for Stripe.js collection or issuer authentication. A declined setup has status `failed` and returns `last_payment_error`. A customer's saved payment details.
      * @return PaymentMethodWithSetupInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When data is omitted; use hasData() or valueOrDefault().
      */

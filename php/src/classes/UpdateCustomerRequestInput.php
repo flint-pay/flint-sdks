@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read string|\DateTimeInterface|null $customer_since_at
  * @property-read string|null $default_invoice_payment_term_id
  * @property-read string|null $default_payment_method_id
  * @property-read string|null $email
@@ -9,6 +10,7 @@ namespace Flint;
  * @property-read string|null $external_reference_id
  * @property-read string|null $internal_note
  * @property-read bool $is_merchant_verified
+ * @property-read MarketingConsentRequestInput|array<array-key, mixed>|\stdClass $marketing_consent
  * @property-read array<array-key, string|null>|\stdClass|null $metadata
  * @property-read string|null $name
  * @property-read string|null $phone
@@ -18,8 +20,14 @@ namespace Flint;
  * @property-read array{'legal_name'?: string|null, 'registered_address'?: array{'city': string, 'country': string, 'line1': string, 'line2'?: string|null, 'postal_code'?: string|null, 'state'?: string|null}|object|null, 'tax_ids'?: list<DocumentTaxIDRequestInput|array<array-key, mixed>|\stdClass>}|object|null $tax_identity
  * Presence-aware input; omitted fields throw when accessed. */
 final class UpdateCustomerRequestInput extends Model {
-    /** @param array{'default_invoice_payment_term_id'?: string|null, 'default_payment_method_id'?: string|null, 'email'?: string|null, 'expected_version'?: int, 'external_reference_id'?: string|null, 'internal_note'?: string|null, 'is_merchant_verified'?: bool, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'name'?: string|null, 'phone'?: string|null, 'price_list_id'?: string|null, 'segment'?: string|null, 'tax_exempt'?: bool, 'tax_identity'?: array{'legal_name'?: string|null, 'registered_address'?: array{'city': string, 'country': string, 'line1': string, 'line2'?: string|null, 'postal_code'?: string|null, 'state'?: string|null}|object|null, 'tax_ids'?: list<DocumentTaxIDRequestInput|array<array-key, mixed>|\stdClass>}|object|null}|object $values */
+    /** @param array{'customer_since_at'?: string|\DateTimeInterface|null, 'default_invoice_payment_term_id'?: string|null, 'default_payment_method_id'?: string|null, 'email'?: string|null, 'expected_version'?: int, 'external_reference_id'?: string|null, 'internal_note'?: string|null, 'is_merchant_verified'?: bool, 'marketing_consent'?: MarketingConsentRequestInput|array<array-key, mixed>|\stdClass, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'name'?: string|null, 'phone'?: string|null, 'price_list_id'?: string|null, 'segment'?: string|null, 'tax_exempt'?: bool, 'tax_identity'?: array{'legal_name'?: string|null, 'registered_address'?: array{'city': string, 'country': string, 'line1': string, 'line2'?: string|null, 'postal_code'?: string|null, 'state'?: string|null}|object|null, 'tax_ids'?: list<DocumentTaxIDRequestInput|array<array-key, mixed>|\stdClass>}|object|null}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('UpdateCustomerRequestInput')); }
+    /** When this person became your customer. Send an RFC 3339 timestamp at or before the current time. Flint stores the instant in UTC at second precision. Omit to leave it unchanged. Send null to clear it. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * @return string|\DateTimeInterface|null
+     * @throws SdkError When customer_since_at is omitted; use hasCustomerSinceAt() or valueOrDefault().
+     */
+    public function getCustomerSinceAt(): string|\DateTimeInterface|null { return $this->get('customer_since_at'); }
+    public function hasCustomerSinceAt(): bool { return $this->has('customer_since_at'); }
     /** Default payment term for this customer's invoices. Send null to clear it. minLength: 1. Example: "ipt_01KEZF7C0064N1V301BBMQ37R4".
      * @return string|null
      * @throws SdkError When default_invoice_payment_term_id is omitted; use hasDefaultInvoicePaymentTermId() or valueOrDefault().
@@ -62,6 +70,12 @@ final class UpdateCustomerRequestInput extends Model {
      */
     public function getIsMerchantVerified(): bool { return $this->get('is_merchant_verified'); }
     public function hasIsMerchantVerified(): bool { return $this->has('is_merchant_verified'); }
+    /** Replaced as a whole: send every field you want to keep. A grant uses the customer’s email after this update. A withdrawal keeps the original grant evidence. Omit to leave unchanged. Records or withdraws consent for marketing email.
+     * @return MarketingConsentRequestInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When marketing_consent is omitted; use hasMarketingConsent() or valueOrDefault().
+     */
+    public function getMarketingConsent(): mixed { return $this->get('marketing_consent'); }
+    public function hasMarketingConsent(): bool { return $this->has('marketing_consent'); }
     /** Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge by key, set a key to null to remove it, or set metadata to null to clear all caller-owned metadata. An empty object makes no change. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. This operation also limits the metadata object you send, before merging: at most 50 keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8 bytes of keys plus values. anyOf[1] (Value): {@see MetadataPatchRequestInput}. Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty object makes no change; send null for the whole field to clear all caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so the number of operations is not itself the stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty object makes no change; send null for the whole field to clear all caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so the number of operations is not itself the stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null. minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
      * @return array<array-key, string|null>|\stdClass|null
      * @throws SdkError When metadata is omitted; use hasMetadata() or valueOrDefault().

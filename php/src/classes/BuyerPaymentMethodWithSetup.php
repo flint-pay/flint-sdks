@@ -16,9 +16,11 @@ namespace Flint;
  * @property-read string $updated_at
  * @property-read string $usage
  * @property-read ?StripeClientSetup $client_setup
+ * @property-read ?BuyerPaymentErrorSummary $last_payment_error
+ * @property-read ?string $setup_consent_text
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerPaymentMethodWithSetup extends Model {
-    /** @param array{'card'?: mixed, 'consent': mixed, 'created_at': string, 'customer_id': string, 'is_default': bool, 'is_removing': bool, 'merchant_id': string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string, 'usage': string, 'client_setup'?: mixed, ...}|object $values */
+    /** @param array{'card'?: mixed, 'consent': mixed, 'created_at': string, 'customer_id': string, 'is_default': bool, 'is_removing': bool, 'merchant_id': string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string, 'usage': string, 'client_setup'?: mixed, 'last_payment_error'?: mixed, 'setup_consent_text'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerPaymentMethodWithSetup')); }
     /** Brand, expiry and last four digits. Present when `type` is `card`. Card details on a payment method: brand, expiration month and year, last four digits, and the wallet when one was used.
      * @return ?CardDetails
@@ -85,9 +87,19 @@ final class BuyerPaymentMethodWithSetup extends Model {
      */
     public function getUsage(): string { return $this->get('usage'); }
     public function hasUsage(): bool { return $this->has('usage'); }
-    /** Present when the buyer must complete processor setup before using this payment method. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret.
+    /** Stripe.js collection configuration or an issuer authentication action. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret.
      * @return ?StripeClientSetup
      */
     public function getClientSetup(): ?StripeClientSetup { return $this->get('client_setup'); }
     public function hasClientSetup(): bool { return $this->has('client_setup'); }
+    /** The reason a card confirmation failed. Present when the card was declined. Why a payment attempt failed: a normalized `code`, a message, when it failed, and recovery guidance.
+     * @return ?BuyerPaymentErrorSummary
+     */
+    public function getLastPaymentError(): ?BuyerPaymentErrorSummary { return $this->get('last_payment_error'); }
+    public function hasLastPaymentError(): bool { return $this->has('last_payment_error'); }
+    /** Wording to show the buyer before they submit this card setup. Present when Flint supplies the wording. After the card becomes active, consent records the wording and when the buyer submitted it.
+     * @return ?string
+     */
+    public function getSetupConsentText(): ?string { return $this->get('setup_consent_text'); }
+    public function hasSetupConsentText(): bool { return $this->has('setup_consent_text'); }
 }

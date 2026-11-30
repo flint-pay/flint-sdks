@@ -13,7 +13,7 @@
 | `custom_field_type` | Optional | (string or null) | The kind of field answered, which determines the type of `value`. Values: `"checkbox"`. `custom_field_type`: [declared alternatives](../models/CustomFieldAnswerCheckboxPreviousAttributes.md#customfieldanswercheckboxpreviousattributescustom_field_type). |
 | `key` | Optional | string or null | The field's `key` when checkout started. `key`: [declared alternatives](../models/CustomFieldAnswerCheckboxPreviousAttributes.md#customfieldanswercheckboxpreviousattributeskey). |
 | `label` | Optional | string or null | The question the buyer saw: the field's `label` when checkout started. `label`: [declared alternatives](../models/CustomFieldAnswerCheckboxPreviousAttributes.md#customfieldanswercheckboxpreviousattributeslabel). |
-| `payment_link_custom_field_id` | Optional | string or null | ID of the payment link custom field the buyer answered. The link may have changed or removed the field since. `payment_link_custom_field_id`: [declared alternatives](../models/CustomFieldAnswerCheckboxPreviousAttributes.md#customfieldanswercheckboxpreviousattributespayment_link_custom_field_id). |
+| `payment_link_custom_field_id` | Optional | string or null | Present for payment link answers. Identifies the payment link field the buyer answered, even if the link has since changed. `payment_link_custom_field_id`: [declared alternatives](../models/CustomFieldAnswerCheckboxPreviousAttributes.md#customfieldanswercheckboxpreviousattributespayment_link_custom_field_id). |
 | `value` | Optional | ((string or boolean) or null) and (boolean or null) | The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for `checkbox`. `true` when the buyer checked the box, `false` when they left an optional box unchecked. The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for `checkbox`. `true` when the buyer checked the box, `false` when they left an optional box unchecked. `value`: [declared alternatives](../models/CustomFieldAnswerCheckboxPreviousAttributes.md#customfieldanswercheckboxpreviousattributesvalue). |
 
 ### CustomFieldAnswerCheckboxPreviousAttributes.custom_field_type
@@ -62,15 +62,15 @@ anyOf variant 2.
 
 ### CustomFieldAnswerCheckboxPreviousAttributes.payment_link_custom_field_id variant 1
 
-anyOf variant 1: ID of the payment link custom field the buyer answered. The link may have changed or removed the field since..
+anyOf variant 1: Present for payment link answers. Identifies the payment link field the buyer answered, even if the link has since changed..
 
-- Value shape: string. ID of the payment link custom field the buyer answered. The link may have changed or removed the field since. ID of the payment link custom field the buyer answered. The link may have changed or removed the field since. pattern: `^plcf_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"plcf_01KEZF7C00JBQMP98WBXZA3RHS"`. 
+- Value shape: string. Present for payment link answers. Identifies the payment link field the buyer answered, even if the link has since changed. Present for payment link answers. Identifies the payment link field the buyer answered, even if the link has since changed. pattern: `^plcf_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"plcf_01KEZF7C00JBQMP98WBXZA3RHS"`. 
 
 ### CustomFieldAnswerCheckboxPreviousAttributes.payment_link_custom_field_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. ID of the payment link custom field the buyer answered. The link may have changed or removed the field since. 
+- Value shape: null. Present for payment link answers. Identifies the payment link field the buyer answered, even if the link has since changed. 
 
 ### CustomFieldAnswerCheckboxPreviousAttributes.value
 

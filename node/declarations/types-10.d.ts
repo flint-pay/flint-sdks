@@ -1,58 +1,506 @@
+import type { DeliveryRevocationTarget } from './types-24.js';
 import type {
-    CreateEmailChangeRequest,
+    DeliverySelectionInstructionsRequest,
+    DeliverySelectionInstructionsRequestInput,
+    DeliverySelectionRecipientRequest,
+    DeliverySelectionRecipientRequestInput,
+    DeliveryZoneConfigurationRequest,
+    DeliveryZoneConfigurationRequestInput
+} from './types-25.js';
+import type { AddressRequest, AddressRequestInput, APIKey } from './types-0.js';
+import type { MetadataMap, MetadataRequestInput } from './types-45.js';
+import type { Sandbox } from './types-69.js';
+import type {
     CreateDeliveryFulfillmentDetails,
-    CreateDigitalFulfillmentDetails,
     CreateDeliveryFulfillmentDetailsInput,
-    CreateDigitalFulfillmentDetailsInput
+    CreateCustomerImportEntriesRequest,
+    CreateCustomerImportEntriesRequestInput
 } from './types-9.js';
-import type { CreatePickupFulfillmentDetails, CreatePickupFulfillmentDetailsInput } from './types-12.js';
+import type {
+    CreatePickupFulfillmentDetails,
+    CreatePickupFulfillmentDetailsInput,
+    CreateProductImportEntriesRequest,
+    CreateProductImportEntriesRequestInput
+} from './types-13.js';
 import type { CreateServiceFulfillmentDetails, CreateServiceFulfillmentDetailsInput } from './types-14.js';
 import type {
     FulfillmentLineItemRequest,
     FulfillmentPackagingRequest,
-    FulfillmentRecipientRequest,
     FulfillmentLineItemRequestInput,
-    FulfillmentPackagingRequestInput,
-    FulfillmentRecipientRequestInput,
-    GiftCard
+    FulfillmentPackagingRequestInput
 } from './types-28.js';
-import type { MetadataMap, MetadataRequestInput } from './types-43.js';
+import type { FulfillmentRecipientRequest, FulfillmentRecipientRequestInput, GiftCardFundingSource, GiftCard } from './types-29.js';
 import type {
-    GiftCardFundingSource,
+    GiftCardImportEntryRequest,
+    GiftCardImportEntryRequestInput,
     GiftCardFundingSourceRequestInput,
     GiftCardLoad,
     GiftCardNotificationRecipient,
     GiftCardNotificationRecipientInput,
     GiftCardNotification
-} from './types-29.js';
-import type { MoneyValue, MoneyValueInput } from './types-44.js';
-import type { GiftCardTransaction } from './types-30.js';
-import type { ResponseMeta } from './types-63.js';
-import type {
-    InitialGiftCardFunding,
-    InitialGiftCardFundingInput,
-    InventoryAdjustmentConditionChangeLineRequest,
-    InventoryAdjustmentConditionChangeLineRequestInput,
-    InventoryAdjustmentSetLineRequest,
-    InventoryAdjustmentSetLineRequestInput,
-    InventoryAdjustmentQuantityLineRequest,
-    InventoryAdjustmentQuantityLineRequestInput,
-    InventoryAllocationConfigurationValue,
-    InventoryAllocationPolicyConfigurationRequestInput
-} from './types-31.js';
-import type { CreateModifierRequestInput } from './types-11.js';
-import type { TextModifierConfigRequestInput } from './types-75.js';
-import type {
-    InventorySourceSystemRequest,
-    InventorySourceSystemRequestInput,
-    InventoryRoutingSourceRequest,
-    InventoryRoutingSourceRequestInput,
-    InventoryTransferLineRequest,
-    InventoryTransferLineRequestInput
-} from './types-34.js';
-import type { InventoryBackorderPolicyRequest, InventoryReceiptLineRequest, InventoryReceiptLineRequestInput } from './types-32.js';
-import type { InventoryRoutingDemand, InventoryReservationOwnerRequestInput, InventoryRoutingDemandInput } from './types-33.js';
-import type { LookupLicenseKeyRequest } from './types-40.js';
+} from './types-30.js';
+import type { MoneyValue, MoneyValueInput } from './types-46.js';
+import type { GiftCardTransaction } from './types-31.js';
+import type { ResponseMeta } from './types-65.js';
+import type { InitialGiftCardFunding, InitialGiftCardFundingInput, Import, ImportEntry } from './types-32.js';
+import type { CreateModifierRequestInput } from './types-12.js';
+import type { TextModifierConfigRequestInput } from './types-78.js';
+/** Creates a permanent fence for one exact delivery dependency in this merchant and environment. */
+export type CreateDeliveryRevocationRequest = {
+    /** Optional incident context retained with this revocation. minLength: 1. maxLength: 2048. */
+    "merchant_note"?: string;
+    /**
+     * Why this dependency must no longer be used. Value enum: "unsafe_configuration",
+     * "location_unavailable", "credential_compromise", "legal_requirement", "other".
+     */
+    "reason": "unsafe_configuration"
+        | "location_unavailable"
+        | "credential_compromise"
+        | "legal_requirement"
+        | "other"
+        | (string & {});
+    /**
+     * The parent and exact child identity to fence. Each target_type accepts only its own IDs. The
+     * parent and exact child identity to fence. Targets never resolve an alias to a current
+     * revision.
+     */
+    "target": DeliveryRevocationTarget;
+};
+/** Creates a permanent fence for one exact delivery dependency in this merchant and environment. */
+export type CreateDeliveryRevocationRequestInput = {
+    /** Optional incident context retained with this revocation. minLength: 1. maxLength: 2048. */
+    "merchant_note"?: string;
+    /**
+     * Why this dependency must no longer be used. Value enum: "unsafe_configuration",
+     * "location_unavailable", "credential_compromise", "legal_requirement", "other".
+     */
+    "reason": "unsafe_configuration"
+        | "location_unavailable"
+        | "credential_compromise"
+        | "legal_requirement"
+        | "other";
+    /**
+     * The parent and exact child identity to fence. Each target_type accepts only its own IDs. The
+     * parent and exact child identity to fence. Targets never resolve an alias to a current
+     * revision.
+     */
+    "target": CreateDeliveryRevocationTargetInput;
+};
+/** Fences one immutable revision of the named delivery method. */
+export type CreateDeliveryRevocationTargetDeliveryMethodRevisionInput = {
+    /**
+     * ID of the delivery method that owns the targeted revision. minLength: 1. Example:
+     * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_id": string;
+    /**
+     * ID of the immutable revision to fence. It must belong to delivery_method_id. minLength: 1.
+     * Example: "dmetr_01KEZF7C001ZF9D92DY1G51GV9".
+     */
+    "delivery_method_revision_id": string;
+    /**
+     * Fences one immutable revision of the named delivery method. Value enum:
+     * "delivery_method_revision".
+     */
+    "target_type": ("delivery_method_revision") & ("delivery_method_revision");
+};
+/** Fences one immutable revision of the named delivery rate callback. */
+export type CreateDeliveryRevocationTargetDeliveryRateCallbackRevisionInput = {
+    /**
+     * ID of the delivery rate callback that owns the targeted revision or signing key. minLength:
+     * 1. Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+     */
+    "delivery_rate_callback_id": string;
+    /**
+     * ID of the immutable revision to fence. It must belong to delivery_rate_callback_id.
+     * minLength: 1. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+     */
+    "delivery_rate_callback_revision_id": string;
+    /**
+     * Fences one immutable revision of the named delivery rate callback. Value enum:
+     * "delivery_rate_callback_revision".
+     */
+    "target_type": ("delivery_rate_callback_revision") & ("delivery_rate_callback_revision");
+};
+/** Fences one current or previous HMAC signing key of the named delivery rate callback. */
+export type CreateDeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput = {
+    /**
+     * ID of the delivery rate callback that owns the targeted revision or signing key. minLength:
+     * 1. Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+     */
+    "delivery_rate_callback_id": string;
+    /**
+     * ID of the HMAC signing key to fence. It must be the named callback's current or previous
+     * key; secret material is never returned. minLength: 1. Example:
+     * "cbkey_00112233445566778899aabb".
+     */
+    "delivery_rate_callback_signing_key_id": string;
+    /**
+     * Fences one current or previous HMAC signing key of the named delivery rate callback. Value
+     * enum: "delivery_rate_callback_signing_key".
+     */
+    "target_type": ("delivery_rate_callback_signing_key") & ("delivery_rate_callback_signing_key");
+};
+/**
+ * The parent and exact child identity to fence. Targets never resolve an alias to a current
+ * revision.
+ */
+export type CreateDeliveryRevocationTargetInput = ({
+    /**
+     * ID of the delivery method that owns the targeted revision. minLength: 1. Example:
+     * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_id"?: string;
+    /**
+     * ID of the immutable revision to fence. It must belong to delivery_method_id. minLength: 1.
+     * Example: "dmetr_01KEZF7C001ZF9D92DY1G51GV9".
+     */
+    "delivery_method_revision_id"?: string;
+    /**
+     * ID of the delivery rate callback that owns the targeted revision or signing key. minLength:
+     * 1. Example: "dcb_01KEZF7C00Q4GZ7YPQ60GC4HV1".
+     */
+    "delivery_rate_callback_id"?: string;
+    /**
+     * ID of the immutable revision to fence. It must belong to delivery_rate_callback_id.
+     * minLength: 1. Example: "dcbr_01KEZF7C003QAPFXXMCHC59T5J".
+     */
+    "delivery_rate_callback_revision_id"?: string;
+    /**
+     * ID of the HMAC signing key to fence. It must be the named callback's current or previous
+     * key; secret material is never returned. minLength: 1. Example:
+     * "cbkey_00112233445566778899aabb".
+     */
+    "delivery_rate_callback_signing_key_id"?: string;
+    /**
+     * Exact recorded geography version of location_id to fence. Future and unrecorded versions are
+     * not accepted. Format: int64. minimum: 1.
+     */
+    "location_geography_version"?: number;
+    /**
+     * ID of the Location that recorded the targeted geography version. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * The kind of exact dependency this revocation fences. Value enum: "location_geography",
+     * "delivery_rate_callback_signing_key", "delivery_rate_callback_revision",
+     * "delivery_method_revision".
+     */
+    "target_type": "location_geography"
+        | "delivery_rate_callback_signing_key"
+        | "delivery_rate_callback_revision"
+        | "delivery_method_revision";
+})
+    & ((Exclude<CreateDeliveryRevocationTargetLocationGeographyInput & object, readonly unknown[]>)
+    | (Exclude<CreateDeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput & object, readonly unknown[]>)
+    | (Exclude<CreateDeliveryRevocationTargetDeliveryRateCallbackRevisionInput & object, readonly unknown[]>)
+    | (Exclude<CreateDeliveryRevocationTargetDeliveryMethodRevisionInput & object, readonly unknown[]>));
+/** Fences one geography version recorded by the named Location. */
+export type CreateDeliveryRevocationTargetLocationGeographyInput = {
+    /**
+     * Exact recorded geography version of location_id to fence. Future and unrecorded versions are
+     * not accepted. Format: int64. minimum: 1.
+     */
+    "location_geography_version": number;
+    /**
+     * ID of the Location that recorded the targeted geography version. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id": string;
+    /**
+     * Fences one geography version recorded by the named Location. Value enum:
+     * "location_geography".
+     */
+    "target_type": ("location_geography") & ("location_geography");
+};
+/**
+ * The delivery option to select for one choice group when creating a delivery selection, with
+ * optional delivery instructions.
+ */
+export type CreateDeliverySelectionChoiceRequest = {
+    /**
+     * ID of the choice group in the quote to select for. minLength: 1. Example:
+     * "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
+     */
+    "delivery_choice_group_id": string;
+    /**
+     * ID of an unexpired option in this choice group's options. minLength: 1. Example:
+     * "dopt_01KEZF7C00JM9TDZQZ5KQJ6923".
+     */
+    "delivery_option_id": string;
+    /**
+     * Delivery window choice and buyer instructions for this option. Buyer input for a selected
+     * delivery option: a `delivery_window_id` where the option uses delivery windows, and optional
+     * `instructions`.
+     */
+    "input"?: DeliverySelectionInstructionsRequest;
+};
+/**
+ * The delivery option to select for one choice group when creating a delivery selection, with
+ * optional delivery instructions.
+ */
+export type CreateDeliverySelectionChoiceRequestInput = {
+    /**
+     * ID of the choice group in the quote to select for. minLength: 1. Example:
+     * "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
+     */
+    "delivery_choice_group_id": string;
+    /**
+     * ID of an unexpired option in this choice group's options. minLength: 1. Example:
+     * "dopt_01KEZF7C00JM9TDZQZ5KQJ6923".
+     */
+    "delivery_option_id": string;
+    /**
+     * Delivery window choice and buyer instructions for this option. Buyer input for a selected
+     * delivery option: a `delivery_window_id` where the option uses delivery windows, and optional
+     * `instructions`.
+     */
+    "input"?: DeliverySelectionInstructionsRequestInput;
+};
+/** The request body for: Create delivery selection. */
+export type CreateDeliverySelectionRequest = {
+    /**
+     * One chosen option for every required choice group in the quote. Use group and option IDs
+     * from this quote, not an earlier quote. [] (Value): {@link
+     * CreateDeliverySelectionChoiceRequest}. The delivery option to select for one choice group
+     * when creating a delivery selection, with optional delivery instructions.
+     */
+    "choices": Array<CreateDeliverySelectionChoiceRequest>;
+    /**
+     * ID of the quote whose options to choose. The selection belongs to that quote's checkout
+     * session. minLength: 1. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV".
+     */
+    "delivery_quote_id": string;
+    /**
+     * Destination address for shipment or local delivery. When sent, it must be a complete
+     * address. When omitted, Flint keeps the quote's address, even when partial; missing members
+     * appear in input_requirements and must be supplied before payment. A complete postal address.
+     * State and postal_code are required for US addresses and optional for other countries. Send
+     * null or omit line2, state, and postal_code when the address has none.
+     */
+    "destination_address"?: AddressRequest;
+    /**
+     * Optional assertion on CheckoutSession.delivery.delivery_selection_id. Omit to make no
+     * assertion, send null to assert that no selection exists, or send an ID to assert that it is
+     * current. minLength: 1. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D".
+     */
+    "expected_delivery_selection_id"?: string | null;
+    /**
+     * Requires a merchant credential with delivery-write scope. Merchant-created cart reservations
+     * to adopt atomically into the selection hold at the selected inventory items and locations.
+     * Only matching held units are released; unused units stay held, and any remaining demand uses
+     * available stock. At most 100 unique IDs. Explicit IDs, including an empty array, replace the
+     * session binding for this request. When omitted, both merchant and buyer requests use
+     * eligible session-bound holds; ineligible bound holds are silently skipped. First adopter
+     * wins when sessions share a hold. Ineligible explicit IDs are refused as not found. maxItems:
+     * 100. [] (Value): string. minLength: 1. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "inventory_reservation_ids"?: Array<string>;
+    /**
+     * Recipient details the chosen options ask for. Missing required fields are returned in
+     * input_requirements and must be supplied before payment. Recipient details you supply with a
+     * delivery selection or subscription delivery: optional `name`, `email`, and `phone`.
+     */
+    "recipient"?: DeliverySelectionRecipientRequest;
+};
+/** The request body for: Create delivery selection. */
+export type CreateDeliverySelectionRequestInput = {
+    /**
+     * One chosen option for every required choice group in the quote. Use group and option IDs
+     * from this quote, not an earlier quote. [] (Value): {@link
+     * CreateDeliverySelectionChoiceRequestInput}. The delivery option to select for one choice
+     * group when creating a delivery selection, with optional delivery instructions.
+     */
+    "choices": Array<CreateDeliverySelectionChoiceRequestInput>;
+    /**
+     * ID of the quote whose options to choose. The selection belongs to that quote's checkout
+     * session. minLength: 1. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV".
+     */
+    "delivery_quote_id": string;
+    /**
+     * Destination address for shipment or local delivery. When sent, it must be a complete
+     * address. When omitted, Flint keeps the quote's address, even when partial; missing members
+     * appear in input_requirements and must be supplied before payment. A complete postal address.
+     * State and postal_code are required for US addresses and optional for other countries. Send
+     * null or omit line2, state, and postal_code when the address has none.
+     */
+    "destination_address"?: AddressRequestInput;
+    /**
+     * Optional assertion on CheckoutSession.delivery.delivery_selection_id. Omit to make no
+     * assertion, send null to assert that no selection exists, or send an ID to assert that it is
+     * current. minLength: 1. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D".
+     */
+    "expected_delivery_selection_id"?: string | null;
+    /**
+     * Requires a merchant credential with delivery-write scope. Merchant-created cart reservations
+     * to adopt atomically into the selection hold at the selected inventory items and locations.
+     * Only matching held units are released; unused units stay held, and any remaining demand uses
+     * available stock. At most 100 unique IDs. Explicit IDs, including an empty array, replace the
+     * session binding for this request. When omitted, both merchant and buyer requests use
+     * eligible session-bound holds; ineligible bound holds are silently skipped. First adopter
+     * wins when sessions share a hold. Ineligible explicit IDs are refused as not found. maxItems:
+     * 100. [] (Value): string. minLength: 1. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "inventory_reservation_ids"?: Array<string>;
+    /**
+     * Recipient details the chosen options ask for. Missing required fields are returned in
+     * input_requirements and must be supplied before payment. Recipient details you supply with a
+     * delivery selection or subscription delivery: optional `name`, `email`, and `phone`.
+     */
+    "recipient"?: DeliverySelectionRecipientRequestInput;
+};
+/** The request body for: Create delivery zone. */
+export type CreateDeliveryZoneRequest = {
+    /**
+     * The settings that define this resource. Changing them publishes a new revision. A reusable
+     * geographic predicate containing only country, state, postal_code, and radius conditions.
+     */
+    "configuration": DeliveryZoneConfigurationRequest;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
+     * value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+};
+/** The request body for: Create delivery zone. */
+export type CreateDeliveryZoneRequestInput = {
+    /**
+     * The settings that define this resource. Changing them publishes a new revision. A reusable
+     * geographic predicate containing only country, state, postal_code, and radius conditions.
+     */
+    "configuration": DeliveryZoneConfigurationRequestInput;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
+     * value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+};
+/** The request body for: Create demo session. */
+export type CreateDemoSessionRequestInput = {
+    /**
+     * Omit to use quickstart. An explicit empty or unsupported template is invalid. Default:
+     * "quickstart". Value enum: "quickstart".
+     */
+    "template"?: "quickstart";
+};
+/**
+ * The created sandbox is the primary resource, with the API key and one-time secret_key when
+ * issue_test_key is true.
+ */
+export type CreateDeveloperSandboxResult = {
+    /**
+     * The newly issued test API key. Present exactly when issue_test_key is true. A credential
+     * used to authenticate API requests.
+     */
+    "api_key"?: APIKey;
+    /** The sandbox Flint created. An isolated environment for testing an integration. */
+    "sandbox": Sandbox;
+    /** The one-time secret for api_key. Present exactly when issue_test_key is true. */
+    "secret_key"?: string;
+};
+/** The request body for: Create device. */
+export type CreateDeviceRequest = {
+    /**
+     * Stable hardware identity. Must have no leading or trailing whitespace and is compared
+     * exactly, including case and accents. Only one active device in this merchant and environment
+     * can hold it. minLength: 1. maxLength: 255.
+     */
+    "hardware_fingerprint"?: string;
+    /**
+     * An active Location to assign the device to. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Name for the device, such as Front register. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1.
+     */
+    "name": string;
+};
+/** The request body for: Create device. */
+export type CreateDeviceRequestInput = {
+    /**
+     * Stable hardware identity. Must have no leading or trailing whitespace and is compared
+     * exactly, including case and accents. Only one active device in this merchant and environment
+     * can hold it. minLength: 1. maxLength: 255.
+     */
+    "hardware_fingerprint"?: string;
+    /**
+     * An active Location to assign the device to. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Name for the device, such as Front register. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1.
+     */
+    "name": string;
+};
+/** Digital fulfillment details you supply when creating a fulfillment: the delivery URL. */
+export type CreateDigitalFulfillmentDetails = {
+    /** URL where the recipient can access the delivered digital goods. minLength: 1. */
+    "delivery_url"?: string;
+};
+/** Digital fulfillment details you supply when creating a fulfillment: the delivery URL. */
+export type CreateDigitalFulfillmentDetailsInput = CreateDigitalFulfillmentDetails;
+/** The request body for: Request a customer email change; Request an email change. */
+export type CreateEmailChangeRequest = {
+    /**
+     * The address to change the email to. Flint emails a six-digit code to it. The local part
+     * before @ must be at most 64 octets (UTF-8 bytes). Format: email. minLength: 1. maxLength:
+     * 320. Example: "buyer@example.com".
+     */
+    "new_email": string;
+};
 /** The request body for: Request a customer email change; Request an email change. */
 export type CreateEmailChangeRequestInput = CreateEmailChangeRequest;
 /** The request body for: Create a file. */
@@ -1323,6 +1771,26 @@ export type CreateGiftCardFundingDispositionRequestInput = {
      */
     "reason_message": string;
 };
+/** The `gift_cards` variant of `CreateImportEntriesRequest`. */
+export type CreateGiftCardImportEntriesRequest = {
+    /**
+     * The gift card entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
+     * {@link GiftCardImportEntryRequest}. A gift card to import or a row the caller rejected.
+     */
+    "entries": Array<GiftCardImportEntryRequest>;
+    /** The type of records in this batch. Must match the import. Value enum: "gift_cards". */
+    "import_type": "gift_cards" | (string & {});
+};
+/** The `gift_cards` variant of `CreateImportEntriesRequest`. */
+export type CreateGiftCardImportEntriesRequestInput = {
+    /**
+     * The gift card entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
+     * {@link GiftCardImportEntryRequestInput}. A gift card to import or a row the caller rejected.
+     */
+    "entries": Array<GiftCardImportEntryRequestInput>;
+    /** The type of records in this batch. Must match the import. Value enum: "gift_cards". */
+    "import_type": ("gift_cards") & ("gift_cards");
+};
 /** The request body for: Load a gift card. */
 export type CreateGiftCardLoadRequest = ({
     /**
@@ -1908,8 +2376,10 @@ export type CreateGiftCardRequest = {
 export type CreateGiftCardRequestInput = {
     /**
      * Existing gift card code, accepted only with funding.source.funding_source_type import. Must
-     * contain 16 gift card alphabet characters after removing spaces and hyphens; O maps to 0 and
-     * I/L to 1. The supplied code is never returned. minLength: 1. maxLength: 64.
+     * contain 8 to 32 letters and digits after removing spaces and hyphens, and at least 12 when
+     * it has only digits. Matching ignores case. A 16-character code in Flint's own alphabet also
+     * reads O as 0 and I or L as 1. The supplied code is never returned. minLength: 1. maxLength:
+     * 64.
      */
     "code"?: string;
     /**
@@ -2002,6 +2472,69 @@ export type CreateGiftCardResultResponse = {
      */
     "request_id": string;
 };
+/** A batch of entries to add to a draft import. */
+export type CreateImportEntriesRequest = ((CreateCustomerImportEntriesRequest)
+    | (CreateProductImportEntriesRequest)
+    | (CreateGiftCardImportEntriesRequest)
+    | (Record<string, unknown>));
+/** A batch of entries to add to a draft import. */
+export type CreateImportEntriesRequestInput = ((CreateCustomerImportEntriesRequestInput)
+    | (CreateProductImportEntriesRequestInput)
+    | (CreateGiftCardImportEntriesRequestInput));
+/** A response containing `CreateImportEntriesResult` data. */
+export type CreateImportEntriesResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The updated import and
+     * the results for the submitted entries.
+     */
+    "data": CreateImportEntriesResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The updated import and the results for the submitted entries. */
+export type CreateImportEntriesResult = {
+    /** The import after adding the batch. A job that creates records from staged entries. */
+    "import": Import;
+    /**
+     * The entries added by this request in submission order. [] (Value): {@link ImportEntry}. The
+     * current result for one record submitted to an import.
+     */
+    "import_entries": Array<ImportEntry>;
+};
+/** The request body for: Create an import. */
+export type CreateImportRequest = {
+    /** The type of records to create. Value enum: "customers", "products", "gift_cards". */
+    "import_type": "customers" | "products" | "gift_cards" | (string & {});
+    /**
+     * A label for the import, such as the source file name. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /** Send the ordinary events for records created by this import. Default: true. */
+    "send_webhook_events"?: boolean;
+};
+/** The request body for: Create an import. */
+export type CreateImportRequestInput = {
+    /** The type of records to create. Value enum: "customers", "products", "gift_cards". */
+    "import_type": "customers" | "products" | "gift_cards";
+    /**
+     * A label for the import, such as the source file name. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /** Send the ordinary events for records created by this import. Default: true. */
+    "send_webhook_events"?: boolean;
+};
 /**
  * A modifier group defined inline when creating a modifier set, with its selection limits,
  * modifiers or text rules, and display flags.
@@ -2088,910 +2621,4 @@ export type CreateInlineModifierGroupRequestInput = {
      * required, multiline, and length limits.
      */
     "text"?: TextModifierConfigRequestInput;
-};
-/**
- * The `balance_transactions_itemized_v1` variant of `CreateReportRequest`. The
- * `gift_card_liability_v1` variant of `CreateReportRequest`. The `invoices_itemized_v1` variant of
- * `CreateReportRequest`. The `merchant_billing_itemized_v1` variant of `CreateReportRequest`. The
- * `orders_itemized_v1` variant of `CreateReportRequest`. The `orders_itemized_v2` variant of
- * `CreateReportRequest`. The `payments_itemized_v1` variant of `CreateReportRequest`. The
- * `payouts_itemized_v1` variant of `CreateReportRequest`. The `tax_itemized_v1` variant of
- * `CreateReportRequest`. The `tax_summarized_v1` variant of `CreateReportRequest`. The
- * `tax_transactions_itemized_v1` variant of `CreateReportRequest`. The
- * `tax_transactions_itemized_v2` variant of `CreateReportRequest`. The
- * `tax_transactions_summarized_v2` variant of `CreateReportRequest`.
- */
-export type CreateIntervalReportRequest = ({
-    /**
-     * Required only for receivables_aging_v1. Calendar date in timezone, YYYY-MM-DD, no later than
-     * today. Balances are measured at the earlier of the end of that day and report creation.
-     * Format: date. minLength: 1. Example: "2026-08-02".
-     */
-    "as_of_date"?: string;
-    /**
-     * The currency to include in the report. Use USD, the supported currency for new reports. Uses
-     * ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-    /**
-     * Exclusive report interval end instant. Each report type matches its own occurrence time. At
-     * most the same local time 366 calendar days after interval_start_at in timezone. Must not be
-     * in the future. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_end_at": string;
-    /**
-     * Inclusive report interval start instant. Each report type matches its own occurrence time.
-     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_start_at": string;
-    /**
-     * Which report to generate. The value names the row and the column version, such as
-     * payments_itemized_v1. The Reports guide lists each type's rows, interval matching, and
-     * columns. Value enum: "invoices_itemized_v1", "gift_card_liability_v1", "orders_itemized_v1",
-     * "orders_itemized_v2", "payments_itemized_v1", "balance_transactions_itemized_v1",
-     * "payouts_itemized_v1", "tax_itemized_v1", "tax_summarized_v1",
-     * "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
-     */
-    "report_type": "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2"
-        | (string & {});
-    /**
-     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
-     * arrival_date in this timezone. Defaults to the merchant's timezone, then UTC, and is saved
-     * on the report at creation. minLength: 1.
-     */
-    "timezone"?: string;
-});
-/**
- * The `balance_transactions_itemized_v1` variant of `CreateReportRequest`. The
- * `gift_card_liability_v1` variant of `CreateReportRequest`. The `invoices_itemized_v1` variant of
- * `CreateReportRequest`. The `merchant_billing_itemized_v1` variant of `CreateReportRequest`. The
- * `orders_itemized_v1` variant of `CreateReportRequest`. The `orders_itemized_v2` variant of
- * `CreateReportRequest`. The `payments_itemized_v1` variant of `CreateReportRequest`. The
- * `payouts_itemized_v1` variant of `CreateReportRequest`. The `tax_itemized_v1` variant of
- * `CreateReportRequest`. The `tax_summarized_v1` variant of `CreateReportRequest`. The
- * `tax_transactions_itemized_v1` variant of `CreateReportRequest`. The
- * `tax_transactions_itemized_v2` variant of `CreateReportRequest`. The
- * `tax_transactions_summarized_v2` variant of `CreateReportRequest`.
- */
-export type CreateIntervalReportRequestInput = ({
-    /**
-     * Required only for receivables_aging_v1. Calendar date in timezone, YYYY-MM-DD, no later than
-     * today. Balances are measured at the earlier of the end of that day and report creation.
-     * Format: date. minLength: 1. Example: "2026-08-02".
-     */
-    "as_of_date"?: string;
-    /**
-     * The currency to include in the report. Use USD, the supported currency for new reports. Uses
-     * ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-    /**
-     * Exclusive report interval end instant. Each report type matches its own occurrence time. At
-     * most the same local time 366 calendar days after interval_start_at in timezone. Must not be
-     * in the future. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_end_at": string | globalThis.Date;
-    /**
-     * Inclusive report interval start instant. Each report type matches its own occurrence time.
-     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_start_at": string | globalThis.Date;
-    /**
-     * Which report to generate. The value names the row and the column version, such as
-     * payments_itemized_v1. The Reports guide lists each type's rows, interval matching, and
-     * columns. Value enum: "invoices_itemized_v1", "gift_card_liability_v1", "orders_itemized_v1",
-     * "orders_itemized_v2", "payments_itemized_v1", "balance_transactions_itemized_v1",
-     * "payouts_itemized_v1", "tax_itemized_v1", "tax_summarized_v1",
-     * "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
-     */
-    "report_type": "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2";
-    /**
-     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
-     * arrival_date in this timezone. Defaults to the merchant's timezone, then UTC, and is saved
-     * on the report at creation. minLength: 1.
-     */
-    "timezone"?: string;
-})
-    & (({
-    "as_of_date"?: never;
-}));
-/** The `condition_changed` variant of `CreateInventoryAdjustmentRequest`. */
-export type CreateInventoryAdjustmentConditionChangeRequest = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
-     * maxItems: 100. [] (Value): {@link InventoryAdjustmentConditionChangeLineRequest}. One line
-     * of an inventory condition change: moves a `quantity` of an item at a Location from one
-     * condition to another.
-     */
-    "lines": Array<InventoryAdjustmentConditionChangeLineRequest>;
-    /**
-     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
-     */
-    "note"?: string;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /**
-     * Why the stock changed. It decides which fields each line takes. Value enum:
-     * "condition_changed".
-     */
-    "reason": "condition_changed" | (string & {});
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequest;
-});
-/** The `condition_changed` variant of `CreateInventoryAdjustmentRequest`. */
-export type CreateInventoryAdjustmentConditionChangeRequestInput = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
-     * maxItems: 100. [] (Value): {@link InventoryAdjustmentConditionChangeLineRequestInput}. One
-     * line of an inventory condition change: moves a `quantity` of an item at a Location from one
-     * condition to another.
-     */
-    "lines": Array<InventoryAdjustmentConditionChangeLineRequestInput>;
-    /**
-     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
-     */
-    "note"?: string;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /**
-     * Why the stock changed. It decides which fields each line takes. Value enum:
-     * "condition_changed".
-     */
-    "reason": "condition_changed";
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequestInput;
-});
-/** The `correction` variant of `CreateInventoryAdjustmentRequest`. */
-export type CreateInventoryAdjustmentCorrectionRequest = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
-     * maxItems: 100. [] (Value): {@link InventoryAdjustmentSetLineRequest}. One line of an
-     * inventory adjustment that sets absolute quantities for an item at a Location. Omitted
-     * quantities stay unchanged.
-     */
-    "lines": Array<InventoryAdjustmentSetLineRequest>;
-    /**
-     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
-     * pattern: \S.
-     */
-    "note": string;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /** Why the stock changed. It decides which fields each line takes. Value enum: "correction". */
-    "reason": "correction" | (string & {});
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequest;
-})
-    & (({
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. type (Required):
-     * string. Value enum: "pos", "wms", "erp", "other".
-     */
-    "source_system": null
-        | boolean
-        | number
-        | string
-        | unknown[]
-        | ({
-        /** Value enum: "pos", "wms", "erp", "other". */
-        "type": "pos" | "wms" | "erp" | "other" | (string & {});
-        "external_source_id": unknown;
-    });
-})
-    | ({
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
-     * any.
-     */
-    "lines"?: unknown;
-})
-    | (Record<string, unknown>));
-/** The `correction` variant of `CreateInventoryAdjustmentRequest`. */
-export type CreateInventoryAdjustmentCorrectionRequestInput = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
-     * maxItems: 100. [] (Value): {@link InventoryAdjustmentSetLineRequestInput}. One line of an
-     * inventory adjustment that sets absolute quantities for an item at a Location. Omitted
-     * quantities stay unchanged.
-     */
-    "lines": Array<InventoryAdjustmentSetLineRequestInput>;
-    /**
-     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
-     * pattern: \S.
-     */
-    "note": string;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /** Why the stock changed. It decides which fields each line takes. Value enum: "correction". */
-    "reason": "correction";
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequestInput;
-})
-    & (({
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. type (Required):
-     * string. Value enum: "pos", "wms", "erp", "other".
-     */
-    "source_system": null
-        | boolean
-        | number
-        | string
-        | unknown[]
-        | ({
-        /** Value enum: "pos", "wms", "erp", "other". */
-        "type": "pos" | "wms" | "erp" | "other";
-        "external_source_id": unknown;
-    });
-})
-    | ({
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
-     * any.
-     */
-    "lines"?: unknown;
-}));
-/** The `counted` variant of `CreateInventoryAdjustmentRequest`. */
-export type CreateInventoryAdjustmentCountedRequest = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
-     * maxItems: 100. [] (Value): {@link InventoryAdjustmentSetLineRequest}. One line of an
-     * inventory adjustment that sets absolute quantities for an item at a Location. Omitted
-     * quantities stay unchanged.
-     */
-    "lines": Array<InventoryAdjustmentSetLineRequest>;
-    /**
-     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
-     */
-    "note"?: string;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /** Why the stock changed. It decides which fields each line takes. Value enum: "counted". */
-    "reason": "counted" | (string & {});
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequest;
-})
-    & (({
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. type (Required):
-     * string. Value enum: "pos", "wms", "erp", "other".
-     */
-    "source_system": null
-        | boolean
-        | number
-        | string
-        | unknown[]
-        | ({
-        /** Value enum: "pos", "wms", "erp", "other". */
-        "type": "pos" | "wms" | "erp" | "other" | (string & {});
-        "external_source_id": unknown;
-    });
-})
-    | ({
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
-     * any.
-     */
-    "lines"?: unknown;
-})
-    | (Record<string, unknown>));
-/** The `counted` variant of `CreateInventoryAdjustmentRequest`. */
-export type CreateInventoryAdjustmentCountedRequestInput = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
-     * maxItems: 100. [] (Value): {@link InventoryAdjustmentSetLineRequestInput}. One line of an
-     * inventory adjustment that sets absolute quantities for an item at a Location. Omitted
-     * quantities stay unchanged.
-     */
-    "lines": Array<InventoryAdjustmentSetLineRequestInput>;
-    /**
-     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
-     */
-    "note"?: string;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /** Why the stock changed. It decides which fields each line takes. Value enum: "counted". */
-    "reason": "counted";
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequestInput;
-})
-    & (({
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. type (Required):
-     * string. Value enum: "pos", "wms", "erp", "other".
-     */
-    "source_system": null
-        | boolean
-        | number
-        | string
-        | unknown[]
-        | ({
-        /** Value enum: "pos", "wms", "erp", "other". */
-        "type": "pos" | "wms" | "erp" | "other";
-        "external_source_id": unknown;
-    });
-})
-    | ({
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
-     * any.
-     */
-    "lines"?: unknown;
-}));
-/**
- * The `loss` variant of `CreateInventoryAdjustmentRequest`. The `received` variant of
- * `CreateInventoryAdjustmentRequest`. The `returned` variant of
- * `CreateInventoryAdjustmentRequest`. The `sold` variant of `CreateInventoryAdjustmentRequest`.
- * The `theft` variant of `CreateInventoryAdjustmentRequest`.
- */
-export type CreateInventoryAdjustmentQuantityRequest = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
-     * maxItems: 100. [] (Value): {@link InventoryAdjustmentQuantityLineRequest}. One line of an
-     * inventory quantity adjustment: a `quantity` of an item at a Location, in the given
-     * `condition`.
-     */
-    "lines": Array<InventoryAdjustmentQuantityLineRequest>;
-    /**
-     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
-     */
-    "note"?: string;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /**
-     * Why the stock changed. It decides which fields each line takes. Value enum: "received",
-     * "returned", "sold", "theft", "loss".
-     */
-    "reason": "received" | "returned" | "sold" | "theft" | "loss" | (string & {});
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequest;
-});
-/**
- * The `loss` variant of `CreateInventoryAdjustmentRequest`. The `received` variant of
- * `CreateInventoryAdjustmentRequest`. The `returned` variant of
- * `CreateInventoryAdjustmentRequest`. The `sold` variant of `CreateInventoryAdjustmentRequest`.
- * The `theft` variant of `CreateInventoryAdjustmentRequest`.
- */
-export type CreateInventoryAdjustmentQuantityRequestInput = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
-     * maxItems: 100. [] (Value): {@link InventoryAdjustmentQuantityLineRequestInput}. One line of
-     * an inventory quantity adjustment: a `quantity` of an item at a Location, in the given
-     * `condition`.
-     */
-    "lines": Array<InventoryAdjustmentQuantityLineRequestInput>;
-    /**
-     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
-     */
-    "note"?: string;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /**
-     * Why the stock changed. It decides which fields each line takes. Value enum: "received",
-     * "returned", "sold", "theft", "loss".
-     */
-    "reason": "received" | "returned" | "sold" | "theft" | "loss";
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequestInput;
-});
-/** The request body for: Create inventory adjustment. */
-export type CreateInventoryAdjustmentRequest = ((CreateInventoryAdjustmentQuantityRequest)
-    | (CreateInventoryAdjustmentConditionChangeRequest)
-    | (CreateInventoryAdjustmentCountedRequest)
-    | (CreateInventoryAdjustmentCorrectionRequest)
-    | (Record<string, unknown>));
-/** The request body for: Create inventory adjustment. */
-export type CreateInventoryAdjustmentRequestInput = ((CreateInventoryAdjustmentQuantityRequestInput)
-    | (CreateInventoryAdjustmentConditionChangeRequestInput)
-    | (CreateInventoryAdjustmentCountedRequestInput)
-    | (CreateInventoryAdjustmentCorrectionRequestInput));
-/** The request body for: Create inventory allocation policy. */
-export type CreateInventoryAllocationPolicyRequest = {
-    /**
-     * Routing rules: ranked groups of Locations, whether demand can be split, and the most
-     * Locations one assignment may use. Routing rules for an inventory allocation policy: ranked
-     * groups of Locations, whether demand can be split, and how many Locations one assignment may
-     * use.
-     */
-    "configuration": InventoryAllocationConfigurationValue;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Status the allocation policy starts in. Defaults to `active`. Default: "active". Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-};
-/** The request body for: Create inventory allocation policy. */
-export type CreateInventoryAllocationPolicyRequestInput = {
-    /**
-     * Routing rules: ranked groups of Locations, whether demand can be split, and the most
-     * Locations one assignment may use. Routing rules for an inventory allocation policy: ranked
-     * groups of Locations, whether demand can be split, and how many Locations one assignment may
-     * use.
-     */
-    "configuration": InventoryAllocationPolicyConfigurationRequestInput;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Status the allocation policy starts in. Defaults to `active`. Default: "active". Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-};
-/** Patch object: fields you send are applied, fields you omit are unchanged. minProperties: 1. */
-export type CreateInventoryBackorderPolicyRequestInput = {
-    /** Whether this inventory item allows backorders. Default: false. */
-    "enabled"?: boolean;
-    /**
-     * Expected shipping date. Send null to clear it. Format: date. minLength: 1. pattern:
-     * ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. Example: "2026-08-02".
-     */
-    "expected_ship_date"?: string | null;
-    /**
-     * Maximum units on backorder across the item's levels. Send null for no cap. Format: int64.
-     * minimum: 1. maximum: 9007199254740991.
-     */
-    "limit_quantity"?: number | null;
-};
-/** The request body for: Create inventory count. */
-export type CreateInventoryCountRequest = {
-    /**
-     * IDs of the inventory items to count at the Location, from 1 to 100. minItems: 1. maxItems:
-     * 100. [] (Value): string. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_ids": Array<string>;
-    /**
-     * ID of the Location whose stock is counted. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-};
-/** The request body for: Create inventory count. */
-export type CreateInventoryCountRequestInput = CreateInventoryCountRequest;
-/** The request body for: Create inventory item. */
-export type CreateInventoryItemRequest = {
-    /**
-     * Backorder settings to apply to this inventory item. Patch object: fields you send are
-     * applied, fields you omit are unchanged. minProperties: 1.
-     */
-    "backorder"?: InventoryBackorderPolicyRequest;
-    /** Optional searchable barcode. minLength: 1. */
-    "barcode"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name": string;
-    /** Optional searchable stock-keeping unit. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Status the inventory item starts in. Defaults to `active`. Default: "active". Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-};
-/** The request body for: Create inventory item. */
-export type CreateInventoryItemRequestInput = {
-    /**
-     * Backorder settings to apply to this inventory item. Patch object: fields you send are
-     * applied, fields you omit are unchanged. minProperties: 1.
-     */
-    "backorder"?: CreateInventoryBackorderPolicyRequestInput;
-    /** Optional searchable barcode. minLength: 1. */
-    "barcode"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name": string;
-    /** Optional searchable stock-keeping unit. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Status the inventory item starts in. Defaults to `active`. Default: "active". Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-};
-/**
- * Record returned stock against consumed inventory reservations. For supplier deliveries, use POST
- * /v1/inventory-adjustments with reason: received.
- */
-export type CreateInventoryReceiptRequest = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Received lines, each with the item, receiving Location, quantity, and disposition. []
-     * (Value): {@link InventoryReceiptLineRequest}. One line of an inventory receipt you supply: a
-     * quantity of an item received at a Location with its disposition.
-     */
-    "lines": Array<InventoryReceiptLineRequest>;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequest;
-});
-/**
- * Record returned stock against consumed inventory reservations. For supplier deliveries, use POST
- * /v1/inventory-adjustments with reason: received.
- */
-export type CreateInventoryReceiptRequestInput = ({
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Received lines, each with the item, receiving Location, quantity, and disposition. []
-     * (Value): {@link InventoryReceiptLineRequestInput}. One line of an inventory receipt you
-     * supply: a quantity of an item received at a Location with its disposition.
-     */
-    "lines": Array<InventoryReceiptLineRequestInput>;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequestInput;
-});
-/** The request body for: Create inventory reservation. */
-export type CreateInventoryReservationRequest = {
-    /**
-     * Items and quantities to reserve. minItems: 1. maxItems: 100. [] (Value): {@link
-     * InventoryRoutingDemand}. Stock you ask to reserve for one item: the item and quantity, plus
-     * optional Location limits and splitting behavior.
-     */
-    "demands": Array<InventoryRoutingDemand>;
-    /**
-     * Hold deadline, after now and at most 24 hours from now. Defaults to 15 minutes after
-     * creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string;
-    /**
-     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
-     * allocation policy, or a specific policy revision. When omitted, the reservation uses and
-     * stores `settings.inventory.default_routing_source`; without that default the request returns
-     * `400 INVALID_REQUEST` at `inventory_routing_source`. Where you want inventory routed from: a
-     * fixed Location, an inventory allocation policy, or one policy revision, selected by `type`.
-     */
-    "inventory_routing_source"?: InventoryRoutingSourceRequest;
-    /**
-     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. The
-     * owner of a merchant inventory reservation you create: your `key` for what holds the stock.
-     */
-    "owner": LookupLicenseKeyRequest;
-};
-/** The request body for: Create inventory reservation. */
-export type CreateInventoryReservationRequestInput = {
-    /**
-     * Items and quantities to reserve. minItems: 1. maxItems: 100. [] (Value): {@link
-     * InventoryRoutingDemandInput}. Stock you ask to reserve for one item: the item and quantity,
-     * plus optional Location limits and splitting behavior.
-     */
-    "demands": Array<InventoryRoutingDemandInput>;
-    /**
-     * Hold deadline, after now and at most 24 hours from now. Defaults to 15 minutes after
-     * creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string | globalThis.Date;
-    /**
-     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
-     * allocation policy, or a specific policy revision. When omitted, the reservation uses and
-     * stores `settings.inventory.default_routing_source`; without that default the request returns
-     * `400 INVALID_REQUEST` at `inventory_routing_source`. Where you want inventory routed from: a
-     * fixed Location, an inventory allocation policy, or one policy revision, selected by `type`.
-     */
-    "inventory_routing_source"?: InventoryRoutingSourceRequestInput;
-    /**
-     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. The
-     * owner of a merchant inventory reservation you create: your `key` for what holds the stock.
-     */
-    "owner": InventoryReservationOwnerRequestInput;
-};
-/** The request body for: Create inventory transfer. */
-export type CreateInventoryTransferRequest = {
-    /**
-     * ID of the Location the stock goes to. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "destination_location_id": string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Items to transfer, from 1 to 100 lines. minItems: 1. maxItems: 100. [] (Value): {@link
-     * InventoryTransferLineRequest}. One line of an inventory transfer you create: an item and the
-     * requested quantity.
-     */
-    "lines": Array<InventoryTransferLineRequest>;
-    /** Free-text note about the transfer. minLength: 1. */
-    "note"?: string;
-    /**
-     * ID of the Location the stock leaves. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "origin_location_id": string;
-};
-/** The request body for: Create inventory transfer. */
-export type CreateInventoryTransferRequestInput = {
-    /**
-     * ID of the Location the stock goes to. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "destination_location_id": string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Items to transfer, from 1 to 100 lines. minItems: 1. maxItems: 100. [] (Value): {@link
-     * InventoryTransferLineRequestInput}. One line of an inventory transfer you create: an item
-     * and the requested quantity.
-     */
-    "lines": Array<InventoryTransferLineRequestInput>;
-    /** Free-text note about the transfer. minLength: 1. */
-    "note"?: string;
-    /**
-     * ID of the Location the stock leaves. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "origin_location_id": string;
-};
-/**
- * Options for issuing an invoice as you create it. `delivery_mode` chooses how the invoice reaches
- * its recipient.
- */
-export type CreateInvoiceIssueRequest = {
-    /**
-     * How the invoice reaches its recipient. Omit it to use merchant_default. Default:
-     * "merchant_default". Value enum: "merchant_default", "email", "caller_managed".
-     */
-    "delivery_mode"?: "merchant_default" | "email" | "caller_managed" | (string & {});
-};
-/**
- * Options for issuing an invoice as you create it. `delivery_mode` chooses how the invoice reaches
- * its recipient.
- */
-export type CreateInvoiceIssueRequestInput = {
-    /**
-     * How the invoice reaches its recipient. Omit it to use merchant_default. Default:
-     * "merchant_default". Value enum: "merchant_default", "email", "caller_managed".
-     */
-    "delivery_mode"?: "merchant_default" | "email" | "caller_managed";
-};
-/** The request body for: Create invoice manual payment. */
-export type CreateInvoiceManualPaymentRequest = {
-    /**
-     * Positive amount received outside Flint, in the invoice currency, no more than
-     * outstanding_money for an open invoice or written_off_money for an uncollectible invoice.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /** Expected version of the invoice. Format: int64. minimum: 1. */
-    "expected_invoice_version"?: number;
-    /** Note about the offline payment, up to 4096 characters. minLength: 1. maxLength: 4096. */
-    "note"?: string;
-    /**
-     * Caller-owned check, wire, or bank reference, stored unmodified. minLength: 1. maxLength:
-     * 255.
-     */
-    "payment_reference"?: string;
-    /**
-     * When the payment was received. Defaults to now. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "received_at"?: string;
 };

@@ -2,7 +2,7 @@
 
 ## GeneratedLicenseKeyConfigurationRequestInput
 
-Replaced as a whole: send every field you want to keep. Only product_type digital supports this setting. It adds no delivery requirement and is independent of the delivery profile. Send null to remove every value you set in this section. Omission preserves it on update.
+Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and service products. Payment triggers issuance for one-time orders, independent of delivery. Subscription plans accept generated keys. A pool variant can also track an inventory item. Both sources must have stock for checkout. Send null to clear the setting. Omission preserves it on update.
 
 Request input.
 
@@ -12,5 +12,5 @@ Request input.
 | `email_delivery_enabled` | Optional | boolean | Whether Flint emails keys to the buyer. Defaults to true. Default: `true`. |
 | `key_prefix` | Optional | string | Prefix shown before each generated key. Omit for no prefix. minLength: `2`. maxLength: `8`. pattern: `^[A-Z0-9]{2,8}$`. |
 | `source` | Required | string | Source of the license keys. Values: `"generated"`. |
-| `validity_period_days` | Optional | integer or null | Days from issuance until expiry. Omit or send null for no expiry. Format: `int32`. minimum: `1`. maximum: `36500`. |
+| `validity_period_days` | Optional | integer or null | Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Omit or send null for no expiry. Format: `int32`. minimum: `1`. maximum: `36500`. |
 

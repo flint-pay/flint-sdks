@@ -18,9 +18,9 @@ Signature: `accept(string|Model $fulfillment_id, array|Model|null $params = null
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `body` | Optional | [AcceptFulfillmentRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput) | Accepts pending fulfillment work so preparation can begin. |
+| `body` | Optional | [AcceptFulfillmentRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput) | Accepts pending fulfillment work so preparation can begin. |
 
-Body model: [AcceptFulfillmentRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput).
+Body model: [AcceptFulfillmentRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput).
 
 #### fulfillments.accept body fields
 
@@ -89,9 +89,9 @@ Signature: `cancel(string|Model $fulfillment_id, array|Model|null $params = null
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `body` | Optional | [CancelFulfillmentRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput) | Cancels fulfillment work that has not completed. |
+| `body` | Optional | [CancelFulfillmentRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput) | Cancels fulfillment work that has not completed. |
 
-Body model: [CancelFulfillmentRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput).
+Body model: [CancelFulfillmentRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput).
 
 #### fulfillments.cancel body fields
 
@@ -141,7 +141,7 @@ $result = $client->fulfillments->cancel('ful_01KEZF7C00F24WVSTTWR1FQX5T', null, 
 
 ### fulfillments.complete
 
-Completes the fulfillment and records its completion time. Read supported_actions for actions available now. occurred_at records when the action occurred; on complete it also records completion evidence. expected_version optionally rejects a stale fulfillment version. Read timeline events with GET /v1/fulfillment-events filtered by package_id, shipment_id, or fulfillment_id, and notifications with GET /v1/fulfillment-notifications filtered by fulfillment_event_id or fulfillment_id.
+Completes the fulfillment and records its completion time. When this action hands over goods, a fulfillment holding refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units. If no parcel has shipped yet and all active shipments can be voided, void any active shipments with POST /v1/shipments/{shipment_id}/void. Then cancel the fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new fulfillment for the units still owed. If a parcel has already shipped or an active shipment cannot be voided, you can stop an unsent package that lists void in supported_actions with POST /v1/packages/{package_id}/void. To continue the handoff with refunded units, send allow_refunded_units: true. Read supported_actions for actions available now. occurred_at records when the action occurred; on complete it also records completion evidence. expected_version optionally rejects a stale fulfillment version. Read timeline events with GET /v1/fulfillment-events filtered by package_id, shipment_id, or fulfillment_id, and notifications with GET /v1/fulfillment-notifications filtered by fulfillment_event_id or fulfillment_id.
 
 `POST /v1/fulfillments/{fulfillment_id}/complete`
 
@@ -161,7 +161,13 @@ Body model: [CompleteFulfillmentRequestInput](../models/DispatchFulfillmentReque
 
 #### fulfillments.complete body fields
 
-Field definitions: [shared fields](#fulfillmentsaccept-body-fields).
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `allow_refunded_units` | Optional | boolean | Set to true to hand over units the buyer no longer paid for. Defaults to false. |
+| `buyer_notification_behavior` | Optional | string | Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`. |
+| `expected_version` | Optional | integer | Resource version the caller last read. Format: `uint64`. minimum: `1`. |
+| `occurred_at` | Optional | string | When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: `date-time`. minLength: `1`. |
+| `reason_message` | Optional | string | Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`. |
 
 #### Response
 
@@ -207,7 +213,7 @@ $result = $client->fulfillments->complete('ful_01KEZF7C00F24WVSTTWR1FQX5T', null
 
 ### fulfillments.create
 
-Creates a fulfillment for the specified quantities on a paid order. Idempotency-Key is required for every request because an inline shipped package can consume inventory. Save the key before sending and retry the same key and body after a lost response. GET /v1/fulfillments supports order_id and external_reference_id filters, but not idempotency_key; an empty list does not prove creation failed. If replay cannot recover the result, contact support with the original key and request ID instead of creating another fulfillment. A line that does not require fulfillment returns 400 INVALID_REQUEST with detail code NOT_ALLOWED at line_items[i].order_line_item_id; an unknown line ID returns 404 RESOURCE_NOT_FOUND. Use this when you manage fulfillment outside checkout; checkout creates fulfillments for the buyer's delivery selections. While Flint is creating those fulfillments, requests for their quantities return OPERATION_IN_PROGRESS with reason delivery_selection_materializing. Retrieve the order and use its fulfillments. Fails with `ACTION_NOT_ALLOWED` and reason `status_not_reached` when the order is not paid. See the fulfillment guide.
+Creates a fulfillment for the specified quantities on a paid order. Idempotency-Key is required for every request because an inline shipped package can consume inventory. Save the key before sending and retry the same key and body after a lost response. GET /v1/fulfillments supports order_id and external_reference_id filters, but not idempotency_key; an empty list does not prove creation failed. If replay cannot recover the result, contact support with the original key and request ID instead of creating another fulfillment. A line that does not require fulfillment returns 400 INVALID_REQUEST with detail code NOT_ALLOWED at line_items[i].order_line_item_id; an unknown line ID returns 404 RESOURCE_NOT_FOUND. Use this when you manage fulfillment outside checkout; checkout creates fulfillments for the buyer's delivery selections. While Flint is creating those fulfillments, requests for their quantities return OPERATION_IN_PROGRESS with reason delivery_selection_materializing. Retrieve the order and use its fulfillments. Fails with `ACTION_NOT_ALLOWED` and reason `status_not_reached` when the order is not paid. See the fulfillment guide. Refunded units that still needed fulfillment are unavailable for assignment, including when creating a fulfillment with shipped packages.
 
 `POST /v1/fulfillments`
 
@@ -338,7 +344,7 @@ $result = $client->fulfillments->create([
 
 ### fulfillments.dispatch
 
-Records that a shipment or local delivery fulfillment has left for its destination. Read supported_actions for actions available now. occurred_at records when the action occurred; on complete it also records completion evidence. expected_version optionally rejects a stale fulfillment version. Read timeline events with GET /v1/fulfillment-events filtered by package_id, shipment_id, or fulfillment_id, and notifications with GET /v1/fulfillment-notifications filtered by fulfillment_event_id or fulfillment_id.
+Records that a shipment or local delivery fulfillment has left for its destination. When this action hands over goods, a fulfillment holding refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units. If no parcel has shipped yet and all active shipments can be voided, void any active shipments with POST /v1/shipments/{shipment_id}/void. Then cancel the fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new fulfillment for the units still owed. If a parcel has already shipped or an active shipment cannot be voided, you can stop an unsent package that lists void in supported_actions with POST /v1/packages/{package_id}/void. To continue the handoff with refunded units, send allow_refunded_units: true. Read supported_actions for actions available now. occurred_at records when the action occurred; on complete it also records completion evidence. expected_version optionally rejects a stale fulfillment version. Read timeline events with GET /v1/fulfillment-events filtered by package_id, shipment_id, or fulfillment_id, and notifications with GET /v1/fulfillment-notifications filtered by fulfillment_event_id or fulfillment_id.
 
 `POST /v1/fulfillments/{fulfillment_id}/dispatch`
 
@@ -358,7 +364,7 @@ Body model: [DispatchFulfillmentRequestInput](../models/DispatchFulfillmentReque
 
 #### fulfillments.dispatch body fields
 
-Field definitions: [shared fields](#fulfillmentsaccept-body-fields).
+Field definitions: [shared fields](#fulfillmentscomplete-body-fields).
 
 #### Response
 
@@ -802,9 +808,9 @@ Signature: `markPacked(string|Model $fulfillment_id, array|Model|null $params = 
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `body` | Optional | [MarkFulfillmentPackedRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput) | Records that the items for a shipment fulfillment have been packed. |
+| `body` | Optional | [MarkFulfillmentPackedRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput) | Records that the items for a shipment fulfillment have been packed. |
 
-Body model: [MarkFulfillmentPackedRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput).
+Body model: [MarkFulfillmentPackedRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput).
 
 #### fulfillments.markPacked body fields
 
@@ -868,9 +874,9 @@ Signature: `markPicked(string|Model $fulfillment_id, array|Model|null $params = 
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `body` | Optional | [MarkFulfillmentPickedRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput) | Records that the items for a shipment fulfillment have been picked. |
+| `body` | Optional | [MarkFulfillmentPickedRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput) | Records that the items for a shipment fulfillment have been picked. |
 
-Body model: [MarkFulfillmentPickedRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput).
+Body model: [MarkFulfillmentPickedRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput).
 
 #### fulfillments.markPicked body fields
 
@@ -934,9 +940,9 @@ Signature: `markPreparing(string|Model $fulfillment_id, array|Model|null $params
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `body` | Optional | [MarkFulfillmentPreparingRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput) | Records that preparation of a pickup or delivery fulfillment has begun. |
+| `body` | Optional | [MarkFulfillmentPreparingRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput) | Records that preparation of a pickup or delivery fulfillment has begun. |
 
-Body model: [MarkFulfillmentPreparingRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput).
+Body model: [MarkFulfillmentPreparingRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput).
 
 #### fulfillments.markPreparing body fields
 
@@ -1000,9 +1006,9 @@ Signature: `markReady(string|Model $fulfillment_id, array|Model|null $params = n
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `body` | Optional | [MarkFulfillmentReadyRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput) | Records that a pickup is ready for collection or a delivery is ready for dispatch. |
+| `body` | Optional | [MarkFulfillmentReadyRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput) | Records that a pickup is ready for collection or a delivery is ready for dispatch. |
 
-Body model: [MarkFulfillmentReadyRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput).
+Body model: [MarkFulfillmentReadyRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput).
 
 #### fulfillments.markReady body fields
 
@@ -1216,9 +1222,9 @@ Signature: `start(string|Model $fulfillment_id, array|Model|null $params = null,
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `body` | Optional | [StartFulfillmentRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput) | Starts fulfillment work. |
+| `body` | Optional | [StartFulfillmentRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput) | Starts fulfillment work. |
 
-Body model: [StartFulfillmentRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput).
+Body model: [StartFulfillmentRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput).
 
 #### fulfillments.start body fields
 

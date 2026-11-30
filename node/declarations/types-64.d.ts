@@ -1,3808 +1,586 @@
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-43.js';
-import type { PartnerWebhookEnvelope } from './types-50.js';
-import type { ReturnDispositionPreviousAttributes, ReturnActor, ReturnActorPreviousAttributes } from './types-63.js';
+import type { RememberedBuyerTokenRequest } from './types-63.js';
+import type { InputValue, RequestOptions as RuntimeRequestOptions, CredentialProvider } from '../runtime.js';
+import type { ConfigurationVersionRequestInput } from './types-8.js';
+import type { GetReturnResponse } from './types-29.js';
 import type {
-    ReturnSourceSystem,
-    ReturnSourceSystemPreviousAttributes,
-    ReturnRestockingFeePolicy,
-    ReturnShippingPolicy,
-    ReturnWindow,
-    ReturnRestockingFeePolicyRequestInput,
-    ReturnShippingPolicyRequestInput,
-    ReturnWindowRequestInput
-} from './types-66.js';
-import type { WebhookSnapshotReturnDisposition } from './types-80.js';
-import type { InputValue } from '../runtime.js';
+    PublicDownload,
+    PublicDownloadPreviousAttributes,
+    PublicCatalogModifierRequest,
+    PublicCatalogModifierRequestInput
+} from './types-61.js';
+import type { MerchantWebhookEnvelope } from './types-45.js';
+import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-34.js';
+import type { ResponseMeta, ResourceTimelineWebhookEventEntry } from './types-65.js';
+import type { CreateReportRequestInput } from './types-13.js';
+import type { AuthMode, BuyerCheckoutProblemResource } from './types-1.js';
+import type { Credentials } from './types-15.js';
+import type { CreateDemoSessionRequestInput } from './types-10.js';
 import type {
-    CreateReturnInspectionRequestInput,
-    CreateReturnPolicyRequestInput,
-    CreateReturnPreviewRequestInput
-} from './types-13.js';
-import type { DecideReturnInspectionLineItemRequestInput } from './types-17.js';
-import type { DisputesAcceptParams } from './types-26.js';
-import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-32.js';
-import type { BundleComponent, BundleComponentPreviousAttributes } from './types-1.js';
-import type { Fulfillment } from './types-27.js';
-import type { Image, ImagePreviousAttributes } from './types-31.js';
-import type { OrderLineItemModifier } from './types-46.js';
-import type { ReturnReason, ReturnReasonPreviousAttributes } from './types-65.js';
-import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-68.js';
-import type { FulfillmentPreviousAttributes } from './types-28.js';
-import type { OrderLineItemModifierPreviousAttributes } from './types-47.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-44.js';
-import type { PublishReturnPolicyRevisionRequestInput } from './types-59.js';
-import type { UpdateReturnPolicyRequestInput } from './types-78.js';
-export type ReturnInspectionAcceptanceDecidedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            "correction_reason_message"?: string;
-            "created_at": string;
-            "external_actor_id"?: string;
-            "external_reference_id"?: string;
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            "idempotency_key"?: string | null;
-            "inspected_at": string;
-            "inspection_location_id": string;
-            "line_items": Array<ReturnInspectionLineItem>;
-            "return_id": string;
-            "return_inspection_id": string;
-            "return_receipt_id": string;
-            "source_system": ((ReturnSourceSystem) | (null));
-            "status": "current" | "superseded" | (string & {});
-            "superseded_at"?: string;
-            "superseded_by_return_inspection_id"?: string;
-            "supersedes_return_inspection_id"?: string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "correction_reason"?: (("entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {}))
-                | (null));
-            "correction_reason_message"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "external_actor_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "generated_dispositions"?: ((Array<ReturnDispositionPreviousAttributes>) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "inspected_at"?: ((string) | (null));
-            "inspection_location_id"?: ((string) | (null));
-            "line_items"?: ((Array<ReturnInspectionLineItemPreviousAttributes>) | (null));
-            "return_id"?: ((string) | (null));
-            "return_inspection_id"?: ((string) | (null));
-            "return_receipt_id"?: ((string) | (null));
-            "source_system"?: ((ReturnSourceSystemPreviousAttributes) | (null));
-            "status"?: (("current" | "superseded" | (string & {})) | (null));
-            "superseded_at"?: ((string) | (null));
-            "superseded_by_return_inspection_id"?: ((string) | (null));
-            "supersedes_return_inspection_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "return_inspection.acceptance_decided";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            "correction_reason_message"?: string;
-            "created_at": string;
-            "external_actor_id"?: string;
-            "external_reference_id"?: string;
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            "idempotency_key"?: string | null;
-            "inspected_at": string;
-            "inspection_location_id": string;
-            "line_items": Array<ReturnInspectionLineItem>;
-            "return_id": string;
-            "return_inspection_id": string;
-            "return_receipt_id": string;
-            "source_system": ((ReturnSourceSystem) | (null));
-            "status": "current" | "superseded" | (string & {});
-            "superseded_at"?: string;
-            "superseded_by_return_inspection_id"?: string;
-            "supersedes_return_inspection_id"?: string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "correction_reason"?: (("entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {}))
-                | (null));
-            "correction_reason_message"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "external_actor_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "generated_dispositions"?: ((Array<ReturnDispositionPreviousAttributes>) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "inspected_at"?: ((string) | (null));
-            "inspection_location_id"?: ((string) | (null));
-            "line_items"?: ((Array<ReturnInspectionLineItemPreviousAttributes>) | (null));
-            "return_id"?: ((string) | (null));
-            "return_inspection_id"?: ((string) | (null));
-            "return_receipt_id"?: ((string) | (null));
-            "source_system"?: ((ReturnSourceSystemPreviousAttributes) | (null));
-            "status"?: (("current" | "superseded" | (string & {})) | (null));
-            "superseded_at"?: ((string) | (null));
-            "superseded_by_return_inspection_id"?: ((string) | (null));
-            "supersedes_return_inspection_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "return_inspection.acceptance_decided";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "return_inspection.acceptance_decided";
-});
+    CheckoutSubscriptionTermsRequest,
+    CheckoutSubscriptionTermsRequestInput,
+    CheckoutSessionTax,
+    CheckoutSubscriptionTerms,
+    CheckoutTheme,
+    CheckoutTipConfig
+} from './types-7.js';
+import type { SendOrderReceiptRequest } from './types-70.js';
+import type { PaymentLinkResolvePrefillRequestInput } from './types-55.js';
+import type { BuyerCheckoutSessionWithSecret } from './types-2.js';
+import type { BuyerOrder, BuyerOrderPaymentAttempt, BuyerPaymentCollection, BuyerRefund } from './types-3.js';
+import type { BuyerSetupCollection } from './types-4.js';
+import type {
+    CheckoutBuyerContact,
+    CheckoutBuyerFields,
+    CheckoutCustomTextConfig,
+    CheckoutCustomerPrefill,
+    CheckoutDerivedDeliveryResource,
+    CheckoutGiftCardChallenge,
+    CheckoutMerchantSupport,
+    CheckoutPaymentConfig,
+    CheckoutPaymentMethodSave,
+    CheckoutPrefill,
+    CheckoutPromotionConfig,
+    CheckoutRedirects
+} from './types-6.js';
+import type { CustomField } from './types-16.js';
+import type { Image } from './types-32.js';
+import type { LegalSettings, LicenseKeyInventoryAvailability } from './types-40.js';
+import type { MoneyValue } from './types-46.js';
 /**
- * The `return_inspection.acceptance_decided` webhook payload for the `installed_merchants` event
- * source. Fields shared by partner webhook payloads.
+ * An identity token held by this checkout's backend. A token identifies the buyer and never
+ * authorizes saved cards.
  */
-export type ReturnInspectionAcceptanceDecidedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.correction_reason (Optional): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other". object.correction_reason_message
-     * (Optional): string. Detail about `correction_reason`. object.created_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_actor_id (Optional): string. Your identifier for the actor who recorded the
-     * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842".
-     * object.generated_dispositions (Required): Array of {@link WebhookSnapshotReturnDisposition}.
-     * Dispositions Flint created when it recorded this observation. Empty unless the policy's
-     * `receipt_disposition_mode` is `automatic`. object.generated_dispositions[] (Value): {@link
-     * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-     * handled. object.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. object.inspected_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.inspection_location_id
-     * (Required): string. Location where the returned merchandise was inspected. Must match the
-     * receipt receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". object.line_items
-     * (Required): Array of {@link ReturnInspectionLineItem}. The lines recorded.
-     * object.line_items[] (Value): {@link ReturnInspectionLineItem}. The inspection result for a
-     * returned item. object.return_id (Required): string. ID of the Return the goods belong to.
-     * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". object.return_inspection_id (Required): string.
-     * Unique identifier for this return inspection, prefixed `retins_`. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.return_receipt_id (Required): string. ID of the
-     * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". object.source_system
-     * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation. `null`
-     * when no source system was recorded. object.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-     * warehouse system, with its own identifier. object.source_system.anyOf[2] (Value): null.
-     * object.status (Required): string. Whether this is the current observation of these units or
-     * a correction replaced it. Value enum: "current", "superseded". object.superseded_at
-     * (Optional): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-     * corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.supersedes_return_inspection_id (Optional):
-     * string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.updated_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Current version of this resource's owned state. Send it as `expected_version` when
-     * changing the resource to reject a stale write. Format: int64. minimum: 1.
-     * previous_attributes (Optional): object and {@link ReturnInspectionPreviousAttributes}.
-     * Previous values of changed top-level fields in data.object, at this delivery's API version.
-     * Nested changes include the whole previous top-level value. A value is null when the field
-     * was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.correction_reason (Optional): string or
-     * null. Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id`
-     * or `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other".
-     * previous_attributes.correction_reason.anyOf[1] (Value): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other".
-     * previous_attributes.correction_reason.anyOf[2] (Value): null.
-     * previous_attributes.correction_reason_message (Optional): string or null. Detail about
-     * `correction_reason`. previous_attributes.correction_reason_message.anyOf[1] (Value): string.
-     * Detail about `correction_reason`. previous_attributes.correction_reason_message.anyOf[2]
-     * (Value): null. previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.external_actor_id (Optional): string or null. Your identifier for
-     * the actor who recorded the event. Don't put secrets in this field.
-     * previous_attributes.external_actor_id.anyOf[1] (Value): string. Your identifier for the
-     * actor who recorded the event. Don't put secrets in this field. maxLength: 255. Example:
-     * "warehouse-1842". previous_attributes.external_actor_id.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.generated_dispositions (Optional): Array of {@link
-     * ReturnDispositionPreviousAttributes} or null. Dispositions Flint created when it recorded
-     * this observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-     * previous_attributes.generated_dispositions.anyOf[1] (Value): Array of {@link
-     * ReturnDispositionPreviousAttributes}. Dispositions Flint created when it recorded this
-     * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-     * previous_attributes.generated_dispositions.anyOf[1][] (Value): {@link
-     * ReturnDispositionPreviousAttributes}. previous_attributes.generated_dispositions.anyOf[2]
-     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
-     * Idempotency-Key of the request that created this resource. `null` when that request sent no
-     * key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
-     * null. previous_attributes.inspected_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.inspected_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.inspected_at.anyOf[2]
-     * (Value): null. previous_attributes.inspection_location_id (Optional): string or null.
-     * Location where the returned merchandise was inspected. Must match the receipt
-     * receiving_location_id. previous_attributes.inspection_location_id.anyOf[1] (Value): string.
-     * Location where the returned merchandise was inspected. Must match the receipt
-     * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * previous_attributes.inspection_location_id.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * ReturnInspectionLineItemPreviousAttributes} or null. The lines recorded.
-     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
-     * ReturnInspectionLineItemPreviousAttributes}. The lines recorded.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * ReturnInspectionLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.return_id (Optional): string or null. ID of the Return
-     * the goods belong to. previous_attributes.return_id.anyOf[1] (Value): string. ID of the
-     * Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     * previous_attributes.return_id.anyOf[2] (Value): null.
-     * previous_attributes.return_inspection_id (Optional): string or null. Unique identifier for
-     * this return inspection, prefixed `retins_`.
-     * previous_attributes.return_inspection_id.anyOf[1] (Value): string. Unique identifier for
-     * this return inspection, prefixed `retins_`. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.return_receipt_id (Optional): string or null. ID of the receipt being
-     * inspected. previous_attributes.return_receipt_id.anyOf[1] (Value): string. ID of the receipt
-     * being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-     * previous_attributes.return_receipt_id.anyOf[2] (Value): null.
-     * previous_attributes.source_system (Optional): {@link ReturnSourceSystemPreviousAttributes}
-     * or null. System that recorded the observation. `null` when no source system was recorded.
-     * previous_attributes.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystemPreviousAttributes}. previous_attributes.source_system.anyOf[2] (Value):
-     * null. previous_attributes.status (Optional): string or null. Whether this is the current
-     * observation of these units or a correction replaced it. Value enum: "current", "superseded".
-     * previous_attributes.status.anyOf[1] (Value): string. Whether this is the current observation
-     * of these units or a correction replaced it. Value enum: "current", "superseded".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.superseded_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.superseded_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.superseded_at.anyOf[2] (Value): null.
-     * previous_attributes.superseded_by_return_inspection_id (Optional): string or null. ID of the
-     * inspection that corrected this one. Absent while it is current.
-     * previous_attributes.superseded_by_return_inspection_id.anyOf[1] (Value): string. ID of the
-     * inspection that corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.superseded_by_return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.supersedes_return_inspection_id (Optional): string or null. ID of the
-     * inspection this one corrects. previous_attributes.supersedes_return_inspection_id.anyOf[1]
-     * (Value): string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.supersedes_return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. previous_attributes.version.anyOf[1] (Value): integer. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. Format: int64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * correction_reason (Optional): string. Why this observation replaces an earlier one. Send
-         * with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-         * "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason_message (Optional): string.
-         * Detail about `correction_reason`. created_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". external_actor_id (Optional):
-         * string. Your identifier for the actor who recorded the event. Don't put secrets in this
-         * field. maxLength: 255. Example: "warehouse-1842". external_reference_id (Optional):
-         * string. Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". generated_dispositions (Required): Array of {@link
-         * WebhookSnapshotReturnDisposition}. Dispositions Flint created when it recorded this
-         * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-         * generated_dispositions[] (Value): {@link WebhookSnapshotReturnDisposition}. A decision
-         * about how returned merchandise will be handled. idempotency_key (Optional): string or
-         * null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. inspected_at (Required): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". inspection_location_id (Required): string. Location
-         * where the returned merchandise was inspected. Must match the receipt
-         * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". line_items (Required):
-         * Array of {@link ReturnInspectionLineItem}. The lines recorded. line_items[] (Value):
-         * {@link ReturnInspectionLineItem}. The inspection result for a returned item. return_id
-         * (Required): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_inspection_id (Required): string. Unique
-         * identifier for this return inspection, prefixed `retins_`. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". return_receipt_id (Required): string. ID of the
-         * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". source_system
-         * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-         * warehouse system, with its own identifier. source_system.anyOf[2] (Value): null. status
-         * (Required): string. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". superseded_at (Optional):
-         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-         * corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". supersedes_return_inspection_id (Optional): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other".
-             */
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            /** Detail about `correction_reason`. */
-            "correction_reason_message"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_actor_id"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. [] (Value): {@link
-             * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-             * handled.
-             */
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource.
-             */
-            "idempotency_key"?: string | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "inspected_at": string;
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-             */
-            "inspection_location_id": string;
-            /**
-             * The lines recorded. [] (Value): {@link ReturnInspectionLineItem}. The inspection
-             * result for a returned item.
-             */
-            "line_items": Array<ReturnInspectionLineItem>;
-            /** ID of the Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-            "return_id": string;
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "return_inspection_id": string;
-            /** ID of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". */
-            "return_receipt_id": string;
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystem}. The system a return event came from,
-             * such as a point of sale or warehouse system, with its own identifier. anyOf[2]
-             * (Value): null.
-             */
-            "source_system": ((ReturnSourceSystem) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded".
-             */
-            "status": "current" | "superseded" | (string & {});
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "superseded_at"?: string;
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "superseded_by_return_inspection_id"?: string;
-            /**
-             * ID of the inspection this one corrects. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "supersedes_return_inspection_id"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. Format: int64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. correction_reason (Optional): string or null.
-         * Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id`
-         * or `supersedes_return_inspection_id`. Value enum: "entry_error",
-         * "duplicate_observation", "source_correction", "reconciliation_correction", "other".
-         * correction_reason.anyOf[1] (Value): string. Why this observation replaces an earlier
-         * one. Send with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`.
-         * Value enum: "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason.anyOf[2] (Value): null.
-         * correction_reason_message (Optional): string or null. Detail about `correction_reason`.
-         * correction_reason_message.anyOf[1] (Value): string. Detail about `correction_reason`.
-         * correction_reason_message.anyOf[2] (Value): null. created_at (Optional): string or null.
-         * RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * external_actor_id (Optional): string or null. Your identifier for the actor who recorded
-         * the event. Don't put secrets in this field. external_actor_id.anyOf[1] (Value): string.
-         * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-         * maxLength: 255. Example: "warehouse-1842". external_actor_id.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * generated_dispositions (Optional): Array of {@link ReturnDispositionPreviousAttributes}
-         * or null. Dispositions Flint created when it recorded this observation. Empty unless the
-         * policy's `receipt_disposition_mode` is `automatic`. generated_dispositions.anyOf[1]
-         * (Value): Array of {@link ReturnDispositionPreviousAttributes}. Dispositions Flint
-         * created when it recorded this observation. Empty unless the policy's
-         * `receipt_disposition_mode` is `automatic`. generated_dispositions.anyOf[1][] (Value):
-         * {@link ReturnDispositionPreviousAttributes}. generated_dispositions.anyOf[2] (Value):
-         * null. idempotency_key (Optional): string or null. The Idempotency-Key of the request
-         * that created this resource. `null` when that request sent no key, Flint created the
-         * resource, the reader isn't the caller that created it (another app install, a buyer, or
-         * the merchant reading an app's or buyer's record), or the caller that created an older
-         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. idempotency_key.anyOf[1] (Value): string.
-         * The Idempotency-Key of the request that created this resource. `null` when that request
-         * sent no key, Flint created the resource, the reader isn't the caller that created it
-         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
-         * the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. idempotency_key.anyOf[2] (Value): null. inspected_at (Optional): string or
-         * null. RFC3339 timestamp. inspected_at.anyOf[1] (Value): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". inspected_at.anyOf[2] (Value): null.
-         * inspection_location_id (Optional): string or null. Location where the returned
-         * merchandise was inspected. Must match the receipt receiving_location_id.
-         * inspection_location_id.anyOf[1] (Value): string. Location where the returned merchandise
-         * was inspected. Must match the receipt receiving_location_id. Example:
-         * "loc_01KEZF7C00CMHRRYA3MV996JB2". inspection_location_id.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link ReturnInspectionLineItemPreviousAttributes} or
-         * null. The lines recorded. line_items.anyOf[1] (Value): Array of {@link
-         * ReturnInspectionLineItemPreviousAttributes}. The lines recorded. line_items.anyOf[1][]
-         * (Value): {@link ReturnInspectionLineItemPreviousAttributes}. line_items.anyOf[2]
-         * (Value): null. return_id (Optional): string or null. ID of the Return the goods belong
-         * to. return_id.anyOf[1] (Value): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_id.anyOf[2] (Value): null. return_inspection_id
-         * (Optional): string or null. Unique identifier for this return inspection, prefixed
-         * `retins_`. return_inspection_id.anyOf[1] (Value): string. Unique identifier for this
-         * return inspection, prefixed `retins_`. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * return_inspection_id.anyOf[2] (Value): null. return_receipt_id (Optional): string or
-         * null. ID of the receipt being inspected. return_receipt_id.anyOf[1] (Value): string. ID
-         * of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-         * return_receipt_id.anyOf[2] (Value): null. source_system (Optional): {@link
-         * ReturnSourceSystemPreviousAttributes} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystemPreviousAttributes}. source_system.anyOf[2] (Value): null. status
-         * (Optional): string or null. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". status.anyOf[1] (Value):
-         * string. Whether this is the current observation of these units or a correction replaced
-         * it. Value enum: "current", "superseded". status.anyOf[2] (Value): null. superseded_at
-         * (Optional): string or null. RFC3339 timestamp. superseded_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_at.anyOf[2] (Value): null. superseded_by_return_inspection_id (Optional):
-         * string or null. ID of the inspection that corrected this one. Absent while it is
-         * current. superseded_by_return_inspection_id.anyOf[1] (Value): string. ID of the
-         * inspection that corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". superseded_by_return_inspection_id.anyOf[2]
-         * (Value): null. supersedes_return_inspection_id (Optional): string or null. ID of the
-         * inspection this one corrects. supersedes_return_inspection_id.anyOf[1] (Value): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * supersedes_return_inspection_id.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
-         * (Optional): integer or null. Current version of this resource's owned state. Send it as
-         * `expected_version` when changing the resource to reject a stale write. version.anyOf[1]
-         * (Value): integer. Current version of this resource's owned state. Send it as
-         * `expected_version` when changing the resource to reject a stale write. Format: int64.
-         * minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other". anyOf[1] (Value): string. Why this observation
-             * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-             * `supersedes_return_inspection_id`. Value enum: "entry_error",
-             * "duplicate_observation", "source_correction", "reconciliation_correction", "other".
-             * anyOf[2] (Value): null.
-             */
-            "correction_reason"?: (("entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {}))
-                | (null));
-            /**
-             * Detail about `correction_reason`. anyOf[1] (Value): string. Detail about
-             * `correction_reason`. anyOf[2] (Value): null.
-             */
-            "correction_reason_message"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. anyOf[1] (Value): string. Your identifier for the actor who recorded the
-             * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-             * anyOf[2] (Value): null.
-             */
-            "external_actor_id"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. anyOf[1] (Value): Array of
-             * {@link ReturnDispositionPreviousAttributes}. Dispositions Flint created when it
-             * recorded this observation. Empty unless the policy's `receipt_disposition_mode` is
-             * `automatic`. anyOf[1][] (Value): {@link ReturnDispositionPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "generated_dispositions"?: ((Array<ReturnDispositionPreviousAttributes>) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
-             * request that created this resource. `null` when that request sent no key, Flint
-             * created the resource, the reader isn't the caller that created it (another app
-             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-             * that created an older record is unknown. Filter its list with `idempotency_key` to
-             * find it. Recorded payloads, including replayed responses and webhook events, can
-             * return `null`. To find a key that a replay returns as `null`, read the resource.
-             * anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "inspected_at"?: ((string) | (null));
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. anyOf[1] (Value): string. Location where the returned
-             * merchandise was inspected. Must match the receipt receiving_location_id. Example:
-             * "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
-             */
-            "inspection_location_id"?: ((string) | (null));
-            /**
-             * The lines recorded. anyOf[1] (Value): Array of {@link
-             * ReturnInspectionLineItemPreviousAttributes}. The lines recorded. anyOf[1][] (Value):
-             * {@link ReturnInspectionLineItemPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "line_items"?: ((Array<ReturnInspectionLineItemPreviousAttributes>) | (null));
-            /**
-             * ID of the Return the goods belong to. anyOf[1] (Value): string. ID of the Return the
-             * goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
-             */
-            "return_id"?: ((string) | (null));
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. anyOf[1] (Value):
-             * string. Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-             */
-            "return_inspection_id"?: ((string) | (null));
-            /**
-             * ID of the receipt being inspected. anyOf[1] (Value): string. ID of the receipt being
-             * inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". anyOf[2] (Value): null.
-             */
-            "return_receipt_id"?: ((string) | (null));
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystemPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "source_system"?: ((ReturnSourceSystemPreviousAttributes) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded". anyOf[1] (Value): string. Whether this is the
-             * current observation of these units or a correction replaced it. Value enum:
-             * "current", "superseded". anyOf[2] (Value): null.
-             */
-            "status"?: (("current" | "superseded" | (string & {})) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "superseded_at"?: ((string) | (null));
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. anyOf[1]
-             * (Value): string. ID of the inspection that corrected this one. Absent while it is
-             * current. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-             */
-            "superseded_by_return_inspection_id"?: ((string) | (null));
-            /**
-             * ID of the inspection this one corrects. anyOf[1] (Value): string. ID of the
-             * inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2]
-             * (Value): null.
-             */
-            "supersedes_return_inspection_id"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
-             * version of this resource's owned state. Send it as `expected_version` when changing
-             * the resource to reject a stale write. Format: int64. minimum: 1. anyOf[2] (Value):
-             * null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "return_inspection.acceptance_decided". */
-    "event_type"?: "return_inspection.acceptance_decided";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
+export type RememberedBuyerTokenRequestInput = RememberedBuyerTokenRequest;
+export type RememberedBuyersLookupParams = (InputValue<RememberedBuyerTokenRequestInput>);
+export type RememberedBuyersRevokeParams = RememberedBuyersLookupParams;
 /**
- * The `return_inspection.acceptance_decided` webhook payload for the `merchant` event source.
- * Fields shared by merchant webhook payloads.
+ * Removes pending order discounts or promotions deferred to subscription billing. Send at least
+ * one ID across order_discount_ids and deferred_promotion_ids.
  */
-export type ReturnInspectionAcceptanceDecidedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+export type RemoveDiscountsRequest = ({
     /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.correction_reason (Optional): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other". object.correction_reason_message
-     * (Optional): string. Detail about `correction_reason`. object.created_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_actor_id (Optional): string. Your identifier for the actor who recorded the
-     * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842".
-     * object.generated_dispositions (Required): Array of {@link WebhookSnapshotReturnDisposition}.
-     * Dispositions Flint created when it recorded this observation. Empty unless the policy's
-     * `receipt_disposition_mode` is `automatic`. object.generated_dispositions[] (Value): {@link
-     * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-     * handled. object.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. object.inspected_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.inspection_location_id
-     * (Required): string. Location where the returned merchandise was inspected. Must match the
-     * receipt receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". object.line_items
-     * (Required): Array of {@link ReturnInspectionLineItem}. The lines recorded.
-     * object.line_items[] (Value): {@link ReturnInspectionLineItem}. The inspection result for a
-     * returned item. object.return_id (Required): string. ID of the Return the goods belong to.
-     * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". object.return_inspection_id (Required): string.
-     * Unique identifier for this return inspection, prefixed `retins_`. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.return_receipt_id (Required): string. ID of the
-     * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". object.source_system
-     * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation. `null`
-     * when no source system was recorded. object.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-     * warehouse system, with its own identifier. object.source_system.anyOf[2] (Value): null.
-     * object.status (Required): string. Whether this is the current observation of these units or
-     * a correction replaced it. Value enum: "current", "superseded". object.superseded_at
-     * (Optional): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-     * corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.supersedes_return_inspection_id (Optional):
-     * string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.updated_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Current version of this resource's owned state. Send it as `expected_version` when
-     * changing the resource to reject a stale write. Format: int64. minimum: 1.
-     * previous_attributes (Optional): object and {@link ReturnInspectionPreviousAttributes}.
-     * Previous values of changed top-level fields in data.object, at this delivery's API version.
-     * Nested changes include the whole previous top-level value. A value is null when the field
-     * was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.correction_reason (Optional): string or
-     * null. Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id`
-     * or `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other".
-     * previous_attributes.correction_reason.anyOf[1] (Value): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other".
-     * previous_attributes.correction_reason.anyOf[2] (Value): null.
-     * previous_attributes.correction_reason_message (Optional): string or null. Detail about
-     * `correction_reason`. previous_attributes.correction_reason_message.anyOf[1] (Value): string.
-     * Detail about `correction_reason`. previous_attributes.correction_reason_message.anyOf[2]
-     * (Value): null. previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.external_actor_id (Optional): string or null. Your identifier for
-     * the actor who recorded the event. Don't put secrets in this field.
-     * previous_attributes.external_actor_id.anyOf[1] (Value): string. Your identifier for the
-     * actor who recorded the event. Don't put secrets in this field. maxLength: 255. Example:
-     * "warehouse-1842". previous_attributes.external_actor_id.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.generated_dispositions (Optional): Array of {@link
-     * ReturnDispositionPreviousAttributes} or null. Dispositions Flint created when it recorded
-     * this observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-     * previous_attributes.generated_dispositions.anyOf[1] (Value): Array of {@link
-     * ReturnDispositionPreviousAttributes}. Dispositions Flint created when it recorded this
-     * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-     * previous_attributes.generated_dispositions.anyOf[1][] (Value): {@link
-     * ReturnDispositionPreviousAttributes}. previous_attributes.generated_dispositions.anyOf[2]
-     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
-     * Idempotency-Key of the request that created this resource. `null` when that request sent no
-     * key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
-     * null. previous_attributes.inspected_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.inspected_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.inspected_at.anyOf[2]
-     * (Value): null. previous_attributes.inspection_location_id (Optional): string or null.
-     * Location where the returned merchandise was inspected. Must match the receipt
-     * receiving_location_id. previous_attributes.inspection_location_id.anyOf[1] (Value): string.
-     * Location where the returned merchandise was inspected. Must match the receipt
-     * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * previous_attributes.inspection_location_id.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * ReturnInspectionLineItemPreviousAttributes} or null. The lines recorded.
-     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
-     * ReturnInspectionLineItemPreviousAttributes}. The lines recorded.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * ReturnInspectionLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.return_id (Optional): string or null. ID of the Return
-     * the goods belong to. previous_attributes.return_id.anyOf[1] (Value): string. ID of the
-     * Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     * previous_attributes.return_id.anyOf[2] (Value): null.
-     * previous_attributes.return_inspection_id (Optional): string or null. Unique identifier for
-     * this return inspection, prefixed `retins_`.
-     * previous_attributes.return_inspection_id.anyOf[1] (Value): string. Unique identifier for
-     * this return inspection, prefixed `retins_`. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.return_receipt_id (Optional): string or null. ID of the receipt being
-     * inspected. previous_attributes.return_receipt_id.anyOf[1] (Value): string. ID of the receipt
-     * being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-     * previous_attributes.return_receipt_id.anyOf[2] (Value): null.
-     * previous_attributes.source_system (Optional): {@link ReturnSourceSystemPreviousAttributes}
-     * or null. System that recorded the observation. `null` when no source system was recorded.
-     * previous_attributes.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystemPreviousAttributes}. previous_attributes.source_system.anyOf[2] (Value):
-     * null. previous_attributes.status (Optional): string or null. Whether this is the current
-     * observation of these units or a correction replaced it. Value enum: "current", "superseded".
-     * previous_attributes.status.anyOf[1] (Value): string. Whether this is the current observation
-     * of these units or a correction replaced it. Value enum: "current", "superseded".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.superseded_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.superseded_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.superseded_at.anyOf[2] (Value): null.
-     * previous_attributes.superseded_by_return_inspection_id (Optional): string or null. ID of the
-     * inspection that corrected this one. Absent while it is current.
-     * previous_attributes.superseded_by_return_inspection_id.anyOf[1] (Value): string. ID of the
-     * inspection that corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.superseded_by_return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.supersedes_return_inspection_id (Optional): string or null. ID of the
-     * inspection this one corrects. previous_attributes.supersedes_return_inspection_id.anyOf[1]
-     * (Value): string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.supersedes_return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. previous_attributes.version.anyOf[1] (Value): integer. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. Format: int64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     * IDs from the order's deferred_promotions to remove before payment. May be omitted or empty
+     * when order_discount_ids contains an ID. [] (Value): string. minLength: 1. Example:
+     * "dp_01KEZF7C00KR2DPPXEHRHG12N7".
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * correction_reason (Optional): string. Why this observation replaces an earlier one. Send
-         * with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-         * "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason_message (Optional): string.
-         * Detail about `correction_reason`. created_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". external_actor_id (Optional):
-         * string. Your identifier for the actor who recorded the event. Don't put secrets in this
-         * field. maxLength: 255. Example: "warehouse-1842". external_reference_id (Optional):
-         * string. Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". generated_dispositions (Required): Array of {@link
-         * WebhookSnapshotReturnDisposition}. Dispositions Flint created when it recorded this
-         * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-         * generated_dispositions[] (Value): {@link WebhookSnapshotReturnDisposition}. A decision
-         * about how returned merchandise will be handled. idempotency_key (Optional): string or
-         * null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. inspected_at (Required): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". inspection_location_id (Required): string. Location
-         * where the returned merchandise was inspected. Must match the receipt
-         * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". line_items (Required):
-         * Array of {@link ReturnInspectionLineItem}. The lines recorded. line_items[] (Value):
-         * {@link ReturnInspectionLineItem}. The inspection result for a returned item. return_id
-         * (Required): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_inspection_id (Required): string. Unique
-         * identifier for this return inspection, prefixed `retins_`. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". return_receipt_id (Required): string. ID of the
-         * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". source_system
-         * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-         * warehouse system, with its own identifier. source_system.anyOf[2] (Value): null. status
-         * (Required): string. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". superseded_at (Optional):
-         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-         * corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". supersedes_return_inspection_id (Optional): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other".
-             */
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            /** Detail about `correction_reason`. */
-            "correction_reason_message"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_actor_id"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. [] (Value): {@link
-             * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-             * handled.
-             */
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource.
-             */
-            "idempotency_key"?: string | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "inspected_at": string;
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-             */
-            "inspection_location_id": string;
-            /**
-             * The lines recorded. [] (Value): {@link ReturnInspectionLineItem}. The inspection
-             * result for a returned item.
-             */
-            "line_items": Array<ReturnInspectionLineItem>;
-            /** ID of the Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-            "return_id": string;
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "return_inspection_id": string;
-            /** ID of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". */
-            "return_receipt_id": string;
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystem}. The system a return event came from,
-             * such as a point of sale or warehouse system, with its own identifier. anyOf[2]
-             * (Value): null.
-             */
-            "source_system": ((ReturnSourceSystem) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded".
-             */
-            "status": "current" | "superseded" | (string & {});
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "superseded_at"?: string;
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "superseded_by_return_inspection_id"?: string;
-            /**
-             * ID of the inspection this one corrects. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "supersedes_return_inspection_id"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. Format: int64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. correction_reason (Optional): string or null.
-         * Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id`
-         * or `supersedes_return_inspection_id`. Value enum: "entry_error",
-         * "duplicate_observation", "source_correction", "reconciliation_correction", "other".
-         * correction_reason.anyOf[1] (Value): string. Why this observation replaces an earlier
-         * one. Send with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`.
-         * Value enum: "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason.anyOf[2] (Value): null.
-         * correction_reason_message (Optional): string or null. Detail about `correction_reason`.
-         * correction_reason_message.anyOf[1] (Value): string. Detail about `correction_reason`.
-         * correction_reason_message.anyOf[2] (Value): null. created_at (Optional): string or null.
-         * RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * external_actor_id (Optional): string or null. Your identifier for the actor who recorded
-         * the event. Don't put secrets in this field. external_actor_id.anyOf[1] (Value): string.
-         * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-         * maxLength: 255. Example: "warehouse-1842". external_actor_id.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * generated_dispositions (Optional): Array of {@link ReturnDispositionPreviousAttributes}
-         * or null. Dispositions Flint created when it recorded this observation. Empty unless the
-         * policy's `receipt_disposition_mode` is `automatic`. generated_dispositions.anyOf[1]
-         * (Value): Array of {@link ReturnDispositionPreviousAttributes}. Dispositions Flint
-         * created when it recorded this observation. Empty unless the policy's
-         * `receipt_disposition_mode` is `automatic`. generated_dispositions.anyOf[1][] (Value):
-         * {@link ReturnDispositionPreviousAttributes}. generated_dispositions.anyOf[2] (Value):
-         * null. idempotency_key (Optional): string or null. The Idempotency-Key of the request
-         * that created this resource. `null` when that request sent no key, Flint created the
-         * resource, the reader isn't the caller that created it (another app install, a buyer, or
-         * the merchant reading an app's or buyer's record), or the caller that created an older
-         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. idempotency_key.anyOf[1] (Value): string.
-         * The Idempotency-Key of the request that created this resource. `null` when that request
-         * sent no key, Flint created the resource, the reader isn't the caller that created it
-         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
-         * the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. idempotency_key.anyOf[2] (Value): null. inspected_at (Optional): string or
-         * null. RFC3339 timestamp. inspected_at.anyOf[1] (Value): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". inspected_at.anyOf[2] (Value): null.
-         * inspection_location_id (Optional): string or null. Location where the returned
-         * merchandise was inspected. Must match the receipt receiving_location_id.
-         * inspection_location_id.anyOf[1] (Value): string. Location where the returned merchandise
-         * was inspected. Must match the receipt receiving_location_id. Example:
-         * "loc_01KEZF7C00CMHRRYA3MV996JB2". inspection_location_id.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link ReturnInspectionLineItemPreviousAttributes} or
-         * null. The lines recorded. line_items.anyOf[1] (Value): Array of {@link
-         * ReturnInspectionLineItemPreviousAttributes}. The lines recorded. line_items.anyOf[1][]
-         * (Value): {@link ReturnInspectionLineItemPreviousAttributes}. line_items.anyOf[2]
-         * (Value): null. return_id (Optional): string or null. ID of the Return the goods belong
-         * to. return_id.anyOf[1] (Value): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_id.anyOf[2] (Value): null. return_inspection_id
-         * (Optional): string or null. Unique identifier for this return inspection, prefixed
-         * `retins_`. return_inspection_id.anyOf[1] (Value): string. Unique identifier for this
-         * return inspection, prefixed `retins_`. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * return_inspection_id.anyOf[2] (Value): null. return_receipt_id (Optional): string or
-         * null. ID of the receipt being inspected. return_receipt_id.anyOf[1] (Value): string. ID
-         * of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-         * return_receipt_id.anyOf[2] (Value): null. source_system (Optional): {@link
-         * ReturnSourceSystemPreviousAttributes} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystemPreviousAttributes}. source_system.anyOf[2] (Value): null. status
-         * (Optional): string or null. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". status.anyOf[1] (Value):
-         * string. Whether this is the current observation of these units or a correction replaced
-         * it. Value enum: "current", "superseded". status.anyOf[2] (Value): null. superseded_at
-         * (Optional): string or null. RFC3339 timestamp. superseded_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_at.anyOf[2] (Value): null. superseded_by_return_inspection_id (Optional):
-         * string or null. ID of the inspection that corrected this one. Absent while it is
-         * current. superseded_by_return_inspection_id.anyOf[1] (Value): string. ID of the
-         * inspection that corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". superseded_by_return_inspection_id.anyOf[2]
-         * (Value): null. supersedes_return_inspection_id (Optional): string or null. ID of the
-         * inspection this one corrects. supersedes_return_inspection_id.anyOf[1] (Value): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * supersedes_return_inspection_id.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
-         * (Optional): integer or null. Current version of this resource's owned state. Send it as
-         * `expected_version` when changing the resource to reject a stale write. version.anyOf[1]
-         * (Value): integer. Current version of this resource's owned state. Send it as
-         * `expected_version` when changing the resource to reject a stale write. Format: int64.
-         * minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other". anyOf[1] (Value): string. Why this observation
-             * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-             * `supersedes_return_inspection_id`. Value enum: "entry_error",
-             * "duplicate_observation", "source_correction", "reconciliation_correction", "other".
-             * anyOf[2] (Value): null.
-             */
-            "correction_reason"?: (("entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {}))
-                | (null));
-            /**
-             * Detail about `correction_reason`. anyOf[1] (Value): string. Detail about
-             * `correction_reason`. anyOf[2] (Value): null.
-             */
-            "correction_reason_message"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. anyOf[1] (Value): string. Your identifier for the actor who recorded the
-             * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-             * anyOf[2] (Value): null.
-             */
-            "external_actor_id"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. anyOf[1] (Value): Array of
-             * {@link ReturnDispositionPreviousAttributes}. Dispositions Flint created when it
-             * recorded this observation. Empty unless the policy's `receipt_disposition_mode` is
-             * `automatic`. anyOf[1][] (Value): {@link ReturnDispositionPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "generated_dispositions"?: ((Array<ReturnDispositionPreviousAttributes>) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
-             * request that created this resource. `null` when that request sent no key, Flint
-             * created the resource, the reader isn't the caller that created it (another app
-             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-             * that created an older record is unknown. Filter its list with `idempotency_key` to
-             * find it. Recorded payloads, including replayed responses and webhook events, can
-             * return `null`. To find a key that a replay returns as `null`, read the resource.
-             * anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "inspected_at"?: ((string) | (null));
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. anyOf[1] (Value): string. Location where the returned
-             * merchandise was inspected. Must match the receipt receiving_location_id. Example:
-             * "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
-             */
-            "inspection_location_id"?: ((string) | (null));
-            /**
-             * The lines recorded. anyOf[1] (Value): Array of {@link
-             * ReturnInspectionLineItemPreviousAttributes}. The lines recorded. anyOf[1][] (Value):
-             * {@link ReturnInspectionLineItemPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "line_items"?: ((Array<ReturnInspectionLineItemPreviousAttributes>) | (null));
-            /**
-             * ID of the Return the goods belong to. anyOf[1] (Value): string. ID of the Return the
-             * goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
-             */
-            "return_id"?: ((string) | (null));
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. anyOf[1] (Value):
-             * string. Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-             */
-            "return_inspection_id"?: ((string) | (null));
-            /**
-             * ID of the receipt being inspected. anyOf[1] (Value): string. ID of the receipt being
-             * inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". anyOf[2] (Value): null.
-             */
-            "return_receipt_id"?: ((string) | (null));
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystemPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "source_system"?: ((ReturnSourceSystemPreviousAttributes) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded". anyOf[1] (Value): string. Whether this is the
-             * current observation of these units or a correction replaced it. Value enum:
-             * "current", "superseded". anyOf[2] (Value): null.
-             */
-            "status"?: (("current" | "superseded" | (string & {})) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "superseded_at"?: ((string) | (null));
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. anyOf[1]
-             * (Value): string. ID of the inspection that corrected this one. Absent while it is
-             * current. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-             */
-            "superseded_by_return_inspection_id"?: ((string) | (null));
-            /**
-             * ID of the inspection this one corrects. anyOf[1] (Value): string. ID of the
-             * inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2]
-             * (Value): null.
-             */
-            "supersedes_return_inspection_id"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
-             * version of this resource's owned state. Send it as `expected_version` when changing
-             * the resource to reject a stale write. Format: int64. minimum: 1. anyOf[2] (Value):
-             * null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "return_inspection.acceptance_decided". */
-    "event_type"?: "return_inspection.acceptance_decided";
-});
-export type ReturnInspectionCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            "correction_reason_message"?: string;
-            "created_at": string;
-            "external_actor_id"?: string;
-            "external_reference_id"?: string;
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            "idempotency_key"?: string | null;
-            "inspected_at": string;
-            "inspection_location_id": string;
-            "line_items": Array<ReturnInspectionLineItem>;
-            "return_id": string;
-            "return_inspection_id": string;
-            "return_receipt_id": string;
-            "source_system": ((ReturnSourceSystem) | (null));
-            "status": "current" | "superseded" | (string & {});
-            "superseded_at"?: string;
-            "superseded_by_return_inspection_id"?: string;
-            "supersedes_return_inspection_id"?: string;
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "return_inspection.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            "correction_reason_message"?: string;
-            "created_at": string;
-            "external_actor_id"?: string;
-            "external_reference_id"?: string;
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            "idempotency_key"?: string | null;
-            "inspected_at": string;
-            "inspection_location_id": string;
-            "line_items": Array<ReturnInspectionLineItem>;
-            "return_id": string;
-            "return_inspection_id": string;
-            "return_receipt_id": string;
-            "source_system": ((ReturnSourceSystem) | (null));
-            "status": "current" | "superseded" | (string & {});
-            "superseded_at"?: string;
-            "superseded_by_return_inspection_id"?: string;
-            "supersedes_return_inspection_id"?: string;
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "return_inspection.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "return_inspection.created";
-});
+    "deferred_promotion_ids"?: Array<string>;
+    /**
+     * Optional order version from the last order read. The mutation fails if the order changed.
+     * Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * IDs from the order's discounts to remove. May be omitted or empty when
+     * deferred_promotion_ids contains an ID. [] (Value): string. minLength: 1. Example:
+     * "ad_01KEZF7C00T30DH97GR0A9BF31".
+     */
+    "order_discount_ids"?: Array<string>;
+})
+    & (({
+    /** IDs of the order discounts to remove. minItems: 1. */
+    "order_discount_ids": unknown;
+})
+    | ({
+    /**
+     * IDs from the order's deferred_promotions to remove before payment. May be omitted or empty
+     * when order_discount_ids contains an ID. minItems: 1.
+     */
+    "deferred_promotion_ids": unknown;
+})
+    | (Record<string, unknown>));
 /**
- * The `return_inspection.created` webhook payload for the `installed_merchants` event source.
- * Fields shared by partner webhook payloads.
+ * Removes pending order discounts or promotions deferred to subscription billing. Send at least
+ * one ID across order_discount_ids and deferred_promotion_ids.
  */
-export type ReturnInspectionCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+export type RemoveDiscountsRequestInput = ({
     /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.correction_reason (Optional): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other". object.correction_reason_message
-     * (Optional): string. Detail about `correction_reason`. object.created_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_actor_id (Optional): string. Your identifier for the actor who recorded the
-     * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842".
-     * object.generated_dispositions (Required): Array of {@link WebhookSnapshotReturnDisposition}.
-     * Dispositions Flint created when it recorded this observation. Empty unless the policy's
-     * `receipt_disposition_mode` is `automatic`. object.generated_dispositions[] (Value): {@link
-     * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-     * handled. object.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. object.inspected_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.inspection_location_id
-     * (Required): string. Location where the returned merchandise was inspected. Must match the
-     * receipt receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". object.line_items
-     * (Required): Array of {@link ReturnInspectionLineItem}. The lines recorded.
-     * object.line_items[] (Value): {@link ReturnInspectionLineItem}. The inspection result for a
-     * returned item. object.return_id (Required): string. ID of the Return the goods belong to.
-     * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". object.return_inspection_id (Required): string.
-     * Unique identifier for this return inspection, prefixed `retins_`. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.return_receipt_id (Required): string. ID of the
-     * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". object.source_system
-     * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation. `null`
-     * when no source system was recorded. object.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-     * warehouse system, with its own identifier. object.source_system.anyOf[2] (Value): null.
-     * object.status (Required): string. Whether this is the current observation of these units or
-     * a correction replaced it. Value enum: "current", "superseded". object.superseded_at
-     * (Optional): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-     * corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.supersedes_return_inspection_id (Optional):
-     * string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.updated_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Current version of this resource's owned state. Send it as `expected_version` when
-     * changing the resource to reject a stale write. Format: int64. minimum: 1.
+     * IDs from the order's deferred_promotions to remove before payment. May be omitted or empty
+     * when order_discount_ids contains an ID. [] (Value): string. minLength: 1. Example:
+     * "dp_01KEZF7C00KR2DPPXEHRHG12N7".
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * correction_reason (Optional): string. Why this observation replaces an earlier one. Send
-         * with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-         * "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason_message (Optional): string.
-         * Detail about `correction_reason`. created_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". external_actor_id (Optional):
-         * string. Your identifier for the actor who recorded the event. Don't put secrets in this
-         * field. maxLength: 255. Example: "warehouse-1842". external_reference_id (Optional):
-         * string. Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". generated_dispositions (Required): Array of {@link
-         * WebhookSnapshotReturnDisposition}. Dispositions Flint created when it recorded this
-         * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-         * generated_dispositions[] (Value): {@link WebhookSnapshotReturnDisposition}. A decision
-         * about how returned merchandise will be handled. idempotency_key (Optional): string or
-         * null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. inspected_at (Required): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". inspection_location_id (Required): string. Location
-         * where the returned merchandise was inspected. Must match the receipt
-         * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". line_items (Required):
-         * Array of {@link ReturnInspectionLineItem}. The lines recorded. line_items[] (Value):
-         * {@link ReturnInspectionLineItem}. The inspection result for a returned item. return_id
-         * (Required): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_inspection_id (Required): string. Unique
-         * identifier for this return inspection, prefixed `retins_`. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". return_receipt_id (Required): string. ID of the
-         * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". source_system
-         * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-         * warehouse system, with its own identifier. source_system.anyOf[2] (Value): null. status
-         * (Required): string. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". superseded_at (Optional):
-         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-         * corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". supersedes_return_inspection_id (Optional): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other".
-             */
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            /** Detail about `correction_reason`. */
-            "correction_reason_message"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_actor_id"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. [] (Value): {@link
-             * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-             * handled.
-             */
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource.
-             */
-            "idempotency_key"?: string | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "inspected_at": string;
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-             */
-            "inspection_location_id": string;
-            /**
-             * The lines recorded. [] (Value): {@link ReturnInspectionLineItem}. The inspection
-             * result for a returned item.
-             */
-            "line_items": Array<ReturnInspectionLineItem>;
-            /** ID of the Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-            "return_id": string;
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "return_inspection_id": string;
-            /** ID of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". */
-            "return_receipt_id": string;
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystem}. The system a return event came from,
-             * such as a point of sale or warehouse system, with its own identifier. anyOf[2]
-             * (Value): null.
-             */
-            "source_system": ((ReturnSourceSystem) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded".
-             */
-            "status": "current" | "superseded" | (string & {});
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "superseded_at"?: string;
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "superseded_by_return_inspection_id"?: string;
-            /**
-             * ID of the inspection this one corrects. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "supersedes_return_inspection_id"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. Format: int64. minimum: 1.
-             */
-            "version": number;
-        };
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "return_inspection.created". */
-    "event_type"?: "return_inspection.created";
+    "deferred_promotion_ids"?: Array<string>;
     /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     * Optional order version from the last order read. The mutation fails if the order changed.
+     * Format: int64. minimum: 1.
      */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `return_inspection.created` webhook payload for the `merchant` event source. Fields shared
- * by merchant webhook payloads.
- */
-export type ReturnInspectionCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+    "expected_version"?: number;
     /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.correction_reason (Optional): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other". object.correction_reason_message
-     * (Optional): string. Detail about `correction_reason`. object.created_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_actor_id (Optional): string. Your identifier for the actor who recorded the
-     * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842".
-     * object.generated_dispositions (Required): Array of {@link WebhookSnapshotReturnDisposition}.
-     * Dispositions Flint created when it recorded this observation. Empty unless the policy's
-     * `receipt_disposition_mode` is `automatic`. object.generated_dispositions[] (Value): {@link
-     * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-     * handled. object.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. object.inspected_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.inspection_location_id
-     * (Required): string. Location where the returned merchandise was inspected. Must match the
-     * receipt receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". object.line_items
-     * (Required): Array of {@link ReturnInspectionLineItem}. The lines recorded.
-     * object.line_items[] (Value): {@link ReturnInspectionLineItem}. The inspection result for a
-     * returned item. object.return_id (Required): string. ID of the Return the goods belong to.
-     * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". object.return_inspection_id (Required): string.
-     * Unique identifier for this return inspection, prefixed `retins_`. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.return_receipt_id (Required): string. ID of the
-     * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". object.source_system
-     * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation. `null`
-     * when no source system was recorded. object.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-     * warehouse system, with its own identifier. object.source_system.anyOf[2] (Value): null.
-     * object.status (Required): string. Whether this is the current observation of these units or
-     * a correction replaced it. Value enum: "current", "superseded". object.superseded_at
-     * (Optional): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-     * corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.supersedes_return_inspection_id (Optional):
-     * string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.updated_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Current version of this resource's owned state. Send it as `expected_version` when
-     * changing the resource to reject a stale write. Format: int64. minimum: 1.
+     * IDs from the order's discounts to remove. May be omitted or empty when
+     * deferred_promotion_ids contains an ID. [] (Value): string. minLength: 1. Example:
+     * "ad_01KEZF7C00T30DH97GR0A9BF31".
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * correction_reason (Optional): string. Why this observation replaces an earlier one. Send
-         * with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-         * "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason_message (Optional): string.
-         * Detail about `correction_reason`. created_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". external_actor_id (Optional):
-         * string. Your identifier for the actor who recorded the event. Don't put secrets in this
-         * field. maxLength: 255. Example: "warehouse-1842". external_reference_id (Optional):
-         * string. Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". generated_dispositions (Required): Array of {@link
-         * WebhookSnapshotReturnDisposition}. Dispositions Flint created when it recorded this
-         * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-         * generated_dispositions[] (Value): {@link WebhookSnapshotReturnDisposition}. A decision
-         * about how returned merchandise will be handled. idempotency_key (Optional): string or
-         * null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. inspected_at (Required): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". inspection_location_id (Required): string. Location
-         * where the returned merchandise was inspected. Must match the receipt
-         * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". line_items (Required):
-         * Array of {@link ReturnInspectionLineItem}. The lines recorded. line_items[] (Value):
-         * {@link ReturnInspectionLineItem}. The inspection result for a returned item. return_id
-         * (Required): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_inspection_id (Required): string. Unique
-         * identifier for this return inspection, prefixed `retins_`. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". return_receipt_id (Required): string. ID of the
-         * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". source_system
-         * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-         * warehouse system, with its own identifier. source_system.anyOf[2] (Value): null. status
-         * (Required): string. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". superseded_at (Optional):
-         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-         * corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". supersedes_return_inspection_id (Optional): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other".
-             */
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            /** Detail about `correction_reason`. */
-            "correction_reason_message"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_actor_id"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. [] (Value): {@link
-             * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-             * handled.
-             */
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource.
-             */
-            "idempotency_key"?: string | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "inspected_at": string;
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-             */
-            "inspection_location_id": string;
-            /**
-             * The lines recorded. [] (Value): {@link ReturnInspectionLineItem}. The inspection
-             * result for a returned item.
-             */
-            "line_items": Array<ReturnInspectionLineItem>;
-            /** ID of the Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-            "return_id": string;
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "return_inspection_id": string;
-            /** ID of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". */
-            "return_receipt_id": string;
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystem}. The system a return event came from,
-             * such as a point of sale or warehouse system, with its own identifier. anyOf[2]
-             * (Value): null.
-             */
-            "source_system": ((ReturnSourceSystem) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded".
-             */
-            "status": "current" | "superseded" | (string & {});
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "superseded_at"?: string;
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "superseded_by_return_inspection_id"?: string;
-            /**
-             * ID of the inspection this one corrects. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "supersedes_return_inspection_id"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. Format: int64. minimum: 1.
-             */
-            "version": number;
-        };
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "return_inspection.created". */
-    "event_type"?: "return_inspection.created";
-});
-/** The inspection result for a returned item. */
-export type ReturnInspectionLineItem = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "acceptance_decided_at"?: string;
+    "order_discount_ids"?: Array<string>;
+})
+    & (({
+    /** IDs of the order discounts to remove. minItems: 1. */
+    "order_discount_ids": unknown;
+})
+    | ({
     /**
-     * Who made the acceptance decision. Who performed a return action: a buyer, merchant,
-     * integration, or the system, with an optional ID.
+     * IDs from the order's deferred_promotions to remove before payment. May be omitted or empty
+     * when order_discount_ids contains an ID. minItems: 1.
      */
-    "acceptance_decided_by"?: ReturnActor;
+    "deferred_promotion_ids": unknown;
+}));
+/** The request body for: Remove keys from a license key pool. */
+export type RemoveLicenseKeyPoolKeysRequest = (({
+    /** Full key values from the recall list, in request order. minItems: 1. maxItems: 1000. [] (Value): string. A full key. After trimming surrounding whitespace, it must have 8 to 255 printable ASCII characters. minLength: 1. pattern: ^[	      -
+    
+       ]*[!-~][ -~]{6,253}[!-~][	      -
+    
+       ]*$. */
+    "keys": Array<string>;
+})
+    | ({
     /**
-     * Why the units were accepted or rejected after review. Value enum: "inspection_result",
-     * "return_policy", "manual_review", "other".
+     * Pool key IDs from the masked key list, in request order. minItems: 1. maxItems: 1000. []
+     * (Value): string. minLength: 1. pattern: ^lkpk_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lkpk_01KEZF7C004XWT0EAW2ZQGG93S".
      */
-    "acceptance_decision_reason"?: "inspection_result" | "return_policy" | "manual_review" | "other" | (string & {});
-    /** Detail about `acceptance_decision_reason`. */
-    "acceptance_decision_reason_message"?: string;
+    "license_key_pool_key_ids": Array<string>;
+})
+    | (Record<string, unknown>));
+/** The request body for: Remove keys from a license key pool. */
+export type RemoveLicenseKeyPoolKeysRequestInput = (({
+    /** Full key values from the recall list, in request order. minItems: 1. maxItems: 1000. [] (Value): string. A full key. After trimming surrounding whitespace, it must have 8 to 255 printable ASCII characters. minLength: 1. pattern: ^[	      -
+    
+       ]*[!-~][ -~]{6,253}[!-~][	      -
+    
+       ]*$. */
+    "keys": Array<string>;
+})
+    | ({
     /**
-     * Whether the inspected units were accepted, rejected, or need a merchant's decision. Value
-     * enum: "accepted", "rejected", "review_required".
+     * Pool key IDs from the masked key list, in request order. minItems: 1. maxItems: 1000. []
+     * (Value): string. minLength: 1. pattern: ^lkpk_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "lkpk_01KEZF7C004XWT0EAW2ZQGG93S".
      */
-    "acceptance_status": "accepted" | "rejected" | "review_required" | (string & {});
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "available_disposition_quantity": number;
+    "license_key_pool_key_ids": Array<string>;
+}));
+/** The request body for: Remove subscription promotions. */
+export type RemoveSubscriptionPromotionsRequest = {
     /**
-     * `undetermined`: The item's condition could not be assessed. Value enum: "new", "unopened",
-     * "opened", "used", "damaged", "defective", "incomplete", "undetermined".
+     * Remove only if this matches the subscription's current version. Format: uint64. minimum: 1.
      */
-    "condition": "new"
-        | "unopened"
-        | "opened"
-        | "used"
-        | "damaged"
-        | "defective"
-        | "incomplete"
-        | "undetermined"
-        | (string & {});
+    "expected_version"?: number;
     /**
-     * What the inspection found. Up to 50 values, none repeated. [] enum: "matches_expected_item",
-     * "wrong_item", "damaged", "defective", "used", "missing_parts", "empty_package",
-     * "counterfeit_suspected", "other". [] (Value): string. Value enum: "matches_expected_item",
-     * "wrong_item", "damaged", "defective", "used", "missing_parts", "empty_package",
-     * "counterfeit_suspected", "other".
+     * Active or scheduled promotions to remove. Renewal orders created after removal omit them;
+     * paid orders and the unpaid past_due order keep their discounts. Consumed cycles are kept for
+     * reattachment. minItems: 1. maxItems: 5. uniqueItems: true. [] (Value): string. minLength: 1.
+     * pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
      */
-    "finding_codes": Array<"matches_expected_item"
-        | "wrong_item"
-        | "damaged"
-        | "defective"
-        | "used"
-        | "missing_parts"
-        | "empty_package"
-        | "counterfeit_suspected"
-        | "other"
-        | (string & {})>;
-    /** Note for your own team about this line. */
-    "internal_note"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * Return that owns return_line_item_id. `null` when return_line_item_id is null. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id": string | null;
-    /** ID of the inspection the line belongs to. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". */
-    "return_inspection_id": string;
-    /**
-     * Unique identifier for this return inspection line item, prefixed `retinli_`. Example:
-     * "retinli_01KEZF7C0039VC3XNJ3ZTX8PV4".
-     */
-    "return_inspection_line_item_id": string;
-    /** ID of the Return line inspected. Example: "retli_01KEZF7C00R813VR7ECXS062QG". */
-    "return_line_item_id"?: string;
-    /**
-     * Receipt that owns return_receipt_line_item_id. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-     */
-    "return_receipt_id": string;
-    /** ID of the receipt line inspected. Example: "retrcli_01KEZF7C00BCEA2ZKN4H8WYWXE". */
-    "return_receipt_line_item_id": string;
-    /**
-     * Actions that can succeed now. Actions the API key or token doesn't have the scope for are
-     * left out. `decide` is listed while the inspection is current and the line's
-     * `acceptance_status` is `review_required`. Otherwise empty. [] enum: "decide". [] (Value):
-     * string. Value enum: "decide".
-     */
-    "supported_actions": Array<"decide" | (string & {})>;
+    "promotion_ids": Array<string>;
 };
-export type ReturnInspectionLineItemPreviousAttributes = {
+/** The request body for: Remove subscription promotions. */
+export type RemoveSubscriptionPromotionsRequestInput = RemoveSubscriptionPromotionsRequest;
+/** The request body for: Renew subscription now. */
+export type RenewSubscriptionRequestInput = ConfigurationVersionRequestInput;
+/** The request body for: Reopen return. */
+export type ReopenReturnRequest = {
     /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: int64. minimum: 1.
      */
-    "acceptance_decided_at"?: ((string) | (null));
+    "expected_version"?: number;
     /**
-     * Who made the acceptance decision. anyOf[1] (Value): {@link ReturnActorPreviousAttributes}.
-     * anyOf[2] (Value): null.
+     * Why the Return is being reopened. Value enum: "linked_effect_changed",
+     * "correction_required", "additional_merchandise_received", "merchant_request", "other".
      */
-    "acceptance_decided_by"?: ((ReturnActorPreviousAttributes) | (null));
-    /**
-     * Why the units were accepted or rejected after review. Value enum: "inspection_result",
-     * "return_policy", "manual_review", "other". anyOf[1] (Value): string. Why the units were
-     * accepted or rejected after review. Value enum: "inspection_result", "return_policy",
-     * "manual_review", "other". anyOf[2] (Value): null.
-     */
-    "acceptance_decision_reason"?: (("inspection_result" | "return_policy" | "manual_review" | "other" | (string & {})) | (null));
-    /**
-     * Detail about `acceptance_decision_reason`. anyOf[1] (Value): string. Detail about
-     * `acceptance_decision_reason`. anyOf[2] (Value): null.
-     */
-    "acceptance_decision_reason_message"?: ((string) | (null));
-    /**
-     * Whether the inspected units were accepted, rejected, or need a merchant's decision. Value
-     * enum: "accepted", "rejected", "review_required". anyOf[1] (Value): string. Whether the
-     * inspected units were accepted, rejected, or need a merchant's decision. Value enum:
-     * "accepted", "rejected", "review_required". anyOf[2] (Value): null.
-     */
-    "acceptance_status"?: (("accepted" | "rejected" | "review_required" | (string & {})) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "available_disposition_quantity"?: ((number) | (null));
-    /**
-     * `undetermined`: The item's condition could not be assessed. Value enum: "new", "unopened",
-     * "opened", "used", "damaged", "defective", "incomplete", "undetermined". anyOf[1] (Value):
-     * string. `undetermined`: The item's condition could not be assessed. Value enum: "new",
-     * "unopened", "opened", "used", "damaged", "defective", "incomplete", "undetermined". anyOf[2]
-     * (Value): null.
-     */
-    "condition"?: (("new"
-        | "unopened"
-        | "opened"
-        | "used"
-        | "damaged"
-        | "defective"
-        | "incomplete"
-        | "undetermined"
-        | (string & {}))
-        | (null));
-    /**
-     * What the inspection found. Up to 50 values, none repeated. [] enum: "matches_expected_item",
-     * "wrong_item", "damaged", "defective", "used", "missing_parts", "empty_package",
-     * "counterfeit_suspected", "other". anyOf[1] (Value): Array of string. What the inspection
-     * found. Up to 50 values, none repeated. [] enum: "matches_expected_item", "wrong_item",
-     * "damaged", "defective", "used", "missing_parts", "empty_package", "counterfeit_suspected",
-     * "other". anyOf[1][] (Value): string. Value enum: "matches_expected_item", "wrong_item",
-     * "damaged", "defective", "used", "missing_parts", "empty_package", "counterfeit_suspected",
-     * "other". anyOf[2] (Value): null.
-     */
-    "finding_codes"?: ((Array<"matches_expected_item"
-        | "wrong_item"
-        | "damaged"
-        | "defective"
-        | "used"
-        | "missing_parts"
-        | "empty_package"
-        | "counterfeit_suspected"
+    "reason": "linked_effect_changed"
+        | "correction_required"
+        | "additional_merchandise_received"
+        | "merchant_request"
         | "other"
-        | (string & {})>)
-        | (null));
-    /**
-     * Note for your own team about this line. anyOf[1] (Value): string. Note for your own team
-     * about this line. anyOf[2] (Value): null.
-     */
-    "internal_note"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "quantity"?: ((number) | (null));
-    /**
-     * Return that owns return_line_item_id. `null` when return_line_item_id is null. anyOf[1]
-     * (Value): string. Return that owns return_line_item_id. `null` when return_line_item_id is
-     * null. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
-     */
-    "return_id"?: ((string) | (null));
-    /**
-     * ID of the inspection the line belongs to. anyOf[1] (Value): string. ID of the inspection the
-     * line belongs to. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-     */
-    "return_inspection_id"?: ((string) | (null));
-    /**
-     * Unique identifier for this return inspection line item, prefixed `retinli_`. anyOf[1]
-     * (Value): string. Unique identifier for this return inspection line item, prefixed
-     * `retinli_`. Example: "retinli_01KEZF7C0039VC3XNJ3ZTX8PV4". anyOf[2] (Value): null.
-     */
-    "return_inspection_line_item_id"?: ((string) | (null));
-    /**
-     * ID of the Return line inspected. anyOf[1] (Value): string. ID of the Return line inspected.
-     * Example: "retli_01KEZF7C00R813VR7ECXS062QG". anyOf[2] (Value): null.
-     */
-    "return_line_item_id"?: ((string) | (null));
-    /**
-     * Receipt that owns return_receipt_line_item_id. anyOf[1] (Value): string. Receipt that owns
-     * return_receipt_line_item_id. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". anyOf[2] (Value):
-     * null.
-     */
-    "return_receipt_id"?: ((string) | (null));
-    /**
-     * ID of the receipt line inspected. anyOf[1] (Value): string. ID of the receipt line
-     * inspected. Example: "retrcli_01KEZF7C00BCEA2ZKN4H8WYWXE". anyOf[2] (Value): null.
-     */
-    "return_receipt_line_item_id"?: ((string) | (null));
-    /**
-     * Actions that can succeed now. Actions the API key or token doesn't have the scope for are
-     * left out. `decide` is listed while the inspection is current and the line's
-     * `acceptance_status` is `review_required`. Otherwise empty. [] enum: "decide". anyOf[1]
-     * (Value): Array of string. Actions that can succeed now. Actions the API key or token doesn't
-     * have the scope for are left out. `decide` is listed while the inspection is current and the
-     * line's `acceptance_status` is `review_required`. Otherwise empty. [] enum: "decide".
-     * anyOf[1][] (Value): string. Value enum: "decide". anyOf[2] (Value): null.
-     */
-    "supported_actions"?: ((Array<"decide" | (string & {})>) | (null));
+        | (string & {});
+    /** Optional detail about `reason`, kept with the record. minLength: 1. */
+    "reason_message"?: string;
 };
-/**
- * The inspection result for one received return line: acceptance status, condition, and findings.
- */
-export type ReturnInspectionLineItemRequest = ({
+/** The request body for: Reopen return. */
+export type ReopenReturnRequestInput = {
     /**
-     * Whether the inspected units were accepted, rejected, or need a merchant's decision. Value
-     * enum: "accepted", "rejected", "review_required".
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: int64. minimum: 1.
      */
-    "acceptance_status": "accepted" | "rejected" | "review_required" | (string & {});
+    "expected_version"?: number;
     /**
-     * `undetermined`: The item's condition could not be assessed. Value enum: "new", "unopened",
-     * "opened", "used", "damaged", "defective", "incomplete", "undetermined".
+     * Why the Return is being reopened. Value enum: "linked_effect_changed",
+     * "correction_required", "additional_merchandise_received", "merchant_request", "other".
      */
-    "condition": "new"
-        | "unopened"
-        | "opened"
-        | "used"
-        | "damaged"
-        | "defective"
-        | "incomplete"
-        | "undetermined"
-        | (string & {});
-    /**
-     * What the inspection found. Up to 50 values, none repeated. [] enum: "matches_expected_item",
-     * "wrong_item", "damaged", "defective", "used", "missing_parts", "empty_package",
-     * "counterfeit_suspected", "other". [] (Value): string. Value enum: "matches_expected_item",
-     * "wrong_item", "damaged", "defective", "used", "missing_parts", "empty_package",
-     * "counterfeit_suspected", "other".
-     */
-    "finding_codes"?: Array<"matches_expected_item"
-        | "wrong_item"
-        | "damaged"
-        | "defective"
-        | "used"
-        | "missing_parts"
-        | "empty_package"
-        | "counterfeit_suspected"
-        | "other"
-        | (string & {})>;
-    /**
-     * Note for your own team about this line. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "internal_note"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * ID of the Return line to verify the receipt line against. Send with `verification_reason`.
-     * minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id"?: string;
-    /**
-     * ID of the receipt line inspected. minLength: 1. Example:
-     * "retrcli_01KEZF7C00BCEA2ZKN4H8WYWXE".
-     */
-    "return_receipt_line_item_id": string;
-    /**
-     * Why the receipt line was verified against the Return line. Required when you send
-     * `return_line_item_id`. Value enum: "order_match_confirmed", "sku_match_confirmed",
-     * "inspection_confirmed", "merchant_review", "other".
-     */
-    "verification_reason"?: "order_match_confirmed"
-        | "sku_match_confirmed"
-        | "inspection_confirmed"
-        | "merchant_review"
-        | "other"
-        | (string & {});
-    /**
-     * Detail about `verification_reason`. Send only with `return_line_item_id` and
-     * `verification_reason`. minLength: 1.
-     */
-    "verification_reason_message"?: string;
-});
-/**
- * The inspection result for one received return line: acceptance status, condition, and findings.
- */
-export type ReturnInspectionLineItemRequestInput = ({
-    /**
-     * Whether the inspected units were accepted, rejected, or need a merchant's decision. Value
-     * enum: "accepted", "rejected", "review_required".
-     */
-    "acceptance_status": "accepted" | "rejected" | "review_required";
-    /**
-     * `undetermined`: The item's condition could not be assessed. Value enum: "new", "unopened",
-     * "opened", "used", "damaged", "defective", "incomplete", "undetermined".
-     */
-    "condition": "new" | "unopened" | "opened" | "used" | "damaged" | "defective" | "incomplete" | "undetermined";
-    /**
-     * What the inspection found. Up to 50 values, none repeated. [] enum: "matches_expected_item",
-     * "wrong_item", "damaged", "defective", "used", "missing_parts", "empty_package",
-     * "counterfeit_suspected", "other". [] (Value): string. Value enum: "matches_expected_item",
-     * "wrong_item", "damaged", "defective", "used", "missing_parts", "empty_package",
-     * "counterfeit_suspected", "other".
-     */
-    "finding_codes"?: Array<"matches_expected_item"
-        | "wrong_item"
-        | "damaged"
-        | "defective"
-        | "used"
-        | "missing_parts"
-        | "empty_package"
-        | "counterfeit_suspected"
-        | "other">;
-    /**
-     * Note for your own team about this line. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "internal_note"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * ID of the Return line to verify the receipt line against. Send with `verification_reason`.
-     * minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id"?: string;
-    /**
-     * ID of the receipt line inspected. minLength: 1. Example:
-     * "retrcli_01KEZF7C00BCEA2ZKN4H8WYWXE".
-     */
-    "return_receipt_line_item_id": string;
-    /**
-     * Why the receipt line was verified against the Return line. Required when you send
-     * `return_line_item_id`. Value enum: "order_match_confirmed", "sku_match_confirmed",
-     * "inspection_confirmed", "merchant_review", "other".
-     */
-    "verification_reason"?: "order_match_confirmed"
-        | "sku_match_confirmed"
-        | "inspection_confirmed"
-        | "merchant_review"
+    "reason": "linked_effect_changed"
+        | "correction_required"
+        | "additional_merchandise_received"
+        | "merchant_request"
         | "other";
+    /** Optional detail about `reason`, kept with the record. minLength: 1. */
+    "reason_message"?: string;
+};
+export type ReopenReturnResponse = GetReturnResponse;
+/** A report generated from the merchant's activity. */
+export type Report = ({
     /**
-     * Detail about `verification_reason`. Send only with `return_line_item_id` and
-     * `verification_reason`. minLength: 1.
+     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
+     * reported. Format: date. Example: "2026-08-02".
      */
-    "verification_reason_message"?: string;
+    "as_of_date"?: string;
+    /** When the report was requested. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
+     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency": string;
+    /**
+     * Link to download the generated report. Present only when status is succeeded. A temporary
+     * link for downloading a generated report.
+     */
+    "download"?: PublicDownload;
+    /**
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
+     */
+    "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
+    /**
+     * Exclusive interval end instant. Each report type matches its own occurrence time. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "interval_end_at": string;
+    /**
+     * Inclusive interval start instant. Each report type matches its own occurrence time. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "interval_start_at": string;
+    /**
+     * Stable identifier of the report. pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "rep_01KEZF7C00M947R0GYFMT8VXKJ".
+     */
+    "report_id": string;
+    /**
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
+     */
+    "report_type": "receivables_aging_v1"
+        | "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2"
+        | (string & {});
+    /**
+     * pending while Flint generates the report, then succeeded with a download or failed with a
+     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
+     * "pending", "succeeded", "failed".
+     */
+    "status": "pending" | "succeeded" | "failed" | (string & {});
+    /**
+     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
+     * arrival_date in this timezone.
+     */
+    "timezone": string;
+})
+    & ((Exclude<ReportPending & object, readonly unknown[]>)
+    | (Exclude<ReportSucceeded & object, readonly unknown[]>)
+    | (Exclude<ReportFailed & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+export type ReportDownloadsGetParams = {};
+export type ReportDownloadsGetResponse = {
+    location?: string;
+};
+/** A report generated from the merchant's activity. */
+export type ReportFailed = ({
+    /**
+     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
+     * reported. Format: date. Example: "2026-08-02".
+     */
+    "as_of_date"?: string;
+    /** When the report was requested. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
+     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency": string;
+    /**
+     * Link to download the generated report. Present only when status is succeeded. A temporary
+     * link for downloading a generated report.
+     */
+    "download"?: PublicDownload;
+    /**
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
+     */
+    "failure_reason": "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
+    /**
+     * Exclusive interval end instant. Each report type matches its own occurrence time. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "interval_end_at": string;
+    /**
+     * Inclusive interval start instant. Each report type matches its own occurrence time. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "interval_start_at": string;
+    /**
+     * Stable identifier of the report. pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "rep_01KEZF7C00M947R0GYFMT8VXKJ".
+     */
+    "report_id": string;
+    /**
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
+     */
+    "report_type": "receivables_aging_v1"
+        | "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2"
+        | (string & {});
+    /**
+     * pending while Flint generates the report, then succeeded with a download or failed with a
+     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
+     * "failed".
+     */
+    "status": "failed" | (string & {});
+    /**
+     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
+     * arrival_date in this timezone.
+     */
+    "timezone": string;
+})
+    & (({
+    /** Value enum: "failed". */
+    "status"?: "failed" | (string & {});
+    /**
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
+     */
+    "failure_reason": "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
+}));
+export type ReportFailedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": ({
+            "as_of_date"?: string;
+            "created_at": string;
+            "currency": string;
+            "download"?: PublicDownload;
+            "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
+            "interval_end_at": string;
+            "interval_start_at": string;
+            "report_id": string;
+            "report_type": "receivables_aging_v1"
+                | "invoices_itemized_v1"
+                | "gift_card_liability_v1"
+                | "orders_itemized_v1"
+                | "orders_itemized_v2"
+                | "payments_itemized_v1"
+                | "balance_transactions_itemized_v1"
+                | "payouts_itemized_v1"
+                | "tax_itemized_v1"
+                | "tax_summarized_v1"
+                | "merchant_billing_itemized_v1"
+                | "tax_transactions_itemized_v1"
+                | "tax_transactions_itemized_v2"
+                | "tax_transactions_summarized_v2"
+                | (string & {});
+            "status": "pending" | "succeeded" | "failed" | (string & {});
+            "timezone": string;
+        })
+            & ((Exclude<ReportPending & object, readonly unknown[]>)
+            | (Exclude<ReportSucceeded & object, readonly unknown[]>)
+            | (Exclude<ReportFailed & object, readonly unknown[]>)
+            | (Record<string, unknown>));
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & (({
+            "as_of_date"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "download"?: ((PublicDownloadPreviousAttributes) | (null));
+            "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
+            "interval_end_at"?: ((string) | (null));
+            "interval_start_at"?: ((string) | (null));
+            "report_id"?: ((string) | (null));
+            "report_type"?: (("receivables_aging_v1"
+                | "invoices_itemized_v1"
+                | "gift_card_liability_v1"
+                | "orders_itemized_v1"
+                | "orders_itemized_v2"
+                | "payments_itemized_v1"
+                | "balance_transactions_itemized_v1"
+                | "payouts_itemized_v1"
+                | "tax_itemized_v1"
+                | "tax_summarized_v1"
+                | "merchant_billing_itemized_v1"
+                | "tax_transactions_itemized_v1"
+                | "tax_transactions_itemized_v2"
+                | "tax_transactions_summarized_v2"
+                | (string & {}))
+                | (null));
+            "status"?: (("pending" | "succeeded" | "failed" | (string & {})) | (null));
+            "timezone"?: ((string) | (null));
+        })
+            & (((Exclude<ReportPendingPreviousAttributes & object, readonly unknown[]>)
+            | (Exclude<ReportSucceededPreviousAttributes & object, readonly unknown[]>)
+            | (Exclude<ReportFailedPreviousAttributes & object, readonly unknown[]>)
+            | (Record<string, unknown>))));
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "report.failed";
+})
+    & {
+    "event_type": "report.failed";
 });
-export type ReturnInspectionPreviousAttributes = {
+export type ReportFailedPreviousAttributes = ({
     /**
-     * Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other". anyOf[1] (Value): string. Why
-     * this observation replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other". anyOf[2] (Value): null.
+     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
+     * reported. anyOf[1] (Value): string. Present only for receivables_aging_v1. The calendar date
+     * in timezone whose receivables are reported. Format: date. Example: "2026-08-02". anyOf[2]
+     * (Value): null.
      */
-    "correction_reason"?: (("entry_error"
-        | "duplicate_observation"
-        | "source_correction"
-        | "reconciliation_correction"
-        | "other"
-        | (string & {}))
-        | (null));
+    "as_of_date"?: ((string) | (null));
     /**
-     * Detail about `correction_reason`. anyOf[1] (Value): string. Detail about
-     * `correction_reason`. anyOf[2] (Value): null.
-     */
-    "correction_reason_message"?: ((string) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * When the report was requested. anyOf[1] (Value): string. When the report was requested.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      */
     "created_at"?: ((string) | (null));
     /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * anyOf[1] (Value): string. Your identifier for the actor who recorded the event. Don't put
-     * secrets in this field. maxLength: 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
+     * codes. anyOf[1] (Value): string. Currency the report covers. A report never combines
+     * currencies. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     * Example: "USD". anyOf[2] (Value): null.
      */
-    "external_actor_id"?: ((string) | (null));
+    "currency"?: ((string) | (null));
     /**
-     * Caller-owned identifier for this resource in an external system. anyOf[1] (Value): string.
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842". anyOf[2] (Value): null.
+     * Link to download the generated report. Present only when status is succeeded. anyOf[1]
+     * (Value): {@link PublicDownloadPreviousAttributes}. anyOf[2] (Value): null.
      */
-    "external_reference_id"?: ((string) | (null));
+    "download"?: ((PublicDownloadPreviousAttributes) | (null));
     /**
-     * Dispositions Flint created when it recorded this observation. Empty unless the policy's
-     * `receipt_disposition_mode` is `automatic`. anyOf[1] (Value): Array of {@link
-     * ReturnDispositionPreviousAttributes}. Dispositions Flint created when it recorded this
-     * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`. anyOf[1][]
-     * (Value): {@link ReturnDispositionPreviousAttributes}. anyOf[2] (Value): null.
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[1] (Value): string.
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[2] (Value): null.
      */
-    "generated_dispositions"?: ((Array<ReturnDispositionPreviousAttributes>) | (null));
+    "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
     /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource. anyOf[1] (Value): string. The
-     * Idempotency-Key of the request that created this resource. `null` when that request sent no
-     * key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource. anyOf[2] (Value): null.
+     * Exclusive interval end instant. Each report type matches its own occurrence time. anyOf[1]
+     * (Value): string. Exclusive interval end instant. Each report type matches its own occurrence
+     * time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      */
-    "idempotency_key"?: ((string) | (null));
+    "interval_end_at"?: ((string) | (null));
     /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * Inclusive interval start instant. Each report type matches its own occurrence time. anyOf[1]
+     * (Value): string. Inclusive interval start instant. Each report type matches its own
+     * occurrence time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      */
-    "inspected_at"?: ((string) | (null));
+    "interval_start_at"?: ((string) | (null));
     /**
-     * Location where the returned merchandise was inspected. Must match the receipt
-     * receiving_location_id. anyOf[1] (Value): string. Location where the returned merchandise was
-     * inspected. Must match the receipt receiving_location_id. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
+     * Stable identifier of the report. anyOf[1] (Value): string. Stable identifier of the report.
+     * pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example: "rep_01KEZF7C00M947R0GYFMT8VXKJ". anyOf[2]
+     * (Value): null.
      */
-    "inspection_location_id"?: ((string) | (null));
+    "report_id"?: ((string) | (null));
     /**
-     * The lines recorded. anyOf[1] (Value): Array of {@link
-     * ReturnInspectionLineItemPreviousAttributes}. The lines recorded. anyOf[1][] (Value): {@link
-     * ReturnInspectionLineItemPreviousAttributes}. anyOf[2] (Value): null.
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[1] (Value): string.
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[2] (Value): null.
      */
-    "line_items"?: ((Array<ReturnInspectionLineItemPreviousAttributes>) | (null));
+    "report_type"?: (("receivables_aging_v1"
+        | "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2"
+        | (string & {}))
+        | (null));
     /**
-     * ID of the Return the goods belong to. anyOf[1] (Value): string. ID of the Return the goods
-     * belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
+     * pending while Flint generates the report, then succeeded with a download or failed with a
+     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
+     * "failed". anyOf[1] (Value): string. pending while Flint generates the report, then succeeded
+     * with a download or failed with a failure_reason. Flint sends report.succeeded or
+     * report.failed when it finishes. Value enum: "failed". anyOf[2] (Value): null.
      */
-    "return_id"?: ((string) | (null));
+    "status"?: (("failed" | (string & {})) | (null));
     /**
-     * Unique identifier for this return inspection, prefixed `retins_`. anyOf[1] (Value): string.
-     * Unique identifier for this return inspection, prefixed `retins_`. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-     */
-    "return_inspection_id"?: ((string) | (null));
-    /**
-     * ID of the receipt being inspected. anyOf[1] (Value): string. ID of the receipt being
-     * inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". anyOf[2] (Value): null.
-     */
-    "return_receipt_id"?: ((string) | (null));
-    /**
-     * System that recorded the observation. `null` when no source system was recorded. anyOf[1]
-     * (Value): {@link ReturnSourceSystemPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "source_system"?: ((ReturnSourceSystemPreviousAttributes) | (null));
-    /**
-     * Whether this is the current observation of these units or a correction replaced it. Value
-     * enum: "current", "superseded". anyOf[1] (Value): string. Whether this is the current
-     * observation of these units or a correction replaced it. Value enum: "current", "superseded".
+     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
+     * arrival_date in this timezone. anyOf[1] (Value): string. IANA timezone used for timestamps
+     * and date bucketing. A payout occurs at the start of its arrival_date in this timezone.
      * anyOf[2] (Value): null.
      */
-    "status"?: (("current" | "superseded" | (string & {})) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "superseded_at"?: ((string) | (null));
-    /**
-     * ID of the inspection that corrected this one. Absent while it is current. anyOf[1] (Value):
-     * string. ID of the inspection that corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-     */
-    "superseded_by_return_inspection_id"?: ((string) | (null));
-    /**
-     * ID of the inspection this one corrects. anyOf[1] (Value): string. ID of the inspection this
-     * one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-     */
-    "supersedes_return_inspection_id"?: ((string) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. anyOf[1] (Value): integer. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. Format: int64. minimum: 1. anyOf[2] (Value): null.
-     */
-    "version"?: ((number) | (null));
-};
-export type ReturnInspectionSupersededEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    "timezone"?: ((string) | (null));
+})
     & ({
-    "data"?: {
-        "object": {
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            "correction_reason_message"?: string;
-            "created_at": string;
-            "external_actor_id"?: string;
-            "external_reference_id"?: string;
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            "idempotency_key"?: string | null;
-            "inspected_at": string;
-            "inspection_location_id": string;
-            "line_items": Array<ReturnInspectionLineItem>;
-            "return_id": string;
-            "return_inspection_id": string;
-            "return_receipt_id": string;
-            "source_system": ((ReturnSourceSystem) | (null));
-            "status": "current" | "superseded" | (string & {});
-            "superseded_at"?: string;
-            "superseded_by_return_inspection_id"?: string;
-            "supersedes_return_inspection_id"?: string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "correction_reason"?: (("entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {}))
-                | (null));
-            "correction_reason_message"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "external_actor_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "generated_dispositions"?: ((Array<ReturnDispositionPreviousAttributes>) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "inspected_at"?: ((string) | (null));
-            "inspection_location_id"?: ((string) | (null));
-            "line_items"?: ((Array<ReturnInspectionLineItemPreviousAttributes>) | (null));
-            "return_id"?: ((string) | (null));
-            "return_inspection_id"?: ((string) | (null));
-            "return_receipt_id"?: ((string) | (null));
-            "source_system"?: ((ReturnSourceSystemPreviousAttributes) | (null));
-            "status"?: (("current" | "superseded" | (string & {})) | (null));
-            "superseded_at"?: ((string) | (null));
-            "superseded_by_return_inspection_id"?: ((string) | (null));
-            "supersedes_return_inspection_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "return_inspection.superseded";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            "correction_reason_message"?: string;
-            "created_at": string;
-            "external_actor_id"?: string;
-            "external_reference_id"?: string;
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            "idempotency_key"?: string | null;
-            "inspected_at": string;
-            "inspection_location_id": string;
-            "line_items": Array<ReturnInspectionLineItem>;
-            "return_id": string;
-            "return_inspection_id": string;
-            "return_receipt_id": string;
-            "source_system": ((ReturnSourceSystem) | (null));
-            "status": "current" | "superseded" | (string & {});
-            "superseded_at"?: string;
-            "superseded_by_return_inspection_id"?: string;
-            "supersedes_return_inspection_id"?: string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "correction_reason"?: (("entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {}))
-                | (null));
-            "correction_reason_message"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "external_actor_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "generated_dispositions"?: ((Array<ReturnDispositionPreviousAttributes>) | (null));
-            "idempotency_key"?: ((string) | (null));
-            "inspected_at"?: ((string) | (null));
-            "inspection_location_id"?: ((string) | (null));
-            "line_items"?: ((Array<ReturnInspectionLineItemPreviousAttributes>) | (null));
-            "return_id"?: ((string) | (null));
-            "return_inspection_id"?: ((string) | (null));
-            "return_receipt_id"?: ((string) | (null));
-            "source_system"?: ((ReturnSourceSystemPreviousAttributes) | (null));
-            "status"?: (("current" | "superseded" | (string & {})) | (null));
-            "superseded_at"?: ((string) | (null));
-            "superseded_by_return_inspection_id"?: ((string) | (null));
-            "supersedes_return_inspection_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "return_inspection.superseded";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "return_inspection.superseded";
+    /**
+     * Value enum: "failed". anyOf[1] (Value): string. Value enum: "failed". anyOf[2] (Value):
+     * null.
+     */
+    "status"?: (("failed" | (string & {})) | (null));
 });
-/**
- * The `return_inspection.superseded` webhook payload for the `installed_merchants` event source.
- * Fields shared by partner webhook payloads.
- */
-export type ReturnInspectionSupersededInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.correction_reason (Optional): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other". object.correction_reason_message
-     * (Optional): string. Detail about `correction_reason`. object.created_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_actor_id (Optional): string. Your identifier for the actor who recorded the
-     * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842".
-     * object.generated_dispositions (Required): Array of {@link WebhookSnapshotReturnDisposition}.
-     * Dispositions Flint created when it recorded this observation. Empty unless the policy's
-     * `receipt_disposition_mode` is `automatic`. object.generated_dispositions[] (Value): {@link
-     * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-     * handled. object.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. object.inspected_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.inspection_location_id
-     * (Required): string. Location where the returned merchandise was inspected. Must match the
-     * receipt receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". object.line_items
-     * (Required): Array of {@link ReturnInspectionLineItem}. The lines recorded.
-     * object.line_items[] (Value): {@link ReturnInspectionLineItem}. The inspection result for a
-     * returned item. object.return_id (Required): string. ID of the Return the goods belong to.
-     * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". object.return_inspection_id (Required): string.
-     * Unique identifier for this return inspection, prefixed `retins_`. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.return_receipt_id (Required): string. ID of the
-     * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". object.source_system
-     * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation. `null`
-     * when no source system was recorded. object.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-     * warehouse system, with its own identifier. object.source_system.anyOf[2] (Value): null.
-     * object.status (Required): string. Whether this is the current observation of these units or
-     * a correction replaced it. Value enum: "current", "superseded". object.superseded_at
-     * (Optional): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-     * corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.supersedes_return_inspection_id (Optional):
-     * string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.updated_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Current version of this resource's owned state. Send it as `expected_version` when
-     * changing the resource to reject a stale write. Format: int64. minimum: 1.
-     * previous_attributes (Optional): object and {@link ReturnInspectionPreviousAttributes}.
-     * Previous values of changed top-level fields in data.object, at this delivery's API version.
-     * Nested changes include the whole previous top-level value. A value is null when the field
-     * was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.correction_reason (Optional): string or
-     * null. Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id`
-     * or `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other".
-     * previous_attributes.correction_reason.anyOf[1] (Value): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other".
-     * previous_attributes.correction_reason.anyOf[2] (Value): null.
-     * previous_attributes.correction_reason_message (Optional): string or null. Detail about
-     * `correction_reason`. previous_attributes.correction_reason_message.anyOf[1] (Value): string.
-     * Detail about `correction_reason`. previous_attributes.correction_reason_message.anyOf[2]
-     * (Value): null. previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.external_actor_id (Optional): string or null. Your identifier for
-     * the actor who recorded the event. Don't put secrets in this field.
-     * previous_attributes.external_actor_id.anyOf[1] (Value): string. Your identifier for the
-     * actor who recorded the event. Don't put secrets in this field. maxLength: 255. Example:
-     * "warehouse-1842". previous_attributes.external_actor_id.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.generated_dispositions (Optional): Array of {@link
-     * ReturnDispositionPreviousAttributes} or null. Dispositions Flint created when it recorded
-     * this observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-     * previous_attributes.generated_dispositions.anyOf[1] (Value): Array of {@link
-     * ReturnDispositionPreviousAttributes}. Dispositions Flint created when it recorded this
-     * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-     * previous_attributes.generated_dispositions.anyOf[1][] (Value): {@link
-     * ReturnDispositionPreviousAttributes}. previous_attributes.generated_dispositions.anyOf[2]
-     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
-     * Idempotency-Key of the request that created this resource. `null` when that request sent no
-     * key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
-     * null. previous_attributes.inspected_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.inspected_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.inspected_at.anyOf[2]
-     * (Value): null. previous_attributes.inspection_location_id (Optional): string or null.
-     * Location where the returned merchandise was inspected. Must match the receipt
-     * receiving_location_id. previous_attributes.inspection_location_id.anyOf[1] (Value): string.
-     * Location where the returned merchandise was inspected. Must match the receipt
-     * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * previous_attributes.inspection_location_id.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * ReturnInspectionLineItemPreviousAttributes} or null. The lines recorded.
-     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
-     * ReturnInspectionLineItemPreviousAttributes}. The lines recorded.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * ReturnInspectionLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.return_id (Optional): string or null. ID of the Return
-     * the goods belong to. previous_attributes.return_id.anyOf[1] (Value): string. ID of the
-     * Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     * previous_attributes.return_id.anyOf[2] (Value): null.
-     * previous_attributes.return_inspection_id (Optional): string or null. Unique identifier for
-     * this return inspection, prefixed `retins_`.
-     * previous_attributes.return_inspection_id.anyOf[1] (Value): string. Unique identifier for
-     * this return inspection, prefixed `retins_`. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.return_receipt_id (Optional): string or null. ID of the receipt being
-     * inspected. previous_attributes.return_receipt_id.anyOf[1] (Value): string. ID of the receipt
-     * being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-     * previous_attributes.return_receipt_id.anyOf[2] (Value): null.
-     * previous_attributes.source_system (Optional): {@link ReturnSourceSystemPreviousAttributes}
-     * or null. System that recorded the observation. `null` when no source system was recorded.
-     * previous_attributes.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystemPreviousAttributes}. previous_attributes.source_system.anyOf[2] (Value):
-     * null. previous_attributes.status (Optional): string or null. Whether this is the current
-     * observation of these units or a correction replaced it. Value enum: "current", "superseded".
-     * previous_attributes.status.anyOf[1] (Value): string. Whether this is the current observation
-     * of these units or a correction replaced it. Value enum: "current", "superseded".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.superseded_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.superseded_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.superseded_at.anyOf[2] (Value): null.
-     * previous_attributes.superseded_by_return_inspection_id (Optional): string or null. ID of the
-     * inspection that corrected this one. Absent while it is current.
-     * previous_attributes.superseded_by_return_inspection_id.anyOf[1] (Value): string. ID of the
-     * inspection that corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.superseded_by_return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.supersedes_return_inspection_id (Optional): string or null. ID of the
-     * inspection this one corrects. previous_attributes.supersedes_return_inspection_id.anyOf[1]
-     * (Value): string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.supersedes_return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. previous_attributes.version.anyOf[1] (Value): integer. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. Format: int64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * correction_reason (Optional): string. Why this observation replaces an earlier one. Send
-         * with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-         * "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason_message (Optional): string.
-         * Detail about `correction_reason`. created_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". external_actor_id (Optional):
-         * string. Your identifier for the actor who recorded the event. Don't put secrets in this
-         * field. maxLength: 255. Example: "warehouse-1842". external_reference_id (Optional):
-         * string. Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". generated_dispositions (Required): Array of {@link
-         * WebhookSnapshotReturnDisposition}. Dispositions Flint created when it recorded this
-         * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-         * generated_dispositions[] (Value): {@link WebhookSnapshotReturnDisposition}. A decision
-         * about how returned merchandise will be handled. idempotency_key (Optional): string or
-         * null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. inspected_at (Required): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". inspection_location_id (Required): string. Location
-         * where the returned merchandise was inspected. Must match the receipt
-         * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". line_items (Required):
-         * Array of {@link ReturnInspectionLineItem}. The lines recorded. line_items[] (Value):
-         * {@link ReturnInspectionLineItem}. The inspection result for a returned item. return_id
-         * (Required): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_inspection_id (Required): string. Unique
-         * identifier for this return inspection, prefixed `retins_`. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". return_receipt_id (Required): string. ID of the
-         * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". source_system
-         * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-         * warehouse system, with its own identifier. source_system.anyOf[2] (Value): null. status
-         * (Required): string. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". superseded_at (Optional):
-         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-         * corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". supersedes_return_inspection_id (Optional): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other".
-             */
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            /** Detail about `correction_reason`. */
-            "correction_reason_message"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_actor_id"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. [] (Value): {@link
-             * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-             * handled.
-             */
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource.
-             */
-            "idempotency_key"?: string | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "inspected_at": string;
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-             */
-            "inspection_location_id": string;
-            /**
-             * The lines recorded. [] (Value): {@link ReturnInspectionLineItem}. The inspection
-             * result for a returned item.
-             */
-            "line_items": Array<ReturnInspectionLineItem>;
-            /** ID of the Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-            "return_id": string;
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "return_inspection_id": string;
-            /** ID of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". */
-            "return_receipt_id": string;
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystem}. The system a return event came from,
-             * such as a point of sale or warehouse system, with its own identifier. anyOf[2]
-             * (Value): null.
-             */
-            "source_system": ((ReturnSourceSystem) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded".
-             */
-            "status": "current" | "superseded" | (string & {});
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "superseded_at"?: string;
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "superseded_by_return_inspection_id"?: string;
-            /**
-             * ID of the inspection this one corrects. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "supersedes_return_inspection_id"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. Format: int64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. correction_reason (Optional): string or null.
-         * Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id`
-         * or `supersedes_return_inspection_id`. Value enum: "entry_error",
-         * "duplicate_observation", "source_correction", "reconciliation_correction", "other".
-         * correction_reason.anyOf[1] (Value): string. Why this observation replaces an earlier
-         * one. Send with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`.
-         * Value enum: "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason.anyOf[2] (Value): null.
-         * correction_reason_message (Optional): string or null. Detail about `correction_reason`.
-         * correction_reason_message.anyOf[1] (Value): string. Detail about `correction_reason`.
-         * correction_reason_message.anyOf[2] (Value): null. created_at (Optional): string or null.
-         * RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * external_actor_id (Optional): string or null. Your identifier for the actor who recorded
-         * the event. Don't put secrets in this field. external_actor_id.anyOf[1] (Value): string.
-         * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-         * maxLength: 255. Example: "warehouse-1842". external_actor_id.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * generated_dispositions (Optional): Array of {@link ReturnDispositionPreviousAttributes}
-         * or null. Dispositions Flint created when it recorded this observation. Empty unless the
-         * policy's `receipt_disposition_mode` is `automatic`. generated_dispositions.anyOf[1]
-         * (Value): Array of {@link ReturnDispositionPreviousAttributes}. Dispositions Flint
-         * created when it recorded this observation. Empty unless the policy's
-         * `receipt_disposition_mode` is `automatic`. generated_dispositions.anyOf[1][] (Value):
-         * {@link ReturnDispositionPreviousAttributes}. generated_dispositions.anyOf[2] (Value):
-         * null. idempotency_key (Optional): string or null. The Idempotency-Key of the request
-         * that created this resource. `null` when that request sent no key, Flint created the
-         * resource, the reader isn't the caller that created it (another app install, a buyer, or
-         * the merchant reading an app's or buyer's record), or the caller that created an older
-         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. idempotency_key.anyOf[1] (Value): string.
-         * The Idempotency-Key of the request that created this resource. `null` when that request
-         * sent no key, Flint created the resource, the reader isn't the caller that created it
-         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
-         * the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. idempotency_key.anyOf[2] (Value): null. inspected_at (Optional): string or
-         * null. RFC3339 timestamp. inspected_at.anyOf[1] (Value): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". inspected_at.anyOf[2] (Value): null.
-         * inspection_location_id (Optional): string or null. Location where the returned
-         * merchandise was inspected. Must match the receipt receiving_location_id.
-         * inspection_location_id.anyOf[1] (Value): string. Location where the returned merchandise
-         * was inspected. Must match the receipt receiving_location_id. Example:
-         * "loc_01KEZF7C00CMHRRYA3MV996JB2". inspection_location_id.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link ReturnInspectionLineItemPreviousAttributes} or
-         * null. The lines recorded. line_items.anyOf[1] (Value): Array of {@link
-         * ReturnInspectionLineItemPreviousAttributes}. The lines recorded. line_items.anyOf[1][]
-         * (Value): {@link ReturnInspectionLineItemPreviousAttributes}. line_items.anyOf[2]
-         * (Value): null. return_id (Optional): string or null. ID of the Return the goods belong
-         * to. return_id.anyOf[1] (Value): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_id.anyOf[2] (Value): null. return_inspection_id
-         * (Optional): string or null. Unique identifier for this return inspection, prefixed
-         * `retins_`. return_inspection_id.anyOf[1] (Value): string. Unique identifier for this
-         * return inspection, prefixed `retins_`. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * return_inspection_id.anyOf[2] (Value): null. return_receipt_id (Optional): string or
-         * null. ID of the receipt being inspected. return_receipt_id.anyOf[1] (Value): string. ID
-         * of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-         * return_receipt_id.anyOf[2] (Value): null. source_system (Optional): {@link
-         * ReturnSourceSystemPreviousAttributes} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystemPreviousAttributes}. source_system.anyOf[2] (Value): null. status
-         * (Optional): string or null. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". status.anyOf[1] (Value):
-         * string. Whether this is the current observation of these units or a correction replaced
-         * it. Value enum: "current", "superseded". status.anyOf[2] (Value): null. superseded_at
-         * (Optional): string or null. RFC3339 timestamp. superseded_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_at.anyOf[2] (Value): null. superseded_by_return_inspection_id (Optional):
-         * string or null. ID of the inspection that corrected this one. Absent while it is
-         * current. superseded_by_return_inspection_id.anyOf[1] (Value): string. ID of the
-         * inspection that corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". superseded_by_return_inspection_id.anyOf[2]
-         * (Value): null. supersedes_return_inspection_id (Optional): string or null. ID of the
-         * inspection this one corrects. supersedes_return_inspection_id.anyOf[1] (Value): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * supersedes_return_inspection_id.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
-         * (Optional): integer or null. Current version of this resource's owned state. Send it as
-         * `expected_version` when changing the resource to reject a stale write. version.anyOf[1]
-         * (Value): integer. Current version of this resource's owned state. Send it as
-         * `expected_version` when changing the resource to reject a stale write. Format: int64.
-         * minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other". anyOf[1] (Value): string. Why this observation
-             * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-             * `supersedes_return_inspection_id`. Value enum: "entry_error",
-             * "duplicate_observation", "source_correction", "reconciliation_correction", "other".
-             * anyOf[2] (Value): null.
-             */
-            "correction_reason"?: (("entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {}))
-                | (null));
-            /**
-             * Detail about `correction_reason`. anyOf[1] (Value): string. Detail about
-             * `correction_reason`. anyOf[2] (Value): null.
-             */
-            "correction_reason_message"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. anyOf[1] (Value): string. Your identifier for the actor who recorded the
-             * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-             * anyOf[2] (Value): null.
-             */
-            "external_actor_id"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. anyOf[1] (Value): Array of
-             * {@link ReturnDispositionPreviousAttributes}. Dispositions Flint created when it
-             * recorded this observation. Empty unless the policy's `receipt_disposition_mode` is
-             * `automatic`. anyOf[1][] (Value): {@link ReturnDispositionPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "generated_dispositions"?: ((Array<ReturnDispositionPreviousAttributes>) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
-             * request that created this resource. `null` when that request sent no key, Flint
-             * created the resource, the reader isn't the caller that created it (another app
-             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-             * that created an older record is unknown. Filter its list with `idempotency_key` to
-             * find it. Recorded payloads, including replayed responses and webhook events, can
-             * return `null`. To find a key that a replay returns as `null`, read the resource.
-             * anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "inspected_at"?: ((string) | (null));
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. anyOf[1] (Value): string. Location where the returned
-             * merchandise was inspected. Must match the receipt receiving_location_id. Example:
-             * "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
-             */
-            "inspection_location_id"?: ((string) | (null));
-            /**
-             * The lines recorded. anyOf[1] (Value): Array of {@link
-             * ReturnInspectionLineItemPreviousAttributes}. The lines recorded. anyOf[1][] (Value):
-             * {@link ReturnInspectionLineItemPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "line_items"?: ((Array<ReturnInspectionLineItemPreviousAttributes>) | (null));
-            /**
-             * ID of the Return the goods belong to. anyOf[1] (Value): string. ID of the Return the
-             * goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
-             */
-            "return_id"?: ((string) | (null));
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. anyOf[1] (Value):
-             * string. Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-             */
-            "return_inspection_id"?: ((string) | (null));
-            /**
-             * ID of the receipt being inspected. anyOf[1] (Value): string. ID of the receipt being
-             * inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". anyOf[2] (Value): null.
-             */
-            "return_receipt_id"?: ((string) | (null));
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystemPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "source_system"?: ((ReturnSourceSystemPreviousAttributes) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded". anyOf[1] (Value): string. Whether this is the
-             * current observation of these units or a correction replaced it. Value enum:
-             * "current", "superseded". anyOf[2] (Value): null.
-             */
-            "status"?: (("current" | "superseded" | (string & {})) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "superseded_at"?: ((string) | (null));
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. anyOf[1]
-             * (Value): string. ID of the inspection that corrected this one. Absent while it is
-             * current. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-             */
-            "superseded_by_return_inspection_id"?: ((string) | (null));
-            /**
-             * ID of the inspection this one corrects. anyOf[1] (Value): string. ID of the
-             * inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2]
-             * (Value): null.
-             */
-            "supersedes_return_inspection_id"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
-             * version of this resource's owned state. Send it as `expected_version` when changing
-             * the resource to reject a stale write. Format: int64. minimum: 1. anyOf[2] (Value):
-             * null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "return_inspection.superseded". */
-    "event_type"?: "return_inspection.superseded";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `return_inspection.superseded` webhook payload for the `merchant` event source. Fields
- * shared by merchant webhook payloads.
- */
-export type ReturnInspectionSupersededMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.correction_reason (Optional): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other". object.correction_reason_message
-     * (Optional): string. Detail about `correction_reason`. object.created_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_actor_id (Optional): string. Your identifier for the actor who recorded the
-     * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842".
-     * object.generated_dispositions (Required): Array of {@link WebhookSnapshotReturnDisposition}.
-     * Dispositions Flint created when it recorded this observation. Empty unless the policy's
-     * `receipt_disposition_mode` is `automatic`. object.generated_dispositions[] (Value): {@link
-     * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-     * handled. object.idempotency_key (Optional): string or null. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. object.inspected_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.inspection_location_id
-     * (Required): string. Location where the returned merchandise was inspected. Must match the
-     * receipt receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". object.line_items
-     * (Required): Array of {@link ReturnInspectionLineItem}. The lines recorded.
-     * object.line_items[] (Value): {@link ReturnInspectionLineItem}. The inspection result for a
-     * returned item. object.return_id (Required): string. ID of the Return the goods belong to.
-     * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". object.return_inspection_id (Required): string.
-     * Unique identifier for this return inspection, prefixed `retins_`. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.return_receipt_id (Required): string. ID of the
-     * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". object.source_system
-     * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation. `null`
-     * when no source system was recorded. object.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-     * warehouse system, with its own identifier. object.source_system.anyOf[2] (Value): null.
-     * object.status (Required): string. Whether this is the current observation of these units or
-     * a correction replaced it. Value enum: "current", "superseded". object.superseded_at
-     * (Optional): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-     * corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.supersedes_return_inspection_id (Optional):
-     * string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". object.updated_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. Current version of this resource's owned state. Send it as `expected_version` when
-     * changing the resource to reject a stale write. Format: int64. minimum: 1.
-     * previous_attributes (Optional): object and {@link ReturnInspectionPreviousAttributes}.
-     * Previous values of changed top-level fields in data.object, at this delivery's API version.
-     * Nested changes include the whole previous top-level value. A value is null when the field
-     * was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.correction_reason (Optional): string or
-     * null. Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id`
-     * or `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other".
-     * previous_attributes.correction_reason.anyOf[1] (Value): string. Why this observation
-     * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
-     * "source_correction", "reconciliation_correction", "other".
-     * previous_attributes.correction_reason.anyOf[2] (Value): null.
-     * previous_attributes.correction_reason_message (Optional): string or null. Detail about
-     * `correction_reason`. previous_attributes.correction_reason_message.anyOf[1] (Value): string.
-     * Detail about `correction_reason`. previous_attributes.correction_reason_message.anyOf[2]
-     * (Value): null. previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.external_actor_id (Optional): string or null. Your identifier for
-     * the actor who recorded the event. Don't put secrets in this field.
-     * previous_attributes.external_actor_id.anyOf[1] (Value): string. Your identifier for the
-     * actor who recorded the event. Don't put secrets in this field. maxLength: 255. Example:
-     * "warehouse-1842". previous_attributes.external_actor_id.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.generated_dispositions (Optional): Array of {@link
-     * ReturnDispositionPreviousAttributes} or null. Dispositions Flint created when it recorded
-     * this observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-     * previous_attributes.generated_dispositions.anyOf[1] (Value): Array of {@link
-     * ReturnDispositionPreviousAttributes}. Dispositions Flint created when it recorded this
-     * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-     * previous_attributes.generated_dispositions.anyOf[1][] (Value): {@link
-     * ReturnDispositionPreviousAttributes}. previous_attributes.generated_dispositions.anyOf[2]
-     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
-     * Idempotency-Key of the request that created this resource. `null` when that request sent no
-     * key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
-     * null. previous_attributes.inspected_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.inspected_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.inspected_at.anyOf[2]
-     * (Value): null. previous_attributes.inspection_location_id (Optional): string or null.
-     * Location where the returned merchandise was inspected. Must match the receipt
-     * receiving_location_id. previous_attributes.inspection_location_id.anyOf[1] (Value): string.
-     * Location where the returned merchandise was inspected. Must match the receipt
-     * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * previous_attributes.inspection_location_id.anyOf[2] (Value): null.
-     * previous_attributes.line_items (Optional): Array of {@link
-     * ReturnInspectionLineItemPreviousAttributes} or null. The lines recorded.
-     * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
-     * ReturnInspectionLineItemPreviousAttributes}. The lines recorded.
-     * previous_attributes.line_items.anyOf[1][] (Value): {@link
-     * ReturnInspectionLineItemPreviousAttributes}. previous_attributes.line_items.anyOf[2]
-     * (Value): null. previous_attributes.return_id (Optional): string or null. ID of the Return
-     * the goods belong to. previous_attributes.return_id.anyOf[1] (Value): string. ID of the
-     * Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     * previous_attributes.return_id.anyOf[2] (Value): null.
-     * previous_attributes.return_inspection_id (Optional): string or null. Unique identifier for
-     * this return inspection, prefixed `retins_`.
-     * previous_attributes.return_inspection_id.anyOf[1] (Value): string. Unique identifier for
-     * this return inspection, prefixed `retins_`. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.return_receipt_id (Optional): string or null. ID of the receipt being
-     * inspected. previous_attributes.return_receipt_id.anyOf[1] (Value): string. ID of the receipt
-     * being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-     * previous_attributes.return_receipt_id.anyOf[2] (Value): null.
-     * previous_attributes.source_system (Optional): {@link ReturnSourceSystemPreviousAttributes}
-     * or null. System that recorded the observation. `null` when no source system was recorded.
-     * previous_attributes.source_system.anyOf[1] (Value): {@link
-     * ReturnSourceSystemPreviousAttributes}. previous_attributes.source_system.anyOf[2] (Value):
-     * null. previous_attributes.status (Optional): string or null. Whether this is the current
-     * observation of these units or a correction replaced it. Value enum: "current", "superseded".
-     * previous_attributes.status.anyOf[1] (Value): string. Whether this is the current observation
-     * of these units or a correction replaced it. Value enum: "current", "superseded".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.superseded_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.superseded_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.superseded_at.anyOf[2] (Value): null.
-     * previous_attributes.superseded_by_return_inspection_id (Optional): string or null. ID of the
-     * inspection that corrected this one. Absent while it is current.
-     * previous_attributes.superseded_by_return_inspection_id.anyOf[1] (Value): string. ID of the
-     * inspection that corrected this one. Absent while it is current. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.superseded_by_return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.supersedes_return_inspection_id (Optional): string or null. ID of the
-     * inspection this one corrects. previous_attributes.supersedes_return_inspection_id.anyOf[1]
-     * (Value): string. ID of the inspection this one corrects. Example:
-     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-     * previous_attributes.supersedes_return_inspection_id.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. previous_attributes.version.anyOf[1] (Value): integer. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. Format: int64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * correction_reason (Optional): string. Why this observation replaces an earlier one. Send
-         * with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-         * "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason_message (Optional): string.
-         * Detail about `correction_reason`. created_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". external_actor_id (Optional):
-         * string. Your identifier for the actor who recorded the event. Don't put secrets in this
-         * field. maxLength: 255. Example: "warehouse-1842". external_reference_id (Optional):
-         * string. Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". generated_dispositions (Required): Array of {@link
-         * WebhookSnapshotReturnDisposition}. Dispositions Flint created when it recorded this
-         * observation. Empty unless the policy's `receipt_disposition_mode` is `automatic`.
-         * generated_dispositions[] (Value): {@link WebhookSnapshotReturnDisposition}. A decision
-         * about how returned merchandise will be handled. idempotency_key (Optional): string or
-         * null. The Idempotency-Key of the request that created this resource. `null` when that
-         * request sent no key, Flint created the resource, the reader isn't the caller that
-         * created it (another app install, a buyer, or the merchant reading an app's or buyer's
-         * record), or the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. inspected_at (Required): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". inspection_location_id (Required): string. Location
-         * where the returned merchandise was inspected. Must match the receipt
-         * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". line_items (Required):
-         * Array of {@link ReturnInspectionLineItem}. The lines recorded. line_items[] (Value):
-         * {@link ReturnInspectionLineItem}. The inspection result for a returned item. return_id
-         * (Required): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_inspection_id (Required): string. Unique
-         * identifier for this return inspection, prefixed `retins_`. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". return_receipt_id (Required): string. ID of the
-         * receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". source_system
-         * (Required): {@link ReturnSourceSystem} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystem}. The system a return event came from, such as a point of sale or
-         * warehouse system, with its own identifier. source_system.anyOf[2] (Value): null. status
-         * (Required): string. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". superseded_at (Optional):
-         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_by_return_inspection_id (Optional): string. ID of the inspection that
-         * corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". supersedes_return_inspection_id (Optional): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other".
-             */
-            "correction_reason"?: "entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {});
-            /** Detail about `correction_reason`. */
-            "correction_reason_message"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_actor_id"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. [] (Value): {@link
-             * WebhookSnapshotReturnDisposition}. A decision about how returned merchandise will be
-             * handled.
-             */
-            "generated_dispositions": Array<WebhookSnapshotReturnDisposition>;
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource.
-             */
-            "idempotency_key"?: string | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "inspected_at": string;
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-             */
-            "inspection_location_id": string;
-            /**
-             * The lines recorded. [] (Value): {@link ReturnInspectionLineItem}. The inspection
-             * result for a returned item.
-             */
-            "line_items": Array<ReturnInspectionLineItem>;
-            /** ID of the Return the goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-            "return_id": string;
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "return_inspection_id": string;
-            /** ID of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". */
-            "return_receipt_id": string;
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystem}. The system a return event came from,
-             * such as a point of sale or warehouse system, with its own identifier. anyOf[2]
-             * (Value): null.
-             */
-            "source_system": ((ReturnSourceSystem) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded".
-             */
-            "status": "current" | "superseded" | (string & {});
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "superseded_at"?: string;
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "superseded_by_return_inspection_id"?: string;
-            /**
-             * ID of the inspection this one corrects. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-             */
-            "supersedes_return_inspection_id"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. Format: int64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. correction_reason (Optional): string or null.
-         * Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id`
-         * or `supersedes_return_inspection_id`. Value enum: "entry_error",
-         * "duplicate_observation", "source_correction", "reconciliation_correction", "other".
-         * correction_reason.anyOf[1] (Value): string. Why this observation replaces an earlier
-         * one. Send with `supersedes_return_receipt_id` or `supersedes_return_inspection_id`.
-         * Value enum: "entry_error", "duplicate_observation", "source_correction",
-         * "reconciliation_correction", "other". correction_reason.anyOf[2] (Value): null.
-         * correction_reason_message (Optional): string or null. Detail about `correction_reason`.
-         * correction_reason_message.anyOf[1] (Value): string. Detail about `correction_reason`.
-         * correction_reason_message.anyOf[2] (Value): null. created_at (Optional): string or null.
-         * RFC3339 timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * external_actor_id (Optional): string or null. Your identifier for the actor who recorded
-         * the event. Don't put secrets in this field. external_actor_id.anyOf[1] (Value): string.
-         * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-         * maxLength: 255. Example: "warehouse-1842". external_actor_id.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * generated_dispositions (Optional): Array of {@link ReturnDispositionPreviousAttributes}
-         * or null. Dispositions Flint created when it recorded this observation. Empty unless the
-         * policy's `receipt_disposition_mode` is `automatic`. generated_dispositions.anyOf[1]
-         * (Value): Array of {@link ReturnDispositionPreviousAttributes}. Dispositions Flint
-         * created when it recorded this observation. Empty unless the policy's
-         * `receipt_disposition_mode` is `automatic`. generated_dispositions.anyOf[1][] (Value):
-         * {@link ReturnDispositionPreviousAttributes}. generated_dispositions.anyOf[2] (Value):
-         * null. idempotency_key (Optional): string or null. The Idempotency-Key of the request
-         * that created this resource. `null` when that request sent no key, Flint created the
-         * resource, the reader isn't the caller that created it (another app install, a buyer, or
-         * the merchant reading an app's or buyer's record), or the caller that created an older
-         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. idempotency_key.anyOf[1] (Value): string.
-         * The Idempotency-Key of the request that created this resource. `null` when that request
-         * sent no key, Flint created the resource, the reader isn't the caller that created it
-         * (another app install, a buyer, or the merchant reading an app's or buyer's record), or
-         * the caller that created an older record is unknown. Filter its list with
-         * `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. idempotency_key.anyOf[2] (Value): null. inspected_at (Optional): string or
-         * null. RFC3339 timestamp. inspected_at.anyOf[1] (Value): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". inspected_at.anyOf[2] (Value): null.
-         * inspection_location_id (Optional): string or null. Location where the returned
-         * merchandise was inspected. Must match the receipt receiving_location_id.
-         * inspection_location_id.anyOf[1] (Value): string. Location where the returned merchandise
-         * was inspected. Must match the receipt receiving_location_id. Example:
-         * "loc_01KEZF7C00CMHRRYA3MV996JB2". inspection_location_id.anyOf[2] (Value): null.
-         * line_items (Optional): Array of {@link ReturnInspectionLineItemPreviousAttributes} or
-         * null. The lines recorded. line_items.anyOf[1] (Value): Array of {@link
-         * ReturnInspectionLineItemPreviousAttributes}. The lines recorded. line_items.anyOf[1][]
-         * (Value): {@link ReturnInspectionLineItemPreviousAttributes}. line_items.anyOf[2]
-         * (Value): null. return_id (Optional): string or null. ID of the Return the goods belong
-         * to. return_id.anyOf[1] (Value): string. ID of the Return the goods belong to. Example:
-         * "ret_01KEZF7C00PG93650ZKVQNGF7X". return_id.anyOf[2] (Value): null. return_inspection_id
-         * (Optional): string or null. Unique identifier for this return inspection, prefixed
-         * `retins_`. return_inspection_id.anyOf[1] (Value): string. Unique identifier for this
-         * return inspection, prefixed `retins_`. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * return_inspection_id.anyOf[2] (Value): null. return_receipt_id (Optional): string or
-         * null. ID of the receipt being inspected. return_receipt_id.anyOf[1] (Value): string. ID
-         * of the receipt being inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-         * return_receipt_id.anyOf[2] (Value): null. source_system (Optional): {@link
-         * ReturnSourceSystemPreviousAttributes} or null. System that recorded the observation.
-         * `null` when no source system was recorded. source_system.anyOf[1] (Value): {@link
-         * ReturnSourceSystemPreviousAttributes}. source_system.anyOf[2] (Value): null. status
-         * (Optional): string or null. Whether this is the current observation of these units or a
-         * correction replaced it. Value enum: "current", "superseded". status.anyOf[1] (Value):
-         * string. Whether this is the current observation of these units or a correction replaced
-         * it. Value enum: "current", "superseded". status.anyOf[2] (Value): null. superseded_at
-         * (Optional): string or null. RFC3339 timestamp. superseded_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * superseded_at.anyOf[2] (Value): null. superseded_by_return_inspection_id (Optional):
-         * string or null. ID of the inspection that corrected this one. Absent while it is
-         * current. superseded_by_return_inspection_id.anyOf[1] (Value): string. ID of the
-         * inspection that corrected this one. Absent while it is current. Example:
-         * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". superseded_by_return_inspection_id.anyOf[2]
-         * (Value): null. supersedes_return_inspection_id (Optional): string or null. ID of the
-         * inspection this one corrects. supersedes_return_inspection_id.anyOf[1] (Value): string.
-         * ID of the inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
-         * supersedes_return_inspection_id.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
-         * (Optional): integer or null. Current version of this resource's owned state. Send it as
-         * `expected_version` when changing the resource to reject a stale write. version.anyOf[1]
-         * (Value): integer. Current version of this resource's owned state. Send it as
-         * `expected_version` when changing the resource to reject a stale write. Format: int64.
-         * minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Why this observation replaces an earlier one. Send with
-             * `supersedes_return_receipt_id` or `supersedes_return_inspection_id`. Value enum:
-             * "entry_error", "duplicate_observation", "source_correction",
-             * "reconciliation_correction", "other". anyOf[1] (Value): string. Why this observation
-             * replaces an earlier one. Send with `supersedes_return_receipt_id` or
-             * `supersedes_return_inspection_id`. Value enum: "entry_error",
-             * "duplicate_observation", "source_correction", "reconciliation_correction", "other".
-             * anyOf[2] (Value): null.
-             */
-            "correction_reason"?: (("entry_error"
-                | "duplicate_observation"
-                | "source_correction"
-                | "reconciliation_correction"
-                | "other"
-                | (string & {}))
-                | (null));
-            /**
-             * Detail about `correction_reason`. anyOf[1] (Value): string. Detail about
-             * `correction_reason`. anyOf[2] (Value): null.
-             */
-            "correction_reason_message"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Your identifier for the actor who recorded the event. Don't put secrets in this
-             * field. anyOf[1] (Value): string. Your identifier for the actor who recorded the
-             * event. Don't put secrets in this field. maxLength: 255. Example: "warehouse-1842".
-             * anyOf[2] (Value): null.
-             */
-            "external_actor_id"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Dispositions Flint created when it recorded this observation. Empty unless the
-             * policy's `receipt_disposition_mode` is `automatic`. anyOf[1] (Value): Array of
-             * {@link ReturnDispositionPreviousAttributes}. Dispositions Flint created when it
-             * recorded this observation. Empty unless the policy's `receipt_disposition_mode` is
-             * `automatic`. anyOf[1][] (Value): {@link ReturnDispositionPreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "generated_dispositions"?: ((Array<ReturnDispositionPreviousAttributes>) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
-             * request that created this resource. `null` when that request sent no key, Flint
-             * created the resource, the reader isn't the caller that created it (another app
-             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-             * that created an older record is unknown. Filter its list with `idempotency_key` to
-             * find it. Recorded payloads, including replayed responses and webhook events, can
-             * return `null`. To find a key that a replay returns as `null`, read the resource.
-             * anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "inspected_at"?: ((string) | (null));
-            /**
-             * Location where the returned merchandise was inspected. Must match the receipt
-             * receiving_location_id. anyOf[1] (Value): string. Location where the returned
-             * merchandise was inspected. Must match the receipt receiving_location_id. Example:
-             * "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
-             */
-            "inspection_location_id"?: ((string) | (null));
-            /**
-             * The lines recorded. anyOf[1] (Value): Array of {@link
-             * ReturnInspectionLineItemPreviousAttributes}. The lines recorded. anyOf[1][] (Value):
-             * {@link ReturnInspectionLineItemPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "line_items"?: ((Array<ReturnInspectionLineItemPreviousAttributes>) | (null));
-            /**
-             * ID of the Return the goods belong to. anyOf[1] (Value): string. ID of the Return the
-             * goods belong to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
-             */
-            "return_id"?: ((string) | (null));
-            /**
-             * Unique identifier for this return inspection, prefixed `retins_`. anyOf[1] (Value):
-             * string. Unique identifier for this return inspection, prefixed `retins_`. Example:
-             * "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-             */
-            "return_inspection_id"?: ((string) | (null));
-            /**
-             * ID of the receipt being inspected. anyOf[1] (Value): string. ID of the receipt being
-             * inspected. Example: "retrc_01KEZF7C0052GWDW41D9AJAVJZ". anyOf[2] (Value): null.
-             */
-            "return_receipt_id"?: ((string) | (null));
-            /**
-             * System that recorded the observation. `null` when no source system was recorded.
-             * anyOf[1] (Value): {@link ReturnSourceSystemPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "source_system"?: ((ReturnSourceSystemPreviousAttributes) | (null));
-            /**
-             * Whether this is the current observation of these units or a correction replaced it.
-             * Value enum: "current", "superseded". anyOf[1] (Value): string. Whether this is the
-             * current observation of these units or a correction replaced it. Value enum:
-             * "current", "superseded". anyOf[2] (Value): null.
-             */
-            "status"?: (("current" | "superseded" | (string & {})) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "superseded_at"?: ((string) | (null));
-            /**
-             * ID of the inspection that corrected this one. Absent while it is current. anyOf[1]
-             * (Value): string. ID of the inspection that corrected this one. Absent while it is
-             * current. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2] (Value): null.
-             */
-            "superseded_by_return_inspection_id"?: ((string) | (null));
-            /**
-             * ID of the inspection this one corrects. anyOf[1] (Value): string. ID of the
-             * inspection this one corrects. Example: "retins_01KEZF7C00WPB0BR4WTT7CMSB8". anyOf[2]
-             * (Value): null.
-             */
-            "supersedes_return_inspection_id"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
-             * version of this resource's owned state. Send it as `expected_version` when changing
-             * the resource to reject a stale write. Format: int64. minimum: 1. anyOf[2] (Value):
-             * null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "return_inspection.superseded". */
-    "event_type"?: "return_inspection.superseded";
-});
-export type ReturnInspectionsCreateParams = (InputValue<CreateReturnInspectionRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnInspectionsDecideLineItemParams = (InputValue<DecideReturnInspectionLineItemRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnInspectionsGetParams = DisputesAcceptParams;
-export type ReturnInspectionsListParams = {
-    /**
-     * Filter by acceptance status. Values are trimmed and deduplicated in first-seen order; empty
-     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "accepted", "rejected", "review_required". Value enum: "accepted",
-     * "rejected", "review_required". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
-     * "accepted", "rejected", "review_required". anyOf[1][] (Value): string. Value enum:
-     * "accepted", "rejected", "review_required". anyOf[2] (Value): string. Value enum: "accepted",
-     * "rejected", "review_required".
-     */
-    "acceptance_status"?: InputValue<("accepted" | "rejected" | "review_required")
-        | readonly ("accepted" | "rejected" | "review_required")[]>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
-     * exact and case-sensitive. Returns only resources created in your caller namespace, plus
-     * resources created before caller scoping under the original key. Returns current authorized
-     * resources, not the recorded response. A pending resource does not prove that the operation
-     * succeeded, and an empty list does not prove that it had no effect. A match can show
-     * `idempotency_key: null` when that request sent no key, Flint created the resource, the
-     * reader isn't the caller that created it (another app install, a buyer, or the merchant
-     * reading an app's or buyer's record), or the caller that created an older record is unknown.
-     * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
-     */
-    "idempotency_key"?: InputValue<string>;
-    /**
-     * Inclusive lower bound on inspected_at. Format: date-time. Example: "2026-03-17T14:30:00Z".
-     */
-    "inspected_after"?: InputValue<string | globalThis.Date>;
-    /**
-     * Exclusive upper bound on inspected_at. Format: date-time. Example: "2026-03-17T14:30:00Z".
-     */
-    "inspected_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Filter by inspection location id. pattern: ^loc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "inspection_location_id"?: InputValue<string>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. Format: int32. minimum:
-     * 1. maximum: 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /** Search by return inspection ID or external reference ID. */
-    "query"?: InputValue<string>;
-    /**
-     * Filter by return id. pattern: ^ret_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id"?: InputValue<string>;
-    /**
-     * Filter by return line item id. pattern: ^retli_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id"?: InputValue<string>;
-    /**
-     * Filter by return receipt id. pattern: ^retrc_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
-     */
-    "return_receipt_id"?: InputValue<string>;
-    /**
-     * Filter by source system type. Values are trimmed and deduplicated in first-seen order; empty
-     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "manual", "pos", "wms", "erp", "other", "flint". Value enum: "manual",
-     * "pos", "wms", "erp", "other", "flint". anyOf[1] (Value): Array of string. minItems: 1. []
-     * enum: "manual", "pos", "wms", "erp", "other", "flint". anyOf[1][] (Value): string. Value
-     * enum: "manual", "pos", "wms", "erp", "other", "flint". anyOf[2] (Value): string. Value enum:
-     * "manual", "pos", "wms", "erp", "other", "flint".
-     */
-    "source_system_type"?: InputValue<("manual" | "pos" | "wms" | "erp" | "other" | "flint")
-        | readonly ("manual" | "pos" | "wms" | "erp" | "other" | "flint")[]>;
-    /**
-     * Filter by status. Values are trimmed and deduplicated in first-seen order; empty or unknown
-     * entries are rejected. Values within this filter are ORed; separate filters are ANDed. []
-     * enum: "current", "superseded". Value enum: "current", "superseded". anyOf[1] (Value): Array
-     * of string. minItems: 1. [] enum: "current", "superseded". anyOf[1][] (Value): string. Value
-     * enum: "current", "superseded". anyOf[2] (Value): string. Value enum: "current",
-     * "superseded".
-     */
-    "status"?: InputValue<("current" | "superseded") | readonly ("current" | "superseded")[]>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** Puts in-transit stock back at the origin location. */
-export type ReturnInventoryTransferToOriginRequest = {
+/** Records in-transit stock as lost. */
+export type ReportInventoryTransferLossRequest = {
     /** Transfer version the caller last read. Format: uint64. minimum: 1. */
     "expected_version"?: number;
     /**
      * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
      * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
      * Transfer line this action changes. minLength: 1. Example:
-     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_returned_quantity (Required): integer.
-     * Cumulative quantity that should have returned to the origin. Whole-number quantity;
+     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_lost_quantity (Required): integer.
+     * Cumulative quantity that should be recorded as lost in transit. Whole-number quantity;
      * fractional quantities are not supported. Format: int64. minimum: 0.
      */
     "lines": Array<{
@@ -3812,10 +590,10 @@ export type ReturnInventoryTransferToOriginRequest = {
          */
         "inventory_transfer_line_id": string;
         /**
-         * Cumulative quantity that should have returned to the origin. Whole-number quantity;
+         * Cumulative quantity that should be recorded as lost in transit. Whole-number quantity;
          * fractional quantities are not supported. Format: int64. minimum: 0.
          */
-        "target_returned_quantity": number;
+        "target_lost_quantity": number;
     }>;
     /**
      * When and where the stock moved. Optional; when omitted, the movements record the time Flint
@@ -3824,16 +602,16 @@ export type ReturnInventoryTransferToOriginRequest = {
      */
     "provenance"?: InventoryProvenanceRequest;
 };
-/** Puts in-transit stock back at the origin location. */
-export type ReturnInventoryTransferToOriginRequestInput = {
+/** Records in-transit stock as lost. */
+export type ReportInventoryTransferLossRequestInput = {
     /** Transfer version the caller last read. Format: uint64. minimum: 1. */
     "expected_version"?: number;
     /**
      * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
      * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
      * Transfer line this action changes. minLength: 1. Example:
-     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_returned_quantity (Required): integer.
-     * Cumulative quantity that should have returned to the origin. Whole-number quantity;
+     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_lost_quantity (Required): integer.
+     * Cumulative quantity that should be recorded as lost in transit. Whole-number quantity;
      * fractional quantities are not supported. Format: int64. minimum: 0.
      */
     "lines": Array<{
@@ -3843,10 +621,10 @@ export type ReturnInventoryTransferToOriginRequestInput = {
          */
         "inventory_transfer_line_id": string;
         /**
-         * Cumulative quantity that should have returned to the origin. Whole-number quantity;
+         * Cumulative quantity that should be recorded as lost in transit. Whole-number quantity;
          * fractional quantities are not supported. Format: int64. minimum: 0.
          */
-        "target_returned_quantity": number;
+        "target_lost_quantity": number;
     }>;
     /**
      * When and where the stock moved. Optional; when omitted, the movements record the time Flint
@@ -3855,3993 +633,2502 @@ export type ReturnInventoryTransferToOriginRequestInput = {
      */
     "provenance"?: InventoryProvenanceRequestInput;
 };
-/**
- * Start from the pinned policy proposal recomputed for approved_quantity when the line has a
- * policy evaluation and the proposal can be built. Otherwise start with return_required_quantity
- * equal to approved_quantity, allowed_resolution_types containing refund, exchange, replacement,
- * no_monetary_action, and store_credit in that order regardless of whether the original payment is
- * refundable, no automatic_resolution_type, is_inspection_required false, and no
- * receiving_location_id. Each supplied field replaces its starting value; allowed_resolution_types
- * replaces the whole list. Omit automatic_resolution_type to keep its starting value, or send null
- * to resolve manually. Then fill an omitted release_timing with after_inspection when merchandise
- * is required and inspection is required, after_receipt when merchandise is required without
- * inspection, or after_approval when no merchandise is required. Validate the merged decision for
- * quantity bounds, allowed resolution types, and reachable timing and inspection requirements. A
- * pinned policy always requires override_reason when approved_quantity exceeds evaluated
- * eligible_quantity, even when no proposal can be built. With a pinned policy but no proposal,
- * other decision fields use these defaults and override_reason is otherwise optional. Example:
- * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ","return_line_item_id":"retli_01KEZF7C001NHF6JPD83VD0MRK"}.
- */
-export type ReturnLineDecision = ({
+/** A page of `Report` objects. */
+export type ReportListResponse = {
     /**
-     * Optional replacement for the entire starting list. Defaults to the buildable pinned policy
-     * proposal; otherwise refund, exchange, replacement, no_monetary_action, and store_credit in
-     * that order, independent of the original payment's refundability. The resulting list must be
-     * valid and non-empty when approved_quantity is above zero. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * Report}. A report generated from the merchant's activity.
      */
-    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
+    "data": Array<Report>;
     /**
-     * Required whole-number quantity from zero through the line's requested_quantity; fractional
-     * quantities are not supported. When approved_quantity is below requested_quantity, send
-     * decline_reason; decline_reason_message is optional. Both decline fields are forbidden when
-     * all requested quantity is approved. Format: int64. minimum: 0.
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
-    "approved_quantity": number;
+    "meta"?: ResponseMeta;
     /**
-     * Optional refund, store_credit, or no_monetary_action that Flint creates and confirms
-     * automatically. Omit to keep the policy proposal's value, or the absent value from no-policy
-     * defaults. Send null to resolve the line manually; clearing a policy proposal's automatic
-     * value requires override_reason. Must be in the resulting allowed_resolution_types. Exchange
-     * and replacement cannot be automated. An unavailable automatic refund or store credit fails
-     * with 409 ACTION_NOT_ALLOWED and reason refund_unavailable or store_credit_unavailable. Value
-     * enum: "refund", "store_credit", "no_monetary_action", null.
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
      */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | null | (string & {}) | null;
+    "next_page_token"?: string;
     /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "decline_reason"?: "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
+    "request_id": string;
+};
+/** A report generated from the merchant's activity. */
+export type ReportPending = ({
     /**
-     * Optional explanation accompanying decline_reason, up to 2048 characters (Unicode code
-     * points), counted before normalization. Requires decline_reason and is forbidden when all
-     * requested quantity is approved. minLength: 1. maxLength: 2048.
+     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
+     * reported. Format: date. Example: "2026-08-02".
      */
-    "decline_reason_message"?: string;
-    /**
-     * Optional inspection requirement. Defaults to the buildable pinned policy proposal or false
-     * when no proposal can be built. The resulting requirement must be reachable with the merged
-     * merchandise quantity and release timing.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason"?: "customer_service_exception"
-        | "policy_correction"
-        | "risk_review"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-    /**
-     * Optional explanation accompanying override_reason. Requires override_reason and is forbidden
-     * without a pinned policy. minLength: 1.
-     */
-    "override_reason_message"?: string;
-    /**
-     * Optional receiving Location with a postal address. Defaults to the buildable pinned policy
-     * proposal or no location when no proposal can be built. Required when the resulting
-     * return_required_quantity is above zero and there is no starting location. A process receipt
-     * does not supply the decision's location. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Optional gate for every resolution type. Defaults to the policy proposal's timing when set.
-     * After merging supplied fields, an unset timing becomes after_inspection when
-     * return_required_quantity is above zero and inspection is required, after_receipt when
-     * return_required_quantity is above zero without inspection, or after_approval when
-     * return_required_quantity is zero. Applies to every resolution type, including exchanges and
-     * replacements. manual is held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * ID of the Return line to act on. minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id": string;
-    /**
-     * How much of the approved quantity the buyer must physically send back; fractional quantities
-     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
-     * the Return still settles the money. Format: int64. minimum: 0.
-     */
-    "return_required_quantity"?: number;
-})
-    & (((unknown)
-    | ({
-    /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
-     */
-    "decline_reason": "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-})
-    | (Record<string, unknown>)))
-    & (((unknown)
-    | ({
-    /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason": "customer_service_exception"
-        | "policy_correction"
-        | "risk_review"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-})
-    | (Record<string, unknown>)));
-/**
- * Start from the pinned policy proposal recomputed for approved_quantity when the line has a
- * policy evaluation and the proposal can be built. Otherwise start with return_required_quantity
- * equal to approved_quantity, allowed_resolution_types containing refund, exchange, replacement,
- * no_monetary_action, and store_credit in that order regardless of whether the original payment is
- * refundable, no automatic_resolution_type, is_inspection_required false, and no
- * receiving_location_id. Each supplied field replaces its starting value; allowed_resolution_types
- * replaces the whole list. Omit automatic_resolution_type to keep its starting value, or send null
- * to resolve manually. Then fill an omitted release_timing with after_inspection when merchandise
- * is required and inspection is required, after_receipt when merchandise is required without
- * inspection, or after_approval when no merchandise is required. Validate the merged decision for
- * quantity bounds, allowed resolution types, and reachable timing and inspection requirements. A
- * pinned policy always requires override_reason when approved_quantity exceeds evaluated
- * eligible_quantity, even when no proposal can be built. With a pinned policy but no proposal,
- * other decision fields use these defaults and override_reason is otherwise optional. Example:
- * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ","return_line_item_id":"retli_01KEZF7C001NHF6JPD83VD0MRK"}.
- */
-export type ReturnLineDecisionInput = ({
-    /**
-     * Optional replacement for the entire starting list. Defaults to the buildable pinned policy
-     * proposal; otherwise refund, exchange, replacement, no_monetary_action, and store_credit in
-     * that order, independent of the original payment's refundability. The resulting list must be
-     * valid and non-empty when approved_quantity is above zero. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     */
-    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit">;
-    /**
-     * Required whole-number quantity from zero through the line's requested_quantity; fractional
-     * quantities are not supported. When approved_quantity is below requested_quantity, send
-     * decline_reason; decline_reason_message is optional. Both decline fields are forbidden when
-     * all requested quantity is approved. Format: int64. minimum: 0.
-     */
-    "approved_quantity": number;
-    /**
-     * Optional refund, store_credit, or no_monetary_action that Flint creates and confirms
-     * automatically. Omit to keep the policy proposal's value, or the absent value from no-policy
-     * defaults. Send null to resolve the line manually; clearing a policy proposal's automatic
-     * value requires override_reason. Must be in the resulting allowed_resolution_types. Exchange
-     * and replacement cannot be automated. An unavailable automatic refund or store credit fails
-     * with 409 ACTION_NOT_ALLOWED and reason refund_unavailable or store_credit_unavailable. Value
-     * enum: "refund", "store_credit", "no_monetary_action", null.
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | null;
-    /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
-     */
-    "decline_reason"?: "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other";
-    /**
-     * Optional explanation accompanying decline_reason, up to 2048 characters (Unicode code
-     * points), counted before normalization. Requires decline_reason and is forbidden when all
-     * requested quantity is approved. minLength: 1. maxLength: 2048.
-     */
-    "decline_reason_message"?: string;
-    /**
-     * Optional inspection requirement. Defaults to the buildable pinned policy proposal or false
-     * when no proposal can be built. The resulting requirement must be reachable with the merged
-     * merchandise quantity and release timing.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason"?: "customer_service_exception" | "policy_correction" | "risk_review" | "merchant_discretion" | "other";
-    /**
-     * Optional explanation accompanying override_reason. Requires override_reason and is forbidden
-     * without a pinned policy. minLength: 1.
-     */
-    "override_reason_message"?: string;
-    /**
-     * Optional receiving Location with a postal address. Defaults to the buildable pinned policy
-     * proposal or no location when no proposal can be built. Required when the resulting
-     * return_required_quantity is above zero and there is no starting location. A process receipt
-     * does not supply the decision's location. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Optional gate for every resolution type. Defaults to the policy proposal's timing when set.
-     * After merging supplied fields, an unset timing becomes after_inspection when
-     * return_required_quantity is above zero and inspection is required, after_receipt when
-     * return_required_quantity is above zero without inspection, or after_approval when
-     * return_required_quantity is zero. Applies to every resolution type, including exchanges and
-     * replacements. manual is held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual";
-    /**
-     * ID of the Return line to act on. minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id": string;
-    /**
-     * How much of the approved quantity the buyer must physically send back; fractional quantities
-     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
-     * the Return still settles the money. Format: int64. minimum: 0.
-     */
-    "return_required_quantity"?: number;
-})
-    & (((({
-    "decline_reason_message"?: never;
-}))
-    | ({
-    /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
-     */
-    "decline_reason": "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other";
-})))
-    & (((({
-    "override_reason_message"?: never;
-}))
-    | ({
-    /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason": "customer_service_exception" | "policy_correction" | "risk_review" | "merchant_discretion" | "other";
-})));
-/** An item included in a return request. */
-export type ReturnLineItem = {
-    /**
-     * Inspected units that were accepted. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "accepted_quantity": number;
-    /**
-     * Resolution types that can settle this line's approved quantity. [] enum: "refund",
-     * "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value
-     * enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Units the decision approved. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64.
-     */
-    "approved_quantity": number;
-    /**
-     * The refund, store_credit, or no_monetary_action resolution Flint creates and confirms
-     * automatically. Absent when the merchant resolves manually. Example: "refund". Value enum:
-     * "refund", "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /**
-     * Approved quantity that can still be assigned to a new resolution. Every non-canceled
-     * resolution reserves its line quantity, including proposed, pending, action-required, failed,
-     * and completed resolutions. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64.
-     */
-    "available_resolution_quantity": number;
-    /**
-     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
-     * item included in a bundle.
-     */
-    "bundle_components": Array<BundleComponent>;
-    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
-    "bundle_id"?: string;
-    /** Note the buyer gave about this line. Some return reasons require one. */
-    "buyer_note"?: string;
-    /**
-     * Approved units canceled later. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "canceled_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "as_of_date"?: string;
+    /** When the report was requested. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**
-     * Who recorded the decision on this line. Who performed a return action: a buyer, merchant,
-     * integration, or the system, with an optional ID.
+     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
+     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
      */
-    "decided_by"?: ReturnActor;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "decision_at"?: string;
+    "currency": string;
     /**
-     * Why the line's declined quantity was declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
+     * Link to download the generated report. Present only when status is succeeded. A temporary
+     * link for downloading a generated report.
      */
-    "decline_reason"?: "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-    /** Detail sent with the decline. */
-    "decline_reason_message"?: string;
+    "download"?: PublicDownload;
     /**
-     * Units the decision declined. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64.
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
      */
-    "declined_quantity": number;
-    /** Description of the item as sold. */
-    "description"?: string;
+    "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
     /**
-     * Units with a successful disposition. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
+     * Exclusive interval end instant. Each report type matches its own occurrence time. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "dispositioned_quantity": number;
+    "interval_end_at": string;
     /**
-     * How the pinned return policy judged this line when the Return was created, with the policy
-     * revision it used. Whether a return line is eligible under policy, with the eligible
-     * quantity, allowed resolution types, and any policy adjustments.
+     * Inclusive interval start instant. Each report type matches its own occurrence time. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "eligibility": ReturnLineItemEligibility;
+    "interval_start_at": string;
     /**
-     * Present only when `expand` includes `line_items.fulfillment`; `null` when expanded and there
-     * is no related fulfillment. anyOf[1] (Value): {@link Fulfillment}. Work required to deliver
-     * an order's items. anyOf[2] (Value): null.
+     * Stable identifier of the report. pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "rep_01KEZF7C00M947R0GYFMT8VXKJ".
      */
-    "fulfillment"?: ((Fulfillment) | (null));
+    "report_id": string;
     /**
-     * ID of the fulfillment the units were delivered in. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
      */
-    "fulfillment_id": string;
-    /**
-     * Units the buyer handed off for the trip back. Whole-number quantity; fractional quantities
-     * are not supported. Format: int64.
-     */
-    "handed_off_quantity": number;
-    /** Image of the item as sold. An image with its URL, size, and alt text. */
-    "image"?: Image;
-    /**
-     * Units that have been inspected. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "inspected_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "inspection_waived_at"?: string;
-    /**
-     * Who waived inspection for this line. Who performed a return action: a buyer, merchant,
-     * integration, or the system, with an optional ID.
-     */
-    "inspection_waived_by"?: ReturnActor;
-    /**
-     * Why inspection was waived for this line. Value enum: "policy_override",
-     * "trusted_in_store_handoff", "merchant_review", "other".
-     */
-    "inspection_waiver_reason"?: "policy_override" | "trusted_in_store_handoff" | "merchant_review" | "other" | (string & {});
-    /** Detail sent when inspection was waived. */
-    "inspection_waiver_reason_message"?: string;
-    /** Whether returned units of this line must be inspected. */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the decision overrode the pinned return policy's proposal. `override_reason` says
-     * why.
-     */
-    "is_policy_overridden": boolean;
-    /**
-     * Where this line's merchandise stands, from handoff through disposition. Value enum:
-     * "not_required", "awaiting_handoff", "in_transit", "partially_received",
-     * "inspection_required", "partially_inspected", "inspection_review_required",
-     * "disposition_required", "resolved".
-     */
-    "merchandise_status": "not_required"
-        | "awaiting_handoff"
-        | "in_transit"
-        | "partially_received"
-        | "inspection_required"
-        | "partially_inspected"
-        | "inspection_review_required"
-        | "disposition_required"
-        | "resolved"
+    "report_type": "receivables_aging_v1"
+        | "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2"
         | (string & {});
     /**
-     * Modifiers selected on the order line, with their prices. [] (Value): {@link
-     * OrderLineItemModifier}. A modifier selected on an order line item.
+     * pending while Flint generates the report, then succeeded with a download or failed with a
+     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
+     * "pending".
      */
-    "modifiers": Array<OrderLineItemModifier>;
-    /** Name of the item as sold. */
-    "name": string;
-    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-    "order_line_item_id": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "overridden_at"?: string;
+    "status": "pending" | (string & {});
     /**
-     * Who recorded the override. Who performed a return action: a buyer, merchant, integration, or
-     * the system, with an optional ID.
+     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
+     * arrival_date in this timezone.
      */
-    "overridden_by"?: ReturnActor;
+    "timezone": string;
+})
+    & (({
+    /** Value enum: "pending". */
+    "status"?: "pending" | (string & {});
+}));
+export type ReportPendingPreviousAttributes = ({
     /**
-     * Why the decision overrode the pinned return policy's proposal. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason"?: "customer_service_exception"
-        | "policy_correction"
-        | "risk_review"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-    /** Detail sent with the override. */
-    "override_reason_message"?: string;
-    /**
-     * ID of the catalog product the item was sold from. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Units that arrived. Whole-number quantity; fractional quantities are not supported. Format:
-     * int64.
-     */
-    "received_quantity": number;
-    /**
-     * ID of the Location the buyer sends the merchandise to. Absent when none has to come back.
-     * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Inspected units that were rejected. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "rejected_quantity": number;
-    /**
-     * Committed resolution execution gate, filled for every approved line: after_inspection when
-     * merchandise and inspection are required, after_receipt when merchandise is required without
-     * inspection, or after_approval when merchandise is not required, unless the policy or
-     * decision sets a timing explicitly. Applies to every resolution type, including exchanges and
-     * replacements. manual is held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * Units the request asked to return. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "requested_quantity": number;
-    /**
-     * Outcome requested for this line when it was created. Absent when none was requested. Value
-     * enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     */
-    "requested_resolution_type"?: "refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {});
-    /**
-     * ID of the variant requested for this exchange. The merchant chooses the replacement and
-     * confirms its price during resolution.
-     */
-    "requested_variant"?: string;
-    /**
-     * Whether the value for this line's approved quantity has been delivered. Value enum:
-     * "not_selected", "pending", "requires_action", "completed", "failed".
-     */
-    "resolution_status": "not_selected" | "pending" | "requires_action" | "completed" | "failed" | (string & {});
-    /**
-     * Units whose resolution has finished. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64.
-     */
-    "resolved_quantity": number;
-    /** ID of the Return this line belongs to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-    "return_id": string;
-    /**
-     * Unique identifier for this return line item, prefixed `retli_`. Example:
-     * "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id": string;
-    /**
-     * Present only when `expand` includes `line_items.return_reason`; `null` when expanded and
-     * there is no related return reason. anyOf[1] (Value): {@link ReturnReason}. A reason
-     * customers can select when requesting a return. anyOf[2] (Value): null.
-     */
-    "return_reason"?: ((ReturnReason) | (null));
-    /**
-     * Handle of the chosen reason, captured when the line is created or its reason changes. Later
-     * renames, deactivation or archiving don't change it.
-     */
-    "return_reason_handle": string;
-    /** ID of the reason chosen for this line. Example: "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E". */
-    "return_reason_id": string;
-    /**
-     * Name of the chosen reason, captured when the line is created or its reason changes. Later
-     * renames, deactivation or archiving don't change it.
-     */
-    "return_reason_name": string;
-    /**
-     * How much of the approved quantity the buyer must physically send back; fractional quantities
-     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
-     * the Return still settles the money. Format: int64.
-     */
-    "return_required_quantity": number;
-    /**
-     * IDs of the resolutions that include this line, oldest first, including failed and canceled
-     * resolutions. [] (Value): string. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_ids": Array<string>;
-    /**
-     * Value of the line's units, fixed when the line was created: what the buyer paid for them,
-     * less what was already refunded or returned. The value of a return line: unit price,
-     * subtotal, discount, tax, and total.
-     */
-    "return_value": ReturnLineItemValue;
-    /**
-     * Inspected units still waiting for an acceptance decision. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64.
-     */
-    "review_required_quantity": number;
-    /**
-     * Variant options selected for the item, such as size and color. [] (Value): {@link
-     * SelectedProductOption}. An option and value chosen for a product variant, such as size
-     * Large.
-     */
-    "selected_options": Array<SelectedProductOption>;
-    /** SKU of the item as sold. */
-    "sku"?: string;
-    /**
-     * Where this line stands. Same values and meanings as the Return's `status`, applied to the
-     * line. Value enum: "requested", "open", "completed", "declined", "canceled".
-     */
-    "status": "requested" | "open" | "completed" | "declined" | "canceled" | (string & {});
-    /**
-     * Actions that can succeed now. Actions the API key or token doesn't have the scope for are
-     * left out. For an open line with uncanceled approved quantity, `cancel` is listed while
-     * approved quantity remains after accounting for handoff, receipt, inspection, disposition,
-     * non-canceled resolutions, and non-voided return shipment allocations. `waive_inspection` is
-     * listed while inspection is required and no unit has been inspected. [] enum: "cancel",
-     * "waive_inspection". [] (Value): string. Value enum: "cancel", "waive_inspection".
-     */
-    "supported_actions": Array<"cancel" | "waive_inspection" | (string & {})>;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-};
-/**
- * The pinned policy decision recomputed for based_on_quantity. A decide with only
- * approved_quantity commits these values. Policy automatic resolution selects the policy
- * automatic_resolution_type for policy_default or the line's requested_resolution_type for
- * buyer_requested. When buyer_requested has no requested_resolution_type, the proposal still
- * exists without automatic_resolution_type, so resolution is manual. Manual policy resolution also
- * has no automatic_resolution_type. An unset release_timing is filled with after_inspection when
- * merchandise and inspection are required, after_receipt when merchandise is required without
- * inspection, or after_approval when no merchandise is required.
- */
-export type ReturnLineItemDecisionProposal = {
-    /**
-     * Resolution types the proposal allows. [] enum: "refund", "exchange", "replacement",
-     * "no_monetary_action", "store_credit". [] (Value): string. Value enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * The refund, store_credit, or no_monetary_action that Flint creates and confirms
-     * automatically, using the policy default or buyer request according to the policy selection
-     * mode. Absent for manual resolution, including buyer_requested when the line has no
-     * requested_resolution_type. Example: "refund". Value enum: "refund", "store_credit",
-     * "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "based_on_quantity": number;
-    /** Whether the proposal requires inspection of the returned units. */
-    "is_inspection_required": boolean;
-    /**
-     * ID of the Location the proposal sends returned merchandise to. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * The policy timing, or after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when no
-     * merchandise is required. This fill never counts as a policy deviation. Applies to every
-     * resolution type, including exchanges and replacements. manual is held until a merchant calls
-     * POST /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "return_required_quantity": number;
-};
-export type ReturnLineItemDecisionProposalPreviousAttributes = {
-    /**
-     * Resolution types the proposal allows. [] enum: "refund", "exchange", "replacement",
-     * "no_monetary_action", "store_credit". anyOf[1] (Value): Array of string. Resolution types
-     * the proposal allows. [] enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit". anyOf[1][] (Value): string. Value enum: "refund", "exchange", "replacement",
-     * "no_monetary_action", "store_credit". anyOf[2] (Value): null.
-     */
-    "allowed_resolution_types"?: ((Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>)
-        | (null));
-    /**
-     * The refund, store_credit, or no_monetary_action that Flint creates and confirms
-     * automatically, using the policy default or buyer request according to the policy selection
-     * mode. Absent for manual resolution, including buyer_requested when the line has no
-     * requested_resolution_type. Value enum: "refund", "store_credit", "no_monetary_action".
-     * anyOf[1] (Value): string. The refund, store_credit, or no_monetary_action that Flint creates
-     * and confirms automatically, using the policy default or buyer request according to the
-     * policy selection mode. Absent for manual resolution, including buyer_requested when the line
-     * has no requested_resolution_type. Example: "refund". Value enum: "refund", "store_credit",
-     * "no_monetary_action". anyOf[2] (Value): null.
-     */
-    "automatic_resolution_type"?: (("refund" | "store_credit" | "no_monetary_action" | (string & {})) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
+     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
+     * reported. anyOf[1] (Value): string. Present only for receivables_aging_v1. The calendar date
+     * in timezone whose receivables are reported. Format: date. Example: "2026-08-02". anyOf[2]
      * (Value): null.
      */
-    "based_on_quantity"?: ((number) | (null));
+    "as_of_date"?: ((string) | (null));
     /**
-     * Whether the proposal requires inspection of the returned units. anyOf[1] (Value): boolean.
-     * Whether the proposal requires inspection of the returned units. anyOf[2] (Value): null.
-     */
-    "is_inspection_required"?: ((boolean) | (null));
-    /**
-     * ID of the Location the proposal sends returned merchandise to. anyOf[1] (Value): string. ID
-     * of the Location the proposal sends returned merchandise to. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
-     */
-    "receiving_location_id"?: ((string) | (null));
-    /**
-     * The policy timing, or after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when no
-     * merchandise is required. This fill never counts as a policy deviation. Applies to every
-     * resolution type, including exchanges and replacements. manual is held until a merchant calls
-     * POST /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual". anyOf[1] (Value): string. The policy timing,
-     * or after_inspection when merchandise and inspection are required, after_receipt when
-     * merchandise is required without inspection, or after_approval when no merchandise is
-     * required. This fill never counts as a policy deviation. Applies to every resolution type,
-     * including exchanges and replacements. manual is held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual". anyOf[2] (Value): null.
-     */
-    "release_timing"?: (("after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {}))
-        | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "return_required_quantity"?: ((number) | (null));
-};
-/**
- * Whether a return line is eligible under policy, with the eligible quantity, allowed resolution
- * types, and any policy adjustments.
- */
-export type ReturnLineItemEligibility = {
-    /**
-     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Terms the policy proposes if the line is approved. Absent when the policy can't propose any.
-     * The pinned policy decision recomputed for based_on_quantity. A decide with only
-     * approved_quantity commits these values. Policy automatic resolution selects the policy
-     * automatic_resolution_type for policy_default or the line's requested_resolution_type for
-     * buyer_requested. When buyer_requested has no requested_resolution_type, the proposal still
-     * exists without automatic_resolution_type, so resolution is manual. Manual policy resolution
-     * also has no automatic_resolution_type. An unset release_timing is filled with
-     * after_inspection when merchandise and inspection are required, after_receipt when
-     * merchandise is required without inspection, or after_approval when no merchandise is
-     * required.
-     */
-    "decision_proposal"?: ReturnLineItemDecisionProposal;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "eligible_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "evaluated_at"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /**
-     * The matched policy's declared exclusion reason. Present exactly when reason is
-     * policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
-     * "market_restricted", "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-    /**
-     * Fees or credits the policy proposes for this line, to add to a resolution as adjustments. []
-     * (Value): {@link ReturnPolicyAdjustmentProposal}. A fee or credit a return policy proposes
-     * for a line, calculated as a flat amount or a percent.
-     */
-    "policy_adjustment_proposals": Array<ReturnPolicyAdjustmentProposal>;
-    /**
-     * Why the line got this result. Value enum: "eligible_under_policy", "manual_review_required",
-     * "return_window_expired", "quantity_unavailable", "policy_ineligible",
-     * "resolution_not_allowed", "reason_not_allowed", "policy_conflict", "no_matching_policy".
-     */
-    "reason": "eligible_under_policy"
-        | "manual_review_required"
-        | "return_window_expired"
-        | "quantity_unavailable"
-        | "policy_ineligible"
-        | "resolution_not_allowed"
-        | "reason_not_allowed"
-        | "policy_conflict"
-        | "no_matching_policy"
-        | (string & {});
-    /** Explanation of `reason`. */
-    "reason_message": string;
-    /**
-     * ID of the policy that judged the line. Absent when none matched. Example:
-     * "rpol_01KEZF7C00H8C042BEK6HBRANX".
-     */
-    "return_policy_id"?: string;
-    /**
-     * ID of the policy revision that judged the line. Absent when none matched. Example:
-     * "rpolv_01KEZF7C007AWH6P4QC14Q25TC".
-     */
-    "return_policy_revision_id"?: string;
-    /**
-     * Who pays return shipping under the policy. Null when the line is not eligible, requires no
-     * merchandise return, or the policy does not specify a payer. This field does not promise a
-     * prepaid label. Value enum: "merchant", "buyer", null.
-     */
-    "return_shipping_payer": "merchant" | "buyer" | null | (string & {}) | null;
-    /**
-     * Whether the policy lets the buyer return this. `review_required` means the merchant decides.
-     * Value enum: "eligible", "ineligible", "review_required".
-     */
-    "status": "eligible" | "ineligible" | "review_required" | (string & {});
-};
-export type ReturnLineItemEligibilityPreviousAttributes = {
-    /**
-     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". anyOf[1] (Value): Array of string.
-     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". anyOf[1][] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[2] (Value):
-     * null.
-     */
-    "allowed_resolution_types"?: ((Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>)
-        | (null));
-    /**
-     * Terms the policy proposes if the line is approved. Absent when the policy can't propose any.
-     * anyOf[1] (Value): {@link ReturnLineItemDecisionProposalPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "decision_proposal"?: ((ReturnLineItemDecisionProposalPreviousAttributes) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "eligible_quantity"?: ((number) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "evaluated_at"?: ((string) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "expires_at"?: ((string) | (null));
-    /**
-     * The matched policy's declared exclusion reason. Present exactly when reason is
-     * policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
-     * "market_restricted", "channel_restricted", "outside_return_window", "other". anyOf[1]
-     * (Value): string. The matched policy's declared exclusion reason. Present exactly when reason
-     * is policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
-     * "market_restricted", "channel_restricted", "outside_return_window", "other". anyOf[2]
-     * (Value): null.
-     */
-    "ineligibility_reason"?: (("final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {}))
-        | (null));
-    /**
-     * Fees or credits the policy proposes for this line, to add to a resolution as adjustments.
-     * anyOf[1] (Value): Array of {@link ReturnPolicyAdjustmentProposalPreviousAttributes}. Fees or
-     * credits the policy proposes for this line, to add to a resolution as adjustments. anyOf[1][]
-     * (Value): {@link ReturnPolicyAdjustmentProposalPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "policy_adjustment_proposals"?: ((Array<ReturnPolicyAdjustmentProposalPreviousAttributes>) | (null));
-    /**
-     * Why the line got this result. Value enum: "eligible_under_policy", "manual_review_required",
-     * "return_window_expired", "quantity_unavailable", "policy_ineligible",
-     * "resolution_not_allowed", "reason_not_allowed", "policy_conflict", "no_matching_policy".
-     * anyOf[1] (Value): string. Why the line got this result. Value enum: "eligible_under_policy",
-     * "manual_review_required", "return_window_expired", "quantity_unavailable",
-     * "policy_ineligible", "resolution_not_allowed", "reason_not_allowed", "policy_conflict",
-     * "no_matching_policy". anyOf[2] (Value): null.
-     */
-    "reason"?: (("eligible_under_policy"
-        | "manual_review_required"
-        | "return_window_expired"
-        | "quantity_unavailable"
-        | "policy_ineligible"
-        | "resolution_not_allowed"
-        | "reason_not_allowed"
-        | "policy_conflict"
-        | "no_matching_policy"
-        | (string & {}))
-        | (null));
-    /**
-     * Explanation of `reason`. anyOf[1] (Value): string. Explanation of `reason`. anyOf[2]
-     * (Value): null.
-     */
-    "reason_message"?: ((string) | (null));
-    /**
-     * ID of the policy that judged the line. Absent when none matched. anyOf[1] (Value): string.
-     * ID of the policy that judged the line. Absent when none matched. Example:
-     * "rpol_01KEZF7C00H8C042BEK6HBRANX". anyOf[2] (Value): null.
-     */
-    "return_policy_id"?: ((string) | (null));
-    /**
-     * ID of the policy revision that judged the line. Absent when none matched. anyOf[1] (Value):
-     * string. ID of the policy revision that judged the line. Absent when none matched. Example:
-     * "rpolv_01KEZF7C007AWH6P4QC14Q25TC". anyOf[2] (Value): null.
-     */
-    "return_policy_revision_id"?: ((string) | (null));
-    /**
-     * Who pays return shipping under the policy. Null when the line is not eligible, requires no
-     * merchandise return, or the policy does not specify a payer. This field does not promise a
-     * prepaid label. Value enum: "merchant", "buyer", null. anyOf[1] (Value): string. Who pays
-     * return shipping under the policy. Null when the line is not eligible, requires no
-     * merchandise return, or the policy does not specify a payer. This field does not promise a
-     * prepaid label. Value enum: "merchant", "buyer", null. anyOf[2] (Value): null.
-     */
-    "return_shipping_payer"?: (("merchant" | "buyer" | null | (string & {})) | (null));
-    /**
-     * Whether the policy lets the buyer return this. `review_required` means the merchant decides.
-     * Value enum: "eligible", "ineligible", "review_required". anyOf[1] (Value): string. Whether
-     * the policy lets the buyer return this. `review_required` means the merchant decides. Value
-     * enum: "eligible", "ineligible", "review_required". anyOf[2] (Value): null.
-     */
-    "status"?: (("eligible" | "ineligible" | "review_required" | (string & {})) | (null));
-};
-export type ReturnLineItemPreviousAttributes = {
-    /**
-     * Inspected units that were accepted. Whole-number quantity; fractional quantities are not
-     * supported. anyOf[1] (Value): integer. Inspected units that were accepted. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "accepted_quantity"?: ((number) | (null));
-    /**
-     * Resolution types that can settle this line's approved quantity. [] enum: "refund",
-     * "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[1] (Value): Array of
-     * string. Resolution types that can settle this line's approved quantity. [] enum: "refund",
-     * "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[1][] (Value): string.
-     * Value enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     * anyOf[2] (Value): null.
-     */
-    "allowed_resolution_types"?: ((Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>)
-        | (null));
-    /**
-     * Units the decision approved. Whole-number quantity; fractional quantities are not supported.
-     * anyOf[1] (Value): integer. Units the decision approved. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "approved_quantity"?: ((number) | (null));
-    /**
-     * The refund, store_credit, or no_monetary_action resolution Flint creates and confirms
-     * automatically. Absent when the merchant resolves manually. Value enum: "refund",
-     * "store_credit", "no_monetary_action". anyOf[1] (Value): string. The refund, store_credit, or
-     * no_monetary_action resolution Flint creates and confirms automatically. Absent when the
-     * merchant resolves manually. Example: "refund". Value enum: "refund", "store_credit",
-     * "no_monetary_action". anyOf[2] (Value): null.
-     */
-    "automatic_resolution_type"?: (("refund" | "store_credit" | "no_monetary_action" | (string & {})) | (null));
-    /**
-     * Approved quantity that can still be assigned to a new resolution. Every non-canceled
-     * resolution reserves its line quantity, including proposed, pending, action-required, failed,
-     * and completed resolutions. Whole-number quantity; fractional quantities are not supported.
-     * anyOf[1] (Value): integer. Approved quantity that can still be assigned to a new resolution.
-     * Every non-canceled resolution reserves its line quantity, including proposed, pending,
-     * action-required, failed, and completed resolutions. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "available_resolution_quantity"?: ((number) | (null));
-    /**
-     * Components of the bundle the line was sold from. anyOf[1] (Value): Array of {@link
-     * BundleComponentPreviousAttributes}. Components of the bundle the line was sold from.
-     * anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "bundle_components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
-    /**
-     * ID of the bundle the line was sold from. anyOf[1] (Value): string. ID of the bundle the line
-     * was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
-     */
-    "bundle_id"?: ((string) | (null));
-    /**
-     * Note the buyer gave about this line. Some return reasons require one. anyOf[1] (Value):
-     * string. Note the buyer gave about this line. Some return reasons require one. anyOf[2]
-     * (Value): null.
-     */
-    "buyer_note"?: ((string) | (null));
-    /**
-     * Approved units canceled later. Whole-number quantity; fractional quantities are not
-     * supported. anyOf[1] (Value): integer. Approved units canceled later. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "canceled_quantity"?: ((number) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * When the report was requested. anyOf[1] (Value): string. When the report was requested.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      */
     "created_at"?: ((string) | (null));
     /**
-     * Who recorded the decision on this line. anyOf[1] (Value): {@link
-     * ReturnActorPreviousAttributes}. anyOf[2] (Value): null.
+     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
+     * codes. anyOf[1] (Value): string. Currency the report covers. A report never combines
+     * currencies. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     * Example: "USD". anyOf[2] (Value): null.
      */
-    "decided_by"?: ((ReturnActorPreviousAttributes) | (null));
+    "currency"?: ((string) | (null));
     /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * Link to download the generated report. Present only when status is succeeded. anyOf[1]
+     * (Value): {@link PublicDownloadPreviousAttributes}. anyOf[2] (Value): null.
      */
-    "decision_at"?: ((string) | (null));
+    "download"?: ((PublicDownloadPreviousAttributes) | (null));
     /**
-     * Why the line's declined quantity was declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other". anyOf[1] (Value): string. Why the line's declined quantity was declined. Value
-     * enum: "not_eligible", "quantity_unavailable", "evidence_missing", "suspected_abuse",
-     * "merchant_discretion", "other". anyOf[2] (Value): null.
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[1] (Value): string.
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[2] (Value): null.
      */
-    "decline_reason"?: (("not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other"
+    "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
+    /**
+     * Exclusive interval end instant. Each report type matches its own occurrence time. anyOf[1]
+     * (Value): string. Exclusive interval end instant. Each report type matches its own occurrence
+     * time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "interval_end_at"?: ((string) | (null));
+    /**
+     * Inclusive interval start instant. Each report type matches its own occurrence time. anyOf[1]
+     * (Value): string. Inclusive interval start instant. Each report type matches its own
+     * occurrence time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "interval_start_at"?: ((string) | (null));
+    /**
+     * Stable identifier of the report. anyOf[1] (Value): string. Stable identifier of the report.
+     * pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example: "rep_01KEZF7C00M947R0GYFMT8VXKJ". anyOf[2]
+     * (Value): null.
+     */
+    "report_id"?: ((string) | (null));
+    /**
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[1] (Value): string.
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[2] (Value): null.
+     */
+    "report_type"?: (("receivables_aging_v1"
+        | "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2"
         | (string & {}))
         | (null));
     /**
-     * Detail sent with the decline. anyOf[1] (Value): string. Detail sent with the decline.
+     * pending while Flint generates the report, then succeeded with a download or failed with a
+     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
+     * "pending". anyOf[1] (Value): string. pending while Flint generates the report, then
+     * succeeded with a download or failed with a failure_reason. Flint sends report.succeeded or
+     * report.failed when it finishes. Value enum: "pending". anyOf[2] (Value): null.
+     */
+    "status"?: (("pending" | (string & {})) | (null));
+    /**
+     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
+     * arrival_date in this timezone. anyOf[1] (Value): string. IANA timezone used for timestamps
+     * and date bucketing. A payout occurs at the start of its arrival_date in this timezone.
      * anyOf[2] (Value): null.
      */
-    "decline_reason_message"?: ((string) | (null));
+    "timezone"?: ((string) | (null));
+})
+    & ({
     /**
-     * Units the decision declined. Whole-number quantity; fractional quantities are not supported.
-     * anyOf[1] (Value): integer. Units the decision declined. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "declined_quantity"?: ((number) | (null));
-    /**
-     * Description of the item as sold. anyOf[1] (Value): string. Description of the item as sold.
-     * anyOf[2] (Value): null.
-     */
-    "description"?: ((string) | (null));
-    /**
-     * Units with a successful disposition. Whole-number quantity; fractional quantities are not
-     * supported. anyOf[1] (Value): integer. Units with a successful disposition. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "dispositioned_quantity"?: ((number) | (null));
-    /**
-     * How the pinned return policy judged this line when the Return was created, with the policy
-     * revision it used. anyOf[1] (Value): {@link ReturnLineItemEligibilityPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "eligibility"?: ((ReturnLineItemEligibilityPreviousAttributes) | (null));
-    /**
-     * Present only when `expand` includes `line_items.fulfillment`; `null` when expanded and there
-     * is no related fulfillment. anyOf[1] (Value): {@link FulfillmentPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "fulfillment"?: ((FulfillmentPreviousAttributes) | (null));
-    /**
-     * ID of the fulfillment the units were delivered in. anyOf[1] (Value): string. ID of the
-     * fulfillment the units were delivered in. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". anyOf[2]
-     * (Value): null.
-     */
-    "fulfillment_id"?: ((string) | (null));
-    /**
-     * Units the buyer handed off for the trip back. Whole-number quantity; fractional quantities
-     * are not supported. anyOf[1] (Value): integer. Units the buyer handed off for the trip back.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "handed_off_quantity"?: ((number) | (null));
-    /**
-     * Image of the item as sold. anyOf[1] (Value): {@link ImagePreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "image"?: ((ImagePreviousAttributes) | (null));
-    /**
-     * Units that have been inspected. Whole-number quantity; fractional quantities are not
-     * supported. anyOf[1] (Value): integer. Units that have been inspected. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "inspected_quantity"?: ((number) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "inspection_waived_at"?: ((string) | (null));
-    /**
-     * Who waived inspection for this line. anyOf[1] (Value): {@link
-     * ReturnActorPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "inspection_waived_by"?: ((ReturnActorPreviousAttributes) | (null));
-    /**
-     * Why inspection was waived for this line. Value enum: "policy_override",
-     * "trusted_in_store_handoff", "merchant_review", "other". anyOf[1] (Value): string. Why
-     * inspection was waived for this line. Value enum: "policy_override",
-     * "trusted_in_store_handoff", "merchant_review", "other". anyOf[2] (Value): null.
-     */
-    "inspection_waiver_reason"?: (("policy_override" | "trusted_in_store_handoff" | "merchant_review" | "other" | (string & {}))
-        | (null));
-    /**
-     * Detail sent when inspection was waived. anyOf[1] (Value): string. Detail sent when
-     * inspection was waived. anyOf[2] (Value): null.
-     */
-    "inspection_waiver_reason_message"?: ((string) | (null));
-    /**
-     * Whether returned units of this line must be inspected. anyOf[1] (Value): boolean. Whether
-     * returned units of this line must be inspected. anyOf[2] (Value): null.
-     */
-    "is_inspection_required"?: ((boolean) | (null));
-    /**
-     * Whether the decision overrode the pinned return policy's proposal. `override_reason` says
-     * why. anyOf[1] (Value): boolean. Whether the decision overrode the pinned return policy's
-     * proposal. `override_reason` says why. anyOf[2] (Value): null.
-     */
-    "is_policy_overridden"?: ((boolean) | (null));
-    /**
-     * Where this line's merchandise stands, from handoff through disposition. Value enum:
-     * "not_required", "awaiting_handoff", "in_transit", "partially_received",
-     * "inspection_required", "partially_inspected", "inspection_review_required",
-     * "disposition_required", "resolved". anyOf[1] (Value): string. Where this line's merchandise
-     * stands, from handoff through disposition. Value enum: "not_required", "awaiting_handoff",
-     * "in_transit", "partially_received", "inspection_required", "partially_inspected",
-     * "inspection_review_required", "disposition_required", "resolved". anyOf[2] (Value): null.
-     */
-    "merchandise_status"?: (("not_required"
-        | "awaiting_handoff"
-        | "in_transit"
-        | "partially_received"
-        | "inspection_required"
-        | "partially_inspected"
-        | "inspection_review_required"
-        | "disposition_required"
-        | "resolved"
-        | (string & {}))
-        | (null));
-    /**
-     * Modifiers selected on the order line, with their prices. anyOf[1] (Value): Array of {@link
-     * OrderLineItemModifierPreviousAttributes}. Modifiers selected on the order line, with their
-     * prices. anyOf[1][] (Value): {@link OrderLineItemModifierPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "modifiers"?: ((Array<OrderLineItemModifierPreviousAttributes>) | (null));
-    /**
-     * Name of the item as sold. anyOf[1] (Value): string. Name of the item as sold. anyOf[2]
-     * (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Order that owns order_line_item_id. anyOf[1] (Value): string. Order that owns
-     * order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-     */
-    "order_id"?: ((string) | (null));
-    /**
-     * ID of the order line item the units come from. anyOf[1] (Value): string. ID of the order
-     * line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value):
+     * Value enum: "pending". anyOf[1] (Value): string. Value enum: "pending". anyOf[2] (Value):
      * null.
      */
-    "order_line_item_id"?: ((string) | (null));
+    "status"?: (("pending" | (string & {})) | (null));
+});
+/** A response containing `Report` data. */
+export type ReportResponse = {
     /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * Resource, collection, or operation result returned by this request. A report generated from
+     * the merchant's activity.
      */
-    "overridden_at"?: ((string) | (null));
+    "data": Report;
     /**
-     * Who recorded the override. anyOf[1] (Value): {@link ReturnActorPreviousAttributes}. anyOf[2]
-     * (Value): null.
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
-    "overridden_by"?: ((ReturnActorPreviousAttributes) | (null));
+    "meta"?: ResponseMeta;
     /**
-     * Why the decision overrode the pinned return policy's proposal. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other". anyOf[1] (Value): string. Why the decision overrode the pinned return policy's
-     * proposal. Value enum: "customer_service_exception", "policy_correction", "risk_review",
-     * "merchant_discretion", "other". anyOf[2] (Value): null.
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "override_reason"?: (("customer_service_exception"
-        | "policy_correction"
-        | "risk_review"
-        | "merchant_discretion"
-        | "other"
-        | (string & {}))
-        | (null));
-    /**
-     * Detail sent with the override. anyOf[1] (Value): string. Detail sent with the override.
-     * anyOf[2] (Value): null.
-     */
-    "override_reason_message"?: ((string) | (null));
-    /**
-     * ID of the catalog product the item was sold from. anyOf[1] (Value): string. ID of the
-     * catalog product the item was sold from. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2]
-     * (Value): null.
-     */
-    "product_id"?: ((string) | (null));
-    /**
-     * Units that arrived. Whole-number quantity; fractional quantities are not supported. anyOf[1]
-     * (Value): integer. Units that arrived. Whole-number quantity; fractional quantities are not
-     * supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "received_quantity"?: ((number) | (null));
-    /**
-     * ID of the Location the buyer sends the merchandise to. Absent when none has to come back.
-     * anyOf[1] (Value): string. ID of the Location the buyer sends the merchandise to. Absent when
-     * none has to come back. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
-     */
-    "receiving_location_id"?: ((string) | (null));
-    /**
-     * Inspected units that were rejected. Whole-number quantity; fractional quantities are not
-     * supported. anyOf[1] (Value): integer. Inspected units that were rejected. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "rejected_quantity"?: ((number) | (null));
-    /**
-     * Committed resolution execution gate, filled for every approved line: after_inspection when
-     * merchandise and inspection are required, after_receipt when merchandise is required without
-     * inspection, or after_approval when merchandise is not required, unless the policy or
-     * decision sets a timing explicitly. Applies to every resolution type, including exchanges and
-     * replacements. manual is held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual". anyOf[1] (Value): string. Committed
-     * resolution execution gate, filled for every approved line: after_inspection when merchandise
-     * and inspection are required, after_receipt when merchandise is required without inspection,
-     * or after_approval when merchandise is not required, unless the policy or decision sets a
-     * timing explicitly. Applies to every resolution type, including exchanges and replacements.
-     * manual is held until a merchant calls POST /v1/return-resolutions/{id}/release. Value enum:
-     * "after_approval", "after_handoff", "after_receipt", "after_inspection", "manual". anyOf[2]
-     * (Value): null.
-     */
-    "release_timing"?: (("after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {}))
-        | (null));
-    /**
-     * Units the request asked to return. Whole-number quantity; fractional quantities are not
-     * supported. anyOf[1] (Value): integer. Units the request asked to return. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "requested_quantity"?: ((number) | (null));
-    /**
-     * Outcome requested for this line when it was created. Absent when none was requested. Value
-     * enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[1]
-     * (Value): string. Outcome requested for this line when it was created. Absent when none was
-     * requested. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit". anyOf[2] (Value): null.
-     */
-    "requested_resolution_type"?: (("refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {}))
-        | (null));
-    /**
-     * ID of the variant requested for this exchange. The merchant chooses the replacement and
-     * confirms its price during resolution. anyOf[1] (Value): string. ID of the variant requested
-     * for this exchange. The merchant chooses the replacement and confirms its price during
-     * resolution. anyOf[2] (Value): null.
-     */
-    "requested_variant"?: ((string) | (null));
-    /**
-     * Whether the value for this line's approved quantity has been delivered. Value enum:
-     * "not_selected", "pending", "requires_action", "completed", "failed". anyOf[1] (Value):
-     * string. Whether the value for this line's approved quantity has been delivered. Value enum:
-     * "not_selected", "pending", "requires_action", "completed", "failed". anyOf[2] (Value): null.
-     */
-    "resolution_status"?: (("not_selected" | "pending" | "requires_action" | "completed" | "failed" | (string & {})) | (null));
-    /**
-     * Units whose resolution has finished. Whole-number quantity; fractional quantities are not
-     * supported. anyOf[1] (Value): integer. Units whose resolution has finished. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. anyOf[2] (Value): null.
-     */
-    "resolved_quantity"?: ((number) | (null));
-    /**
-     * ID of the Return this line belongs to. anyOf[1] (Value): string. ID of the Return this line
-     * belongs to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
-     */
-    "return_id"?: ((string) | (null));
-    /**
-     * Unique identifier for this return line item, prefixed `retli_`. anyOf[1] (Value): string.
-     * Unique identifier for this return line item, prefixed `retli_`. Example:
-     * "retli_01KEZF7C00R813VR7ECXS062QG". anyOf[2] (Value): null.
-     */
-    "return_line_item_id"?: ((string) | (null));
-    /**
-     * Present only when `expand` includes `line_items.return_reason`; `null` when expanded and
-     * there is no related return reason. anyOf[1] (Value): {@link ReturnReasonPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "return_reason"?: ((ReturnReasonPreviousAttributes) | (null));
-    /**
-     * Handle of the chosen reason, captured when the line is created or its reason changes. Later
-     * renames, deactivation or archiving don't change it. anyOf[1] (Value): string. Handle of the
-     * chosen reason, captured when the line is created or its reason changes. Later renames,
-     * deactivation or archiving don't change it. anyOf[2] (Value): null.
-     */
-    "return_reason_handle"?: ((string) | (null));
-    /**
-     * ID of the reason chosen for this line. anyOf[1] (Value): string. ID of the reason chosen for
-     * this line. Example: "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E". anyOf[2] (Value): null.
-     */
-    "return_reason_id"?: ((string) | (null));
-    /**
-     * Name of the chosen reason, captured when the line is created or its reason changes. Later
-     * renames, deactivation or archiving don't change it. anyOf[1] (Value): string. Name of the
-     * chosen reason, captured when the line is created or its reason changes. Later renames,
-     * deactivation or archiving don't change it. anyOf[2] (Value): null.
-     */
-    "return_reason_name"?: ((string) | (null));
-    /**
-     * How much of the approved quantity the buyer must physically send back; fractional quantities
-     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
-     * the Return still settles the money. anyOf[1] (Value): integer. How much of the approved
-     * quantity the buyer must physically send back; fractional quantities are not supported. Set 0
-     * for a returnless refund, where the buyer keeps the merchandise and the Return still settles
-     * the money. Format: int64. anyOf[2] (Value): null.
-     */
-    "return_required_quantity"?: ((number) | (null));
-    /**
-     * IDs of the resolutions that include this line, oldest first, including failed and canceled
-     * resolutions. anyOf[1] (Value): Array of string. IDs of the resolutions that include this
-     * line, oldest first, including failed and canceled resolutions. anyOf[1][] (Value): string.
-     * Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3". anyOf[2] (Value): null.
-     */
-    "return_resolution_ids"?: ((Array<string>) | (null));
-    /**
-     * Value of the line's units, fixed when the line was created: what the buyer paid for them,
-     * less what was already refunded or returned. anyOf[1] (Value): {@link
-     * ReturnLineItemValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "return_value"?: ((ReturnLineItemValuePreviousAttributes) | (null));
-    /**
-     * Inspected units still waiting for an acceptance decision. Whole-number quantity; fractional
-     * quantities are not supported. anyOf[1] (Value): integer. Inspected units still waiting for
-     * an acceptance decision. Whole-number quantity; fractional quantities are not supported.
-     * Format: int64. anyOf[2] (Value): null.
-     */
-    "review_required_quantity"?: ((number) | (null));
-    /**
-     * Variant options selected for the item, such as size and color. anyOf[1] (Value): Array of
-     * {@link SelectedProductOptionPreviousAttributes}. Variant options selected for the item, such
-     * as size and color. anyOf[1][] (Value): {@link SelectedProductOptionPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-    /**
-     * SKU of the item as sold. anyOf[1] (Value): string. SKU of the item as sold. anyOf[2]
-     * (Value): null.
-     */
-    "sku"?: ((string) | (null));
-    /**
-     * Where this line stands. Same values and meanings as the Return's `status`, applied to the
-     * line. Value enum: "requested", "open", "completed", "declined", "canceled". anyOf[1]
-     * (Value): string. Where this line stands. Same values and meanings as the Return's `status`,
-     * applied to the line. Value enum: "requested", "open", "completed", "declined", "canceled".
-     * anyOf[2] (Value): null.
-     */
-    "status"?: (("requested" | "open" | "completed" | "declined" | "canceled" | (string & {})) | (null));
-    /**
-     * Actions that can succeed now. Actions the API key or token doesn't have the scope for are
-     * left out. For an open line with uncanceled approved quantity, `cancel` is listed while
-     * approved quantity remains after accounting for handoff, receipt, inspection, disposition,
-     * non-canceled resolutions, and non-voided return shipment allocations. `waive_inspection` is
-     * listed while inspection is required and no unit has been inspected. [] enum: "cancel",
-     * "waive_inspection". anyOf[1] (Value): Array of string. Actions that can succeed now. Actions
-     * the API key or token doesn't have the scope for are left out. For an open line with
-     * uncanceled approved quantity, `cancel` is listed while approved quantity remains after
-     * accounting for handoff, receipt, inspection, disposition, non-canceled resolutions, and
-     * non-voided return shipment allocations. `waive_inspection` is listed while inspection is
-     * required and no unit has been inspected. [] enum: "cancel", "waive_inspection". anyOf[1][]
-     * (Value): string. Value enum: "cancel", "waive_inspection". anyOf[2] (Value): null.
-     */
-    "supported_actions"?: ((Array<"cancel" | "waive_inspection" | (string & {})>) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * ID of the catalog variant the item was sold from. anyOf[1] (Value): string. ID of the
-     * catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
-     * (Value): null.
-     */
-    "variant_id"?: ((string) | (null));
+    "request_id": string;
 };
-/**
- * An order line item to return, with the quantity, return reason, and optionally a note and the
- * resolution the buyer wants.
- */
-export type ReturnLineItemRequest = {
+/** A report generated from the merchant's activity. */
+export type ReportSucceeded = ({
     /**
-     * Note about this line. Some return reasons require one. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1.
+     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
+     * reported. Format: date. Example: "2026-08-02".
      */
-    "buyer_note"?: string;
-    /**
-     * ID of the fulfillment the units were delivered in. minLength: 1. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id"?: string;
-    /**
-     * ID of the order line item being returned. minLength: 1. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "requested_quantity": number;
-    /**
-     * Outcome requested for this line. Eligibility checks it against the policy's allowed
-     * resolution types. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "requested_resolution_type"?: "refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {});
-    /** ID of one variant of the same product. Set only for an exchange request. minLength: 1. */
-    "requested_variant"?: string;
-    /**
-     * ID of the return reason for this line. The reason must be active. minLength: 1. Example:
-     * "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E".
-     */
-    "return_reason_id": string;
-};
-/**
- * An order line item to return, with the quantity, return reason, and optionally a note and the
- * resolution the buyer wants.
- */
-export type ReturnLineItemRequestInput = {
-    /**
-     * Note about this line. Some return reasons require one. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1.
-     */
-    "buyer_note"?: string;
-    /**
-     * ID of the fulfillment the units were delivered in. minLength: 1. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id"?: string;
-    /**
-     * ID of the order line item being returned. minLength: 1. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "requested_quantity": number;
-    /**
-     * Outcome requested for this line. Eligibility checks it against the policy's allowed
-     * resolution types. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "requested_resolution_type"?: "refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit";
-    /** ID of one variant of the same product. Set only for an exchange request. minLength: 1. */
-    "requested_variant"?: string;
-    /**
-     * ID of the return reason for this line. The reason must be active. minLength: 1. Example:
-     * "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E".
-     */
-    "return_reason_id": string;
-};
-/** The value of a return line: unit price, subtotal, discount, tax, and total. */
-export type ReturnLineItemValue = {
-    /**
-     * Discount on the returned units. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "discount_money": MoneyValue;
-    /**
-     * Subtotal of the returned units, before discount and tax. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "subtotal_money": MoneyValue;
-    /**
-     * Tax on the returned units. Monetary amount represented as integer minor units plus an ISO
-     * 4217 currency code.
-     */
-    "tax_money": MoneyValue;
-    /**
-     * Subtotal minus discount, plus tax. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "total_money": MoneyValue;
-    /**
-     * Price of one returned unit. Monetary amount represented as integer minor units plus an ISO
-     * 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-};
-export type ReturnLineItemValuePreviousAttributes = {
-    /**
-     * Discount on the returned units. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "discount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Subtotal of the returned units, before discount and tax. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Tax on the returned units. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Subtotal minus discount, plus tax. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "total_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Price of one returned unit. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-export type ReturnPoliciesCreateParams = (InputValue<CreateReturnPolicyRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnPoliciesCreateRevisionParams = (InputValue<PublishReturnPolicyRevisionRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnPoliciesDeleteParams = {
-    /**
-     * Optional. The policy's current version. If it changed, the archive fails with 409
-     * VERSION_CONFLICT and nothing changes. Format: int64. minimum: 1. maximum: 9007199254740991.
-     */
-    "expected_version"?: InputValue<number>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnPoliciesGetParams = {
-    /**
-     * Include related objects in the response. Supported expansions: current_revision. Expanded
-     * relationships are returned only when explicitly requested and authorized. Limits: at most 10
-     * unique expand paths per request. [] enum: "current_revision". Value enum:
-     * "current_revision". anyOf[1] (Value): Array of string. [] enum: "current_revision".
-     * anyOf[1][] (Value): string. Value enum: "current_revision". anyOf[2] (Value): string. Value
-     * enum: "current_revision".
-     */
-    "expand"?: InputValue<("current_revision") | readonly ("current_revision")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnPoliciesGetRevisionParams = DisputesAcceptParams;
-export type ReturnPoliciesListParams = {
-    /**
-     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. Format: int32. minimum:
-     * 1. maximum: 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Search by return_policy_id, name, or external_reference_id. Limited to 255 bytes after
-     * trimming surrounding whitespace. A blank query is ignored.
-     */
-    "query"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /**
-     * Include related objects in the response. Supported expansions: current_revision. Include the
-     * requested related resources using scoped batch reads for this page. Each relationship
-     * requires its existing target read scopes. Expansion changes the representation without
-     * changing pagination tokens. Limits: at most 10 unique expand paths per request. [] enum:
-     * "current_revision". Value enum: "current_revision". anyOf[1] (Value): Array of string. []
-     * enum: "current_revision". anyOf[1][] (Value): string. Value enum: "current_revision".
-     * anyOf[2] (Value): string. Value enum: "current_revision".
-     */
-    "expand"?: InputValue<("current_revision") | readonly ("current_revision")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnPoliciesListRevisionsParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. Format: int32. minimum:
-     * 1. maximum: 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnPoliciesUpdateParams = (InputValue<UpdateReturnPolicyRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** Rules governing whether and how purchased items can be returned. */
-export type ReturnPolicy = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "as_of_date"?: string;
+    /** When the report was requested. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "created_at": string;
     /**
-     * ID of the revision Flint judges new requests by. Example:
-     * "rpolv_01KEZF7C007AWH6P4QC14Q25TC".
+     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
+     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
      */
-    "current_return_policy_revision_id": string;
+    "currency": string;
     /**
-     * Present only when `expand` includes `current_revision`; `null` when expanded and there is no
-     * related return policy revision. anyOf[1] (Value): {@link ReturnPolicyRevision}. A saved
-     * revision of a return policy. anyOf[2] (Value): null.
+     * Link to download the generated report. Present only when status is succeeded. A temporary
+     * link for downloading a generated report.
      */
-    "current_revision"?: ((ReturnPolicyRevision) | (null));
+    "download": PublicDownload;
     /**
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842".
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
      */
-    "external_reference_id"?: string;
+    "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
     /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them.
+     * Exclusive interval end instant. Each report type matches its own occurrence time. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "metadata": MetadataMap;
-    /** Name of the policy. */
-    "name": string;
+    "interval_end_at": string;
     /**
-     * Unique identifier for this return policy, prefixed `rpol_`. Example:
-     * "rpol_01KEZF7C00H8C042BEK6HBRANX".
+     * Inclusive interval start instant. Each report type matches its own occurrence time. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "return_policy_id": string;
+    "interval_start_at": string;
     /**
-     * active policies apply to new Returns; inactive policies do not. Toggle active and inactive
-     * with PATCH status. Retire either with DELETE /v1/return-policies/{return_policy_id}. Value
-     * enum: "active", "inactive", "archived".
+     * Stable identifier of the report. pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "rep_01KEZF7C00M947R0GYFMT8VXKJ".
      */
-    "status": "active" | "inactive" | "archived" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
+    "report_id": string;
     /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. Format: int64. minimum: 1.
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
      */
-    "version": number;
-};
-/**
- * A fee or credit a return policy proposes for a line, calculated as a flat amount or a percent.
- */
-export type ReturnPolicyAdjustmentProposal = {
-    /**
-     * What the fee or credit is for. Value enum: "return_shipping_fee", "restocking_fee",
-     * "other_fee", "goodwill_credit", "price_correction", "other".
-     */
-    "adjustment_type": "return_shipping_fee"
-        | "restocking_fee"
-        | "other_fee"
-        | "goodwill_credit"
-        | "price_correction"
-        | "other"
+    "report_type": "receivables_aging_v1"
+        | "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2"
         | (string & {});
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "based_on_quantity"?: number;
     /**
-     * The amount worked out for the line's returned quantity. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
+     * pending while Flint generates the report, then succeeded with a download or failed with a
+     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
+     * "succeeded".
      */
-    "calculated_amount_money"?: MoneyValue;
-    /** How the amount is worked out. Value enum: "flat", "percent". */
-    "calculation_type": "flat" | "percent" | (string & {});
+    "status": "succeeded" | (string & {});
     /**
-     * Fixed amount proposed for the line, whatever the quantity. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
+     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
+     * arrival_date in this timezone.
      */
-    "flat_money"?: MoneyValue;
+    "timezone": string;
+})
+    & (({
+    /** Value enum: "succeeded". */
+    "status"?: "succeeded" | (string & {});
     /**
-     * Percentage points of the returned units' subtotal, such as `10` for 10%. Format: double.
-     * multipleOf: 0.0001.
+     * Link to download the generated report. Present only when status is succeeded. A temporary
+     * link for downloading a generated report.
      */
-    "percent"?: number;
+    "download": PublicDownload;
+}));
+export type ReportSucceededEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": ({
+            "as_of_date"?: string;
+            "created_at": string;
+            "currency": string;
+            "download"?: PublicDownload;
+            "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
+            "interval_end_at": string;
+            "interval_start_at": string;
+            "report_id": string;
+            "report_type": "receivables_aging_v1"
+                | "invoices_itemized_v1"
+                | "gift_card_liability_v1"
+                | "orders_itemized_v1"
+                | "orders_itemized_v2"
+                | "payments_itemized_v1"
+                | "balance_transactions_itemized_v1"
+                | "payouts_itemized_v1"
+                | "tax_itemized_v1"
+                | "tax_summarized_v1"
+                | "merchant_billing_itemized_v1"
+                | "tax_transactions_itemized_v1"
+                | "tax_transactions_itemized_v2"
+                | "tax_transactions_summarized_v2"
+                | (string & {});
+            "status": "pending" | "succeeded" | "failed" | (string & {});
+            "timezone": string;
+        })
+            & ((Exclude<ReportPending & object, readonly unknown[]>)
+            | (Exclude<ReportSucceeded & object, readonly unknown[]>)
+            | (Exclude<ReportFailed & object, readonly unknown[]>)
+            | (Record<string, unknown>));
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & (({
+            "as_of_date"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "download"?: ((PublicDownloadPreviousAttributes) | (null));
+            "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
+            "interval_end_at"?: ((string) | (null));
+            "interval_start_at"?: ((string) | (null));
+            "report_id"?: ((string) | (null));
+            "report_type"?: (("receivables_aging_v1"
+                | "invoices_itemized_v1"
+                | "gift_card_liability_v1"
+                | "orders_itemized_v1"
+                | "orders_itemized_v2"
+                | "payments_itemized_v1"
+                | "balance_transactions_itemized_v1"
+                | "payouts_itemized_v1"
+                | "tax_itemized_v1"
+                | "tax_summarized_v1"
+                | "merchant_billing_itemized_v1"
+                | "tax_transactions_itemized_v1"
+                | "tax_transactions_itemized_v2"
+                | "tax_transactions_summarized_v2"
+                | (string & {}))
+                | (null));
+            "status"?: (("pending" | "succeeded" | "failed" | (string & {})) | (null));
+            "timezone"?: ((string) | (null));
+        })
+            & (((Exclude<ReportPendingPreviousAttributes & object, readonly unknown[]>)
+            | (Exclude<ReportSucceededPreviousAttributes & object, readonly unknown[]>)
+            | (Exclude<ReportFailedPreviousAttributes & object, readonly unknown[]>)
+            | (Record<string, unknown>))));
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "report.succeeded";
+})
+    & {
+    "event_type": "report.succeeded";
+});
+export type ReportSucceededPreviousAttributes = ({
     /**
-     * Whether the amount reduces or increases what the buyer receives. Value enum: "deduction",
-     * "credit".
+     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
+     * reported. anyOf[1] (Value): string. Present only for receivables_aging_v1. The calendar date
+     * in timezone whose receivables are reported. Format: date. Example: "2026-08-02". anyOf[2]
+     * (Value): null.
      */
-    "value_effect": "deduction" | "credit" | (string & {});
-};
-export type ReturnPolicyAdjustmentProposalPreviousAttributes = {
+    "as_of_date"?: ((string) | (null));
     /**
-     * What the fee or credit is for. Value enum: "return_shipping_fee", "restocking_fee",
-     * "other_fee", "goodwill_credit", "price_correction", "other". anyOf[1] (Value): string. What
-     * the fee or credit is for. Value enum: "return_shipping_fee", "restocking_fee", "other_fee",
-     * "goodwill_credit", "price_correction", "other". anyOf[2] (Value): null.
+     * When the report was requested. anyOf[1] (Value): string. When the report was requested.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      */
-    "adjustment_type"?: (("return_shipping_fee"
-        | "restocking_fee"
-        | "other_fee"
-        | "goodwill_credit"
-        | "price_correction"
-        | "other"
+    "created_at"?: ((string) | (null));
+    /**
+     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
+     * codes. anyOf[1] (Value): string. Currency the report covers. A report never combines
+     * currencies. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     * Example: "USD". anyOf[2] (Value): null.
+     */
+    "currency"?: ((string) | (null));
+    /**
+     * Link to download the generated report. Present only when status is succeeded. anyOf[1]
+     * (Value): {@link PublicDownloadPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "download"?: ((PublicDownloadPreviousAttributes) | (null));
+    /**
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[1] (Value): string.
+     * Why the report failed. Present only when status is failed: limit_exceeded when the report
+     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
+     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
+     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[2] (Value): null.
+     */
+    "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
+    /**
+     * Exclusive interval end instant. Each report type matches its own occurrence time. anyOf[1]
+     * (Value): string. Exclusive interval end instant. Each report type matches its own occurrence
+     * time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "interval_end_at"?: ((string) | (null));
+    /**
+     * Inclusive interval start instant. Each report type matches its own occurrence time. anyOf[1]
+     * (Value): string. Inclusive interval start instant. Each report type matches its own
+     * occurrence time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "interval_start_at"?: ((string) | (null));
+    /**
+     * Stable identifier of the report. anyOf[1] (Value): string. Stable identifier of the report.
+     * pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example: "rep_01KEZF7C00M947R0GYFMT8VXKJ". anyOf[2]
+     * (Value): null.
+     */
+    "report_id"?: ((string) | (null));
+    /**
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[1] (Value): string.
+     * The report's type and column version. See the Reports guide for its columns. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[2] (Value): null.
+     */
+    "report_type"?: (("receivables_aging_v1"
+        | "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2"
         | (string & {}))
         | (null));
     /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
+     * pending while Flint generates the report, then succeeded with a download or failed with a
+     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
+     * "succeeded". anyOf[1] (Value): string. pending while Flint generates the report, then
+     * succeeded with a download or failed with a failure_reason. Flint sends report.succeeded or
+     * report.failed when it finishes. Value enum: "succeeded". anyOf[2] (Value): null.
+     */
+    "status"?: (("succeeded" | (string & {})) | (null));
+    /**
+     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
+     * arrival_date in this timezone. anyOf[1] (Value): string. IANA timezone used for timestamps
+     * and date bucketing. A payout occurs at the start of its arrival_date in this timezone.
+     * anyOf[2] (Value): null.
+     */
+    "timezone"?: ((string) | (null));
+})
+    & ({
+    /**
+     * Value enum: "succeeded". anyOf[1] (Value): string. Value enum: "succeeded". anyOf[2]
      * (Value): null.
      */
-    "based_on_quantity"?: ((number) | (null));
+    "status"?: (("succeeded" | (string & {})) | (null));
+});
+export type ReportsCreateParams = (CreateReportRequestInput);
+export type ReportsGetParams = {};
+export type ReportsListParams = {
     /**
-     * The amount worked out for the line's returned quantity. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
      */
-    "calculated_amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    "page_size"?: InputValue<number>;
     /**
-     * How the amount is worked out. Value enum: "flat", "percent". anyOf[1] (Value): string. How
-     * the amount is worked out. Value enum: "flat", "percent". anyOf[2] (Value): null.
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
      */
-    "calculation_type"?: (("flat" | "percent" | (string & {})) | (null));
+    "page_token"?: InputValue<string>;
     /**
-     * Fixed amount proposed for the line, whatever the quantity. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     * Return reports with any of these report types. Values are trimmed and deduplicated in
+     * first-seen order; empty or unknown entries are rejected. Values within this filter are ORed;
+     * separate filters are ANDed. [] enum: "receivables_aging_v1", "invoices_itemized_v1",
+     * "gift_card_liability_v1", "orders_itemized_v1", "orders_itemized_v2",
+     * "payments_itemized_v1", "balance_transactions_itemized_v1", "payouts_itemized_v1",
+     * "tax_itemized_v1", "tax_summarized_v1", "merchant_billing_itemized_v1",
+     * "tax_transactions_itemized_v1", "tax_transactions_itemized_v2",
+     * "tax_transactions_summarized_v2". Value enum: "receivables_aging_v1",
+     * "invoices_itemized_v1", "gift_card_liability_v1", "orders_itemized_v1",
+     * "orders_itemized_v2", "payments_itemized_v1", "balance_transactions_itemized_v1",
+     * "payouts_itemized_v1", "tax_itemized_v1", "tax_summarized_v1",
+     * "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[1] (Value): Array of
+     * string. minItems: 1. [] enum: "receivables_aging_v1", "invoices_itemized_v1",
+     * "gift_card_liability_v1", "orders_itemized_v1", "orders_itemized_v2",
+     * "payments_itemized_v1", "balance_transactions_itemized_v1", "payouts_itemized_v1",
+     * "tax_itemized_v1", "tax_summarized_v1", "merchant_billing_itemized_v1",
+     * "tax_transactions_itemized_v1", "tax_transactions_itemized_v2",
+     * "tax_transactions_summarized_v2". anyOf[1][] (Value): string. Value enum:
+     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[2] (Value): string.
+     * Value enum: "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
+     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
+     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
+     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
      */
-    "flat_money"?: ((MoneyValuePreviousAttributes) | (null));
+    "report_type"?: InputValue<("receivables_aging_v1"
+        | "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2")
+        | readonly ("receivables_aging_v1"
+        | "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2")[]>;
     /**
-     * Percentage points of the returned units' subtotal, such as `10` for 10%. anyOf[1] (Value):
-     * number. Percentage points of the returned units' subtotal, such as `10` for 10%. Format:
-     * double. multipleOf: 0.0001. anyOf[2] (Value): null.
+     * Return reports in any of these statuses. Values are trimmed and deduplicated in first-seen
+     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
+     * filters are ANDed. [] enum: "pending", "succeeded", "failed". Value enum: "pending",
+     * "succeeded", "failed". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "pending",
+     * "succeeded", "failed". anyOf[1][] (Value): string. Value enum: "pending", "succeeded",
+     * "failed". anyOf[2] (Value): string. Value enum: "pending", "succeeded", "failed".
      */
-    "percent"?: ((number) | (null));
-    /**
-     * Whether the amount reduces or increases what the buyer receives. Value enum: "deduction",
-     * "credit". anyOf[1] (Value): string. Whether the amount reduces or increases what the buyer
-     * receives. Value enum: "deduction", "credit". anyOf[2] (Value): null.
-     */
-    "value_effect"?: (("deduction" | "credit" | (string & {})) | (null));
+    "status"?: InputValue<("pending" | "succeeded" | "failed") | readonly ("pending" | "succeeded" | "failed")[]>;
 };
-/**
- * How a return policy evaluated a return request: overall status and reason, the policy revision
- * used, and per-line results.
- */
-export type ReturnPolicyEvaluation = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "evaluated_at"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
+/** The request body for: Reprice discounts. */
+export type RepriceDiscountsRequestInput = {
     /**
-     * Eligibility of each line asked about. [] (Value): {@link ReturnPolicyEvaluationLineItem}.
-     * The policy result for one return line: status, eligible quantity, allowed resolution types,
-     * and handling requirements such as inspection.
+     * Optional order version from the last order read. The mutation fails if the order changed.
+     * Format: int64. minimum: 1.
      */
-    "line_items": Array<ReturnPolicyEvaluationLineItem>;
-    /**
-     * Why the selection got this result. Value enum: "eligible_under_policy",
-     * "manual_review_required", "return_window_expired", "quantity_unavailable",
-     * "policy_ineligible", "resolution_not_allowed", "reason_not_allowed", "policy_conflict",
-     * "no_matching_policy".
-     */
-    "reason": "eligible_under_policy"
-        | "manual_review_required"
-        | "return_window_expired"
-        | "quantity_unavailable"
-        | "policy_ineligible"
-        | "resolution_not_allowed"
-        | "reason_not_allowed"
-        | "policy_conflict"
-        | "no_matching_policy"
-        | (string & {});
-    /** Explanation of `reason`. */
-    "reason_message": string;
-    /**
-     * ID of the policy that judged the lines. Absent when none matched. Example:
-     * "rpol_01KEZF7C00H8C042BEK6HBRANX".
-     */
-    "return_policy_id"?: string;
-    /**
-     * ID of the policy revision that judged the lines. Absent when none matched. Example:
-     * "rpolv_01KEZF7C007AWH6P4QC14Q25TC".
-     */
-    "return_policy_revision_id"?: string;
-    /**
-     * Overall result for the selection. `review_required` when the lines differ. Value enum:
-     * "eligible", "ineligible", "review_required".
-     */
-    "status": "eligible" | "ineligible" | "review_required" | (string & {});
+    "expected_version"?: number;
 };
-/**
- * The policy result for one return line: status, eligible quantity, allowed resolution types, and
- * handling requirements such as inspection.
- */
-export type ReturnPolicyEvaluationLineItem = {
+/** Per-call authentication and request overrides. See RUNTIME.md#requestoptions. */
+export type RequestOptions<M extends AuthMode = AuthMode> = Omit<RuntimeRequestOptions, 'authMode' | 'credentials'>
+    & {
+    "apiKey"?: "merchant" extends M ? (string | CredentialProvider) : never;
+    "checkoutToken"?: "checkout" extends M ? (string | CredentialProvider) : never;
+    "customerToken"?: "customer" extends M ? (string | CredentialProvider) : never;
+    "invoiceToken"?: "invoice" extends M ? (string | CredentialProvider) : never;
+    "onboardingToken"?: "onboarding" extends M ? (string | CredentialProvider) : never;
+    "token"?: "merchant" extends M ? (string | CredentialProvider) : never;
+}
+    & ({
+    authMode?: undefined;
+    credentials?: Credentials[M];
+}
+    | {
+    [K in M]: {
+        authMode: K;
+        credentials?: Credentials[K];
+    };
+}[M]);
+/** The request body for: Resend a license key. */
+export type ResendLicenseKeyRequestInput = {};
+/** The request body for: Resend webhook delivery. */
+export type ResendWebhookDeliveryRequest = {
+    /** Your note explaining this action. minLength: 1. maxLength: 500. */
+    "reason_message"?: string;
+};
+/** The request body for: Resend webhook delivery. */
+export type ResendWebhookDeliveryRequestInput = ResendWebhookDeliveryRequest;
+/** The request body for: Reset demo session. */
+export type ResetDemoSessionRequest = {
     /**
-     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
+     * Omit to use quickstart. An explicit empty or unsupported template is invalid. Default:
+     * "quickstart". Value enum: "quickstart".
      */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
+    "template"?: "quickstart" | (string & {});
+};
+/** The request body for: Reset demo session. */
+export type ResetDemoSessionRequestInput = CreateDemoSessionRequestInput;
+/** The request body for: Resolve a customer deletion request. */
+export type ResolveCustomerDeletionRequest = {
     /**
-     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
-     * item included in a bundle.
+     * When decision is approve, cancel every non-canceled subscription immediately before erasure.
+     * Defaults to false. Saved on first approval; omit on retries or send the original value.
      */
-    "bundle_components": Array<BundleComponent>;
-    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
-    "bundle_id"?: string;
-    /** Description of the item as sold. */
-    "description"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "eligible_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
+    "cancel_subscriptions"?: boolean;
     /**
-     * ID of the fulfillment the units were delivered in. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     * Whether to erase the customer's personal data or keep the customer as is. Value enum:
+     * "approve", "reject".
      */
-    "fulfillment_id": string;
-    /** Image of the item as sold. An image with its URL, size, and alt text. */
-    "image"?: Image;
+    "decision": "approve" | "reject" | (string & {});
     /**
-     * The matched policy's declared exclusion reason. Present exactly when reason is
-     * policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
-     * "market_restricted", "channel_restricted", "outside_return_window", "other".
+     * Optional plain-text explanation visible to the buyer. Only allowed when decision is reject.
+     * Trimmed before storage; must contain 1 to 500 characters after trimming. `null` is not
+     * allowed. Reasons are erased if the customer is later deleted. minLength: 1.
      */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-    /** Whether the policy requires inspection of the returned units. */
-    "is_inspection_required": boolean;
-    /** Whether the policy requires the buyer to send the merchandise back. */
-    "is_merchandise_return_required": boolean;
+    "decision_reason"?: string;
     /**
-     * Modifiers selected on the order line, with their prices. [] (Value): {@link
-     * OrderLineItemModifier}. A modifier selected on an order line item.
+     * When decision is approve, archive active and pending saved payment methods before erasure.
+     * Defaults to false. Subscriptions are canceled first when both options are selected. Saved on
+     * first approval; omit on retries or send the original value.
      */
-    "modifiers": Array<OrderLineItemModifier>;
-    /** Name of the item as sold. */
-    "name": string;
-    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
-    "order_line_item_id": string;
+    "remove_payment_methods"?: boolean;
+};
+/** The request body for: Resolve a customer deletion request. */
+export type ResolveCustomerDeletionRequestInput = {
     /**
-     * Fees or credits the policy proposes for this line, to add to a resolution as adjustments. []
-     * (Value): {@link ReturnPolicyAdjustmentProposal}. A fee or credit a return policy proposes
-     * for a line, calculated as a flat amount or a percent.
+     * When decision is approve, cancel every non-canceled subscription immediately before erasure.
+     * Defaults to false. Saved on first approval; omit on retries or send the original value.
      */
-    "policy_adjustment_proposals": Array<ReturnPolicyAdjustmentProposal>;
+    "cancel_subscriptions"?: boolean;
     /**
-     * ID of the catalog product the item was sold from. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     * Whether to erase the customer's personal data or keep the customer as is. Value enum:
+     * "approve", "reject".
      */
-    "product_id"?: string;
+    "decision": "approve" | "reject";
     /**
-     * Why the line got this result. Value enum: "eligible_under_policy", "manual_review_required",
-     * "return_window_expired", "quantity_unavailable", "policy_ineligible",
-     * "resolution_not_allowed", "reason_not_allowed", "policy_conflict", "no_matching_policy".
+     * Optional plain-text explanation visible to the buyer. Only allowed when decision is reject.
+     * Trimmed before storage; must contain 1 to 500 characters after trimming. `null` is not
+     * allowed. Reasons are erased if the customer is later deleted. minLength: 1.
      */
-    "reason": "eligible_under_policy"
-        | "manual_review_required"
-        | "return_window_expired"
-        | "quantity_unavailable"
-        | "policy_ineligible"
-        | "resolution_not_allowed"
-        | "reason_not_allowed"
-        | "policy_conflict"
-        | "no_matching_policy"
-        | (string & {});
+    "decision_reason"?: string;
     /**
-     * ID of the Location the policy sends returned merchandise to. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * When decision is approve, archive active and pending saved payment methods before erasure.
+     * Defaults to false. Subscriptions are canceled first when both options are selected. Saved on
+     * first approval; omit on retries or send the original value.
      */
-    "receiving_location_id"?: string;
+    "remove_payment_methods"?: boolean;
+};
+/** The request body for: Resolve order inventory exception. */
+export type ResolveOrderInventoryExceptionRequestInput = {
     /**
-     * Release gate for every resolution type, including exchanges and replacements. Released after
-     * the Return is approved. Released after the buyer hands back the required merchandise.
-     * Released after the required merchandise is received. Released after the required merchandise
-     * passes inspection. Held until a merchant calls POST /v1/return-resolutions/{id}/release. The
-     * policy evaluation did not assign a release gate to this line. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual", "unspecified".
+     * Your note explaining this action. Leading and trailing whitespace is removed; the remaining
+     * note can contain at most 500 characters. minLength: 1.
      */
-    "release_timing": "after_approval"
-        | "after_handoff"
-        | "after_receipt"
-        | "after_inspection"
-        | "manual"
-        | "unspecified"
-        | (string & {});
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "requested_quantity": number;
+    "reason_message"?: string;
+};
+/** The modifier selections for one payment link line item when resolving a payment link. */
+export type ResolvePaymentLinkLineItemModifiers = {
     /**
-     * Variant options selected for the item, such as size and color. [] (Value): {@link
-     * SelectedProductOption}. An option and value chosen for a product variant, such as size
-     * Large.
+     * The buyer's modifier selections for the line item. Required, and `null` is not accepted.
+     * Send an empty array when the buyer chose none. [] (Value): {@link
+     * PublicCatalogModifierRequest}. A buyer's modifier choice for one line of a checkout started
+     * without an API key.
      */
-    "selected_options": Array<SelectedProductOption>;
-    /** SKU of the item as sold. */
-    "sku"?: string;
+    "modifiers"?: Array<PublicCatalogModifierRequest>;
+};
+/** The modifier selections for one payment link line item when resolving a payment link. */
+export type ResolvePaymentLinkLineItemModifiersInput = {
     /**
-     * Whether the policy lets the buyer return this. `review_required` means the merchant decides.
-     * Value enum: "eligible", "ineligible", "review_required".
+     * The buyer's modifier selections for the line item. Required, and `null` is not accepted.
+     * Send an empty array when the buyer chose none. [] (Value): {@link
+     * PublicCatalogModifierRequestInput}. A buyer's modifier choice for one line of a checkout
+     * started without an API key.
      */
-    "status": "eligible" | "ineligible" | "review_required" | (string & {});
+    "modifiers"?: Array<PublicCatalogModifierRequestInput>;
+};
+/** The request body for: Resolve payment link. */
+export type ResolvePaymentLinkRequest = {
     /**
-     * IDs of up to 20 active reasons that apply to this line: category-matched reasons first, then
-     * reasons with no categories, each group sorted by handle. [] (Value): string. Example:
-     * "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E".
+     * One attendee name per ticket on an event payment link, in line_items order: each tier's
+     * tickets in turn, skipping tiers with quantity 0. The count must equal the tickets being
+     * bought. Required when event_config.collect_attendee_names is true, and optional otherwise.
+     * Flint trims each name, which must then be 1 to 200 characters. Duplicate names are allowed.
+     * Flint copies the names onto the tickets when the order is paid, as each ticket's
+     * attendee_name, and never stores them in metadata. minItems: 1. [] (Value): string.
+     * minLength: 1.
      */
-    "suggested_return_reason_ids": Array<string>;
+    "attendee_names"?: Array<string>;
     /**
-     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     * Your reference for the buyer or cart this checkout is for, such as your user ID. It cannot
+     * contain the NUL character. Copied to the checkout session and order, preserving all
+     * characters exactly. Anyone with the link can change it, so do not use it as proof of who
+     * paid. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
+    /**
+     * Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as
+     * strings, and a required checkbox must be true. Text and textarea answers containing card
+     * numbers return INVALID_REQUEST. Flint records the answers on the order and checkout session
+     * in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. *
+     * (Value): string. minLength: 1.
+     */
+    "custom_field_values"?: Record<string, string>;
+    /**
+     * Modifier choices keyed by line item key, for catalog items. * (Value): {@link
+     * ResolvePaymentLinkLineItemModifiers}. The modifier selections for one payment link line item
+     * when resolving a payment link.
+     */
+    "modifiers"?: Record<string, ResolvePaymentLinkLineItemModifiers>;
+    /**
+     * Email to fill in on the next checkout step. The buyer can change it; it never links an
+     * existing customer. Buyer-editable email prefill for payment-link checkout. It never
+     * identifies a customer.
+     */
+    "prefill"?: SendOrderReceiptRequest;
+    /**
+     * Quantities keyed by line item key (line_items[].key), each within that item's min_quantity
+     * and max_quantity. Event tiers accept 0. Whole-number quantities; fractional quantities are
+     * not supported. * (Value): integer. Whole-number quantity value; fractional quantities are
+     * not supported. Format: int32.
+     */
+    "quantity_overrides"?: Record<string, number>;
+    /**
+     * Private resolution context returned by GET /v1/payment-links/{payment_link_id}/public. Send
+     * it unchanged when resolving the same link; read the link again after checkout_start_due_at.
+     * minLength: 1.
+     */
+    "resolution_context": string;
+    /**
+     * Buyer choices for a subscription plan link. Line quantities must obey the plan line
+     * adjustment policy exposed by subscription_preview.line_items. Subscription choices for a
+     * checkout session: billing interval, interval count, line quantities, and gift recipient.
+     */
+    "subscription_terms"?: CheckoutSubscriptionTermsRequest;
+    /**
+     * Positive prices keyed by line item key, for items with allow_unit_price_adjustment, between
+     * min_unit_price_money and max_unit_price_money. A donation link has one line item, keyed
+     * donation. * (Value): object. *.amount (Required): integer string. Positive amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 1. *.currency (Required): string.
+     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "unit_price_overrides"?: Record<string, {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    }>;
+    /**
+     * Variant IDs keyed by line item key (line_items[].key), for lines with variant_ids. Each
+     * selection must be offered by that line and priced in its current currency. Omit a key to use
+     * default_variant_id; a line without a default requires a selection. Null is not accepted. *
+     * (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "variant_selections"?: Record<string, string>;
+};
+/** The request body for: Resolve payment link. */
+export type ResolvePaymentLinkRequestInput = {
+    /**
+     * One attendee name per ticket on an event payment link, in line_items order: each tier's
+     * tickets in turn, skipping tiers with quantity 0. The count must equal the tickets being
+     * bought. Required when event_config.collect_attendee_names is true, and optional otherwise.
+     * Flint trims each name, which must then be 1 to 200 characters. Duplicate names are allowed.
+     * Flint copies the names onto the tickets when the order is paid, as each ticket's
+     * attendee_name, and never stores them in metadata. minItems: 1. [] (Value): string.
+     * minLength: 1.
+     */
+    "attendee_names"?: Array<string>;
+    /**
+     * Your reference for the buyer or cart this checkout is for, such as your user ID. It cannot
+     * contain the NUL character. Copied to the checkout session and order, preserving all
+     * characters exactly. Anyone with the link can change it, so do not use it as proof of who
+     * paid. minLength: 1. maxLength: 255.
+     */
+    "client_reference"?: string;
+    /**
+     * Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as
+     * strings, and a required checkbox must be true. Text and textarea answers containing card
+     * numbers return INVALID_REQUEST. Flint records the answers on the order and checkout session
+     * in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. *
+     * (Value): string. minLength: 1.
+     */
+    "custom_field_values"?: Record<string, string>;
+    /**
+     * Modifier choices keyed by line item key, for catalog items. * (Value): {@link
+     * ResolvePaymentLinkLineItemModifiersInput}. The modifier selections for one payment link line
+     * item when resolving a payment link.
+     */
+    "modifiers"?: Record<string, ResolvePaymentLinkLineItemModifiersInput>;
+    /**
+     * Email to fill in on the next checkout step. The buyer can change it; it never links an
+     * existing customer. Buyer-editable email prefill for payment-link checkout. It never
+     * identifies a customer.
+     */
+    "prefill"?: PaymentLinkResolvePrefillRequestInput;
+    /**
+     * Quantities keyed by line item key (line_items[].key), each within that item's min_quantity
+     * and max_quantity. Event tiers accept 0. Whole-number quantities; fractional quantities are
+     * not supported. * (Value): integer. Whole-number quantity value; fractional quantities are
+     * not supported. Format: int32.
+     */
+    "quantity_overrides"?: Record<string, number>;
+    /**
+     * Private resolution context returned by GET /v1/payment-links/{payment_link_id}/public. Send
+     * it unchanged when resolving the same link; read the link again after checkout_start_due_at.
+     * minLength: 1.
+     */
+    "resolution_context": string;
+    /**
+     * Buyer choices for a subscription plan link. Line quantities must obey the plan line
+     * adjustment policy exposed by subscription_preview.line_items. Subscription choices for a
+     * checkout session: billing interval, interval count, line quantities, and gift recipient.
+     */
+    "subscription_terms"?: CheckoutSubscriptionTermsRequestInput;
+    /**
+     * Positive prices keyed by line item key, for items with allow_unit_price_adjustment, between
+     * min_unit_price_money and max_unit_price_money. A donation link has one line item, keyed
+     * donation. * (Value): object. *.amount (Required): integer string. Positive amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 1. *.currency (Required): string.
+     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "unit_price_overrides"?: Record<string, {
+        /**
+         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
+         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /**
+         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
+         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         */
+        "currency": string;
+    }>;
+    /**
+     * Variant IDs keyed by line item key (line_items[].key), for lines with variant_ids. Each
+     * selection must be offered by that line and priced in its current currency. Omit a key to use
+     * default_variant_id; a line without a default requires a selection. Null is not accepted. *
+     * (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "variant_selections"?: Record<string, string>;
+};
+/** A response containing `ResolvedPaymentLinkCheckout` data. */
+export type ResolvePaymentLinkResponse = {
+    /**
+     * The buyer checkout session and its checkout credential, created from the payment link. The
+     * buyer checkout session created from the payment link, with its launch credential and
+     * optional buyer order. The checkout session with any newly issued checkout credential. Hosted
+     * launches return url without checkout_auth_token. Headless launches return
+     * checkout_auth_token without url. Customer binding confirmation returns its newly issued
+     * credential for either surface. A session in which a buyer completes an order's payment.
+     */
+    "data": ResolvedPaymentLinkCheckout;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A listing, quantity, and optional selections for one cart line. */
+export type ResolveShopLineItemRequest = {
+    /**
+     * Omit to apply defaults. Send an array to select exactly those modifiers. [] (Value): {@link
+     * PublicCatalogModifierRequest}. A buyer's modifier choice for one line of a checkout started
+     * without an API key.
+     */
+    "modifiers"?: Array<PublicCatalogModifierRequest>;
+    /**
+     * Quantity for this line. Defaults to 1, and fractional quantities are not supported. minimum:
+     * 1. maximum: 9999. Default: 1.
+     */
+    "quantity"?: number;
+    /** Listing on this shop. minLength: 1. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA". */
+    "shop_listing_id": string;
+    /**
+     * Required when the listing has several sellable variants. Omit for bundles. minLength: 1.
+     * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
      */
     "variant_id"?: string;
 };
-export type ReturnPolicyEvaluationLineItemPreviousAttributes = {
+/** A listing, quantity, and optional selections for one cart line. */
+export type ResolveShopLineItemRequestInput = {
     /**
-     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". anyOf[1] (Value): Array of string.
-     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". anyOf[1][] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". anyOf[2] (Value):
-     * null.
+     * Omit to apply defaults. Send an array to select exactly those modifiers. [] (Value): {@link
+     * PublicCatalogModifierRequestInput}. A buyer's modifier choice for one line of a checkout
+     * started without an API key.
      */
-    "allowed_resolution_types"?: ((Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>)
-        | (null));
+    "modifiers"?: Array<PublicCatalogModifierRequestInput>;
     /**
-     * Components of the bundle the line was sold from. anyOf[1] (Value): Array of {@link
-     * BundleComponentPreviousAttributes}. Components of the bundle the line was sold from.
-     * anyOf[1][] (Value): {@link BundleComponentPreviousAttributes}. anyOf[2] (Value): null.
+     * Quantity for this line. Defaults to 1, and fractional quantities are not supported. minimum:
+     * 1. maximum: 9999. Default: 1.
      */
-    "bundle_components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+    "quantity"?: number;
+    /** Listing on this shop. minLength: 1. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA". */
+    "shop_listing_id": string;
     /**
-     * ID of the bundle the line was sold from. anyOf[1] (Value): string. ID of the bundle the line
-     * was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
+     * Required when the listing has several sellable variants. Omit for bundles. minLength: 1.
+     * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
      */
-    "bundle_id"?: ((string) | (null));
-    /**
-     * Description of the item as sold. anyOf[1] (Value): string. Description of the item as sold.
-     * anyOf[2] (Value): null.
-     */
-    "description"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "eligible_quantity"?: ((number) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "expires_at"?: ((string) | (null));
-    /**
-     * ID of the fulfillment the units were delivered in. anyOf[1] (Value): string. ID of the
-     * fulfillment the units were delivered in. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T". anyOf[2]
-     * (Value): null.
-     */
-    "fulfillment_id"?: ((string) | (null));
-    /**
-     * Image of the item as sold. anyOf[1] (Value): {@link ImagePreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "image"?: ((ImagePreviousAttributes) | (null));
-    /**
-     * The matched policy's declared exclusion reason. Present exactly when reason is
-     * policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
-     * "market_restricted", "channel_restricted", "outside_return_window", "other". anyOf[1]
-     * (Value): string. The matched policy's declared exclusion reason. Present exactly when reason
-     * is policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
-     * "market_restricted", "channel_restricted", "outside_return_window", "other". anyOf[2]
-     * (Value): null.
-     */
-    "ineligibility_reason"?: (("final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {}))
-        | (null));
-    /**
-     * Whether the policy requires inspection of the returned units. anyOf[1] (Value): boolean.
-     * Whether the policy requires inspection of the returned units. anyOf[2] (Value): null.
-     */
-    "is_inspection_required"?: ((boolean) | (null));
-    /**
-     * Whether the policy requires the buyer to send the merchandise back. anyOf[1] (Value):
-     * boolean. Whether the policy requires the buyer to send the merchandise back. anyOf[2]
-     * (Value): null.
-     */
-    "is_merchandise_return_required"?: ((boolean) | (null));
-    /**
-     * Modifiers selected on the order line, with their prices. anyOf[1] (Value): Array of {@link
-     * OrderLineItemModifierPreviousAttributes}. Modifiers selected on the order line, with their
-     * prices. anyOf[1][] (Value): {@link OrderLineItemModifierPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "modifiers"?: ((Array<OrderLineItemModifierPreviousAttributes>) | (null));
-    /**
-     * Name of the item as sold. anyOf[1] (Value): string. Name of the item as sold. anyOf[2]
-     * (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Order that owns order_line_item_id. anyOf[1] (Value): string. Order that owns
-     * order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-     */
-    "order_id"?: ((string) | (null));
-    /**
-     * ID of the order line item the units come from. anyOf[1] (Value): string. ID of the order
-     * line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value):
-     * null.
-     */
-    "order_line_item_id"?: ((string) | (null));
-    /**
-     * Fees or credits the policy proposes for this line, to add to a resolution as adjustments.
-     * anyOf[1] (Value): Array of {@link ReturnPolicyAdjustmentProposalPreviousAttributes}. Fees or
-     * credits the policy proposes for this line, to add to a resolution as adjustments. anyOf[1][]
-     * (Value): {@link ReturnPolicyAdjustmentProposalPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "policy_adjustment_proposals"?: ((Array<ReturnPolicyAdjustmentProposalPreviousAttributes>) | (null));
-    /**
-     * ID of the catalog product the item was sold from. anyOf[1] (Value): string. ID of the
-     * catalog product the item was sold from. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2]
-     * (Value): null.
-     */
-    "product_id"?: ((string) | (null));
-    /**
-     * Why the line got this result. Value enum: "eligible_under_policy", "manual_review_required",
-     * "return_window_expired", "quantity_unavailable", "policy_ineligible",
-     * "resolution_not_allowed", "reason_not_allowed", "policy_conflict", "no_matching_policy".
-     * anyOf[1] (Value): string. Why the line got this result. Value enum: "eligible_under_policy",
-     * "manual_review_required", "return_window_expired", "quantity_unavailable",
-     * "policy_ineligible", "resolution_not_allowed", "reason_not_allowed", "policy_conflict",
-     * "no_matching_policy". anyOf[2] (Value): null.
-     */
-    "reason"?: (("eligible_under_policy"
-        | "manual_review_required"
-        | "return_window_expired"
-        | "quantity_unavailable"
-        | "policy_ineligible"
-        | "resolution_not_allowed"
-        | "reason_not_allowed"
-        | "policy_conflict"
-        | "no_matching_policy"
-        | (string & {}))
-        | (null));
-    /**
-     * ID of the Location the policy sends returned merchandise to. anyOf[1] (Value): string. ID of
-     * the Location the policy sends returned merchandise to. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value): null.
-     */
-    "receiving_location_id"?: ((string) | (null));
-    /**
-     * Release gate for every resolution type, including exchanges and replacements. Released after
-     * the Return is approved. Released after the buyer hands back the required merchandise.
-     * Released after the required merchandise is received. Released after the required merchandise
-     * passes inspection. Held until a merchant calls POST /v1/return-resolutions/{id}/release. The
-     * policy evaluation did not assign a release gate to this line. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual", "unspecified". anyOf[1]
-     * (Value): string. Release gate for every resolution type, including exchanges and
-     * replacements. Released after the Return is approved. Released after the buyer hands back the
-     * required merchandise. Released after the required merchandise is received. Released after
-     * the required merchandise passes inspection. Held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. The policy evaluation did not assign a release gate to
-     * this line. Value enum: "after_approval", "after_handoff", "after_receipt",
-     * "after_inspection", "manual", "unspecified". anyOf[2] (Value): null.
-     */
-    "release_timing"?: (("after_approval"
-        | "after_handoff"
-        | "after_receipt"
-        | "after_inspection"
-        | "manual"
-        | "unspecified"
-        | (string & {}))
-        | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "requested_quantity"?: ((number) | (null));
-    /**
-     * Variant options selected for the item, such as size and color. anyOf[1] (Value): Array of
-     * {@link SelectedProductOptionPreviousAttributes}. Variant options selected for the item, such
-     * as size and color. anyOf[1][] (Value): {@link SelectedProductOptionPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-    /**
-     * SKU of the item as sold. anyOf[1] (Value): string. SKU of the item as sold. anyOf[2]
-     * (Value): null.
-     */
-    "sku"?: ((string) | (null));
-    /**
-     * Whether the policy lets the buyer return this. `review_required` means the merchant decides.
-     * Value enum: "eligible", "ineligible", "review_required". anyOf[1] (Value): string. Whether
-     * the policy lets the buyer return this. `review_required` means the merchant decides. Value
-     * enum: "eligible", "ineligible", "review_required". anyOf[2] (Value): null.
-     */
-    "status"?: (("eligible" | "ineligible" | "review_required" | (string & {})) | (null));
-    /**
-     * IDs of up to 20 active reasons that apply to this line: category-matched reasons first, then
-     * reasons with no categories, each group sorted by handle. anyOf[1] (Value): Array of string.
-     * IDs of up to 20 active reasons that apply to this line: category-matched reasons first, then
-     * reasons with no categories, each group sorted by handle. anyOf[1][] (Value): string.
-     * Example: "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E". anyOf[2] (Value): null.
-     */
-    "suggested_return_reason_ids"?: ((Array<string>) | (null));
-    /**
-     * ID of the catalog variant the item was sold from. anyOf[1] (Value): string. ID of the
-     * catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
-     * (Value): null.
-     */
-    "variant_id"?: ((string) | (null));
+    "variant_id"?: string;
 };
-export type ReturnPolicyEvaluationPreviousAttributes = {
+/** A cart to turn into a hosted checkout. */
+export type ResolveShopRequest = {
     /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * Buyer or cart reference copied to the order and checkout session. minLength: 1. maxLength:
+     * 255.
      */
-    "evaluated_at"?: ((string) | (null));
+    "client_reference"?: string;
     /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * Cart lines in order. Lines may repeat a listing. minItems: 1. maxItems: 50. [] (Value):
+     * {@link ResolveShopLineItemRequest}. A listing, quantity, and optional selections for one
+     * cart line.
      */
-    "expires_at"?: ((string) | (null));
+    "line_items": Array<ResolveShopLineItemRequest>;
     /**
-     * Eligibility of each line asked about. anyOf[1] (Value): Array of {@link
-     * ReturnPolicyEvaluationLineItemPreviousAttributes}. Eligibility of each line asked about.
-     * anyOf[1][] (Value): {@link ReturnPolicyEvaluationLineItemPreviousAttributes}. anyOf[2]
-     * (Value): null.
+     * Buyer-editable email prefill. Buyer-editable email prefill for payment-link checkout. It
+     * never identifies a customer.
      */
-    "line_items"?: ((Array<ReturnPolicyEvaluationLineItemPreviousAttributes>) | (null));
-    /**
-     * Why the selection got this result. Value enum: "eligible_under_policy",
-     * "manual_review_required", "return_window_expired", "quantity_unavailable",
-     * "policy_ineligible", "resolution_not_allowed", "reason_not_allowed", "policy_conflict",
-     * "no_matching_policy". anyOf[1] (Value): string. Why the selection got this result. Value
-     * enum: "eligible_under_policy", "manual_review_required", "return_window_expired",
-     * "quantity_unavailable", "policy_ineligible", "resolution_not_allowed", "reason_not_allowed",
-     * "policy_conflict", "no_matching_policy". anyOf[2] (Value): null.
-     */
-    "reason"?: (("eligible_under_policy"
-        | "manual_review_required"
-        | "return_window_expired"
-        | "quantity_unavailable"
-        | "policy_ineligible"
-        | "resolution_not_allowed"
-        | "reason_not_allowed"
-        | "policy_conflict"
-        | "no_matching_policy"
-        | (string & {}))
-        | (null));
-    /**
-     * Explanation of `reason`. anyOf[1] (Value): string. Explanation of `reason`. anyOf[2]
-     * (Value): null.
-     */
-    "reason_message"?: ((string) | (null));
-    /**
-     * ID of the policy that judged the lines. Absent when none matched. anyOf[1] (Value): string.
-     * ID of the policy that judged the lines. Absent when none matched. Example:
-     * "rpol_01KEZF7C00H8C042BEK6HBRANX". anyOf[2] (Value): null.
-     */
-    "return_policy_id"?: ((string) | (null));
-    /**
-     * ID of the policy revision that judged the lines. Absent when none matched. anyOf[1] (Value):
-     * string. ID of the policy revision that judged the lines. Absent when none matched. Example:
-     * "rpolv_01KEZF7C007AWH6P4QC14Q25TC". anyOf[2] (Value): null.
-     */
-    "return_policy_revision_id"?: ((string) | (null));
-    /**
-     * Overall result for the selection. `review_required` when the lines differ. Value enum:
-     * "eligible", "ineligible", "review_required". anyOf[1] (Value): string. Overall result for
-     * the selection. `review_required` when the lines differ. Value enum: "eligible",
-     * "ineligible", "review_required". anyOf[2] (Value): null.
-     */
-    "status"?: (("eligible" | "ineligible" | "review_required" | (string & {})) | (null));
+    "prefill"?: SendOrderReceiptRequest;
+    /** Private resolution context from the public shop read. minLength: 1. */
+    "resolution_context": string;
 };
-/** A saved revision of a return policy. */
-export type ReturnPolicyRevision = {
+/** A cart to turn into a hosted checkout. */
+export type ResolveShopRequestInput = {
     /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
+     * Buyer or cart reference copied to the order and checkout session. minLength: 1. maxLength:
+     * 255.
      */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
+    "client_reference"?: string;
     /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Automatic
-     * approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
+     * Cart lines in order. Lines may repeat a listing. minItems: 1. maxItems: 50. [] (Value):
+     * {@link ResolveShopLineItemRequestInput}. A listing, quantity, and optional selections for
+     * one cart line.
      */
-    "approval_mode": "automatic" | "manual" | (string & {});
+    "line_items": Array<ResolveShopLineItemRequestInput>;
     /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
+     * Buyer-editable email prefill. Buyer-editable email prefill for payment-link checkout. It
+     * never identifies a customer.
      */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
+    "prefill"?: PaymentLinkResolvePrefillRequestInput;
+    /** Private resolution context from the public shop read. minLength: 1. */
+    "resolution_context": string;
+};
+/** A response containing `ResolvedShopCheckout` data. */
+export type ResolveShopResponse = {
     /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
+     * Resource, collection, or operation result returned by this request. The hosted checkout
+     * launch with optional buyer checkout details and order.
      */
-    "completion_mode"?: "manual" | "automatic" | (string & {});
+    "data": ResolvedShopCheckout;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * The buyer checkout session created from the payment link, with its launch credential and
+ * optional buyer order. The checkout session with any newly issued checkout credential. Hosted
+ * launches return url without checkout_auth_token. Headless launches return checkout_auth_token
+ * without url. Customer binding confirmation returns its newly issued credential for either
+ * surface. A session in which a buyer completes an order's payment.
+ */
+export type ResolvedPaymentLinkCheckout = (Exclude<BuyerCheckoutSessionWithSecret & object, readonly unknown[]>)
+    & ({
+    /**
+     * The buyer order included when a payment link creates a new hosted checkout with
+     * include_checkout=true. A customer's purchase and its payment and fulfillment progress.
+     */
+    "checkout_order"?: BuyerOrder;
+});
+/** The hosted checkout launch with optional buyer checkout details and order. */
+export type ResolvedShopCheckout = {
+    /**
+     * The payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them. An attempt to pay an order.
+     */
+    "active_payment_attempt"?: BuyerOrderPaymentAttempt;
+    /**
+     * Contact the buyer entered in checkout before paying, saved with the session's checkout
+     * credential. Separate from merchant-supplied prefill and customer_prefill from the customer
+     * record. Omitted until the buyer saves or clears a field. When a checkout session payment
+     * omits buyer_contact.email or buyer_contact.phone, Flint uses these values. Flint clears the
+     * contact 30 days after the session ends, and when a customer linked to the session is
+     * deleted. Buyer contact supplied with payment or saved during checkout.
+     */
+    "buyer_contact"?: CheckoutBuyerContact;
+    /**
+     * What checkout asks the buyer for. Address and contact requirements use your checkout
+     * settings when omitted. Company name collection and marketing opt-in are off unless
+     * configured here.
+     */
+    "buyer_fields"?: CheckoutBuyerFields;
+    /**
+     * Whether the order is eligible for repricing and the merchant has an active price list with
+     * at least one price. This flag is independent of the buyer's email. Returned only to the
+     * checkout credential. Returned only to the checkout credential; never in webhook payloads.
+     */
+    "can_apply_customer_prices"?: boolean;
+    /**
+     * Whether to offer promotion-code entry now. True only while the session is open, is not in
+     * recovery, and merchant promotion policy allows codes. An explicit
+     * promotion_config.codes_enabled wins; null offers entry only when this merchant has an active
+     * code promotion whose schedule includes now, in the session's environment. Recomputed on each
+     * read. This hint does not change code admission: checkout lifecycle, promotion_config, and
+     * merchant policy still apply.
+     */
+    "can_apply_promotion_code"?: boolean;
+    /**
+     * Whether this open checkout can request an identify_customer email code. The order and the
+     * calling credential have no customer, and email verification is available. Returned only to
+     * the checkout credential. Returned only to the checkout credential; never in webhook
+     * payloads.
+     */
+    "can_identify_customer"?: boolean;
+    /**
+     * Whether checkout offers the buyer the option to save the card they type for faster checkout
+     * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
+     * collected card. False when the merchant turned checkout.saved_payment_details off, customer
+     * accounts are merchant hosted, card is not an available payment option, the checkout collects
+     * an invoice, a subscription, or a return, or the checkout acts for no customer and Flint
+     * cannot email the buyer a verification code. Returned only to the checkout credential; never
+     * in webhook payloads.
+     */
+    "can_save_payment_method"?: boolean;
+    /**
+     * Whether the buyer can save the card they type by giving a US or Canadian mobile phone number
+     * with the payment, in save_payment_method_phone on POST /v1/orders/{order_id}/pay, and
+     * confirming it with a texted code after paying. True while Flint can send texts and either
+     * save_payment_method_requires_verification is true, so the number replaces confirming an
+     * email before paying, or the checkout acts for the customer whose email the buyer confirmed
+     * with this credential, so the number joins that customer's saved details once the buyer
+     * confirms it. Returned only to the checkout credential; never in webhook payloads.
+     */
+    "can_save_payment_method_with_phone"?: boolean;
+    /**
+     * The buyer order included when the shop creates a new hosted checkout with
+     * include_checkout=true. A customer's purchase and its payment and fulfillment progress.
+     */
+    "checkout_order"?: BuyerOrder;
+    /** Checkout session ID. Example: "cs_01KEZF7C004JRWFW43H037MQRN". */
+    "checkout_session_id": string;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
+    "created_at"?: string;
     /**
-     * When this revision started judging requests: when it became current on an active policy, or
-     * when its policy was first activated. Absent if it was never current while the policy was
-     * active. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * Questions defined for this session, in display order. Returns an empty list when there are
+     * no session questions. Older stored responses and webhook payloads may omit this field.
+     * maxItems: 20. [] (Value): {@link CustomField}. A question for the buyer during checkout. The
+     * key identifies the answer and the array determines display order.
      */
-    "effective_at"?: string;
+    "custom_fields"?: Array<CustomField>;
     /**
-     * What the policy decides for items it covers. Value enum: "eligible", "ineligible",
-     * "review_required".
+     * The custom text this session shows in checkout. Custom text shown in checkout: an order
+     * summary message and a shipping address label.
      */
-    "eligibility_result": "eligible" | "ineligible" | "review_required" | (string & {});
+    "custom_text"?: CheckoutCustomTextConfig;
     /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
+     * The store's customer account, where the buyer can see this purchase and manage a
+     * subscription it starts. A stable link that opens the account wherever the merchant's
+     * `customer_account` settings put it; the buyer signs in there if needed. Pass it as Apple
+     * Pay's `managementURL` for a subscription. Omitted from webhooks, and when the account can't
+     * be resolved. Format: uri. Example: "https://example.com/receipt".
      */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
+    "customer_account_url"?: string;
+    /**
+     * The customer of the session's order. Omitted when the order has none. A checkout credential
+     * issued for this session acts for this customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Contact and default addresses of the customer the checkout acts for, with the recipient name
+     * on its default shipping address: the customer the merchant created the session for, or the
+     * customer whose email the buyer confirmed in it. Present on GET and PATCH responses while the
+     * session is open and acts for a customer. Separate from merchant-supplied prefill and
+     * buyer_contact saved by the buyer. Returned only to the checkout credential; never in webhook
+     * payloads. Details the buyer's checkout can prefill from the customer it acts for.
+     */
+    "customer_prefill"?: CheckoutCustomerPrefill;
+    /**
+     * Current delivery choices for Flint-owned pricing. External pricing reports
+     * requires_explicit_quote; reading this field does not request a delivery quote. Omitted when
+     * the session is not open, has no order, or Flint cannot read its delivery. The delivery
+     * options Flint derived for a checkout as a buyer sees them: choice groups, input
+     * requirements, and evaluation status.
+     */
+    "delivery"?: CheckoutDerivedDeliveryResource;
+    /**
+     * Immutable delivery method assignment captured when the checkout was created. [] (Value):
+     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids"?: Array<string>;
+    /**
+     * Whether the order has at least one remaining quote-resolved fulfillment choice that must be
+     * selected before payment.
+     */
+    "delivery_selection_required"?: boolean;
+    /** Session expiry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at": string;
+    /**
+     * The lifetime the session got. expires_at is its deadline. Omitted for invoice sessions,
+     * which take their deadline from the invoice. Format: int64.
+     */
+    "expires_in_seconds"?: number;
+    /**
+     * Where the buyer completes a gift card challenge for this checkout. Returned on
+     * single-session reads, session create and update responses, checkout launch results, and
+     * customer verification confirmation results while the session is open and can show the
+     * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection results.
+     * A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`.
+     */
+    "gift_card_challenge"?: CheckoutGiftCardChallenge;
+    /**
+     * Stock for order lines that use imported license keys. Returned when reading an open or
+     * partially paid checkout session or launching an open session, while the order remains open
+     * and has not been paid in full. Keys held for the order count as available. For each pool,
+     * Flint divides available keys by the most keys any one line needs per unit, then rounds down.
+     * Components of a bundle that use the same pool count together. Flint checks each pool against
+     * the order's total demand. It reports the pool with the fewest purchase units within the
+     * highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check
+     * holds no stock. Current stock of imported license keys for a purchase. Generated keys have
+     * no pool stock limit.
+     */
+    "inventory_availability"?: LicenseKeyInventoryAvailability;
+    /**
+     * ID of the invoice a session of type `invoice` collects payment for. Absent for other types.
+     * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id"?: string;
+    /**
+     * Whether the checkout is in its payment recovery window after its deadline. The checkout
+     * credential can recover only an attempt it started. Merchant reads can also report a
+     * merchant-started attempt.
+     */
+    "is_in_recovery"?: boolean;
+    /**
+     * The terms and policy links this session shows the buyer, and whether the buyer must accept
+     * the terms. Legal settings for a checkout: whether buyers must accept terms, and links to the
+     * terms, refund policy, shipping policy, and contract.
+     */
+    "legal"?: LegalSettings;
+    /**
+     * The merchant's square icon, shown in browser tabs and compact headers. Returned by `GET
+     * /v1/checkout-sessions/{checkout_session_id}` when the merchant has one; other responses and
+     * webhooks omit it. An image with its URL, size, and alt text.
+     */
+    "merchant_icon"?: Image;
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id"?: string;
+    /**
+     * The merchant's logo. Returned by `GET /v1/checkout-sessions/{checkout_session_id}` when the
+     * merchant has one; other responses and webhooks omit it. An image with its URL, size, and alt
+     * text.
+     */
+    "merchant_logo"?: Image;
+    /**
+     * The merchant's business name, which hosted checkout shows when `theme.title` is unset. Reads
+     * `Merchant` when the merchant has not set a business name. Returned by `GET
+     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
+     */
+    "merchant_name"?: string;
+    /**
+     * How the buyer can reach the merchant for help: the support email, phone, and URL the
+     * merchant set. Present on GET and PATCH responses when the merchant set at least one of them.
+     * Show it where your checkout tells the buyer to contact the merchant, such as an expired or
+     * closed checkout, or your receipt. Returned only to the checkout credential; never in webhook
+     * payloads. The merchant's support contact. Each field is omitted when the merchant has not
+     * set it.
+     */
+    "merchant_support"?: CheckoutMerchantSupport;
+    /** ID of the order created from the cart. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /**
+     * Whether at least one saved card this checkout lists would be refused for the current
+     * delivery destination because the paying credential last confirmed a code more than 15
+     * minutes ago. Request a code with purpose pay_to_new_address, without email or channel, and
+     * confirm it with this credential before paying. A Flint wallet card can still pay to an
+     * address in that wallet while this is true for a store saved card. Pickup and orders that
+     * ship nothing never require this verification. Returned only to the checkout credential.
+     * Returned only to the checkout credential; never in webhook payloads.
+     */
+    "pay_to_new_address_requires_verification"?: boolean;
+    /**
+     * Guidance for collecting a payment source. Checkout-credential reads include it only while
+     * the session is open. Returned only to the checkout credential; never in webhook payloads.
+     * What a client needs to collect payment for a buyer's order. The `stripe` field holds the
+     * Stripe values.
+     */
+    "payment_collection"?: BuyerPaymentCollection;
+    /**
+     * IDs of the payment intents for the session's order. Absent when the order has none. []
+     * (Value): string. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_ids"?: Array<string>;
+    /**
+     * ID of the payment link the session was started from. Absent when it was not started from a
+     * payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     */
+    "payment_link_id"?: string;
+    /**
+     * The current image of the payment link that opened this session. Returned by `GET
+     * /v1/checkout-sessions/{checkout_session_id}` when that link has an image; other responses
+     * and webhooks omit it. An image with its URL, size, and alt text.
+     */
+    "payment_link_image"?: Image;
+    /**
+     * The card the buyer saved pending with this checkout's payment, and whether they confirmed
+     * it. Present on GET and PATCH responses after a payment that paid the order in full, or that
+     * was approved for the merchant to capture later, and saved a card this way. Without a number,
+     * confirmation requires an emailed code. A checkout whose payment is approved stays open until
+     * the capture. Returned only to the checkout credential; never in webhook payloads. A card the
+     * buyer saved with this checkout's payment that waits for a code. It works for nothing until
+     * the buyer confirms it with a code: request one with POST
+     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications and purpose
+     * confirm_saved_payment_method.
+     */
+    "payment_method_save"?: CheckoutPaymentMethodSave;
+    /**
+     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
+     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
+     * result. Required when the session offers affirm. It can't contain credentials, a query
+     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
+     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
+     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Configured payment options for merchant credentials; currently available payment options for
+     * the checkout credential. Payment settings for a checkout: the enabled payment options and a
+     * note shown with payment.
+     */
+    "payments"?: CheckoutPaymentConfig;
+    /**
+     * Contact details and addresses to fill in for the buyer, who can change them. For a customer
+     * with saved addresses, Flint fills in any address you leave out, and reads include it. With
+     * quick_pay or subscription_plan and automatic tax on, a prefilled address sets the order's
+     * tax location. Not changed by what the buyer types; for that, read buyer_contact.
+     * customer_prefill is what the checkout credential reads from the customer record.
+     */
+    "prefill"?: CheckoutPrefill;
+    /**
+     * Named conditions that affect checkout completion. Follow each problem's remediation action
+     * instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means
+     * another payment for the order must finish before this checkout can complete. When Flint
+     * cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. [] (Value): {@link
+     * BuyerCheckoutProblemResource}. A checkout problem shown to the buyer, including whether it
+     * blocks completion and how to resolve it.
+     */
+    "problems"?: Array<BuyerCheckoutProblemResource>;
+    /**
+     * Whether automatic promotions apply to this session and whether the buyer can enter promotion
+     * codes. Promotion settings for a checkout: whether automatic promotions apply and whether the
+     * buyer can apply promotion codes.
+     */
+    "promotion_config"?: CheckoutPromotionConfig;
+    /**
+     * When the restricted payment-attempt recovery window ends. `null` when the session has no
+     * recovery window. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "recovery_expires_at"?: string | null;
+    /**
+     * The payment attempt in the recovery window. Only merchant reads report a merchant-started
+     * attempt. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+     */
+    "recovery_payment_attempt_id"?: string;
+    /**
+     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
+     * payment_return_url.
+     */
+    "redirects"?: CheckoutRedirects;
+    /**
+     * All buyer-visible refunds on this session’s order, including refunds made by the store. Uses
+     * the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an
+     * array, with [] when there are none, and omitted from other responses and webhooks. A failed
+     * refund with failure_reason refund_abandoned could not be completed: tell the buyer to
+     * contact the store to get their money back. [] (Value): {@link BuyerRefund}. Money returned
+     * against a collected payment.
+     */
+    "refunds"?: Array<BuyerRefund>;
+    /**
+     * Whether saving a new card or using saved cards needs the buyer to confirm their email with a
+     * code. A new card can be saved pending with the payment and confirmed on the receipt; using
+     * saved cards still needs the code before paying. True when can_save_payment_method is true
+     * and the checkout acts for no customer for this credential: the merchant created it without
+     * one, and either the buyer has not confirmed an email with this credential, or the customer
+     * whose email they confirmed has since changed that email or been deleted. A credential other
+     * than the one a confirmation returned, such as the hosted checkout link opened on another
+     * device, reads true. Send the code with POST
+     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications. False while the checkout
+     * acts for a customer, and whenever can_save_payment_method is false. Returned only to the
+     * checkout credential; never in webhook payloads.
+     */
+    "save_payment_method_requires_verification"?: boolean;
+    /**
+     * What save_payment_method keeps, present when can_save_payment_method is true: card, a card
+     * the buyer types into checkout. Show the save option with that payment method only. A pay
+     * request that sends save_payment_method: true with Apple Pay, Google Pay, a bank account, or
+     * Affirm, through a confirmation token created with setup_future_usage none, still pays, and
+     * its payment attempt's payment_method_save reports not_saved. The values can grow. Returned
+     * only to the checkout credential; never in webhook payloads. [] enum: "card". [] (Value):
+     * string. Value enum: "card".
+     */
+    "save_payment_method_types"?: Array<"card" | (string & {})>;
+    /**
+     * Guidance for collecting a payment method to save. Checkout-credential reads include it only
+     * while the session is open. Returned only to the checkout credential; never in webhook
+     * payloads. Client guidance for saving a payment method on the merchant's connected account.
+     */
+    "setup_collection"?: BuyerSetupCollection;
+    /** ID of the shop. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
+    "shop_id": string;
+    /**
+     * Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when
+     * the merchant's agreement with Flint removes it. Returned by `GET
+     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
+     */
+    "show_flint_mark"?: boolean;
+    /**
+     * Checkout session status. Resolve succeeds only while the session is open. Value enum:
+     * "open", "paid", "partially_paid", "expired", "closed", "invalidated".
+     */
+    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | (string & {});
+    /**
+     * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
+     * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id"?: string;
+    /**
+     * Renewal terms a subscription checkout commits the buyer to. Frozen when the session's order
+     * was created, so later plan changes do not alter them. Absent when the checkout starts no
+     * subscription. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+     * session's order was created, so later plan changes do not alter them.
+     */
+    "subscription_terms"?: CheckoutSubscriptionTerms;
+    /**
+     * ID of the session that replaced this one. Present when `terminal_reason` is `superseded`.
+     * Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "superseding_checkout_session_id"?: string;
+    /**
+     * How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout
+     * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
+     */
+    "surface"?: "hosted" | "headless" | (string & {});
+    /**
+     * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
+     * session: whether it collects tax and any tax location the merchant fixed.
+     */
+    "tax"?: CheckoutSessionTax;
+    /**
+     * Why the session ended. The checkout credential can still read its own closed or expired
+     * session; every other call is refused because the session is not open. order_paid_elsewhere
+     * applies only to invalidated sessions when payment succeeds or partially succeeds outside the
+     * session. order_mutated applies when an edit closes or completes its order, or ends an
+     * invoice, return-resolution, or subscription-plan session. Other merchant edits keep hosted
+     * and headless sessions open. A session already past expires_at ends with expired before the
+     * edit is applied. Value enum: "payment_succeeded", "payment_partially_succeeded", "expired",
+     * "closed_by_merchant", "order_mutated", "superseded", "order_paid_elsewhere",
+     * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
+     * "invoice_balance_changed".
+     */
+    "terminal_reason"?: "payment_succeeded"
+        | "payment_partially_succeeded"
+        | "expired"
+        | "closed_by_merchant"
+        | "order_mutated"
+        | "superseded"
+        | "order_paid_elsewhere"
+        | "invoice_paid_elsewhere"
+        | "invoice_voided"
+        | "invoice_uncollectible"
+        | "invoice_balance_changed"
         | (string & {});
     /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
+     * The theme checkout renders with: your branding settings, with the session's `title`,
+     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
+     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
+     * radius, font family, and title that style a checkout, taken from the session or link theme
+     * or the merchant's branding settings.
      */
-    "is_inspection_required"?: boolean;
+    "theme"?: CheckoutTheme;
     /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money.
+     * The tip options this session offers the buyer. Tip settings for a checkout: whether tips are
+     * enabled, the percent or fixed amount options, the default tip, and custom tips.
      */
-    "is_merchandise_return_required": boolean;
+    "tip"?: CheckoutTipConfig;
     /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
+     * How checkout started. Value enum: "order", "quick_pay", "subscription_plan", "invoice",
+     * "payment_link", "shop".
      */
-    "priority": number;
+    "type": "order" | "quick_pay" | "subscription_plan" | "invoice" | "payment_link" | "shop" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at"?: string;
     /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
+     * Hosted checkout launch URL containing a private token. Format: uri. Example:
+     * "https://example.com/receipt".
      */
-    "receipt_disposition_mode": "automatic" | "manual" | (string & {});
+    "url": string;
     /**
-     * ID of the Location buyers send the merchandise to. Required when merchandise has to come
-     * back. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
      */
-    "receiving_location_id"?: string;
-    /**
-     * Release gate for every resolution type, including exchanges and replacements. Released after
-     * the Return is approved. Released after the buyer hands back the required merchandise.
-     * Released after the required merchandise is received. Released after the required merchandise
-     * passes inspection. Held until a merchant calls POST /v1/return-resolutions/{id}/release.
-     * Value enum: "after_approval", "after_handoff", "after_receipt", "after_inspection",
-     * "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode"?: "automatic" | "manual" | (string & {});
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested" | (string & {});
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicy;
-    /** ID of the policy this revision belongs to. Example: "rpol_01KEZF7C00H8C042BEK6HBRANX". */
-    "return_policy_id": string;
-    /**
-     * Unique identifier for this return policy revision, prefixed `rpolv_`. Example:
-     * "rpolv_01KEZF7C007AWH6P4QC14Q25TC".
-     */
-    "return_policy_revision_id": string;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicy;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindow;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScope;
+    "version"?: number;
 };
-/** The `ineligible` variant of `ReturnPolicyRevisionInput`. */
-export type ReturnPolicyRevisionInputIneligible = ({
+/** A reference to another resource by `resource_type` and `resource_id`. */
+export type ResourceReference = {
+    /** Public Flint ID of the referenced resource. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "resource_id": string;
     /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Automatic
-     * approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
+     * Public resource kind identified by resource_id, such as payment_intent for a payment.
+     * Example: "order". Value enum: "api_key", "api_request_log", "balance",
+     * "balance_transaction", "bundle", "bundle_component", "category", "checkout_session",
+     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
+     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
+     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
+     * "customer_verification", "delivery_choice_group", "delivery_location_set",
+     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
+     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
+     * "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity".
      */
-    "approval_mode": "automatic" | "manual" | (string & {});
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "ineligible".
-     */
-    "eligibility_result": "ineligible" | (string & {});
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason": "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
+    "resource_type": "api_key"
+        | "api_request_log"
+        | "balance"
+        | "balance_transaction"
+        | "bundle"
+        | "bundle_component"
+        | "category"
+        | "checkout_session"
+        | "checkout_session_customer_verification"
+        | "credit_note"
+        | "credit_note_allocation"
+        | "custom_domain"
+        | "customer"
+        | "customer_address"
+        | "customer_deletion_request"
+        | "customer_email_preferences"
+        | "customer_session"
+        | "customer_tax_exemption"
+        | "customer_verification"
+        | "delivery_choice_group"
+        | "delivery_location_set"
+        | "delivery_method"
+        | "delivery_profile"
+        | "delivery_quote"
+        | "delivery_rate"
+        | "delivery_rate_callback"
+        | "delivery_revocation"
+        | "delivery_selection"
+        | "delivery_zone"
+        | "demo_session"
+        | "device"
+        | "discount"
+        | "dispute"
+        | "email_change_request"
+        | "environment_grant"
+        | "file"
+        | "flint_wallet"
+        | "flint_wallet_card"
+        | "fraud_warning"
+        | "fulfillment"
+        | "fulfillment_event"
+        | "fulfillment_notification"
+        | "gift_card"
+        | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
+        | "gift_card_load"
+        | "gift_card_notification"
+        | "gift_card_redemption"
+        | "gift_card_transaction"
+        | "image"
+        | "import"
+        | "import_entry"
+        | "inventory_adjustment"
+        | "inventory_allocation_policy"
+        | "inventory_allocation_policy_revision"
+        | "inventory_count"
+        | "inventory_item"
+        | "inventory_level"
+        | "inventory_movement"
+        | "inventory_receipt"
+        | "inventory_reservation"
+        | "inventory_reservation_line"
+        | "inventory_transfer"
+        | "inventory_transfer_line"
+        | "invoice"
+        | "invoice_delivery_attempt"
+        | "invoice_late_fee"
+        | "invoice_line_item"
+        | "invoice_manual_payment"
+        | "invoice_payment_attempt"
+        | "invoice_payment_term"
+        | "license_key"
+        | "license_key_activation"
+        | "license_key_pool"
+        | "license_key_pool_key"
+        | "location"
+        | "merchant"
+        | "merchant_billing_balance"
+        | "merchant_billing_entry"
+        | "merchant_billing_invoice"
+        | "merchant_signup"
+        | "modifier"
+        | "modifier_group"
+        | "modifier_set"
+        | "notification_contact"
+        | "order"
+        | "order_charge"
+        | "order_edit"
+        | "order_line_item"
+        | "order_line_item_modifier"
+        | "order_payment_attempt"
+        | "package"
+        | "package_item"
+        | "partner_app"
+        | "partner_app_credential"
+        | "partner_app_install"
+        | "payment_attempt"
+        | "payment_intent"
+        | "payment_link"
+        | "payment_link_custom_field"
+        | "payment_link_line_item"
+        | "payment_method"
+        | "payment_method_domain"
+        | "payment_review"
+        | "payment_split"
+        | "payout"
+        | "payout_destination"
+        | "payout_settings"
+        | "platform_fee"
+        | "platform_fee_balance_transaction"
+        | "platform_fee_payout"
+        | "price_list"
+        | "price_list_price"
+        | "product"
+        | "product_option"
+        | "product_option_value"
+        | "product_variant"
+        | "promotion"
+        | "promotion_code"
+        | "purchase_refund_allocation"
+        | "reader"
+        | "refund"
+        | "refund_allocation"
+        | "refund_line_item_adjustment"
+        | "remembered_buyer"
+        | "report"
+        | "report_download"
+        | "return"
+        | "return_activity"
+        | "return_disposition"
+        | "return_inspection"
+        | "return_inspection_line_item"
+        | "return_line_item"
+        | "return_policy"
+        | "return_policy_revision"
+        | "return_reason"
+        | "return_receipt"
+        | "return_receipt_line_item"
+        | "return_resolution"
+        | "risk_list"
+        | "risk_list_item"
+        | "risk_rule"
+        | "sandbox"
+        | "settings"
+        | "shipment"
+        | "shop"
+        | "shop_listing"
+        | "subscription"
+        | "subscription_delivery_migration"
+        | "subscription_line_item"
+        | "subscription_offer"
+        | "subscription_payment_retry"
+        | "subscription_plan"
+        | "subscription_plan_line_item"
+        | "tax_calculation_callback"
+        | "tax_connection"
+        | "tax_registration"
+        | "test_clock"
+        | "ticket"
+        | "user"
+        | "webhook_delivery"
+        | "webhook_endpoint"
+        | "webhook_event"
+        | "workload_identity"
         | (string & {});
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual" | (string & {});
-    /**
-     * Where returned merchandise is sent. Required when is_merchandise_return_required is true.
-     * Presence is checked when the revision is written; whether the Location exists, is active,
-     * and carries a postal address is checked when the policy is activated. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested" | (string & {});
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicy;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicy;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindow;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScope;
-})
-    & (({
-    /** What the policy decides for items it covers. Value enum: "ineligible". */
-    "eligibility_result": unknown;
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason": "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-}));
-/** The `ineligible` variant of `ReturnPolicyRevisionInput`. */
-export type ReturnPolicyRevisionInputIneligibleInput = ({
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Automatic
-     * approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual";
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action";
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "ineligible".
-     */
-    "eligibility_result": "ineligible";
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason": "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other";
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual";
-    /**
-     * Where returned merchandise is sent. Required when is_merchandise_return_required is true.
-     * Presence is checked when the revision is written; whether the Location exists, is active,
-     * and carries a postal address is checked when the policy is activated. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested";
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicyRequestInput;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicyRequestInput;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindowRequestInput;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScopeRequestInput;
-})
-    & (({
-    /** What the policy decides for items it covers. Value enum: "ineligible". */
-    "eligibility_result": "ineligible";
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason": "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other";
-})
-    & (({
-    "allowed_resolution_types"?: never;
-})
-    & ({
-    "resolution_mode"?: never;
-})
-    & ({
-    "release_timing"?: never;
-})
-    & ({
-    "completion_mode"?: never;
-})));
-/**
- * The `eligible` variant of `ReturnPolicyRevisionInput`. The `review_required` variant of
- * `ReturnPolicyRevisionInput`.
- */
-export type ReturnPolicyRevisionInputReturnable = ({
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Automatic
-     * approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual" | (string & {});
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode": "manual" | "automatic" | (string & {});
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "eligible",
-     * "review_required".
-     */
-    "eligibility_result": "eligible" | "review_required" | (string & {});
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual" | (string & {});
-    /**
-     * Where returned merchandise is sent. Required when is_merchandise_return_required is true.
-     * Presence is checked when the revision is written; whether the Location exists, is active,
-     * and carries a postal address is checked when the policy is activated. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Required whenever allowed_resolution_types contains refund or store_credit. For other types,
-     * an omitted timing defaults to after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when
-     * merchandise is not required. after_handoff and after_receipt require
-     * is_merchandise_return_required, and after_inspection also requires is_inspection_required.
-     * Applies to every resolution type, including exchanges and replacements. manual is held until
-     * a merchant calls POST /v1/return-resolutions/{id}/release. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode": "automatic" | "manual" | (string & {});
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested" | (string & {});
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicy;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicy;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindow;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScope;
-})
-    & (({
-    /** What the policy decides for items it covers. Value enum: "eligible", "review_required". */
-    "eligibility_result": unknown;
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode": "automatic" | "manual" | (string & {});
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode": "manual" | "automatic" | (string & {});
-})
-    & (((({
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "manual".
-     */
-    "resolution_mode"?: unknown;
-}))
-    | ({
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic".
-     */
-    "resolution_mode"?: unknown;
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode": "policy_default" | "buyer_requested" | (string & {});
-})
-    | (Record<string, unknown>)))
-    & ((({
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money. Value enum: false.
-     */
-    "is_merchandise_return_required"?: unknown;
-})
-    | ({
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money. Value enum: true.
-     */
-    "is_merchandise_return_required"?: unknown;
-    /**
-     * Where returned merchandise is sent. Required when is_merchandise_return_required is true.
-     * Presence is checked when the revision is written; whether the Location exists, is active,
-     * and carries a postal address is checked when the policy is activated. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id": string;
-})
-    | (Record<string, unknown>))));
-/**
- * The `eligible` variant of `ReturnPolicyRevisionInput`. The `review_required` variant of
- * `ReturnPolicyRevisionInput`.
- */
-export type ReturnPolicyRevisionInputReturnableInput = ({
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit">;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Automatic
-     * approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual";
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action";
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode": "manual" | "automatic";
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "eligible",
-     * "review_required".
-     */
-    "eligibility_result": "eligible" | "review_required";
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual";
-    /**
-     * Where returned merchandise is sent. Required when is_merchandise_return_required is true.
-     * Presence is checked when the revision is written; whether the Location exists, is active,
-     * and carries a postal address is checked when the policy is activated. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Required whenever allowed_resolution_types contains refund or store_credit. For other types,
-     * an omitted timing defaults to after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when
-     * merchandise is not required. after_handoff and after_receipt require
-     * is_merchandise_return_required, and after_inspection also requires is_inspection_required.
-     * Applies to every resolution type, including exchanges and replacements. manual is held until
-     * a merchant calls POST /v1/return-resolutions/{id}/release. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual";
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode": "automatic" | "manual";
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested";
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicyRequestInput;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicyRequestInput;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindowRequestInput;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScopeRequestInput;
-})
-    & (({
-    /** What the policy decides for items it covers. Value enum: "eligible", "review_required". */
-    "eligibility_result": "eligible" | "review_required";
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit">;
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode": "automatic" | "manual";
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode": "manual" | "automatic";
-})
-    & (((({
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "manual".
-     */
-    "resolution_mode"?: "manual";
-})
-    & (({
-    "resolution_selection_mode"?: never;
-}) & ({
-    "automatic_resolution_type"?: never;
-})))
-    | ({
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic".
-     */
-    "resolution_mode"?: "automatic";
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode": "policy_default" | "buyer_requested";
-})))
-    & ((({
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money. Value enum: false.
-     */
-    "is_merchandise_return_required"?: false;
-})
-    | ({
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money. Value enum: true.
-     */
-    "is_merchandise_return_required"?: true;
-    /**
-     * Where returned merchandise is sent. Required when is_merchandise_return_required is true.
-     * Presence is checked when the revision is written; whether the Location exists, is active,
-     * and carries a postal address is checked when the policy is activated. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id": string;
-})))
-    & (({
-    "ineligibility_reason"?: never;
-})));
-/**
- * The rules for a return policy revision: scope, eligibility, return window, approval and
- * resolution modes, shipping, and restocking fee.
- */
-export type ReturnPolicyRevisionRequest = ({
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Automatic
-     * approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual" | (string & {});
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode"?: "manual" | "automatic" | (string & {});
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "eligible",
-     * "ineligible", "review_required".
-     */
-    "eligibility_result": "eligible" | "ineligible" | "review_required" | (string & {});
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other"
-        | (string & {});
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual" | (string & {});
-    /**
-     * Where returned merchandise is sent. Required when is_merchandise_return_required is true.
-     * Presence is checked when the revision is written; whether the Location exists, is active,
-     * and carries a postal address is checked when the policy is activated. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Required whenever allowed_resolution_types contains refund or store_credit. For other types,
-     * an omitted timing defaults to after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when
-     * merchandise is not required. after_handoff and after_receipt require
-     * is_merchandise_return_required, and after_inspection also requires is_inspection_required.
-     * Applies to every resolution type, including exchanges and replacements. manual is held until
-     * a merchant calls POST /v1/return-resolutions/{id}/release. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode"?: "automatic" | "manual" | (string & {});
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested" | (string & {});
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicy;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicy;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindow;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScope;
-})
-    & ((Exclude<ReturnPolicyRevisionInputIneligible & object, readonly unknown[]>)
-    | (Exclude<ReturnPolicyRevisionInputReturnable & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * The rules for a return policy revision: scope, eligibility, return window, approval and
- * resolution modes, shipping, and restocking fee.
- */
-export type ReturnPolicyRevisionRequestInput = ({
-    /**
-     * Resolution types a request can use under this policy. A value can't repeat. [] enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value):
-     * string. Value enum: "refund", "exchange", "replacement", "no_monetary_action",
-     * "store_credit".
-     */
-    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit">;
-    /**
-     * Whether Flint approves eligible lines automatically or waits for merchant review. Automatic
-     * approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
-     */
-    "approval_mode": "automatic" | "manual";
-    /**
-     * Outcome Flint creates and confirms itself when `resolution_selection_mode` is
-     * `policy_default`. Must be one of `allowed_resolution_types`. Value enum: "refund",
-     * "store_credit", "no_monetary_action".
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action";
-    /**
-     * Whether Flint completes a Return judged under this policy when its last completion blocker
-     * clears (`automatic`) or waits for you (`manual`). Value enum: "manual", "automatic".
-     */
-    "completion_mode"?: "manual" | "automatic";
-    /**
-     * Whether merchandise matching this scope may be returned. An ineligible revision commits no
-     * resolution behavior: allowed_resolution_types, resolution_mode, release_timing, and
-     * completion_mode must all be omitted. Eligible and review_required revisions require
-     * allowed_resolution_types, resolution_mode, and completion_mode. Value enum: "eligible",
-     * "ineligible", "review_required".
-     */
-    "eligibility_result": "eligible" | "ineligible" | "review_required";
-    /**
-     * Why the policy refuses returns. Set only when `eligibility_result` is `ineligible`. Value
-     * enum: "final_sale", "product_excluded", "category_excluded", "market_restricted",
-     * "channel_restricted", "outside_return_window", "other".
-     */
-    "ineligibility_reason"?: "final_sale"
-        | "product_excluded"
-        | "category_excluded"
-        | "market_restricted"
-        | "channel_restricted"
-        | "outside_return_window"
-        | "other";
-    /**
-     * Whether returned merchandise must be inspected. Leave out when no merchandise has to come
-     * back.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the
-     * Return settles the money.
-     */
-    "is_merchandise_return_required": boolean;
-    /**
-     * Which policy wins when several cover an item: the highest priority applies. Zero or higher.
-     * Format: int32. minimum: 0.
-     */
-    "priority": number;
-    /**
-     * Controls verified merchandise after receipt. automatic creates a disposition at the
-     * receiving location with reason inspection_result: sellable without inspection; after an
-     * accepted inspection, new and unopened map to sellable, opened, used, incomplete, and
-     * undetermined map to quality_control, and damaged and defective map to damaged. Successful
-     * tracked dispositions also create an inventory receipt and movement. Untracked merchandise
-     * has no inventory effect. If the inventory item is unmapped, the observation is recorded and
-     * the generated disposition is failed with failure_code inventory_item_unmapped. Cancel it or
-     * create a replacement; retry is unavailable. manual leaves inventory unchanged until an
-     * explicit disposition succeeds. When omitted, the value defaults to automatic. Default:
-     * "automatic". Value enum: "automatic", "manual".
-     */
-    "receipt_disposition_mode"?: "automatic" | "manual";
-    /**
-     * Where returned merchandise is sent. Required when is_merchandise_return_required is true.
-     * Presence is checked when the revision is written; whether the Location exists, is active,
-     * and carries a postal address is checked when the policy is activated. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Required whenever allowed_resolution_types contains refund or store_credit. For other types,
-     * an omitted timing defaults to after_inspection when merchandise and inspection are required,
-     * after_receipt when merchandise is required without inspection, or after_approval when
-     * merchandise is not required. after_handoff and after_receipt require
-     * is_merchandise_return_required, and after_inspection also requires is_inspection_required.
-     * Applies to every resolution type, including exchanges and replacements. manual is held until
-     * a merchant calls POST /v1/return-resolutions/{id}/release. Value enum: "after_approval",
-     * "after_handoff", "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual";
-    /**
-     * Whether Flint creates the buyer's outcome itself (`automatic`) or leaves it to you
-     * (`manual`). Value enum: "automatic", "manual".
-     */
-    "resolution_mode"?: "automatic" | "manual";
-    /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested". */
-    "resolution_selection_mode"?: "policy_default" | "buyer_requested";
-    /**
-     * Fee proposed for each eligible line. Omitted when no fee was supplied. On an ineligible
-     * revision, the fee is stored but ignored; its percent must still be from 1 through 100 with
-     * at most four decimal places. A restocking fee in a return policy, charged as a flat amount
-     * or a percent.
-     */
-    "restocking_fee"?: ReturnRestockingFeePolicyRequestInput;
-    /**
-     * Who pays for shipping the goods back. Who pays for return shipping in a return policy: the
-     * merchant or the buyer.
-     */
-    "return_shipping"?: ReturnShippingPolicyRequestInput;
-    /**
-     * How long after its starting event a line can be returned. Leave out for no deadline. How
-     * long after an event, such as fulfillment or delivery, an order can be returned under a
-     * return policy.
-     */
-    "return_window"?: ReturnWindowRequestInput;
-    /**
-     * Which items the policy covers. The products, variants, categories, channels, or locations a
-     * return policy revision applies to, or all of them.
-     */
-    "scope": ReturnPolicyScopeRequestInput;
-})
-    & ((Exclude<ReturnPolicyRevisionInputIneligibleInput & object, readonly unknown[]>)
-    | (Exclude<ReturnPolicyRevisionInputReturnableInput & object, readonly unknown[]>));
-/**
- * The products, variants, categories, channels, or locations a return policy revision applies to,
- * or all of them.
- */
-export type ReturnPolicyScope = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription" | (string & {})>;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all", "include".
-     */
-    "match_type": "all" | "include" | (string & {});
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ((Exclude<ReturnPolicyScopeAll & object, readonly unknown[]>)
-    | (Exclude<ReturnPolicyScopeInclude & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `all` variant of `ReturnPolicyScope`. */
-export type ReturnPolicyScopeAll = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription" | (string & {})>;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all".
-     */
-    "match_type": "all" | (string & {});
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 0.
-     */
-    "category_handles"?: unknown;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 0.
-     */
-    "channel_types"?: unknown;
-    /** IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 0. */
-    "location_ids"?: unknown;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all".
-     */
-    "match_type": unknown;
-    /** IDs of the products the policy covers. Up to 100 values. maxItems: 0. */
-    "product_ids"?: unknown;
-    /** IDs of the variants the policy covers. Up to 100 values. maxItems: 0. */
-    "variant_ids"?: unknown;
-});
-/** The `all` variant of `ReturnPolicyScope`. */
-export type ReturnPolicyScopeAllRequestInput = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription">;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all".
-     */
-    "match_type": "all";
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 0.
-     */
-    "category_handles"?: unknown;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 0.
-     */
-    "channel_types"?: unknown;
-    /** IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 0. */
-    "location_ids"?: unknown;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all".
-     */
-    "match_type": "all";
-    /** IDs of the products the policy covers. Up to 100 values. maxItems: 0. */
-    "product_ids"?: unknown;
-    /** IDs of the variants the policy covers. Up to 100 values. maxItems: 0. */
-    "variant_ids"?: unknown;
-});
-/** The `include` variant of `ReturnPolicyScope`. */
-export type ReturnPolicyScopeInclude = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription" | (string & {})>;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "include".
-     */
-    "match_type": "include" | (string & {});
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "include".
-     */
-    "match_type": unknown;
-})
-    & (({
-    /** IDs of the products the policy covers. Up to 100 values. minItems: 1. */
-    "product_ids": unknown;
-})
-    | ({
-    /** IDs of the variants the policy covers. Up to 100 values. minItems: 1. */
-    "variant_ids": unknown;
-})
-    | ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. minItems: 1.
-     */
-    "category_handles": unknown;
-})
-    | ({
-    /** IDs of the Locations the item was fulfilled from. Up to 100 values. minItems: 1. */
-    "location_ids": unknown;
-})
-    | ({
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. minItems: 1.
-     */
-    "channel_types": unknown;
-})
-    | (Record<string, unknown>)));
-/** The `include` variant of `ReturnPolicyScope`. */
-export type ReturnPolicyScopeIncludeRequestInput = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription">;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "include".
-     */
-    "match_type": "include";
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & (({
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "include".
-     */
-    "match_type": "include";
-})
-    & (({
-    /** IDs of the products the policy covers. Up to 100 values. minItems: 1. */
-    "product_ids": unknown;
-})
-    | ({
-    /** IDs of the variants the policy covers. Up to 100 values. minItems: 1. */
-    "variant_ids": unknown;
-})
-    | ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. minItems: 1.
-     */
-    "category_handles": unknown;
-})
-    | ({
-    /** IDs of the Locations the item was fulfilled from. Up to 100 values. minItems: 1. */
-    "location_ids": unknown;
-})
-    | ({
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. minItems: 1.
-     */
-    "channel_types": unknown;
-})));
-/**
- * The products, variants, categories, channels, or locations a return policy revision applies to,
- * or all of them.
- */
-export type ReturnPolicyScopeRequestInput = ({
-    /**
-     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
-     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
-     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
-     * hyphens. Values must be unique after trimming. minLength: 1.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
-     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
-     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
-     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
-     * "virtual_terminal", "api", "subscription".
-     */
-    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription">;
-    /**
-     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
-     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
-     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_ids"?: Array<string>;
-    /**
-     * all covers every item and requires every selector to be empty. include covers only what the
-     * selectors name and requires at least one nonempty selector. Value enum: "all", "include".
-     */
-    "match_type": "all" | "include";
-    /**
-     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids"?: Array<string>;
-    /**
-     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
-     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
-     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_ids"?: Array<string>;
-})
-    & ((Exclude<ReturnPolicyScopeAllRequestInput & object, readonly unknown[]>)
-    | (Exclude<ReturnPolicyScopeIncludeRequestInput & object, readonly unknown[]>));
-export type ReturnPreviewsCreateParams = (CreateReturnPreviewRequestInput)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type ResourceReferencePreviousAttributes = {
+    /**
+     * Public Flint ID of the referenced resource. anyOf[1] (Value): string. Public Flint ID of the
+     * referenced resource. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "resource_id"?: ((string) | (null));
+    /**
+     * Public resource kind identified by resource_id, such as payment_intent for a payment. Value
+     * enum: "api_key", "api_request_log", "balance", "balance_transaction", "bundle",
+     * "bundle_component", "category", "checkout_session",
+     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
+     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
+     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
+     * "customer_verification", "delivery_choice_group", "delivery_location_set",
+     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
+     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
+     * "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity". anyOf[1] (Value): string. Public resource kind
+     * identified by resource_id, such as payment_intent for a payment. Example: "order". Value
+     * enum: "api_key", "api_request_log", "balance", "balance_transaction", "bundle",
+     * "bundle_component", "category", "checkout_session",
+     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
+     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
+     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
+     * "customer_verification", "delivery_choice_group", "delivery_location_set",
+     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
+     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
+     * "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity". anyOf[2] (Value): null.
+     */
+    "resource_type"?: (("api_key"
+        | "api_request_log"
+        | "balance"
+        | "balance_transaction"
+        | "bundle"
+        | "bundle_component"
+        | "category"
+        | "checkout_session"
+        | "checkout_session_customer_verification"
+        | "credit_note"
+        | "credit_note_allocation"
+        | "custom_domain"
+        | "customer"
+        | "customer_address"
+        | "customer_deletion_request"
+        | "customer_email_preferences"
+        | "customer_session"
+        | "customer_tax_exemption"
+        | "customer_verification"
+        | "delivery_choice_group"
+        | "delivery_location_set"
+        | "delivery_method"
+        | "delivery_profile"
+        | "delivery_quote"
+        | "delivery_rate"
+        | "delivery_rate_callback"
+        | "delivery_revocation"
+        | "delivery_selection"
+        | "delivery_zone"
+        | "demo_session"
+        | "device"
+        | "discount"
+        | "dispute"
+        | "email_change_request"
+        | "environment_grant"
+        | "file"
+        | "flint_wallet"
+        | "flint_wallet_card"
+        | "fraud_warning"
+        | "fulfillment"
+        | "fulfillment_event"
+        | "fulfillment_notification"
+        | "gift_card"
+        | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
+        | "gift_card_load"
+        | "gift_card_notification"
+        | "gift_card_redemption"
+        | "gift_card_transaction"
+        | "image"
+        | "import"
+        | "import_entry"
+        | "inventory_adjustment"
+        | "inventory_allocation_policy"
+        | "inventory_allocation_policy_revision"
+        | "inventory_count"
+        | "inventory_item"
+        | "inventory_level"
+        | "inventory_movement"
+        | "inventory_receipt"
+        | "inventory_reservation"
+        | "inventory_reservation_line"
+        | "inventory_transfer"
+        | "inventory_transfer_line"
+        | "invoice"
+        | "invoice_delivery_attempt"
+        | "invoice_late_fee"
+        | "invoice_line_item"
+        | "invoice_manual_payment"
+        | "invoice_payment_attempt"
+        | "invoice_payment_term"
+        | "license_key"
+        | "license_key_activation"
+        | "license_key_pool"
+        | "license_key_pool_key"
+        | "location"
+        | "merchant"
+        | "merchant_billing_balance"
+        | "merchant_billing_entry"
+        | "merchant_billing_invoice"
+        | "merchant_signup"
+        | "modifier"
+        | "modifier_group"
+        | "modifier_set"
+        | "notification_contact"
+        | "order"
+        | "order_charge"
+        | "order_edit"
+        | "order_line_item"
+        | "order_line_item_modifier"
+        | "order_payment_attempt"
+        | "package"
+        | "package_item"
+        | "partner_app"
+        | "partner_app_credential"
+        | "partner_app_install"
+        | "payment_attempt"
+        | "payment_intent"
+        | "payment_link"
+        | "payment_link_custom_field"
+        | "payment_link_line_item"
+        | "payment_method"
+        | "payment_method_domain"
+        | "payment_review"
+        | "payment_split"
+        | "payout"
+        | "payout_destination"
+        | "payout_settings"
+        | "platform_fee"
+        | "platform_fee_balance_transaction"
+        | "platform_fee_payout"
+        | "price_list"
+        | "price_list_price"
+        | "product"
+        | "product_option"
+        | "product_option_value"
+        | "product_variant"
+        | "promotion"
+        | "promotion_code"
+        | "purchase_refund_allocation"
+        | "reader"
+        | "refund"
+        | "refund_allocation"
+        | "refund_line_item_adjustment"
+        | "remembered_buyer"
+        | "report"
+        | "report_download"
+        | "return"
+        | "return_activity"
+        | "return_disposition"
+        | "return_inspection"
+        | "return_inspection_line_item"
+        | "return_line_item"
+        | "return_policy"
+        | "return_policy_revision"
+        | "return_reason"
+        | "return_receipt"
+        | "return_receipt_line_item"
+        | "return_resolution"
+        | "risk_list"
+        | "risk_list_item"
+        | "risk_rule"
+        | "sandbox"
+        | "settings"
+        | "shipment"
+        | "shop"
+        | "shop_listing"
+        | "subscription"
+        | "subscription_delivery_migration"
+        | "subscription_line_item"
+        | "subscription_offer"
+        | "subscription_payment_retry"
+        | "subscription_plan"
+        | "subscription_plan_line_item"
+        | "tax_calculation_callback"
+        | "tax_connection"
+        | "tax_registration"
+        | "test_clock"
+        | "ticket"
+        | "user"
+        | "webhook_delivery"
+        | "webhook_endpoint"
+        | "webhook_event"
+        | "workload_identity"
+        | (string & {}))
+        | (null));
 };
 /**
- * Start from the pinned policy proposal recomputed for approved_quantity when the line has a
- * policy evaluation and the proposal can be built. Otherwise start with return_required_quantity
- * equal to approved_quantity, allowed_resolution_types containing refund, exchange, replacement,
- * no_monetary_action, and store_credit in that order regardless of whether the original payment is
- * refundable, no automatic_resolution_type, is_inspection_required false, and no
- * receiving_location_id. Each supplied field replaces its starting value; allowed_resolution_types
- * replaces the whole list. Omit automatic_resolution_type to keep its starting value, or send null
- * to resolve manually. Then fill an omitted release_timing with after_inspection when merchandise
- * is required and inspection is required, after_receipt when merchandise is required without
- * inspection, or after_approval when no merchandise is required. Validate the merged decision for
- * quantity bounds, allowed resolution types, and reachable timing and inspection requirements. A
- * pinned policy always requires override_reason when approved_quantity exceeds evaluated
- * eligible_quantity, even when no proposal can be built. With a pinned policy but no proposal,
- * other decision fields use these defaults and override_reason is otherwise optional. Example:
- * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}.
+ * The activity timeline for one resource, such as API requests, webhook events and deliveries, and
+ * image changes. Request entries include the resource itself and one level of directly owned
+ * resources, resolved when the timeline is read: orders include their payment intents, public
+ * refunds, fulfillments, returns, invoices, and disputes; payment intents include their public
+ * refunds and disputes. Included requests require the caller's read access to each owned resource
+ * type. Types the caller cannot read are excluded before pagination. Ownership follows the child
+ * resource's order_id or payment_intent_id. Other resource types include only directly attributed
+ * requests. Internal payment-refund children are excluded. attributed_resource always names the
+ * resource the request log is attributed to. Webhook and image entries remain scoped to the
+ * timeline resource. Page sizes and ordering are unchanged.
  */
-export type ReturnProcessDecision = ({
+export type ResourceTimeline = {
     /**
-     * Optional replacement for the entire starting list. Defaults to the buildable pinned policy
-     * proposal; otherwise refund, exchange, replacement, no_monetary_action, and store_credit in
-     * that order, independent of the original payment's refundability. The resulting list must be
-     * valid and non-empty when approved_quantity is above zero. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
+     * Timeline entries for the resource, each tagged by `entry_type`. Narrowed by `include`,
+     * `occurred_after`, and `occurred_before`. [] (Value): {@link ResourceTimelineEntry}. One
+     * entry in a resource timeline. The `entry_type` selects which of the request, webhook, or
+     * image fields are present.
      */
-    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
+    "entries": Array<ResourceTimelineEntry>;
     /**
-     * Required whole-number quantity from zero through the line's requested_quantity; fractional
-     * quantities are not supported. When approved_quantity is below requested_quantity, send
-     * decline_reason; decline_reason_message is optional. Both decline fields are forbidden when
-     * all requested quantity is approved. Format: int64. minimum: 0.
+     * Seller authorizations on this page, present for license key pools when any confirmations
+     * match the selected filters. [] (Value): {@link ResourceTimelinePoolAttestationEntry}. A
+     * recorded confirmation of the seller's authorization to sell an uploaded batch of license
+     * keys.
      */
-    "approved_quantity": number;
+    "license_key_pool_attestations"?: Array<ResourceTimelinePoolAttestationEntry>;
     /**
-     * Optional refund, store_credit, or no_monetary_action that Flint creates and confirms
-     * automatically. Omit to keep the policy proposal's value, or the absent value from no-policy
-     * defaults. Send null to resolve the line manually; clearing a policy proposal's automatic
-     * value requires override_reason. Must be in the resulting allowed_resolution_types. Exchange
-     * and replacement cannot be automated. An unavailable automatic refund or store credit fails
-     * with 409 ACTION_NOT_ALLOWED and reason refund_unavailable or store_credit_unavailable. Value
-     * enum: "refund", "store_credit", "no_monetary_action", null.
+     * Restriction changes on this page. Present for license keys when the include filter selects
+     * restriction changes. [] (Value): {@link ResourceTimelineLicenseKeyRestrictionChangeEntry}.
+     * One restriction taking effect or being lifted on a license key.
      */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | null | (string & {}) | null;
+    "license_key_restriction_changes"?: Array<ResourceTimelineLicenseKeyRestrictionChangeEntry>;
+    /** ID of the resource this timeline is for. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "resource_id": string;
     /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
+     * Type of the resource this timeline is for. Example: "order". Value enum: "api_key",
+     * "api_request_log", "balance", "balance_transaction", "bundle", "bundle_component",
+     * "category", "checkout_session", "checkout_session_customer_verification", "credit_note",
+     * "credit_note_allocation", "custom_domain", "customer", "customer_address",
+     * "customer_deletion_request", "customer_email_preferences", "customer_session",
+     * "customer_tax_exemption", "customer_verification", "delivery_choice_group",
+     * "delivery_location_set", "delivery_method", "delivery_profile", "delivery_quote",
+     * "delivery_rate", "delivery_rate_callback", "delivery_revocation", "delivery_selection",
+     * "delivery_zone", "demo_session", "device", "discount", "dispute", "email_change_request",
+     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
+     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
+     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
+     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
+     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
+     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
+     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
+     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
+     * "product_option_value", "product_variant", "promotion", "promotion_code",
+     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
+     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
+     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
+     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
+     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
+     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
+     * "subscription", "subscription_delivery_migration", "subscription_line_item",
+     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
+     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
+     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
+     * "webhook_event", "workload_identity".
      */
-    "decline_reason"?: "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other"
+    "resource_type": "api_key"
+        | "api_request_log"
+        | "balance"
+        | "balance_transaction"
+        | "bundle"
+        | "bundle_component"
+        | "category"
+        | "checkout_session"
+        | "checkout_session_customer_verification"
+        | "credit_note"
+        | "credit_note_allocation"
+        | "custom_domain"
+        | "customer"
+        | "customer_address"
+        | "customer_deletion_request"
+        | "customer_email_preferences"
+        | "customer_session"
+        | "customer_tax_exemption"
+        | "customer_verification"
+        | "delivery_choice_group"
+        | "delivery_location_set"
+        | "delivery_method"
+        | "delivery_profile"
+        | "delivery_quote"
+        | "delivery_rate"
+        | "delivery_rate_callback"
+        | "delivery_revocation"
+        | "delivery_selection"
+        | "delivery_zone"
+        | "demo_session"
+        | "device"
+        | "discount"
+        | "dispute"
+        | "email_change_request"
+        | "environment_grant"
+        | "file"
+        | "flint_wallet"
+        | "flint_wallet_card"
+        | "fraud_warning"
+        | "fulfillment"
+        | "fulfillment_event"
+        | "fulfillment_notification"
+        | "gift_card"
+        | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
+        | "gift_card_load"
+        | "gift_card_notification"
+        | "gift_card_redemption"
+        | "gift_card_transaction"
+        | "image"
+        | "import"
+        | "import_entry"
+        | "inventory_adjustment"
+        | "inventory_allocation_policy"
+        | "inventory_allocation_policy_revision"
+        | "inventory_count"
+        | "inventory_item"
+        | "inventory_level"
+        | "inventory_movement"
+        | "inventory_receipt"
+        | "inventory_reservation"
+        | "inventory_reservation_line"
+        | "inventory_transfer"
+        | "inventory_transfer_line"
+        | "invoice"
+        | "invoice_delivery_attempt"
+        | "invoice_late_fee"
+        | "invoice_line_item"
+        | "invoice_manual_payment"
+        | "invoice_payment_attempt"
+        | "invoice_payment_term"
+        | "license_key"
+        | "license_key_activation"
+        | "license_key_pool"
+        | "license_key_pool_key"
+        | "location"
+        | "merchant"
+        | "merchant_billing_balance"
+        | "merchant_billing_entry"
+        | "merchant_billing_invoice"
+        | "merchant_signup"
+        | "modifier"
+        | "modifier_group"
+        | "modifier_set"
+        | "notification_contact"
+        | "order"
+        | "order_charge"
+        | "order_edit"
+        | "order_line_item"
+        | "order_line_item_modifier"
+        | "order_payment_attempt"
+        | "package"
+        | "package_item"
+        | "partner_app"
+        | "partner_app_credential"
+        | "partner_app_install"
+        | "payment_attempt"
+        | "payment_intent"
+        | "payment_link"
+        | "payment_link_custom_field"
+        | "payment_link_line_item"
+        | "payment_method"
+        | "payment_method_domain"
+        | "payment_review"
+        | "payment_split"
+        | "payout"
+        | "payout_destination"
+        | "payout_settings"
+        | "platform_fee"
+        | "platform_fee_balance_transaction"
+        | "platform_fee_payout"
+        | "price_list"
+        | "price_list_price"
+        | "product"
+        | "product_option"
+        | "product_option_value"
+        | "product_variant"
+        | "promotion"
+        | "promotion_code"
+        | "purchase_refund_allocation"
+        | "reader"
+        | "refund"
+        | "refund_allocation"
+        | "refund_line_item_adjustment"
+        | "remembered_buyer"
+        | "report"
+        | "report_download"
+        | "return"
+        | "return_activity"
+        | "return_disposition"
+        | "return_inspection"
+        | "return_inspection_line_item"
+        | "return_line_item"
+        | "return_policy"
+        | "return_policy_revision"
+        | "return_reason"
+        | "return_receipt"
+        | "return_receipt_line_item"
+        | "return_resolution"
+        | "risk_list"
+        | "risk_list_item"
+        | "risk_rule"
+        | "sandbox"
+        | "settings"
+        | "shipment"
+        | "shop"
+        | "shop_listing"
+        | "subscription"
+        | "subscription_delivery_migration"
+        | "subscription_line_item"
+        | "subscription_offer"
+        | "subscription_payment_retry"
+        | "subscription_plan"
+        | "subscription_plan_line_item"
+        | "tax_calculation_callback"
+        | "tax_connection"
+        | "tax_registration"
+        | "test_clock"
+        | "ticket"
+        | "user"
+        | "webhook_delivery"
+        | "webhook_endpoint"
+        | "webhook_event"
+        | "workload_identity"
         | (string & {});
+    /** `true` when the timeline is for test mode data and `false` for live data. */
+    "test": boolean;
+};
+/** An API request recorded in this resource's timeline. */
+export type ResourceTimelineAPIRequestEntry = {
+    /** Stable identifier of this log entry. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
+    "api_request_log_id": string;
     /**
-     * Optional explanation accompanying decline_reason, up to 2048 characters (Unicode code
-     * points), counted before normalization. Requires decline_reason and is forbidden when all
-     * requested quantity is approved. minLength: 1. maxLength: 2048.
+     * The resource this request log is attributed to. Always present: the timeline resource for a
+     * direct request, or its directly owned resource for an included request. A reference to
+     * another resource by `resource_type` and `resource_id`.
      */
-    "decline_reason_message"?: string;
+    "attributed_resource": ResourceReference;
     /**
-     * Optional inspection requirement. Defaults to the buildable pinned policy proposal or false
-     * when no proposal can be built. The resulting requirement must be reachable with the merged
-     * merchandise quantity and release timing.
+     * Who made this request. An API key, workload token, or partner app token records that API
+     * key, workload identity, or partner app installation. A Dashboard write, CLI login, or
+     * onboarding session records the user. A buyer checkout request records the checkout session.
+     * A buyer account request records the customer session. A request made with invoice access
+     * records the invoice. Absent when Flint cannot attribute the request. A reference to another
+     * resource by `resource_type` and `resource_id`.
      */
-    "is_inspection_required"?: boolean;
+    "caller"?: ResourceReference;
     /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
+     * The caller's X-Request-Id, matched exactly and case-sensitively. Absent when the caller sent
+     * none. minLength: 1. maxLength: 128. pattern: ^[\x21-\x7E]+$. Example: "checkout-1842".
      */
-    "override_reason"?: "customer_service_exception"
-        | "policy_correction"
-        | "risk_review"
-        | "merchant_discretion"
-        | "other"
+    "client_request_id"?: string;
+    /**
+     * The trace ID from a valid W3C traceparent, for correlation with the caller's tracing. Flint
+     * starts its own trace. Absent when no valid traceparent was sent. pattern: ^[0-9a-f]{32}$.
+     * Example: "0123456789abcdef0123456789abcdef".
+     */
+    "client_trace_id"?: string;
+    /** Always `api_request` for this kind of entry. Value enum: "api_request". */
+    "entry_type": "api_request" | (string & {});
+    /** The response's top-level error `code`. Absent for successful requests. */
+    "error_code"?: string;
+    /** A short explanation of why the request failed. Absent for successful requests. */
+    "error_summary"?: string;
+    /**
+     * The error envelope's `type` for this response. Value enum: "authentication_error",
+     * "authorization_error", "validation_error", "not_found_error", "conflict_error",
+     * "rate_limit_error", "external_service_error", "timeout_error", "unavailable_error",
+     * "internal_error", "protocol_error".
+     */
+    "error_type"?: "authentication_error"
+        | "authorization_error"
+        | "validation_error"
+        | "not_found_error"
+        | "conflict_error"
+        | "rate_limit_error"
+        | "external_service_error"
+        | "timeout_error"
+        | "unavailable_error"
+        | "internal_error"
+        | "protocol_error"
         | (string & {});
+    /** HTTP method of the request. */
+    "http_method": string;
+    /** Time Flint spent handling the request, in milliseconds. Format: int64. */
+    "latency_milliseconds": number;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /** Request path as sent, with real IDs, such as /v1/orders/ord_123. */
+    "path": string;
+    /** The next action to resolve the failure. Absent when no action applies. */
+    "recommended_action"?: string;
     /**
-     * Optional explanation accompanying override_reason. Requires override_reason and is forbidden
-     * without a pinned policy. minLength: 1.
+     * Full URL of the Flint guide that explains this failure. Absent when no guide applies.
+     * Format: uri. Example: "https://example.com/receipt".
      */
-    "override_reason_message"?: string;
+    "reference_url"?: string;
     /**
-     * Optional receiving Location with a postal address. Defaults to the buildable pinned policy
-     * proposal or no location when no proposal can be built. Required when the resulting
-     * return_required_quantity is above zero and there is no starting location. A process receipt
-     * does not supply the decision's location. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
+     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "receiving_location_id"?: string;
+    "request_id": string;
+    /** ID of this timeline entry. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
+    "resource_timeline_entry_id": string;
     /**
-     * Optional gate for every resolution type. Defaults to the policy proposal's timing when set.
-     * After merging supplied fields, an unset timing becomes after_inspection when
-     * return_required_quantity is above zero and inspection is required, after_receipt when
-     * return_required_quantity is above zero without inspection, or after_approval when
-     * return_required_quantity is zero. Applies to every resolution type, including exchanges and
-     * replacements. manual is held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual".
+     * Whether sending this request again can succeed, and how. It depends only on code and
+     * details[0].reason; the errors reference lists the value for each. Value enum:
+     * "same_request", "after_refresh", "none".
      */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * How much of the approved quantity the buyer must physically send back; fractional quantities
-     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
-     * the Return still settles the money. Format: int64. minimum: 0.
-     */
-    "return_required_quantity"?: number;
-})
-    & (((unknown)
-    | ({
-    /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
-     */
-    "decline_reason": "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-})
-    | (Record<string, unknown>)))
-    & (((unknown)
-    | ({
-    /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason": "customer_service_exception"
-        | "policy_correction"
-        | "risk_review"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-})
-    | (Record<string, unknown>)));
+    "retry"?: "same_request" | "after_refresh" | "none" | (string & {});
+    /** The matched route as a method and path template, such as `POST /v1/orders`. */
+    "route_pattern": string;
+    /** HTTP status Flint returned. Format: int32. */
+    "status_code": number;
+};
 /**
- * Start from the pinned policy proposal recomputed for approved_quantity when the line has a
- * policy evaluation and the proposal can be built. Otherwise start with return_required_quantity
- * equal to approved_quantity, allowed_resolution_types containing refund, exchange, replacement,
- * no_monetary_action, and store_credit in that order regardless of whether the original payment is
- * refundable, no automatic_resolution_type, is_inspection_required false, and no
- * receiving_location_id. Each supplied field replaces its starting value; allowed_resolution_types
- * replaces the whole list. Omit automatic_resolution_type to keep its starting value, or send null
- * to resolve manually. Then fill an omitted release_timing with after_inspection when merchandise
- * is required and inspection is required, after_receipt when merchandise is required without
- * inspection, or after_approval when no merchandise is required. Validate the merged decision for
- * quantity bounds, allowed resolution types, and reachable timing and inspection requirements. A
- * pinned policy always requires override_reason when approved_quantity exceeds evaluated
- * eligible_quantity, even when no proposal can be built. With a pinned policy but no proposal,
- * other decision fields use these defaults and override_reason is otherwise optional. Example:
- * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}.
+ * One entry in a resource timeline. The `entry_type` selects which of the request, webhook, or
+ * image fields are present.
  */
-export type ReturnProcessDecisionInput = ({
+export type ResourceTimelineEntry = ((ResourceTimelineAPIRequestEntry)
+    | (ResourceTimelineWebhookEventEntry)
+    | (ResourceTimelineWebhookDeliveryAttemptEntry)
+    | (ResourceTimelineImageMutationEntry)
+    | (Record<string, unknown>));
+/** The recorded before and after values of one field. */
+export type ResourceTimelineFieldChange = {
     /**
-     * Optional replacement for the entire starting list. Defaults to the buildable pinned policy
-     * proposal; otherwise refund, exchange, replacement, no_monetary_action, and store_credit in
-     * that order, independent of the original payment's refundability. The resulting list must be
-     * valid and non-empty when approved_quantity is above zero. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
+     * Value after the change. Null when the field was unset. oneOf[1] (Value): null. oneOf[2]
+     * (Value): string. oneOf[3] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
      */
-    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit">;
+    "after": ((null) | (string) | (MoneyValue) | (unknown));
     /**
-     * Required whole-number quantity from zero through the line's requested_quantity; fractional
-     * quantities are not supported. When approved_quantity is below requested_quantity, send
-     * decline_reason; decline_reason_message is optional. Both decline fields are forbidden when
-     * all requested quantity is approved. Format: int64. minimum: 0.
+     * Value before the change. Null when the field was unset. oneOf[1] (Value): null. oneOf[2]
+     * (Value): string. oneOf[3] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
      */
-    "approved_quantity": number;
-    /**
-     * Optional refund, store_credit, or no_monetary_action that Flint creates and confirms
-     * automatically. Omit to keep the policy proposal's value, or the absent value from no-policy
-     * defaults. Send null to resolve the line manually; clearing a policy proposal's automatic
-     * value requires override_reason. Must be in the resulting allowed_resolution_types. Exchange
-     * and replacement cannot be automated. An unavailable automatic refund or store credit fails
-     * with 409 ACTION_NOT_ALLOWED and reason refund_unavailable or store_credit_unavailable. Value
-     * enum: "refund", "store_credit", "no_monetary_action", null.
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | null;
-    /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
-     */
-    "decline_reason"?: "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other";
-    /**
-     * Optional explanation accompanying decline_reason, up to 2048 characters (Unicode code
-     * points), counted before normalization. Requires decline_reason and is forbidden when all
-     * requested quantity is approved. minLength: 1. maxLength: 2048.
-     */
-    "decline_reason_message"?: string;
-    /**
-     * Optional inspection requirement. Defaults to the buildable pinned policy proposal or false
-     * when no proposal can be built. The resulting requirement must be reachable with the merged
-     * merchandise quantity and release timing.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason"?: "customer_service_exception" | "policy_correction" | "risk_review" | "merchant_discretion" | "other";
-    /**
-     * Optional explanation accompanying override_reason. Requires override_reason and is forbidden
-     * without a pinned policy. minLength: 1.
-     */
-    "override_reason_message"?: string;
-    /**
-     * Optional receiving Location with a postal address. Defaults to the buildable pinned policy
-     * proposal or no location when no proposal can be built. Required when the resulting
-     * return_required_quantity is above zero and there is no starting location. A process receipt
-     * does not supply the decision's location. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Optional gate for every resolution type. Defaults to the policy proposal's timing when set.
-     * After merging supplied fields, an unset timing becomes after_inspection when
-     * return_required_quantity is above zero and inspection is required, after_receipt when
-     * return_required_quantity is above zero without inspection, or after_approval when
-     * return_required_quantity is zero. Applies to every resolution type, including exchanges and
-     * replacements. manual is held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual";
-    /**
-     * How much of the approved quantity the buyer must physically send back; fractional quantities
-     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
-     * the Return still settles the money. Format: int64. minimum: 0.
-     */
-    "return_required_quantity"?: number;
-})
-    & (((({
-    "decline_reason_message"?: never;
-}))
-    | ({
-    /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
-     */
-    "decline_reason": "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other";
-})))
-    & (((({
-    "override_reason_message"?: never;
-}))
-    | ({
-    /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason": "customer_service_exception" | "policy_correction" | "risk_review" | "merchant_discretion" | "other";
-})));
-/**
- * What was done with a returned item, such as restocked as sellable or sent for repair, supplied
- * when processing an existing return.
- */
-export type ReturnProcessDispositionRequest = {
-    /**
-     * What happens to the received units. Value enum: "sellable", "quality_control", "damaged",
-     * "quarantined", "repair", "refurbish", "liquidate", "donate", "discard", "return_to_buyer",
-     * "lost".
-     */
-    "disposition_type": "sellable"
-        | "quality_control"
-        | "damaged"
-        | "quarantined"
-        | "repair"
-        | "refurbish"
-        | "liquidate"
-        | "donate"
-        | "discard"
-        | "return_to_buyer"
-        | "lost"
-        | (string & {});
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * ID of the Location whose stock the disposition changes. Required for `sellable`,
-     * `quality_control`, `damaged`, `quarantined`, and `lost`; rejected for the other types.
-     * minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "inventory_location_id"?: string;
-    /**
-     * Caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "before": ((null) | (string) | (MoneyValue) | (unknown));
+    /** Dot-separated field path on the resource described by this event. */
+    "field": string;
+};
+/** A change to this resource's image attachments recorded in its timeline. */
+export type ResourceTimelineImageMutationEntry = {
+    /** Always `image_mutation` for this kind of entry. Value enum: "image_mutation". */
+    "entry_type": "image_mutation" | (string & {});
+    /** Version of the resource's image attachments after this change. Format: int64. */
+    "image_version": number;
+    /** The change made to the resource's images. Value enum: "replaced". */
+    "mutation_kind": "replaced" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "occurred_at": string;
     /**
-     * Why the disposition was made. Value enum: "inspection_result", "return_policy",
-     * "warehouse_override", "safety_requirement", "other".
+     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
+     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "reason": "inspection_result"
-        | "return_policy"
-        | "warehouse_override"
-        | "safety_requirement"
-        | "other"
+    "request_id"?: string;
+    /** ID of this timeline entry. Example: "iomevt_01KEZF7C00D4JSSDP6AB68EFF2". */
+    "resource_timeline_entry_id": string;
+};
+/** One restriction taking effect or being lifted on a license key. */
+export type ResourceTimelineLicenseKeyRestrictionChangeEntry = {
+    /** How this restriction changed. Value enum: "added", "lifted". */
+    "action": "added" | "lifted" | (string & {});
+    /**
+     * The dispute that caused this restriction, when applicable. Example:
+     * "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     */
+    "dispute_id"?: string;
+    /**
+     * Always license_key_restriction_change for this kind of entry. Value enum:
+     * "license_key_restriction_change".
+     */
+    "entry_type": "license_key_restriction_change" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * The refund that caused this restriction, when applicable. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+    /** Stable ID of this restriction change. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
+    "resource_timeline_entry_id": string;
+    /**
+     * The exchange or replacement resolution that restricted the key. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * The subscription that caused this restriction, when applicable. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id"?: string;
+    /**
+     * What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription",
+     * "payment_reversal", "return".
+     */
+    "type": "merchant" | "refund" | "dispute" | "subscription" | "payment_reversal" | "return" | (string & {});
+};
+/**
+ * A recorded confirmation of the seller's authorization to sell an uploaded batch of license keys.
+ */
+export type ResourceTimelinePoolAttestationEntry = {
+    /**
+     * ID of the credential or user that confirmed authorization. Example:
+     * "usr_01KEZF7C00YC8757ZYP9727JM0".
+     */
+    "actor_id": string;
+    /** Type of credential or user that confirmed authorization. Example: "user". */
+    "actor_type": string;
+    /**
+     * Always license_key_pool_attestation for this kind of entry. Value enum:
+     * "license_key_pool_attestation".
+     */
+    "entry_type": "license_key_pool_attestation" | (string & {});
+    /**
+     * Number of submitted keys in the batch, including keys already present. As with all key
+     * counts, fractional quantities are not supported. Format: int32.
+     */
+    "key_quantity": number;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * ID of the upload request. Records created before server-minted request IDs keep their
+     * original ID. maxLength: 128. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+    /** ID of the seller authorization entry. Example: "lkpa_01KEZF7C00GD0ZHTK6ZA4BHC0M". */
+    "resource_timeline_entry_id": string;
+    /** Version of the authorization statement the caller confirmed. */
+    "statement_version": string;
+};
+/** A response containing `ResourceTimeline` data. */
+export type ResourceTimelineResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The activity timeline
+     * for one resource, such as API requests, webhook events and deliveries, and image changes.
+     * Request entries include the resource itself and one level of directly owned resources,
+     * resolved when the timeline is read: orders include their payment intents, public refunds,
+     * fulfillments, returns, invoices, and disputes; payment intents include their public refunds
+     * and disputes. Included requests require the caller's read access to each owned resource
+     * type. Types the caller cannot read are excluded before pagination. Ownership follows the
+     * child resource's order_id or payment_intent_id. Other resource types include only directly
+     * attributed requests. Internal payment-refund children are excluded. attributed_resource
+     * always names the resource the request log is attributed to. Webhook and image entries remain
+     * scoped to the timeline resource. Page sizes and ordering are unchanged.
+     */
+    "data": ResourceTimeline;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A webhook delivery attempt recorded in this resource's timeline. */
+export type ResourceTimelineWebhookDeliveryAttemptEntry = {
+    /**
+     * ID of the API request log associated with this attempt. Omitted when no request log is
+     * associated. Example: "rlog_01KEZF7C008XJCH6BHA224X46F".
+     */
+    "api_request_log_id"?: string;
+    /** Which attempt this is for the delivery, starting at 1. Format: int32. */
+    "attempt_number": number;
+    /**
+     * The activation this entry refers to. Present for license key activation entries. A reference
+     * to another resource by `resource_type` and `resource_id`.
+     */
+    "attributed_resource"?: ResourceReference;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "completed_at"?: string;
+    /**
+     * What caused this attempt. Value enum: "automatic_delivery", "automatic_retry",
+     * "manual_resend", "manual_delivery".
+     */
+    "delivery_trigger": "automatic_delivery" | "automatic_retry" | "manual_resend" | "manual_delivery" | (string & {});
+    /** How long the attempt took, in milliseconds. Format: int64. */
+    "duration_milliseconds"?: number;
+    /**
+     * Always `webhook_delivery_attempt` for this kind of entry. Value enum:
+     * "webhook_delivery_attempt".
+     */
+    "entry_type": "webhook_delivery_attempt" | (string & {});
+    /**
+     * The kind of failure for this attempt. Present only when this attempt's `status` is `failed`.
+     * Value enum: "webhook_timeout", "webhook_dns", "webhook_tls", "webhook_connection",
+     * "webhook_blocked_target", "webhook_request", "webhook_redirect", "webhook_http_4xx",
+     * "webhook_http_5xx", "webhook_payload_render", "webhook_delivery".
+     */
+    "error_category"?: "webhook_timeout"
+        | "webhook_dns"
+        | "webhook_tls"
+        | "webhook_connection"
+        | "webhook_blocked_target"
+        | "webhook_request"
+        | "webhook_redirect"
+        | "webhook_http_4xx"
+        | "webhook_http_5xx"
+        | "webhook_payload_render"
+        | "webhook_delivery"
         | (string & {});
-    /** Optional detail about `reason`, kept with the record. minLength: 1. */
+    /**
+     * A concise explanation of the failure for this attempt. Present only when this attempt's
+     * `status` is `failed`.
+     */
+    "error_summary"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /** The note supplied when this action was requested. */
     "reason_message"?: string;
+    /**
+     * The next step to resolve this attempt's failure. Present only when this attempt's `status`
+     * is `failed`.
+     */
+    "recommended_action"?: string;
+    /**
+     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
+     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id"?: string;
+    /** ID of this timeline entry. Example: "watt_01KEZF7C00RG6XMCAFJB8HH55R". */
+    "resource_timeline_entry_id": string;
+    /**
+     * Whether sending this delivery again without changing your endpoint is likely to succeed.
+     * Present only when this attempt's `status` is `failed`. While the delivery is pending, Flint
+     * retries automatically either way.
+     */
+    "retryable"?: boolean;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "started_at"?: string;
+    /**
+     * Outcome of this individual delivery attempt. Value enum: "pending", "delivered", "failed".
+     */
+    "status": "pending" | "delivered" | "failed" | (string & {});
+    /** HTTP status code the endpoint returned. Format: int32. */
+    "status_code"?: number;
+    /** ID of the delivery attempt. Example: "watt_01KEZF7C00RG6XMCAFJB8HH55R". */
+    "webhook_delivery_attempt_id": string;
+    /** ID of the delivery the attempt belongs to. Example: "wdel_01KEZF7C001DWSNDCDZHCTBN0A". */
+    "webhook_delivery_id": string;
+    /** ID of the endpoint the delivery goes to. Example: "whep_01KEZF7C006FXYTAJRZCGCBJTN". */
+    "webhook_endpoint_id": string;
+    /** ID of the event being delivered. Example: "whev_01KEZF7C00362MS3HV970TRZGS". */
+    "webhook_event_id": string;
 };

@@ -4,7 +4,7 @@
 
 ### authContext.get
 
-Returns non-secret metadata for the credential that sent the request, as one object per credential type selected by auth_type. API keys, CLI logins, workload identities, partner apps, and onboarding sessions are accepted. No scope is required.
+Returns non-secret metadata for the credential that sent the request, as one object per credential type selected by auth_type. API keys, CLI logins, workload identities, partner apps, and onboarding sessions are accepted. An assistant connection token returns its context when Flint dispatches the request through MCP. No scope is required.
 
 `GET /v1/auth-context`
 

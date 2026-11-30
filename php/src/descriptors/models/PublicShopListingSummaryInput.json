@@ -1,1 +1,1 @@
-{"shared":"PublicShopListingSummary","dependencies":["Image","MoneyValue","ProductPriceRange","PublicShopListingSummary","SharedCodec138"]}
+{"shared":"PublicShopListingSummary","dependencies":["CatalogSalePrice","Image","InventoryAvailability","MoneyValue","ProductPriceRange","PublicShopListingSummary","SharedCodec140","SharedCodec1497","SharedCodec1498"]}

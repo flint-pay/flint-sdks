@@ -2,14 +2,21 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read bool $allow_refunded_units
  * @property-read string $buyer_notification_behavior
  * @property-read int $expected_version
  * @property-read string|\DateTimeInterface $occurred_at
  * @property-read string $reason_message
  * Presence-aware input; omitted fields throw when accessed. */
 final class PackagesMarkDeliveredParams extends Model {
-    /** @param array{'buyer_notification_behavior'?: string, 'expected_version'?: int, 'occurred_at'?: string|\DateTimeInterface, 'reason_message'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'allow_refunded_units'?: bool, 'buyer_notification_behavior'?: string, 'expected_version'?: int, 'occurred_at'?: string|\DateTimeInterface, 'reason_message'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PackagesMarkDeliveredParams')); }
+    /** Set to true to hand over units the buyer no longer paid for. Defaults to false.
+     * @return bool
+     * @throws SdkError When allow_refunded_units is omitted; use hasAllowRefundedUnits() or valueOrDefault().
+     */
+    public function getAllowRefundedUnits(): bool { return $this->get('allow_refunded_units'); }
+    public function hasAllowRefundedUnits(): bool { return $this->has('allow_refunded_units'); }
     /** Whether to send or suppress the buyer notification for this action. Value enum: "send", "suppress".
      * @return string
      * @throws SdkError When buyer_notification_behavior is omitted; use hasBuyerNotificationBehavior() or valueOrDefault().

@@ -9,9 +9,9 @@ Request input.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `custom_field_type` | Optional | string or null | What kind of answer the field collects. Values: `"text"`, `"dropdown"`, `"checkbox"`, `"textarea"`. `custom_field_type`: [declared alternatives](../models/PaymentLinkCustomFieldPreviousAttributesInput.md#paymentlinkcustomfieldpreviousattributesinputcustom_field_type). |
-| `key` | Optional | string or null | Unique custom field key, without leading or trailing whitespace. Each answer records it as `custom_field_answers[].key`. `key`: [declared alternatives](../models/PaymentLinkCustomFieldPreviousAttributesInput.md#paymentlinkcustomfieldpreviousattributesinputkey). |
+| `key` | Optional | string or null | Unique custom field key, without leading or trailing whitespace. Each answer records it as `custom_field_answers[].key`. `key`: [declared alternatives](../models/CustomFieldPreviousAttributesInput.md#customfieldpreviousattributesinputkey). |
 | `label` | Optional | string or null | Question shown to the buyer. `label`: [declared alternatives](../models/PaymentLinkCustomFieldPreviousAttributesInput.md#paymentlinkcustomfieldpreviousattributesinputlabel). |
-| `max_length` | Optional | integer or null | Maximum answer length for text and textarea fields, counted in Unicode code points. Defaults to 255 for text and 1000 for textarea when omitted. `max_length`: [declared alternatives](../models/PaymentLinkCustomFieldPreviousAttributesInput.md#paymentlinkcustomfieldpreviousattributesinputmax_length). |
+| `max_length` | Optional | integer or null | Maximum answer length for text and textarea fields, counted in Unicode code points. Defaults to 255 for text and 1000 for textarea when omitted. `max_length`: [declared alternatives](../models/CustomFieldPreviousAttributesInput.md#customfieldpreviousattributesinputmax_length). |
 | `options` | Optional | Array of string or null | Dropdown choices. Dropdown fields require at least one option. Options must not have leading or trailing whitespace. `options`: [declared alternatives](../models/PaymentLinkCustomFieldPreviousAttributesInput.md#paymentlinkcustomfieldpreviousattributesinputoptions). |
 | `payment_link_custom_field_id` | Optional | string or null | Unique identifier for this payment link custom field, prefixed `plcf_`. `payment_link_custom_field_id`: [declared alternatives](../models/PaymentLinkCustomFieldPreviousAttributesInput.md#paymentlinkcustomfieldpreviousattributesinputpayment_link_custom_field_id). |
 | `placeholder` | Optional | string or null | Hint text shown inside the empty field. `placeholder`: [declared alternatives](../models/PaymentLinkCustomFieldPreviousAttributesInput.md#paymentlinkcustomfieldpreviousattributesinputplaceholder). |
@@ -34,17 +34,7 @@ anyOf variant 2.
 
 ### PaymentLinkCustomFieldPreviousAttributesInput.key
 
-### PaymentLinkCustomFieldPreviousAttributesInput.key variant 1
-
-anyOf variant 1: Unique custom field key, without leading or trailing whitespace. Each answer records it as `custom_field_answers[].key`..
-
-- Value shape: string. Unique custom field key, without leading or trailing whitespace. Each answer records it as `custom_field_answers[].key`. Unique custom field key, without leading or trailing whitespace. Each answer records it as `custom_field_answers[].key`. minLength: `1`. maxLength: `243`. 
-
-### PaymentLinkCustomFieldPreviousAttributesInput.key variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Unique custom field key, without leading or trailing whitespace. Each answer records it as `custom_field_answers[].key`. 
+Declared alternatives: [CustomFieldPreviousAttributesInput.key](../models/CustomFieldPreviousAttributesInput.md#customfieldpreviousattributesinputkey).
 
 ### PaymentLinkCustomFieldPreviousAttributesInput.label
 
@@ -62,17 +52,7 @@ anyOf variant 2.
 
 ### PaymentLinkCustomFieldPreviousAttributesInput.max_length
 
-### PaymentLinkCustomFieldPreviousAttributesInput.max_length variant 1
-
-anyOf variant 1: Maximum answer length for text and textarea fields, counted in Unicode code points. Defaults to 255 for text and 1000 for textarea when omitted..
-
-- Value shape: integer. Maximum answer length for text and textarea fields, counted in Unicode code points. Defaults to 255 for text and 1000 for textarea when omitted. Maximum answer length for text and textarea fields, counted in Unicode code points. Defaults to 255 for text and 1000 for textarea when omitted. Format: `int32`. minimum: `1`. maximum: `4096`. 
-
-### PaymentLinkCustomFieldPreviousAttributesInput.max_length variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Maximum answer length for text and textarea fields, counted in Unicode code points. Defaults to 255 for text and 1000 for textarea when omitted. 
+Declared alternatives: [CustomFieldPreviousAttributesInput.max_length](../models/CustomFieldPreviousAttributesInput.md#customfieldpreviousattributesinputmax_length).
 
 ### PaymentLinkCustomFieldPreviousAttributesInput.options
 

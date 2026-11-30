@@ -76,6 +76,10 @@ Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes
 
 Declared alternatives: [DisputeInquiryClosedMerchantEventDataPreviousAttributes.order_id](../models/DisputeInquiryClosedMerchantEventDataPreviousAttributes.md#disputeinquiryclosedmerchanteventdatapreviousattributesorder_id).
 
+### DisputePreviousAttributes.origin
+
+Declared alternatives: [DisputeInquiryClosedMerchantEventDataPreviousAttributes.origin](../models/DisputeInquiryClosedMerchantEventDataPreviousAttributes.md#disputeinquiryclosedmerchanteventdatapreviousattributesorigin).
+
 ### DisputePreviousAttributes.payment_intent
 
 Declared alternatives: [DisputeInquiryClosedMerchantEventDataPreviousAttributes.payment_intent](../models/DisputeInquiryClosedMerchantEventDataPreviousAttributes.md#disputeinquiryclosedmerchanteventdatapreviousattributespayment_intent).

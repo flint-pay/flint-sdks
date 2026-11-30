@@ -60,7 +60,7 @@ final class BuyerGiftCard extends Model {
      */
     public function getLastRedeemedAt(): string|null { return $this->get('last_redeemed_at'); }
     public function hasLastRedeemedAt(): bool { return $this->has('last_redeemed_at'); }
-    /** Last four characters of the card's current code. minLength: 4. maxLength: 4.
+    /** Last four characters of the card's current code. Letters are uppercase. minLength: 4. maxLength: 4.
      * @return string
      */
     public function getLast4(): string { return $this->get('last4'); }

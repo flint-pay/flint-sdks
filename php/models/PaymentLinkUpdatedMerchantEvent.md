@@ -95,6 +95,10 @@ Declared alternatives: [PaymentLinkUpdatedMerchantEventDataPreviousAttributes.in
 
 Declared alternatives: [PaymentLinkUpdatedMerchantEventDataPreviousAttributes.inventory_routing_source](../models/PaymentLinkUpdatedMerchantEventDataPreviousAttributes.md#paymentlinkupdatedmerchanteventdatapreviousattributesinventory_routing_source).
 
+### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.is_sold_out
+
+Declared alternatives: [PaymentLinkUpdatedMerchantEventDataPreviousAttributes.is_sold_out](../models/PaymentLinkUpdatedMerchantEventDataPreviousAttributes.md#paymentlinkupdatedmerchanteventdatapreviousattributesis_sold_out).
+
 ### PaymentLinkUpdatedMerchantEvent.data fields 1.previous_attributes.line_items
 
 Declared alternatives: [PaymentLinkUpdatedMerchantEventDataPreviousAttributes.line_items](../models/PaymentLinkUpdatedMerchantEventDataPreviousAttributes.md#paymentlinkupdatedmerchanteventdatapreviousattributesline_items).

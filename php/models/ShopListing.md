@@ -11,6 +11,7 @@ Response model.
 | `bundle_id` | Optional | string | The listed bundle. Omitted when the listing uses a product. |
 | `is_catalog_item_unavailable` | Required | boolean | Whether the catalog item is unavailable in the shop currency. |
 | `product_id` | Optional | string | The listed product. Omitted when the listing uses a bundle. |
+| `resolved_image_url` | Optional | string | First image of the listed product or bundle. Omitted when there is no image. Format: `uri`. |
 | `resolved_name` | Optional | string | Current name from the catalog. |
 | `resolved_price_range` | Optional | [ProductPriceRange](../models/ProductPriceRange.md#productpricerange) | Current prices in the shop currency. Omitted when unavailable. The lowest and highest unit prices across a product's variants. |
 | `shop_id` | Required | string | Owning shop ID. pattern: `^shop_[0-9A-HJKMNP-TV-Z]{26}$`. |

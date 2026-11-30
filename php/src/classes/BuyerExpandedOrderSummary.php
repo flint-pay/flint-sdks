@@ -48,7 +48,7 @@ final class BuyerExpandedOrderSummary extends Model {
      */
     public function getDeferredPromotions(): array { return $this->get('deferred_promotions'); }
     public function hasDeferredPromotions(): bool { return $this->has('deferred_promotions'); }
-    /** Aggregate progress across the order's fulfillment quantities. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+    /** Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
      * @return ?string
      */
     public function getFulfillmentStatus(): ?string { return $this->get('fulfillment_status'); }

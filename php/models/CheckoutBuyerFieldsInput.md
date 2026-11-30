@@ -2,7 +2,7 @@
 
 ## CheckoutBuyerFieldsInput
 
-What checkout asks the buyer for. Each field you leave out uses your checkout settings.
+What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here.
 
 Request input.
 

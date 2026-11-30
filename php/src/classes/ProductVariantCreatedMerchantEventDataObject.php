@@ -110,7 +110,7 @@ final class ProductVariantCreatedMerchantEventDataObject extends Model {
      */
     public function getIsInheritingProductImages(): bool { return $this->get('is_inheriting_product_images'); }
     public function hasIsInheritingProductImages(): bool { return $this->has('is_inheriting_product_images'); }
-    /** License key terms. Null when the variant has no license key setting. Replaced as a whole: send every field you want to keep. Only product_type digital supports this setting. It adds no delivery requirement and is independent of the delivery profile. Send null to remove every value you set in this section. Omission preserves it on update. anyOf[1] (Value): {@see LicenseKeyConfiguration}. License key terms. Null limits mean unlimited activations or no expiry. A null generated key prefix means no prefix. anyOf[2] (Value): null.
+    /** License key terms. Null when the variant has no license key setting. Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and service products. Payment triggers issuance for one-time orders, independent of delivery. Subscription plans accept generated keys. A pool variant can also track an inventory item. Both sources must have stock for checkout. Send null to clear the setting. Omission preserves it on update. anyOf[1] (Value): {@see LicenseKeyConfiguration}. License key terms. Null limits mean unlimited activations or no expiry. A null generated key prefix means no prefix. anyOf[2] (Value): null.
      * @return mixed
      */
     public function getLicenseKeyConfiguration(): mixed { return $this->get('license_key_configuration'); }

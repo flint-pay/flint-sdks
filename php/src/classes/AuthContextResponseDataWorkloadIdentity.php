@@ -6,6 +6,8 @@ namespace Flint;
  * @property-read ?string $api_key_id
  * @property-read string $auth_type
  * @property-read ?bool $can_manage_api_keys
+ * @property-read ?string $client_id
+ * @property-read ?string $client_name
  * @property-read ?string $context_id
  * @property-read string $expires_at
  * @property-read ?string $fresh_verification_expires_at
@@ -23,7 +25,7 @@ namespace Flint;
  * @property-read string $workload_identity_id
  * Presence-aware response; omitted optional fields return null. */
 final class AuthContextResponseDataWorkloadIdentity extends Model {
-    /** @param array{'access': string, 'api_key_id'?: string, 'auth_type': string, 'can_manage_api_keys'?: bool, 'context_id'?: string, 'expires_at': string, 'fresh_verification_expires_at'?: string, 'merchant_id': string, 'mode': string, 'name': string, 'oauth_grant_id'?: string, 'oauth_session_id'?: string, 'organization_id'?: string, 'partner_app_id'?: string, 'partner_app_install_id'?: string|null, 'sandbox_id'?: string, 'scopes': list<string>, 'user_id'?: string, 'workload_identity_id': string, ...}|object $values */
+    /** @param array{'access': string, 'api_key_id'?: string, 'auth_type': string, 'can_manage_api_keys'?: bool, 'client_id'?: string, 'client_name'?: string, 'context_id'?: string, 'expires_at': string, 'fresh_verification_expires_at'?: string, 'merchant_id': string, 'mode': string, 'name': string, 'oauth_grant_id'?: string, 'oauth_session_id'?: string, 'organization_id'?: string, 'partner_app_id'?: string, 'partner_app_install_id'?: string|null, 'sandbox_id'?: string, 'scopes': list<string>, 'user_id'?: string, 'workload_identity_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('AuthContextResponseDataWorkloadIdentity')); }
     /** Access level; scoped tokens always have restricted access. Value enum: "restricted".
      * @return string
@@ -45,6 +47,16 @@ final class AuthContextResponseDataWorkloadIdentity extends Model {
      */
     public function getCanManageApiKeys(): ?bool { return $this->get('can_manage_api_keys'); }
     public function hasCanManageApiKeys(): bool { return $this->has('can_manage_api_keys'); }
+    /** Registered OAuth client ID for the assistant.
+     * @return ?string
+     */
+    public function getClientId(): ?string { return $this->get('client_id'); }
+    public function hasClientId(): bool { return $this->has('client_id'); }
+    /** Flint’s display name for the assistant.
+     * @return ?string
+     */
+    public function getClientName(): ?string { return $this->get('client_name'); }
+    public function hasClientName(): bool { return $this->has('client_name'); }
     /** ID of the selected CLI context.
      * @return ?string
      */
@@ -75,12 +87,12 @@ final class AuthContextResponseDataWorkloadIdentity extends Model {
      */
     public function getName(): string { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
-    /** ID of the CLI login grant.
+    /** ID of the authorization grant backing the CLI login or assistant connection.
      * @return ?string
      */
     public function getOauthGrantId(): ?string { return $this->get('oauth_grant_id'); }
     public function hasOauthGrantId(): bool { return $this->has('oauth_grant_id'); }
-    /** ID of the CLI session.
+    /** Stable ID of the CLI session or assistant connection. It matches oauth_session_id in the token response.
      * @return ?string
      */
     public function getOauthSessionId(): ?string { return $this->get('oauth_session_id'); }

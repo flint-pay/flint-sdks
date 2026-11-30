@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# AcceptFulfillmentRequestInput to BuyerCustomerDeletionRequestResponseInput
+# AcceptFulfillmentRequestInput to BuyerCustomerDeletionRequestListResponseInput
 
 - [AcceptFulfillmentRequestInput](AcceptFulfillmentRequestInput.md)
 - [AcceptPartnerAppPlatformTermsRequestInput](AcceptPartnerAppPlatformTermsRequestInput.md)
@@ -44,6 +44,7 @@
 - [ApplySubscriptionPromotionRequestInput](ApplySubscriptionPromotionRequestInput.md)
 - [AssessInvoiceLateFeeRequestInput](AssessInvoiceLateFeeRequestInput.md)
 - [AssignToUnconfiguredDeliveryProfileRequestInput](AssignToUnconfiguredDeliveryProfileRequestInput.md)
+- [AssistantConnectionAuthContextInput](AssistantConnectionAuthContextInput.md)
 - [AuthContextInput](AuthContextInput.md)
 - [AuthContextResponseInput](AuthContextResponseInput.md)
 - [BackorderPolicyInput](BackorderPolicyInput.md)
@@ -101,5 +102,4 @@
 - [BuyerCustomerInput](BuyerCustomerInput.md)
 - [BuyerCustomerDeletionRequestInput](BuyerCustomerDeletionRequestInput.md)
 - [BuyerCustomerDeletionRequestListResponseInput](BuyerCustomerDeletionRequestListResponseInput.md)
-- [BuyerCustomerDeletionRequestResponseInput](BuyerCustomerDeletionRequestResponseInput.md)
 

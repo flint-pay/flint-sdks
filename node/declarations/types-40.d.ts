@@ -1,928 +1,1363 @@
-import type { InputValue } from '../runtime.js';
-import type { RemoveLicenseKeyPoolKeysRequestInput, ResendLicenseKeyRequestInput } from './types-62.js';
-import type { UpdateLicenseKeyPoolRequestInput, UpdateLicenseKeyRequestInput, UpdateLocationRequestInput } from './types-77.js';
-import type { LicenseKey, LicenseKeyActivation } from './types-39.js';
-import type { ResponseMeta, ReturnActivity, ReturnDisposition, ReturnInspection } from './types-63.js';
+import type { AddressPreviousAttributes, ApiKeyCreatedEvent, ApiKeyRevokedEvent, ApiKeyUpdatedEvent } from './types-0.js';
 import type {
-    ExpandedCustomerSummary,
     ExpandedCustomerSummaryPreviousAttributes,
-    ExpandedOrderSummary,
     ExpandedOrderSummaryPreviousAttributes,
-    DisputesAcceptParams
+    DisputesAcceptParams,
+    DisputeUpdatedEvent,
+    DisputeWonEvent,
+    EnvironmentGrantCreatedEvent,
+    EnvironmentGrantRevokedEvent,
+    EnvironmentGrantUpdatedEvent,
+    ExpandedCustomerSummary,
+    ExpandedOrderSummary
+} from './types-27.js';
+import type {
+    InvoiceCollectionPreviousAttributes,
+    Invoice,
+    InventoryTransferReturnedEvent,
+    InventoryTransferUpdatedEvent,
+    InvoiceCollectionBlockResolvedEvent,
+    InvoiceCollectionBlockedEvent,
+    InvoiceCreatedEvent,
+    InvoiceCreditedEvent,
+    InvoiceDeliveryAttemptFailedEvent,
+    InvoiceDeliveryAttemptSentEvent,
+    InvoiceDeliveryAttemptSuppressedEvent,
+    InvoiceIssueFailedEvent
+} from './types-36.js';
+import type {
+    InvoiceLateFeePreviousAttributes,
+    InvoiceIssuedEvent,
+    InvoiceLateFeeAssessedEvent,
+    InvoiceLateFeeDueEvent,
+    InvoiceLateFeeWaivedEvent,
+    InvoiceManualPaymentCreatedEvent,
+    InvoiceManualPaymentReversedEvent,
+    InvoiceMarkedUncollectibleEvent,
+    InvoiceOverdueEvent,
+    InvoicePaidEvent,
+    InvoicePartiallyPaidEvent,
+    InvoicePartiallyRefundedEvent,
+    InvoicePaymentAttemptCanceledEvent,
+    InvoicePaymentAttemptExpiredEvent,
+    InvoicePaymentAttemptFailedEvent
+} from './types-37.js';
+import type {
+    InvoicePaymentDuePreviousAttributes,
+    InvoicePaymentTermsSnapshotPreviousAttributes,
+    InvoicePaymentAttemptProcessingEvent,
+    InvoicePaymentAttemptSucceededEvent,
+    InvoiceRefundedEvent
+} from './types-38.js';
+import type {
+    InvoiceScheduleEntryPreviousAttributes,
+    InvoiceSettlementAmountsPreviousAttributes,
+    InvoiceSnapshotPreviousAttributes,
+    InvoiceReminderDueEvent,
+    InvoiceReopenedEvent,
+    InvoiceSentEvent,
+    InvoiceUpdatedEvent,
+    InvoiceVoidedEvent
+} from './types-39.js';
+import type {
+    MetadataMap,
+    MerchantWebhookEnvelope,
+    MerchantUpdatedEvent,
+    ModifierGroupArchivedEvent,
+    ModifierGroupCreatedEvent,
+    ModifierGroupUpdatedEvent,
+    ModifierSetArchivedEvent,
+    ModifierSetCreatedEvent,
+    ModifierSetUpdatedEvent
+} from './types-45.js';
+import type {
+    PartnerWebhookEnvelope,
+    PartnerAppPlatformLimitedEvent,
+    PartnerAppPlatformRejectedEvent,
+    PartnerAppUpdatedEvent
+} from './types-52.js';
+import type {
+    PlatformFeeRulePreviousAttributes,
+    PlatformFeeCreatedEvent,
+    PlatformFeePayoutCreatedEvent,
+    PlatformFeePayoutFailedEvent,
+    PlatformFeePayoutSucceededEvent,
+    PlatformFeeSucceededEvent,
+    PlatformFeeUpdatedEvent,
+    PriceListArchivedEvent,
+    PriceListCreatedEvent,
+    PriceListUpdatedEvent,
+    PoolLicenseKeyConfiguration,
+    PoolLicenseKeyConfigurationPreviousAttributes,
+    PoolLicenseKeyConfigurationRequest,
+    PoolLicenseKeyConfigurationRequestInput
+} from './types-58.js';
+import type {
+    PricingAmountsPreviousAttributes,
+    ProductArchivedEvent,
+    ProductCreatedEvent,
+    ProductUpdatedEvent,
+    ProductVariantArchivedEvent,
+    ProductVariantCreatedEvent,
+    ProductVariantUpdatedEvent
+} from './types-59.js';
+import type { WebhookInvoice } from './types-82.js';
+import type { InputValue } from '../runtime.js';
+import type { CollectInvoiceRequestInput } from './types-8.js';
+import type {
+    AssessInvoiceLateFeeRequestInput,
+    BalanceTransactionCreatedEvent,
+    BalanceTransactionUpdatedEvent,
+    BalanceUpdatedEvent,
+    BundleArchivedEvent,
+    BundleCreatedEvent,
+    BundleUpdatedEvent
+} from './types-1.js';
+import type {
+    CreateInvoiceManualPaymentRequestInput,
+    CreateInvoiceRequestInput,
+    CreateLicenseKeyActivationRequestInput
+} from './types-11.js';
+import type { CustomersListAddressesParams, CustomerUpdatedEvent } from './types-18.js';
+import type {
+    CreditNotesListAllocationsParams,
+    CreditNoteIssueAllocationRequest,
+    CreditNoteRefundRequest,
+    CreditNoteIssueAllocationRequestInput,
+    CreditNoteRefundRequestInput,
+    CreditNoteCreatedEvent,
+    CreditNoteIssuedEvent,
+    CreditNoteUpdatedEvent,
+    CreditNoteVoidedEvent,
+    CustomDomainArchivedEvent,
+    CustomDomainUpdatedEvent
+} from './types-16.js';
+import type {
+    ResourceVersionRequestInput,
+    ResponseMeta,
+    ReturnCanceledEvent,
+    ReturnCompletedEvent,
+    ReturnCreatedEvent,
+    ReturnDecisionRecordedEvent,
+    ReturnDispositionCreatedEvent,
+    ReturnDispositionUpdatedEvent
+} from './types-65.js';
+import type {
+    ReverseInvoiceManualPaymentRequestInput,
+    ReturnResolutionCreatedEvent,
+    ReturnResolutionUpdatedEvent,
+    ReturnUpdatedEvent
+} from './types-68.js';
+import type { UpdateInvoiceRequestInput } from './types-79.js';
+import type { WaiveInvoiceLateFeeRequestInput } from './types-81.js';
+import type {
+    CreditNote,
+    CreditNoteAllocation,
+    CreditNoteAllocationCreatedEvent,
+    CreditNoteAllocationReversedEvent,
+    CreditNoteBalanceUpdatedEvent
+} from './types-15.js';
+import type { Refund, ReaderArchivedEvent, ReaderCreatedEvent, ReaderUpdatedEvent, RefundCreatedEvent } from './types-62.js';
+import type { CategoryCreatedEvent, CategoryDeletedEvent } from './types-5.js';
+import type { CategoryUpdatedEvent } from './types-6.js';
+import type {
+    CheckoutSessionClosedEvent,
+    CheckoutSessionCreatedEvent,
+    CheckoutSessionExpiredEvent,
+    CheckoutSessionInvalidatedEvent,
+    CheckoutSessionPaidEvent,
+    CheckoutSessionPartiallyPaidEvent,
+    CheckoutSessionUpdatedEvent
+} from './types-7.js';
+import type {
+    CustomerCreatedEvent,
+    CustomerDeletedEvent,
+    CustomerDeletionRequestCompletedEvent,
+    CustomerDeletionRequestCreatedEvent,
+    CustomerDeletionRequestFailedEvent,
+    CustomerDeletionRequestProcessingEvent,
+    CustomerDeletionRequestRejectedEvent,
+    CustomerEmailPreferencesUpdatedEvent
+} from './types-17.js';
+import type {
+    DeliveryLocationSetArchivedEvent,
+    DeliveryLocationSetCreatedEvent,
+    DeliveryLocationSetUpdatedEvent,
+    DeliveryMethodActivatedEvent,
+    DeliveryMethodArchivedEvent,
+    DeliveryMethodCreatedEvent,
+    DeliveryMethodDeactivatedEvent
+} from './types-20.js';
+import type { DeliveryMethodUpdatedEvent } from './types-21.js';
+import type { DeliveryProfileArchivedEvent, DeliveryProfileCreatedEvent } from './types-22.js';
+import type {
+    DeliveryProfileUpdatedEvent,
+    DeliveryRateCallbackActivatedEvent,
+    DeliveryRateCallbackArchivedEvent,
+    DeliveryRateCallbackCreatedEvent,
+    DeliveryRateCallbackDeactivatedEvent
+} from './types-23.js';
+import type { DeliveryRateCallbackUpdatedEvent, DeliveryRevocationCreatedEvent } from './types-24.js';
+import type { DeliverySelectionCommittedEvent, DeliveryZoneArchivedEvent, DeliveryZoneCreatedEvent } from './types-25.js';
+import type {
+    DeliveryZoneUpdatedEvent,
+    DisputeCreatedEvent,
+    DisputeInquiryClosedEvent,
+    DisputeLostEvent,
+    DisputeNeedsResponseEvent,
+    DisputePreventedEvent
 } from './types-26.js';
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-43.js';
-import type { PartnerWebhookEnvelope } from './types-50.js';
-import type { DisableLicenseKeyRequestInput } from './types-25.js';
-import type { RevealLicenseKeyRequestInput, ReturnResource } from './types-66.js';
-import type { ValidateLicenseKeyRequestInput } from './types-79.js';
-import type { ReturnLineItem, ReturnPolicy, ReturnPolicyRevision } from './types-64.js';
-import type { ReturnReason, ReturnReceipt, ReturnResolution } from './types-65.js';
-import type { Address } from './types-0.js';
-import type { CreateLocationRequestInput } from './types-11.js';
-import type { InventoryAllocationPoliciesDeleteParams } from './types-31.js';
-import type { MoneyValue } from './types-44.js';
-export type LicenseKeyPoolsListKeysParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by one or more pool key statuses. Values are trimmed and deduplicated in first-seen
-     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
-     * filters are ANDed. [] enum: "available", "held", "issued", "removed". Value enum:
-     * "available", "held", "issued", "removed". anyOf[1] (Value): Array of string. minItems: 1. []
-     * enum: "available", "held", "issued", "removed". anyOf[1][] (Value): string. Value enum:
-     * "available", "held", "issued", "removed". anyOf[2] (Value): string. Value enum: "available",
-     * "held", "issued", "removed".
-     */
-    "status"?: InputValue<("available" | "held" | "issued" | "removed")
-        | readonly ("available" | "held" | "issued" | "removed")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type LicenseKeyPoolsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "archived". Value enum: "active", "archived". anyOf[1] (Value): Array of string. minItems:
-     * 1. [] enum: "active", "archived". anyOf[1][] (Value): string. Value enum: "active",
-     * "archived". anyOf[2] (Value): string. Value enum: "active", "archived".
-     */
-    "status"?: InputValue<("active" | "archived") | readonly ("active" | "archived")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type LicenseKeyPoolsRemoveKeysParams = (RemoveLicenseKeyPoolKeysRequestInput)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type LicenseKeyPoolsUpdateParams = (InputValue<UpdateLicenseKeyPoolRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** A response containing `LicenseKey` data. */
-export type LicenseKeyResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A license key issued to
-     * a buyer, with its display suffix.
-     */
-    "data": LicenseKey;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** One occurrence of a cause keeping the key disabled. */
-export type LicenseKeyRestriction = {
-    /** When the restriction took effect. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** The dispute that restricted the key. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". */
-    "dispute_id"?: string;
-    /** Whether the dispute is open or lost. Value enum: "open", "lost". */
-    "dispute_status"?: "open" | "lost" | (string & {});
-    /** Reason for a merchant or subscription restriction. */
-    "reason"?: string;
-    /** The refund that restricted the key. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". */
-    "refund_id"?: string;
-    /** The subscription that restricted the key. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". */
-    "subscription_id"?: string;
-    /**
-     * What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription",
-     * "payment_reversal".
-     */
-    "type": "merchant" | "refund" | "dispute" | "subscription" | "payment_reversal" | (string & {});
-};
-export type LicenseKeyRestrictionPreviousAttributes = {
-    /**
-     * When the restriction took effect. anyOf[1] (Value): string. When the restriction took
-     * effect. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * The dispute that restricted the key. anyOf[1] (Value): string. The dispute that restricted
-     * the key. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2] (Value): null.
-     */
-    "dispute_id"?: ((string) | (null));
-    /**
-     * Whether the dispute is open or lost. Value enum: "open", "lost". anyOf[1] (Value): string.
-     * Whether the dispute is open or lost. Value enum: "open", "lost". anyOf[2] (Value): null.
-     */
-    "dispute_status"?: (("open" | "lost" | (string & {})) | (null));
-    /**
-     * Reason for a merchant or subscription restriction. anyOf[1] (Value): string. Reason for a
-     * merchant or subscription restriction. anyOf[2] (Value): null.
-     */
-    "reason"?: ((string) | (null));
-    /**
-     * The refund that restricted the key. anyOf[1] (Value): string. The refund that restricted the
-     * key. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
-     */
-    "refund_id"?: ((string) | (null));
-    /**
-     * The subscription that restricted the key. anyOf[1] (Value): string. The subscription that
-     * restricted the key. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
-     */
-    "subscription_id"?: ((string) | (null));
-    /**
-     * What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription",
-     * "payment_reversal". anyOf[1] (Value): string. What caused the restriction. Value enum:
-     * "merchant", "refund", "dispute", "subscription", "payment_reversal". anyOf[2] (Value): null.
-     */
-    "type"?: (("merchant" | "refund" | "dispute" | "subscription" | "payment_reversal" | (string & {})) | (null));
-};
-export type LicenseKeyUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "activation_limit": number | null;
-            "active_activation_count": number;
-            "created_at": string;
-            "customer"?: ((ExpandedCustomerSummary) | (null));
-            "customer_id": string | null;
-            "expires_at": string | null;
-            "key_last4": string | null;
-            "license_key_id": string;
-            "license_key_pool_id": string | null;
-            "metadata": MetadataMap;
-            "order"?: ((ExpandedOrderSummary) | (null));
-            "order_id": string | null;
-            "order_line_item_id": string | null;
-            "product_id": string;
-            "restrictions": Array<LicenseKeyRestriction>;
-            "source": "generated" | "pool" | (string & {});
-            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
-            "subscription_id": string | null;
-            "subscription_line_item_id": string | null;
-            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
-            "unit_ordinal": number;
-            "updated_at": string;
-            "variant_id": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "activation_limit"?: ((number) | (null));
-            "active_activation_count"?: ((number) | (null));
-            "created_at"?: ((string) | (null));
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            "customer_id"?: ((string) | (null));
-            "expires_at"?: ((string) | (null));
-            "key_last4"?: ((string) | (null));
-            "license_key_id"?: ((string) | (null));
-            "license_key_pool_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "order_line_item_id"?: ((string) | (null));
-            "product_id"?: ((string) | (null));
-            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
-            "source"?: (("generated" | "pool" | (string & {})) | (null));
-            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
-            "subscription_id"?: ((string) | (null));
-            "subscription_line_item_id"?: ((string) | (null));
-            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
-            "unit_ordinal"?: ((number) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_id"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "license_key.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "activation_limit": number | null;
-            "active_activation_count": number;
-            "created_at": string;
-            "customer"?: ((ExpandedCustomerSummary) | (null));
-            "customer_id": string | null;
-            "expires_at": string | null;
-            "key_last4": string | null;
-            "license_key_id": string;
-            "license_key_pool_id": string | null;
-            "metadata": MetadataMap;
-            "order"?: ((ExpandedOrderSummary) | (null));
-            "order_id": string | null;
-            "order_line_item_id": string | null;
-            "product_id": string;
-            "restrictions": Array<LicenseKeyRestriction>;
-            "source": "generated" | "pool" | (string & {});
-            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
-            "subscription_id": string | null;
-            "subscription_line_item_id": string | null;
-            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
-            "unit_ordinal": number;
-            "updated_at": string;
-            "variant_id": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "activation_limit"?: ((number) | (null));
-            "active_activation_count"?: ((number) | (null));
-            "created_at"?: ((string) | (null));
-            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-            "customer_id"?: ((string) | (null));
-            "expires_at"?: ((string) | (null));
-            "key_last4"?: ((string) | (null));
-            "license_key_id"?: ((string) | (null));
-            "license_key_pool_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
-            "order_id"?: ((string) | (null));
-            "order_line_item_id"?: ((string) | (null));
-            "product_id"?: ((string) | (null));
-            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
-            "source"?: (("generated" | "pool" | (string & {})) | (null));
-            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
-            "subscription_id"?: ((string) | (null));
-            "subscription_line_item_id"?: ((string) | (null));
-            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
-            "unit_ordinal"?: ((number) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_id"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "license_key.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "license_key.updated";
-});
+import type {
+    FraudWarningCreatedEvent,
+    FraudWarningUpdatedEvent,
+    FulfillmentCanceledEvent,
+    FulfillmentCompletedEvent,
+    FulfillmentCreatedEvent,
+    FulfillmentEventCreatedEvent,
+    FulfillmentFailedEvent
+} from './types-28.js';
+import type {
+    FulfillmentUpdatedEvent,
+    GiftCardCreatedEvent,
+    GeneratedLicenseKeyConfiguration,
+    GeneratedLicenseKeyConfigurationPreviousAttributes,
+    GeneratedLicenseKeyConfigurationRequest,
+    GeneratedLicenseKeyConfigurationRequestInput
+} from './types-29.js';
+import type {
+    GiftCardImportAllowanceCanceledEvent,
+    GiftCardImportAllowanceCreatedEvent,
+    GiftCardImportAllowanceExpiredEvent,
+    GiftCardImportAllowanceUsedUpEvent,
+    GiftCardLoadCreatedEvent,
+    GiftCardLoadUpdatedEvent,
+    GiftCardNotificationCreatedEvent,
+    GiftCardNotificationUpdatedEvent
+} from './types-30.js';
+import type {
+    GiftCardRedemptionCreatedEvent,
+    GiftCardRedemptionUpdatedEvent,
+    GiftCardTransactionCreatedEvent,
+    GiftCardUpdatedEvent
+} from './types-31.js';
+import type { ImportCanceledEvent, ImportCompletedEvent } from './types-32.js';
+import type { InventoryCountAppliedEvent, InventoryCountUpdatedEvent } from './types-33.js';
+import type {
+    InventoryLevelShortageDetectedEvent,
+    InventoryLevelUpdatedEvent,
+    InventoryReceiptCreatedEvent,
+    InventoryReservationActionRequiredEvent,
+    InventoryReservationAtRiskEvent,
+    InventoryReservationClosedEvent,
+    InventoryReservationCommittedEvent,
+    InventoryReservationConsumedEvent,
+    InventoryReservationCreatedEvent,
+    InventoryReservationHoldExpiredEvent
+} from './types-34.js';
+import type {
+    InventoryReservationReleasedEvent,
+    InventoryReservationUpdatedEvent,
+    InventoryTransferClosedEvent,
+    InventoryTransferDepartedEvent,
+    InventoryTransferLostEvent,
+    InventoryTransferReceivedEvent,
+    InventoryRoutingSource
+} from './types-35.js';
+import type {
+    LicenseKeyPoolArchivedEvent,
+    LicenseKeyPoolCreatedEvent,
+    LicenseKeyPoolLowStockEvent,
+    LicenseKeyPoolOutOfStockEvent,
+    LicenseKeyPoolUpdatedEvent,
+    LicenseKeyUpdatedEvent,
+    LicenseKeyRestriction,
+    LicenseKeyRestrictionPreviousAttributes
+} from './types-41.js';
+import type {
+    MerchantBillingBalanceUpdatedEvent,
+    MerchantBillingInvoiceIssuedEvent,
+    MerchantBillingInvoiceUpdatedEvent,
+    MerchantReadinessUpdatedEvent
+} from './types-44.js';
+import type {
+    OrderClosedEvent,
+    OrderCreatedEvent,
+    OrderEditCanceledEvent,
+    OrderEditCompletedEvent,
+    OrderEditCreatedEvent
+} from './types-47.js';
+import type { OrderEditUpdatedEvent, OrderInventoryExceptionCreatedEvent, OrderInventoryExceptionResolvedEvent } from './types-48.js';
+import type { OrderPaidEvent, OrderPartiallyPaidEvent, OrderPartiallyRefundedEvent, OrderRefundedEvent } from './types-49.js';
+import type { OrderUpdatedEvent, PackageCreatedEvent } from './types-50.js';
+import type {
+    PackageUpdatedEvent,
+    PartnerAppInstallCreatedEvent,
+    PartnerAppInstallPermissionsUpdatedEvent,
+    PartnerAppInstallRevokedEvent,
+    PartnerAppInstallUpdatedEvent,
+    PartnerAppPlatformApprovedEvent
+} from './types-51.js';
+import type {
+    PaymentIntentAuthorizationExpiringEvent,
+    PaymentIntentCanceledEvent,
+    PaymentIntentCreatedEvent,
+    PaymentIntentExpiredEvent,
+    PaymentIntentFulfillmentHoldUpdatedEvent,
+    PaymentIntentPaymentFailedEvent,
+    PaymentIntentProcessingEvent,
+    PaymentIntentRequiresActionEvent,
+    PaymentIntentRequiresCaptureEvent,
+    PaymentIntentSucceededEvent,
+    PaymentIntentUpdatedEvent
+} from './types-53.js';
+import type { PaymentLinkCreatedEvent } from './types-54.js';
+import type {
+    PaymentLinkUpdatedEvent,
+    PaymentMethodActivatedEvent,
+    PaymentMethodArchivedEvent,
+    PaymentMethodFailedEvent,
+    PaymentMethodUpdatedEvent,
+    PaymentReviewClosedEvent,
+    PaymentReviewOpenedEvent
+} from './types-55.js';
+import type {
+    PaymentReviewReopenedEvent,
+    PaymentSplitCanceledEvent,
+    PaymentSplitCreatedEvent,
+    PaymentSplitFailedEvent,
+    PaymentSplitSucceededEvent,
+    PaymentSplitUpdatedEvent,
+    PayoutCanceledEvent,
+    PayoutCreatedEvent,
+    PayoutDestinationArchivedEvent
+} from './types-56.js';
+import type {
+    PayoutDestinationCreatedEvent,
+    PayoutDestinationDisabledEvent,
+    PayoutDestinationUpdatedEvent,
+    PayoutFailedEvent,
+    PayoutReversedEvent,
+    PayoutSettingsUpdatedEvent,
+    PayoutSucceededEvent,
+    PayoutUpdatedEvent,
+    PlatformFeeCanceledEvent
+} from './types-57.js';
+import type {
+    PromotionArchivedEvent,
+    PromotionCodeArchivedEvent,
+    PromotionCodeCreatedEvent,
+    PromotionCodeUpdatedEvent,
+    PromotionCreatedEvent
+} from './types-60.js';
+import type { PromotionUpdatedEvent } from './types-61.js';
+import type {
+    RefundFailedEvent,
+    RefundPartiallySucceededEvent,
+    RefundSucceededEvent,
+    RefundUpdatedEvent,
+    ReleaseLicenseKeyActivationRequestInput
+} from './types-63.js';
+import type { ReportFailedEvent, ReportSucceededEvent } from './types-64.js';
+import type {
+    ReturnInspectionAcceptanceDecidedEvent,
+    ReturnInspectionCreatedEvent,
+    ReturnInspectionSupersededEvent
+} from './types-66.js';
+import type {
+    ReturnReceiptCreatedEvent,
+    ReturnReceiptSupersededEvent,
+    ReturnReceiptVerifiedEvent,
+    ReturnReopenedEvent
+} from './types-67.js';
+import type { ShipmentCreatedEvent, ShipmentUpdatedEvent, ShopArchivedEvent } from './types-70.js';
+import type { ShopCreatedEvent, ShopUpdatedEvent } from './types-71.js';
+import type {
+    SubscriptionActivatedEvent,
+    SubscriptionCanceledEvent,
+    SubscriptionCancellationScheduledEvent,
+    SubscriptionCreatedEvent,
+    SubscriptionCycleSkippedEvent,
+    SubscriptionDeliveryActionRequiredEvent
+} from './types-72.js';
+import type {
+    SubscriptionDeliveryMigrationCompletedEvent,
+    SubscriptionDeliveryPauseUpcomingEvent,
+    SubscriptionDeliveryUpdatedEvent,
+    SubscriptionDunningExhaustedEvent,
+    SubscriptionEndUpcomingEvent
+} from './types-73.js';
+import type {
+    SubscriptionPastDueEvent,
+    SubscriptionPausedEvent,
+    SubscriptionPaymentRetryCreatedEvent,
+    SubscriptionPaymentRetryFailedEvent,
+    SubscriptionPaymentRetrySucceededEvent,
+    SubscriptionPaymentSucceededEvent,
+    SubscriptionPlanChangeCanceledEvent,
+    SubscriptionPlanChangeScheduledEvent,
+    SubscriptionPlanChangedEvent
+} from './types-74.js';
+import type {
+    SubscriptionReactivatedEvent,
+    SubscriptionRenewalUpcomingEvent,
+    SubscriptionResumedEvent,
+    SubscriptionTrialEndingEvent
+} from './types-75.js';
+import type {
+    SubscriptionUpdatedEvent,
+    TaxCalculationCallbackActivatedEvent,
+    TaxCalculationCallbackArchivedEvent,
+    TaxCalculationCallbackCreatedEvent,
+    TaxCalculationCallbackDeactivatedEvent,
+    TaxCalculationCallbackUpdatedEvent
+} from './types-76.js';
+import type {
+    TaxConnectionUpdatedEvent,
+    TestClockAdvancingEvent,
+    TestClockArchivedEvent,
+    TestClockCreatedEvent,
+    TestClockFailedEvent,
+    TestClockReadyEvent
+} from './types-77.js';
+import type { TicketCheckedInEvent, TicketCreatedEvent, TicketUpdatedEvent, TicketVoidedEvent } from './types-78.js';
 /**
- * The `license_key.updated` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
+ * The `invoice.voided` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
  */
-export type LicenseKeyUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+export type InvoiceVoidedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.activation_limit (Required): integer or null. Maximum active
-     * installations. Null when activations are unlimited. Format: int32.
-     * object.active_activation_count (Required): integer. Number of currently active
-     * installations. Format: int32. object.created_at (Required): string. When the license key was
-     * issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer (Optional):
-     * {@link ExpandedCustomerSummary} or null. The linked customer. Present only when `expand`
-     * includes `customer`; `null` when expanded and there is no related customer.
-     * object.customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
-     * fields, returned in place of a customer ID when the customer is expanded.
-     * object.customer.anyOf[2] (Value): null. object.customer_id (Required): string or null. The
-     * current customer of the owning order or subscription. Null when the order has no linked
-     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.expires_at (Required): string or
-     * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.key_last4 (Required): string or null. Last four characters of
-     * the assigned key. Null when the key is awaiting assignment. object.license_key_id
-     * (Required): string. Unique license key ID with the lk_ prefix. Example:
-     * "lk_01KEZF7C000QD7VJ83G43V0NSN". object.license_key_pool_id (Required): string or null. The
-     * source pool ID. Null when the key is generated. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-     * object.metadata (Required): {@link MetadataMap}. Merchant-defined key-value pairs.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them. object.order
-     * (Optional): {@link ExpandedOrderSummary} or null. The linked order. Present only when
-     * `expand` includes `order`; `null` when expanded and there is no related order.
-     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
-     * including status, payment and refund status, and pricing and settlement amounts, returned
-     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Required):
-     * string or null. The owning order or the order that started the subscription. Null when a
-     * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * object.order_line_item_id (Required): string or null. The owning order line. Null when the
-     * key belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-     * object.product_id (Required): string. The product ID. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66". object.restrictions (Required): Array of {@link
-     * LicenseKeyRestriction}. Restrictions currently in force. object.restrictions[] (Value):
-     * {@link LicenseKeyRestriction}. One occurrence of a cause keeping the key disabled.
-     * object.source (Required): string. How the key was supplied. Value enum: "generated", "pool".
-     * object.status (Required): string. Whether the key is usable. Expiry takes effect at
-     * expires_at. Value enum: "pending", "active", "disabled", "expired". object.subscription_id
-     * (Required): string or null. The owning subscription. Null when the key belongs to an order
-     * line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". object.subscription_line_item_id
-     * (Required): string or null. The owning subscription line. Null when the key belongs to an
-     * order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". object.supported_actions (Required):
-     * Array of string. Lifecycle actions currently available for this key. [] enum: "disable",
-     * "reinstate". object.supported_actions[] (Value): string. Value enum: "disable", "reinstate".
-     * object.unit_ordinal (Required): integer. The unit of the owning line, starting at 1. Format:
-     * int32. object.updated_at (Required): string. When the license key version last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.variant_id (Required): string.
-     * The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". object.version
-     * (Required): integer. Persisted version of this resource's owned state. Expanded resources
-     * and external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.activation_limit (Optional): integer or null. Maximum active
-     * installations. Null when activations are unlimited.
-     * previous_attributes.activation_limit.anyOf[1] (Value): integer. Maximum active
-     * installations. Null when activations are unlimited. Format: int32.
-     * previous_attributes.activation_limit.anyOf[2] (Value): null.
-     * previous_attributes.active_activation_count (Optional): integer or null. Number of currently
-     * active installations. previous_attributes.active_activation_count.anyOf[1] (Value): integer.
-     * Number of currently active installations. Format: int32.
-     * previous_attributes.active_activation_count.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the license key was issued.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the license key was issued.
+     *  object (Required): {@link WebhookInvoice}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `public_url`. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.cc_emails (Optional): Array of string or null.
+     * Additional recipients copied on the invoice email and every reminder.
+     * previous_attributes.cc_emails.anyOf[1] (Value): Array of string. Additional recipients
+     * copied on the invoice email and every reminder. previous_attributes.cc_emails.anyOf[1][]
+     * (Value): string. previous_attributes.cc_emails.anyOf[2] (Value): null.
+     * previous_attributes.closed_at (Optional): string or null. When the current closed interval
+     * began. Cleared when status returns to open or partially_paid. A direct move between closed
+     * statuses preserves this timestamp. previous_attributes.closed_at.anyOf[1] (Value): string.
+     * When the current closed interval began. Cleared when status returns to open or
+     * partially_paid. A direct move between closed statuses preserves this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.collection (Optional): {@link InvoiceCollectionPreviousAttributes}
+     * or null. How this invoice is collected, resolved when the draft is written. Send this object
+     * back when updating its collection policy. previous_attributes.collection.anyOf[1] (Value):
+     * {@link InvoiceCollectionPreviousAttributes}. previous_attributes.collection.anyOf[2]
+     * (Value): null. previous_attributes.collection_block_status (Optional): string or null.
+     * Whether collection is blocked. While it is inventory_blocked, collection attempts return 409
+     * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
+     * "inventory_blocked", "resolved". previous_attributes.collection_block_status.anyOf[1]
+     * (Value): string. Whether collection is blocked. While it is inventory_blocked, collection
+     * attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
+     * "none", "inventory_blocked", "resolved".
+     * previous_attributes.collection_block_status.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the invoice was created.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
      * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
      * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present only when
-     * `expand` includes `customer`; `null` when expanded and there is no related customer.
-     * previous_attributes.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
-     * null. previous_attributes.customer_id (Optional): string or null. The current customer of
-     * the owning order or subscription. Null when the order has no linked customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. The current customer of the owning
-     * order or subscription. Null when the order has no linked customer. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
-     * previous_attributes.expires_at (Optional): string or null. When the key expires. Null when
-     * no expiry is set. previous_attributes.expires_at.anyOf[1] (Value): string. When the key
-     * expires. Null when no expiry is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.expires_at.anyOf[2] (Value): null. previous_attributes.key_last4
-     * (Optional): string or null. Last four characters of the assigned key. Null when the key is
-     * awaiting assignment. previous_attributes.key_last4.anyOf[1] (Value): string. Last four
-     * characters of the assigned key. Null when the key is awaiting assignment.
-     * previous_attributes.key_last4.anyOf[2] (Value): null. previous_attributes.license_key_id
-     * (Optional): string or null. Unique license key ID with the lk_ prefix.
-     * previous_attributes.license_key_id.anyOf[1] (Value): string. Unique license key ID with the
-     * lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
-     * previous_attributes.license_key_id.anyOf[2] (Value): null.
-     * previous_attributes.license_key_pool_id (Optional): string or null. The source pool ID. Null
-     * when the key is generated. previous_attributes.license_key_pool_id.anyOf[1] (Value): string.
-     * The source pool ID. Null when the key is generated. Example:
-     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". previous_attributes.license_key_pool_id.anyOf[2] (Value):
-     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Merchant-defined
-     * key-value pairs. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
+     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
+     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
+     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
+     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
+     * by this invoice. Absent when the invoice has no customer.
+     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
+     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
+     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
+     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
+     * delivered the invoice. Value enum: "email", "caller_managed".
+     * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
+     * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
+     * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
+     * Automatic collection runs at the later of issue and the start of this date. With payment
+     * terms, issue computes this date from issued_at. Absent when there is no due date.
+     * previous_attributes.due_date.anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD
+     * format, interpreted in timezone (UTC when absent). The outstanding balance becomes overdue
+     * only after this date ends. Automatic collection runs at the later of issue and the start of
+     * this date. With payment terms, issue computes this date from issued_at. Absent when there is
+     * no due date. Format: date. Example: "2026-08-02". previous_attributes.due_date.anyOf[2]
+     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
+     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
+     * isn't printed on the invoice. `null` when unset.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. Use it as your sync key: it isn't printed on the
+     * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.footer
+     * (Optional): string or null. Fine print at the bottom of the invoice and PDF. It cannot
+     * change after issue. `null` when unset. previous_attributes.footer.anyOf[1] (Value): string.
+     * Fine print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
+     * unset. previous_attributes.footer.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
+     * `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
+     * `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.invoice_id
+     * (Optional): string or null. Flint invoice ID. previous_attributes.invoice_id.anyOf[1]
+     * (Value): string. Flint invoice ID. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     * previous_attributes.invoice_id.anyOf[2] (Value): null. previous_attributes.invoice_number
+     * (Optional): string or null. Sequential document number assigned when the invoice is issued.
+     * Numbering is per merchant, with test and live mode numbered independently.
+     * previous_attributes.invoice_number.anyOf[1] (Value): string. Sequential document number
+     * assigned when the invoice is issued. Numbering is per merchant, with test and live mode
+     * numbered independently. previous_attributes.invoice_number.anyOf[2] (Value): null.
+     * previous_attributes.is_overdue (Optional): boolean or null. Whether the invoice is open or
+     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
+     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
+     * least one entry is overdue. Computed when the invoice is read.
+     * previous_attributes.is_overdue.anyOf[1] (Value): boolean. Whether the invoice is open or
+     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
+     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
+     * least one entry is overdue. Computed when the invoice is read.
+     * previous_attributes.is_overdue.anyOf[2] (Value): null. previous_attributes.issued_at
+     * (Optional): string or null. When the invoice was issued. Absent on a draft.
+     * previous_attributes.issued_at.anyOf[1] (Value): string. When the invoice was issued. Absent
+     * on a draft. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.issued_at.anyOf[2] (Value): null. previous_attributes.late_fees
+     * (Optional): Array of {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on
+     * this invoice, each with its paid, waived, written-off, and outstanding amounts.
+     * settlement_amounts.late_fee_money is their assessed total minus waivers.
+     * previous_attributes.late_fees.anyOf[1] (Value): Array of {@link
+     * InvoiceLateFeePreviousAttributes}. Late fees assessed on this invoice, each with its paid,
+     * waived, written-off, and outstanding amounts. settlement_amounts.late_fee_money is their
+     * assessed total minus waivers. previous_attributes.late_fees.anyOf[1][] (Value): {@link
+     * InvoiceLateFeePreviousAttributes}. previous_attributes.late_fees.anyOf[2] (Value): null.
+     * previous_attributes.memo (Optional): string or null. Message to the customer, printed on the
+     * invoice and PDF. It cannot change after issue. `null` when unset.
+     * previous_attributes.memo.anyOf[1] (Value): string. Message to the customer, printed on the
+     * invoice and PDF. It cannot change after issue. `null` when unset.
+     * previous_attributes.memo.anyOf[2] (Value): null. previous_attributes.merchant_id (Optional):
+     * string or null. Merchant that owns this invoice. previous_attributes.merchant_id.anyOf[1]
+     * (Value): string. Merchant that owns this invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
      * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
-     * {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order. Present only when
-     * `expand` includes `order`; `null` when expanded and there is no related order.
-     * previous_attributes.order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
-     * previous_attributes.order.anyOf[2] (Value): null. previous_attributes.order_id (Optional):
-     * string or null. The owning order or the order that started the subscription. Null when a
-     * subscription has no starting order. previous_attributes.order_id.anyOf[1] (Value): string.
-     * The owning order or the order that started the subscription. Null when a subscription has no
-     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * previous_attributes.order_id.anyOf[2] (Value): null. previous_attributes.order_line_item_id
-     * (Optional): string or null. The owning order line. Null when the key belongs to a
-     * subscription line. previous_attributes.order_line_item_id.anyOf[1] (Value): string. The
-     * owning order line. Null when the key belongs to a subscription line. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31". previous_attributes.order_line_item_id.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. The product ID.
-     * previous_attributes.product_id.anyOf[1] (Value): string. The product ID. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2] (Value): null.
-     * previous_attributes.restrictions (Optional): Array of {@link
-     * LicenseKeyRestrictionPreviousAttributes} or null. Restrictions currently in force.
-     * previous_attributes.restrictions.anyOf[1] (Value): Array of {@link
-     * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
-     * previous_attributes.restrictions.anyOf[1][] (Value): {@link
-     * LicenseKeyRestrictionPreviousAttributes}. previous_attributes.restrictions.anyOf[2] (Value):
-     * null. previous_attributes.source (Optional): string or null. How the key was supplied. Value
-     * enum: "generated", "pool". previous_attributes.source.anyOf[1] (Value): string. How the key
-     * was supplied. Value enum: "generated", "pool". previous_attributes.source.anyOf[2] (Value):
-     * null. previous_attributes.status (Optional): string or null. Whether the key is usable.
-     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
-     * previous_attributes.status.anyOf[1] (Value): string. Whether the key is usable. Expiry takes
-     * effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * {@link ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order.
+     * Returned only with expand=order. Present only when `expand` includes `order`; `null` when
+     * expanded and there is no related order. previous_attributes.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
+     * previous_attributes.order_id (Optional): string or null. The order this invoice bills. Every
+     * invoice has one; quick pay creates it. previous_attributes.order_id.anyOf[1] (Value):
+     * string. The order this invoice bills. Every invoice has one; quick pay creates it. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.paid_at (Optional): string or null. When the invoice most recently
+     * became paid. Cleared when status leaves paid and set again on a later paid transition.
+     * previous_attributes.paid_at.anyOf[1] (Value): string. When the invoice most recently became
+     * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.paid_at.anyOf[2] (Value):
+     * null. previous_attributes.payment_due (Optional): {@link
+     * InvoicePaymentDuePreviousAttributes} or null. The resolved due-date policy. Send this object
+     * back when updating the draft; payment_terms captures the term's current revision again.
+     * previous_attributes.payment_due.anyOf[1] (Value): {@link
+     * InvoicePaymentDuePreviousAttributes}. previous_attributes.payment_due.anyOf[2] (Value):
+     * null. previous_attributes.payment_terms_snapshot (Optional): {@link
+     * InvoicePaymentTermsSnapshotPreviousAttributes} or null. The payment term captured on the
+     * draft, with its due date rule and late fee policy. Later changes to the payment term don't
+     * affect this invoice. previous_attributes.payment_terms_snapshot.anyOf[1] (Value): {@link
+     * InvoicePaymentTermsSnapshotPreviousAttributes}.
+     * previous_attributes.payment_terms_snapshot.anyOf[2] (Value): null.
+     * previous_attributes.platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
+     * or null. The active rule for payments Flint collects for this invoice. Omitted when no rule
+     * is set. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
+     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
+     * null. previous_attributes.po_number (Optional): string or null. The buyer's purchase order
+     * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
+     * previous_attributes.po_number.anyOf[1] (Value): string. The buyer's purchase order number,
+     * printed on the invoice and PDF. It cannot change after issue. `null` when unset.
+     * previous_attributes.po_number.anyOf[2] (Value): null. previous_attributes.pricing_amounts
+     * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing totals,
+     * frozen at issue. A draft previews the backing order. total_money excludes late fees, which
+     * are in settlement_amounts.late_fee_money. previous_attributes.pricing_amounts.anyOf[1]
+     * (Value): {@link PricingAmountsPreviousAttributes}.
+     * previous_attributes.pricing_amounts.anyOf[2] (Value): null.
+     * previous_attributes.recipient_email (Optional): string or null. Where Flint emails the
+     * invoice and its reminders. Email delivery requires it at issue. `null` when unset.
+     * previous_attributes.recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice
+     * and its reminders. Email delivery requires it at issue. `null` when unset.
+     * previous_attributes.recipient_email.anyOf[2] (Value): null. previous_attributes.reference
+     * (Optional): string or null. Your reference for the invoice, printed on the invoice and PDF.
+     * The buyer's purchase order number goes in po_number. It cannot change after issue. `null`
+     * when unset. previous_attributes.reference.anyOf[1] (Value): string. Your reference for the
+     * invoice, printed on the invoice and PDF. The buyer's purchase order number goes in
+     * po_number. It cannot change after issue. `null` when unset.
+     * previous_attributes.reference.anyOf[2] (Value): null. previous_attributes.refund_status
+     * (Optional): string or null. How much of the collected money has been refunded. It doesn't
+     * change status. Value enum: "none", "partially_refunded", "refunded".
+     * previous_attributes.refund_status.anyOf[1] (Value): string. How much of the collected money
+     * has been refunded. It doesn't change status. Value enum: "none", "partially_refunded",
+     * "refunded". previous_attributes.refund_status.anyOf[2] (Value): null.
+     * previous_attributes.reminders_paused (Optional): boolean or null. Whether automatic
+     * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
+     * previous_attributes.reminders_paused.anyOf[1] (Value): boolean. Whether automatic reminders
+     * are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
+     * previous_attributes.reminders_paused.anyOf[2] (Value): null.
+     * previous_attributes.reminders_paused_at (Optional): string or null. When automatic reminders
+     * were paused. Absent while reminders are active.
+     * previous_attributes.reminders_paused_at.anyOf[1] (Value): string. When automatic reminders
+     * were paused. Absent while reminders are active. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.reminders_paused_at.anyOf[2] (Value): null.
+     * previous_attributes.remit_to_address (Optional): {@link AddressPreviousAttributes} or null.
+     * Where the buyer sends offline payments, shown on the invoice. Defaults to the invoice
+     * settings remit-to address. previous_attributes.remit_to_address.anyOf[1] (Value): {@link
+     * AddressPreviousAttributes}. previous_attributes.remit_to_address.anyOf[2] (Value): null.
+     * previous_attributes.schedule_entries (Optional): Array of {@link
+     * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule order.
+     * Always [] when the invoice has no schedule and is collected in one balance.
+     * previous_attributes.schedule_entries.anyOf[1] (Value): Array of {@link
+     * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always []
+     * when the invoice has no schedule and is collected in one balance.
+     * previous_attributes.schedule_entries.anyOf[1][] (Value): {@link
+     * InvoiceScheduleEntryPreviousAttributes}. previous_attributes.schedule_entries.anyOf[2]
+     * (Value): null. previous_attributes.scheduled_issue_at (Optional): string or null. When Flint
+     * will issue and deliver this draft. `null` when no issue is scheduled. Cleared when the draft
+     * is issued or voided, or when you send null. previous_attributes.scheduled_issue_at.anyOf[1]
+     * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
+     * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_issue_at.anyOf[2]
+     * (Value): null. previous_attributes.service_date (Optional): string or null. The calendar
+     * date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written,
+     * without timezone conversion. `null` when unset. previous_attributes.service_date.anyOf[1]
+     * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The invoice
+     * and PDF print it as written, without timezone conversion. `null` when unset. Format: date.
+     * Example: "2026-08-02". previous_attributes.service_date.anyOf[2] (Value): null.
+     * previous_attributes.settlement_amounts (Optional): {@link
+     * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
+     * allocated credit notes, late fees, and the remaining invoice balance. What is still owed:
+     * pricing_amounts.total_money + late_fee_money - paid_money - credited_money -
+     * written_off_money, never below zero. 0 on paid, credited, uncollectible, and voided
+     * invoices; equal to pricing_amounts.total_money on a draft. Refunds and card chargebacks
+     * don't change it. Lost bank returns reopen the balance.
+     * previous_attributes.settlement_amounts.anyOf[1] (Value): {@link
+     * InvoiceSettlementAmountsPreviousAttributes}. previous_attributes.settlement_amounts.anyOf[2]
+     * (Value): null. previous_attributes.snapshot (Optional): {@link
+     * InvoiceSnapshotPreviousAttributes} or null. The billing content of the invoice: line items,
+     * discounts, charges, tip, and tax. A draft previews the backing order; issue freezes it, and
+     * later order changes don't reach an issued invoice. previous_attributes.snapshot.anyOf[1]
+     * (Value): {@link InvoiceSnapshotPreviousAttributes}. previous_attributes.snapshot.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. Current invoice
+     * status. paid and credited close the current balance and can reopen to open or partially_paid
+     * after a payment or credit allocation reversal; invoice.reopened reports that change. An
+     * uncollectible invoice accepts manual recovery payments and becomes paid when fully
+     * recovered; reversals restore the write-off. voided is final. Refunds change refund_status
+     * without reopening the balance. An ACH bank return reverses paid_money and reopens the
+     * balance. A lost card chargeback leaves paid_money, the balance, and status unchanged;
+     * collecting it again requires a new invoice. Value enum: "draft", "open", "partially_paid",
+     * "paid", "voided", "uncollectible", "credited". previous_attributes.status.anyOf[1] (Value):
+     * string. Current invoice status. paid and credited close the current balance and can reopen
+     * to open or partially_paid after a payment or credit allocation reversal; invoice.reopened
+     * reports that change. An uncollectible invoice accepts manual recovery payments and becomes
+     * paid when fully recovered; reversals restore the write-off. voided is final. Refunds change
+     * refund_status without reopening the balance. An ACH bank return reverses paid_money and
+     * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
+     * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
+     * "partially_paid", "paid", "voided", "uncollectible", "credited".
      * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
-     * (Optional): string or null. The owning subscription. Null when the key belongs to an order
-     * line. previous_attributes.subscription_id.anyOf[1] (Value): string. The owning subscription.
-     * Null when the key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * (Optional): string or null. The subscription the backing order belongs to, copied when the
+     * draft is created and never changed. `null` when the order isn't part of a subscription.
+     * previous_attributes.subscription_id.anyOf[1] (Value): string. The subscription the backing
+     * order belongs to, copied when the draft is created and never changed. `null` when the order
+     * isn't part of a subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
      * previous_attributes.subscription_id.anyOf[2] (Value): null.
-     * previous_attributes.subscription_line_item_id (Optional): string or null. The owning
-     * subscription line. Null when the key belongs to an order line.
-     * previous_attributes.subscription_line_item_id.anyOf[1] (Value): string. The owning
-     * subscription line. Null when the key belongs to an order line. Example:
-     * "sli_01KEZF7C00PPWVJ2N321V84ASA". previous_attributes.subscription_line_item_id.anyOf[2]
-     * (Value): null. previous_attributes.supported_actions (Optional): Array of string or null.
-     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts for this resource now, based on stored state. Independent of the caller's
+     * permissions; each action still requires its route's scope. Always [] when no action is
+     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
      * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * currently available for this key. [] enum: "disable", "reinstate".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "disable",
-     * "reinstate". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.unit_ordinal (Optional): integer or null. The unit of the owning line,
-     * starting at 1. previous_attributes.unit_ordinal.anyOf[1] (Value): integer. The unit of the
-     * owning line, starting at 1. Format: int32. previous_attributes.unit_ordinal.anyOf[2]
-     * (Value): null. previous_attributes.updated_at (Optional): string or null. When the license
-     * key version last changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the
-     * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
-     * (Optional): string or null. The product variant ID. previous_attributes.variant_id.anyOf[1]
-     * (Value): string. The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     * previous_attributes.variant_id.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
-     * resources and external observations can change independently.
-     * previous_attributes.version.anyOf[1] (Value): integer. Persisted version of this resource's
-     * owned state. Expanded resources and external observations can change independently. Format:
-     * uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     * Flint accepts for this resource now, based on stored state. Independent of the caller's
+     * permissions; each action still requires its route's scope. Always [] when no action is
+     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "collect",
+     * "issue", "mark_uncollectible", "void". previous_attributes.supported_actions.anyOf[2]
+     * (Value): null. previous_attributes.timezone (Optional): string or null. IANA time zone
+     * snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the
+     * merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do
+     * not alter this invoice's calendar. previous_attributes.timezone.anyOf[1] (Value): string.
+     * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken
+     * from the merchant's timezone when the draft is written, or UTC when unset. Later merchant
+     * changes do not alter this invoice's calendar. previous_attributes.timezone.anyOf[2] (Value):
+     * null. previous_attributes.uncollectible_at (Optional): string or null. When the invoice was
+     * marked uncollectible. previous_attributes.uncollectible_at.anyOf[1] (Value): string. When
+     * the invoice was marked uncollectible. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.uncollectible_at.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When the invoice last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When the invoice last changed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Current invoice
+     * version. Send this as expected_version when updating the draft.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current invoice version. Send this as
+     * expected_version when updating the draft. Format: int64. minimum: 1.
+     * previous_attributes.version.anyOf[2] (Value): null. previous_attributes.viewed_at
+     * (Optional): string or null. When the buyer first opened the invoice through its hosted
+     * invoice link. Recorded on a best-effort basis. previous_attributes.viewed_at.anyOf[1]
+     * (Value): string. When the buyer first opened the invoice through its hosted invoice link.
+     * Recorded on a best-effort basis. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.viewed_at.anyOf[2] (Value): null. previous_attributes.voided_at
+     * (Optional): string or null. When the invoice was voided.
+     * previous_attributes.voided_at.anyOf[1] (Value): string. When the invoice was voided. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value):
+     * null.
      */
     "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * activation_limit (Required): integer or null. Maximum active installations. Null when
-         * activations are unlimited. Format: int32. active_activation_count (Required): integer.
-         * Number of currently active installations. Format: int32. created_at (Required): string.
-         * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * customer (Optional): {@link ExpandedCustomerSummary} or null. The linked customer.
-         * Present only when `expand` includes `customer`; `null` when expanded and there is no
-         * related customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A
-         * customer's summary fields, returned in place of a customer ID when the customer is
-         * expanded. customer.anyOf[2] (Value): null. customer_id (Required): string or null. The
-         * current customer of the owning order or subscription. Null when the order has no linked
-         * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". expires_at (Required): string or
-         * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". key_last4 (Required): string or null. Last four characters of
-         * the assigned key. Null when the key is awaiting assignment. license_key_id (Required):
-         * string. Unique license key ID with the lk_ prefix. Example:
-         * "lk_01KEZF7C000QD7VJ83G43V0NSN". license_key_pool_id (Required): string or null. The
-         * source pool ID. Null when the key is generated. Example:
-         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". metadata (Required): {@link MetadataMap}.
-         * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
-         * starting with flint_ are reserved for Flint and are not returned. Writes follow the
-         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
-         * satisfy them. order (Optional): {@link ExpandedOrderSummary} or null. The linked order.
-         * Present only when `expand` includes `order`; `null` when expanded and there is no
-         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
-         * fields, including status, payment and refund status, and pricing and settlement amounts,
-         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Required):
-         * string or null. The owning order or the order that started the subscription. Null when a
-         * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-         * order_line_item_id (Required): string or null. The owning order line. Null when the key
-         * belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". product_id
-         * (Required): string. The product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-         * restrictions (Required): Array of {@link LicenseKeyRestriction}. Restrictions currently
-         * in force. restrictions[] (Value): {@link LicenseKeyRestriction}. One occurrence of a
-         * cause keeping the key disabled. source (Required): string. How the key was supplied.
-         * Value enum: "generated", "pool". status (Required): string. Whether the key is usable.
-         * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled",
-         * "expired". subscription_id (Required): string or null. The owning subscription. Null
-         * when the key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-         * subscription_line_item_id (Required): string or null. The owning subscription line. Null
-         * when the key belongs to an order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
-         * supported_actions (Required): Array of string. Lifecycle actions currently available for
-         * this key. [] enum: "disable", "reinstate". supported_actions[] (Value): string. Value
-         * enum: "disable", "reinstate". unit_ordinal (Required): integer. The unit of the owning
-         * line, starting at 1. Format: int32. updated_at (Required): string. When the license key
-         * version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". variant_id
-         * (Required): string. The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
-         */
-        "object": {
-            /** Maximum active installations. Null when activations are unlimited. Format: int32. */
-            "activation_limit": number | null;
-            /** Number of currently active installations. Format: int32. */
-            "active_activation_count": number;
-            /**
-             * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "created_at": string;
-            /**
-             * The linked customer. Present only when `expand` includes `customer`; `null` when
-             * expanded and there is no related customer. anyOf[1] (Value): {@link
-             * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a
-             * customer ID when the customer is expanded. anyOf[2] (Value): null.
-             */
-            "customer"?: ((ExpandedCustomerSummary) | (null));
-            /**
-             * The current customer of the owning order or subscription. Null when the order has no
-             * linked customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-             */
-            "customer_id": string | null;
-            /**
-             * When the key expires. Null when no expiry is set. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "expires_at": string | null;
-            /**
-             * Last four characters of the assigned key. Null when the key is awaiting assignment.
-             */
-            "key_last4": string | null;
-            /**
-             * Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
-             */
-            "license_key_id": string;
-            /**
-             * The source pool ID. Null when the key is generated. Example:
-             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-             */
-            "license_key_pool_id": string | null;
-            /**
-             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
-             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
-             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-             * may not satisfy them.
-             */
-            "metadata": MetadataMap;
-            /**
-             * The linked order. Present only when `expand` includes `order`; `null` when expanded
-             * and there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An
-             * order's summary fields, including status, payment and refund status, and pricing and
-             * settlement amounts, returned when the order is expanded. anyOf[2] (Value): null.
-             */
-            "order"?: ((ExpandedOrderSummary) | (null));
-            /**
-             * The owning order or the order that started the subscription. Null when a
-             * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-             */
-            "order_id": string | null;
-            /**
-             * The owning order line. Null when the key belongs to a subscription line. Example:
-             * "li_01KEZF7C008YPRCK7VDKTGWR31".
-             */
-            "order_line_item_id": string | null;
-            /** The product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
-            "product_id": string;
-            /**
-             * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One
-             * occurrence of a cause keeping the key disabled.
-             */
-            "restrictions": Array<LicenseKeyRestriction>;
-            /** How the key was supplied. Value enum: "generated", "pool". */
-            "source": "generated" | "pool" | (string & {});
-            /**
-             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
-             * "active", "disabled", "expired".
-             */
-            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
-            /**
-             * The owning subscription. Null when the key belongs to an order line. Example:
-             * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-             */
-            "subscription_id": string | null;
-            /**
-             * The owning subscription line. Null when the key belongs to an order line. Example:
-             * "sli_01KEZF7C00PPWVJ2N321V84ASA".
-             */
-            "subscription_line_item_id": string | null;
-            /**
-             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
-             * [] (Value): string. Value enum: "disable", "reinstate".
-             */
-            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
-            /** The unit of the owning line, starting at 1. Format: int32. */
-            "unit_ordinal": number;
-            /**
-             * When the license key version last changed. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "updated_at": string;
-            /** The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-            "variant_id": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
+        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
+        "object": WebhookInvoice;
         /**
          * Previous values of changed top-level fields in data.object, at this delivery's API
          * version. Nested changes include the whole previous top-level value. A value is null when
          * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. activation_limit (Optional): integer or null.
-         * Maximum active installations. Null when activations are unlimited.
-         * activation_limit.anyOf[1] (Value): integer. Maximum active installations. Null when
-         * activations are unlimited. Format: int32. activation_limit.anyOf[2] (Value): null.
-         * active_activation_count (Optional): integer or null. Number of currently active
-         * installations. active_activation_count.anyOf[1] (Value): integer. Number of currently
-         * active installations. Format: int32. active_activation_count.anyOf[2] (Value): null.
-         * created_at (Optional): string or null. When the license key was issued.
-         * created_at.anyOf[1] (Value): string. When the license key was issued. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional):
-         * {@link ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present
-         * only when `expand` includes `customer`; `null` when expanded and there is no related
-         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
-         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The current
-         * customer of the owning order or subscription. Null when the order has no linked
-         * customer. customer_id.anyOf[1] (Value): string. The current customer of the owning order
-         * or subscription. Null when the order has no linked customer. Example:
-         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. expires_at
-         * (Optional): string or null. When the key expires. Null when no expiry is set.
-         * expires_at.anyOf[1] (Value): string. When the key expires. Null when no expiry is set.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null.
-         * key_last4 (Optional): string or null. Last four characters of the assigned key. Null
-         * when the key is awaiting assignment. key_last4.anyOf[1] (Value): string. Last four
-         * characters of the assigned key. Null when the key is awaiting assignment.
-         * key_last4.anyOf[2] (Value): null. license_key_id (Optional): string or null. Unique
-         * license key ID with the lk_ prefix. license_key_id.anyOf[1] (Value): string. Unique
-         * license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
-         * license_key_id.anyOf[2] (Value): null. license_key_pool_id (Optional): string or null.
-         * The source pool ID. Null when the key is generated. license_key_pool_id.anyOf[1]
-         * (Value): string. The source pool ID. Null when the key is generated. Example:
-         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". license_key_pool_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Merchant-defined key-value pairs.
-         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order
-         * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order.
-         * Present only when `expand` includes `order`; `null` when expanded and there is no
-         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
-         * order.anyOf[2] (Value): null. order_id (Optional): string or null. The owning order or
-         * the order that started the subscription. Null when a subscription has no starting order.
-         * order_id.anyOf[1] (Value): string. The owning order or the order that started the
-         * subscription. Null when a subscription has no starting order. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_line_item_id
-         * (Optional): string or null. The owning order line. Null when the key belongs to a
-         * subscription line. order_line_item_id.anyOf[1] (Value): string. The owning order line.
-         * Null when the key belongs to a subscription line. Example:
-         * "li_01KEZF7C008YPRCK7VDKTGWR31". order_line_item_id.anyOf[2] (Value): null. product_id
-         * (Optional): string or null. The product ID. product_id.anyOf[1] (Value): string. The
-         * product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value):
-         * null. restrictions (Optional): Array of {@link LicenseKeyRestrictionPreviousAttributes}
-         * or null. Restrictions currently in force. restrictions.anyOf[1] (Value): Array of {@link
-         * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
-         * restrictions.anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}.
-         * restrictions.anyOf[2] (Value): null. source (Optional): string or null. How the key was
-         * supplied. Value enum: "generated", "pool". source.anyOf[1] (Value): string. How the key
-         * was supplied. Value enum: "generated", "pool". source.anyOf[2] (Value): null. status
-         * (Optional): string or null. Whether the key is usable. Expiry takes effect at
-         * expires_at. Value enum: "pending", "active", "disabled", "expired". status.anyOf[1]
-         * (Value): string. Whether the key is usable. Expiry takes effect at expires_at. Value
-         * enum: "pending", "active", "disabled", "expired". status.anyOf[2] (Value): null.
-         * subscription_id (Optional): string or null. The owning subscription. Null when the key
-         * belongs to an order line. subscription_id.anyOf[1] (Value): string. The owning
-         * subscription. Null when the key belongs to an order line. Example:
+         * state, including synthetic test events. cc_emails (Optional): Array of string or null.
+         * Additional recipients copied on the invoice email and every reminder. cc_emails.anyOf[1]
+         * (Value): Array of string. Additional recipients copied on the invoice email and every
+         * reminder. cc_emails.anyOf[1][] (Value): string. cc_emails.anyOf[2] (Value): null.
+         * closed_at (Optional): string or null. When the current closed interval began. Cleared
+         * when status returns to open or partially_paid. A direct move between closed statuses
+         * preserves this timestamp. closed_at.anyOf[1] (Value): string. When the current closed
+         * interval began. Cleared when status returns to open or partially_paid. A direct move
+         * between closed statuses preserves this timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. collection (Optional): {@link
+         * InvoiceCollectionPreviousAttributes} or null. How this invoice is collected, resolved
+         * when the draft is written. Send this object back when updating its collection policy.
+         * collection.anyOf[1] (Value): {@link InvoiceCollectionPreviousAttributes}.
+         * collection.anyOf[2] (Value): null. collection_block_status (Optional): string or null.
+         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
+         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
+         * "inventory_blocked", "resolved". collection_block_status.anyOf[1] (Value): string.
+         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
+         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
+         * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
+         * (Value): string. When the invoice was created. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
+         * Returned only with expand=customer. Present only when `expand` includes `customer`;
+         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
+         * ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value): null. customer_id
+         * (Optional): string or null. Customer billed by this invoice. Absent when the invoice has
+         * no customer. customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
+         * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+         * customer_id.anyOf[2] (Value): null. delivery_mode (Optional): string or null. How issue
+         * delivered the invoice. Value enum: "email", "caller_managed". delivery_mode.anyOf[1]
+         * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
+         * delivery_mode.anyOf[2] (Value): null. due_date (Optional): string or null. Calendar due
+         * date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The outstanding
+         * balance becomes overdue only after this date ends. Automatic collection runs at the
+         * later of issue and the start of this date. With payment terms, issue computes this date
+         * from issued_at. Absent when there is no due date. due_date.anyOf[1] (Value): string.
+         * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The
+         * outstanding balance becomes overdue only after this date ends. Automatic collection runs
+         * at the later of issue and the start of this date. With payment terms, issue computes
+         * this date from issued_at. Absent when there is no due date. Format: date. Example:
+         * "2026-08-02". due_date.anyOf[2] (Value): null. external_reference_id (Optional): string
+         * or null. Caller-owned identifier for this resource in an external system. Use it as your
+         * sync key: it isn't printed on the invoice. `null` when unset.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. Use it as your sync key: it isn't printed on the
+         * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. footer (Optional): string or null. Fine
+         * print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
+         * unset. footer.anyOf[1] (Value): string. Fine print at the bottom of the invoice and PDF.
+         * It cannot change after issue. `null` when unset. footer.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. invoice_id (Optional): string or null. Flint
+         * invoice ID. invoice_id.anyOf[1] (Value): string. Flint invoice ID. Example:
+         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. invoice_number
+         * (Optional): string or null. Sequential document number assigned when the invoice is
+         * issued. Numbering is per merchant, with test and live mode numbered independently.
+         * invoice_number.anyOf[1] (Value): string. Sequential document number assigned when the
+         * invoice is issued. Numbering is per merchant, with test and live mode numbered
+         * independently. invoice_number.anyOf[2] (Value): null. is_overdue (Optional): boolean or
+         * null. Whether the invoice is open or partially_paid and past due with a balance
+         * remaining. Without schedule_entries, the due_date has ended in timezone (UTC when
+         * absent) and outstanding_money is above zero; with them, at least one entry is overdue.
+         * Computed when the invoice is read. is_overdue.anyOf[1] (Value): boolean. Whether the
+         * invoice is open or partially_paid and past due with a balance remaining. Without
+         * schedule_entries, the due_date has ended in timezone (UTC when absent) and
+         * outstanding_money is above zero; with them, at least one entry is overdue. Computed when
+         * the invoice is read. is_overdue.anyOf[2] (Value): null. issued_at (Optional): string or
+         * null. When the invoice was issued. Absent on a draft. issued_at.anyOf[1] (Value):
+         * string. When the invoice was issued. Absent on a draft. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". issued_at.anyOf[2] (Value): null. late_fees (Optional): Array of
+         * {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on this invoice,
+         * each with its paid, waived, written-off, and outstanding amounts.
+         * settlement_amounts.late_fee_money is their assessed total minus waivers.
+         * late_fees.anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late fees
+         * assessed on this invoice, each with its paid, waived, written-off, and outstanding
+         * amounts. settlement_amounts.late_fee_money is their assessed total minus waivers.
+         * late_fees.anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}.
+         * late_fees.anyOf[2] (Value): null. memo (Optional): string or null. Message to the
+         * customer, printed on the invoice and PDF. It cannot change after issue. `null` when
+         * unset. memo.anyOf[1] (Value): string. Message to the customer, printed on the invoice
+         * and PDF. It cannot change after issue. `null` when unset. memo.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. Merchant that owns this invoice.
+         * merchant_id.anyOf[1] (Value): string. Merchant that owns this invoice. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
+         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
+         * ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order. Returned
+         * only with expand=order. Present only when `expand` includes `order`; `null` when
+         * expanded and there is no related order. order.anyOf[1] (Value): {@link
+         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
+         * (Optional): string or null. The order this invoice bills. Every invoice has one; quick
+         * pay creates it. order_id.anyOf[1] (Value): string. The order this invoice bills. Every
+         * invoice has one; quick pay creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_id.anyOf[2] (Value): null. paid_at (Optional): string or null. When the invoice
+         * most recently became paid. Cleared when status leaves paid and set again on a later paid
+         * transition. paid_at.anyOf[1] (Value): string. When the invoice most recently became
+         * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". paid_at.anyOf[2] (Value): null. payment_due
+         * (Optional): {@link InvoicePaymentDuePreviousAttributes} or null. The resolved due-date
+         * policy. Send this object back when updating the draft; payment_terms captures the term's
+         * current revision again. payment_due.anyOf[1] (Value): {@link
+         * InvoicePaymentDuePreviousAttributes}. payment_due.anyOf[2] (Value): null.
+         * payment_terms_snapshot (Optional): {@link InvoicePaymentTermsSnapshotPreviousAttributes}
+         * or null. The payment term captured on the draft, with its due date rule and late fee
+         * policy. Later changes to the payment term don't affect this invoice.
+         * payment_terms_snapshot.anyOf[1] (Value): {@link
+         * InvoicePaymentTermsSnapshotPreviousAttributes}. payment_terms_snapshot.anyOf[2] (Value):
+         * null. platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes} or null.
+         * The active rule for payments Flint collects for this invoice. Omitted when no rule is
+         * set. platform_fee_rule.anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}.
+         * platform_fee_rule.anyOf[2] (Value): null. po_number (Optional): string or null. The
+         * buyer's purchase order number, printed on the invoice and PDF. It cannot change after
+         * issue. `null` when unset. po_number.anyOf[1] (Value): string. The buyer's purchase order
+         * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
+         * po_number.anyOf[2] (Value): null. pricing_amounts (Optional): {@link
+         * PricingAmountsPreviousAttributes} or null. The invoice pricing totals, frozen at issue.
+         * A draft previews the backing order. total_money excludes late fees, which are in
+         * settlement_amounts.late_fee_money. pricing_amounts.anyOf[1] (Value): {@link
+         * PricingAmountsPreviousAttributes}. pricing_amounts.anyOf[2] (Value): null.
+         * recipient_email (Optional): string or null. Where Flint emails the invoice and its
+         * reminders. Email delivery requires it at issue. `null` when unset.
+         * recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice and its
+         * reminders. Email delivery requires it at issue. `null` when unset.
+         * recipient_email.anyOf[2] (Value): null. reference (Optional): string or null. Your
+         * reference for the invoice, printed on the invoice and PDF. The buyer's purchase order
+         * number goes in po_number. It cannot change after issue. `null` when unset.
+         * reference.anyOf[1] (Value): string. Your reference for the invoice, printed on the
+         * invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change
+         * after issue. `null` when unset. reference.anyOf[2] (Value): null. refund_status
+         * (Optional): string or null. How much of the collected money has been refunded. It
+         * doesn't change status. Value enum: "none", "partially_refunded", "refunded".
+         * refund_status.anyOf[1] (Value): string. How much of the collected money has been
+         * refunded. It doesn't change status. Value enum: "none", "partially_refunded",
+         * "refunded". refund_status.anyOf[2] (Value): null. reminders_paused (Optional): boolean
+         * or null. Whether automatic reminders are paused. Set reminders_paused on PATCH
+         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[1] (Value): boolean.
+         * Whether automatic reminders are paused. Set reminders_paused on PATCH
+         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[2] (Value): null.
+         * reminders_paused_at (Optional): string or null. When automatic reminders were paused.
+         * Absent while reminders are active. reminders_paused_at.anyOf[1] (Value): string. When
+         * automatic reminders were paused. Absent while reminders are active. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". reminders_paused_at.anyOf[2] (Value): null.
+         * remit_to_address (Optional): {@link AddressPreviousAttributes} or null. Where the buyer
+         * sends offline payments, shown on the invoice. Defaults to the invoice settings remit-to
+         * address. remit_to_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
+         * remit_to_address.anyOf[2] (Value): null. schedule_entries (Optional): Array of {@link
+         * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule
+         * order. Always [] when the invoice has no schedule and is collected in one balance.
+         * schedule_entries.anyOf[1] (Value): Array of {@link
+         * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always
+         * [] when the invoice has no schedule and is collected in one balance.
+         * schedule_entries.anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}.
+         * schedule_entries.anyOf[2] (Value): null. scheduled_issue_at (Optional): string or null.
+         * When Flint will issue and deliver this draft. `null` when no issue is scheduled. Cleared
+         * when the draft is issued or voided, or when you send null. scheduled_issue_at.anyOf[1]
+         * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
+         * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". scheduled_issue_at.anyOf[2] (Value): null.
+         * service_date (Optional): string or null. The calendar date of the billed service, in
+         * YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion.
+         * `null` when unset. service_date.anyOf[1] (Value): string. The calendar date of the
+         * billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without
+         * timezone conversion. `null` when unset. Format: date. Example: "2026-08-02".
+         * service_date.anyOf[2] (Value): null. settlement_amounts (Optional): {@link
+         * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
+         * allocated credit notes, late fees, and the remaining invoice balance. What is still
+         * owed: pricing_amounts.total_money + late_fee_money - paid_money - credited_money -
+         * written_off_money, never below zero. 0 on paid, credited, uncollectible, and voided
+         * invoices; equal to pricing_amounts.total_money on a draft. Refunds and card chargebacks
+         * don't change it. Lost bank returns reopen the balance. settlement_amounts.anyOf[1]
+         * (Value): {@link InvoiceSettlementAmountsPreviousAttributes}. settlement_amounts.anyOf[2]
+         * (Value): null. snapshot (Optional): {@link InvoiceSnapshotPreviousAttributes} or null.
+         * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
+         * draft previews the backing order; issue freezes it, and later order changes don't reach
+         * an issued invoice. snapshot.anyOf[1] (Value): {@link InvoiceSnapshotPreviousAttributes}.
+         * snapshot.anyOf[2] (Value): null. status (Optional): string or null. Current invoice
+         * status. paid and credited close the current balance and can reopen to open or
+         * partially_paid after a payment or credit allocation reversal; invoice.reopened reports
+         * that change. An uncollectible invoice accepts manual recovery payments and becomes paid
+         * when fully recovered; reversals restore the write-off. voided is final. Refunds change
+         * refund_status without reopening the balance. An ACH bank return reverses paid_money and
+         * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
+         * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
+         * "partially_paid", "paid", "voided", "uncollectible", "credited". status.anyOf[1]
+         * (Value): string. Current invoice status. paid and credited close the current balance and
+         * can reopen to open or partially_paid after a payment or credit allocation reversal;
+         * invoice.reopened reports that change. An uncollectible invoice accepts manual recovery
+         * payments and becomes paid when fully recovered; reversals restore the write-off. voided
+         * is final. Refunds change refund_status without reopening the balance. An ACH bank return
+         * reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money,
+         * the balance, and status unchanged; collecting it again requires a new invoice. Value
+         * enum: "draft", "open", "partially_paid", "paid", "voided", "uncollectible", "credited".
+         * status.anyOf[2] (Value): null. subscription_id (Optional): string or null. The
+         * subscription the backing order belongs to, copied when the draft is created and never
+         * changed. `null` when the order isn't part of a subscription. subscription_id.anyOf[1]
+         * (Value): string. The subscription the backing order belongs to, copied when the draft is
+         * created and never changed. `null` when the order isn't part of a subscription. Example:
          * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
-         * subscription_line_item_id (Optional): string or null. The owning subscription line. Null
-         * when the key belongs to an order line. subscription_line_item_id.anyOf[1] (Value):
-         * string. The owning subscription line. Null when the key belongs to an order line.
-         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". subscription_line_item_id.anyOf[2] (Value):
-         * null. supported_actions (Optional): Array of string or null. Lifecycle actions currently
-         * available for this key. [] enum: "disable", "reinstate". supported_actions.anyOf[1]
-         * (Value): Array of string. Lifecycle actions currently available for this key. [] enum:
-         * "disable", "reinstate". supported_actions.anyOf[1][] (Value): string. Value enum:
-         * "disable", "reinstate". supported_actions.anyOf[2] (Value): null. unit_ordinal
-         * (Optional): integer or null. The unit of the owning line, starting at 1.
-         * unit_ordinal.anyOf[1] (Value): integer. The unit of the owning line, starting at 1.
-         * Format: int32. unit_ordinal.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. When the license key version last changed. updated_at.anyOf[1] (Value): string.
-         * When the license key version last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
-         * or null. The product variant ID. variant_id.anyOf[1] (Value): string. The product
-         * variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". variant_id.anyOf[2] (Value):
-         * null. version (Optional): integer or null. Persisted version of this resource's owned
-         * state. Expanded resources and external observations can change independently.
-         * version.anyOf[1] (Value): integer. Persisted version of this resource's owned state.
-         * Expanded resources and external observations can change independently. Format: uint64.
-         * minimum: 1. version.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Lifecycle actions Flint accepts
+         * for this resource now, based on stored state. Independent of the caller's permissions;
+         * each action still requires its route's scope. Always [] when no action is available. []
+         * enum: "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[1]
+         * (Value): Array of string. Lifecycle actions Flint accepts for this resource now, based
+         * on stored state. Independent of the caller's permissions; each action still requires its
+         * route's scope. Always [] when no action is available. [] enum: "collect", "issue",
+         * "mark_uncollectible", "void". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[2] (Value):
+         * null. timezone (Optional): string or null. IANA time zone snapshot for invoice due
+         * dates, reminders, and late fee calendar days. Taken from the merchant's timezone when
+         * the draft is written, or UTC when unset. Later merchant changes do not alter this
+         * invoice's calendar. timezone.anyOf[1] (Value): string. IANA time zone snapshot for
+         * invoice due dates, reminders, and late fee calendar days. Taken from the merchant's
+         * timezone when the draft is written, or UTC when unset. Later merchant changes do not
+         * alter this invoice's calendar. timezone.anyOf[2] (Value): null. uncollectible_at
+         * (Optional): string or null. When the invoice was marked uncollectible.
+         * uncollectible_at.anyOf[1] (Value): string. When the invoice was marked uncollectible.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". uncollectible_at.anyOf[2] (Value):
+         * null. updated_at (Optional): string or null. When the invoice last changed.
+         * updated_at.anyOf[1] (Value): string. When the invoice last changed. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current invoice version. Send this as expected_version when updating
+         * the draft. version.anyOf[1] (Value): integer. Current invoice version. Send this as
+         * expected_version when updating the draft. Format: int64. minimum: 1. version.anyOf[2]
+         * (Value): null. viewed_at (Optional): string or null. When the buyer first opened the
+         * invoice through its hosted invoice link. Recorded on a best-effort basis.
+         * viewed_at.anyOf[1] (Value): string. When the buyer first opened the invoice through its
+         * hosted invoice link. Recorded on a best-effort basis. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". viewed_at.anyOf[2] (Value): null. voided_at (Optional): string
+         * or null. When the invoice was voided. voided_at.anyOf[1] (Value): string. When the
+         * invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * voided_at.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
             /**
-             * Maximum active installations. Null when activations are unlimited. anyOf[1] (Value):
-             * integer. Maximum active installations. Null when activations are unlimited. Format:
-             * int32. anyOf[2] (Value): null.
+             * Additional recipients copied on the invoice email and every reminder. anyOf[1]
+             * (Value): Array of string. Additional recipients copied on the invoice email and
+             * every reminder. anyOf[1][] (Value): string. anyOf[2] (Value): null.
              */
-            "activation_limit"?: ((number) | (null));
+            "cc_emails"?: ((Array<string>) | (null));
             /**
-             * Number of currently active installations. anyOf[1] (Value): integer. Number of
-             * currently active installations. Format: int32. anyOf[2] (Value): null.
+             * When the current closed interval began. Cleared when status returns to open or
+             * partially_paid. A direct move between closed statuses preserves this timestamp.
+             * anyOf[1] (Value): string. When the current closed interval began. Cleared when
+             * status returns to open or partially_paid. A direct move between closed statuses
+             * preserves this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
              */
-            "active_activation_count"?: ((number) | (null));
+            "closed_at"?: ((string) | (null));
             /**
-             * When the license key was issued. anyOf[1] (Value): string. When the license key was
-             * issued. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             * How this invoice is collected, resolved when the draft is written. Send this object
+             * back when updating its collection policy. anyOf[1] (Value): {@link
+             * InvoiceCollectionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
+            /**
+             * Whether collection is blocked. While it is inventory_blocked, collection attempts
+             * return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
+             * "none", "inventory_blocked", "resolved". anyOf[1] (Value): string. Whether
+             * collection is blocked. While it is inventory_blocked, collection attempts return 409
+             * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
+             * "inventory_blocked", "resolved". anyOf[2] (Value): null.
+             */
+            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
+            /**
+             * When the invoice was created. anyOf[1] (Value): string. When the invoice was
+             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "created_at"?: ((string) | (null));
             /**
-             * The linked customer. Present only when `expand` includes `customer`; `null` when
-             * expanded and there is no related customer. anyOf[1] (Value): {@link
-             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             * Summary of the billed customer. Returned only with expand=customer. Present only
+             * when `expand` includes `customer`; `null` when expanded and there is no related
+             * customer. anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
              */
             "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
             /**
-             * The current customer of the owning order or subscription. Null when the order has no
-             * linked customer. anyOf[1] (Value): string. The current customer of the owning order
-             * or subscription. Null when the order has no linked customer. Example:
-             * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             * Customer billed by this invoice. Absent when the invoice has no customer. anyOf[1]
+             * (Value): string. Customer billed by this invoice. Absent when the invoice has no
+             * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
              */
             "customer_id"?: ((string) | (null));
             /**
-             * When the key expires. Null when no expiry is set. anyOf[1] (Value): string. When the
-             * key expires. Null when no expiry is set. Format: date-time. Example:
+             * How issue delivered the invoice. Value enum: "email", "caller_managed". anyOf[1]
+             * (Value): string. How issue delivered the invoice. Value enum: "email",
+             * "caller_managed". anyOf[2] (Value): null.
+             */
+            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
+            /**
+             * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent).
+             * The outstanding balance becomes overdue only after this date ends. Automatic
+             * collection runs at the later of issue and the start of this date. With payment
+             * terms, issue computes this date from issued_at. Absent when there is no due date.
+             * anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD format, interpreted in
+             * timezone (UTC when absent). The outstanding balance becomes overdue only after this
+             * date ends. Automatic collection runs at the later of issue and the start of this
+             * date. With payment terms, issue computes this date from issued_at. Absent when there
+             * is no due date. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
+             */
+            "due_date"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. Use it as your sync
+             * key: it isn't printed on the invoice. `null` when unset. anyOf[1] (Value): string.
+             * Caller-owned identifier for this resource in an external system. Use it as your sync
+             * key: it isn't printed on the invoice. `null` when unset. minLength: 1. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Fine print at the bottom of the invoice and PDF. It cannot change after issue.
+             * `null` when unset. anyOf[1] (Value): string. Fine print at the bottom of the invoice
+             * and PDF. It cannot change after issue. `null` when unset. anyOf[2] (Value): null.
+             */
+            "footer"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
+             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
+             * Idempotency-Key of the request that created this resource. `null` when that request
+             * sent no key, Flint created the resource, the reader isn't the caller that created it
+             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
+             * or the caller that created an older record is unknown. Filter its list with
+             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+             * webhook events, can return `null`. To find a key that a replay returns as `null`,
+             * read the resource. Buyer sessions on routes shared with merchants get `null`.
+             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Flint invoice ID. anyOf[1] (Value): string. Flint invoice ID. Example:
+             * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
+             */
+            "invoice_id"?: ((string) | (null));
+            /**
+             * Sequential document number assigned when the invoice is issued. Numbering is per
+             * merchant, with test and live mode numbered independently. anyOf[1] (Value): string.
+             * Sequential document number assigned when the invoice is issued. Numbering is per
+             * merchant, with test and live mode numbered independently. anyOf[2] (Value): null.
+             */
+            "invoice_number"?: ((string) | (null));
+            /**
+             * Whether the invoice is open or partially_paid and past due with a balance remaining.
+             * Without schedule_entries, the due_date has ended in timezone (UTC when absent) and
+             * outstanding_money is above zero; with them, at least one entry is overdue. Computed
+             * when the invoice is read. anyOf[1] (Value): boolean. Whether the invoice is open or
+             * partially_paid and past due with a balance remaining. Without schedule_entries, the
+             * due_date has ended in timezone (UTC when absent) and outstanding_money is above
+             * zero; with them, at least one entry is overdue. Computed when the invoice is read.
+             * anyOf[2] (Value): null.
+             */
+            "is_overdue"?: ((boolean) | (null));
+            /**
+             * When the invoice was issued. Absent on a draft. anyOf[1] (Value): string. When the
+             * invoice was issued. Absent on a draft. Format: date-time. Example:
              * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
-            "expires_at"?: ((string) | (null));
+            "issued_at"?: ((string) | (null));
             /**
-             * Last four characters of the assigned key. Null when the key is awaiting assignment.
-             * anyOf[1] (Value): string. Last four characters of the assigned key. Null when the
-             * key is awaiting assignment. anyOf[2] (Value): null.
-             */
-            "key_last4"?: ((string) | (null));
-            /**
-             * Unique license key ID with the lk_ prefix. anyOf[1] (Value): string. Unique license
-             * key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". anyOf[2]
+             * Late fees assessed on this invoice, each with its paid, waived, written-off, and
+             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
+             * waivers. anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late
+             * fees assessed on this invoice, each with its paid, waived, written-off, and
+             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
+             * waivers. anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}. anyOf[2]
              * (Value): null.
              */
-            "license_key_id"?: ((string) | (null));
+            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
             /**
-             * The source pool ID. Null when the key is generated. anyOf[1] (Value): string. The
-             * source pool ID. Null when the key is generated. Example:
-             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". anyOf[2] (Value): null.
-             */
-            "license_key_pool_id"?: ((string) | (null));
-            /**
-             * Merchant-defined key-value pairs. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * Message to the customer, printed on the invoice and PDF. It cannot change after
+             * issue. `null` when unset. anyOf[1] (Value): string. Message to the customer, printed
+             * on the invoice and PDF. It cannot change after issue. `null` when unset. anyOf[2]
              * (Value): null.
+             */
+            "memo"?: ((string) | (null));
+            /**
+             * Merchant that owns this invoice. anyOf[1] (Value): string. Merchant that owns this
+             * invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
+             * null.
              */
             "metadata"?: ((MetadataMap) | (null));
             /**
-             * The linked order. Present only when `expand` includes `order`; `null` when expanded
-             * and there is no related order. anyOf[1] (Value): {@link
-             * ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             * Summary of the backing order. Returned only with expand=order. Present only when
+             * `expand` includes `order`; `null` when expanded and there is no related order.
+             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
+             * null.
              */
             "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
             /**
-             * The owning order or the order that started the subscription. Null when a
-             * subscription has no starting order. anyOf[1] (Value): string. The owning order or
-             * the order that started the subscription. Null when a subscription has no starting
-             * order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             * The order this invoice bills. Every invoice has one; quick pay creates it. anyOf[1]
+             * (Value): string. The order this invoice bills. Every invoice has one; quick pay
+             * creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
              */
             "order_id"?: ((string) | (null));
             /**
-             * The owning order line. Null when the key belongs to a subscription line. anyOf[1]
-             * (Value): string. The owning order line. Null when the key belongs to a subscription
-             * line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value): null.
+             * When the invoice most recently became paid. Cleared when status leaves paid and set
+             * again on a later paid transition. anyOf[1] (Value): string. When the invoice most
+             * recently became paid. Cleared when status leaves paid and set again on a later paid
+             * transition. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
              */
-            "order_line_item_id"?: ((string) | (null));
+            "paid_at"?: ((string) | (null));
             /**
-             * The product ID. anyOf[1] (Value): string. The product ID. Example:
-             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             * The resolved due-date policy. Send this object back when updating the draft;
+             * payment_terms captures the term's current revision again. anyOf[1] (Value): {@link
+             * InvoicePaymentDuePreviousAttributes}. anyOf[2] (Value): null.
              */
-            "product_id"?: ((string) | (null));
+            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
             /**
-             * Restrictions currently in force. anyOf[1] (Value): Array of {@link
-             * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
-             * anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}. anyOf[2]
+             * The payment term captured on the draft, with its due date rule and late fee policy.
+             * Later changes to the payment term don't affect this invoice. anyOf[1] (Value):
+             * {@link InvoicePaymentTermsSnapshotPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
+            /**
+             * The active rule for payments Flint collects for this invoice. Omitted when no rule
+             * is set. anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}. anyOf[2]
              * (Value): null.
              */
-            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
             /**
-             * How the key was supplied. Value enum: "generated", "pool". anyOf[1] (Value): string.
-             * How the key was supplied. Value enum: "generated", "pool". anyOf[2] (Value): null.
+             * The buyer's purchase order number, printed on the invoice and PDF. It cannot change
+             * after issue. `null` when unset. anyOf[1] (Value): string. The buyer's purchase order
+             * number, printed on the invoice and PDF. It cannot change after issue. `null` when
+             * unset. anyOf[2] (Value): null.
              */
-            "source"?: (("generated" | "pool" | (string & {})) | (null));
+            "po_number"?: ((string) | (null));
             /**
-             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
-             * "active", "disabled", "expired". anyOf[1] (Value): string. Whether the key is
-             * usable. Expiry takes effect at expires_at. Value enum: "pending", "active",
-             * "disabled", "expired". anyOf[2] (Value): null.
+             * The invoice pricing totals, frozen at issue. A draft previews the backing order.
+             * total_money excludes late fees, which are in settlement_amounts.late_fee_money.
+             * anyOf[1] (Value): {@link PricingAmountsPreviousAttributes}. anyOf[2] (Value): null.
              */
-            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
+            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
             /**
-             * The owning subscription. Null when the key belongs to an order line. anyOf[1]
-             * (Value): string. The owning subscription. Null when the key belongs to an order
-             * line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             * Where Flint emails the invoice and its reminders. Email delivery requires it at
+             * issue. `null` when unset. anyOf[1] (Value): string. Where Flint emails the invoice
+             * and its reminders. Email delivery requires it at issue. `null` when unset. anyOf[2]
+             * (Value): null.
+             */
+            "recipient_email"?: ((string) | (null));
+            /**
+             * Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase
+             * order number goes in po_number. It cannot change after issue. `null` when unset.
+             * anyOf[1] (Value): string. Your reference for the invoice, printed on the invoice and
+             * PDF. The buyer's purchase order number goes in po_number. It cannot change after
+             * issue. `null` when unset. anyOf[2] (Value): null.
+             */
+            "reference"?: ((string) | (null));
+            /**
+             * How much of the collected money has been refunded. It doesn't change status. Value
+             * enum: "none", "partially_refunded", "refunded". anyOf[1] (Value): string. How much
+             * of the collected money has been refunded. It doesn't change status. Value enum:
+             * "none", "partially_refunded", "refunded". anyOf[2] (Value): null.
+             */
+            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
+            /**
+             * Whether automatic reminders are paused. Set reminders_paused on PATCH
+             * /v1/invoices/{invoice_id} to change it. anyOf[1] (Value): boolean. Whether automatic
+             * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to
+             * change it. anyOf[2] (Value): null.
+             */
+            "reminders_paused"?: ((boolean) | (null));
+            /**
+             * When automatic reminders were paused. Absent while reminders are active. anyOf[1]
+             * (Value): string. When automatic reminders were paused. Absent while reminders are
+             * active. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "reminders_paused_at"?: ((string) | (null));
+            /**
+             * Where the buyer sends offline payments, shown on the invoice. Defaults to the
+             * invoice settings remit-to address. anyOf[1] (Value): {@link
+             * AddressPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
+            /**
+             * The payment schedule, in schedule order. Always [] when the invoice has no schedule
+             * and is collected in one balance. anyOf[1] (Value): Array of {@link
+             * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order.
+             * Always [] when the invoice has no schedule and is collected in one balance.
+             * anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
+            /**
+             * When Flint will issue and deliver this draft. `null` when no issue is scheduled.
+             * Cleared when the draft is issued or voided, or when you send null. anyOf[1] (Value):
+             * string. When Flint will issue and deliver this draft. `null` when no issue is
+             * scheduled. Cleared when the draft is issued or voided, or when you send null.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "scheduled_issue_at"?: ((string) | (null));
+            /**
+             * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF
+             * print it as written, without timezone conversion. `null` when unset. anyOf[1]
+             * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The
+             * invoice and PDF print it as written, without timezone conversion. `null` when unset.
+             * Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
+             */
+            "service_date"?: ((string) | (null));
+            /**
+             * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining
+             * invoice balance. What is still owed: pricing_amounts.total_money + late_fee_money -
+             * paid_money - credited_money - written_off_money, never below zero. 0 on paid,
+             * credited, uncollectible, and voided invoices; equal to pricing_amounts.total_money
+             * on a draft. Refunds and card chargebacks don't change it. Lost bank returns reopen
+             * the balance. anyOf[1] (Value): {@link InvoiceSettlementAmountsPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
+            /**
+             * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
+             * draft previews the backing order; issue freezes it, and later order changes don't
+             * reach an issued invoice. anyOf[1] (Value): {@link
+             * InvoiceSnapshotPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
+            /**
+             * Current invoice status. paid and credited close the current balance and can reopen
+             * to open or partially_paid after a payment or credit allocation reversal;
+             * invoice.reopened reports that change. An uncollectible invoice accepts manual
+             * recovery payments and becomes paid when fully recovered; reversals restore the
+             * write-off. voided is final. Refunds change refund_status without reopening the
+             * balance. An ACH bank return reverses paid_money and reopens the balance. A lost card
+             * chargeback leaves paid_money, the balance, and status unchanged; collecting it again
+             * requires a new invoice. Value enum: "draft", "open", "partially_paid", "paid",
+             * "voided", "uncollectible", "credited". anyOf[1] (Value): string. Current invoice
+             * status. paid and credited close the current balance and can reopen to open or
+             * partially_paid after a payment or credit allocation reversal; invoice.reopened
+             * reports that change. An uncollectible invoice accepts manual recovery payments and
+             * becomes paid when fully recovered; reversals restore the write-off. voided is final.
+             * Refunds change refund_status without reopening the balance. An ACH bank return
+             * reverses paid_money and reopens the balance. A lost card chargeback leaves
+             * paid_money, the balance, and status unchanged; collecting it again requires a new
+             * invoice. Value enum: "draft", "open", "partially_paid", "paid", "voided",
+             * "uncollectible", "credited". anyOf[2] (Value): null.
+             */
+            "status"?: (("draft"
+                | "open"
+                | "partially_paid"
+                | "paid"
+                | "voided"
+                | "uncollectible"
+                | "credited"
+                | (string & {}))
+                | (null));
+            /**
+             * The subscription the backing order belongs to, copied when the draft is created and
+             * never changed. `null` when the order isn't part of a subscription. anyOf[1] (Value):
+             * string. The subscription the backing order belongs to, copied when the draft is
+             * created and never changed. `null` when the order isn't part of a subscription.
+             * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
              */
             "subscription_id"?: ((string) | (null));
             /**
-             * The owning subscription line. Null when the key belongs to an order line. anyOf[1]
-             * (Value): string. The owning subscription line. Null when the key belongs to an order
-             * line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". anyOf[2] (Value): null.
+             * Lifecycle actions Flint accepts for this resource now, based on stored state.
+             * Independent of the caller's permissions; each action still requires its route's
+             * scope. Always [] when no action is available. [] enum: "collect", "issue",
+             * "mark_uncollectible", "void". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts for this resource now, based on stored state. Independent of the
+             * caller's permissions; each action still requires its route's scope. Always [] when
+             * no action is available. [] enum: "collect", "issue", "mark_uncollectible", "void".
+             * anyOf[1][] (Value): string. Value enum: "collect", "issue", "mark_uncollectible",
+             * "void". anyOf[2] (Value): null.
              */
-            "subscription_line_item_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
             /**
-             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
-             * anyOf[1] (Value): Array of string. Lifecycle actions currently available for this
-             * key. [] enum: "disable", "reinstate". anyOf[1][] (Value): string. Value enum:
-             * "disable", "reinstate". anyOf[2] (Value): null.
+             * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar
+             * days. Taken from the merchant's timezone when the draft is written, or UTC when
+             * unset. Later merchant changes do not alter this invoice's calendar. anyOf[1]
+             * (Value): string. IANA time zone snapshot for invoice due dates, reminders, and late
+             * fee calendar days. Taken from the merchant's timezone when the draft is written, or
+             * UTC when unset. Later merchant changes do not alter this invoice's calendar.
+             * anyOf[2] (Value): null.
              */
-            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
+            "timezone"?: ((string) | (null));
             /**
-             * The unit of the owning line, starting at 1. anyOf[1] (Value): integer. The unit of
-             * the owning line, starting at 1. Format: int32. anyOf[2] (Value): null.
-             */
-            "unit_ordinal"?: ((number) | (null));
-            /**
-             * When the license key version last changed. anyOf[1] (Value): string. When the
-             * license key version last changed. Format: date-time. Example:
+             * When the invoice was marked uncollectible. anyOf[1] (Value): string. When the
+             * invoice was marked uncollectible. Format: date-time. Example:
              * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "uncollectible_at"?: ((string) | (null));
+            /**
+             * When the invoice last changed. anyOf[1] (Value): string. When the invoice last
+             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
              */
             "updated_at"?: ((string) | (null));
             /**
-             * The product variant ID. anyOf[1] (Value): string. The product variant ID. Example:
-             * "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value): null.
-             */
-            "variant_id"?: ((string) | (null));
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             * Current invoice version. Send this as expected_version when updating the draft.
+             * anyOf[1] (Value): integer. Current invoice version. Send this as expected_version
+             * when updating the draft. Format: int64. minimum: 1. anyOf[2] (Value): null.
              */
             "version"?: ((number) | (null));
+            /**
+             * When the buyer first opened the invoice through its hosted invoice link. Recorded on
+             * a best-effort basis. anyOf[1] (Value): string. When the buyer first opened the
+             * invoice through its hosted invoice link. Recorded on a best-effort basis. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "viewed_at"?: ((string) | (null));
+            /**
+             * When the invoice was voided. anyOf[1] (Value): string. When the invoice was voided.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "voided_at"?: ((string) | (null));
         });
     };
     /** Value enum: "installed_merchants". */
     "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "license_key.updated". */
-    "event_type"?: "license_key.updated";
+    /** Value enum: "invoice.voided". */
+    "event_type"?: "invoice.voided";
     /**
      *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
      * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
@@ -959,20 +1394,3283 @@ export type LicenseKeyUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEn
     });
 });
 /**
- * The `license_key.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
+ * The `invoice.voided` webhook payload for the `merchant` event source. Fields shared by merchant
+ * webhook payloads.
  */
-export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+export type InvoiceVoidedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookInvoice}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `public_url`. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.cc_emails (Optional): Array of string or null.
+     * Additional recipients copied on the invoice email and every reminder.
+     * previous_attributes.cc_emails.anyOf[1] (Value): Array of string. Additional recipients
+     * copied on the invoice email and every reminder. previous_attributes.cc_emails.anyOf[1][]
+     * (Value): string. previous_attributes.cc_emails.anyOf[2] (Value): null.
+     * previous_attributes.closed_at (Optional): string or null. When the current closed interval
+     * began. Cleared when status returns to open or partially_paid. A direct move between closed
+     * statuses preserves this timestamp. previous_attributes.closed_at.anyOf[1] (Value): string.
+     * When the current closed interval began. Cleared when status returns to open or
+     * partially_paid. A direct move between closed statuses preserves this timestamp. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.closed_at.anyOf[2] (Value):
+     * null. previous_attributes.collection (Optional): {@link InvoiceCollectionPreviousAttributes}
+     * or null. How this invoice is collected, resolved when the draft is written. Send this object
+     * back when updating its collection policy. previous_attributes.collection.anyOf[1] (Value):
+     * {@link InvoiceCollectionPreviousAttributes}. previous_attributes.collection.anyOf[2]
+     * (Value): null. previous_attributes.collection_block_status (Optional): string or null.
+     * Whether collection is blocked. While it is inventory_blocked, collection attempts return 409
+     * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
+     * "inventory_blocked", "resolved". previous_attributes.collection_block_status.anyOf[1]
+     * (Value): string. Whether collection is blocked. While it is inventory_blocked, collection
+     * attempts return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
+     * "none", "inventory_blocked", "resolved".
+     * previous_attributes.collection_block_status.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the invoice was created.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the invoice was created.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer. Returned
+     * only with expand=customer. Present only when `expand` includes `customer`; `null` when
+     * expanded and there is no related customer. previous_attributes.customer.anyOf[1] (Value):
+     * {@link ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2]
+     * (Value): null. previous_attributes.customer_id (Optional): string or null. Customer billed
+     * by this invoice. Absent when the invoice has no customer.
+     * previous_attributes.customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
+     * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * previous_attributes.customer_id.anyOf[2] (Value): null. previous_attributes.delivery_mode
+     * (Optional): string or null. How issue delivered the invoice. Value enum: "email",
+     * "caller_managed". previous_attributes.delivery_mode.anyOf[1] (Value): string. How issue
+     * delivered the invoice. Value enum: "email", "caller_managed".
+     * previous_attributes.delivery_mode.anyOf[2] (Value): null. previous_attributes.due_date
+     * (Optional): string or null. Calendar due date in YYYY-MM-DD format, interpreted in timezone
+     * (UTC when absent). The outstanding balance becomes overdue only after this date ends.
+     * Automatic collection runs at the later of issue and the start of this date. With payment
+     * terms, issue computes this date from issued_at. Absent when there is no due date.
+     * previous_attributes.due_date.anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD
+     * format, interpreted in timezone (UTC when absent). The outstanding balance becomes overdue
+     * only after this date ends. Automatic collection runs at the later of issue and the start of
+     * this date. With payment terms, issue computes this date from issued_at. Absent when there is
+     * no due date. Format: date. Example: "2026-08-02". previous_attributes.due_date.anyOf[2]
+     * (Value): null. previous_attributes.external_reference_id (Optional): string or null.
+     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
+     * isn't printed on the invoice. `null` when unset.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. Use it as your sync key: it isn't printed on the
+     * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.footer
+     * (Optional): string or null. Fine print at the bottom of the invoice and PDF. It cannot
+     * change after issue. `null` when unset. previous_attributes.footer.anyOf[1] (Value): string.
+     * Fine print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
+     * unset. previous_attributes.footer.anyOf[2] (Value): null.
+     * previous_attributes.idempotency_key (Optional): string or null. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
+     * `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. Buyer sessions on routes shared with merchants get
+     * `null`. `/v1/me` responses do not include this field.
+     * previous_attributes.idempotency_key.anyOf[2] (Value): null. previous_attributes.invoice_id
+     * (Optional): string or null. Flint invoice ID. previous_attributes.invoice_id.anyOf[1]
+     * (Value): string. Flint invoice ID. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     * previous_attributes.invoice_id.anyOf[2] (Value): null. previous_attributes.invoice_number
+     * (Optional): string or null. Sequential document number assigned when the invoice is issued.
+     * Numbering is per merchant, with test and live mode numbered independently.
+     * previous_attributes.invoice_number.anyOf[1] (Value): string. Sequential document number
+     * assigned when the invoice is issued. Numbering is per merchant, with test and live mode
+     * numbered independently. previous_attributes.invoice_number.anyOf[2] (Value): null.
+     * previous_attributes.is_overdue (Optional): boolean or null. Whether the invoice is open or
+     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
+     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
+     * least one entry is overdue. Computed when the invoice is read.
+     * previous_attributes.is_overdue.anyOf[1] (Value): boolean. Whether the invoice is open or
+     * partially_paid and past due with a balance remaining. Without schedule_entries, the due_date
+     * has ended in timezone (UTC when absent) and outstanding_money is above zero; with them, at
+     * least one entry is overdue. Computed when the invoice is read.
+     * previous_attributes.is_overdue.anyOf[2] (Value): null. previous_attributes.issued_at
+     * (Optional): string or null. When the invoice was issued. Absent on a draft.
+     * previous_attributes.issued_at.anyOf[1] (Value): string. When the invoice was issued. Absent
+     * on a draft. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.issued_at.anyOf[2] (Value): null. previous_attributes.late_fees
+     * (Optional): Array of {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on
+     * this invoice, each with its paid, waived, written-off, and outstanding amounts.
+     * settlement_amounts.late_fee_money is their assessed total minus waivers.
+     * previous_attributes.late_fees.anyOf[1] (Value): Array of {@link
+     * InvoiceLateFeePreviousAttributes}. Late fees assessed on this invoice, each with its paid,
+     * waived, written-off, and outstanding amounts. settlement_amounts.late_fee_money is their
+     * assessed total minus waivers. previous_attributes.late_fees.anyOf[1][] (Value): {@link
+     * InvoiceLateFeePreviousAttributes}. previous_attributes.late_fees.anyOf[2] (Value): null.
+     * previous_attributes.memo (Optional): string or null. Message to the customer, printed on the
+     * invoice and PDF. It cannot change after issue. `null` when unset.
+     * previous_attributes.memo.anyOf[1] (Value): string. Message to the customer, printed on the
+     * invoice and PDF. It cannot change after issue. `null` when unset.
+     * previous_attributes.memo.anyOf[2] (Value): null. previous_attributes.merchant_id (Optional):
+     * string or null. Merchant that owns this invoice. previous_attributes.merchant_id.anyOf[1]
+     * (Value): string. Merchant that owns this invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata.
+     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
+     * {@link ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order.
+     * Returned only with expand=order. Present only when `expand` includes `order`; `null` when
+     * expanded and there is no related order. previous_attributes.order.anyOf[1] (Value): {@link
+     * ExpandedOrderSummaryPreviousAttributes}. previous_attributes.order.anyOf[2] (Value): null.
+     * previous_attributes.order_id (Optional): string or null. The order this invoice bills. Every
+     * invoice has one; quick pay creates it. previous_attributes.order_id.anyOf[1] (Value):
+     * string. The order this invoice bills. Every invoice has one; quick pay creates it. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value): null.
+     * previous_attributes.paid_at (Optional): string or null. When the invoice most recently
+     * became paid. Cleared when status leaves paid and set again on a later paid transition.
+     * previous_attributes.paid_at.anyOf[1] (Value): string. When the invoice most recently became
+     * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.paid_at.anyOf[2] (Value):
+     * null. previous_attributes.payment_due (Optional): {@link
+     * InvoicePaymentDuePreviousAttributes} or null. The resolved due-date policy. Send this object
+     * back when updating the draft; payment_terms captures the term's current revision again.
+     * previous_attributes.payment_due.anyOf[1] (Value): {@link
+     * InvoicePaymentDuePreviousAttributes}. previous_attributes.payment_due.anyOf[2] (Value):
+     * null. previous_attributes.payment_terms_snapshot (Optional): {@link
+     * InvoicePaymentTermsSnapshotPreviousAttributes} or null. The payment term captured on the
+     * draft, with its due date rule and late fee policy. Later changes to the payment term don't
+     * affect this invoice. previous_attributes.payment_terms_snapshot.anyOf[1] (Value): {@link
+     * InvoicePaymentTermsSnapshotPreviousAttributes}.
+     * previous_attributes.payment_terms_snapshot.anyOf[2] (Value): null.
+     * previous_attributes.platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes}
+     * or null. The active rule for payments Flint collects for this invoice. Omitted when no rule
+     * is set. previous_attributes.platform_fee_rule.anyOf[1] (Value): {@link
+     * PlatformFeeRulePreviousAttributes}. previous_attributes.platform_fee_rule.anyOf[2] (Value):
+     * null. previous_attributes.po_number (Optional): string or null. The buyer's purchase order
+     * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
+     * previous_attributes.po_number.anyOf[1] (Value): string. The buyer's purchase order number,
+     * printed on the invoice and PDF. It cannot change after issue. `null` when unset.
+     * previous_attributes.po_number.anyOf[2] (Value): null. previous_attributes.pricing_amounts
+     * (Optional): {@link PricingAmountsPreviousAttributes} or null. The invoice pricing totals,
+     * frozen at issue. A draft previews the backing order. total_money excludes late fees, which
+     * are in settlement_amounts.late_fee_money. previous_attributes.pricing_amounts.anyOf[1]
+     * (Value): {@link PricingAmountsPreviousAttributes}.
+     * previous_attributes.pricing_amounts.anyOf[2] (Value): null.
+     * previous_attributes.recipient_email (Optional): string or null. Where Flint emails the
+     * invoice and its reminders. Email delivery requires it at issue. `null` when unset.
+     * previous_attributes.recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice
+     * and its reminders. Email delivery requires it at issue. `null` when unset.
+     * previous_attributes.recipient_email.anyOf[2] (Value): null. previous_attributes.reference
+     * (Optional): string or null. Your reference for the invoice, printed on the invoice and PDF.
+     * The buyer's purchase order number goes in po_number. It cannot change after issue. `null`
+     * when unset. previous_attributes.reference.anyOf[1] (Value): string. Your reference for the
+     * invoice, printed on the invoice and PDF. The buyer's purchase order number goes in
+     * po_number. It cannot change after issue. `null` when unset.
+     * previous_attributes.reference.anyOf[2] (Value): null. previous_attributes.refund_status
+     * (Optional): string or null. How much of the collected money has been refunded. It doesn't
+     * change status. Value enum: "none", "partially_refunded", "refunded".
+     * previous_attributes.refund_status.anyOf[1] (Value): string. How much of the collected money
+     * has been refunded. It doesn't change status. Value enum: "none", "partially_refunded",
+     * "refunded". previous_attributes.refund_status.anyOf[2] (Value): null.
+     * previous_attributes.reminders_paused (Optional): boolean or null. Whether automatic
+     * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
+     * previous_attributes.reminders_paused.anyOf[1] (Value): boolean. Whether automatic reminders
+     * are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to change it.
+     * previous_attributes.reminders_paused.anyOf[2] (Value): null.
+     * previous_attributes.reminders_paused_at (Optional): string or null. When automatic reminders
+     * were paused. Absent while reminders are active.
+     * previous_attributes.reminders_paused_at.anyOf[1] (Value): string. When automatic reminders
+     * were paused. Absent while reminders are active. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.reminders_paused_at.anyOf[2] (Value): null.
+     * previous_attributes.remit_to_address (Optional): {@link AddressPreviousAttributes} or null.
+     * Where the buyer sends offline payments, shown on the invoice. Defaults to the invoice
+     * settings remit-to address. previous_attributes.remit_to_address.anyOf[1] (Value): {@link
+     * AddressPreviousAttributes}. previous_attributes.remit_to_address.anyOf[2] (Value): null.
+     * previous_attributes.schedule_entries (Optional): Array of {@link
+     * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule order.
+     * Always [] when the invoice has no schedule and is collected in one balance.
+     * previous_attributes.schedule_entries.anyOf[1] (Value): Array of {@link
+     * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always []
+     * when the invoice has no schedule and is collected in one balance.
+     * previous_attributes.schedule_entries.anyOf[1][] (Value): {@link
+     * InvoiceScheduleEntryPreviousAttributes}. previous_attributes.schedule_entries.anyOf[2]
+     * (Value): null. previous_attributes.scheduled_issue_at (Optional): string or null. When Flint
+     * will issue and deliver this draft. `null` when no issue is scheduled. Cleared when the draft
+     * is issued or voided, or when you send null. previous_attributes.scheduled_issue_at.anyOf[1]
+     * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
+     * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.scheduled_issue_at.anyOf[2]
+     * (Value): null. previous_attributes.service_date (Optional): string or null. The calendar
+     * date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written,
+     * without timezone conversion. `null` when unset. previous_attributes.service_date.anyOf[1]
+     * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The invoice
+     * and PDF print it as written, without timezone conversion. `null` when unset. Format: date.
+     * Example: "2026-08-02". previous_attributes.service_date.anyOf[2] (Value): null.
+     * previous_attributes.settlement_amounts (Optional): {@link
+     * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
+     * allocated credit notes, late fees, and the remaining invoice balance. What is still owed:
+     * pricing_amounts.total_money + late_fee_money - paid_money - credited_money -
+     * written_off_money, never below zero. 0 on paid, credited, uncollectible, and voided
+     * invoices; equal to pricing_amounts.total_money on a draft. Refunds and card chargebacks
+     * don't change it. Lost bank returns reopen the balance.
+     * previous_attributes.settlement_amounts.anyOf[1] (Value): {@link
+     * InvoiceSettlementAmountsPreviousAttributes}. previous_attributes.settlement_amounts.anyOf[2]
+     * (Value): null. previous_attributes.snapshot (Optional): {@link
+     * InvoiceSnapshotPreviousAttributes} or null. The billing content of the invoice: line items,
+     * discounts, charges, tip, and tax. A draft previews the backing order; issue freezes it, and
+     * later order changes don't reach an issued invoice. previous_attributes.snapshot.anyOf[1]
+     * (Value): {@link InvoiceSnapshotPreviousAttributes}. previous_attributes.snapshot.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. Current invoice
+     * status. paid and credited close the current balance and can reopen to open or partially_paid
+     * after a payment or credit allocation reversal; invoice.reopened reports that change. An
+     * uncollectible invoice accepts manual recovery payments and becomes paid when fully
+     * recovered; reversals restore the write-off. voided is final. Refunds change refund_status
+     * without reopening the balance. An ACH bank return reverses paid_money and reopens the
+     * balance. A lost card chargeback leaves paid_money, the balance, and status unchanged;
+     * collecting it again requires a new invoice. Value enum: "draft", "open", "partially_paid",
+     * "paid", "voided", "uncollectible", "credited". previous_attributes.status.anyOf[1] (Value):
+     * string. Current invoice status. paid and credited close the current balance and can reopen
+     * to open or partially_paid after a payment or credit allocation reversal; invoice.reopened
+     * reports that change. An uncollectible invoice accepts manual recovery payments and becomes
+     * paid when fully recovered; reversals restore the write-off. voided is final. Refunds change
+     * refund_status without reopening the balance. An ACH bank return reverses paid_money and
+     * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
+     * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
+     * "partially_paid", "paid", "voided", "uncollectible", "credited".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
+     * (Optional): string or null. The subscription the backing order belongs to, copied when the
+     * draft is created and never changed. `null` when the order isn't part of a subscription.
+     * previous_attributes.subscription_id.anyOf[1] (Value): string. The subscription the backing
+     * order belongs to, copied when the draft is created and never changed. `null` when the order
+     * isn't part of a subscription. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts for this resource now, based on stored state. Independent of the caller's
+     * permissions; each action still requires its route's scope. Always [] when no action is
+     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * Flint accepts for this resource now, based on stored state. Independent of the caller's
+     * permissions; each action still requires its route's scope. Always [] when no action is
+     * available. [] enum: "collect", "issue", "mark_uncollectible", "void".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "collect",
+     * "issue", "mark_uncollectible", "void". previous_attributes.supported_actions.anyOf[2]
+     * (Value): null. previous_attributes.timezone (Optional): string or null. IANA time zone
+     * snapshot for invoice due dates, reminders, and late fee calendar days. Taken from the
+     * merchant's timezone when the draft is written, or UTC when unset. Later merchant changes do
+     * not alter this invoice's calendar. previous_attributes.timezone.anyOf[1] (Value): string.
+     * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar days. Taken
+     * from the merchant's timezone when the draft is written, or UTC when unset. Later merchant
+     * changes do not alter this invoice's calendar. previous_attributes.timezone.anyOf[2] (Value):
+     * null. previous_attributes.uncollectible_at (Optional): string or null. When the invoice was
+     * marked uncollectible. previous_attributes.uncollectible_at.anyOf[1] (Value): string. When
+     * the invoice was marked uncollectible. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.uncollectible_at.anyOf[2] (Value): null. previous_attributes.updated_at
+     * (Optional): string or null. When the invoice last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When the invoice last changed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Current invoice
+     * version. Send this as expected_version when updating the draft.
+     * previous_attributes.version.anyOf[1] (Value): integer. Current invoice version. Send this as
+     * expected_version when updating the draft. Format: int64. minimum: 1.
+     * previous_attributes.version.anyOf[2] (Value): null. previous_attributes.viewed_at
+     * (Optional): string or null. When the buyer first opened the invoice through its hosted
+     * invoice link. Recorded on a best-effort basis. previous_attributes.viewed_at.anyOf[1]
+     * (Value): string. When the buyer first opened the invoice through its hosted invoice link.
+     * Recorded on a best-effort basis. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.viewed_at.anyOf[2] (Value): null. previous_attributes.voided_at
+     * (Optional): string or null. When the invoice was voided.
+     * previous_attributes.voided_at.anyOf[1] (Value): string. When the invoice was voided. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.voided_at.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /** The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. */
+        "object": WebhookInvoice;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. cc_emails (Optional): Array of string or null.
+         * Additional recipients copied on the invoice email and every reminder. cc_emails.anyOf[1]
+         * (Value): Array of string. Additional recipients copied on the invoice email and every
+         * reminder. cc_emails.anyOf[1][] (Value): string. cc_emails.anyOf[2] (Value): null.
+         * closed_at (Optional): string or null. When the current closed interval began. Cleared
+         * when status returns to open or partially_paid. A direct move between closed statuses
+         * preserves this timestamp. closed_at.anyOf[1] (Value): string. When the current closed
+         * interval began. Cleared when status returns to open or partially_paid. A direct move
+         * between closed statuses preserves this timestamp. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". closed_at.anyOf[2] (Value): null. collection (Optional): {@link
+         * InvoiceCollectionPreviousAttributes} or null. How this invoice is collected, resolved
+         * when the draft is written. Send this object back when updating its collection policy.
+         * collection.anyOf[1] (Value): {@link InvoiceCollectionPreviousAttributes}.
+         * collection.anyOf[2] (Value): null. collection_block_status (Optional): string or null.
+         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
+         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
+         * "inventory_blocked", "resolved". collection_block_status.anyOf[1] (Value): string.
+         * Whether collection is blocked. While it is inventory_blocked, collection attempts return
+         * 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
+         * "inventory_blocked", "resolved". collection_block_status.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. When the invoice was created. created_at.anyOf[1]
+         * (Value): string. When the invoice was created. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional): {@link
+         * ExpandedCustomerSummaryPreviousAttributes} or null. Summary of the billed customer.
+         * Returned only with expand=customer. Present only when `expand` includes `customer`;
+         * `null` when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
+         * ExpandedCustomerSummaryPreviousAttributes}. customer.anyOf[2] (Value): null. customer_id
+         * (Optional): string or null. Customer billed by this invoice. Absent when the invoice has
+         * no customer. customer_id.anyOf[1] (Value): string. Customer billed by this invoice.
+         * Absent when the invoice has no customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+         * customer_id.anyOf[2] (Value): null. delivery_mode (Optional): string or null. How issue
+         * delivered the invoice. Value enum: "email", "caller_managed". delivery_mode.anyOf[1]
+         * (Value): string. How issue delivered the invoice. Value enum: "email", "caller_managed".
+         * delivery_mode.anyOf[2] (Value): null. due_date (Optional): string or null. Calendar due
+         * date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The outstanding
+         * balance becomes overdue only after this date ends. Automatic collection runs at the
+         * later of issue and the start of this date. With payment terms, issue computes this date
+         * from issued_at. Absent when there is no due date. due_date.anyOf[1] (Value): string.
+         * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent). The
+         * outstanding balance becomes overdue only after this date ends. Automatic collection runs
+         * at the later of issue and the start of this date. With payment terms, issue computes
+         * this date from issued_at. Absent when there is no due date. Format: date. Example:
+         * "2026-08-02". due_date.anyOf[2] (Value): null. external_reference_id (Optional): string
+         * or null. Caller-owned identifier for this resource in an external system. Use it as your
+         * sync key: it isn't printed on the invoice. `null` when unset.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. Use it as your sync key: it isn't printed on the
+         * invoice. `null` when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. footer (Optional): string or null. Fine
+         * print at the bottom of the invoice and PDF. It cannot change after issue. `null` when
+         * unset. footer.anyOf[1] (Value): string. Fine print at the bottom of the invoice and PDF.
+         * It cannot change after issue. `null` when unset. footer.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. Buyer sessions on routes shared with
+         * merchants get `null`. `/v1/me` responses do not include this field.
+         * idempotency_key.anyOf[2] (Value): null. invoice_id (Optional): string or null. Flint
+         * invoice ID. invoice_id.anyOf[1] (Value): string. Flint invoice ID. Example:
+         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. invoice_number
+         * (Optional): string or null. Sequential document number assigned when the invoice is
+         * issued. Numbering is per merchant, with test and live mode numbered independently.
+         * invoice_number.anyOf[1] (Value): string. Sequential document number assigned when the
+         * invoice is issued. Numbering is per merchant, with test and live mode numbered
+         * independently. invoice_number.anyOf[2] (Value): null. is_overdue (Optional): boolean or
+         * null. Whether the invoice is open or partially_paid and past due with a balance
+         * remaining. Without schedule_entries, the due_date has ended in timezone (UTC when
+         * absent) and outstanding_money is above zero; with them, at least one entry is overdue.
+         * Computed when the invoice is read. is_overdue.anyOf[1] (Value): boolean. Whether the
+         * invoice is open or partially_paid and past due with a balance remaining. Without
+         * schedule_entries, the due_date has ended in timezone (UTC when absent) and
+         * outstanding_money is above zero; with them, at least one entry is overdue. Computed when
+         * the invoice is read. is_overdue.anyOf[2] (Value): null. issued_at (Optional): string or
+         * null. When the invoice was issued. Absent on a draft. issued_at.anyOf[1] (Value):
+         * string. When the invoice was issued. Absent on a draft. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". issued_at.anyOf[2] (Value): null. late_fees (Optional): Array of
+         * {@link InvoiceLateFeePreviousAttributes} or null. Late fees assessed on this invoice,
+         * each with its paid, waived, written-off, and outstanding amounts.
+         * settlement_amounts.late_fee_money is their assessed total minus waivers.
+         * late_fees.anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late fees
+         * assessed on this invoice, each with its paid, waived, written-off, and outstanding
+         * amounts. settlement_amounts.late_fee_money is their assessed total minus waivers.
+         * late_fees.anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}.
+         * late_fees.anyOf[2] (Value): null. memo (Optional): string or null. Message to the
+         * customer, printed on the invoice and PDF. It cannot change after issue. `null` when
+         * unset. memo.anyOf[1] (Value): string. Message to the customer, printed on the invoice
+         * and PDF. It cannot change after issue. `null` when unset. memo.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. Merchant that owns this invoice.
+         * merchant_id.anyOf[1] (Value): string. Merchant that owns this invoice. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. metadata.anyOf[1]
+         * (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order (Optional): {@link
+         * ExpandedOrderSummaryPreviousAttributes} or null. Summary of the backing order. Returned
+         * only with expand=order. Present only when `expand` includes `order`; `null` when
+         * expanded and there is no related order. order.anyOf[1] (Value): {@link
+         * ExpandedOrderSummaryPreviousAttributes}. order.anyOf[2] (Value): null. order_id
+         * (Optional): string or null. The order this invoice bills. Every invoice has one; quick
+         * pay creates it. order_id.anyOf[1] (Value): string. The order this invoice bills. Every
+         * invoice has one; quick pay creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_id.anyOf[2] (Value): null. paid_at (Optional): string or null. When the invoice
+         * most recently became paid. Cleared when status leaves paid and set again on a later paid
+         * transition. paid_at.anyOf[1] (Value): string. When the invoice most recently became
+         * paid. Cleared when status leaves paid and set again on a later paid transition. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". paid_at.anyOf[2] (Value): null. payment_due
+         * (Optional): {@link InvoicePaymentDuePreviousAttributes} or null. The resolved due-date
+         * policy. Send this object back when updating the draft; payment_terms captures the term's
+         * current revision again. payment_due.anyOf[1] (Value): {@link
+         * InvoicePaymentDuePreviousAttributes}. payment_due.anyOf[2] (Value): null.
+         * payment_terms_snapshot (Optional): {@link InvoicePaymentTermsSnapshotPreviousAttributes}
+         * or null. The payment term captured on the draft, with its due date rule and late fee
+         * policy. Later changes to the payment term don't affect this invoice.
+         * payment_terms_snapshot.anyOf[1] (Value): {@link
+         * InvoicePaymentTermsSnapshotPreviousAttributes}. payment_terms_snapshot.anyOf[2] (Value):
+         * null. platform_fee_rule (Optional): {@link PlatformFeeRulePreviousAttributes} or null.
+         * The active rule for payments Flint collects for this invoice. Omitted when no rule is
+         * set. platform_fee_rule.anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}.
+         * platform_fee_rule.anyOf[2] (Value): null. po_number (Optional): string or null. The
+         * buyer's purchase order number, printed on the invoice and PDF. It cannot change after
+         * issue. `null` when unset. po_number.anyOf[1] (Value): string. The buyer's purchase order
+         * number, printed on the invoice and PDF. It cannot change after issue. `null` when unset.
+         * po_number.anyOf[2] (Value): null. pricing_amounts (Optional): {@link
+         * PricingAmountsPreviousAttributes} or null. The invoice pricing totals, frozen at issue.
+         * A draft previews the backing order. total_money excludes late fees, which are in
+         * settlement_amounts.late_fee_money. pricing_amounts.anyOf[1] (Value): {@link
+         * PricingAmountsPreviousAttributes}. pricing_amounts.anyOf[2] (Value): null.
+         * recipient_email (Optional): string or null. Where Flint emails the invoice and its
+         * reminders. Email delivery requires it at issue. `null` when unset.
+         * recipient_email.anyOf[1] (Value): string. Where Flint emails the invoice and its
+         * reminders. Email delivery requires it at issue. `null` when unset.
+         * recipient_email.anyOf[2] (Value): null. reference (Optional): string or null. Your
+         * reference for the invoice, printed on the invoice and PDF. The buyer's purchase order
+         * number goes in po_number. It cannot change after issue. `null` when unset.
+         * reference.anyOf[1] (Value): string. Your reference for the invoice, printed on the
+         * invoice and PDF. The buyer's purchase order number goes in po_number. It cannot change
+         * after issue. `null` when unset. reference.anyOf[2] (Value): null. refund_status
+         * (Optional): string or null. How much of the collected money has been refunded. It
+         * doesn't change status. Value enum: "none", "partially_refunded", "refunded".
+         * refund_status.anyOf[1] (Value): string. How much of the collected money has been
+         * refunded. It doesn't change status. Value enum: "none", "partially_refunded",
+         * "refunded". refund_status.anyOf[2] (Value): null. reminders_paused (Optional): boolean
+         * or null. Whether automatic reminders are paused. Set reminders_paused on PATCH
+         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[1] (Value): boolean.
+         * Whether automatic reminders are paused. Set reminders_paused on PATCH
+         * /v1/invoices/{invoice_id} to change it. reminders_paused.anyOf[2] (Value): null.
+         * reminders_paused_at (Optional): string or null. When automatic reminders were paused.
+         * Absent while reminders are active. reminders_paused_at.anyOf[1] (Value): string. When
+         * automatic reminders were paused. Absent while reminders are active. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". reminders_paused_at.anyOf[2] (Value): null.
+         * remit_to_address (Optional): {@link AddressPreviousAttributes} or null. Where the buyer
+         * sends offline payments, shown on the invoice. Defaults to the invoice settings remit-to
+         * address. remit_to_address.anyOf[1] (Value): {@link AddressPreviousAttributes}.
+         * remit_to_address.anyOf[2] (Value): null. schedule_entries (Optional): Array of {@link
+         * InvoiceScheduleEntryPreviousAttributes} or null. The payment schedule, in schedule
+         * order. Always [] when the invoice has no schedule and is collected in one balance.
+         * schedule_entries.anyOf[1] (Value): Array of {@link
+         * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order. Always
+         * [] when the invoice has no schedule and is collected in one balance.
+         * schedule_entries.anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}.
+         * schedule_entries.anyOf[2] (Value): null. scheduled_issue_at (Optional): string or null.
+         * When Flint will issue and deliver this draft. `null` when no issue is scheduled. Cleared
+         * when the draft is issued or voided, or when you send null. scheduled_issue_at.anyOf[1]
+         * (Value): string. When Flint will issue and deliver this draft. `null` when no issue is
+         * scheduled. Cleared when the draft is issued or voided, or when you send null. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". scheduled_issue_at.anyOf[2] (Value): null.
+         * service_date (Optional): string or null. The calendar date of the billed service, in
+         * YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion.
+         * `null` when unset. service_date.anyOf[1] (Value): string. The calendar date of the
+         * billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without
+         * timezone conversion. `null` when unset. Format: date. Example: "2026-08-02".
+         * service_date.anyOf[2] (Value): null. settlement_amounts (Optional): {@link
+         * InvoiceSettlementAmountsPreviousAttributes} or null. Payments, refunds, write-offs,
+         * allocated credit notes, late fees, and the remaining invoice balance. What is still
+         * owed: pricing_amounts.total_money + late_fee_money - paid_money - credited_money -
+         * written_off_money, never below zero. 0 on paid, credited, uncollectible, and voided
+         * invoices; equal to pricing_amounts.total_money on a draft. Refunds and card chargebacks
+         * don't change it. Lost bank returns reopen the balance. settlement_amounts.anyOf[1]
+         * (Value): {@link InvoiceSettlementAmountsPreviousAttributes}. settlement_amounts.anyOf[2]
+         * (Value): null. snapshot (Optional): {@link InvoiceSnapshotPreviousAttributes} or null.
+         * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
+         * draft previews the backing order; issue freezes it, and later order changes don't reach
+         * an issued invoice. snapshot.anyOf[1] (Value): {@link InvoiceSnapshotPreviousAttributes}.
+         * snapshot.anyOf[2] (Value): null. status (Optional): string or null. Current invoice
+         * status. paid and credited close the current balance and can reopen to open or
+         * partially_paid after a payment or credit allocation reversal; invoice.reopened reports
+         * that change. An uncollectible invoice accepts manual recovery payments and becomes paid
+         * when fully recovered; reversals restore the write-off. voided is final. Refunds change
+         * refund_status without reopening the balance. An ACH bank return reverses paid_money and
+         * reopens the balance. A lost card chargeback leaves paid_money, the balance, and status
+         * unchanged; collecting it again requires a new invoice. Value enum: "draft", "open",
+         * "partially_paid", "paid", "voided", "uncollectible", "credited". status.anyOf[1]
+         * (Value): string. Current invoice status. paid and credited close the current balance and
+         * can reopen to open or partially_paid after a payment or credit allocation reversal;
+         * invoice.reopened reports that change. An uncollectible invoice accepts manual recovery
+         * payments and becomes paid when fully recovered; reversals restore the write-off. voided
+         * is final. Refunds change refund_status without reopening the balance. An ACH bank return
+         * reverses paid_money and reopens the balance. A lost card chargeback leaves paid_money,
+         * the balance, and status unchanged; collecting it again requires a new invoice. Value
+         * enum: "draft", "open", "partially_paid", "paid", "voided", "uncollectible", "credited".
+         * status.anyOf[2] (Value): null. subscription_id (Optional): string or null. The
+         * subscription the backing order belongs to, copied when the draft is created and never
+         * changed. `null` when the order isn't part of a subscription. subscription_id.anyOf[1]
+         * (Value): string. The subscription the backing order belongs to, copied when the draft is
+         * created and never changed. `null` when the order isn't part of a subscription. Example:
+         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
+         * supported_actions (Optional): Array of string or null. Lifecycle actions Flint accepts
+         * for this resource now, based on stored state. Independent of the caller's permissions;
+         * each action still requires its route's scope. Always [] when no action is available. []
+         * enum: "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[1]
+         * (Value): Array of string. Lifecycle actions Flint accepts for this resource now, based
+         * on stored state. Independent of the caller's permissions; each action still requires its
+         * route's scope. Always [] when no action is available. [] enum: "collect", "issue",
+         * "mark_uncollectible", "void". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "collect", "issue", "mark_uncollectible", "void". supported_actions.anyOf[2] (Value):
+         * null. timezone (Optional): string or null. IANA time zone snapshot for invoice due
+         * dates, reminders, and late fee calendar days. Taken from the merchant's timezone when
+         * the draft is written, or UTC when unset. Later merchant changes do not alter this
+         * invoice's calendar. timezone.anyOf[1] (Value): string. IANA time zone snapshot for
+         * invoice due dates, reminders, and late fee calendar days. Taken from the merchant's
+         * timezone when the draft is written, or UTC when unset. Later merchant changes do not
+         * alter this invoice's calendar. timezone.anyOf[2] (Value): null. uncollectible_at
+         * (Optional): string or null. When the invoice was marked uncollectible.
+         * uncollectible_at.anyOf[1] (Value): string. When the invoice was marked uncollectible.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". uncollectible_at.anyOf[2] (Value):
+         * null. updated_at (Optional): string or null. When the invoice last changed.
+         * updated_at.anyOf[1] (Value): string. When the invoice last changed. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional):
+         * integer or null. Current invoice version. Send this as expected_version when updating
+         * the draft. version.anyOf[1] (Value): integer. Current invoice version. Send this as
+         * expected_version when updating the draft. Format: int64. minimum: 1. version.anyOf[2]
+         * (Value): null. viewed_at (Optional): string or null. When the buyer first opened the
+         * invoice through its hosted invoice link. Recorded on a best-effort basis.
+         * viewed_at.anyOf[1] (Value): string. When the buyer first opened the invoice through its
+         * hosted invoice link. Recorded on a best-effort basis. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". viewed_at.anyOf[2] (Value): null. voided_at (Optional): string
+         * or null. When the invoice was voided. voided_at.anyOf[1] (Value): string. When the
+         * invoice was voided. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * voided_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Additional recipients copied on the invoice email and every reminder. anyOf[1]
+             * (Value): Array of string. Additional recipients copied on the invoice email and
+             * every reminder. anyOf[1][] (Value): string. anyOf[2] (Value): null.
+             */
+            "cc_emails"?: ((Array<string>) | (null));
+            /**
+             * When the current closed interval began. Cleared when status returns to open or
+             * partially_paid. A direct move between closed statuses preserves this timestamp.
+             * anyOf[1] (Value): string. When the current closed interval began. Cleared when
+             * status returns to open or partially_paid. A direct move between closed statuses
+             * preserves this timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             * anyOf[2] (Value): null.
+             */
+            "closed_at"?: ((string) | (null));
+            /**
+             * How this invoice is collected, resolved when the draft is written. Send this object
+             * back when updating its collection policy. anyOf[1] (Value): {@link
+             * InvoiceCollectionPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "collection"?: ((InvoiceCollectionPreviousAttributes) | (null));
+            /**
+             * Whether collection is blocked. While it is inventory_blocked, collection attempts
+             * return 409 ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum:
+             * "none", "inventory_blocked", "resolved". anyOf[1] (Value): string. Whether
+             * collection is blocked. While it is inventory_blocked, collection attempts return 409
+             * ACTION_NOT_ALLOWED with details[0].reason inventory_wait. Value enum: "none",
+             * "inventory_blocked", "resolved". anyOf[2] (Value): null.
+             */
+            "collection_block_status"?: (("none" | "inventory_blocked" | "resolved" | (string & {})) | (null));
+            /**
+             * When the invoice was created. anyOf[1] (Value): string. When the invoice was
+             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Summary of the billed customer. Returned only with expand=customer. Present only
+             * when `expand` includes `customer`; `null` when expanded and there is no related
+             * customer. anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * Customer billed by this invoice. Absent when the invoice has no customer. anyOf[1]
+             * (Value): string. Customer billed by this invoice. Absent when the invoice has no
+             * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * How issue delivered the invoice. Value enum: "email", "caller_managed". anyOf[1]
+             * (Value): string. How issue delivered the invoice. Value enum: "email",
+             * "caller_managed". anyOf[2] (Value): null.
+             */
+            "delivery_mode"?: (("email" | "caller_managed" | (string & {})) | (null));
+            /**
+             * Calendar due date in YYYY-MM-DD format, interpreted in timezone (UTC when absent).
+             * The outstanding balance becomes overdue only after this date ends. Automatic
+             * collection runs at the later of issue and the start of this date. With payment
+             * terms, issue computes this date from issued_at. Absent when there is no due date.
+             * anyOf[1] (Value): string. Calendar due date in YYYY-MM-DD format, interpreted in
+             * timezone (UTC when absent). The outstanding balance becomes overdue only after this
+             * date ends. Automatic collection runs at the later of issue and the start of this
+             * date. With payment terms, issue computes this date from issued_at. Absent when there
+             * is no due date. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
+             */
+            "due_date"?: ((string) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. Use it as your sync
+             * key: it isn't printed on the invoice. `null` when unset. anyOf[1] (Value): string.
+             * Caller-owned identifier for this resource in an external system. Use it as your sync
+             * key: it isn't printed on the invoice. `null` when unset. minLength: 1. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Fine print at the bottom of the invoice and PDF. It cannot change after issue.
+             * `null` when unset. anyOf[1] (Value): string. Fine print at the bottom of the invoice
+             * and PDF. It cannot change after issue. `null` when unset. anyOf[2] (Value): null.
+             */
+            "footer"?: ((string) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. Buyer sessions on routes shared with merchants get
+             * `null`. `/v1/me` responses do not include this field. anyOf[1] (Value): string. The
+             * Idempotency-Key of the request that created this resource. `null` when that request
+             * sent no key, Flint created the resource, the reader isn't the caller that created it
+             * (another app install, a buyer, or the merchant reading an app's or buyer's record),
+             * or the caller that created an older record is unknown. Filter its list with
+             * `idempotency_key` to find it. Recorded payloads, including replayed responses and
+             * webhook events, can return `null`. To find a key that a replay returns as `null`,
+             * read the resource. Buyer sessions on routes shared with merchants get `null`.
+             * `/v1/me` responses do not include this field. anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * Flint invoice ID. anyOf[1] (Value): string. Flint invoice ID. Example:
+             * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
+             */
+            "invoice_id"?: ((string) | (null));
+            /**
+             * Sequential document number assigned when the invoice is issued. Numbering is per
+             * merchant, with test and live mode numbered independently. anyOf[1] (Value): string.
+             * Sequential document number assigned when the invoice is issued. Numbering is per
+             * merchant, with test and live mode numbered independently. anyOf[2] (Value): null.
+             */
+            "invoice_number"?: ((string) | (null));
+            /**
+             * Whether the invoice is open or partially_paid and past due with a balance remaining.
+             * Without schedule_entries, the due_date has ended in timezone (UTC when absent) and
+             * outstanding_money is above zero; with them, at least one entry is overdue. Computed
+             * when the invoice is read. anyOf[1] (Value): boolean. Whether the invoice is open or
+             * partially_paid and past due with a balance remaining. Without schedule_entries, the
+             * due_date has ended in timezone (UTC when absent) and outstanding_money is above
+             * zero; with them, at least one entry is overdue. Computed when the invoice is read.
+             * anyOf[2] (Value): null.
+             */
+            "is_overdue"?: ((boolean) | (null));
+            /**
+             * When the invoice was issued. Absent on a draft. anyOf[1] (Value): string. When the
+             * invoice was issued. Absent on a draft. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "issued_at"?: ((string) | (null));
+            /**
+             * Late fees assessed on this invoice, each with its paid, waived, written-off, and
+             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
+             * waivers. anyOf[1] (Value): Array of {@link InvoiceLateFeePreviousAttributes}. Late
+             * fees assessed on this invoice, each with its paid, waived, written-off, and
+             * outstanding amounts. settlement_amounts.late_fee_money is their assessed total minus
+             * waivers. anyOf[1][] (Value): {@link InvoiceLateFeePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "late_fees"?: ((Array<InvoiceLateFeePreviousAttributes>) | (null));
+            /**
+             * Message to the customer, printed on the invoice and PDF. It cannot change after
+             * issue. `null` when unset. anyOf[1] (Value): string. Message to the customer, printed
+             * on the invoice and PDF. It cannot change after issue. `null` when unset. anyOf[2]
+             * (Value): null.
+             */
+            "memo"?: ((string) | (null));
+            /**
+             * Merchant that owns this invoice. anyOf[1] (Value): string. Merchant that owns this
+             * invoice. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value):
+             * null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Summary of the backing order. Returned only with expand=order. Present only when
+             * `expand` includes `order`; `null` when expanded and there is no related order.
+             * anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
+             * null.
+             */
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            /**
+             * The order this invoice bills. Every invoice has one; quick pay creates it. anyOf[1]
+             * (Value): string. The order this invoice bills. Every invoice has one; quick pay
+             * creates it. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * When the invoice most recently became paid. Cleared when status leaves paid and set
+             * again on a later paid transition. anyOf[1] (Value): string. When the invoice most
+             * recently became paid. Cleared when status leaves paid and set again on a later paid
+             * transition. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "paid_at"?: ((string) | (null));
+            /**
+             * The resolved due-date policy. Send this object back when updating the draft;
+             * payment_terms captures the term's current revision again. anyOf[1] (Value): {@link
+             * InvoicePaymentDuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_due"?: ((InvoicePaymentDuePreviousAttributes) | (null));
+            /**
+             * The payment term captured on the draft, with its due date rule and late fee policy.
+             * Later changes to the payment term don't affect this invoice. anyOf[1] (Value):
+             * {@link InvoicePaymentTermsSnapshotPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payment_terms_snapshot"?: ((InvoicePaymentTermsSnapshotPreviousAttributes) | (null));
+            /**
+             * The active rule for payments Flint collects for this invoice. Omitted when no rule
+             * is set. anyOf[1] (Value): {@link PlatformFeeRulePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            /**
+             * The buyer's purchase order number, printed on the invoice and PDF. It cannot change
+             * after issue. `null` when unset. anyOf[1] (Value): string. The buyer's purchase order
+             * number, printed on the invoice and PDF. It cannot change after issue. `null` when
+             * unset. anyOf[2] (Value): null.
+             */
+            "po_number"?: ((string) | (null));
+            /**
+             * The invoice pricing totals, frozen at issue. A draft previews the backing order.
+             * total_money excludes late fees, which are in settlement_amounts.late_fee_money.
+             * anyOf[1] (Value): {@link PricingAmountsPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "pricing_amounts"?: ((PricingAmountsPreviousAttributes) | (null));
+            /**
+             * Where Flint emails the invoice and its reminders. Email delivery requires it at
+             * issue. `null` when unset. anyOf[1] (Value): string. Where Flint emails the invoice
+             * and its reminders. Email delivery requires it at issue. `null` when unset. anyOf[2]
+             * (Value): null.
+             */
+            "recipient_email"?: ((string) | (null));
+            /**
+             * Your reference for the invoice, printed on the invoice and PDF. The buyer's purchase
+             * order number goes in po_number. It cannot change after issue. `null` when unset.
+             * anyOf[1] (Value): string. Your reference for the invoice, printed on the invoice and
+             * PDF. The buyer's purchase order number goes in po_number. It cannot change after
+             * issue. `null` when unset. anyOf[2] (Value): null.
+             */
+            "reference"?: ((string) | (null));
+            /**
+             * How much of the collected money has been refunded. It doesn't change status. Value
+             * enum: "none", "partially_refunded", "refunded". anyOf[1] (Value): string. How much
+             * of the collected money has been refunded. It doesn't change status. Value enum:
+             * "none", "partially_refunded", "refunded". anyOf[2] (Value): null.
+             */
+            "refund_status"?: (("none" | "partially_refunded" | "refunded" | (string & {})) | (null));
+            /**
+             * Whether automatic reminders are paused. Set reminders_paused on PATCH
+             * /v1/invoices/{invoice_id} to change it. anyOf[1] (Value): boolean. Whether automatic
+             * reminders are paused. Set reminders_paused on PATCH /v1/invoices/{invoice_id} to
+             * change it. anyOf[2] (Value): null.
+             */
+            "reminders_paused"?: ((boolean) | (null));
+            /**
+             * When automatic reminders were paused. Absent while reminders are active. anyOf[1]
+             * (Value): string. When automatic reminders were paused. Absent while reminders are
+             * active. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "reminders_paused_at"?: ((string) | (null));
+            /**
+             * Where the buyer sends offline payments, shown on the invoice. Defaults to the
+             * invoice settings remit-to address. anyOf[1] (Value): {@link
+             * AddressPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "remit_to_address"?: ((AddressPreviousAttributes) | (null));
+            /**
+             * The payment schedule, in schedule order. Always [] when the invoice has no schedule
+             * and is collected in one balance. anyOf[1] (Value): Array of {@link
+             * InvoiceScheduleEntryPreviousAttributes}. The payment schedule, in schedule order.
+             * Always [] when the invoice has no schedule and is collected in one balance.
+             * anyOf[1][] (Value): {@link InvoiceScheduleEntryPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "schedule_entries"?: ((Array<InvoiceScheduleEntryPreviousAttributes>) | (null));
+            /**
+             * When Flint will issue and deliver this draft. `null` when no issue is scheduled.
+             * Cleared when the draft is issued or voided, or when you send null. anyOf[1] (Value):
+             * string. When Flint will issue and deliver this draft. `null` when no issue is
+             * scheduled. Cleared when the draft is issued or voided, or when you send null.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "scheduled_issue_at"?: ((string) | (null));
+            /**
+             * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF
+             * print it as written, without timezone conversion. `null` when unset. anyOf[1]
+             * (Value): string. The calendar date of the billed service, in YYYY-MM-DD format. The
+             * invoice and PDF print it as written, without timezone conversion. `null` when unset.
+             * Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
+             */
+            "service_date"?: ((string) | (null));
+            /**
+             * Payments, refunds, write-offs, allocated credit notes, late fees, and the remaining
+             * invoice balance. What is still owed: pricing_amounts.total_money + late_fee_money -
+             * paid_money - credited_money - written_off_money, never below zero. 0 on paid,
+             * credited, uncollectible, and voided invoices; equal to pricing_amounts.total_money
+             * on a draft. Refunds and card chargebacks don't change it. Lost bank returns reopen
+             * the balance. anyOf[1] (Value): {@link InvoiceSettlementAmountsPreviousAttributes}.
+             * anyOf[2] (Value): null.
+             */
+            "settlement_amounts"?: ((InvoiceSettlementAmountsPreviousAttributes) | (null));
+            /**
+             * The billing content of the invoice: line items, discounts, charges, tip, and tax. A
+             * draft previews the backing order; issue freezes it, and later order changes don't
+             * reach an issued invoice. anyOf[1] (Value): {@link
+             * InvoiceSnapshotPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "snapshot"?: ((InvoiceSnapshotPreviousAttributes) | (null));
+            /**
+             * Current invoice status. paid and credited close the current balance and can reopen
+             * to open or partially_paid after a payment or credit allocation reversal;
+             * invoice.reopened reports that change. An uncollectible invoice accepts manual
+             * recovery payments and becomes paid when fully recovered; reversals restore the
+             * write-off. voided is final. Refunds change refund_status without reopening the
+             * balance. An ACH bank return reverses paid_money and reopens the balance. A lost card
+             * chargeback leaves paid_money, the balance, and status unchanged; collecting it again
+             * requires a new invoice. Value enum: "draft", "open", "partially_paid", "paid",
+             * "voided", "uncollectible", "credited". anyOf[1] (Value): string. Current invoice
+             * status. paid and credited close the current balance and can reopen to open or
+             * partially_paid after a payment or credit allocation reversal; invoice.reopened
+             * reports that change. An uncollectible invoice accepts manual recovery payments and
+             * becomes paid when fully recovered; reversals restore the write-off. voided is final.
+             * Refunds change refund_status without reopening the balance. An ACH bank return
+             * reverses paid_money and reopens the balance. A lost card chargeback leaves
+             * paid_money, the balance, and status unchanged; collecting it again requires a new
+             * invoice. Value enum: "draft", "open", "partially_paid", "paid", "voided",
+             * "uncollectible", "credited". anyOf[2] (Value): null.
+             */
+            "status"?: (("draft"
+                | "open"
+                | "partially_paid"
+                | "paid"
+                | "voided"
+                | "uncollectible"
+                | "credited"
+                | (string & {}))
+                | (null));
+            /**
+             * The subscription the backing order belongs to, copied when the draft is created and
+             * never changed. `null` when the order isn't part of a subscription. anyOf[1] (Value):
+             * string. The subscription the backing order belongs to, copied when the draft is
+             * created and never changed. `null` when the order isn't part of a subscription.
+             * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_id"?: ((string) | (null));
+            /**
+             * Lifecycle actions Flint accepts for this resource now, based on stored state.
+             * Independent of the caller's permissions; each action still requires its route's
+             * scope. Always [] when no action is available. [] enum: "collect", "issue",
+             * "mark_uncollectible", "void". anyOf[1] (Value): Array of string. Lifecycle actions
+             * Flint accepts for this resource now, based on stored state. Independent of the
+             * caller's permissions; each action still requires its route's scope. Always [] when
+             * no action is available. [] enum: "collect", "issue", "mark_uncollectible", "void".
+             * anyOf[1][] (Value): string. Value enum: "collect", "issue", "mark_uncollectible",
+             * "void". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"collect" | "issue" | "mark_uncollectible" | "void" | (string & {})>) | (null));
+            /**
+             * IANA time zone snapshot for invoice due dates, reminders, and late fee calendar
+             * days. Taken from the merchant's timezone when the draft is written, or UTC when
+             * unset. Later merchant changes do not alter this invoice's calendar. anyOf[1]
+             * (Value): string. IANA time zone snapshot for invoice due dates, reminders, and late
+             * fee calendar days. Taken from the merchant's timezone when the draft is written, or
+             * UTC when unset. Later merchant changes do not alter this invoice's calendar.
+             * anyOf[2] (Value): null.
+             */
+            "timezone"?: ((string) | (null));
+            /**
+             * When the invoice was marked uncollectible. anyOf[1] (Value): string. When the
+             * invoice was marked uncollectible. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "uncollectible_at"?: ((string) | (null));
+            /**
+             * When the invoice last changed. anyOf[1] (Value): string. When the invoice last
+             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Current invoice version. Send this as expected_version when updating the draft.
+             * anyOf[1] (Value): integer. Current invoice version. Send this as expected_version
+             * when updating the draft. Format: int64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+            /**
+             * When the buyer first opened the invoice through its hosted invoice link. Recorded on
+             * a best-effort basis. anyOf[1] (Value): string. When the buyer first opened the
+             * invoice through its hosted invoice link. Recorded on a best-effort basis. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "viewed_at"?: ((string) | (null));
+            /**
+             * When the invoice was voided. anyOf[1] (Value): string. When the invoice was voided.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "voided_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "invoice.voided". */
+    "event_type"?: "invoice.voided";
+});
+export type InvoicesCancelPaymentAttemptParams = DisputesAcceptParams;
+export type InvoicesCollectParams = (InputValue<CollectInvoiceRequestInput>
+    | {
+    "invoice_schedule_entry_id"?: never;
+    "payment_method_id"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesCreateLateFeeParams = (InputValue<AssessInvoiceLateFeeRequestInput> | {
+    "invoice_schedule_entry_id"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesCreateManualPaymentParams = (InputValue<CreateInvoiceManualPaymentRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesCreateParams = (CreateInvoiceRequestInput)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesGetManualPaymentParams = DisputesAcceptParams;
+export type InvoicesGetPDFParams = DisputesAcceptParams;
+export type InvoicesGetPDFResponse = Uint8Array;
+export type InvoicesGetParams = {
+    /**
+     * Include related objects in the response. Supported expansions: customer, order. Expansion
+     * requires commerce.invoices.read plus the read scope for each expanded resource. Limits: at
+     * most 10 unique expand paths per request. [] enum: "customer", "order". Value enum:
+     * "customer", "order". anyOf[1] (Value): Array of string. [] enum: "customer", "order".
+     * anyOf[1][] (Value): string. Value enum: "customer", "order". anyOf[2] (Value): string. Value
+     * enum: "customer", "order".
+     */
+    "expand"?: InputValue<("customer" | "order") | readonly ("customer" | "order")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesGetPaymentAttemptParams = DisputesAcceptParams;
+export type InvoicesIssueParams = (InputValue<IssueInvoiceRequestInput>
+    | {
+    "delivery_mode"?: never;
+    "expected_version"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesListActivitiesParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /**
+     * Filter by activity_type. The output-only catch-all other is not accepted. Values are trimmed
+     * and deduplicated in first-seen order; empty or unknown entries are rejected. Values within
+     * this filter are ORed; separate filters are ANDed. [] enum: "draft_created", "issued",
+     * "sent", "delivery_sent", "reminder_sent", "viewed", "payment_attempt_started",
+     * "payment_applied", "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded",
+     * "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated",
+     * "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due",
+     * "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed",
+     * "payment_returned", "reopened", "credit_note_allocated". Value enum: "draft_created",
+     * "issued", "sent", "delivery_sent", "reminder_sent", "viewed", "payment_attempt_started",
+     * "payment_applied", "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded",
+     * "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated",
+     * "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due",
+     * "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed",
+     * "payment_returned", "reopened", "credit_note_allocated". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "draft_created", "issued", "sent", "delivery_sent", "reminder_sent",
+     * "viewed", "payment_attempt_started", "payment_applied", "manual_payment_recorded",
+     * "manual_payment_reversed", "refund_succeeded", "voided", "token_regenerated",
+     * "collection_blocked", "collection_block_resolved", "updated", "marked_uncollectible",
+     * "payment_processing", "issue_failed", "overdue", "reminder_due", "late_fee_due",
+     * "late_fee_assessed", "late_fee_waived", "credited", "payment_failed", "payment_returned",
+     * "reopened", "credit_note_allocated". anyOf[1][] (Value): string. Value enum:
+     * "draft_created", "issued", "sent", "delivery_sent", "reminder_sent", "viewed",
+     * "payment_attempt_started", "payment_applied", "manual_payment_recorded",
+     * "manual_payment_reversed", "refund_succeeded", "voided", "token_regenerated",
+     * "collection_blocked", "collection_block_resolved", "updated", "marked_uncollectible",
+     * "payment_processing", "issue_failed", "overdue", "reminder_due", "late_fee_due",
+     * "late_fee_assessed", "late_fee_waived", "credited", "payment_failed", "payment_returned",
+     * "reopened", "credit_note_allocated". anyOf[2] (Value): string. Value enum: "draft_created",
+     * "issued", "sent", "delivery_sent", "reminder_sent", "viewed", "payment_attempt_started",
+     * "payment_applied", "manual_payment_recorded", "manual_payment_reversed", "refund_succeeded",
+     * "voided", "token_regenerated", "collection_blocked", "collection_block_resolved", "updated",
+     * "marked_uncollectible", "payment_processing", "issue_failed", "overdue", "reminder_due",
+     * "late_fee_due", "late_fee_assessed", "late_fee_waived", "credited", "payment_failed",
+     * "payment_returned", "reopened", "credit_note_allocated".
+     */
+    "activity_type"?: InputValue<("draft_created"
+        | "issued"
+        | "sent"
+        | "delivery_sent"
+        | "reminder_sent"
+        | "viewed"
+        | "payment_attempt_started"
+        | "payment_applied"
+        | "manual_payment_recorded"
+        | "manual_payment_reversed"
+        | "refund_succeeded"
+        | "voided"
+        | "token_regenerated"
+        | "collection_blocked"
+        | "collection_block_resolved"
+        | "updated"
+        | "marked_uncollectible"
+        | "payment_processing"
+        | "issue_failed"
+        | "overdue"
+        | "reminder_due"
+        | "late_fee_due"
+        | "late_fee_assessed"
+        | "late_fee_waived"
+        | "credited"
+        | "payment_failed"
+        | "payment_returned"
+        | "reopened"
+        | "credit_note_allocated")
+        | readonly ("draft_created"
+        | "issued"
+        | "sent"
+        | "delivery_sent"
+        | "reminder_sent"
+        | "viewed"
+        | "payment_attempt_started"
+        | "payment_applied"
+        | "manual_payment_recorded"
+        | "manual_payment_reversed"
+        | "refund_succeeded"
+        | "voided"
+        | "token_regenerated"
+        | "collection_blocked"
+        | "collection_block_resolved"
+        | "updated"
+        | "marked_uncollectible"
+        | "payment_processing"
+        | "issue_failed"
+        | "overdue"
+        | "reminder_due"
+        | "late_fee_due"
+        | "late_fee_assessed"
+        | "late_fee_waived"
+        | "credited"
+        | "payment_failed"
+        | "payment_returned"
+        | "reopened"
+        | "credit_note_allocated")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesListDeliveryAttemptsParams = CustomersListAddressesParams;
+export type InvoicesListLateFeesParams = CustomersListAddressesParams;
+export type InvoicesListManualPaymentsParams = CreditNotesListAllocationsParams;
+export type InvoicesListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by invoice status. Values are trimmed and deduplicated in first-seen order; empty or
+     * unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "draft", "open", "partially_paid", "paid", "voided", "uncollectible",
+     * "credited". Value enum: "draft", "open", "partially_paid", "paid", "voided",
+     * "uncollectible", "credited". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "draft", "open", "partially_paid", "paid", "voided", "uncollectible", "credited". anyOf[1][]
+     * (Value): string. Value enum: "draft", "open", "partially_paid", "paid", "voided",
+     * "uncollectible", "credited". anyOf[2] (Value): string. Value enum: "draft", "open",
+     * "partially_paid", "paid", "voided", "uncollectible", "credited".
+     */
+    "status"?: InputValue<("draft" | "open" | "partially_paid" | "paid" | "voided" | "uncollectible" | "credited")
+        | readonly ("draft" | "open" | "partially_paid" | "paid" | "voided" | "uncollectible" | "credited")[]>;
+    /**
+     * Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is
+     * exact and case-sensitive. Returns only resources created in your caller namespace, plus
+     * resources created before caller scoping under the original key. Returns current authorized
+     * resources, not the recorded response. A pending resource does not prove that the operation
+     * succeeded, and an empty list does not prove that it had no effect. A match can show
+     * `idempotency_key: null` when that request sent no key, Flint created the resource, the
+     * reader isn't the caller that created it (another app install, a buyer, or the merchant
+     * reading an app's or buyer's record), or the caller that created an older record is unknown.
+     * minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
+     */
+    "idempotency_key"?: InputValue<string>;
+    /**
+     * Filter by Flint customer ID. pattern: ^cus_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: InputValue<string>;
+    /**
+     * Filter by Flint order ID. pattern: ^ord_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: InputValue<string>;
+    /**
+     * Exact-match filter on the backing order subscription ID. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id"?: InputValue<string>;
+    /**
+     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
+     * Example: "warehouse-1842".
+     */
+    "external_reference_id"?: InputValue<string>;
+    /**
+     * Exact, byte-sensitive whole invoice number. Preserves casing, accents, and whitespace;
+     * drafts without a number do not match. minLength: 1. maxLength: 255.
+     */
+    "invoice_number"?: InputValue<string>;
+    /**
+     * Filter by the effective collection mode. Values are trimmed and deduplicated in first-seen
+     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
+     * filters are ANDed. [] enum: "buyer_initiated", "automatic", "external". Value enum:
+     * "buyer_initiated", "automatic", "external". anyOf[1] (Value): Array of string. minItems: 1.
+     * [] enum: "buyer_initiated", "automatic", "external". anyOf[1][] (Value): string. Value enum:
+     * "buyer_initiated", "automatic", "external". anyOf[2] (Value): string. Value enum:
+     * "buyer_initiated", "automatic", "external".
+     */
+    "collection_mode"?: InputValue<("buyer_initiated" | "automatic" | "external")
+        | readonly ("buyer_initiated" | "automatic" | "external")[]>;
+    /** Inclusive lower bound on issued_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "issued_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on issued_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "issued_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Inclusive lower bound on due_date, in YYYY-MM-DD format. Compares each invoice calendar date
+     * in its timezone (UTC when absent). Format: date. Example: "2026-08-02".
+     */
+    "due_date_from"?: InputValue<string>;
+    /**
+     * Exclusive upper bound on due_date, in YYYY-MM-DD format. Compares each invoice calendar date
+     * in its timezone (UTC when absent). Format: date. Example: "2026-08-02".
+     */
+    "due_date_to"?: InputValue<string>;
+    /**
+     * Filter by whether an open or partially_paid invoice has an outstanding balance after its due
+     * date ends in its timezone (UTC when absent). With a schedule, matches when any entry is
+     * overdue.
+     */
+    "is_overdue"?: InputValue<boolean>;
+    /** Filter by whether settlement_amounts.outstanding_money is greater than zero. */
+    "has_outstanding_balance"?: InputValue<boolean>;
+    /**
+     * Field to sort by. Defaults to created_at; ties are broken by invoice_id. Default:
+     * "created_at". Value enum: "created_at", "updated_at", "due_date", "invoice_number",
+     * "settlement_amounts.outstanding_money".
+     */
+    "sort_by"?: InputValue<"created_at" | "updated_at" | "due_date" | "invoice_number" | "settlement_amounts.outstanding_money">;
+    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /**
+     * Search across invoice_id, invoice_number, external_reference_id, recipient_email, reference,
+     * po_number, and the customer name and email on the invoice. Text fields match any part of the
+     * value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and
+     * need the type prefix, such as inv_01.
+     */
+    "query"?: InputValue<string>;
+    /**
+     * Include related objects in the response. Supported expansions: customer, order. Include the
+     * requested related resources using scoped batch reads for this page. Each relationship
+     * requires its existing target read scopes. Expansion changes the representation without
+     * changing pagination tokens. Limits: at most 10 unique expand paths per request. [] enum:
+     * "customer", "order". Value enum: "customer", "order". anyOf[1] (Value): Array of string. []
+     * enum: "customer", "order". anyOf[1][] (Value): string. Value enum: "customer", "order".
+     * anyOf[2] (Value): string. Value enum: "customer", "order".
+     */
+    "expand"?: InputValue<("customer" | "order") | readonly ("customer" | "order")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesListPaymentAttemptsParams = CreditNotesListAllocationsParams;
+export type InvoicesMarkUncollectibleParams = (InputValue<ResourceVersionRequestInput> | {
+    "expected_version"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesRegeneratePublicLinkParams = InvoicesMarkUncollectibleParams;
+export type InvoicesReverseManualPaymentParams = (InputValue<ReverseInvoiceManualPaymentRequestInput>
+    | {
+    "expected_version"?: never;
+    "reversal_note"?: never;
+    "reversed_at"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesSendReminderParams = DisputesAcceptParams;
+export type InvoicesUpdateParams = (InputValue<UpdateInvoiceRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InvoicesVoidParams = InvoicesMarkUncollectibleParams;
+export type InvoicesWaiveLateFeeParams = (InputValue<WaiveInvoiceLateFeeRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** The request body for: Issue credit note. */
+export type IssueCreditNoteRequest = ({
+    /**
+     * Issue the credit note and apply credit to its invoice atomically. If the allocation fails,
+     * the note stays a draft. Omit amount_money to apply the smaller of the credit available after
+     * issue and the invoice's outstanding balance. Cannot be combined with refund. Credit to apply
+     * to the invoice when issuing a credit note.
+     */
+    "allocation"?: CreditNoteIssueAllocationRequest;
+    /**
+     * Credit note version last read. Optional; a stale version returns VERSION_CONFLICT. Format:
+     * int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Create a linked refund when the credit note is issued. Requires both credit-note and refund
+     * write permissions and a paid invoice. Cannot be combined with allocation. Refund details you
+     * supply when issuing a credit note: the reason, an optional message, and an optional amount.
+     */
+    "refund"?: CreditNoteRefundRequest;
+});
+/** The request body for: Issue credit note. */
+export type IssueCreditNoteRequestInput = ({
+    /**
+     * Issue the credit note and apply credit to its invoice atomically. If the allocation fails,
+     * the note stays a draft. Omit amount_money to apply the smaller of the credit available after
+     * issue and the invoice's outstanding balance. Cannot be combined with refund. Credit to apply
+     * to the invoice when issuing a credit note.
+     */
+    "allocation"?: CreditNoteIssueAllocationRequestInput;
+    /**
+     * Credit note version last read. Optional; a stale version returns VERSION_CONFLICT. Format:
+     * int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Create a linked refund when the credit note is issued. Requires both credit-note and refund
+     * write permissions and a paid invoice. Cannot be combined with allocation. Refund details you
+     * supply when issuing a credit note: the reason, an optional message, and an optional amount.
+     */
+    "refund"?: CreditNoteRefundRequestInput;
+})
+    & ({
+    "allocation"?: never;
+} | {
+    "refund"?: never;
+});
+/** A response containing `IssueCreditNoteResult` data. */
+export type IssueCreditNoteResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The issued credit note,
+     * its invoice after issue, and the linked allocation or refund when requested.
+     */
+    "data": IssueCreditNoteResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * The issued credit note, its invoice after issue, and the linked allocation or refund when
+ * requested.
+ */
+export type IssueCreditNoteResult = {
+    /**
+     * The issued credit note. Its version is the target of expected_version. A correction against
+     * an issued invoice. Credit notes reduce what is owed; refunds return what was already
+     * collected.
+     */
+    "credit_note": CreditNote;
+    /**
+     * The linked allocation, present when allocation was requested. Its idempotency_key is the
+     * issue request's Idempotency-Key. One application of credit to the invoice. Allocations are
+     * append-only: a reversal sets reversed_at rather than removing the row.
+     */
+    "credit_note_allocation"?: CreditNoteAllocation;
+    /** The invoice state after the credit note was issued. A bill issued to a customer. */
+    "invoice": Invoice;
+    /**
+     * The linked refund, present when refund was requested. A pending refund has been accepted but
+     * has not completed. Money returned against a collected payment.
+     */
+    "refund"?: Refund;
+};
+/** The request body for: Issue invoice. */
+export type IssueInvoiceRequest = {
+    /**
+     * How the invoice reaches its recipient. Omit it to use merchant_default. Default:
+     * "merchant_default". Value enum: "merchant_default", "email", "caller_managed".
+     */
+    "delivery_mode"?: "merchant_default" | "email" | "caller_managed" | (string & {});
+    /**
+     * Invoice version last read. Optional; a stale version returns VERSION_CONFLICT. Format:
+     * int64. minimum: 1.
+     */
+    "expected_version"?: number;
+};
+/** The request body for: Issue invoice. */
+export type IssueInvoiceRequestInput = {
+    /**
+     * How the invoice reaches its recipient. Omit it to use merchant_default. Default:
+     * "merchant_default". Value enum: "merchant_default", "email", "caller_managed".
+     */
+    "delivery_mode"?: "merchant_default" | "email" | "caller_managed";
+    /**
+     * Invoice version last read. Optional; a stale version returns VERSION_CONFLICT. Format:
+     * int64. minimum: 1.
+     */
+    "expected_version"?: number;
+};
+export type KnownWebhookEvent = ApiKeyCreatedEvent
+    | ApiKeyRevokedEvent
+    | ApiKeyUpdatedEvent
+    | BalanceTransactionCreatedEvent
+    | BalanceTransactionUpdatedEvent
+    | BalanceUpdatedEvent
+    | BundleArchivedEvent
+    | BundleCreatedEvent
+    | BundleUpdatedEvent
+    | CategoryCreatedEvent
+    | CategoryDeletedEvent
+    | CategoryUpdatedEvent
+    | CheckoutSessionClosedEvent
+    | CheckoutSessionCreatedEvent
+    | CheckoutSessionExpiredEvent
+    | CheckoutSessionInvalidatedEvent
+    | CheckoutSessionPaidEvent
+    | CheckoutSessionPartiallyPaidEvent
+    | CheckoutSessionUpdatedEvent
+    | CreditNoteAllocationCreatedEvent
+    | CreditNoteAllocationReversedEvent
+    | CreditNoteBalanceUpdatedEvent
+    | CreditNoteCreatedEvent
+    | CreditNoteIssuedEvent
+    | CreditNoteUpdatedEvent
+    | CreditNoteVoidedEvent
+    | CustomDomainArchivedEvent
+    | CustomDomainUpdatedEvent
+    | CustomerDeletionRequestCompletedEvent
+    | CustomerDeletionRequestCreatedEvent
+    | CustomerDeletionRequestFailedEvent
+    | CustomerDeletionRequestProcessingEvent
+    | CustomerDeletionRequestRejectedEvent
+    | CustomerEmailPreferencesUpdatedEvent
+    | CustomerCreatedEvent
+    | CustomerDeletedEvent
+    | CustomerUpdatedEvent
+    | DeliveryLocationSetArchivedEvent
+    | DeliveryLocationSetCreatedEvent
+    | DeliveryLocationSetUpdatedEvent
+    | DeliveryMethodActivatedEvent
+    | DeliveryMethodArchivedEvent
+    | DeliveryMethodCreatedEvent
+    | DeliveryMethodDeactivatedEvent
+    | DeliveryMethodUpdatedEvent
+    | DeliveryProfileArchivedEvent
+    | DeliveryProfileCreatedEvent
+    | DeliveryProfileUpdatedEvent
+    | DeliveryRateCallbackActivatedEvent
+    | DeliveryRateCallbackArchivedEvent
+    | DeliveryRateCallbackCreatedEvent
+    | DeliveryRateCallbackDeactivatedEvent
+    | DeliveryRateCallbackUpdatedEvent
+    | DeliveryRevocationCreatedEvent
+    | DeliverySelectionCommittedEvent
+    | DeliveryZoneArchivedEvent
+    | DeliveryZoneCreatedEvent
+    | DeliveryZoneUpdatedEvent
+    | DisputeCreatedEvent
+    | DisputeInquiryClosedEvent
+    | DisputeLostEvent
+    | DisputeNeedsResponseEvent
+    | DisputePreventedEvent
+    | DisputeUpdatedEvent
+    | DisputeWonEvent
+    | EnvironmentGrantCreatedEvent
+    | EnvironmentGrantRevokedEvent
+    | EnvironmentGrantUpdatedEvent
+    | FraudWarningCreatedEvent
+    | FraudWarningUpdatedEvent
+    | FulfillmentEventCreatedEvent
+    | FulfillmentCanceledEvent
+    | FulfillmentCompletedEvent
+    | FulfillmentCreatedEvent
+    | FulfillmentFailedEvent
+    | FulfillmentUpdatedEvent
+    | GiftCardImportAllowanceCanceledEvent
+    | GiftCardImportAllowanceCreatedEvent
+    | GiftCardImportAllowanceExpiredEvent
+    | GiftCardImportAllowanceUsedUpEvent
+    | GiftCardLoadCreatedEvent
+    | GiftCardLoadUpdatedEvent
+    | GiftCardNotificationCreatedEvent
+    | GiftCardNotificationUpdatedEvent
+    | GiftCardRedemptionCreatedEvent
+    | GiftCardRedemptionUpdatedEvent
+    | GiftCardTransactionCreatedEvent
+    | GiftCardCreatedEvent
+    | GiftCardUpdatedEvent
+    | ImportCanceledEvent
+    | ImportCompletedEvent
+    | InventoryCountAppliedEvent
+    | InventoryCountUpdatedEvent
+    | InventoryLevelShortageDetectedEvent
+    | InventoryLevelUpdatedEvent
+    | InventoryReceiptCreatedEvent
+    | InventoryReservationActionRequiredEvent
+    | InventoryReservationAtRiskEvent
+    | InventoryReservationClosedEvent
+    | InventoryReservationCommittedEvent
+    | InventoryReservationConsumedEvent
+    | InventoryReservationCreatedEvent
+    | InventoryReservationHoldExpiredEvent
+    | InventoryReservationReleasedEvent
+    | InventoryReservationUpdatedEvent
+    | InventoryTransferClosedEvent
+    | InventoryTransferDepartedEvent
+    | InventoryTransferLostEvent
+    | InventoryTransferReceivedEvent
+    | InventoryTransferReturnedEvent
+    | InventoryTransferUpdatedEvent
+    | InvoiceDeliveryAttemptFailedEvent
+    | InvoiceDeliveryAttemptSentEvent
+    | InvoiceDeliveryAttemptSuppressedEvent
+    | InvoiceManualPaymentCreatedEvent
+    | InvoiceManualPaymentReversedEvent
+    | InvoicePaymentAttemptCanceledEvent
+    | InvoicePaymentAttemptExpiredEvent
+    | InvoicePaymentAttemptFailedEvent
+    | InvoicePaymentAttemptProcessingEvent
+    | InvoicePaymentAttemptSucceededEvent
+    | InvoiceCollectionBlockResolvedEvent
+    | InvoiceCollectionBlockedEvent
+    | InvoiceCreatedEvent
+    | InvoiceCreditedEvent
+    | InvoiceIssueFailedEvent
+    | InvoiceIssuedEvent
+    | InvoiceLateFeeAssessedEvent
+    | InvoiceLateFeeDueEvent
+    | InvoiceLateFeeWaivedEvent
+    | InvoiceMarkedUncollectibleEvent
+    | InvoiceOverdueEvent
+    | InvoicePaidEvent
+    | InvoicePartiallyPaidEvent
+    | InvoicePartiallyRefundedEvent
+    | InvoiceRefundedEvent
+    | InvoiceReminderDueEvent
+    | InvoiceReopenedEvent
+    | InvoiceSentEvent
+    | InvoiceUpdatedEvent
+    | InvoiceVoidedEvent
+    | LicenseKeyActivationCreatedEvent
+    | LicenseKeyActivationReleasedEvent
+    | LicenseKeyPoolArchivedEvent
+    | LicenseKeyPoolCreatedEvent
+    | LicenseKeyPoolLowStockEvent
+    | LicenseKeyPoolOutOfStockEvent
+    | LicenseKeyPoolUpdatedEvent
+    | LicenseKeyCreatedEvent
+    | LicenseKeyDisabledEvent
+    | LicenseKeyExpiredEvent
+    | LicenseKeyUpdatedEvent
+    | MerchantBillingBalanceUpdatedEvent
+    | MerchantBillingInvoiceIssuedEvent
+    | MerchantBillingInvoiceUpdatedEvent
+    | MerchantReadinessUpdatedEvent
+    | MerchantUpdatedEvent
+    | ModifierGroupArchivedEvent
+    | ModifierGroupCreatedEvent
+    | ModifierGroupUpdatedEvent
+    | ModifierSetArchivedEvent
+    | ModifierSetCreatedEvent
+    | ModifierSetUpdatedEvent
+    | OrderEditCanceledEvent
+    | OrderEditCompletedEvent
+    | OrderEditCreatedEvent
+    | OrderEditUpdatedEvent
+    | OrderClosedEvent
+    | OrderCreatedEvent
+    | OrderInventoryExceptionCreatedEvent
+    | OrderInventoryExceptionResolvedEvent
+    | OrderPaidEvent
+    | OrderPartiallyPaidEvent
+    | OrderPartiallyRefundedEvent
+    | OrderRefundedEvent
+    | OrderUpdatedEvent
+    | PackageCreatedEvent
+    | PackageUpdatedEvent
+    | PartnerAppInstallCreatedEvent
+    | PartnerAppInstallPermissionsUpdatedEvent
+    | PartnerAppInstallRevokedEvent
+    | PartnerAppInstallUpdatedEvent
+    | PartnerAppPlatformApprovedEvent
+    | PartnerAppPlatformLimitedEvent
+    | PartnerAppPlatformRejectedEvent
+    | PartnerAppUpdatedEvent
+    | PaymentIntentAuthorizationExpiringEvent
+    | PaymentIntentCanceledEvent
+    | PaymentIntentCreatedEvent
+    | PaymentIntentExpiredEvent
+    | PaymentIntentFulfillmentHoldUpdatedEvent
+    | PaymentIntentPaymentFailedEvent
+    | PaymentIntentProcessingEvent
+    | PaymentIntentRequiresActionEvent
+    | PaymentIntentRequiresCaptureEvent
+    | PaymentIntentSucceededEvent
+    | PaymentIntentUpdatedEvent
+    | PaymentLinkCreatedEvent
+    | PaymentLinkUpdatedEvent
+    | PaymentMethodActivatedEvent
+    | PaymentMethodArchivedEvent
+    | PaymentMethodFailedEvent
+    | PaymentMethodUpdatedEvent
+    | PaymentReviewClosedEvent
+    | PaymentReviewOpenedEvent
+    | PaymentReviewReopenedEvent
+    | PaymentSplitCanceledEvent
+    | PaymentSplitCreatedEvent
+    | PaymentSplitFailedEvent
+    | PaymentSplitSucceededEvent
+    | PaymentSplitUpdatedEvent
+    | PayoutDestinationArchivedEvent
+    | PayoutDestinationCreatedEvent
+    | PayoutDestinationDisabledEvent
+    | PayoutDestinationUpdatedEvent
+    | PayoutSettingsUpdatedEvent
+    | PayoutCanceledEvent
+    | PayoutCreatedEvent
+    | PayoutFailedEvent
+    | PayoutReversedEvent
+    | PayoutSucceededEvent
+    | PayoutUpdatedEvent
+    | PlatformFeePayoutCreatedEvent
+    | PlatformFeePayoutFailedEvent
+    | PlatformFeePayoutSucceededEvent
+    | PlatformFeeCanceledEvent
+    | PlatformFeeCreatedEvent
+    | PlatformFeeSucceededEvent
+    | PlatformFeeUpdatedEvent
+    | PriceListArchivedEvent
+    | PriceListCreatedEvent
+    | PriceListUpdatedEvent
+    | ProductVariantArchivedEvent
+    | ProductVariantCreatedEvent
+    | ProductVariantUpdatedEvent
+    | ProductArchivedEvent
+    | ProductCreatedEvent
+    | ProductUpdatedEvent
+    | PromotionCodeArchivedEvent
+    | PromotionCodeCreatedEvent
+    | PromotionCodeUpdatedEvent
+    | PromotionArchivedEvent
+    | PromotionCreatedEvent
+    | PromotionUpdatedEvent
+    | ReaderArchivedEvent
+    | ReaderCreatedEvent
+    | ReaderUpdatedEvent
+    | RefundCreatedEvent
+    | RefundFailedEvent
+    | RefundPartiallySucceededEvent
+    | RefundSucceededEvent
+    | RefundUpdatedEvent
+    | ReportFailedEvent
+    | ReportSucceededEvent
+    | ReturnDispositionCreatedEvent
+    | ReturnDispositionUpdatedEvent
+    | ReturnInspectionAcceptanceDecidedEvent
+    | ReturnInspectionCreatedEvent
+    | ReturnInspectionSupersededEvent
+    | ReturnReceiptCreatedEvent
+    | ReturnReceiptSupersededEvent
+    | ReturnReceiptVerifiedEvent
+    | ReturnResolutionCreatedEvent
+    | ReturnResolutionUpdatedEvent
+    | ReturnCanceledEvent
+    | ReturnCompletedEvent
+    | ReturnCreatedEvent
+    | ReturnDecisionRecordedEvent
+    | ReturnReopenedEvent
+    | ReturnUpdatedEvent
+    | ShipmentCreatedEvent
+    | ShipmentUpdatedEvent
+    | ShopArchivedEvent
+    | ShopCreatedEvent
+    | ShopUpdatedEvent
+    | SubscriptionDeliveryMigrationCompletedEvent
+    | SubscriptionPaymentRetryCreatedEvent
+    | SubscriptionPaymentRetryFailedEvent
+    | SubscriptionPaymentRetrySucceededEvent
+    | SubscriptionActivatedEvent
+    | SubscriptionCanceledEvent
+    | SubscriptionCancellationScheduledEvent
+    | SubscriptionCreatedEvent
+    | SubscriptionCycleSkippedEvent
+    | SubscriptionDeliveryActionRequiredEvent
+    | SubscriptionDeliveryPauseUpcomingEvent
+    | SubscriptionDeliveryUpdatedEvent
+    | SubscriptionDunningExhaustedEvent
+    | SubscriptionEndUpcomingEvent
+    | SubscriptionPastDueEvent
+    | SubscriptionPausedEvent
+    | SubscriptionPaymentSucceededEvent
+    | SubscriptionPlanChangeCanceledEvent
+    | SubscriptionPlanChangeScheduledEvent
+    | SubscriptionPlanChangedEvent
+    | SubscriptionReactivatedEvent
+    | SubscriptionRenewalUpcomingEvent
+    | SubscriptionResumedEvent
+    | SubscriptionTrialEndingEvent
+    | SubscriptionUpdatedEvent
+    | TaxCalculationCallbackActivatedEvent
+    | TaxCalculationCallbackArchivedEvent
+    | TaxCalculationCallbackCreatedEvent
+    | TaxCalculationCallbackDeactivatedEvent
+    | TaxCalculationCallbackUpdatedEvent
+    | TaxConnectionUpdatedEvent
+    | TestClockAdvancingEvent
+    | TestClockArchivedEvent
+    | TestClockCreatedEvent
+    | TestClockFailedEvent
+    | TestClockReadyEvent
+    | TicketCheckedInEvent
+    | TicketCreatedEvent
+    | TicketUpdatedEvent
+    | TicketVoidedEvent;
+/**
+ * Merchant legal links and terms settings: contract, refund policy, shipping policy, and terms of
+ * service URLs, and whether buyers must accept the terms.
+ */
+export type LegalSettings = {
+    /** An `https://` URL of at most 2,048 bytes. */
+    "contract_url"?: string;
+    /** An `https://` URL of at most 2,048 bytes. */
+    "refund_policy_url"?: string;
+    /** Whether the buyer must accept the terms of service before paying. */
+    "require_terms_of_service"?: boolean;
+    /** An `https://` URL of at most 2,048 bytes. */
+    "shipping_policy_url"?: string;
+    /** An `https://` URL of at most 2,048 bytes. */
+    "terms_of_service_url"?: string;
+};
+/** Changes to a merchant's legal settings. Send null on a URL to clear it. */
+export type LegalSettingsRequest = {
+    /** An `https://` URL of at most 2,048 bytes. Send null to clear it. minLength: 1. */
+    "contract_url"?: string | null;
+    /** An `https://` URL of at most 2,048 bytes. Send null to clear it. minLength: 1. */
+    "refund_policy_url"?: string | null;
+    /** Whether the buyer must accept the terms of service before paying. */
+    "require_terms_of_service"?: boolean;
+    /** An `https://` URL of at most 2,048 bytes. Send null to clear it. minLength: 1. */
+    "shipping_policy_url"?: string | null;
+    /** An `https://` URL of at most 2,048 bytes. Send null to clear it. minLength: 1. */
+    "terms_of_service_url"?: string | null;
+};
+/** Changes to a merchant's legal settings. Send null on a URL to clear it. */
+export type LegalSettingsRequestInput = LegalSettingsRequest;
+/** A license key issued to a buyer, with its display suffix. */
+export type LicenseKey = {
+    /** Maximum active installations. Null when activations are unlimited. Format: int32. */
+    "activation_limit": number | null;
+    /** Number of currently active installations. Format: int32. */
+    "active_activation_count": number;
+    /**
+     * ID of the component in the order line's bundle_components that this key was issued for. Null
+     * when the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     */
+    "bundle_component_id": string | null;
+    /** When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The linked customer. Present only when `expand` includes `customer`; `null` when expanded
+     * and there is no related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A
+     * customer's summary fields, returned in place of a customer ID when the customer is expanded.
+     * anyOf[2] (Value): null.
+     */
+    "customer"?: ((ExpandedCustomerSummary) | (null));
+    /**
+     * The current customer of the owning order or subscription. Null when the order has no linked
+     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string | null;
+    /**
+     * When the key expires. Null when no expiry is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string | null;
+    /** Last four characters of the assigned key. Null when the key is awaiting assignment. */
+    "key_last4": string | null;
+    /** Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
+    "license_key_id": string;
+    /**
+     * The source pool ID. Null when the key is generated. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     */
+    "license_key_pool_id": string | null;
+    /**
+     * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
+     * starting with flint_ are reserved for Flint and are not returned. Writes follow the limits
+     * on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
+     * them.
+     */
+    "metadata": MetadataMap;
+    /**
+     * The linked order. Present only when `expand` includes `order`; `null` when expanded and
+     * there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's
+     * summary fields, including status, payment and refund status, and pricing and settlement
+     * amounts, returned when the order is expanded. anyOf[2] (Value): null.
+     */
+    "order"?: ((ExpandedOrderSummary) | (null));
+    /**
+     * The owning order or the order that started the subscription. Null when a subscription has no
+     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string | null;
+    /**
+     * The owning order line. Null when the key belongs to a subscription line. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string | null;
+    /**
+     * The product ID. For a bundle key, this identifies the component's product. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id": string;
+    /**
+     * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One occurrence
+     * of a cause keeping the key disabled.
+     */
+    "restrictions": Array<LicenseKeyRestriction>;
+    /** How the key was supplied. Value enum: "generated", "pool". */
+    "source": "generated" | "pool" | (string & {});
+    /**
+     * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+     * "active", "disabled", "expired".
+     */
+    "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+    /**
+     * The owning subscription. Null when the key belongs to an order line. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string | null;
+    /**
+     * The owning subscription line. Null when the key belongs to an order line. Example:
+     * "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     */
+    "subscription_line_item_id": string | null;
+    /**
+     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate". []
+     * (Value): string. Value enum: "disable", "reinstate".
+     */
+    "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+    /**
+     * The key's position on the owning line, starting at 1. For a bundle line, keys are numbered
+     * in bundle_components order. Use bundle_component_id to identify the component. Format:
+     * int32.
+     */
+    "unit_ordinal": number;
+    /**
+     * When the license key version last changed. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at": string;
+    /**
+     * The product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** A top-level child of a license key representing an installation. */
+export type LicenseKeyActivation = {
+    /** When the activation was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** The identifier supplied by the app. Null when absent or erased. */
+    "fingerprint": string | null;
+    /**
+     * When the activation was last checked, updated at most once an hour. Null when the activation
+     * has never been checked. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "last_validated_at": string | null;
+    /** The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". */
+    "license_key_activation_id": string;
+    /** The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
+    "license_key_id": string;
+    /** The name supplied by the app. Null when erased. */
+    "name": string | null;
+    /** The product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
+    "product_id": string;
+    /**
+     * When the activation was released. Null when it is active. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "released_at": string | null;
+    /** The activation state. Value enum: "active", "released". */
+    "status": "active" | "released" | (string & {});
+    /**
+     * Actions available for this activation. [] enum: "release". [] (Value): string. Value enum:
+     * "release".
+     */
+    "supported_actions": Array<"release" | (string & {})>;
+    /** The variant this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id": string;
+};
+export type LicenseKeyActivationCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "fingerprint": string | null;
+            "last_validated_at": string | null;
+            "license_key_activation_id": string;
+            "license_key_id": string;
+            "name": string | null;
+            "product_id": string;
+            "released_at": string | null;
+            "status": "active" | "released" | (string & {});
+            "supported_actions": Array<"release" | (string & {})>;
+            "variant_id": string;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "license_key_activation.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "fingerprint": string | null;
+            "last_validated_at": string | null;
+            "license_key_activation_id": string;
+            "license_key_id": string;
+            "name": string | null;
+            "product_id": string;
+            "released_at": string | null;
+            "status": "active" | "released" | (string & {});
+            "supported_actions": Array<"release" | (string & {})>;
+            "variant_id": string;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "license_key_activation.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "license_key_activation.created";
+});
+/**
+ * The `license_key_activation.created` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type LicenseKeyActivationCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.created_at (Required): string. When the activation was created.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.fingerprint (Required): string or
+     * null. The identifier supplied by the app. Null when absent or erased.
+     * object.last_validated_at (Required): string or null. When the activation was last checked,
+     * updated at most once an hour. Null when the activation has never been checked. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.license_key_activation_id (Required):
+     * string. The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". object.license_key_id
+     * (Required): string. The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     * object.name (Required): string or null. The name supplied by the app. Null when erased.
+     * object.product_id (Required): string. The product this installation can use. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66". object.released_at (Required): string or null. When the
+     * activation was released. Null when it is active. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.status (Required): string. The activation state. Value enum:
+     * "active", "released". object.supported_actions (Required): Array of string. Actions
+     * available for this activation. [] enum: "release". object.supported_actions[] (Value):
+     * string. Value enum: "release". object.variant_id (Required): string. The variant this
+     * installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * created_at (Required): string. When the activation was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". fingerprint (Required): string or null. The identifier
+         * supplied by the app. Null when absent or erased. last_validated_at (Required): string or
+         * null. When the activation was last checked, updated at most once an hour. Null when the
+         * activation has never been checked. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * license_key_activation_id (Required): string. The activation ID. Example:
+         * "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". license_key_id (Required): string. The activated
+         * license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". name (Required): string or
+         * null. The name supplied by the app. Null when erased. product_id (Required): string. The
+         * product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+         * released_at (Required): string or null. When the activation was released. Null when it
+         * is active. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
+         * string. The activation state. Value enum: "active", "released". supported_actions
+         * (Required): Array of string. Actions available for this activation. [] enum: "release".
+         * supported_actions[] (Value): string. Value enum: "release". variant_id (Required):
+         * string. The variant this installation can use. Example:
+         * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         */
+        "object": {
+            /**
+             * When the activation was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /** The identifier supplied by the app. Null when absent or erased. */
+            "fingerprint": string | null;
+            /**
+             * When the activation was last checked, updated at most once an hour. Null when the
+             * activation has never been checked. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "last_validated_at": string | null;
+            /** The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". */
+            "license_key_activation_id": string;
+            /** The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
+            "license_key_id": string;
+            /** The name supplied by the app. Null when erased. */
+            "name": string | null;
+            /**
+             * The product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * When the activation was released. Null when it is active. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "released_at": string | null;
+            /** The activation state. Value enum: "active", "released". */
+            "status": "active" | "released" | (string & {});
+            /**
+             * Actions available for this activation. [] enum: "release". [] (Value): string. Value
+             * enum: "release".
+             */
+            "supported_actions": Array<"release" | (string & {})>;
+            /** The variant this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+            "variant_id": string;
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "license_key_activation.created". */
+    "event_type"?: "license_key_activation.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `license_key_activation.created` webhook payload for the `merchant` event source. Fields
+ * shared by merchant webhook payloads.
+ */
+export type LicenseKeyActivationCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.created_at (Required): string. When the activation was created.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.fingerprint (Required): string or
+     * null. The identifier supplied by the app. Null when absent or erased.
+     * object.last_validated_at (Required): string or null. When the activation was last checked,
+     * updated at most once an hour. Null when the activation has never been checked. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.license_key_activation_id (Required):
+     * string. The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". object.license_key_id
+     * (Required): string. The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     * object.name (Required): string or null. The name supplied by the app. Null when erased.
+     * object.product_id (Required): string. The product this installation can use. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66". object.released_at (Required): string or null. When the
+     * activation was released. Null when it is active. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.status (Required): string. The activation state. Value enum:
+     * "active", "released". object.supported_actions (Required): Array of string. Actions
+     * available for this activation. [] enum: "release". object.supported_actions[] (Value):
+     * string. Value enum: "release". object.variant_id (Required): string. The variant this
+     * installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * created_at (Required): string. When the activation was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". fingerprint (Required): string or null. The identifier
+         * supplied by the app. Null when absent or erased. last_validated_at (Required): string or
+         * null. When the activation was last checked, updated at most once an hour. Null when the
+         * activation has never been checked. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * license_key_activation_id (Required): string. The activation ID. Example:
+         * "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". license_key_id (Required): string. The activated
+         * license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". name (Required): string or
+         * null. The name supplied by the app. Null when erased. product_id (Required): string. The
+         * product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+         * released_at (Required): string or null. When the activation was released. Null when it
+         * is active. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
+         * string. The activation state. Value enum: "active", "released". supported_actions
+         * (Required): Array of string. Actions available for this activation. [] enum: "release".
+         * supported_actions[] (Value): string. Value enum: "release". variant_id (Required):
+         * string. The variant this installation can use. Example:
+         * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         */
+        "object": {
+            /**
+             * When the activation was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /** The identifier supplied by the app. Null when absent or erased. */
+            "fingerprint": string | null;
+            /**
+             * When the activation was last checked, updated at most once an hour. Null when the
+             * activation has never been checked. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "last_validated_at": string | null;
+            /** The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". */
+            "license_key_activation_id": string;
+            /** The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
+            "license_key_id": string;
+            /** The name supplied by the app. Null when erased. */
+            "name": string | null;
+            /**
+             * The product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * When the activation was released. Null when it is active. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "released_at": string | null;
+            /** The activation state. Value enum: "active", "released". */
+            "status": "active" | "released" | (string & {});
+            /**
+             * Actions available for this activation. [] enum: "release". [] (Value): string. Value
+             * enum: "release".
+             */
+            "supported_actions": Array<"release" | (string & {})>;
+            /** The variant this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+            "variant_id": string;
+        };
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "license_key_activation.created". */
+    "event_type"?: "license_key_activation.created";
+});
+/** A page of `LicenseKeyActivation` objects. */
+export type LicenseKeyActivationListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * LicenseKeyActivation}. A top-level child of a license key representing an installation.
+     */
+    "data": Array<LicenseKeyActivation>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type LicenseKeyActivationReleasedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "fingerprint": string | null;
+            "last_validated_at": string | null;
+            "license_key_activation_id": string;
+            "license_key_id": string;
+            "name": string | null;
+            "product_id": string;
+            "released_at": string | null;
+            "status": "active" | "released" | (string & {});
+            "supported_actions": Array<"release" | (string & {})>;
+            "variant_id": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "fingerprint"?: ((string) | (null));
+            "last_validated_at"?: ((string) | (null));
+            "license_key_activation_id"?: ((string) | (null));
+            "license_key_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "product_id"?: ((string) | (null));
+            "released_at"?: ((string) | (null));
+            "status"?: (("active" | "released" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+            "variant_id"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "license_key_activation.released";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "fingerprint": string | null;
+            "last_validated_at": string | null;
+            "license_key_activation_id": string;
+            "license_key_id": string;
+            "name": string | null;
+            "product_id": string;
+            "released_at": string | null;
+            "status": "active" | "released" | (string & {});
+            "supported_actions": Array<"release" | (string & {})>;
+            "variant_id": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "fingerprint"?: ((string) | (null));
+            "last_validated_at"?: ((string) | (null));
+            "license_key_activation_id"?: ((string) | (null));
+            "license_key_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "product_id"?: ((string) | (null));
+            "released_at"?: ((string) | (null));
+            "status"?: (("active" | "released" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+            "variant_id"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "license_key_activation.released";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "license_key_activation.released";
+});
+/**
+ * The `license_key_activation.released` webhook payload for the `installed_merchants` event
+ * source. Fields shared by partner webhook payloads.
+ */
+export type LicenseKeyActivationReleasedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.created_at (Required): string. When the activation was created.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.fingerprint (Required): string or
+     * null. The identifier supplied by the app. Null when absent or erased.
+     * object.last_validated_at (Required): string or null. When the activation was last checked,
+     * updated at most once an hour. Null when the activation has never been checked. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.license_key_activation_id (Required):
+     * string. The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". object.license_key_id
+     * (Required): string. The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     * object.name (Required): string or null. The name supplied by the app. Null when erased.
+     * object.product_id (Required): string. The product this installation can use. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66". object.released_at (Required): string or null. When the
+     * activation was released. Null when it is active. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.status (Required): string. The activation state. Value enum:
+     * "active", "released". object.supported_actions (Required): Array of string. Actions
+     * available for this activation. [] enum: "release". object.supported_actions[] (Value):
+     * string. Value enum: "release". object.variant_id (Required): string. The variant this
+     * installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.created_at (Optional):
+     * string or null. When the activation was created. previous_attributes.created_at.anyOf[1]
+     * (Value): string. When the activation was created. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.fingerprint (Optional): string or null. The identifier supplied by the
+     * app. Null when absent or erased. previous_attributes.fingerprint.anyOf[1] (Value): string.
+     * The identifier supplied by the app. Null when absent or erased.
+     * previous_attributes.fingerprint.anyOf[2] (Value): null.
+     * previous_attributes.last_validated_at (Optional): string or null. When the activation was
+     * last checked, updated at most once an hour. Null when the activation has never been checked.
+     * previous_attributes.last_validated_at.anyOf[1] (Value): string. When the activation was last
+     * checked, updated at most once an hour. Null when the activation has never been checked.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.last_validated_at.anyOf[2] (Value): null.
+     * previous_attributes.license_key_activation_id (Optional): string or null. The activation ID.
+     * previous_attributes.license_key_activation_id.anyOf[1] (Value): string. The activation ID.
+     * Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ".
+     * previous_attributes.license_key_activation_id.anyOf[2] (Value): null.
+     * previous_attributes.license_key_id (Optional): string or null. The activated license key ID.
+     * previous_attributes.license_key_id.anyOf[1] (Value): string. The activated license key ID.
+     * Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". previous_attributes.license_key_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. The name supplied by the
+     * app. Null when erased. previous_attributes.name.anyOf[1] (Value): string. The name supplied
+     * by the app. Null when erased. previous_attributes.name.anyOf[2] (Value): null.
+     * previous_attributes.product_id (Optional): string or null. The product this installation can
+     * use. previous_attributes.product_id.anyOf[1] (Value): string. The product this installation
+     * can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
+     * (Value): null. previous_attributes.released_at (Optional): string or null. When the
+     * activation was released. Null when it is active. previous_attributes.released_at.anyOf[1]
+     * (Value): string. When the activation was released. Null when it is active. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.released_at.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The activation state.
+     * Value enum: "active", "released". previous_attributes.status.anyOf[1] (Value): string. The
+     * activation state. Value enum: "active", "released". previous_attributes.status.anyOf[2]
+     * (Value): null. previous_attributes.supported_actions (Optional): Array of string or null.
+     * Actions available for this activation. [] enum: "release".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Actions available
+     * for this activation. [] enum: "release". previous_attributes.supported_actions.anyOf[1][]
+     * (Value): string. Value enum: "release". previous_attributes.supported_actions.anyOf[2]
+     * (Value): null. previous_attributes.variant_id (Optional): string or null. The variant this
+     * installation can use. previous_attributes.variant_id.anyOf[1] (Value): string. The variant
+     * this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     * previous_attributes.variant_id.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * created_at (Required): string. When the activation was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". fingerprint (Required): string or null. The identifier
+         * supplied by the app. Null when absent or erased. last_validated_at (Required): string or
+         * null. When the activation was last checked, updated at most once an hour. Null when the
+         * activation has never been checked. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * license_key_activation_id (Required): string. The activation ID. Example:
+         * "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". license_key_id (Required): string. The activated
+         * license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". name (Required): string or
+         * null. The name supplied by the app. Null when erased. product_id (Required): string. The
+         * product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+         * released_at (Required): string or null. When the activation was released. Null when it
+         * is active. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
+         * string. The activation state. Value enum: "active", "released". supported_actions
+         * (Required): Array of string. Actions available for this activation. [] enum: "release".
+         * supported_actions[] (Value): string. Value enum: "release". variant_id (Required):
+         * string. The variant this installation can use. Example:
+         * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         */
+        "object": {
+            /**
+             * When the activation was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /** The identifier supplied by the app. Null when absent or erased. */
+            "fingerprint": string | null;
+            /**
+             * When the activation was last checked, updated at most once an hour. Null when the
+             * activation has never been checked. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "last_validated_at": string | null;
+            /** The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". */
+            "license_key_activation_id": string;
+            /** The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
+            "license_key_id": string;
+            /** The name supplied by the app. Null when erased. */
+            "name": string | null;
+            /**
+             * The product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * When the activation was released. Null when it is active. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "released_at": string | null;
+            /** The activation state. Value enum: "active", "released". */
+            "status": "active" | "released" | (string & {});
+            /**
+             * Actions available for this activation. [] enum: "release". [] (Value): string. Value
+             * enum: "release".
+             */
+            "supported_actions": Array<"release" | (string & {})>;
+            /** The variant this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+            "variant_id": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. created_at (Optional): string or null. When the
+         * activation was created. created_at.anyOf[1] (Value): string. When the activation was
+         * created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. fingerprint (Optional): string or null. The identifier supplied by the
+         * app. Null when absent or erased. fingerprint.anyOf[1] (Value): string. The identifier
+         * supplied by the app. Null when absent or erased. fingerprint.anyOf[2] (Value): null.
+         * last_validated_at (Optional): string or null. When the activation was last checked,
+         * updated at most once an hour. Null when the activation has never been checked.
+         * last_validated_at.anyOf[1] (Value): string. When the activation was last checked,
+         * updated at most once an hour. Null when the activation has never been checked. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". last_validated_at.anyOf[2] (Value): null.
+         * license_key_activation_id (Optional): string or null. The activation ID.
+         * license_key_activation_id.anyOf[1] (Value): string. The activation ID. Example:
+         * "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". license_key_activation_id.anyOf[2] (Value): null.
+         * license_key_id (Optional): string or null. The activated license key ID.
+         * license_key_id.anyOf[1] (Value): string. The activated license key ID. Example:
+         * "lk_01KEZF7C000QD7VJ83G43V0NSN". license_key_id.anyOf[2] (Value): null. name (Optional):
+         * string or null. The name supplied by the app. Null when erased. name.anyOf[1] (Value):
+         * string. The name supplied by the app. Null when erased. name.anyOf[2] (Value): null.
+         * product_id (Optional): string or null. The product this installation can use.
+         * product_id.anyOf[1] (Value): string. The product this installation can use. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. released_at
+         * (Optional): string or null. When the activation was released. Null when it is active.
+         * released_at.anyOf[1] (Value): string. When the activation was released. Null when it is
+         * active. Format: date-time. Example: "2026-08-02T16:00:00Z". released_at.anyOf[2]
+         * (Value): null. status (Optional): string or null. The activation state. Value enum:
+         * "active", "released". status.anyOf[1] (Value): string. The activation state. Value enum:
+         * "active", "released". status.anyOf[2] (Value): null. supported_actions (Optional): Array
+         * of string or null. Actions available for this activation. [] enum: "release".
+         * supported_actions.anyOf[1] (Value): Array of string. Actions available for this
+         * activation. [] enum: "release". supported_actions.anyOf[1][] (Value): string. Value
+         * enum: "release". supported_actions.anyOf[2] (Value): null. variant_id (Optional): string
+         * or null. The variant this installation can use. variant_id.anyOf[1] (Value): string. The
+         * variant this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * When the activation was created. anyOf[1] (Value): string. When the activation was
+             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * The identifier supplied by the app. Null when absent or erased. anyOf[1] (Value):
+             * string. The identifier supplied by the app. Null when absent or erased. anyOf[2]
+             * (Value): null.
+             */
+            "fingerprint"?: ((string) | (null));
+            /**
+             * When the activation was last checked, updated at most once an hour. Null when the
+             * activation has never been checked. anyOf[1] (Value): string. When the activation was
+             * last checked, updated at most once an hour. Null when the activation has never been
+             * checked. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "last_validated_at"?: ((string) | (null));
+            /**
+             * The activation ID. anyOf[1] (Value): string. The activation ID. Example:
+             * "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". anyOf[2] (Value): null.
+             */
+            "license_key_activation_id"?: ((string) | (null));
+            /**
+             * The activated license key ID. anyOf[1] (Value): string. The activated license key
+             * ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". anyOf[2] (Value): null.
+             */
+            "license_key_id"?: ((string) | (null));
+            /**
+             * The name supplied by the app. Null when erased. anyOf[1] (Value): string. The name
+             * supplied by the app. Null when erased. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * The product this installation can use. anyOf[1] (Value): string. The product this
+             * installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value):
+             * null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * When the activation was released. Null when it is active. anyOf[1] (Value): string.
+             * When the activation was released. Null when it is active. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "released_at"?: ((string) | (null));
+            /**
+             * The activation state. Value enum: "active", "released". anyOf[1] (Value): string.
+             * The activation state. Value enum: "active", "released". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "released" | (string & {})) | (null));
+            /**
+             * Actions available for this activation. [] enum: "release". anyOf[1] (Value): Array
+             * of string. Actions available for this activation. [] enum: "release". anyOf[1][]
+             * (Value): string. Value enum: "release". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+            /**
+             * The variant this installation can use. anyOf[1] (Value): string. The variant this
+             * installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value):
+             * null.
+             */
+            "variant_id"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "license_key_activation.released". */
+    "event_type"?: "license_key_activation.released";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `license_key_activation.released` webhook payload for the `merchant` event source. Fields
+ * shared by merchant webhook payloads.
+ */
+export type LicenseKeyActivationReleasedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.created_at (Required): string. When the activation was created.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.fingerprint (Required): string or
+     * null. The identifier supplied by the app. Null when absent or erased.
+     * object.last_validated_at (Required): string or null. When the activation was last checked,
+     * updated at most once an hour. Null when the activation has never been checked. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.license_key_activation_id (Required):
+     * string. The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". object.license_key_id
+     * (Required): string. The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     * object.name (Required): string or null. The name supplied by the app. Null when erased.
+     * object.product_id (Required): string. The product this installation can use. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66". object.released_at (Required): string or null. When the
+     * activation was released. Null when it is active. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.status (Required): string. The activation state. Value enum:
+     * "active", "released". object.supported_actions (Required): Array of string. Actions
+     * available for this activation. [] enum: "release". object.supported_actions[] (Value):
+     * string. Value enum: "release". object.variant_id (Required): string. The variant this
+     * installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes
+     * (Optional): object. Previous values of changed top-level fields in data.object, at this
+     * delivery's API version. Nested changes include the whole previous top-level value. A value
+     * is null when the field was absent before the change. Omitted when Flint did not record the
+     * previous state, including synthetic test events. previous_attributes.created_at (Optional):
+     * string or null. When the activation was created. previous_attributes.created_at.anyOf[1]
+     * (Value): string. When the activation was created. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.fingerprint (Optional): string or null. The identifier supplied by the
+     * app. Null when absent or erased. previous_attributes.fingerprint.anyOf[1] (Value): string.
+     * The identifier supplied by the app. Null when absent or erased.
+     * previous_attributes.fingerprint.anyOf[2] (Value): null.
+     * previous_attributes.last_validated_at (Optional): string or null. When the activation was
+     * last checked, updated at most once an hour. Null when the activation has never been checked.
+     * previous_attributes.last_validated_at.anyOf[1] (Value): string. When the activation was last
+     * checked, updated at most once an hour. Null when the activation has never been checked.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.last_validated_at.anyOf[2] (Value): null.
+     * previous_attributes.license_key_activation_id (Optional): string or null. The activation ID.
+     * previous_attributes.license_key_activation_id.anyOf[1] (Value): string. The activation ID.
+     * Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ".
+     * previous_attributes.license_key_activation_id.anyOf[2] (Value): null.
+     * previous_attributes.license_key_id (Optional): string or null. The activated license key ID.
+     * previous_attributes.license_key_id.anyOf[1] (Value): string. The activated license key ID.
+     * Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". previous_attributes.license_key_id.anyOf[2]
+     * (Value): null. previous_attributes.name (Optional): string or null. The name supplied by the
+     * app. Null when erased. previous_attributes.name.anyOf[1] (Value): string. The name supplied
+     * by the app. Null when erased. previous_attributes.name.anyOf[2] (Value): null.
+     * previous_attributes.product_id (Optional): string or null. The product this installation can
+     * use. previous_attributes.product_id.anyOf[1] (Value): string. The product this installation
+     * can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
+     * (Value): null. previous_attributes.released_at (Optional): string or null. When the
+     * activation was released. Null when it is active. previous_attributes.released_at.anyOf[1]
+     * (Value): string. When the activation was released. Null when it is active. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.released_at.anyOf[2]
+     * (Value): null. previous_attributes.status (Optional): string or null. The activation state.
+     * Value enum: "active", "released". previous_attributes.status.anyOf[1] (Value): string. The
+     * activation state. Value enum: "active", "released". previous_attributes.status.anyOf[2]
+     * (Value): null. previous_attributes.supported_actions (Optional): Array of string or null.
+     * Actions available for this activation. [] enum: "release".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Actions available
+     * for this activation. [] enum: "release". previous_attributes.supported_actions.anyOf[1][]
+     * (Value): string. Value enum: "release". previous_attributes.supported_actions.anyOf[2]
+     * (Value): null. previous_attributes.variant_id (Optional): string or null. The variant this
+     * installation can use. previous_attributes.variant_id.anyOf[1] (Value): string. The variant
+     * this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     * previous_attributes.variant_id.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * created_at (Required): string. When the activation was created. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". fingerprint (Required): string or null. The identifier
+         * supplied by the app. Null when absent or erased. last_validated_at (Required): string or
+         * null. When the activation was last checked, updated at most once an hour. Null when the
+         * activation has never been checked. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * license_key_activation_id (Required): string. The activation ID. Example:
+         * "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". license_key_id (Required): string. The activated
+         * license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". name (Required): string or
+         * null. The name supplied by the app. Null when erased. product_id (Required): string. The
+         * product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+         * released_at (Required): string or null. When the activation was released. Null when it
+         * is active. Format: date-time. Example: "2026-08-02T16:00:00Z". status (Required):
+         * string. The activation state. Value enum: "active", "released". supported_actions
+         * (Required): Array of string. Actions available for this activation. [] enum: "release".
+         * supported_actions[] (Value): string. Value enum: "release". variant_id (Required):
+         * string. The variant this installation can use. Example:
+         * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         */
+        "object": {
+            /**
+             * When the activation was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /** The identifier supplied by the app. Null when absent or erased. */
+            "fingerprint": string | null;
+            /**
+             * When the activation was last checked, updated at most once an hour. Null when the
+             * activation has never been checked. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "last_validated_at": string | null;
+            /** The activation ID. Example: "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". */
+            "license_key_activation_id": string;
+            /** The activated license key ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
+            "license_key_id": string;
+            /** The name supplied by the app. Null when erased. */
+            "name": string | null;
+            /**
+             * The product this installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * When the activation was released. Null when it is active. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z".
+             */
+            "released_at": string | null;
+            /** The activation state. Value enum: "active", "released". */
+            "status": "active" | "released" | (string & {});
+            /**
+             * Actions available for this activation. [] enum: "release". [] (Value): string. Value
+             * enum: "release".
+             */
+            "supported_actions": Array<"release" | (string & {})>;
+            /** The variant this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+            "variant_id": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. created_at (Optional): string or null. When the
+         * activation was created. created_at.anyOf[1] (Value): string. When the activation was
+         * created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. fingerprint (Optional): string or null. The identifier supplied by the
+         * app. Null when absent or erased. fingerprint.anyOf[1] (Value): string. The identifier
+         * supplied by the app. Null when absent or erased. fingerprint.anyOf[2] (Value): null.
+         * last_validated_at (Optional): string or null. When the activation was last checked,
+         * updated at most once an hour. Null when the activation has never been checked.
+         * last_validated_at.anyOf[1] (Value): string. When the activation was last checked,
+         * updated at most once an hour. Null when the activation has never been checked. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". last_validated_at.anyOf[2] (Value): null.
+         * license_key_activation_id (Optional): string or null. The activation ID.
+         * license_key_activation_id.anyOf[1] (Value): string. The activation ID. Example:
+         * "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". license_key_activation_id.anyOf[2] (Value): null.
+         * license_key_id (Optional): string or null. The activated license key ID.
+         * license_key_id.anyOf[1] (Value): string. The activated license key ID. Example:
+         * "lk_01KEZF7C000QD7VJ83G43V0NSN". license_key_id.anyOf[2] (Value): null. name (Optional):
+         * string or null. The name supplied by the app. Null when erased. name.anyOf[1] (Value):
+         * string. The name supplied by the app. Null when erased. name.anyOf[2] (Value): null.
+         * product_id (Optional): string or null. The product this installation can use.
+         * product_id.anyOf[1] (Value): string. The product this installation can use. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. released_at
+         * (Optional): string or null. When the activation was released. Null when it is active.
+         * released_at.anyOf[1] (Value): string. When the activation was released. Null when it is
+         * active. Format: date-time. Example: "2026-08-02T16:00:00Z". released_at.anyOf[2]
+         * (Value): null. status (Optional): string or null. The activation state. Value enum:
+         * "active", "released". status.anyOf[1] (Value): string. The activation state. Value enum:
+         * "active", "released". status.anyOf[2] (Value): null. supported_actions (Optional): Array
+         * of string or null. Actions available for this activation. [] enum: "release".
+         * supported_actions.anyOf[1] (Value): Array of string. Actions available for this
+         * activation. [] enum: "release". supported_actions.anyOf[1][] (Value): string. Value
+         * enum: "release". supported_actions.anyOf[2] (Value): null. variant_id (Optional): string
+         * or null. The variant this installation can use. variant_id.anyOf[1] (Value): string. The
+         * variant this installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * When the activation was created. anyOf[1] (Value): string. When the activation was
+             * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * The identifier supplied by the app. Null when absent or erased. anyOf[1] (Value):
+             * string. The identifier supplied by the app. Null when absent or erased. anyOf[2]
+             * (Value): null.
+             */
+            "fingerprint"?: ((string) | (null));
+            /**
+             * When the activation was last checked, updated at most once an hour. Null when the
+             * activation has never been checked. anyOf[1] (Value): string. When the activation was
+             * last checked, updated at most once an hour. Null when the activation has never been
+             * checked. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "last_validated_at"?: ((string) | (null));
+            /**
+             * The activation ID. anyOf[1] (Value): string. The activation ID. Example:
+             * "lka_01KEZF7C00NZEZVCZW3SRDMHTZ". anyOf[2] (Value): null.
+             */
+            "license_key_activation_id"?: ((string) | (null));
+            /**
+             * The activated license key ID. anyOf[1] (Value): string. The activated license key
+             * ID. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". anyOf[2] (Value): null.
+             */
+            "license_key_id"?: ((string) | (null));
+            /**
+             * The name supplied by the app. Null when erased. anyOf[1] (Value): string. The name
+             * supplied by the app. Null when erased. anyOf[2] (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * The product this installation can use. anyOf[1] (Value): string. The product this
+             * installation can use. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value):
+             * null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * When the activation was released. Null when it is active. anyOf[1] (Value): string.
+             * When the activation was released. Null when it is active. Format: date-time.
+             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "released_at"?: ((string) | (null));
+            /**
+             * The activation state. Value enum: "active", "released". anyOf[1] (Value): string.
+             * The activation state. Value enum: "active", "released". anyOf[2] (Value): null.
+             */
+            "status"?: (("active" | "released" | (string & {})) | (null));
+            /**
+             * Actions available for this activation. [] enum: "release". anyOf[1] (Value): Array
+             * of string. Actions available for this activation. [] enum: "release". anyOf[1][]
+             * (Value): string. Value enum: "release". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"release" | (string & {})>) | (null));
+            /**
+             * The variant this installation can use. anyOf[1] (Value): string. The variant this
+             * installation can use. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value):
+             * null.
+             */
+            "variant_id"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "license_key_activation.released". */
+    "event_type"?: "license_key_activation.released";
+});
+/** A response containing `LicenseKeyActivation` data. */
+export type LicenseKeyActivationResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A top-level child of a
+     * license key representing an installation.
+     */
+    "data": LicenseKeyActivation;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type LicenseKeyActivationsCreateParams = (InputValue<CreateLicenseKeyActivationRequestInput>);
+export type LicenseKeyActivationsGetParams = DisputesAcceptParams;
+export type LicenseKeyActivationsListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * The license key whose activations to list. pattern: ^lk_[0-7][0-9A-HJKMNP-TV-Z]{25}$.
+     * Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     */
+    "license_key_id": InputValue<string>;
+    /**
+     * Filter by one or more activation statuses. Values are trimmed and deduplicated in first-seen
+     * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
+     * filters are ANDed. [] enum: "active", "released". Value enum: "active", "released". anyOf[1]
+     * (Value): Array of string. minItems: 1. [] enum: "active", "released". anyOf[1][] (Value):
+     * string. Value enum: "active", "released". anyOf[2] (Value): string. Value enum: "active",
+     * "released".
+     */
+    "status"?: InputValue<("active" | "released") | readonly ("active" | "released")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type LicenseKeyActivationsReleaseParams = (InputValue<ReleaseLicenseKeyActivationRequestInput>);
+/**
+ * License key terms. Null limits mean unlimited activations or no expiry. A null generated key
+ * prefix means no prefix.
+ */
+export type LicenseKeyConfiguration = ({
+    /**
+     * Maximum active devices per key. Null when activations are unlimited. Format: int32. minimum:
+     * 1. maximum: 10000.
+     */
+    "activation_limit": number | null;
+    /** Whether Flint emails keys to the buyer. Defaults to true. Default: true. */
+    "email_delivery_enabled": boolean;
+    /**
+     * Prefix shown before each generated key. Null when no prefix is configured. minLength: 2.
+     * maxLength: 8. pattern: ^[A-Z0-9]{2,8}$.
+     */
+    "key_prefix"?: string | null;
+    /**
+     * Active pool in this merchant and environment. Required when source is pool. pattern:
+     * ^lkp_[0-9A-HJKMNP-TV-Z]{26}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     */
+    "license_key_pool_id"?: string;
+    /** Source of the license keys. Value enum: "generated", "pool". */
+    "source": "generated" | "pool" | (string & {});
+    /**
+     * Days until expiry, counted from when Flint issues a generated key or assigns a pool key.
+     * Null when keys do not expire. Format: int32. minimum: 1. maximum: 36500.
+     */
+    "validity_period_days": number | null;
+})
+    & ((Exclude<GeneratedLicenseKeyConfiguration & object, readonly unknown[]>)
+    | (Exclude<PoolLicenseKeyConfiguration & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+export type LicenseKeyConfigurationPreviousAttributes = ({
+    /**
+     * Maximum active devices per key. Null when activations are unlimited. anyOf[1] (Value):
+     * integer. Maximum active devices per key. Null when activations are unlimited. Format: int32.
+     * minimum: 1. maximum: 10000. anyOf[2] (Value): null.
+     */
+    "activation_limit"?: ((number) | (null));
+    /**
+     * Whether Flint emails keys to the buyer. Defaults to true. anyOf[1] (Value): boolean. Whether
+     * Flint emails keys to the buyer. Defaults to true. Default: true. anyOf[2] (Value): null.
+     */
+    "email_delivery_enabled"?: ((boolean) | (null));
+    /**
+     * Prefix shown before each generated key. Null when no prefix is configured. anyOf[1] (Value):
+     * string. Prefix shown before each generated key. Null when no prefix is configured.
+     * minLength: 2. maxLength: 8. pattern: ^[A-Z0-9]{2,8}$. anyOf[2] (Value): null.
+     */
+    "key_prefix"?: ((string) | (null));
+    /**
+     * Active pool in this merchant and environment. Required when source is pool. anyOf[1]
+     * (Value): string. Active pool in this merchant and environment. Required when source is pool.
+     * pattern: ^lkp_[0-9A-HJKMNP-TV-Z]{26}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". anyOf[2]
+     * (Value): null.
+     */
+    "license_key_pool_id"?: ((string) | (null));
+    /**
+     * Source of the license keys. Value enum: "generated", "pool". anyOf[1] (Value): string.
+     * Source of the license keys. Value enum: "generated", "pool". anyOf[2] (Value): null.
+     */
+    "source"?: (("generated" | "pool" | (string & {})) | (null));
+    /**
+     * Days until expiry, counted from when Flint issues a generated key or assigns a pool key.
+     * Null when keys do not expire. anyOf[1] (Value): integer. Days until expiry, counted from
+     * when Flint issues a generated key or assigns a pool key. Null when keys do not expire.
+     * Format: int32. minimum: 1. maximum: 36500. anyOf[2] (Value): null.
+     */
+    "validity_period_days"?: ((number) | (null));
+})
+    & (((Exclude<GeneratedLicenseKeyConfigurationPreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<PoolLicenseKeyConfigurationPreviousAttributes & object, readonly unknown[]>)
+    | (Record<string, unknown>)));
+/**
+ * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
+ * service products. Payment triggers issuance for one-time orders, independent of delivery.
+ * Subscription plans accept generated keys. A pool variant can also track an inventory item. Both
+ * sources must have stock for checkout. Send null to clear the setting. Omission preserves it on
+ * update.
+ */
+export type LicenseKeyConfigurationRequest = ({
+    /**
+     * Maximum active devices per key. Omit or send null for no limit. Format: int32. minimum: 1.
+     * maximum: 10000.
+     */
+    "activation_limit"?: number | null;
+    /** Whether Flint emails keys to the buyer. Defaults to true. Default: true. */
+    "email_delivery_enabled"?: boolean;
+    /**
+     * Prefix shown before each generated key. Omit for no prefix. minLength: 2. maxLength: 8.
+     * pattern: ^[A-Z0-9]{2,8}$.
+     */
+    "key_prefix"?: string;
+    /**
+     * Active pool in this merchant and environment. Required when source is pool. minLength: 1.
+     * pattern: ^lkp_[0-9A-HJKMNP-TV-Z]{26}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     */
+    "license_key_pool_id"?: string;
+    /** Source of the license keys. Value enum: "generated", "pool". */
+    "source": "generated" | "pool" | (string & {});
+    /**
+     * Days until expiry, counted from when Flint issues a generated key or assigns a pool key.
+     * Omit or send null for no expiry. Format: int32. minimum: 1. maximum: 36500.
+     */
+    "validity_period_days"?: number | null;
+})
+    & ((Exclude<GeneratedLicenseKeyConfigurationRequest & object, readonly unknown[]>)
+    | (Exclude<PoolLicenseKeyConfigurationRequest & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
+ * service products. Payment triggers issuance for one-time orders, independent of delivery.
+ * Subscription plans accept generated keys. A pool variant can also track an inventory item. Both
+ * sources must have stock for checkout. Send null to clear the setting. Omission preserves it on
+ * update.
+ */
+export type LicenseKeyConfigurationRequestInput = ({
+    /**
+     * Maximum active devices per key. Omit or send null for no limit. Format: int32. minimum: 1.
+     * maximum: 10000.
+     */
+    "activation_limit"?: number | null;
+    /** Whether Flint emails keys to the buyer. Defaults to true. Default: true. */
+    "email_delivery_enabled"?: boolean;
+    /**
+     * Prefix shown before each generated key. Omit for no prefix. minLength: 2. maxLength: 8.
+     * pattern: ^[A-Z0-9]{2,8}$.
+     */
+    "key_prefix"?: string;
+    /**
+     * Active pool in this merchant and environment. Required when source is pool. minLength: 1.
+     * pattern: ^lkp_[0-9A-HJKMNP-TV-Z]{26}$. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     */
+    "license_key_pool_id"?: string;
+    /** Source of the license keys. Value enum: "generated", "pool". */
+    "source": "generated" | "pool";
+    /**
+     * Days until expiry, counted from when Flint issues a generated key or assigns a pool key.
+     * Omit or send null for no expiry. Format: int32. minimum: 1. maximum: 36500.
+     */
+    "validity_period_days"?: number | null;
+})
+    & ((Exclude<GeneratedLicenseKeyConfigurationRequestInput & object, readonly unknown[]>)
+    | (Exclude<PoolLicenseKeyConfigurationRequestInput & object, readonly unknown[]>));
+export type LicenseKeyCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "activation_limit": number | null;
+            "active_activation_count": number;
+            "bundle_component_id"?: string | null;
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id": string | null;
+            "expires_at": string | null;
+            "key_last4": string | null;
+            "license_key_id": string;
+            "license_key_pool_id": string | null;
+            "metadata": MetadataMap;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id": string | null;
+            "order_line_item_id": string | null;
+            "product_id": string;
+            "restrictions": Array<LicenseKeyRestriction>;
+            "source": "generated" | "pool" | (string & {});
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            "subscription_id": string | null;
+            "subscription_line_item_id": string | null;
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            "unit_ordinal": number;
+            "updated_at": string;
+            "variant_id": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "license_key.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "activation_limit": number | null;
+            "active_activation_count": number;
+            "bundle_component_id"?: string | null;
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id": string | null;
+            "expires_at": string | null;
+            "key_last4": string | null;
+            "license_key_id": string;
+            "license_key_pool_id": string | null;
+            "metadata": MetadataMap;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id": string | null;
+            "order_line_item_id": string | null;
+            "product_id": string;
+            "restrictions": Array<LicenseKeyRestriction>;
+            "source": "generated" | "pool" | (string & {});
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            "subscription_id": string | null;
+            "subscription_line_item_id": string | null;
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            "unit_ordinal": number;
+            "updated_at": string;
+            "variant_id": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "license_key.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "license_key.created";
+});
+/**
+ * The `license_key.created` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type LicenseKeyCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
      *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
      * additional fields. object.activation_limit (Required): integer or null. Maximum active
      * installations. Null when activations are unlimited. Format: int32.
      * object.active_activation_count (Required): integer. Number of currently active
-     * installations. Format: int32. object.created_at (Required): string. When the license key was
-     * issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer (Optional):
-     * {@link ExpandedCustomerSummary} or null. The linked customer. Present only when `expand`
-     * includes `customer`; `null` when expanded and there is no related customer.
+     * installations. Format: int32. object.bundle_component_id (Optional): string or null. ID of
+     * the component in the order line's bundle_components that this key was issued for. Null when
+     * the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1". object.created_at (Required): string. When the license
+     * key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
      * object.customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
      * fields, returned in place of a customer ID when the customer is expanded.
      * object.customer.anyOf[2] (Value): null. object.customer_id (Required): string or null. The
@@ -997,144 +4695,45 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
      * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      * object.order_line_item_id (Required): string or null. The owning order line. Null when the
      * key belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-     * object.product_id (Required): string. The product ID. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66". object.restrictions (Required): Array of {@link
-     * LicenseKeyRestriction}. Restrictions currently in force. object.restrictions[] (Value):
-     * {@link LicenseKeyRestriction}. One occurrence of a cause keeping the key disabled.
-     * object.source (Required): string. How the key was supplied. Value enum: "generated", "pool".
-     * object.status (Required): string. Whether the key is usable. Expiry takes effect at
-     * expires_at. Value enum: "pending", "active", "disabled", "expired". object.subscription_id
-     * (Required): string or null. The owning subscription. Null when the key belongs to an order
-     * line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". object.subscription_line_item_id
-     * (Required): string or null. The owning subscription line. Null when the key belongs to an
-     * order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". object.supported_actions (Required):
-     * Array of string. Lifecycle actions currently available for this key. [] enum: "disable",
-     * "reinstate". object.supported_actions[] (Value): string. Value enum: "disable", "reinstate".
-     * object.unit_ordinal (Required): integer. The unit of the owning line, starting at 1. Format:
-     * int32. object.updated_at (Required): string. When the license key version last changed.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.variant_id (Required): string.
-     * The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". object.version
-     * (Required): integer. Persisted version of this resource's owned state. Expanded resources
-     * and external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.activation_limit (Optional): integer or null. Maximum active
-     * installations. Null when activations are unlimited.
-     * previous_attributes.activation_limit.anyOf[1] (Value): integer. Maximum active
-     * installations. Null when activations are unlimited. Format: int32.
-     * previous_attributes.activation_limit.anyOf[2] (Value): null.
-     * previous_attributes.active_activation_count (Optional): integer or null. Number of currently
-     * active installations. previous_attributes.active_activation_count.anyOf[1] (Value): integer.
-     * Number of currently active installations. Format: int32.
-     * previous_attributes.active_activation_count.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the license key was issued.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the license key was issued.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
-     * (Value): null. previous_attributes.customer (Optional): {@link
-     * ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present only when
-     * `expand` includes `customer`; `null` when expanded and there is no related customer.
-     * previous_attributes.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
-     * null. previous_attributes.customer_id (Optional): string or null. The current customer of
-     * the owning order or subscription. Null when the order has no linked customer.
-     * previous_attributes.customer_id.anyOf[1] (Value): string. The current customer of the owning
-     * order or subscription. Null when the order has no linked customer. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
-     * previous_attributes.expires_at (Optional): string or null. When the key expires. Null when
-     * no expiry is set. previous_attributes.expires_at.anyOf[1] (Value): string. When the key
-     * expires. Null when no expiry is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.expires_at.anyOf[2] (Value): null. previous_attributes.key_last4
-     * (Optional): string or null. Last four characters of the assigned key. Null when the key is
-     * awaiting assignment. previous_attributes.key_last4.anyOf[1] (Value): string. Last four
-     * characters of the assigned key. Null when the key is awaiting assignment.
-     * previous_attributes.key_last4.anyOf[2] (Value): null. previous_attributes.license_key_id
-     * (Optional): string or null. Unique license key ID with the lk_ prefix.
-     * previous_attributes.license_key_id.anyOf[1] (Value): string. Unique license key ID with the
-     * lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
-     * previous_attributes.license_key_id.anyOf[2] (Value): null.
-     * previous_attributes.license_key_pool_id (Optional): string or null. The source pool ID. Null
-     * when the key is generated. previous_attributes.license_key_pool_id.anyOf[1] (Value): string.
-     * The source pool ID. Null when the key is generated. Example:
-     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". previous_attributes.license_key_pool_id.anyOf[2] (Value):
-     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Merchant-defined
-     * key-value pairs. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
-     * {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order. Present only when
-     * `expand` includes `order`; `null` when expanded and there is no related order.
-     * previous_attributes.order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
-     * previous_attributes.order.anyOf[2] (Value): null. previous_attributes.order_id (Optional):
-     * string or null. The owning order or the order that started the subscription. Null when a
-     * subscription has no starting order. previous_attributes.order_id.anyOf[1] (Value): string.
-     * The owning order or the order that started the subscription. Null when a subscription has no
-     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     * previous_attributes.order_id.anyOf[2] (Value): null. previous_attributes.order_line_item_id
-     * (Optional): string or null. The owning order line. Null when the key belongs to a
-     * subscription line. previous_attributes.order_line_item_id.anyOf[1] (Value): string. The
-     * owning order line. Null when the key belongs to a subscription line. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31". previous_attributes.order_line_item_id.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. The product ID.
-     * previous_attributes.product_id.anyOf[1] (Value): string. The product ID. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2] (Value): null.
-     * previous_attributes.restrictions (Optional): Array of {@link
-     * LicenseKeyRestrictionPreviousAttributes} or null. Restrictions currently in force.
-     * previous_attributes.restrictions.anyOf[1] (Value): Array of {@link
-     * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
-     * previous_attributes.restrictions.anyOf[1][] (Value): {@link
-     * LicenseKeyRestrictionPreviousAttributes}. previous_attributes.restrictions.anyOf[2] (Value):
-     * null. previous_attributes.source (Optional): string or null. How the key was supplied. Value
-     * enum: "generated", "pool". previous_attributes.source.anyOf[1] (Value): string. How the key
-     * was supplied. Value enum: "generated", "pool". previous_attributes.source.anyOf[2] (Value):
-     * null. previous_attributes.status (Optional): string or null. Whether the key is usable.
+     * object.product_id (Required): string. The product ID. For a bundle key, this identifies the
+     * component's product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". object.restrictions
+     * (Required): Array of {@link LicenseKeyRestriction}. Restrictions currently in force.
+     * object.restrictions[] (Value): {@link LicenseKeyRestriction}. One occurrence of a cause
+     * keeping the key disabled. object.source (Required): string. How the key was supplied. Value
+     * enum: "generated", "pool". object.status (Required): string. Whether the key is usable.
      * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
-     * previous_attributes.status.anyOf[1] (Value): string. Whether the key is usable. Expiry takes
-     * effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
-     * (Optional): string or null. The owning subscription. Null when the key belongs to an order
-     * line. previous_attributes.subscription_id.anyOf[1] (Value): string. The owning subscription.
-     * Null when the key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     * previous_attributes.subscription_id.anyOf[2] (Value): null.
-     * previous_attributes.subscription_line_item_id (Optional): string or null. The owning
-     * subscription line. Null when the key belongs to an order line.
-     * previous_attributes.subscription_line_item_id.anyOf[1] (Value): string. The owning
-     * subscription line. Null when the key belongs to an order line. Example:
-     * "sli_01KEZF7C00PPWVJ2N321V84ASA". previous_attributes.subscription_line_item_id.anyOf[2]
-     * (Value): null. previous_attributes.supported_actions (Optional): Array of string or null.
-     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * currently available for this key. [] enum: "disable", "reinstate".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "disable",
-     * "reinstate". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.unit_ordinal (Optional): integer or null. The unit of the owning line,
-     * starting at 1. previous_attributes.unit_ordinal.anyOf[1] (Value): integer. The unit of the
-     * owning line, starting at 1. Format: int32. previous_attributes.unit_ordinal.anyOf[2]
-     * (Value): null. previous_attributes.updated_at (Optional): string or null. When the license
-     * key version last changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the
-     * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
-     * (Optional): string or null. The product variant ID. previous_attributes.variant_id.anyOf[1]
-     * (Value): string. The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     * previous_attributes.variant_id.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
-     * resources and external observations can change independently.
-     * previous_attributes.version.anyOf[1] (Value): integer. Persisted version of this resource's
-     * owned state. Expanded resources and external observations can change independently. Format:
-     * uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     * object.subscription_id (Required): string or null. The owning subscription. Null when the
+     * key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * object.subscription_line_item_id (Required): string or null. The owning subscription line.
+     * Null when the key belongs to an order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     * object.supported_actions (Required): Array of string. Lifecycle actions currently available
+     * for this key. [] enum: "disable", "reinstate". object.supported_actions[] (Value): string.
+     * Value enum: "disable", "reinstate". object.unit_ordinal (Required): integer. The key's
+     * position on the owning line, starting at 1. For a bundle line, keys are numbered in
+     * bundle_components order. Use bundle_component_id to identify the component. Format: int32.
+     * object.updated_at (Required): string. When the license key version last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.variant_id (Required): string. The
+     * product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". object.version (Required): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1.
      */
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit no additional fields.
          * activation_limit (Required): integer or null. Maximum active installations. Null when
          * activations are unlimited. Format: int32. active_activation_count (Required): integer.
-         * Number of currently active installations. Format: int32. created_at (Required): string.
-         * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * customer (Optional): {@link ExpandedCustomerSummary} or null. The linked customer.
-         * Present only when `expand` includes `customer`; `null` when expanded and there is no
-         * related customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A
-         * customer's summary fields, returned in place of a customer ID when the customer is
-         * expanded. customer.anyOf[2] (Value): null. customer_id (Required): string or null. The
-         * current customer of the owning order or subscription. Null when the order has no linked
+         * Number of currently active installations. Format: int32. bundle_component_id (Optional):
+         * string or null. ID of the component in the order line's bundle_components that this key
+         * was issued for. Null when the key belongs to a non-bundle order line or a subscription
+         * line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". created_at (Required): string. When
+         * the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". customer
+         * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only
+         * when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+         * summary fields, returned in place of a customer ID when the customer is expanded.
+         * customer.anyOf[2] (Value): null. customer_id (Required): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
          * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". expires_at (Required): string or
          * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
          * "2026-08-02T16:00:00Z". key_last4 (Required): string or null. Last four characters of
@@ -1155,31 +4754,39 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
          * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
          * order_line_item_id (Required): string or null. The owning order line. Null when the key
          * belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". product_id
-         * (Required): string. The product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-         * restrictions (Required): Array of {@link LicenseKeyRestriction}. Restrictions currently
-         * in force. restrictions[] (Value): {@link LicenseKeyRestriction}. One occurrence of a
-         * cause keeping the key disabled. source (Required): string. How the key was supplied.
-         * Value enum: "generated", "pool". status (Required): string. Whether the key is usable.
-         * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled",
-         * "expired". subscription_id (Required): string or null. The owning subscription. Null
-         * when the key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-         * subscription_line_item_id (Required): string or null. The owning subscription line. Null
-         * when the key belongs to an order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
-         * supported_actions (Required): Array of string. Lifecycle actions currently available for
-         * this key. [] enum: "disable", "reinstate". supported_actions[] (Value): string. Value
-         * enum: "disable", "reinstate". unit_ordinal (Required): integer. The unit of the owning
-         * line, starting at 1. Format: int32. updated_at (Required): string. When the license key
-         * version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". variant_id
-         * (Required): string. The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
+         * (Required): string. The product ID. For a bundle key, this identifies the component's
+         * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". restrictions (Required): Array of
+         * {@link LicenseKeyRestriction}. Restrictions currently in force. restrictions[] (Value):
+         * {@link LicenseKeyRestriction}. One occurrence of a cause keeping the key disabled.
+         * source (Required): string. How the key was supplied. Value enum: "generated", "pool".
+         * status (Required): string. Whether the key is usable. Expiry takes effect at expires_at.
+         * Value enum: "pending", "active", "disabled", "expired". subscription_id (Required):
+         * string or null. The owning subscription. Null when the key belongs to an order line.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_line_item_id (Required): string
+         * or null. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". supported_actions (Required): Array of
+         * string. Lifecycle actions currently available for this key. [] enum: "disable",
+         * "reinstate". supported_actions[] (Value): string. Value enum: "disable", "reinstate".
+         * unit_ordinal (Required): integer. The key's position on the owning line, starting at 1.
+         * For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id
+         * to identify the component. Format: int32. updated_at (Required): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * variant_id (Required): string. The product variant ID. For a bundle key, this identifies
+         * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
          */
         "object": {
             /** Maximum active installations. Null when activations are unlimited. Format: int32. */
             "activation_limit": number | null;
             /** Number of currently active installations. Format: int32. */
             "active_activation_count": number;
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+             */
+            "bundle_component_id"?: string | null;
             /**
              * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
              */
@@ -1238,7 +4845,10 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
              * "li_01KEZF7C008YPRCK7VDKTGWR31".
              */
             "order_line_item_id": string | null;
-            /** The product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
             "product_id": string;
             /**
              * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One
@@ -1267,14 +4877,814 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
              * [] (Value): string. Value enum: "disable", "reinstate".
              */
             "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
-            /** The unit of the owning line, starting at 1. Format: int32. */
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. Format: int32.
+             */
             "unit_ordinal": number;
             /**
              * When the license key version last changed. Format: date-time. Example:
              * "2026-08-02T16:00:00Z".
              */
             "updated_at": string;
-            /** The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             */
+            "variant_id": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "license_key.created". */
+    "event_type"?: "license_key.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `license_key.created` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type LicenseKeyCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.activation_limit (Required): integer or null. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * object.active_activation_count (Required): integer. Number of currently active
+     * installations. Format: int32. object.bundle_component_id (Optional): string or null. ID of
+     * the component in the order line's bundle_components that this key was issued for. Null when
+     * the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1". object.created_at (Required): string. When the license
+     * key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * object.customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
+     * fields, returned in place of a customer ID when the customer is expanded.
+     * object.customer.anyOf[2] (Value): null. object.customer_id (Required): string or null. The
+     * current customer of the owning order or subscription. Null when the order has no linked
+     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.expires_at (Required): string or
+     * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.key_last4 (Required): string or null. Last four characters of
+     * the assigned key. Null when the key is awaiting assignment. object.license_key_id
+     * (Required): string. Unique license key ID with the lk_ prefix. Example:
+     * "lk_01KEZF7C000QD7VJ83G43V0NSN". object.license_key_pool_id (Required): string or null. The
+     * source pool ID. Null when the key is generated. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     * object.metadata (Required): {@link MetadataMap}. Merchant-defined key-value pairs.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.order
+     * (Optional): {@link ExpandedOrderSummary} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
+     * including status, payment and refund status, and pricing and settlement amounts, returned
+     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Required):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * object.order_line_item_id (Required): string or null. The owning order line. Null when the
+     * key belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     * object.product_id (Required): string. The product ID. For a bundle key, this identifies the
+     * component's product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". object.restrictions
+     * (Required): Array of {@link LicenseKeyRestriction}. Restrictions currently in force.
+     * object.restrictions[] (Value): {@link LicenseKeyRestriction}. One occurrence of a cause
+     * keeping the key disabled. object.source (Required): string. How the key was supplied. Value
+     * enum: "generated", "pool". object.status (Required): string. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * object.subscription_id (Required): string or null. The owning subscription. Null when the
+     * key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * object.subscription_line_item_id (Required): string or null. The owning subscription line.
+     * Null when the key belongs to an order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     * object.supported_actions (Required): Array of string. Lifecycle actions currently available
+     * for this key. [] enum: "disable", "reinstate". object.supported_actions[] (Value): string.
+     * Value enum: "disable", "reinstate". object.unit_ordinal (Required): integer. The key's
+     * position on the owning line, starting at 1. For a bundle line, keys are numbered in
+     * bundle_components order. Use bundle_component_id to identify the component. Format: int32.
+     * object.updated_at (Required): string. When the license key version last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.variant_id (Required): string. The
+     * product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". object.version (Required): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * activation_limit (Required): integer or null. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. active_activation_count (Required): integer.
+         * Number of currently active installations. Format: int32. bundle_component_id (Optional):
+         * string or null. ID of the component in the order line's bundle_components that this key
+         * was issued for. Null when the key belongs to a non-bundle order line or a subscription
+         * line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". created_at (Required): string. When
+         * the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". customer
+         * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only
+         * when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+         * summary fields, returned in place of a customer ID when the customer is expanded.
+         * customer.anyOf[2] (Value): null. customer_id (Required): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". expires_at (Required): string or
+         * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". key_last4 (Required): string or null. Last four characters of
+         * the assigned key. Null when the key is awaiting assignment. license_key_id (Required):
+         * string. Unique license key ID with the lk_ prefix. Example:
+         * "lk_01KEZF7C000QD7VJ83G43V0NSN". license_key_pool_id (Required): string or null. The
+         * source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". metadata (Required): {@link MetadataMap}.
+         * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
+         * starting with flint_ are reserved for Flint and are not returned. Writes follow the
+         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+         * satisfy them. order (Optional): {@link ExpandedOrderSummary} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Required):
+         * string or null. The owning order or the order that started the subscription. Null when a
+         * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_line_item_id (Required): string or null. The owning order line. Null when the key
+         * belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". product_id
+         * (Required): string. The product ID. For a bundle key, this identifies the component's
+         * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". restrictions (Required): Array of
+         * {@link LicenseKeyRestriction}. Restrictions currently in force. restrictions[] (Value):
+         * {@link LicenseKeyRestriction}. One occurrence of a cause keeping the key disabled.
+         * source (Required): string. How the key was supplied. Value enum: "generated", "pool".
+         * status (Required): string. Whether the key is usable. Expiry takes effect at expires_at.
+         * Value enum: "pending", "active", "disabled", "expired". subscription_id (Required):
+         * string or null. The owning subscription. Null when the key belongs to an order line.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_line_item_id (Required): string
+         * or null. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". supported_actions (Required): Array of
+         * string. Lifecycle actions currently available for this key. [] enum: "disable",
+         * "reinstate". supported_actions[] (Value): string. Value enum: "disable", "reinstate".
+         * unit_ordinal (Required): integer. The key's position on the owning line, starting at 1.
+         * For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id
+         * to identify the component. Format: int32. updated_at (Required): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * variant_id (Required): string. The product variant ID. For a bundle key, this identifies
+         * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Maximum active installations. Null when activations are unlimited. Format: int32. */
+            "activation_limit": number | null;
+            /** Number of currently active installations. Format: int32. */
+            "active_activation_count": number;
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+             */
+            "bundle_component_id"?: string | null;
+            /**
+             * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a
+             * customer ID when the customer is expanded. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string | null;
+            /**
+             * When the key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             */
+            "key_last4": string | null;
+            /**
+             * Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+             */
+            "license_key_id": string;
+            /**
+             * The source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An
+             * order's summary fields, including status, payment and refund status, and pricing and
+             * settlement amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. Example:
+             * "li_01KEZF7C008YPRCK7VDKTGWR31".
+             */
+            "order_line_item_id": string | null;
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One
+             * occurrence of a cause keeping the key disabled.
+             */
+            "restrictions": Array<LicenseKeyRestriction>;
+            /** How the key was supplied. Value enum: "generated", "pool". */
+            "source": "generated" | "pool" | (string & {});
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired".
+             */
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            /**
+             * The owning subscription. Null when the key belongs to an order line. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+             */
+            "subscription_id": string | null;
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. Example:
+             * "sli_01KEZF7C00PPWVJ2N321V84ASA".
+             */
+            "subscription_line_item_id": string | null;
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * [] (Value): string. Value enum: "disable", "reinstate".
+             */
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. Format: int32.
+             */
+            "unit_ordinal": number;
+            /**
+             * When the license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             */
+            "variant_id": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "license_key.created". */
+    "event_type"?: "license_key.created";
+});
+export type LicenseKeyDisabledEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "activation_limit": number | null;
+            "active_activation_count": number;
+            "bundle_component_id"?: string | null;
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id": string | null;
+            "expires_at": string | null;
+            "key_last4": string | null;
+            "license_key_id": string;
+            "license_key_pool_id": string | null;
+            "metadata": MetadataMap;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id": string | null;
+            "order_line_item_id": string | null;
+            "product_id": string;
+            "restrictions": Array<LicenseKeyRestriction>;
+            "source": "generated" | "pool" | (string & {});
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            "subscription_id": string | null;
+            "subscription_line_item_id": string | null;
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            "unit_ordinal": number;
+            "updated_at": string;
+            "variant_id": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "activation_limit"?: ((number) | (null));
+            "active_activation_count"?: ((number) | (null));
+            "bundle_component_id"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "expires_at"?: ((string) | (null));
+            "key_last4"?: ((string) | (null));
+            "license_key_id"?: ((string) | (null));
+            "license_key_pool_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "order_line_item_id"?: ((string) | (null));
+            "product_id"?: ((string) | (null));
+            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
+            "source"?: (("generated" | "pool" | (string & {})) | (null));
+            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_line_item_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
+            "unit_ordinal"?: ((number) | (null));
+            "updated_at"?: ((string) | (null));
+            "variant_id"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "license_key.disabled";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "activation_limit": number | null;
+            "active_activation_count": number;
+            "bundle_component_id"?: string | null;
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id": string | null;
+            "expires_at": string | null;
+            "key_last4": string | null;
+            "license_key_id": string;
+            "license_key_pool_id": string | null;
+            "metadata": MetadataMap;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id": string | null;
+            "order_line_item_id": string | null;
+            "product_id": string;
+            "restrictions": Array<LicenseKeyRestriction>;
+            "source": "generated" | "pool" | (string & {});
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            "subscription_id": string | null;
+            "subscription_line_item_id": string | null;
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            "unit_ordinal": number;
+            "updated_at": string;
+            "variant_id": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "activation_limit"?: ((number) | (null));
+            "active_activation_count"?: ((number) | (null));
+            "bundle_component_id"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "expires_at"?: ((string) | (null));
+            "key_last4"?: ((string) | (null));
+            "license_key_id"?: ((string) | (null));
+            "license_key_pool_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "order_line_item_id"?: ((string) | (null));
+            "product_id"?: ((string) | (null));
+            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
+            "source"?: (("generated" | "pool" | (string & {})) | (null));
+            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_line_item_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
+            "unit_ordinal"?: ((number) | (null));
+            "updated_at"?: ((string) | (null));
+            "variant_id"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "license_key.disabled";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "license_key.disabled";
+});
+/**
+ * The `license_key.disabled` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type LicenseKeyDisabledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.activation_limit (Required): integer or null. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * object.active_activation_count (Required): integer. Number of currently active
+     * installations. Format: int32. object.bundle_component_id (Optional): string or null. ID of
+     * the component in the order line's bundle_components that this key was issued for. Null when
+     * the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1". object.created_at (Required): string. When the license
+     * key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * object.customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
+     * fields, returned in place of a customer ID when the customer is expanded.
+     * object.customer.anyOf[2] (Value): null. object.customer_id (Required): string or null. The
+     * current customer of the owning order or subscription. Null when the order has no linked
+     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.expires_at (Required): string or
+     * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.key_last4 (Required): string or null. Last four characters of
+     * the assigned key. Null when the key is awaiting assignment. object.license_key_id
+     * (Required): string. Unique license key ID with the lk_ prefix. Example:
+     * "lk_01KEZF7C000QD7VJ83G43V0NSN". object.license_key_pool_id (Required): string or null. The
+     * source pool ID. Null when the key is generated. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     * object.metadata (Required): {@link MetadataMap}. Merchant-defined key-value pairs.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.order
+     * (Optional): {@link ExpandedOrderSummary} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
+     * including status, payment and refund status, and pricing and settlement amounts, returned
+     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Required):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * object.order_line_item_id (Required): string or null. The owning order line. Null when the
+     * key belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     * object.product_id (Required): string. The product ID. For a bundle key, this identifies the
+     * component's product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". object.restrictions
+     * (Required): Array of {@link LicenseKeyRestriction}. Restrictions currently in force.
+     * object.restrictions[] (Value): {@link LicenseKeyRestriction}. One occurrence of a cause
+     * keeping the key disabled. object.source (Required): string. How the key was supplied. Value
+     * enum: "generated", "pool". object.status (Required): string. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * object.subscription_id (Required): string or null. The owning subscription. Null when the
+     * key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * object.subscription_line_item_id (Required): string or null. The owning subscription line.
+     * Null when the key belongs to an order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     * object.supported_actions (Required): Array of string. Lifecycle actions currently available
+     * for this key. [] enum: "disable", "reinstate". object.supported_actions[] (Value): string.
+     * Value enum: "disable", "reinstate". object.unit_ordinal (Required): integer. The key's
+     * position on the owning line, starting at 1. For a bundle line, keys are numbered in
+     * bundle_components order. Use bundle_component_id to identify the component. Format: int32.
+     * object.updated_at (Required): string. When the license key version last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.variant_id (Required): string. The
+     * product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". object.version (Required): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.activation_limit (Optional): integer or null.
+     * Maximum active installations. Null when activations are unlimited.
+     * previous_attributes.activation_limit.anyOf[1] (Value): integer. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * previous_attributes.activation_limit.anyOf[2] (Value): null.
+     * previous_attributes.active_activation_count (Optional): integer or null. Number of currently
+     * active installations. previous_attributes.active_activation_count.anyOf[1] (Value): integer.
+     * Number of currently active installations. Format: int32.
+     * previous_attributes.active_activation_count.anyOf[2] (Value): null.
+     * previous_attributes.bundle_component_id (Optional): string or null. ID of the component in
+     * the order line's bundle_components that this key was issued for. Null when the key belongs
+     * to a non-bundle order line or a subscription line.
+     * previous_attributes.bundle_component_id.anyOf[1] (Value): string. ID of the component in the
+     * order line's bundle_components that this key was issued for. Null when the key belongs to a
+     * non-bundle order line or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * previous_attributes.bundle_component_id.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the license key was issued.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the license key was issued.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The current customer of
+     * the owning order or subscription. Null when the order has no linked customer.
+     * previous_attributes.customer_id.anyOf[1] (Value): string. The current customer of the owning
+     * order or subscription. Null when the order has no linked customer. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.expires_at (Optional): string or null. When the key expires. Null when
+     * no expiry is set. previous_attributes.expires_at.anyOf[1] (Value): string. When the key
+     * expires. Null when no expiry is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.expires_at.anyOf[2] (Value): null. previous_attributes.key_last4
+     * (Optional): string or null. Last four characters of the assigned key. Null when the key is
+     * awaiting assignment. previous_attributes.key_last4.anyOf[1] (Value): string. Last four
+     * characters of the assigned key. Null when the key is awaiting assignment.
+     * previous_attributes.key_last4.anyOf[2] (Value): null. previous_attributes.license_key_id
+     * (Optional): string or null. Unique license key ID with the lk_ prefix.
+     * previous_attributes.license_key_id.anyOf[1] (Value): string. Unique license key ID with the
+     * lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     * previous_attributes.license_key_id.anyOf[2] (Value): null.
+     * previous_attributes.license_key_pool_id (Optional): string or null. The source pool ID. Null
+     * when the key is generated. previous_attributes.license_key_pool_id.anyOf[1] (Value): string.
+     * The source pool ID. Null when the key is generated. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". previous_attributes.license_key_pool_id.anyOf[2] (Value):
+     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Merchant-defined
+     * key-value pairs. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
+     * {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * previous_attributes.order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+     * previous_attributes.order.anyOf[2] (Value): null. previous_attributes.order_id (Optional):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. previous_attributes.order_id.anyOf[1] (Value): string.
+     * The owning order or the order that started the subscription. Null when a subscription has no
+     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * previous_attributes.order_id.anyOf[2] (Value): null. previous_attributes.order_line_item_id
+     * (Optional): string or null. The owning order line. Null when the key belongs to a
+     * subscription line. previous_attributes.order_line_item_id.anyOf[1] (Value): string. The
+     * owning order line. Null when the key belongs to a subscription line. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31". previous_attributes.order_line_item_id.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. The product ID. For a
+     * bundle key, this identifies the component's product. previous_attributes.product_id.anyOf[1]
+     * (Value): string. The product ID. For a bundle key, this identifies the component's product.
+     * Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2] (Value):
+     * null. previous_attributes.restrictions (Optional): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes} or null. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1] (Value): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1][] (Value): {@link
+     * LicenseKeyRestrictionPreviousAttributes}. previous_attributes.restrictions.anyOf[2] (Value):
+     * null. previous_attributes.source (Optional): string or null. How the key was supplied. Value
+     * enum: "generated", "pool". previous_attributes.source.anyOf[1] (Value): string. How the key
+     * was supplied. Value enum: "generated", "pool". previous_attributes.source.anyOf[2] (Value):
+     * null. previous_attributes.status (Optional): string or null. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[1] (Value): string. Whether the key is usable. Expiry takes
+     * effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
+     * (Optional): string or null. The owning subscription. Null when the key belongs to an order
+     * line. previous_attributes.subscription_id.anyOf[1] (Value): string. The owning subscription.
+     * Null when the key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.subscription_line_item_id (Optional): string or null. The owning
+     * subscription line. Null when the key belongs to an order line.
+     * previous_attributes.subscription_line_item_id.anyOf[1] (Value): string. The owning
+     * subscription line. Null when the key belongs to an order line. Example:
+     * "sli_01KEZF7C00PPWVJ2N321V84ASA". previous_attributes.subscription_line_item_id.anyOf[2]
+     * (Value): null. previous_attributes.supported_actions (Optional): Array of string or null.
+     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "disable",
+     * "reinstate". previous_attributes.supported_actions.anyOf[2] (Value): null.
+     * previous_attributes.unit_ordinal (Optional): integer or null. The key's position on the
+     * owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order.
+     * Use bundle_component_id to identify the component. previous_attributes.unit_ordinal.anyOf[1]
+     * (Value): integer. The key's position on the owning line, starting at 1. For a bundle line,
+     * keys are numbered in bundle_components order. Use bundle_component_id to identify the
+     * component. Format: int32. previous_attributes.unit_ordinal.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the license key version last
+     * changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the license key
+     * version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
+     * (Optional): string or null. The product variant ID. For a bundle key, this identifies the
+     * component's variant. previous_attributes.variant_id.anyOf[1] (Value): string. The product
+     * variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * activation_limit (Required): integer or null. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. active_activation_count (Required): integer.
+         * Number of currently active installations. Format: int32. bundle_component_id (Optional):
+         * string or null. ID of the component in the order line's bundle_components that this key
+         * was issued for. Null when the key belongs to a non-bundle order line or a subscription
+         * line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". created_at (Required): string. When
+         * the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". customer
+         * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only
+         * when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+         * summary fields, returned in place of a customer ID when the customer is expanded.
+         * customer.anyOf[2] (Value): null. customer_id (Required): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". expires_at (Required): string or
+         * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". key_last4 (Required): string or null. Last four characters of
+         * the assigned key. Null when the key is awaiting assignment. license_key_id (Required):
+         * string. Unique license key ID with the lk_ prefix. Example:
+         * "lk_01KEZF7C000QD7VJ83G43V0NSN". license_key_pool_id (Required): string or null. The
+         * source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". metadata (Required): {@link MetadataMap}.
+         * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
+         * starting with flint_ are reserved for Flint and are not returned. Writes follow the
+         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+         * satisfy them. order (Optional): {@link ExpandedOrderSummary} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Required):
+         * string or null. The owning order or the order that started the subscription. Null when a
+         * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_line_item_id (Required): string or null. The owning order line. Null when the key
+         * belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". product_id
+         * (Required): string. The product ID. For a bundle key, this identifies the component's
+         * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". restrictions (Required): Array of
+         * {@link LicenseKeyRestriction}. Restrictions currently in force. restrictions[] (Value):
+         * {@link LicenseKeyRestriction}. One occurrence of a cause keeping the key disabled.
+         * source (Required): string. How the key was supplied. Value enum: "generated", "pool".
+         * status (Required): string. Whether the key is usable. Expiry takes effect at expires_at.
+         * Value enum: "pending", "active", "disabled", "expired". subscription_id (Required):
+         * string or null. The owning subscription. Null when the key belongs to an order line.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_line_item_id (Required): string
+         * or null. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". supported_actions (Required): Array of
+         * string. Lifecycle actions currently available for this key. [] enum: "disable",
+         * "reinstate". supported_actions[] (Value): string. Value enum: "disable", "reinstate".
+         * unit_ordinal (Required): integer. The key's position on the owning line, starting at 1.
+         * For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id
+         * to identify the component. Format: int32. updated_at (Required): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * variant_id (Required): string. The product variant ID. For a bundle key, this identifies
+         * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Maximum active installations. Null when activations are unlimited. Format: int32. */
+            "activation_limit": number | null;
+            /** Number of currently active installations. Format: int32. */
+            "active_activation_count": number;
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+             */
+            "bundle_component_id"?: string | null;
+            /**
+             * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a
+             * customer ID when the customer is expanded. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string | null;
+            /**
+             * When the key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             */
+            "key_last4": string | null;
+            /**
+             * Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+             */
+            "license_key_id": string;
+            /**
+             * The source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An
+             * order's summary fields, including status, payment and refund status, and pricing and
+             * settlement amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. Example:
+             * "li_01KEZF7C008YPRCK7VDKTGWR31".
+             */
+            "order_line_item_id": string | null;
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One
+             * occurrence of a cause keeping the key disabled.
+             */
+            "restrictions": Array<LicenseKeyRestriction>;
+            /** How the key was supplied. Value enum: "generated", "pool". */
+            "source": "generated" | "pool" | (string & {});
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired".
+             */
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            /**
+             * The owning subscription. Null when the key belongs to an order line. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+             */
+            "subscription_id": string | null;
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. Example:
+             * "sli_01KEZF7C00PPWVJ2N321V84ASA".
+             */
+            "subscription_line_item_id": string | null;
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * [] (Value): string. Value enum: "disable", "reinstate".
+             */
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. Format: int32.
+             */
+            "unit_ordinal": number;
+            /**
+             * When the license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             */
             "variant_id": string;
             /**
              * Persisted version of this resource's owned state. Expanded resources and external
@@ -1293,6 +5703,12 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
          * active_activation_count (Optional): integer or null. Number of currently active
          * installations. active_activation_count.anyOf[1] (Value): integer. Number of currently
          * active installations. Format: int32. active_activation_count.anyOf[2] (Value): null.
+         * bundle_component_id (Optional): string or null. ID of the component in the order line's
+         * bundle_components that this key was issued for. Null when the key belongs to a
+         * non-bundle order line or a subscription line. bundle_component_id.anyOf[1] (Value):
+         * string. ID of the component in the order line's bundle_components that this key was
+         * issued for. Null when the key belongs to a non-bundle order line or a subscription line.
+         * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". bundle_component_id.anyOf[2] (Value): null.
          * created_at (Optional): string or null. When the license key was issued.
          * created_at.anyOf[1] (Value): string. When the license key was issued. Format: date-time.
          * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional):
@@ -1331,10 +5747,12 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
          * subscription line. order_line_item_id.anyOf[1] (Value): string. The owning order line.
          * Null when the key belongs to a subscription line. Example:
          * "li_01KEZF7C008YPRCK7VDKTGWR31". order_line_item_id.anyOf[2] (Value): null. product_id
-         * (Optional): string or null. The product ID. product_id.anyOf[1] (Value): string. The
-         * product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value):
-         * null. restrictions (Optional): Array of {@link LicenseKeyRestrictionPreviousAttributes}
-         * or null. Restrictions currently in force. restrictions.anyOf[1] (Value): Array of {@link
+         * (Optional): string or null. The product ID. For a bundle key, this identifies the
+         * component's product. product_id.anyOf[1] (Value): string. The product ID. For a bundle
+         * key, this identifies the component's product. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. restrictions
+         * (Optional): Array of {@link LicenseKeyRestrictionPreviousAttributes} or null.
+         * Restrictions currently in force. restrictions.anyOf[1] (Value): Array of {@link
          * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
          * restrictions.anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}.
          * restrictions.anyOf[2] (Value): null. source (Optional): string or null. How the key was
@@ -1357,19 +5775,23 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
          * (Value): Array of string. Lifecycle actions currently available for this key. [] enum:
          * "disable", "reinstate". supported_actions.anyOf[1][] (Value): string. Value enum:
          * "disable", "reinstate". supported_actions.anyOf[2] (Value): null. unit_ordinal
-         * (Optional): integer or null. The unit of the owning line, starting at 1.
-         * unit_ordinal.anyOf[1] (Value): integer. The unit of the owning line, starting at 1.
-         * Format: int32. unit_ordinal.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. When the license key version last changed. updated_at.anyOf[1] (Value): string.
-         * When the license key version last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
-         * or null. The product variant ID. variant_id.anyOf[1] (Value): string. The product
-         * variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". variant_id.anyOf[2] (Value):
-         * null. version (Optional): integer or null. Persisted version of this resource's owned
-         * state. Expanded resources and external observations can change independently.
-         * version.anyOf[1] (Value): integer. Persisted version of this resource's owned state.
-         * Expanded resources and external observations can change independently. Format: uint64.
-         * minimum: 1. version.anyOf[2] (Value): null.
+         * (Optional): integer or null. The key's position on the owning line, starting at 1. For a
+         * bundle line, keys are numbered in bundle_components order. Use bundle_component_id to
+         * identify the component. unit_ordinal.anyOf[1] (Value): integer. The key's position on
+         * the owning line, starting at 1. For a bundle line, keys are numbered in
+         * bundle_components order. Use bundle_component_id to identify the component. Format:
+         * int32. unit_ordinal.anyOf[2] (Value): null. updated_at (Optional): string or null. When
+         * the license key version last changed. updated_at.anyOf[1] (Value): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. variant_id (Optional): string or null. The product
+         * variant ID. For a bundle key, this identifies the component's variant.
+         * variant_id.anyOf[1] (Value): string. The product variant ID. For a bundle key, this
+         * identifies the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
+         * version of this resource's owned state. Expanded resources and external observations can
+         * change independently. version.anyOf[1] (Value): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
          */
         "previous_attributes"?: ({
             [key: string]: unknown;
@@ -1386,6 +5808,15 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
              * currently active installations. Format: int32. anyOf[2] (Value): null.
              */
             "active_activation_count"?: ((number) | (null));
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * anyOf[1] (Value): string. ID of the component in the order line's bundle_components
+             * that this key was issued for. Null when the key belongs to a non-bundle order line
+             * or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". anyOf[2]
+             * (Value): null.
+             */
+            "bundle_component_id"?: ((string) | (null));
             /**
              * When the license key was issued. anyOf[1] (Value): string. When the license key was
              * issued. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
@@ -1453,8 +5884,9 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
              */
             "order_line_item_id"?: ((string) | (null));
             /**
-             * The product ID. anyOf[1] (Value): string. The product ID. Example:
-             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             * The product ID. For a bundle key, this identifies the component's product. anyOf[1]
+             * (Value): string. The product ID. For a bundle key, this identifies the component's
+             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
              */
             "product_id"?: ((string) | (null));
             /**
@@ -1496,8 +5928,12 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
              */
             "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
             /**
-             * The unit of the owning line, starting at 1. anyOf[1] (Value): integer. The unit of
-             * the owning line, starting at 1. Format: int32. anyOf[2] (Value): null.
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. anyOf[1] (Value): integer. The key's position on the owning line,
+             * starting at 1. For a bundle line, keys are numbered in bundle_components order. Use
+             * bundle_component_id to identify the component. Format: int32. anyOf[2] (Value):
+             * null.
              */
             "unit_ordinal"?: ((number) | (null));
             /**
@@ -1507,8 +5943,678 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
              */
             "updated_at"?: ((string) | (null));
             /**
-             * The product variant ID. anyOf[1] (Value): string. The product variant ID. Example:
-             * "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value): null.
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * anyOf[1] (Value): string. The product variant ID. For a bundle key, this identifies
+             * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
+             * (Value): null.
+             */
+            "variant_id"?: ((string) | (null));
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. anyOf[1] (Value): integer. Persisted version
+             * of this resource's owned state. Expanded resources and external observations can
+             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "license_key.disabled". */
+    "event_type"?: "license_key.disabled";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `license_key.disabled` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type LicenseKeyDisabledMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.activation_limit (Required): integer or null. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * object.active_activation_count (Required): integer. Number of currently active
+     * installations. Format: int32. object.bundle_component_id (Optional): string or null. ID of
+     * the component in the order line's bundle_components that this key was issued for. Null when
+     * the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1". object.created_at (Required): string. When the license
+     * key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * object.customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
+     * fields, returned in place of a customer ID when the customer is expanded.
+     * object.customer.anyOf[2] (Value): null. object.customer_id (Required): string or null. The
+     * current customer of the owning order or subscription. Null when the order has no linked
+     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.expires_at (Required): string or
+     * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.key_last4 (Required): string or null. Last four characters of
+     * the assigned key. Null when the key is awaiting assignment. object.license_key_id
+     * (Required): string. Unique license key ID with the lk_ prefix. Example:
+     * "lk_01KEZF7C000QD7VJ83G43V0NSN". object.license_key_pool_id (Required): string or null. The
+     * source pool ID. Null when the key is generated. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     * object.metadata (Required): {@link MetadataMap}. Merchant-defined key-value pairs.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.order
+     * (Optional): {@link ExpandedOrderSummary} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
+     * including status, payment and refund status, and pricing and settlement amounts, returned
+     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Required):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * object.order_line_item_id (Required): string or null. The owning order line. Null when the
+     * key belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     * object.product_id (Required): string. The product ID. For a bundle key, this identifies the
+     * component's product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". object.restrictions
+     * (Required): Array of {@link LicenseKeyRestriction}. Restrictions currently in force.
+     * object.restrictions[] (Value): {@link LicenseKeyRestriction}. One occurrence of a cause
+     * keeping the key disabled. object.source (Required): string. How the key was supplied. Value
+     * enum: "generated", "pool". object.status (Required): string. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * object.subscription_id (Required): string or null. The owning subscription. Null when the
+     * key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * object.subscription_line_item_id (Required): string or null. The owning subscription line.
+     * Null when the key belongs to an order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     * object.supported_actions (Required): Array of string. Lifecycle actions currently available
+     * for this key. [] enum: "disable", "reinstate". object.supported_actions[] (Value): string.
+     * Value enum: "disable", "reinstate". object.unit_ordinal (Required): integer. The key's
+     * position on the owning line, starting at 1. For a bundle line, keys are numbered in
+     * bundle_components order. Use bundle_component_id to identify the component. Format: int32.
+     * object.updated_at (Required): string. When the license key version last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.variant_id (Required): string. The
+     * product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". object.version (Required): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.activation_limit (Optional): integer or null.
+     * Maximum active installations. Null when activations are unlimited.
+     * previous_attributes.activation_limit.anyOf[1] (Value): integer. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * previous_attributes.activation_limit.anyOf[2] (Value): null.
+     * previous_attributes.active_activation_count (Optional): integer or null. Number of currently
+     * active installations. previous_attributes.active_activation_count.anyOf[1] (Value): integer.
+     * Number of currently active installations. Format: int32.
+     * previous_attributes.active_activation_count.anyOf[2] (Value): null.
+     * previous_attributes.bundle_component_id (Optional): string or null. ID of the component in
+     * the order line's bundle_components that this key was issued for. Null when the key belongs
+     * to a non-bundle order line or a subscription line.
+     * previous_attributes.bundle_component_id.anyOf[1] (Value): string. ID of the component in the
+     * order line's bundle_components that this key was issued for. Null when the key belongs to a
+     * non-bundle order line or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * previous_attributes.bundle_component_id.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the license key was issued.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the license key was issued.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The current customer of
+     * the owning order or subscription. Null when the order has no linked customer.
+     * previous_attributes.customer_id.anyOf[1] (Value): string. The current customer of the owning
+     * order or subscription. Null when the order has no linked customer. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.expires_at (Optional): string or null. When the key expires. Null when
+     * no expiry is set. previous_attributes.expires_at.anyOf[1] (Value): string. When the key
+     * expires. Null when no expiry is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.expires_at.anyOf[2] (Value): null. previous_attributes.key_last4
+     * (Optional): string or null. Last four characters of the assigned key. Null when the key is
+     * awaiting assignment. previous_attributes.key_last4.anyOf[1] (Value): string. Last four
+     * characters of the assigned key. Null when the key is awaiting assignment.
+     * previous_attributes.key_last4.anyOf[2] (Value): null. previous_attributes.license_key_id
+     * (Optional): string or null. Unique license key ID with the lk_ prefix.
+     * previous_attributes.license_key_id.anyOf[1] (Value): string. Unique license key ID with the
+     * lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     * previous_attributes.license_key_id.anyOf[2] (Value): null.
+     * previous_attributes.license_key_pool_id (Optional): string or null. The source pool ID. Null
+     * when the key is generated. previous_attributes.license_key_pool_id.anyOf[1] (Value): string.
+     * The source pool ID. Null when the key is generated. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". previous_attributes.license_key_pool_id.anyOf[2] (Value):
+     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Merchant-defined
+     * key-value pairs. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
+     * {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * previous_attributes.order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+     * previous_attributes.order.anyOf[2] (Value): null. previous_attributes.order_id (Optional):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. previous_attributes.order_id.anyOf[1] (Value): string.
+     * The owning order or the order that started the subscription. Null when a subscription has no
+     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * previous_attributes.order_id.anyOf[2] (Value): null. previous_attributes.order_line_item_id
+     * (Optional): string or null. The owning order line. Null when the key belongs to a
+     * subscription line. previous_attributes.order_line_item_id.anyOf[1] (Value): string. The
+     * owning order line. Null when the key belongs to a subscription line. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31". previous_attributes.order_line_item_id.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. The product ID. For a
+     * bundle key, this identifies the component's product. previous_attributes.product_id.anyOf[1]
+     * (Value): string. The product ID. For a bundle key, this identifies the component's product.
+     * Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2] (Value):
+     * null. previous_attributes.restrictions (Optional): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes} or null. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1] (Value): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1][] (Value): {@link
+     * LicenseKeyRestrictionPreviousAttributes}. previous_attributes.restrictions.anyOf[2] (Value):
+     * null. previous_attributes.source (Optional): string or null. How the key was supplied. Value
+     * enum: "generated", "pool". previous_attributes.source.anyOf[1] (Value): string. How the key
+     * was supplied. Value enum: "generated", "pool". previous_attributes.source.anyOf[2] (Value):
+     * null. previous_attributes.status (Optional): string or null. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[1] (Value): string. Whether the key is usable. Expiry takes
+     * effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
+     * (Optional): string or null. The owning subscription. Null when the key belongs to an order
+     * line. previous_attributes.subscription_id.anyOf[1] (Value): string. The owning subscription.
+     * Null when the key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.subscription_line_item_id (Optional): string or null. The owning
+     * subscription line. Null when the key belongs to an order line.
+     * previous_attributes.subscription_line_item_id.anyOf[1] (Value): string. The owning
+     * subscription line. Null when the key belongs to an order line. Example:
+     * "sli_01KEZF7C00PPWVJ2N321V84ASA". previous_attributes.subscription_line_item_id.anyOf[2]
+     * (Value): null. previous_attributes.supported_actions (Optional): Array of string or null.
+     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "disable",
+     * "reinstate". previous_attributes.supported_actions.anyOf[2] (Value): null.
+     * previous_attributes.unit_ordinal (Optional): integer or null. The key's position on the
+     * owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order.
+     * Use bundle_component_id to identify the component. previous_attributes.unit_ordinal.anyOf[1]
+     * (Value): integer. The key's position on the owning line, starting at 1. For a bundle line,
+     * keys are numbered in bundle_components order. Use bundle_component_id to identify the
+     * component. Format: int32. previous_attributes.unit_ordinal.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the license key version last
+     * changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the license key
+     * version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
+     * (Optional): string or null. The product variant ID. For a bundle key, this identifies the
+     * component's variant. previous_attributes.variant_id.anyOf[1] (Value): string. The product
+     * variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * activation_limit (Required): integer or null. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. active_activation_count (Required): integer.
+         * Number of currently active installations. Format: int32. bundle_component_id (Optional):
+         * string or null. ID of the component in the order line's bundle_components that this key
+         * was issued for. Null when the key belongs to a non-bundle order line or a subscription
+         * line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". created_at (Required): string. When
+         * the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". customer
+         * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only
+         * when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+         * summary fields, returned in place of a customer ID when the customer is expanded.
+         * customer.anyOf[2] (Value): null. customer_id (Required): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". expires_at (Required): string or
+         * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". key_last4 (Required): string or null. Last four characters of
+         * the assigned key. Null when the key is awaiting assignment. license_key_id (Required):
+         * string. Unique license key ID with the lk_ prefix. Example:
+         * "lk_01KEZF7C000QD7VJ83G43V0NSN". license_key_pool_id (Required): string or null. The
+         * source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". metadata (Required): {@link MetadataMap}.
+         * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
+         * starting with flint_ are reserved for Flint and are not returned. Writes follow the
+         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+         * satisfy them. order (Optional): {@link ExpandedOrderSummary} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Required):
+         * string or null. The owning order or the order that started the subscription. Null when a
+         * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_line_item_id (Required): string or null. The owning order line. Null when the key
+         * belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". product_id
+         * (Required): string. The product ID. For a bundle key, this identifies the component's
+         * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". restrictions (Required): Array of
+         * {@link LicenseKeyRestriction}. Restrictions currently in force. restrictions[] (Value):
+         * {@link LicenseKeyRestriction}. One occurrence of a cause keeping the key disabled.
+         * source (Required): string. How the key was supplied. Value enum: "generated", "pool".
+         * status (Required): string. Whether the key is usable. Expiry takes effect at expires_at.
+         * Value enum: "pending", "active", "disabled", "expired". subscription_id (Required):
+         * string or null. The owning subscription. Null when the key belongs to an order line.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_line_item_id (Required): string
+         * or null. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". supported_actions (Required): Array of
+         * string. Lifecycle actions currently available for this key. [] enum: "disable",
+         * "reinstate". supported_actions[] (Value): string. Value enum: "disable", "reinstate".
+         * unit_ordinal (Required): integer. The key's position on the owning line, starting at 1.
+         * For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id
+         * to identify the component. Format: int32. updated_at (Required): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * variant_id (Required): string. The product variant ID. For a bundle key, this identifies
+         * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Maximum active installations. Null when activations are unlimited. Format: int32. */
+            "activation_limit": number | null;
+            /** Number of currently active installations. Format: int32. */
+            "active_activation_count": number;
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+             */
+            "bundle_component_id"?: string | null;
+            /**
+             * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a
+             * customer ID when the customer is expanded. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string | null;
+            /**
+             * When the key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             */
+            "key_last4": string | null;
+            /**
+             * Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+             */
+            "license_key_id": string;
+            /**
+             * The source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An
+             * order's summary fields, including status, payment and refund status, and pricing and
+             * settlement amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. Example:
+             * "li_01KEZF7C008YPRCK7VDKTGWR31".
+             */
+            "order_line_item_id": string | null;
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One
+             * occurrence of a cause keeping the key disabled.
+             */
+            "restrictions": Array<LicenseKeyRestriction>;
+            /** How the key was supplied. Value enum: "generated", "pool". */
+            "source": "generated" | "pool" | (string & {});
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired".
+             */
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            /**
+             * The owning subscription. Null when the key belongs to an order line. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+             */
+            "subscription_id": string | null;
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. Example:
+             * "sli_01KEZF7C00PPWVJ2N321V84ASA".
+             */
+            "subscription_line_item_id": string | null;
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * [] (Value): string. Value enum: "disable", "reinstate".
+             */
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. Format: int32.
+             */
+            "unit_ordinal": number;
+            /**
+             * When the license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             */
+            "variant_id": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. activation_limit (Optional): integer or null.
+         * Maximum active installations. Null when activations are unlimited.
+         * activation_limit.anyOf[1] (Value): integer. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. activation_limit.anyOf[2] (Value): null.
+         * active_activation_count (Optional): integer or null. Number of currently active
+         * installations. active_activation_count.anyOf[1] (Value): integer. Number of currently
+         * active installations. Format: int32. active_activation_count.anyOf[2] (Value): null.
+         * bundle_component_id (Optional): string or null. ID of the component in the order line's
+         * bundle_components that this key was issued for. Null when the key belongs to a
+         * non-bundle order line or a subscription line. bundle_component_id.anyOf[1] (Value):
+         * string. ID of the component in the order line's bundle_components that this key was
+         * issued for. Null when the key belongs to a non-bundle order line or a subscription line.
+         * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". bundle_component_id.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. When the license key was issued.
+         * created_at.anyOf[1] (Value): string. When the license key was issued. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional):
+         * {@link ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. customer_id.anyOf[1] (Value): string. The current customer of the owning order
+         * or subscription. Null when the order has no linked customer. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. When the key expires. Null when no expiry is set.
+         * expires_at.anyOf[1] (Value): string. When the key expires. Null when no expiry is set.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null.
+         * key_last4 (Optional): string or null. Last four characters of the assigned key. Null
+         * when the key is awaiting assignment. key_last4.anyOf[1] (Value): string. Last four
+         * characters of the assigned key. Null when the key is awaiting assignment.
+         * key_last4.anyOf[2] (Value): null. license_key_id (Optional): string or null. Unique
+         * license key ID with the lk_ prefix. license_key_id.anyOf[1] (Value): string. Unique
+         * license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+         * license_key_id.anyOf[2] (Value): null. license_key_pool_id (Optional): string or null.
+         * The source pool ID. Null when the key is generated. license_key_pool_id.anyOf[1]
+         * (Value): string. The source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". license_key_pool_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Merchant-defined key-value pairs.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order
+         * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+         * order.anyOf[2] (Value): null. order_id (Optional): string or null. The owning order or
+         * the order that started the subscription. Null when a subscription has no starting order.
+         * order_id.anyOf[1] (Value): string. The owning order or the order that started the
+         * subscription. Null when a subscription has no starting order. Example:
+         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_line_item_id
+         * (Optional): string or null. The owning order line. Null when the key belongs to a
+         * subscription line. order_line_item_id.anyOf[1] (Value): string. The owning order line.
+         * Null when the key belongs to a subscription line. Example:
+         * "li_01KEZF7C008YPRCK7VDKTGWR31". order_line_item_id.anyOf[2] (Value): null. product_id
+         * (Optional): string or null. The product ID. For a bundle key, this identifies the
+         * component's product. product_id.anyOf[1] (Value): string. The product ID. For a bundle
+         * key, this identifies the component's product. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. restrictions
+         * (Optional): Array of {@link LicenseKeyRestrictionPreviousAttributes} or null.
+         * Restrictions currently in force. restrictions.anyOf[1] (Value): Array of {@link
+         * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+         * restrictions.anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}.
+         * restrictions.anyOf[2] (Value): null. source (Optional): string or null. How the key was
+         * supplied. Value enum: "generated", "pool". source.anyOf[1] (Value): string. How the key
+         * was supplied. Value enum: "generated", "pool". source.anyOf[2] (Value): null. status
+         * (Optional): string or null. Whether the key is usable. Expiry takes effect at
+         * expires_at. Value enum: "pending", "active", "disabled", "expired". status.anyOf[1]
+         * (Value): string. Whether the key is usable. Expiry takes effect at expires_at. Value
+         * enum: "pending", "active", "disabled", "expired". status.anyOf[2] (Value): null.
+         * subscription_id (Optional): string or null. The owning subscription. Null when the key
+         * belongs to an order line. subscription_id.anyOf[1] (Value): string. The owning
+         * subscription. Null when the key belongs to an order line. Example:
+         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
+         * subscription_line_item_id (Optional): string or null. The owning subscription line. Null
+         * when the key belongs to an order line. subscription_line_item_id.anyOf[1] (Value):
+         * string. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". subscription_line_item_id.anyOf[2] (Value):
+         * null. supported_actions (Optional): Array of string or null. Lifecycle actions currently
+         * available for this key. [] enum: "disable", "reinstate". supported_actions.anyOf[1]
+         * (Value): Array of string. Lifecycle actions currently available for this key. [] enum:
+         * "disable", "reinstate". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "disable", "reinstate". supported_actions.anyOf[2] (Value): null. unit_ordinal
+         * (Optional): integer or null. The key's position on the owning line, starting at 1. For a
+         * bundle line, keys are numbered in bundle_components order. Use bundle_component_id to
+         * identify the component. unit_ordinal.anyOf[1] (Value): integer. The key's position on
+         * the owning line, starting at 1. For a bundle line, keys are numbered in
+         * bundle_components order. Use bundle_component_id to identify the component. Format:
+         * int32. unit_ordinal.anyOf[2] (Value): null. updated_at (Optional): string or null. When
+         * the license key version last changed. updated_at.anyOf[1] (Value): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. variant_id (Optional): string or null. The product
+         * variant ID. For a bundle key, this identifies the component's variant.
+         * variant_id.anyOf[1] (Value): string. The product variant ID. For a bundle key, this
+         * identifies the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
+         * version of this resource's owned state. Expanded resources and external observations can
+         * change independently. version.anyOf[1] (Value): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Maximum active installations. Null when activations are unlimited. anyOf[1] (Value):
+             * integer. Maximum active installations. Null when activations are unlimited. Format:
+             * int32. anyOf[2] (Value): null.
+             */
+            "activation_limit"?: ((number) | (null));
+            /**
+             * Number of currently active installations. anyOf[1] (Value): integer. Number of
+             * currently active installations. Format: int32. anyOf[2] (Value): null.
+             */
+            "active_activation_count"?: ((number) | (null));
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * anyOf[1] (Value): string. ID of the component in the order line's bundle_components
+             * that this key was issued for. Null when the key belongs to a non-bundle order line
+             * or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". anyOf[2]
+             * (Value): null.
+             */
+            "bundle_component_id"?: ((string) | (null));
+            /**
+             * When the license key was issued. anyOf[1] (Value): string. When the license key was
+             * issued. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. anyOf[1] (Value): string. The current customer of the owning order
+             * or subscription. Null when the order has no linked customer. Example:
+             * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * When the key expires. Null when no expiry is set. anyOf[1] (Value): string. When the
+             * key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             * anyOf[1] (Value): string. Last four characters of the assigned key. Null when the
+             * key is awaiting assignment. anyOf[2] (Value): null.
+             */
+            "key_last4"?: ((string) | (null));
+            /**
+             * Unique license key ID with the lk_ prefix. anyOf[1] (Value): string. Unique license
+             * key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". anyOf[2]
+             * (Value): null.
+             */
+            "license_key_id"?: ((string) | (null));
+            /**
+             * The source pool ID. Null when the key is generated. anyOf[1] (Value): string. The
+             * source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". anyOf[2] (Value): null.
+             */
+            "license_key_pool_id"?: ((string) | (null));
+            /**
+             * Merchant-defined key-value pairs. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link
+             * ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. anyOf[1] (Value): string. The owning order or
+             * the order that started the subscription. Null when a subscription has no starting
+             * order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. anyOf[1]
+             * (Value): string. The owning order line. Null when the key belongs to a subscription
+             * line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value): null.
+             */
+            "order_line_item_id"?: ((string) | (null));
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. anyOf[1]
+             * (Value): string. The product ID. For a bundle key, this identifies the component's
+             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * Restrictions currently in force. anyOf[1] (Value): Array of {@link
+             * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+             * anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
+            /**
+             * How the key was supplied. Value enum: "generated", "pool". anyOf[1] (Value): string.
+             * How the key was supplied. Value enum: "generated", "pool". anyOf[2] (Value): null.
+             */
+            "source"?: (("generated" | "pool" | (string & {})) | (null));
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired". anyOf[1] (Value): string. Whether the key is
+             * usable. Expiry takes effect at expires_at. Value enum: "pending", "active",
+             * "disabled", "expired". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
+            /**
+             * The owning subscription. Null when the key belongs to an order line. anyOf[1]
+             * (Value): string. The owning subscription. Null when the key belongs to an order
+             * line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_id"?: ((string) | (null));
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. anyOf[1]
+             * (Value): string. The owning subscription line. Null when the key belongs to an order
+             * line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". anyOf[2] (Value): null.
+             */
+            "subscription_line_item_id"?: ((string) | (null));
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * anyOf[1] (Value): Array of string. Lifecycle actions currently available for this
+             * key. [] enum: "disable", "reinstate". anyOf[1][] (Value): string. Value enum:
+             * "disable", "reinstate". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. anyOf[1] (Value): integer. The key's position on the owning line,
+             * starting at 1. For a bundle line, keys are numbered in bundle_components order. Use
+             * bundle_component_id to identify the component. Format: int32. anyOf[2] (Value):
+             * null.
+             */
+            "unit_ordinal"?: ((number) | (null));
+            /**
+             * When the license key version last changed. anyOf[1] (Value): string. When the
+             * license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * anyOf[1] (Value): string. The product variant ID. For a bundle key, this identifies
+             * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
+             * (Value): null.
              */
             "variant_id"?: ((string) | (null));
             /**
@@ -1522,1080 +6628,1469 @@ export type LicenseKeyUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & 
     };
     /** Value enum: "merchant". */
     "event_source"?: "merchant" | (string & {});
-    /** Value enum: "license_key.updated". */
-    "event_type"?: "license_key.updated";
+    /** Value enum: "license_key.disabled". */
+    "event_type"?: "license_key.disabled";
 });
-/** The result of checking a license key. */
-export type LicenseKeyValidation = {
+export type LicenseKeyExpiredEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "activation_limit": number | null;
+            "active_activation_count": number;
+            "bundle_component_id"?: string | null;
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id": string | null;
+            "expires_at": string | null;
+            "key_last4": string | null;
+            "license_key_id": string;
+            "license_key_pool_id": string | null;
+            "metadata": MetadataMap;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id": string | null;
+            "order_line_item_id": string | null;
+            "product_id": string;
+            "restrictions": Array<LicenseKeyRestriction>;
+            "source": "generated" | "pool" | (string & {});
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            "subscription_id": string | null;
+            "subscription_line_item_id": string | null;
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            "unit_ordinal": number;
+            "updated_at": string;
+            "variant_id": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "activation_limit"?: ((number) | (null));
+            "active_activation_count"?: ((number) | (null));
+            "bundle_component_id"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "expires_at"?: ((string) | (null));
+            "key_last4"?: ((string) | (null));
+            "license_key_id"?: ((string) | (null));
+            "license_key_pool_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "order_line_item_id"?: ((string) | (null));
+            "product_id"?: ((string) | (null));
+            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
+            "source"?: (("generated" | "pool" | (string & {})) | (null));
+            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_line_item_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
+            "unit_ordinal"?: ((number) | (null));
+            "updated_at"?: ((string) | (null));
+            "variant_id"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "license_key.expired";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "activation_limit": number | null;
+            "active_activation_count": number;
+            "bundle_component_id"?: string | null;
+            "created_at": string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id": string | null;
+            "expires_at": string | null;
+            "key_last4": string | null;
+            "license_key_id": string;
+            "license_key_pool_id": string | null;
+            "metadata": MetadataMap;
+            "order"?: ((ExpandedOrderSummary) | (null));
+            "order_id": string | null;
+            "order_line_item_id": string | null;
+            "product_id": string;
+            "restrictions": Array<LicenseKeyRestriction>;
+            "source": "generated" | "pool" | (string & {});
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            "subscription_id": string | null;
+            "subscription_line_item_id": string | null;
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            "unit_ordinal": number;
+            "updated_at": string;
+            "variant_id": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "activation_limit"?: ((number) | (null));
+            "active_activation_count"?: ((number) | (null));
+            "bundle_component_id"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            "customer_id"?: ((string) | (null));
+            "expires_at"?: ((string) | (null));
+            "key_last4"?: ((string) | (null));
+            "license_key_id"?: ((string) | (null));
+            "license_key_pool_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            "order_id"?: ((string) | (null));
+            "order_line_item_id"?: ((string) | (null));
+            "product_id"?: ((string) | (null));
+            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
+            "source"?: (("generated" | "pool" | (string & {})) | (null));
+            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
+            "subscription_id"?: ((string) | (null));
+            "subscription_line_item_id"?: ((string) | (null));
+            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
+            "unit_ordinal"?: ((number) | (null));
+            "updated_at"?: ((string) | (null));
+            "variant_id"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "license_key.expired";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "license_key.expired";
+});
+/**
+ * The `license_key.expired` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type LicenseKeyExpiredInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
     /**
-     * Maximum active installations for the matched key. Null when unlimited. Omitted when no key
-     * matches. Format: int32.
-     */
-    "activation_limit"?: number | null;
-    /** The number of active installations for the matched key, when found. Format: int32. */
-    "active_activation_count"?: number;
-    /**
-     * The expiry of the matched key. Null when the key has no expiry. Omitted when no key matches.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string | null;
-    /**
-     * Why the key or activation could not be used. Value enum: "not_found", "disabled", "expired",
-     * "activation_not_found".
-     */
-    "invalid_reason"?: "not_found" | "disabled" | "expired" | "activation_not_found" | (string & {});
-    /** Whether the key and any supplied activation are active. */
-    "is_valid": boolean;
-    /**
-     * The active installation when the request supplied its ID and it belongs to this key. A
-     * top-level child of a license key representing an installation.
-     */
-    "license_key_activation"?: LicenseKeyActivation;
-    /** The matched license key ID, when found. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
-    "license_key_id"?: string;
-    /**
-     * The listed product that the key belongs to, when found. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * The effective status of the matched key, when found. Value enum: "pending", "active",
-     * "disabled", "expired".
-     */
-    "status"?: "pending" | "active" | "disabled" | "expired" | (string & {});
-    /**
-     * The variant that the key belongs to, when found. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-};
-/** A response containing `LicenseKeyValidation` data. */
-export type LicenseKeyValidationResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The result of checking a
-     * license key.
-     */
-    "data": LicenseKeyValidation;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The request body for: Reinstate a license key; Rotate a license key. */
-export type LicenseKeyVersionRequestInput = {
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-};
-/** A merchant license key with its full credential when available to the caller. */
-export type LicenseKeyWithKey = {
-    /** Maximum active installations. Null when activations are unlimited. Format: int32. */
-    "activation_limit": number | null;
-    /** Number of currently active installations. Format: int32. */
-    "active_activation_count": number;
-    /** When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Customer summary when requested with expand=customer. Null when the key has no customer.
-     * Omitted when no customer expansion is requested. A customer's summary fields, returned in
-     * place of a customer ID when the customer is expanded.
-     */
-    "customer"?: ExpandedCustomerSummary;
-    /**
-     * The current customer of the owning order or subscription. Null when the order has no linked
-     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string | null;
-    /**
-     * When the key expires. Null when no expiry is set. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | null;
-    /**
-     * The full key. Omitted when another credential replays the request, the recovery window has
-     * ended, or a rotation is replayed after the resource version changed.
-     */
-    "key"?: string;
-    /** Last four characters of the assigned key. Null when the key is awaiting assignment. */
-    "key_last4": string | null;
-    /** Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
-    "license_key_id": string;
-    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.activation_limit (Required): integer or null. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * object.active_activation_count (Required): integer. Number of currently active
+     * installations. Format: int32. object.bundle_component_id (Optional): string or null. ID of
+     * the component in the order line's bundle_components that this key was issued for. Null when
+     * the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1". object.created_at (Required): string. When the license
+     * key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * object.customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
+     * fields, returned in place of a customer ID when the customer is expanded.
+     * object.customer.anyOf[2] (Value): null. object.customer_id (Required): string or null. The
+     * current customer of the owning order or subscription. Null when the order has no linked
+     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.expires_at (Required): string or
+     * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.key_last4 (Required): string or null. Last four characters of
+     * the assigned key. Null when the key is awaiting assignment. object.license_key_id
+     * (Required): string. Unique license key ID with the lk_ prefix. Example:
+     * "lk_01KEZF7C000QD7VJ83G43V0NSN". object.license_key_pool_id (Required): string or null. The
+     * source pool ID. Null when the key is generated. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     * object.metadata (Required): {@link MetadataMap}. Merchant-defined key-value pairs.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.order
+     * (Optional): {@link ExpandedOrderSummary} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
+     * including status, payment and refund status, and pricing and settlement amounts, returned
+     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Required):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * object.order_line_item_id (Required): string or null. The owning order line. Null when the
+     * key belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     * object.product_id (Required): string. The product ID. For a bundle key, this identifies the
+     * component's product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". object.restrictions
+     * (Required): Array of {@link LicenseKeyRestriction}. Restrictions currently in force.
+     * object.restrictions[] (Value): {@link LicenseKeyRestriction}. One occurrence of a cause
+     * keeping the key disabled. object.source (Required): string. How the key was supplied. Value
+     * enum: "generated", "pool". object.status (Required): string. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * object.subscription_id (Required): string or null. The owning subscription. Null when the
+     * key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * object.subscription_line_item_id (Required): string or null. The owning subscription line.
+     * Null when the key belongs to an order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     * object.supported_actions (Required): Array of string. Lifecycle actions currently available
+     * for this key. [] enum: "disable", "reinstate". object.supported_actions[] (Value): string.
+     * Value enum: "disable", "reinstate". object.unit_ordinal (Required): integer. The key's
+     * position on the owning line, starting at 1. For a bundle line, keys are numbered in
+     * bundle_components order. Use bundle_component_id to identify the component. Format: int32.
+     * object.updated_at (Required): string. When the license key version last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.variant_id (Required): string. The
+     * product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". object.version (Required): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.activation_limit (Optional): integer or null.
+     * Maximum active installations. Null when activations are unlimited.
+     * previous_attributes.activation_limit.anyOf[1] (Value): integer. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * previous_attributes.activation_limit.anyOf[2] (Value): null.
+     * previous_attributes.active_activation_count (Optional): integer or null. Number of currently
+     * active installations. previous_attributes.active_activation_count.anyOf[1] (Value): integer.
+     * Number of currently active installations. Format: int32.
+     * previous_attributes.active_activation_count.anyOf[2] (Value): null.
+     * previous_attributes.bundle_component_id (Optional): string or null. ID of the component in
+     * the order line's bundle_components that this key was issued for. Null when the key belongs
+     * to a non-bundle order line or a subscription line.
+     * previous_attributes.bundle_component_id.anyOf[1] (Value): string. ID of the component in the
+     * order line's bundle_components that this key was issued for. Null when the key belongs to a
+     * non-bundle order line or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * previous_attributes.bundle_component_id.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the license key was issued.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the license key was issued.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The current customer of
+     * the owning order or subscription. Null when the order has no linked customer.
+     * previous_attributes.customer_id.anyOf[1] (Value): string. The current customer of the owning
+     * order or subscription. Null when the order has no linked customer. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.expires_at (Optional): string or null. When the key expires. Null when
+     * no expiry is set. previous_attributes.expires_at.anyOf[1] (Value): string. When the key
+     * expires. Null when no expiry is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.expires_at.anyOf[2] (Value): null. previous_attributes.key_last4
+     * (Optional): string or null. Last four characters of the assigned key. Null when the key is
+     * awaiting assignment. previous_attributes.key_last4.anyOf[1] (Value): string. Last four
+     * characters of the assigned key. Null when the key is awaiting assignment.
+     * previous_attributes.key_last4.anyOf[2] (Value): null. previous_attributes.license_key_id
+     * (Optional): string or null. Unique license key ID with the lk_ prefix.
+     * previous_attributes.license_key_id.anyOf[1] (Value): string. Unique license key ID with the
+     * lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     * previous_attributes.license_key_id.anyOf[2] (Value): null.
+     * previous_attributes.license_key_pool_id (Optional): string or null. The source pool ID. Null
+     * when the key is generated. previous_attributes.license_key_pool_id.anyOf[1] (Value): string.
      * The source pool ID. Null when the key is generated. Example:
-     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-     */
-    "license_key_pool_id": string | null;
-    /**
-     * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
-     * starting with flint_ are reserved for Flint and are not returned. Writes follow the limits
-     * on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-     * them.
-     */
-    "metadata": MetadataMap;
-    /**
-     * Order summary when requested with expand=order. Null when the key has no order. Omitted when
-     * no order expansion is requested. An order's summary fields, including status, payment and
-     * refund status, and pricing and settlement amounts, returned when the order is expanded.
-     */
-    "order"?: ExpandedOrderSummary;
-    /**
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". previous_attributes.license_key_pool_id.anyOf[2] (Value):
+     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Merchant-defined
+     * key-value pairs. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
+     * {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * previous_attributes.order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+     * previous_attributes.order.anyOf[2] (Value): null. previous_attributes.order_id (Optional):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. previous_attributes.order_id.anyOf[1] (Value): string.
      * The owning order or the order that started the subscription. Null when a subscription has no
      * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * previous_attributes.order_id.anyOf[2] (Value): null. previous_attributes.order_line_item_id
+     * (Optional): string or null. The owning order line. Null when the key belongs to a
+     * subscription line. previous_attributes.order_line_item_id.anyOf[1] (Value): string. The
+     * owning order line. Null when the key belongs to a subscription line. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31". previous_attributes.order_line_item_id.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. The product ID. For a
+     * bundle key, this identifies the component's product. previous_attributes.product_id.anyOf[1]
+     * (Value): string. The product ID. For a bundle key, this identifies the component's product.
+     * Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2] (Value):
+     * null. previous_attributes.restrictions (Optional): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes} or null. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1] (Value): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1][] (Value): {@link
+     * LicenseKeyRestrictionPreviousAttributes}. previous_attributes.restrictions.anyOf[2] (Value):
+     * null. previous_attributes.source (Optional): string or null. How the key was supplied. Value
+     * enum: "generated", "pool". previous_attributes.source.anyOf[1] (Value): string. How the key
+     * was supplied. Value enum: "generated", "pool". previous_attributes.source.anyOf[2] (Value):
+     * null. previous_attributes.status (Optional): string or null. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[1] (Value): string. Whether the key is usable. Expiry takes
+     * effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
+     * (Optional): string or null. The owning subscription. Null when the key belongs to an order
+     * line. previous_attributes.subscription_id.anyOf[1] (Value): string. The owning subscription.
+     * Null when the key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.subscription_line_item_id (Optional): string or null. The owning
+     * subscription line. Null when the key belongs to an order line.
+     * previous_attributes.subscription_line_item_id.anyOf[1] (Value): string. The owning
+     * subscription line. Null when the key belongs to an order line. Example:
+     * "sli_01KEZF7C00PPWVJ2N321V84ASA". previous_attributes.subscription_line_item_id.anyOf[2]
+     * (Value): null. previous_attributes.supported_actions (Optional): Array of string or null.
+     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "disable",
+     * "reinstate". previous_attributes.supported_actions.anyOf[2] (Value): null.
+     * previous_attributes.unit_ordinal (Optional): integer or null. The key's position on the
+     * owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order.
+     * Use bundle_component_id to identify the component. previous_attributes.unit_ordinal.anyOf[1]
+     * (Value): integer. The key's position on the owning line, starting at 1. For a bundle line,
+     * keys are numbered in bundle_components order. Use bundle_component_id to identify the
+     * component. Format: int32. previous_attributes.unit_ordinal.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the license key version last
+     * changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the license key
+     * version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
+     * (Optional): string or null. The product variant ID. For a bundle key, this identifies the
+     * component's variant. previous_attributes.variant_id.anyOf[1] (Value): string. The product
+     * variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
      */
-    "order_id": string | null;
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * activation_limit (Required): integer or null. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. active_activation_count (Required): integer.
+         * Number of currently active installations. Format: int32. bundle_component_id (Optional):
+         * string or null. ID of the component in the order line's bundle_components that this key
+         * was issued for. Null when the key belongs to a non-bundle order line or a subscription
+         * line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". created_at (Required): string. When
+         * the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". customer
+         * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only
+         * when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+         * summary fields, returned in place of a customer ID when the customer is expanded.
+         * customer.anyOf[2] (Value): null. customer_id (Required): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". expires_at (Required): string or
+         * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". key_last4 (Required): string or null. Last four characters of
+         * the assigned key. Null when the key is awaiting assignment. license_key_id (Required):
+         * string. Unique license key ID with the lk_ prefix. Example:
+         * "lk_01KEZF7C000QD7VJ83G43V0NSN". license_key_pool_id (Required): string or null. The
+         * source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". metadata (Required): {@link MetadataMap}.
+         * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
+         * starting with flint_ are reserved for Flint and are not returned. Writes follow the
+         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+         * satisfy them. order (Optional): {@link ExpandedOrderSummary} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Required):
+         * string or null. The owning order or the order that started the subscription. Null when a
+         * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_line_item_id (Required): string or null. The owning order line. Null when the key
+         * belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". product_id
+         * (Required): string. The product ID. For a bundle key, this identifies the component's
+         * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". restrictions (Required): Array of
+         * {@link LicenseKeyRestriction}. Restrictions currently in force. restrictions[] (Value):
+         * {@link LicenseKeyRestriction}. One occurrence of a cause keeping the key disabled.
+         * source (Required): string. How the key was supplied. Value enum: "generated", "pool".
+         * status (Required): string. Whether the key is usable. Expiry takes effect at expires_at.
+         * Value enum: "pending", "active", "disabled", "expired". subscription_id (Required):
+         * string or null. The owning subscription. Null when the key belongs to an order line.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_line_item_id (Required): string
+         * or null. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". supported_actions (Required): Array of
+         * string. Lifecycle actions currently available for this key. [] enum: "disable",
+         * "reinstate". supported_actions[] (Value): string. Value enum: "disable", "reinstate".
+         * unit_ordinal (Required): integer. The key's position on the owning line, starting at 1.
+         * For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id
+         * to identify the component. Format: int32. updated_at (Required): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * variant_id (Required): string. The product variant ID. For a bundle key, this identifies
+         * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Maximum active installations. Null when activations are unlimited. Format: int32. */
+            "activation_limit": number | null;
+            /** Number of currently active installations. Format: int32. */
+            "active_activation_count": number;
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+             */
+            "bundle_component_id"?: string | null;
+            /**
+             * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a
+             * customer ID when the customer is expanded. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string | null;
+            /**
+             * When the key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             */
+            "key_last4": string | null;
+            /**
+             * Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+             */
+            "license_key_id": string;
+            /**
+             * The source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An
+             * order's summary fields, including status, payment and refund status, and pricing and
+             * settlement amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. Example:
+             * "li_01KEZF7C008YPRCK7VDKTGWR31".
+             */
+            "order_line_item_id": string | null;
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One
+             * occurrence of a cause keeping the key disabled.
+             */
+            "restrictions": Array<LicenseKeyRestriction>;
+            /** How the key was supplied. Value enum: "generated", "pool". */
+            "source": "generated" | "pool" | (string & {});
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired".
+             */
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            /**
+             * The owning subscription. Null when the key belongs to an order line. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+             */
+            "subscription_id": string | null;
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. Example:
+             * "sli_01KEZF7C00PPWVJ2N321V84ASA".
+             */
+            "subscription_line_item_id": string | null;
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * [] (Value): string. Value enum: "disable", "reinstate".
+             */
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. Format: int32.
+             */
+            "unit_ordinal": number;
+            /**
+             * When the license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             */
+            "variant_id": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. activation_limit (Optional): integer or null.
+         * Maximum active installations. Null when activations are unlimited.
+         * activation_limit.anyOf[1] (Value): integer. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. activation_limit.anyOf[2] (Value): null.
+         * active_activation_count (Optional): integer or null. Number of currently active
+         * installations. active_activation_count.anyOf[1] (Value): integer. Number of currently
+         * active installations. Format: int32. active_activation_count.anyOf[2] (Value): null.
+         * bundle_component_id (Optional): string or null. ID of the component in the order line's
+         * bundle_components that this key was issued for. Null when the key belongs to a
+         * non-bundle order line or a subscription line. bundle_component_id.anyOf[1] (Value):
+         * string. ID of the component in the order line's bundle_components that this key was
+         * issued for. Null when the key belongs to a non-bundle order line or a subscription line.
+         * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". bundle_component_id.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. When the license key was issued.
+         * created_at.anyOf[1] (Value): string. When the license key was issued. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional):
+         * {@link ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. customer_id.anyOf[1] (Value): string. The current customer of the owning order
+         * or subscription. Null when the order has no linked customer. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. When the key expires. Null when no expiry is set.
+         * expires_at.anyOf[1] (Value): string. When the key expires. Null when no expiry is set.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null.
+         * key_last4 (Optional): string or null. Last four characters of the assigned key. Null
+         * when the key is awaiting assignment. key_last4.anyOf[1] (Value): string. Last four
+         * characters of the assigned key. Null when the key is awaiting assignment.
+         * key_last4.anyOf[2] (Value): null. license_key_id (Optional): string or null. Unique
+         * license key ID with the lk_ prefix. license_key_id.anyOf[1] (Value): string. Unique
+         * license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+         * license_key_id.anyOf[2] (Value): null. license_key_pool_id (Optional): string or null.
+         * The source pool ID. Null when the key is generated. license_key_pool_id.anyOf[1]
+         * (Value): string. The source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". license_key_pool_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Merchant-defined key-value pairs.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order
+         * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+         * order.anyOf[2] (Value): null. order_id (Optional): string or null. The owning order or
+         * the order that started the subscription. Null when a subscription has no starting order.
+         * order_id.anyOf[1] (Value): string. The owning order or the order that started the
+         * subscription. Null when a subscription has no starting order. Example:
+         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_line_item_id
+         * (Optional): string or null. The owning order line. Null when the key belongs to a
+         * subscription line. order_line_item_id.anyOf[1] (Value): string. The owning order line.
+         * Null when the key belongs to a subscription line. Example:
+         * "li_01KEZF7C008YPRCK7VDKTGWR31". order_line_item_id.anyOf[2] (Value): null. product_id
+         * (Optional): string or null. The product ID. For a bundle key, this identifies the
+         * component's product. product_id.anyOf[1] (Value): string. The product ID. For a bundle
+         * key, this identifies the component's product. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. restrictions
+         * (Optional): Array of {@link LicenseKeyRestrictionPreviousAttributes} or null.
+         * Restrictions currently in force. restrictions.anyOf[1] (Value): Array of {@link
+         * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+         * restrictions.anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}.
+         * restrictions.anyOf[2] (Value): null. source (Optional): string or null. How the key was
+         * supplied. Value enum: "generated", "pool". source.anyOf[1] (Value): string. How the key
+         * was supplied. Value enum: "generated", "pool". source.anyOf[2] (Value): null. status
+         * (Optional): string or null. Whether the key is usable. Expiry takes effect at
+         * expires_at. Value enum: "pending", "active", "disabled", "expired". status.anyOf[1]
+         * (Value): string. Whether the key is usable. Expiry takes effect at expires_at. Value
+         * enum: "pending", "active", "disabled", "expired". status.anyOf[2] (Value): null.
+         * subscription_id (Optional): string or null. The owning subscription. Null when the key
+         * belongs to an order line. subscription_id.anyOf[1] (Value): string. The owning
+         * subscription. Null when the key belongs to an order line. Example:
+         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
+         * subscription_line_item_id (Optional): string or null. The owning subscription line. Null
+         * when the key belongs to an order line. subscription_line_item_id.anyOf[1] (Value):
+         * string. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". subscription_line_item_id.anyOf[2] (Value):
+         * null. supported_actions (Optional): Array of string or null. Lifecycle actions currently
+         * available for this key. [] enum: "disable", "reinstate". supported_actions.anyOf[1]
+         * (Value): Array of string. Lifecycle actions currently available for this key. [] enum:
+         * "disable", "reinstate". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "disable", "reinstate". supported_actions.anyOf[2] (Value): null. unit_ordinal
+         * (Optional): integer or null. The key's position on the owning line, starting at 1. For a
+         * bundle line, keys are numbered in bundle_components order. Use bundle_component_id to
+         * identify the component. unit_ordinal.anyOf[1] (Value): integer. The key's position on
+         * the owning line, starting at 1. For a bundle line, keys are numbered in
+         * bundle_components order. Use bundle_component_id to identify the component. Format:
+         * int32. unit_ordinal.anyOf[2] (Value): null. updated_at (Optional): string or null. When
+         * the license key version last changed. updated_at.anyOf[1] (Value): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. variant_id (Optional): string or null. The product
+         * variant ID. For a bundle key, this identifies the component's variant.
+         * variant_id.anyOf[1] (Value): string. The product variant ID. For a bundle key, this
+         * identifies the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
+         * version of this resource's owned state. Expanded resources and external observations can
+         * change independently. version.anyOf[1] (Value): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Maximum active installations. Null when activations are unlimited. anyOf[1] (Value):
+             * integer. Maximum active installations. Null when activations are unlimited. Format:
+             * int32. anyOf[2] (Value): null.
+             */
+            "activation_limit"?: ((number) | (null));
+            /**
+             * Number of currently active installations. anyOf[1] (Value): integer. Number of
+             * currently active installations. Format: int32. anyOf[2] (Value): null.
+             */
+            "active_activation_count"?: ((number) | (null));
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * anyOf[1] (Value): string. ID of the component in the order line's bundle_components
+             * that this key was issued for. Null when the key belongs to a non-bundle order line
+             * or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". anyOf[2]
+             * (Value): null.
+             */
+            "bundle_component_id"?: ((string) | (null));
+            /**
+             * When the license key was issued. anyOf[1] (Value): string. When the license key was
+             * issued. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. anyOf[1] (Value): string. The current customer of the owning order
+             * or subscription. Null when the order has no linked customer. Example:
+             * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * When the key expires. Null when no expiry is set. anyOf[1] (Value): string. When the
+             * key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             * anyOf[1] (Value): string. Last four characters of the assigned key. Null when the
+             * key is awaiting assignment. anyOf[2] (Value): null.
+             */
+            "key_last4"?: ((string) | (null));
+            /**
+             * Unique license key ID with the lk_ prefix. anyOf[1] (Value): string. Unique license
+             * key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". anyOf[2]
+             * (Value): null.
+             */
+            "license_key_id"?: ((string) | (null));
+            /**
+             * The source pool ID. Null when the key is generated. anyOf[1] (Value): string. The
+             * source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". anyOf[2] (Value): null.
+             */
+            "license_key_pool_id"?: ((string) | (null));
+            /**
+             * Merchant-defined key-value pairs. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link
+             * ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. anyOf[1] (Value): string. The owning order or
+             * the order that started the subscription. Null when a subscription has no starting
+             * order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. anyOf[1]
+             * (Value): string. The owning order line. Null when the key belongs to a subscription
+             * line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value): null.
+             */
+            "order_line_item_id"?: ((string) | (null));
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. anyOf[1]
+             * (Value): string. The product ID. For a bundle key, this identifies the component's
+             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * Restrictions currently in force. anyOf[1] (Value): Array of {@link
+             * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+             * anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
+            /**
+             * How the key was supplied. Value enum: "generated", "pool". anyOf[1] (Value): string.
+             * How the key was supplied. Value enum: "generated", "pool". anyOf[2] (Value): null.
+             */
+            "source"?: (("generated" | "pool" | (string & {})) | (null));
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired". anyOf[1] (Value): string. Whether the key is
+             * usable. Expiry takes effect at expires_at. Value enum: "pending", "active",
+             * "disabled", "expired". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
+            /**
+             * The owning subscription. Null when the key belongs to an order line. anyOf[1]
+             * (Value): string. The owning subscription. Null when the key belongs to an order
+             * line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_id"?: ((string) | (null));
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. anyOf[1]
+             * (Value): string. The owning subscription line. Null when the key belongs to an order
+             * line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". anyOf[2] (Value): null.
+             */
+            "subscription_line_item_id"?: ((string) | (null));
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * anyOf[1] (Value): Array of string. Lifecycle actions currently available for this
+             * key. [] enum: "disable", "reinstate". anyOf[1][] (Value): string. Value enum:
+             * "disable", "reinstate". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. anyOf[1] (Value): integer. The key's position on the owning line,
+             * starting at 1. For a bundle line, keys are numbered in bundle_components order. Use
+             * bundle_component_id to identify the component. Format: int32. anyOf[2] (Value):
+             * null.
+             */
+            "unit_ordinal"?: ((number) | (null));
+            /**
+             * When the license key version last changed. anyOf[1] (Value): string. When the
+             * license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * anyOf[1] (Value): string. The product variant ID. For a bundle key, this identifies
+             * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
+             * (Value): null.
+             */
+            "variant_id"?: ((string) | (null));
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. anyOf[1] (Value): integer. Persisted version
+             * of this resource's owned state. Expanded resources and external observations can
+             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "license_key.expired". */
+    "event_type"?: "license_key.expired";
     /**
-     * The owning order line. Null when the key belongs to a subscription line. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
      */
-    "order_line_item_id": string | null;
-    /** The product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
-    "product_id": string;
-    /**
-     * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One occurrence
-     * of a cause keeping the key disabled.
-     */
-    "restrictions": Array<LicenseKeyRestriction>;
-    /** How the key was supplied. Value enum: "generated", "pool". */
-    "source": "generated" | "pool" | (string & {});
-    /**
-     * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
-     * "active", "disabled", "expired".
-     */
-    "status": "pending" | "active" | "disabled" | "expired" | (string & {});
-    /**
-     * The owning subscription. Null when the key belongs to an order line. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string | null;
-    /**
-     * The owning subscription line. Null when the key belongs to an order line. Example:
-     * "sli_01KEZF7C00PPWVJ2N321V84ASA".
-     */
-    "subscription_line_item_id": string | null;
-    /**
-     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate". []
-     * (Value): string. Value enum: "disable", "reinstate".
-     */
-    "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
-    /** The unit of the owning line, starting at 1. Format: int32. */
-    "unit_ordinal": number;
-    /**
-     * When the license key version last changed. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at": string;
-    /** The product variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "variant_id": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-/** A response containing `LicenseKeyWithKey` data. */
-export type LicenseKeyWithKeyResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A merchant license key
-     * with its full credential when available to the caller.
-     */
-    "data": LicenseKeyWithKey;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type LicenseKeysDisableParams = (InputValue<DisableLicenseKeyRequestInput>);
-export type LicenseKeysGetParams = {
-    /**
-     * Include related objects in the response. Supported expansions: customer, order. Include the
-     * order or customer summary. Limits: at most 10 unique expand paths per request. [] enum:
-     * "customer", "order". Value enum: "customer", "order". anyOf[1] (Value): Array of string. []
-     * enum: "customer", "order". anyOf[1][] (Value): string. Value enum: "customer", "order".
-     * anyOf[2] (Value): string. Value enum: "customer", "order".
-     */
-    "expand"?: InputValue<("customer" | "order") | readonly ("customer" | "order")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type LicenseKeysListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Exact order ID, including the starting order of a subscription key. pattern:
-     * ^ord_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: InputValue<string>;
-    /**
-     * Exact customer ID of the owning order or subscription. pattern:
-     * ^cus_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: InputValue<string>;
-    /**
-     * Exact subscription ID. pattern: ^sub_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id"?: InputValue<string>;
-    /**
-     * Exact product ID. pattern: ^prod_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: InputValue<string>;
-    /**
-     * Exact variant ID. pattern: ^var_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: InputValue<string>;
-    /**
-     * Exact license key pool ID. pattern: ^lkp_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-     */
-    "license_key_pool_id"?: InputValue<string>;
-    /**
-     * Exact buyer or customer email. Ignores case and surrounding whitespace in stored addresses,
-     * with accents preserved. Send one bare email address. Format: email. Example:
-     * "buyer@example.com".
-     */
-    "email"?: InputValue<string>;
-    /**
-     * Filter by effective license key status. An active key past its expiry matches expired.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum:
-     * "pending", "active", "disabled", "expired". Value enum: "pending", "active", "disabled",
-     * "expired". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "pending", "active",
-     * "disabled", "expired". anyOf[1][] (Value): string. Value enum: "pending", "active",
-     * "disabled", "expired". anyOf[2] (Value): string. Value enum: "pending", "active",
-     * "disabled", "expired".
-     */
-    "status"?: InputValue<("pending" | "active" | "disabled" | "expired")
-        | readonly ("pending" | "active" | "disabled" | "expired")[]>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Include related objects in the response. Supported expansions: customer, order. Include the
-     * requested related resources using scoped batch reads for this page. Each relationship
-     * requires its existing target read scopes. Expansion changes the representation without
-     * changing pagination tokens. Limits: at most 10 unique expand paths per request. Checkout
-     * session credentials cannot use expand on this route. [] enum: "customer", "order". Value
-     * enum: "customer", "order". anyOf[1] (Value): Array of string. [] enum: "customer", "order".
-     * anyOf[1][] (Value): string. Value enum: "customer", "order". anyOf[2] (Value): string. Value
-     * enum: "customer", "order".
-     */
-    "expand"?: InputValue<("customer" | "order") | readonly ("customer" | "order")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type LicenseKeysLookupParams = (InputValue<LookupLicenseKeyRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type LicenseKeysReinstateParams = (InputValue<LicenseKeyVersionRequestInput>);
-export type LicenseKeysResendParams = (InputValue<ResendLicenseKeyRequestInput>);
-export type LicenseKeysRevealParams = (InputValue<RevealLicenseKeyRequestInput>);
-export type LicenseKeysRotateKeyParams = LicenseKeysReinstateParams;
-export type LicenseKeysUpdateParams = (UpdateLicenseKeyRequestInput);
-export type LicenseKeysValidateParams = (InputValue<ValidateLicenseKeyRequestInput>);
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
 /**
- * Where a line item ships or is fulfilled from: a fixed location, inventory routing, or the origin
- * of the fulfillment method.
+ * The `license_key.expired` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
  */
-export type LineItemFulfillmentOriginRequest = {
+export type LicenseKeyExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
     /**
-     * ID of the location the item ships from. Required for `fixed_location`; not accepted for
-     * other policies. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.activation_limit (Required): integer or null. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * object.active_activation_count (Required): integer. Number of currently active
+     * installations. Format: int32. object.bundle_component_id (Optional): string or null. ID of
+     * the component in the order line's bundle_components that this key was issued for. Null when
+     * the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1". object.created_at (Required): string. When the license
+     * key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". object.customer
+     * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * object.customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
+     * fields, returned in place of a customer ID when the customer is expanded.
+     * object.customer.anyOf[2] (Value): null. object.customer_id (Required): string or null. The
+     * current customer of the owning order or subscription. Null when the order has no linked
+     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.expires_at (Required): string or
+     * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". object.key_last4 (Required): string or null. Last four characters of
+     * the assigned key. Null when the key is awaiting assignment. object.license_key_id
+     * (Required): string. Unique license key ID with the lk_ prefix. Example:
+     * "lk_01KEZF7C000QD7VJ83G43V0NSN". object.license_key_pool_id (Required): string or null. The
+     * source pool ID. Null when the key is generated. Example: "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     * object.metadata (Required): {@link MetadataMap}. Merchant-defined key-value pairs.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.order
+     * (Optional): {@link ExpandedOrderSummary} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * object.order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
+     * including status, payment and refund status, and pricing and settlement amounts, returned
+     * when the order is expanded. object.order.anyOf[2] (Value): null. object.order_id (Required):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * object.order_line_item_id (Required): string or null. The owning order line. Null when the
+     * key belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     * object.product_id (Required): string. The product ID. For a bundle key, this identifies the
+     * component's product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". object.restrictions
+     * (Required): Array of {@link LicenseKeyRestriction}. Restrictions currently in force.
+     * object.restrictions[] (Value): {@link LicenseKeyRestriction}. One occurrence of a cause
+     * keeping the key disabled. object.source (Required): string. How the key was supplied. Value
+     * enum: "generated", "pool". object.status (Required): string. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * object.subscription_id (Required): string or null. The owning subscription. Null when the
+     * key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * object.subscription_line_item_id (Required): string or null. The owning subscription line.
+     * Null when the key belongs to an order line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     * object.supported_actions (Required): Array of string. Lifecycle actions currently available
+     * for this key. [] enum: "disable", "reinstate". object.supported_actions[] (Value): string.
+     * Value enum: "disable", "reinstate". object.unit_ordinal (Required): integer. The key's
+     * position on the owning line, starting at 1. For a bundle line, keys are numbered in
+     * bundle_components order. Use bundle_component_id to identify the component. Format: int32.
+     * object.updated_at (Required): string. When the license key version last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.variant_id (Required): string. The
+     * product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". object.version (Required): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.activation_limit (Optional): integer or null.
+     * Maximum active installations. Null when activations are unlimited.
+     * previous_attributes.activation_limit.anyOf[1] (Value): integer. Maximum active
+     * installations. Null when activations are unlimited. Format: int32.
+     * previous_attributes.activation_limit.anyOf[2] (Value): null.
+     * previous_attributes.active_activation_count (Optional): integer or null. Number of currently
+     * active installations. previous_attributes.active_activation_count.anyOf[1] (Value): integer.
+     * Number of currently active installations. Format: int32.
+     * previous_attributes.active_activation_count.anyOf[2] (Value): null.
+     * previous_attributes.bundle_component_id (Optional): string or null. ID of the component in
+     * the order line's bundle_components that this key was issued for. Null when the key belongs
+     * to a non-bundle order line or a subscription line.
+     * previous_attributes.bundle_component_id.anyOf[1] (Value): string. ID of the component in the
+     * order line's bundle_components that this key was issued for. Null when the key belongs to a
+     * non-bundle order line or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * previous_attributes.bundle_component_id.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the license key was issued.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the license key was issued.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.customer (Optional): {@link
+     * ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present only when
+     * `expand` includes `customer`; `null` when expanded and there is no related customer.
+     * previous_attributes.customer.anyOf[1] (Value): {@link
+     * ExpandedCustomerSummaryPreviousAttributes}. previous_attributes.customer.anyOf[2] (Value):
+     * null. previous_attributes.customer_id (Optional): string or null. The current customer of
+     * the owning order or subscription. Null when the order has no linked customer.
+     * previous_attributes.customer_id.anyOf[1] (Value): string. The current customer of the owning
+     * order or subscription. Null when the order has no linked customer. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". previous_attributes.customer_id.anyOf[2] (Value): null.
+     * previous_attributes.expires_at (Optional): string or null. When the key expires. Null when
+     * no expiry is set. previous_attributes.expires_at.anyOf[1] (Value): string. When the key
+     * expires. Null when no expiry is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.expires_at.anyOf[2] (Value): null. previous_attributes.key_last4
+     * (Optional): string or null. Last four characters of the assigned key. Null when the key is
+     * awaiting assignment. previous_attributes.key_last4.anyOf[1] (Value): string. Last four
+     * characters of the assigned key. Null when the key is awaiting assignment.
+     * previous_attributes.key_last4.anyOf[2] (Value): null. previous_attributes.license_key_id
+     * (Optional): string or null. Unique license key ID with the lk_ prefix.
+     * previous_attributes.license_key_id.anyOf[1] (Value): string. Unique license key ID with the
+     * lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+     * previous_attributes.license_key_id.anyOf[2] (Value): null.
+     * previous_attributes.license_key_pool_id (Optional): string or null. The source pool ID. Null
+     * when the key is generated. previous_attributes.license_key_pool_id.anyOf[1] (Value): string.
+     * The source pool ID. Null when the key is generated. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". previous_attributes.license_key_pool_id.anyOf[2] (Value):
+     * null. previous_attributes.metadata (Optional): {@link MetadataMap} or null. Merchant-defined
+     * key-value pairs. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.order (Optional):
+     * {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order. Present only when
+     * `expand` includes `order`; `null` when expanded and there is no related order.
+     * previous_attributes.order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+     * previous_attributes.order.anyOf[2] (Value): null. previous_attributes.order_id (Optional):
+     * string or null. The owning order or the order that started the subscription. Null when a
+     * subscription has no starting order. previous_attributes.order_id.anyOf[1] (Value): string.
+     * The owning order or the order that started the subscription. Null when a subscription has no
+     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * previous_attributes.order_id.anyOf[2] (Value): null. previous_attributes.order_line_item_id
+     * (Optional): string or null. The owning order line. Null when the key belongs to a
+     * subscription line. previous_attributes.order_line_item_id.anyOf[1] (Value): string. The
+     * owning order line. Null when the key belongs to a subscription line. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31". previous_attributes.order_line_item_id.anyOf[2] (Value):
+     * null. previous_attributes.product_id (Optional): string or null. The product ID. For a
+     * bundle key, this identifies the component's product. previous_attributes.product_id.anyOf[1]
+     * (Value): string. The product ID. For a bundle key, this identifies the component's product.
+     * Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2] (Value):
+     * null. previous_attributes.restrictions (Optional): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes} or null. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1] (Value): Array of {@link
+     * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+     * previous_attributes.restrictions.anyOf[1][] (Value): {@link
+     * LicenseKeyRestrictionPreviousAttributes}. previous_attributes.restrictions.anyOf[2] (Value):
+     * null. previous_attributes.source (Optional): string or null. How the key was supplied. Value
+     * enum: "generated", "pool". previous_attributes.source.anyOf[1] (Value): string. How the key
+     * was supplied. Value enum: "generated", "pool". previous_attributes.source.anyOf[2] (Value):
+     * null. previous_attributes.status (Optional): string or null. Whether the key is usable.
+     * Expiry takes effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[1] (Value): string. Whether the key is usable. Expiry takes
+     * effect at expires_at. Value enum: "pending", "active", "disabled", "expired".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.subscription_id
+     * (Optional): string or null. The owning subscription. Null when the key belongs to an order
+     * line. previous_attributes.subscription_id.anyOf[1] (Value): string. The owning subscription.
+     * Null when the key belongs to an order line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     * previous_attributes.subscription_id.anyOf[2] (Value): null.
+     * previous_attributes.subscription_line_item_id (Optional): string or null. The owning
+     * subscription line. Null when the key belongs to an order line.
+     * previous_attributes.subscription_line_item_id.anyOf[1] (Value): string. The owning
+     * subscription line. Null when the key belongs to an order line. Example:
+     * "sli_01KEZF7C00PPWVJ2N321V84ASA". previous_attributes.subscription_line_item_id.anyOf[2]
+     * (Value): null. previous_attributes.supported_actions (Optional): Array of string or null.
+     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * currently available for this key. [] enum: "disable", "reinstate".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "disable",
+     * "reinstate". previous_attributes.supported_actions.anyOf[2] (Value): null.
+     * previous_attributes.unit_ordinal (Optional): integer or null. The key's position on the
+     * owning line, starting at 1. For a bundle line, keys are numbered in bundle_components order.
+     * Use bundle_component_id to identify the component. previous_attributes.unit_ordinal.anyOf[1]
+     * (Value): integer. The key's position on the owning line, starting at 1. For a bundle line,
+     * keys are numbered in bundle_components order. Use bundle_component_id to identify the
+     * component. Format: int32. previous_attributes.unit_ordinal.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the license key version last
+     * changed. previous_attributes.updated_at.anyOf[1] (Value): string. When the license key
+     * version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
+     * (Optional): string or null. The product variant ID. For a bundle key, this identifies the
+     * component's variant. previous_attributes.variant_id.anyOf[1] (Value): string. The product
+     * variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
      */
-    "location_id"?: string;
-    /**
-     * How Flint picks the location the item ships from. Value enum: "fixed_location",
-     * "inventory_routing", "method_origin".
-     */
-    "origin_policy_type": "fixed_location" | "inventory_routing" | "method_origin" | (string & {});
-};
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * activation_limit (Required): integer or null. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. active_activation_count (Required): integer.
+         * Number of currently active installations. Format: int32. bundle_component_id (Optional):
+         * string or null. ID of the component in the order line's bundle_components that this key
+         * was issued for. Null when the key belongs to a non-bundle order line or a subscription
+         * line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". created_at (Required): string. When
+         * the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". customer
+         * (Optional): {@link ExpandedCustomerSummary} or null. The linked customer. Present only
+         * when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
+         * summary fields, returned in place of a customer ID when the customer is expanded.
+         * customer.anyOf[2] (Value): null. customer_id (Required): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". expires_at (Required): string or
+         * null. When the key expires. Null when no expiry is set. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". key_last4 (Required): string or null. Last four characters of
+         * the assigned key. Null when the key is awaiting assignment. license_key_id (Required):
+         * string. Unique license key ID with the lk_ prefix. Example:
+         * "lk_01KEZF7C000QD7VJ83G43V0NSN". license_key_pool_id (Required): string or null. The
+         * source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". metadata (Required): {@link MetadataMap}.
+         * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
+         * starting with flint_ are reserved for Flint and are not returned. Writes follow the
+         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+         * satisfy them. order (Optional): {@link ExpandedOrderSummary} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
+         * fields, including status, payment and refund status, and pricing and settlement amounts,
+         * returned when the order is expanded. order.anyOf[2] (Value): null. order_id (Required):
+         * string or null. The owning order or the order that started the subscription. Null when a
+         * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+         * order_line_item_id (Required): string or null. The owning order line. Null when the key
+         * belongs to a subscription line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". product_id
+         * (Required): string. The product ID. For a bundle key, this identifies the component's
+         * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". restrictions (Required): Array of
+         * {@link LicenseKeyRestriction}. Restrictions currently in force. restrictions[] (Value):
+         * {@link LicenseKeyRestriction}. One occurrence of a cause keeping the key disabled.
+         * source (Required): string. How the key was supplied. Value enum: "generated", "pool".
+         * status (Required): string. Whether the key is usable. Expiry takes effect at expires_at.
+         * Value enum: "pending", "active", "disabled", "expired". subscription_id (Required):
+         * string or null. The owning subscription. Null when the key belongs to an order line.
+         * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_line_item_id (Required): string
+         * or null. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". supported_actions (Required): Array of
+         * string. Lifecycle actions currently available for this key. [] enum: "disable",
+         * "reinstate". supported_actions[] (Value): string. Value enum: "disable", "reinstate".
+         * unit_ordinal (Required): integer. The key's position on the owning line, starting at 1.
+         * For a bundle line, keys are numbered in bundle_components order. Use bundle_component_id
+         * to identify the component. Format: int32. updated_at (Required): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * variant_id (Required): string. The product variant ID. For a bundle key, this identifies
+         * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". version (Required):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /** Maximum active installations. Null when activations are unlimited. Format: int32. */
+            "activation_limit": number | null;
+            /** Number of currently active installations. Format: int32. */
+            "active_activation_count": number;
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+             */
+            "bundle_component_id"?: string | null;
+            /**
+             * When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a
+             * customer ID when the customer is expanded. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+             */
+            "customer_id": string | null;
+            /**
+             * When the key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "expires_at": string | null;
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             */
+            "key_last4": string | null;
+            /**
+             * Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+             */
+            "license_key_id": string;
+            /**
+             * The source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+             */
+            "license_key_pool_id": string | null;
+            /**
+             * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource.
+             * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow
+             * the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+             * may not satisfy them.
+             */
+            "metadata": MetadataMap;
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An
+             * order's summary fields, including status, payment and refund status, and pricing and
+             * settlement amounts, returned when the order is expanded. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummary) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+             */
+            "order_id": string | null;
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. Example:
+             * "li_01KEZF7C008YPRCK7VDKTGWR31".
+             */
+            "order_line_item_id": string | null;
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. Example:
+             * "prod_01KEZF7C00BVSHCNWVH528HB66".
+             */
+            "product_id": string;
+            /**
+             * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One
+             * occurrence of a cause keeping the key disabled.
+             */
+            "restrictions": Array<LicenseKeyRestriction>;
+            /** How the key was supplied. Value enum: "generated", "pool". */
+            "source": "generated" | "pool" | (string & {});
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired".
+             */
+            "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+            /**
+             * The owning subscription. Null when the key belongs to an order line. Example:
+             * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+             */
+            "subscription_id": string | null;
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. Example:
+             * "sli_01KEZF7C00PPWVJ2N321V84ASA".
+             */
+            "subscription_line_item_id": string | null;
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * [] (Value): string. Value enum: "disable", "reinstate".
+             */
+            "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. Format: int32.
+             */
+            "unit_ordinal": number;
+            /**
+             * When the license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+             */
+            "variant_id": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. activation_limit (Optional): integer or null.
+         * Maximum active installations. Null when activations are unlimited.
+         * activation_limit.anyOf[1] (Value): integer. Maximum active installations. Null when
+         * activations are unlimited. Format: int32. activation_limit.anyOf[2] (Value): null.
+         * active_activation_count (Optional): integer or null. Number of currently active
+         * installations. active_activation_count.anyOf[1] (Value): integer. Number of currently
+         * active installations. Format: int32. active_activation_count.anyOf[2] (Value): null.
+         * bundle_component_id (Optional): string or null. ID of the component in the order line's
+         * bundle_components that this key was issued for. Null when the key belongs to a
+         * non-bundle order line or a subscription line. bundle_component_id.anyOf[1] (Value):
+         * string. ID of the component in the order line's bundle_components that this key was
+         * issued for. Null when the key belongs to a non-bundle order line or a subscription line.
+         * Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". bundle_component_id.anyOf[2] (Value): null.
+         * created_at (Optional): string or null. When the license key was issued.
+         * created_at.anyOf[1] (Value): string. When the license key was issued. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. customer (Optional):
+         * {@link ExpandedCustomerSummaryPreviousAttributes} or null. The linked customer. Present
+         * only when `expand` includes `customer`; `null` when expanded and there is no related
+         * customer. customer.anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}.
+         * customer.anyOf[2] (Value): null. customer_id (Optional): string or null. The current
+         * customer of the owning order or subscription. Null when the order has no linked
+         * customer. customer_id.anyOf[1] (Value): string. The current customer of the owning order
+         * or subscription. Null when the order has no linked customer. Example:
+         * "cus_01KEZF7C006X9JK6NZNA2SM9XD". customer_id.anyOf[2] (Value): null. expires_at
+         * (Optional): string or null. When the key expires. Null when no expiry is set.
+         * expires_at.anyOf[1] (Value): string. When the key expires. Null when no expiry is set.
+         * Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null.
+         * key_last4 (Optional): string or null. Last four characters of the assigned key. Null
+         * when the key is awaiting assignment. key_last4.anyOf[1] (Value): string. Last four
+         * characters of the assigned key. Null when the key is awaiting assignment.
+         * key_last4.anyOf[2] (Value): null. license_key_id (Optional): string or null. Unique
+         * license key ID with the lk_ prefix. license_key_id.anyOf[1] (Value): string. Unique
+         * license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN".
+         * license_key_id.anyOf[2] (Value): null. license_key_pool_id (Optional): string or null.
+         * The source pool ID. Null when the key is generated. license_key_pool_id.anyOf[1]
+         * (Value): string. The source pool ID. Null when the key is generated. Example:
+         * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". license_key_pool_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Merchant-defined key-value pairs.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. order
+         * (Optional): {@link ExpandedOrderSummaryPreviousAttributes} or null. The linked order.
+         * Present only when `expand` includes `order`; `null` when expanded and there is no
+         * related order. order.anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}.
+         * order.anyOf[2] (Value): null. order_id (Optional): string or null. The owning order or
+         * the order that started the subscription. Null when a subscription has no starting order.
+         * order_id.anyOf[1] (Value): string. The owning order or the order that started the
+         * subscription. Null when a subscription has no starting order. Example:
+         * "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null. order_line_item_id
+         * (Optional): string or null. The owning order line. Null when the key belongs to a
+         * subscription line. order_line_item_id.anyOf[1] (Value): string. The owning order line.
+         * Null when the key belongs to a subscription line. Example:
+         * "li_01KEZF7C008YPRCK7VDKTGWR31". order_line_item_id.anyOf[2] (Value): null. product_id
+         * (Optional): string or null. The product ID. For a bundle key, this identifies the
+         * component's product. product_id.anyOf[1] (Value): string. The product ID. For a bundle
+         * key, this identifies the component's product. Example:
+         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. restrictions
+         * (Optional): Array of {@link LicenseKeyRestrictionPreviousAttributes} or null.
+         * Restrictions currently in force. restrictions.anyOf[1] (Value): Array of {@link
+         * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+         * restrictions.anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}.
+         * restrictions.anyOf[2] (Value): null. source (Optional): string or null. How the key was
+         * supplied. Value enum: "generated", "pool". source.anyOf[1] (Value): string. How the key
+         * was supplied. Value enum: "generated", "pool". source.anyOf[2] (Value): null. status
+         * (Optional): string or null. Whether the key is usable. Expiry takes effect at
+         * expires_at. Value enum: "pending", "active", "disabled", "expired". status.anyOf[1]
+         * (Value): string. Whether the key is usable. Expiry takes effect at expires_at. Value
+         * enum: "pending", "active", "disabled", "expired". status.anyOf[2] (Value): null.
+         * subscription_id (Optional): string or null. The owning subscription. Null when the key
+         * belongs to an order line. subscription_id.anyOf[1] (Value): string. The owning
+         * subscription. Null when the key belongs to an order line. Example:
+         * "sub_01KEZF7C00BVRE8YDBXQB74BBM". subscription_id.anyOf[2] (Value): null.
+         * subscription_line_item_id (Optional): string or null. The owning subscription line. Null
+         * when the key belongs to an order line. subscription_line_item_id.anyOf[1] (Value):
+         * string. The owning subscription line. Null when the key belongs to an order line.
+         * Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". subscription_line_item_id.anyOf[2] (Value):
+         * null. supported_actions (Optional): Array of string or null. Lifecycle actions currently
+         * available for this key. [] enum: "disable", "reinstate". supported_actions.anyOf[1]
+         * (Value): Array of string. Lifecycle actions currently available for this key. [] enum:
+         * "disable", "reinstate". supported_actions.anyOf[1][] (Value): string. Value enum:
+         * "disable", "reinstate". supported_actions.anyOf[2] (Value): null. unit_ordinal
+         * (Optional): integer or null. The key's position on the owning line, starting at 1. For a
+         * bundle line, keys are numbered in bundle_components order. Use bundle_component_id to
+         * identify the component. unit_ordinal.anyOf[1] (Value): integer. The key's position on
+         * the owning line, starting at 1. For a bundle line, keys are numbered in
+         * bundle_components order. Use bundle_component_id to identify the component. Format:
+         * int32. unit_ordinal.anyOf[2] (Value): null. updated_at (Optional): string or null. When
+         * the license key version last changed. updated_at.anyOf[1] (Value): string. When the
+         * license key version last changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. variant_id (Optional): string or null. The product
+         * variant ID. For a bundle key, this identifies the component's variant.
+         * variant_id.anyOf[1] (Value): string. The product variant ID. For a bundle key, this
+         * identifies the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
+         * version of this resource's owned state. Expanded resources and external observations can
+         * change independently. version.anyOf[1] (Value): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Maximum active installations. Null when activations are unlimited. anyOf[1] (Value):
+             * integer. Maximum active installations. Null when activations are unlimited. Format:
+             * int32. anyOf[2] (Value): null.
+             */
+            "activation_limit"?: ((number) | (null));
+            /**
+             * Number of currently active installations. anyOf[1] (Value): integer. Number of
+             * currently active installations. Format: int32. anyOf[2] (Value): null.
+             */
+            "active_activation_count"?: ((number) | (null));
+            /**
+             * ID of the component in the order line's bundle_components that this key was issued
+             * for. Null when the key belongs to a non-bundle order line or a subscription line.
+             * anyOf[1] (Value): string. ID of the component in the order line's bundle_components
+             * that this key was issued for. Null when the key belongs to a non-bundle order line
+             * or a subscription line. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". anyOf[2]
+             * (Value): null.
+             */
+            "bundle_component_id"?: ((string) | (null));
+            /**
+             * When the license key was issued. anyOf[1] (Value): string. When the license key was
+             * issued. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * The linked customer. Present only when `expand` includes `customer`; `null` when
+             * expanded and there is no related customer. anyOf[1] (Value): {@link
+             * ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+            /**
+             * The current customer of the owning order or subscription. Null when the order has no
+             * linked customer. anyOf[1] (Value): string. The current customer of the owning order
+             * or subscription. Null when the order has no linked customer. Example:
+             * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+             */
+            "customer_id"?: ((string) | (null));
+            /**
+             * When the key expires. Null when no expiry is set. anyOf[1] (Value): string. When the
+             * key expires. Null when no expiry is set. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "expires_at"?: ((string) | (null));
+            /**
+             * Last four characters of the assigned key. Null when the key is awaiting assignment.
+             * anyOf[1] (Value): string. Last four characters of the assigned key. Null when the
+             * key is awaiting assignment. anyOf[2] (Value): null.
+             */
+            "key_last4"?: ((string) | (null));
+            /**
+             * Unique license key ID with the lk_ prefix. anyOf[1] (Value): string. Unique license
+             * key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". anyOf[2]
+             * (Value): null.
+             */
+            "license_key_id"?: ((string) | (null));
+            /**
+             * The source pool ID. Null when the key is generated. anyOf[1] (Value): string. The
+             * source pool ID. Null when the key is generated. Example:
+             * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H". anyOf[2] (Value): null.
+             */
+            "license_key_pool_id"?: ((string) | (null));
+            /**
+             * Merchant-defined key-value pairs. anyOf[1] (Value): {@link MetadataMap}. anyOf[2]
+             * (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * The linked order. Present only when `expand` includes `order`; `null` when expanded
+             * and there is no related order. anyOf[1] (Value): {@link
+             * ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+            /**
+             * The owning order or the order that started the subscription. Null when a
+             * subscription has no starting order. anyOf[1] (Value): string. The owning order or
+             * the order that started the subscription. Null when a subscription has no starting
+             * order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+             */
+            "order_id"?: ((string) | (null));
+            /**
+             * The owning order line. Null when the key belongs to a subscription line. anyOf[1]
+             * (Value): string. The owning order line. Null when the key belongs to a subscription
+             * line. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value): null.
+             */
+            "order_line_item_id"?: ((string) | (null));
+            /**
+             * The product ID. For a bundle key, this identifies the component's product. anyOf[1]
+             * (Value): string. The product ID. For a bundle key, this identifies the component's
+             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
+             */
+            "product_id"?: ((string) | (null));
+            /**
+             * Restrictions currently in force. anyOf[1] (Value): Array of {@link
+             * LicenseKeyRestrictionPreviousAttributes}. Restrictions currently in force.
+             * anyOf[1][] (Value): {@link LicenseKeyRestrictionPreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "restrictions"?: ((Array<LicenseKeyRestrictionPreviousAttributes>) | (null));
+            /**
+             * How the key was supplied. Value enum: "generated", "pool". anyOf[1] (Value): string.
+             * How the key was supplied. Value enum: "generated", "pool". anyOf[2] (Value): null.
+             */
+            "source"?: (("generated" | "pool" | (string & {})) | (null));
+            /**
+             * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+             * "active", "disabled", "expired". anyOf[1] (Value): string. Whether the key is
+             * usable. Expiry takes effect at expires_at. Value enum: "pending", "active",
+             * "disabled", "expired". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "active" | "disabled" | "expired" | (string & {})) | (null));
+            /**
+             * The owning subscription. Null when the key belongs to an order line. anyOf[1]
+             * (Value): string. The owning subscription. Null when the key belongs to an order
+             * line. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+             */
+            "subscription_id"?: ((string) | (null));
+            /**
+             * The owning subscription line. Null when the key belongs to an order line. anyOf[1]
+             * (Value): string. The owning subscription line. Null when the key belongs to an order
+             * line. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA". anyOf[2] (Value): null.
+             */
+            "subscription_line_item_id"?: ((string) | (null));
+            /**
+             * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate".
+             * anyOf[1] (Value): Array of string. Lifecycle actions currently available for this
+             * key. [] enum: "disable", "reinstate". anyOf[1][] (Value): string. Value enum:
+             * "disable", "reinstate". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"disable" | "reinstate" | (string & {})>) | (null));
+            /**
+             * The key's position on the owning line, starting at 1. For a bundle line, keys are
+             * numbered in bundle_components order. Use bundle_component_id to identify the
+             * component. anyOf[1] (Value): integer. The key's position on the owning line,
+             * starting at 1. For a bundle line, keys are numbered in bundle_components order. Use
+             * bundle_component_id to identify the component. Format: int32. anyOf[2] (Value):
+             * null.
+             */
+            "unit_ordinal"?: ((number) | (null));
+            /**
+             * When the license key version last changed. anyOf[1] (Value): string. When the
+             * license key version last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * The product variant ID. For a bundle key, this identifies the component's variant.
+             * anyOf[1] (Value): string. The product variant ID. For a bundle key, this identifies
+             * the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
+             * (Value): null.
+             */
+            "variant_id"?: ((string) | (null));
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. anyOf[1] (Value): integer. Persisted version
+             * of this resource's owned state. Expanded resources and external observations can
+             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "license_key.expired". */
+    "event_type"?: "license_key.expired";
+});
 /**
- * Where a line item ships or is fulfilled from: a fixed location, inventory routing, or the origin
- * of the fulfillment method.
+ * Current stock of imported license keys for a purchase. Generated keys have no pool stock limit.
  */
-export type LineItemFulfillmentOriginRequestModelInput = {
+export type LicenseKeyInventoryAvailability = {
     /**
-     * ID of the location the item ships from. Required for `fixed_location`; not accepted for
-     * other policies. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     * The number of purchase units available, including keys held for the order, capped at 9,999.
+     * The count uses whole units because fractional quantities are not supported. Format: int64.
+     * minimum: 0. maximum: 9999.
      */
-    "location_id"?: string;
+    "available_quantity": number;
     /**
-     * How Flint picks the location the item ships from. Value enum: "fixed_location",
-     * "inventory_routing", "method_origin".
+     * Null when stock comes from a license key pool, the only stock source this object describes.
+     * anyOf[1] (Value): {@link InventoryRoutingSource}. Where an order, payment link, or
+     * reservation routes inventory from: a fixed Location, an inventory allocation policy, or one
+     * policy revision. anyOf[2] (Value): null.
      */
-    "origin_policy_type": "fixed_location" | "inventory_routing" | "method_origin";
-};
-/**
- * Fulfillment requirements you supply for an order line item, such as allowed fulfillment types,
- * package size and weight, and origin.
- */
-export type LineItemFulfillmentRequest = {
+    "inventory_routing_source": ((InventoryRoutingSource) | (null));
     /**
-     * Fulfillment types allowed for this item. Send a non-empty unique list when `requirement` is
-     * `required`. `quote` accepts shipment, pickup, and local_delivery. `manual` accepts digital
-     * and service. [] (Value): string. minLength: 1.
+     * Whether the pool can supply the quantity being checked. Value enum: "in_stock", "low_stock",
+     * "out_of_stock".
      */
-    "allowed_types"?: Array<string>;
-    /**
-     * Controls which delivery obligations can share a choice group. Required for `quote`
-     * resolution; not accepted when `requirement` is `none` or `resolution_mode` is `manual`.
-     * Value enum: "combine_when_compatible", "separate_profile", "separate_line_item",
-     * "fulfill_alone".
-     */
-    "combination_policy"?: "combine_when_compatible"
-        | "separate_profile"
-        | "separate_line_item"
-        | "fulfill_alone"
-        | (string & {});
-    /**
-     * Where the item ships from. Required for `quote` resolution; not accepted for `none` or
-     * `manual` resolution. Where a line item ships or is fulfilled from: a fixed location,
-     * inventory routing, or the origin of the fulfillment method.
-     */
-    "origin_policy"?: LineItemFulfillmentOriginRequest;
-    /**
-     * Whether this item needs fulfillment. `none` forbids every other fulfillment field. Value
-     * enum: "none", "required".
-     */
-    "requirement": "none" | "required" | (string & {});
-    /**
-     * How Flint resolves fulfillment. Required when `requirement` is `required`. Value enum:
-     * "quote", "manual".
-     */
-    "resolution_mode"?: "quote" | "manual" | (string & {});
-    /**
-     * Controls whether a line item's quantity can be split across delivery assignments. Required
-     * for `quote` resolution; not accepted when `requirement` is `none` or `resolution_mode` is
-     * `manual`. Value enum: "whole_line_item", "quantity_split_allowed".
-     */
-    "splitting_policy"?: "whole_line_item" | "quantity_split_allowed" | (string & {});
-};
-/**
- * Fulfillment requirements you supply for an order line item, such as allowed fulfillment types,
- * package size and weight, and origin.
- */
-export type LineItemFulfillmentRequestModelInput = {
-    /**
-     * Fulfillment types allowed for this item. Send a non-empty unique list when `requirement` is
-     * `required`. `quote` accepts shipment, pickup, and local_delivery. `manual` accepts digital
-     * and service. [] (Value): string. minLength: 1.
-     */
-    "allowed_types"?: Array<string>;
-    /**
-     * Controls which delivery obligations can share a choice group. Required for `quote`
-     * resolution; not accepted when `requirement` is `none` or `resolution_mode` is `manual`.
-     * Value enum: "combine_when_compatible", "separate_profile", "separate_line_item",
-     * "fulfill_alone".
-     */
-    "combination_policy"?: "combine_when_compatible" | "separate_profile" | "separate_line_item" | "fulfill_alone";
-    /**
-     * Where the item ships from. Required for `quote` resolution; not accepted for `none` or
-     * `manual` resolution. Where a line item ships or is fulfilled from: a fixed location,
-     * inventory routing, or the origin of the fulfillment method.
-     */
-    "origin_policy"?: LineItemFulfillmentOriginRequestModelInput;
-    /**
-     * Whether this item needs fulfillment. `none` forbids every other fulfillment field. Value
-     * enum: "none", "required".
-     */
-    "requirement": "none" | "required";
-    /**
-     * How Flint resolves fulfillment. Required when `requirement` is `required`. Value enum:
-     * "quote", "manual".
-     */
-    "resolution_mode"?: "quote" | "manual";
-    /**
-     * Controls whether a line item's quantity can be split across delivery assignments. Required
-     * for `quote` resolution; not accepted when `requirement` is `none` or `resolution_mode` is
-     * `manual`. Value enum: "whole_line_item", "quantity_split_allowed".
-     */
-    "splitting_policy"?: "whole_line_item" | "quantity_split_allowed";
-};
-/** The quantity of one inventory item that each unit of an order line item uses. */
-export type LineItemInventoryDemand = {
-    /**
-     * ID of the bundle component this demand comes from. Present only on a line item that sells a
-     * bundle. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id"?: string;
-    /**
-     * Identifier of the bundle component as it was frozen on the line item. Present only when the
-     * bundle component has one. Inventory reservations for the demand use it in place of
-     * `bundle_component_id`. Example: "component-1842".
-     */
-    "component_snapshot_id"?: string;
-    /**
-     * ID of the inventory item each unit of the line item uses. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity_per_line_item_unit": number;
-};
-export type LineItemInventoryDemandPreviousAttributes = {
-    /**
-     * ID of the bundle component this demand comes from. Present only on a line item that sells a
-     * bundle. anyOf[1] (Value): string. ID of the bundle component this demand comes from. Present
-     * only on a line item that sells a bundle. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     * anyOf[2] (Value): null.
-     */
-    "bundle_component_id"?: ((string) | (null));
-    /**
-     * Identifier of the bundle component as it was frozen on the line item. Present only when the
-     * bundle component has one. Inventory reservations for the demand use it in place of
-     * `bundle_component_id`. anyOf[1] (Value): string. Identifier of the bundle component as it
-     * was frozen on the line item. Present only when the bundle component has one. Inventory
-     * reservations for the demand use it in place of `bundle_component_id`. Example:
-     * "component-1842". anyOf[2] (Value): null.
-     */
-    "component_snapshot_id"?: ((string) | (null));
-    /**
-     * ID of the inventory item each unit of the line item uses. anyOf[1] (Value): string. ID of
-     * the inventory item each unit of the line item uses. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
-     */
-    "inventory_item_id"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "quantity_per_line_item_unit"?: ((number) | (null));
-};
-/**
- * Whether an order line item tracks inventory, and the inventory item quantities each unit
- * demands.
- */
-export type LineItemInventorySnapshot = {
-    /**
-     * The inventory items and quantities each unit of the line item uses. [] (Value): {@link
-     * LineItemInventoryDemand}. The quantity of one inventory item that each unit of an order line
-     * item uses.
-     */
-    "demands": Array<LineItemInventoryDemand>;
-    /** Whether the line item draws on tracked stock. Value enum: "not_tracked", "tracked". */
-    "inventory_tracking": "not_tracked" | "tracked" | (string & {});
-};
-export type LineItemInventorySnapshotPreviousAttributes = {
-    /**
-     * The inventory items and quantities each unit of the line item uses. anyOf[1] (Value): Array
-     * of {@link LineItemInventoryDemandPreviousAttributes}. The inventory items and quantities
-     * each unit of the line item uses. anyOf[1][] (Value): {@link
-     * LineItemInventoryDemandPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "demands"?: ((Array<LineItemInventoryDemandPreviousAttributes>) | (null));
-    /**
-     * Whether the line item draws on tracked stock. Value enum: "not_tracked", "tracked". anyOf[1]
-     * (Value): string. Whether the line item draws on tracked stock. Value enum: "not_tracked",
-     * "tracked". anyOf[2] (Value): null.
-     */
-    "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-};
-/** The request body for: Link guest purchases to a customer. */
-export type LinkCustomerGuestPurchasesRequest = {
-    /**
-     * ID of a confirmed customer verification with purpose `link_guest_purchases`. Linking uses it
-     * up. minLength: 1. Example: "cver_01KEZF7C00E7S01991S7457CVK".
-     */
-    "customer_verification_id": string;
-};
-/** The request body for: Link guest purchases to a customer. */
-export type LinkCustomerGuestPurchasesRequestInput = LinkCustomerGuestPurchasesRequest;
-/** A page of `ReturnActivity` objects. */
-export type ListReturnActivitiesResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnActivity}. One entry in a return's activity history.
-     */
-    "data": Array<ReturnActivity>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnDisposition` objects. */
-export type ListReturnDispositionsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnDisposition}. A decision about how returned merchandise will be handled.
-     */
-    "data": Array<ReturnDisposition>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnInspection` objects. */
-export type ListReturnInspectionsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnInspection}. An assessment of the condition of returned items.
-     */
-    "data": Array<ReturnInspection>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnLineItem` objects. */
-export type ListReturnLineItemsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnLineItem}. An item included in a return request.
-     */
-    "data": Array<ReturnLineItem>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnPolicy` objects. */
-export type ListReturnPoliciesResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnPolicy}. Rules governing whether and how purchased items can be returned.
-     */
-    "data": Array<ReturnPolicy>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnPolicyRevision` objects. */
-export type ListReturnPolicyRevisionsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnPolicyRevision}. A saved revision of a return policy.
-     */
-    "data": Array<ReturnPolicyRevision>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnReason` objects. */
-export type ListReturnReasonsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnReason}. A reason customers can select when requesting a return.
-     */
-    "data": Array<ReturnReason>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnReceipt` objects. */
-export type ListReturnReceiptsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnReceipt}. A record of returned items arriving at a location.
-     */
-    "data": Array<ReturnReceipt>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `ReturnResolution` objects. */
-export type ListReturnResolutionsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnResolution}. The refund, exchange, or other outcome of a return.
-     */
-    "data": Array<ReturnResolution>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `Return` objects. */
-export type ListReturnsResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ReturnResource}. A request to send purchased items back.
-     */
-    "data": Array<ReturnResource>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * A physical or logical place a merchant operates from. Every Location can hold stock.
- * inventory_allocation_enabled controls whether it accepts inventory allocation.
- */
-export type Location = {
-    /**
-     * Published postal address. `null` when the Location has no address on record. anyOf[1]
-     * (Value): {@link Address}. A postal address. Every address has country. Addresses Flint
-     * checked as complete (customer and saved addresses, merchant, location, invoice, order
-     * delivery destination, tax identity, fulfillment recipient and pickup addresses) always have
-     * line1 and city, and US ones always have state and postal_code. Delivery quote destinations,
-     * buyer locations and postal-code tax locations hold only what was provided, such as
-     * postal_code and country. anyOf[2] (Value): null.
-     */
-    "address": ((Address) | (null));
-    /**
-     * Latitude and longitude of the Location. Omitted when none was sent. A latitude and longitude
-     * for a merchant location.
-     */
-    "coordinate"?: LocationCoordinate;
-    /**
-     * Where `coordinate` came from. Omitted when the Location has no coordinate. Value enum:
-     * "merchant_supplied", "geocoded".
-     */
-    "coordinate_source"?: "merchant_supplied" | "geocoded" | (string & {});
-    /** Time the Location was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Read-only version that advances only on geography changes and is pinned by tax and delivery
-     * dependencies. It is not a request fence. Format: uint64. minimum: 0.
-     */
-    "geography_version": number;
-    /**
-     * Whether this Location accepts inventory allocation. Always present, including false when
-     * allocation is not configured.
-     */
-    "inventory_allocation_enabled": boolean;
-    /** Stable Location ID. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id": string;
-    /**
-     * Caller-owned metadata. Caller-owned key-value data stored on a resource. Keys starting with
-     * flint_ are reserved for Flint and are not returned. Writes follow the limits on
-     * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them.
-     */
-    "metadata": MetadataMap;
-    /** Merchant-facing Location name. minLength: 1. maxLength: 255. */
-    "name": string;
-    /** Current Location lifecycle status. Value enum: "active", "inactive", "archived". */
-    "status": "active" | "inactive" | "archived" | (string & {});
-    /** IANA timezone for local schedules. */
-    "timezone": string;
-    /** Time the Location last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Optimistic-concurrency version that advances on every Location change. Format: uint64.
-     * minimum: 1.
-     */
-    "version": number;
-};
-/** A latitude and longitude for a merchant location. */
-export type LocationCoordinate = {
-    /** Latitude between -90 and 90. Responses always include this field, including 0. */
-    "latitude": number;
-    /** Longitude between -180 and 180. Responses always include this field, including 0. */
-    "longitude": number;
-};
-/** A latitude and longitude for a merchant location. */
-export type LocationCoordinateRequestInput = LocationCoordinate;
-/** A page of `Location` objects. */
-export type LocationListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * Location}. A physical or logical place a merchant operates from. Every Location can hold
-     * stock. inventory_allocation_enabled controls whether it accepts inventory allocation.
-     */
-    "data": Array<Location>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A response containing `Location` data. */
-export type LocationResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A physical or logical
-     * place a merchant operates from. Every Location can hold stock. inventory_allocation_enabled
-     * controls whether it accepts inventory allocation.
-     */
-    "data": Location;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type LocationsCreateParams = (InputValue<CreateLocationRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type LocationsDeleteParams = InventoryAllocationPoliciesDeleteParams;
-export type LocationsGetParams = DisputesAcceptParams;
-export type LocationsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /**
-     * Filter by whether the Location accepts inventory allocation. false includes Locations
-     * without an inventory allocation configuration.
-     */
-    "inventory_allocation_enabled"?: InputValue<boolean>;
-    /**
-     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /** Search Location ID, external reference ID, or name. maxLength: 255. */
-    "query"?: InputValue<string>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type LocationsUpdateParams = (InputValue<UpdateLocationRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** The request body for: Look up email preferences. */
-export type LookupEmailPreferencesRequest = {
-    /**
-     * Email address to look up. Matched after trimming surrounding whitespace and ignoring case,
-     * the way Flint matches unsubscribes. minLength: 1. maxLength: 320.
-     */
-    "email": string;
-};
-/** The request body for: Look up email preferences. */
-export type LookupEmailPreferencesRequestInput = LookupEmailPreferencesRequest;
-/** The request body for: Look up a gift card code. */
-export type LookupGiftCardRequest = {
-    /** The gift card's code. Spaces and hyphens are ignored. minLength: 1. */
-    "code": string;
-};
-/** The request body for: Look up a gift card code. */
-export type LookupGiftCardRequestInput = LookupGiftCardRequest;
-/** The full key to look up. */
-export type LookupLicenseKeyRequest = {
-    /**
-     * The full bearer key. Generated keys ignore case, spaces and hyphens and use the last 25
-     * characters after normalization. Pool keys match exactly after surrounding whitespace is
-     * trimmed. minLength: 1.
-     */
-    "key": string;
-};
-/** The full key to look up. */
-export type LookupLicenseKeyRequestInput = LookupLicenseKeyRequest;
-/** Look up a ticket using its bearer admission credential. */
-export type LookupTicketRequest = {
-    /**
-     * The 16-character Crockford base32 admission code. Spaces, hyphens and ASCII lowercase are
-     * normalized. minLength: 16.
-     */
-    "admission_code": string;
-};
-/** Look up a ticket using its bearer admission credential. */
-export type LookupTicketRequestInput = LookupTicketRequest;
-/**
- * A discount you apply by hand to an order, with a name, an amount, and the order, line items, or
- * charges it applies to.
- */
-export type ManualDiscountRequest = {
-    /**
-     * Fixed discount to apply to the order. The amount and every computed order amount must not
-     * exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above
-     * this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field.
-     * Lower payment option limits can apply. Monetary amount represented as integer minor units
-     * plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Which part of the order the discount reduces. Value enum: "order", "line_item",
-     * "service_charge".
-     */
-    "discount_class"?: "order" | "line_item" | "service_charge" | (string & {});
-    /**
-     * Name of the discount. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * IDs of the charges this discount reduces. [] (Value): string. minLength: 1. Example:
-     * "och_01KEZF7C00XX8AKACP0GHKFWWT".
-     */
-    "order_charge_ids"?: Array<string>;
-    /**
-     * IDs of the order line items this discount applies to. [] (Value): string. minLength: 1.
-     * Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_ids"?: Array<string>;
-    /**
-     * Whether the discount applies to the whole order or to specific line items. Send
-     * `discount_class` instead of `scope`; a conflicting pair is refused. Value enum: "order",
-     * "line_item".
-     */
-    "scope"?: "order" | "line_item" | (string & {});
+    "status": "in_stock" | "low_stock" | "out_of_stock" | (string & {});
 };

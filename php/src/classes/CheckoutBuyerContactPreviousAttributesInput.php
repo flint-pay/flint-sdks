@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read bool|null $accepts_marketing
+ * @property-read string|null $company_name
  * @property-read string|null $email
  * @property-read bool|null $is_email_cleared
  * @property-read bool|null $is_phone_cleared
@@ -9,8 +11,20 @@ namespace Flint;
  * @property-read string|\DateTimeInterface|null $updated_at
  * Presence-aware input; omitted fields throw when accessed. */
 final class CheckoutBuyerContactPreviousAttributesInput extends Model {
-    /** @param array{'email'?: string|null, 'is_email_cleared'?: bool|null, 'is_phone_cleared'?: bool|null, 'phone'?: string|null, 'updated_at'?: string|\DateTimeInterface|null, ...}|object $values */
+    /** @param array{'accepts_marketing'?: bool|null, 'company_name'?: string|null, 'email'?: string|null, 'is_email_cleared'?: bool|null, 'is_phone_cleared'?: bool|null, 'phone'?: string|null, 'updated_at'?: string|\DateTimeInterface|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutBuyerContactPreviousAttributesInput')); }
+    /** Whether the buyer opted into marketing during checkout. On an order, this is the choice recorded when payment started. An omitted value in an older response means false. anyOf[1] (Value): boolean. Whether the buyer opted into marketing during checkout. On an order, this is the choice recorded when payment started. An omitted value in an older response means false. anyOf[2] (Value): null.
+     * @return bool|null
+     * @throws SdkError When accepts_marketing is omitted; use hasAcceptsMarketing() or valueOrDefault().
+     */
+    public function getAcceptsMarketing(): mixed { return $this->get('accepts_marketing'); }
+    public function hasAcceptsMarketing(): bool { return $this->has('accepts_marketing'); }
+    /** Company name saved in checkout or recorded when payment started. Null when no company name was saved. Older stored responses may omit it. anyOf[1] (Value): string. Company name saved in checkout or recorded when payment started. Null when no company name was saved. Older stored responses may omit it. maxLength: 255. anyOf[2] (Value): null.
+     * @return string|null
+     * @throws SdkError When company_name is omitted; use hasCompanyName() or valueOrDefault().
+     */
+    public function getCompanyName(): mixed { return $this->get('company_name'); }
+    public function hasCompanyName(): bool { return $this->has('company_name'); }
     /** Email supplied for the buyer, exactly as sent. Null when no email is saved; is_email_cleared distinguishes an explicit clear. anyOf[1] (Value): string. Email supplied for the buyer, exactly as sent. Null when no email is saved; is_email_cleared distinguishes an explicit clear. Format: email. maxLength: 255. Example: "buyer@example.com". anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When email is omitted; use hasEmail() or valueOrDefault().

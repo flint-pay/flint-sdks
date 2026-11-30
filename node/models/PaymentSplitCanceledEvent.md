@@ -268,7 +268,7 @@ anyOf variant 2.
 
 ### PaymentSplitCanceledEvent.data.previous_attributes.reversed_money
 
-Reversals' total amount minus their reinstated amounts.
+Reversals' total amount minus their reinstated amounts, capped at the split amount.
 
 Field definitions: [shared fields](PromotionRuleValuePreviousAttributes.md#promotionrulevaluepreviousattributes).
 
@@ -283,7 +283,7 @@ anyOf MoneyValuePreviousAttributes.
 anyOf variant 2.
 
 - Undeclared: `amount`, `currency`.
-- Value shape: null. Reversals' total amount minus their reinstated amounts. 
+- Value shape: null. Reversals' total amount minus their reinstated amounts, capped at the split amount. 
 
 ### PaymentSplitCanceledEvent.data.previous_attributes.reversed_money variant 1.amount
 

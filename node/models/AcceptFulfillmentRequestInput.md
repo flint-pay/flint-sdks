@@ -10,5 +10,5 @@ Accepts pending fulfillment work so preparation can begin.
 
 
 
-Fields, types, descriptions and enum values: [DispatchFulfillmentRequestInput](../models/DispatchFulfillmentRequestInput.md#dispatchfulfillmentrequestinput).
+Fields, types, descriptions and enum values: [MarkFulfillmentReadyRequestInput](../models/MarkFulfillmentReadyRequestInput.md#markfulfillmentreadyrequestinput).
 

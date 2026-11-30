@@ -4,6 +4,7 @@ namespace Flint;
 /**
  * @property-read MoneyValue $amount_money
  * @property-read ?list<RefundChargeAllocation> $charge_allocations
+ * @property-read ?list<string> $claimed_credit_note_ids
  * @property-read string $created_at
  * @property-read MoneyValue $credit_adjustment_money
  * @property-read ?string $credit_note_id
@@ -20,6 +21,7 @@ namespace Flint;
  * @property-read ExpandedOrderSummary|null $order
  * @property-read ?string $order_edit_id
  * @property-read ?string $order_id
+ * @property-read ?string $origin
  * @property-read ExpandedPaymentIntentSummary|null $payment_intent
  * @property-read ?string $payment_intent_id
  * @property-read ?list<PaymentRefund> $payment_refunds
@@ -44,7 +46,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class RefundFailedInstalledMerchantsEventDataObject extends Model {
-    /** @param array{'amount_money': mixed, 'charge_allocations'?: list<mixed>, 'created_at': string, 'credit_adjustment_money': mixed, 'credit_note_id'?: string, 'customer'?: mixed, 'customer_id'?: string, 'external_reference_id'?: string, 'failure_reason'?: string, 'idempotency_key'?: string|null, 'initiated_by': string, 'invoice_id'?: string, 'line_item_allocations'?: list<mixed>, 'merchant_id': string, 'metadata'?: mixed, 'order'?: mixed, 'order_edit_id'?: string, 'order_id'?: string, 'payment_intent'?: mixed, 'payment_intent_id'?: string, 'payment_refunds'?: list<mixed>, 'payment_review_id'?: string, 'pending_reason': string|null, 'processed_by': string, 'reason': string|null, 'reason_message'?: string, 'refund_id': string, 'refund_platform_fee': bool, 'refund_reference'?: string, 'refunded_at'?: string, 'refunded_tip_money': mixed, 'return_id'?: string, 'return_resolution_id'?: string, 'status': string, 'succeeded_at'?: string, 'tax_breakdown_refunds'?: list<mixed>, 'tender_allocations'?: list<mixed>, 'unissued_gift_card_recoveries'?: list<mixed>, 'updated_at': string, 'version': int, ...}|object $values */
+    /** @param array{'amount_money': mixed, 'charge_allocations'?: list<mixed>, 'claimed_credit_note_ids'?: list<string>, 'created_at': string, 'credit_adjustment_money': mixed, 'credit_note_id'?: string, 'customer'?: mixed, 'customer_id'?: string, 'external_reference_id'?: string, 'failure_reason'?: string, 'idempotency_key'?: string|null, 'initiated_by': string, 'invoice_id'?: string, 'line_item_allocations'?: list<mixed>, 'merchant_id': string, 'metadata'?: mixed, 'order'?: mixed, 'order_edit_id'?: string, 'order_id'?: string, 'origin'?: string, 'payment_intent'?: mixed, 'payment_intent_id'?: string, 'payment_refunds'?: list<mixed>, 'payment_review_id'?: string, 'pending_reason': string|null, 'processed_by': string, 'reason': string|null, 'reason_message'?: string, 'refund_id': string, 'refund_platform_fee': bool, 'refund_reference'?: string, 'refunded_at'?: string, 'refunded_tip_money': mixed, 'return_id'?: string, 'return_resolution_id'?: string, 'status': string, 'succeeded_at'?: string, 'tax_breakdown_refunds'?: list<mixed>, 'tender_allocations'?: list<mixed>, 'unissued_gift_card_recoveries'?: list<mixed>, 'updated_at': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('RefundFailedInstalledMerchantsEventDataObject')); }
     /** Total refunded across all tenders, including `refunded_tip_money`. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
@@ -56,6 +58,11 @@ final class RefundFailedInstalledMerchantsEventDataObject extends Model {
      */
     public function getChargeAllocations(): ?array { return $this->get('charge_allocations'); }
     public function hasChargeAllocations(): bool { return $this->has('charge_allocations'); }
+    /** Credit notes whose balances the direct refund claimed. Omitted when the refund was issued through a credit note. [] (Value): string.
+     * @return ?list<string>
+     */
+    public function getClaimedCreditNoteIds(): ?array { return $this->get('claimed_credit_note_ids'); }
+    public function hasClaimedCreditNoteIds(): bool { return $this->has('claimed_credit_note_ids'); }
     /** RFC3339 timestamp. Format: date-time.
      * @return string
      */
@@ -66,7 +73,7 @@ final class RefundFailedInstalledMerchantsEventDataObject extends Model {
      */
     public function getCreditAdjustmentMoney(): MoneyValue { return $this->get('credit_adjustment_money'); }
     public function hasCreditAdjustmentMoney(): bool { return $this->has('credit_adjustment_money'); }
-    /** ID of the credit note this refund paid out. Present only on refunds issued through a credit note.
+    /** The credit note that requested the refund or whose balance the direct refund claimed. Omitted if a direct refund claimed more than one note.
      * @return ?string
      */
     public function getCreditNoteId(): ?string { return $this->get('credit_note_id'); }
@@ -101,7 +108,7 @@ final class RefundFailedInstalledMerchantsEventDataObject extends Model {
      */
     public function getInitiatedBy(): string { return $this->get('initiated_by'); }
     public function hasInitiatedBy(): bool { return $this->has('initiated_by'); }
-    /** ID of the invoice whose credit note this refund paid out. Present only on refunds issued through a credit note.
+    /** The invoice for a refund issued through a credit note or a direct refund that claimed credit from a note.
      * @return ?string
      */
     public function getInvoiceId(): ?string { return $this->get('invoice_id'); }
@@ -136,6 +143,11 @@ final class RefundFailedInstalledMerchantsEventDataObject extends Model {
      */
     public function getOrderId(): ?string { return $this->get('order_id'); }
     public function hasOrderId(): bool { return $this->has('order_id'); }
+    /** `flint` for a refund created in Flint, or `provider_dashboard` for a refund made outside Flint on a payment Flint created. Value enum: "flint", "provider_dashboard", "imported".
+     * @return ?string
+     */
+    public function getOrigin(): ?string { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Present only when `expand` includes `payment_intent`; `null` when expanded and there is no related payment intent. anyOf[1] (Value): {@see ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount, status, and capture method, returned when the payment intent is expanded. anyOf[2] (Value): null.
      * @return ExpandedPaymentIntentSummary|null
      */
@@ -156,7 +168,7 @@ final class RefundFailedInstalledMerchantsEventDataObject extends Model {
      */
     public function getPaymentReviewId(): ?string { return $this->get('payment_review_id'); }
     public function hasPaymentReviewId(): bool { return $this->has('payment_review_id'); }
-    /** Why a pending refund is waiting. `null` when `status` isn't `pending`, or when the refund is on its way without review. Value enum: "manual_review", null.
+    /** Why a pending refund is waiting. `null` when the refund has no reported hold or its status is no longer `pending`. Value enum: "manual_review", "awaiting_split_recovery", null.
      * @return string|null
      */
     public function getPendingReason(): string|null { return $this->get('pending_reason'); }

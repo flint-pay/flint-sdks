@@ -1,1 +1,1 @@
-{"shared":"UpdateMeRequest","dependencies":["UpdateMeRequest"]}
+{"shared":"UpdateMeRequest","dependencies":["MarketingConsentWithdrawalRequest","UpdateMeRequest"]}

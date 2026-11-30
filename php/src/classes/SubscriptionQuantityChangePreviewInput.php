@@ -24,7 +24,7 @@ final class SubscriptionQuantityChangePreviewInput extends Model {
      */
     public function getBillingStarts(): string { return $this->get('billing_starts'); }
     public function hasBillingStarts(): bool { return $this->has('billing_starts'); }
-    /** Credit for unused paid subscription time. Null when there is no paid period to credit. anyOf[1] (Value): {@see MoneyValueInput}. Monetary amount represented as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+    /** Credit for unused paid subscription time applied to this estimate. Null when there is no paid period to credit. anyOf[1] (Value): {@see MoneyValueInput}. Monetary amount represented as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
      * @return array{'amount': string, 'currency': string}|object|null
      * @throws SdkError When credit_adjustment_money is omitted; use hasCreditAdjustmentMoney() or valueOrDefault().
      */

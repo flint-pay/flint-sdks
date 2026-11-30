@@ -1,68 +1,974 @@
-import type { MoneyValueInput, MoneyValue } from './types-44.js';
 import type {
-    InvoiceLateFeePolicy,
-    InvoiceLateFeePolicyRequestInput,
-    InvoiceCollectionRequest,
-    InvoiceCollectionRequestInput
+    InventoryAdjustmentConditionChangeLineRequest,
+    InventoryAdjustmentConditionChangeLineRequestInput
+} from './types-32.js';
+import type {
+    InventorySourceSystemRequest,
+    InventorySourceSystemRequestInput,
+    InventoryRoutingDemand,
+    InventoryRoutingSourceRequest,
+    InventoryReservationOwnerRequestInput,
+    InventoryRoutingDemandInput,
+    InventoryRoutingSourceRequestInput,
+    InventoryTransferLineRequest,
+    InventoryTransferLineRequestInput
 } from './types-35.js';
-import type { InvoicePaymentTermCalculation, InvoicePaymentTermCalculationRequestInput } from './types-37.js';
 import type {
+    InventoryAdjustmentSetLineRequest,
+    InventoryAdjustmentSetLineRequestInput,
+    InventoryAdjustmentQuantityLineRequest,
+    InventoryAdjustmentQuantityLineRequestInput,
+    InventoryAllocationConfigurationValue,
+    InventoryAllocationPolicyConfigurationRequestInput,
+    InventoryBackorderPolicyRequest
+} from './types-33.js';
+import type { MetadataMap, MetadataRequestInput } from './types-45.js';
+import type { InventoryReceiptLineRequest, InventoryReceiptLineRequestInput } from './types-34.js';
+import type { LookupLicenseKeyRequest, LocationCoordinate, LocationCoordinateRequestInput } from './types-42.js';
+import type { MoneyValue, MoneyValueInput } from './types-46.js';
+import type { InvoiceLateFeePolicy, InvoiceLateFeePolicyRequestInput } from './types-37.js';
+import type {
+    InvoicePaymentTermCalculation,
+    InvoicePaymentTermCalculationRequestInput,
+    InvoicePaymentDueRequest,
+    InvoicePaymentDueRequestInput
+} from './types-38.js';
+import type {
+    CreateOrderDiscount,
     CreateOrderLineItemRequest,
     CreateOrderTip,
+    CreateOrderDiscountInput,
     CreateOrderLineItemRequestInput,
-    CreateOrderTipInput,
-    CreateOrderLineItemVariant
+    CreateOrderTipInput
 } from './types-12.js';
-import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-34.js';
-import type {
-    OrderDeliveryDestinationRequest,
-    OrderDeliveryDestinationRequestInput,
-    Order,
-    OrderCalculatedLineItemTax,
-    OrderDraftLineItemInventoryDemandRequest
-} from './types-45.js';
-import type { OrderTaxRequest, OrderTaxRequestInput } from './types-48.js';
+import type { OrderDeliveryDestinationRequest, OrderDeliveryDestinationRequestInput } from './types-47.js';
+import type { OrderTaxRequest, OrderTaxRequestInput } from './types-50.js';
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
-import type { CreateInvoiceIssueRequest, CreateInvoiceIssueRequestInput, CreateInlineModifierGroupRequestInput } from './types-10.js';
-import type { InvoicePaymentDueRequest, InvoicePaymentDueRequestInput } from './types-36.js';
-import type { InvoiceScheduleEntryWrite, InvoiceScheduleEntryWriteInput } from './types-38.js';
+import type { InvoiceCollectionRequest, InvoiceCollectionRequestInput } from './types-36.js';
+import type { InvoiceScheduleEntryWrite, InvoiceScheduleEntryWriteInput } from './types-39.js';
 import type {
-    MetadataMap,
-    MetadataRequestInput,
-    MerchantSignupOwner,
-    MerchantSignupOwnerRequestInput,
-    ModifierOverride,
-    ModifierOverrideRequestInput
-} from './types-43.js';
-import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-56.js';
-import type {
-    LocationCoordinate,
-    LocationCoordinateRequestInput,
-    ManualDiscountRequest,
-    LineItemFulfillmentRequest
-} from './types-40.js';
+    PlatformFeeRuleRequest,
+    PlatformFeeRuleRequestInput,
+    PricePreviewLineRequest,
+    PricePreviewLineRequestInput
+} from './types-58.js';
 import type { CheckoutRedirects, CheckoutRedirectsRequestInput } from './types-6.js';
-import type { CreateSubscriptionPreviewRequestQuantityChange } from './types-14.js';
+import type { CreateSubscriptionPreviewRequestQuantityChange } from './types-15.js';
 import type {
     SubscriptionServiceLocationRequest,
     SubscriptionQuantityChangeLineItemRequest,
     SubscriptionSwapPreviewRequest,
     SubscriptionQuantityChangeLineItemRequestInput,
     SubscriptionSwapPreviewRequestInput
-} from './types-73.js';
-import type { SubscriptionDeliveryDestinationRequestInput, SubscribedLineRequest } from './types-70.js';
-import type { SubscriptionDeliveryRequest, SubscriptionDeliveryRequestInput } from './types-71.js';
-import type { TextModifierConfigRequest } from './types-75.js';
-import type { PromotionRefRequest, PromotionRefRequestInput } from './types-59.js';
-import type { ManualDiscountRequestInput } from './types-41.js';
-import type { OrderEditRemovalRequest, OrderEditRemovalRequestInput, OrderEdit } from './types-46.js';
-import type { RefundCharge, RefundDestinations, RefundChargeInput, RefundDestinationsInput, Refund } from './types-60.js';
-import type { ResponseMeta } from './types-63.js';
-import type { Dimensions } from './types-25.js';
-import type { GiftCardPurchaseRequest } from './types-30.js';
-import type { ImageReferenceRequest } from './types-31.js';
-import type { OrderLineItemModifierRequest } from './types-47.js';
-import type { Weight } from './types-81.js';
+} from './types-75.js';
+import type { SubscriptionDeliveryDestinationRequestInput } from './types-72.js';
+import type { SubscriptionDeliveryRequest, SubscriptionDeliveryRequestInput } from './types-73.js';
+/**
+ * The `balance_transactions_itemized_v1` variant of `CreateReportRequest`. The
+ * `gift_card_liability_v1` variant of `CreateReportRequest`. The `invoices_itemized_v1` variant of
+ * `CreateReportRequest`. The `merchant_billing_itemized_v1` variant of `CreateReportRequest`. The
+ * `orders_itemized_v1` variant of `CreateReportRequest`. The `orders_itemized_v2` variant of
+ * `CreateReportRequest`. The `payments_itemized_v1` variant of `CreateReportRequest`. The
+ * `payouts_itemized_v1` variant of `CreateReportRequest`. The `tax_itemized_v1` variant of
+ * `CreateReportRequest`. The `tax_summarized_v1` variant of `CreateReportRequest`. The
+ * `tax_transactions_itemized_v1` variant of `CreateReportRequest`. The
+ * `tax_transactions_itemized_v2` variant of `CreateReportRequest`. The
+ * `tax_transactions_summarized_v2` variant of `CreateReportRequest`.
+ */
+export type CreateIntervalReportRequest = ({
+    /**
+     * Required only for receivables_aging_v1. Calendar date in timezone, YYYY-MM-DD, no later than
+     * today. Balances are measured at the earlier of the end of that day and report creation.
+     * Format: date. minLength: 1. Example: "2026-08-02".
+     */
+    "as_of_date"?: string;
+    /**
+     * The currency to include in the report. Use USD, the supported currency for new reports. Uses
+     * ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency": string;
+    /**
+     * Exclusive report interval end instant. Each report type matches its own occurrence time. At
+     * most the same local time 366 calendar days after interval_start_at in timezone. Must not be
+     * in the future. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "interval_end_at": string;
+    /**
+     * Inclusive report interval start instant. Each report type matches its own occurrence time.
+     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "interval_start_at": string;
+    /**
+     * Which report to generate. The value names the row and the column version, such as
+     * payments_itemized_v1. The Reports guide lists each type's rows, interval matching, and
+     * columns. Value enum: "invoices_itemized_v1", "gift_card_liability_v1", "orders_itemized_v1",
+     * "orders_itemized_v2", "payments_itemized_v1", "balance_transactions_itemized_v1",
+     * "payouts_itemized_v1", "tax_itemized_v1", "tax_summarized_v1",
+     * "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
+     */
+    "report_type": "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2"
+        | (string & {});
+    /**
+     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
+     * arrival_date in this timezone. Defaults to the merchant's timezone, then UTC, and is saved
+     * on the report at creation. minLength: 1.
+     */
+    "timezone"?: string;
+});
+/**
+ * The `balance_transactions_itemized_v1` variant of `CreateReportRequest`. The
+ * `gift_card_liability_v1` variant of `CreateReportRequest`. The `invoices_itemized_v1` variant of
+ * `CreateReportRequest`. The `merchant_billing_itemized_v1` variant of `CreateReportRequest`. The
+ * `orders_itemized_v1` variant of `CreateReportRequest`. The `orders_itemized_v2` variant of
+ * `CreateReportRequest`. The `payments_itemized_v1` variant of `CreateReportRequest`. The
+ * `payouts_itemized_v1` variant of `CreateReportRequest`. The `tax_itemized_v1` variant of
+ * `CreateReportRequest`. The `tax_summarized_v1` variant of `CreateReportRequest`. The
+ * `tax_transactions_itemized_v1` variant of `CreateReportRequest`. The
+ * `tax_transactions_itemized_v2` variant of `CreateReportRequest`. The
+ * `tax_transactions_summarized_v2` variant of `CreateReportRequest`.
+ */
+export type CreateIntervalReportRequestInput = ({
+    /**
+     * Required only for receivables_aging_v1. Calendar date in timezone, YYYY-MM-DD, no later than
+     * today. Balances are measured at the earlier of the end of that day and report creation.
+     * Format: date. minLength: 1. Example: "2026-08-02".
+     */
+    "as_of_date"?: string;
+    /**
+     * The currency to include in the report. Use USD, the supported currency for new reports. Uses
+     * ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency": string;
+    /**
+     * Exclusive report interval end instant. Each report type matches its own occurrence time. At
+     * most the same local time 366 calendar days after interval_start_at in timezone. Must not be
+     * in the future. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "interval_end_at": string | globalThis.Date;
+    /**
+     * Inclusive report interval start instant. Each report type matches its own occurrence time.
+     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "interval_start_at": string | globalThis.Date;
+    /**
+     * Which report to generate. The value names the row and the column version, such as
+     * payments_itemized_v1. The Reports guide lists each type's rows, interval matching, and
+     * columns. Value enum: "invoices_itemized_v1", "gift_card_liability_v1", "orders_itemized_v1",
+     * "orders_itemized_v2", "payments_itemized_v1", "balance_transactions_itemized_v1",
+     * "payouts_itemized_v1", "tax_itemized_v1", "tax_summarized_v1",
+     * "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
+     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
+     */
+    "report_type": "invoices_itemized_v1"
+        | "gift_card_liability_v1"
+        | "orders_itemized_v1"
+        | "orders_itemized_v2"
+        | "payments_itemized_v1"
+        | "balance_transactions_itemized_v1"
+        | "payouts_itemized_v1"
+        | "tax_itemized_v1"
+        | "tax_summarized_v1"
+        | "merchant_billing_itemized_v1"
+        | "tax_transactions_itemized_v1"
+        | "tax_transactions_itemized_v2"
+        | "tax_transactions_summarized_v2";
+    /**
+     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
+     * arrival_date in this timezone. Defaults to the merchant's timezone, then UTC, and is saved
+     * on the report at creation. minLength: 1.
+     */
+    "timezone"?: string;
+})
+    & (({
+    "as_of_date"?: never;
+}));
+/** The `condition_changed` variant of `CreateInventoryAdjustmentRequest`. */
+export type CreateInventoryAdjustmentConditionChangeRequest = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
+     * maxItems: 100. [] (Value): {@link InventoryAdjustmentConditionChangeLineRequest}. One line
+     * of an inventory condition change: moves a `quantity` of an item at a Location from one
+     * condition to another.
+     */
+    "lines": Array<InventoryAdjustmentConditionChangeLineRequest>;
+    /**
+     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
+     */
+    "note"?: string;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string;
+    /**
+     * Why the stock changed. It decides which fields each line takes. Value enum:
+     * "condition_changed".
+     */
+    "reason": "condition_changed" | (string & {});
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequest;
+});
+/** The `condition_changed` variant of `CreateInventoryAdjustmentRequest`. */
+export type CreateInventoryAdjustmentConditionChangeRequestInput = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
+     * maxItems: 100. [] (Value): {@link InventoryAdjustmentConditionChangeLineRequestInput}. One
+     * line of an inventory condition change: moves a `quantity` of an item at a Location from one
+     * condition to another.
+     */
+    "lines": Array<InventoryAdjustmentConditionChangeLineRequestInput>;
+    /**
+     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
+     */
+    "note"?: string;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string | globalThis.Date;
+    /**
+     * Why the stock changed. It decides which fields each line takes. Value enum:
+     * "condition_changed".
+     */
+    "reason": "condition_changed";
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequestInput;
+});
+/** The `correction` variant of `CreateInventoryAdjustmentRequest`. */
+export type CreateInventoryAdjustmentCorrectionRequest = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
+     * maxItems: 100. [] (Value): {@link InventoryAdjustmentSetLineRequest}. One line of an
+     * inventory adjustment that sets absolute quantities for an item at a Location. Omitted
+     * quantities stay unchanged.
+     */
+    "lines": Array<InventoryAdjustmentSetLineRequest>;
+    /**
+     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
+     * pattern: \S.
+     */
+    "note": string;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string;
+    /** Why the stock changed. It decides which fields each line takes. Value enum: "correction". */
+    "reason": "correction" | (string & {});
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequest;
+})
+    & (({
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. type (Required):
+     * string. Value enum: "pos", "wms", "erp", "other".
+     */
+    "source_system": null
+        | boolean
+        | number
+        | string
+        | unknown[]
+        | ({
+        /** Value enum: "pos", "wms", "erp", "other". */
+        "type": "pos" | "wms" | "erp" | "other" | (string & {});
+        "external_source_id": unknown;
+    });
+})
+    | ({
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
+     * any.
+     */
+    "lines"?: unknown;
+})
+    | (Record<string, unknown>));
+/** The `correction` variant of `CreateInventoryAdjustmentRequest`. */
+export type CreateInventoryAdjustmentCorrectionRequestInput = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
+     * maxItems: 100. [] (Value): {@link InventoryAdjustmentSetLineRequestInput}. One line of an
+     * inventory adjustment that sets absolute quantities for an item at a Location. Omitted
+     * quantities stay unchanged.
+     */
+    "lines": Array<InventoryAdjustmentSetLineRequestInput>;
+    /**
+     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
+     * pattern: \S.
+     */
+    "note": string;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string | globalThis.Date;
+    /** Why the stock changed. It decides which fields each line takes. Value enum: "correction". */
+    "reason": "correction";
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequestInput;
+})
+    & (({
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. type (Required):
+     * string. Value enum: "pos", "wms", "erp", "other".
+     */
+    "source_system": null
+        | boolean
+        | number
+        | string
+        | unknown[]
+        | ({
+        /** Value enum: "pos", "wms", "erp", "other". */
+        "type": "pos" | "wms" | "erp" | "other";
+        "external_source_id": unknown;
+    });
+})
+    | ({
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
+     * any.
+     */
+    "lines"?: unknown;
+}));
+/** The `counted` variant of `CreateInventoryAdjustmentRequest`. */
+export type CreateInventoryAdjustmentCountedRequest = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
+     * maxItems: 100. [] (Value): {@link InventoryAdjustmentSetLineRequest}. One line of an
+     * inventory adjustment that sets absolute quantities for an item at a Location. Omitted
+     * quantities stay unchanged.
+     */
+    "lines": Array<InventoryAdjustmentSetLineRequest>;
+    /**
+     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
+     */
+    "note"?: string;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string;
+    /** Why the stock changed. It decides which fields each line takes. Value enum: "counted". */
+    "reason": "counted" | (string & {});
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequest;
+})
+    & (({
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. type (Required):
+     * string. Value enum: "pos", "wms", "erp", "other".
+     */
+    "source_system": null
+        | boolean
+        | number
+        | string
+        | unknown[]
+        | ({
+        /** Value enum: "pos", "wms", "erp", "other". */
+        "type": "pos" | "wms" | "erp" | "other" | (string & {});
+        "external_source_id": unknown;
+    });
+})
+    | ({
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
+     * any.
+     */
+    "lines"?: unknown;
+})
+    | (Record<string, unknown>));
+/** The `counted` variant of `CreateInventoryAdjustmentRequest`. */
+export type CreateInventoryAdjustmentCountedRequestInput = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
+     * maxItems: 100. [] (Value): {@link InventoryAdjustmentSetLineRequestInput}. One line of an
+     * inventory adjustment that sets absolute quantities for an item at a Location. Omitted
+     * quantities stay unchanged.
+     */
+    "lines": Array<InventoryAdjustmentSetLineRequestInput>;
+    /**
+     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
+     */
+    "note"?: string;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string | globalThis.Date;
+    /** Why the stock changed. It decides which fields each line takes. Value enum: "counted". */
+    "reason": "counted";
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequestInput;
+})
+    & (({
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. type (Required):
+     * string. Value enum: "pos", "wms", "erp", "other".
+     */
+    "source_system": null
+        | boolean
+        | number
+        | string
+        | unknown[]
+        | ({
+        /** Value enum: "pos", "wms", "erp", "other". */
+        "type": "pos" | "wms" | "erp" | "other";
+        "external_source_id": unknown;
+    });
+})
+    | ({
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
+     * any.
+     */
+    "lines"?: unknown;
+}));
+/**
+ * The `loss` variant of `CreateInventoryAdjustmentRequest`. The `received` variant of
+ * `CreateInventoryAdjustmentRequest`. The `returned` variant of
+ * `CreateInventoryAdjustmentRequest`. The `sold` variant of `CreateInventoryAdjustmentRequest`.
+ * The `theft` variant of `CreateInventoryAdjustmentRequest`.
+ */
+export type CreateInventoryAdjustmentQuantityRequest = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
+     * maxItems: 100. [] (Value): {@link InventoryAdjustmentQuantityLineRequest}. One line of an
+     * inventory quantity adjustment: a `quantity` of an item at a Location, in the given
+     * `condition`.
+     */
+    "lines": Array<InventoryAdjustmentQuantityLineRequest>;
+    /**
+     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
+     */
+    "note"?: string;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string;
+    /**
+     * Why the stock changed. It decides which fields each line takes. Value enum: "received",
+     * "returned", "sold", "theft", "loss".
+     */
+    "reason": "received" | "returned" | "sold" | "theft" | "loss" | (string & {});
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequest;
+});
+/**
+ * The `loss` variant of `CreateInventoryAdjustmentRequest`. The `received` variant of
+ * `CreateInventoryAdjustmentRequest`. The `returned` variant of
+ * `CreateInventoryAdjustmentRequest`. The `sold` variant of `CreateInventoryAdjustmentRequest`.
+ * The `theft` variant of `CreateInventoryAdjustmentRequest`.
+ */
+export type CreateInventoryAdjustmentQuantityRequestInput = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. minItems: 1.
+     * maxItems: 100. [] (Value): {@link InventoryAdjustmentQuantityLineRequestInput}. One line of
+     * an inventory quantity adjustment: a `quantity` of an item at a Location, in the given
+     * `condition`.
+     */
+    "lines": Array<InventoryAdjustmentQuantityLineRequestInput>;
+    /**
+     * Free-text note explaining the change. Required when `reason` is `correction`. minLength: 1.
+     */
+    "note"?: string;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string | globalThis.Date;
+    /**
+     * Why the stock changed. It decides which fields each line takes. Value enum: "received",
+     * "returned", "sold", "theft", "loss".
+     */
+    "reason": "received" | "returned" | "sold" | "theft" | "loss";
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequestInput;
+});
+/** The request body for: Create inventory adjustment. */
+export type CreateInventoryAdjustmentRequest = ((CreateInventoryAdjustmentQuantityRequest)
+    | (CreateInventoryAdjustmentConditionChangeRequest)
+    | (CreateInventoryAdjustmentCountedRequest)
+    | (CreateInventoryAdjustmentCorrectionRequest)
+    | (Record<string, unknown>));
+/** The request body for: Create inventory adjustment. */
+export type CreateInventoryAdjustmentRequestInput = ((CreateInventoryAdjustmentQuantityRequestInput)
+    | (CreateInventoryAdjustmentConditionChangeRequestInput)
+    | (CreateInventoryAdjustmentCountedRequestInput)
+    | (CreateInventoryAdjustmentCorrectionRequestInput));
+/** The request body for: Create inventory allocation policy. */
+export type CreateInventoryAllocationPolicyRequest = {
+    /**
+     * Routing rules: ranked groups of Locations, whether demand can be split, and the most
+     * Locations one assignment may use. Routing rules for an inventory allocation policy: ranked
+     * groups of Locations, whether demand can be split, and how many Locations one assignment may
+     * use.
+     */
+    "configuration": InventoryAllocationConfigurationValue;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Status the allocation policy starts in. Defaults to `active`. Default: "active". Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+};
+/** The request body for: Create inventory allocation policy. */
+export type CreateInventoryAllocationPolicyRequestInput = {
+    /**
+     * Routing rules: ranked groups of Locations, whether demand can be split, and the most
+     * Locations one assignment may use. Routing rules for an inventory allocation policy: ranked
+     * groups of Locations, whether demand can be split, and how many Locations one assignment may
+     * use.
+     */
+    "configuration": InventoryAllocationPolicyConfigurationRequestInput;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Status the allocation policy starts in. Defaults to `active`. Default: "active". Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+};
+/** Patch object: fields you send are applied, fields you omit are unchanged. minProperties: 1. */
+export type CreateInventoryBackorderPolicyRequestInput = {
+    /** Whether this inventory item allows backorders. Default: false. */
+    "enabled"?: boolean;
+    /**
+     * Expected shipping date. Send null to clear it. Format: date. minLength: 1. pattern:
+     * ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. Example: "2026-08-02".
+     */
+    "expected_ship_date"?: string | null;
+    /**
+     * Maximum units on backorder across the item's levels. Send null for no cap. Format: int64.
+     * minimum: 1. maximum: 9007199254740991.
+     */
+    "limit_quantity"?: number | null;
+};
+/** The request body for: Create inventory count. */
+export type CreateInventoryCountRequest = {
+    /**
+     * IDs of the inventory items to count at the Location, from 1 to 100. minItems: 1. maxItems:
+     * 100. [] (Value): string. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_ids": Array<string>;
+    /**
+     * ID of the Location whose stock is counted. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id": string;
+};
+/** The request body for: Create inventory count. */
+export type CreateInventoryCountRequestInput = CreateInventoryCountRequest;
+/** The request body for: Create inventory item. */
+export type CreateInventoryItemRequest = {
+    /**
+     * Backorder settings to apply to this inventory item. Patch object: fields you send are
+     * applied, fields you omit are unchanged. minProperties: 1.
+     */
+    "backorder"?: InventoryBackorderPolicyRequest;
+    /** Optional searchable barcode. minLength: 1. */
+    "barcode"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1.
+     */
+    "name": string;
+    /** Optional searchable stock-keeping unit. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Status the inventory item starts in. Defaults to `active`. Default: "active". Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+};
+/** The request body for: Create inventory item. */
+export type CreateInventoryItemRequestInput = {
+    /**
+     * Backorder settings to apply to this inventory item. Patch object: fields you send are
+     * applied, fields you omit are unchanged. minProperties: 1.
+     */
+    "backorder"?: CreateInventoryBackorderPolicyRequestInput;
+    /** Optional searchable barcode. minLength: 1. */
+    "barcode"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1.
+     */
+    "name": string;
+    /** Optional searchable stock-keeping unit. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Status the inventory item starts in. Defaults to `active`. Default: "active". Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+};
+/**
+ * Record returned stock against consumed inventory reservations. For supplier deliveries, use POST
+ * /v1/inventory-adjustments with reason: received.
+ */
+export type CreateInventoryReceiptRequest = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Received lines, each with the item, receiving Location, quantity, and disposition. []
+     * (Value): {@link InventoryReceiptLineRequest}. One line of an inventory receipt you supply: a
+     * quantity of an item received at a Location with its disposition.
+     */
+    "lines": Array<InventoryReceiptLineRequest>;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string;
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequest;
+});
+/**
+ * Record returned stock against consumed inventory reservations. For supplier deliveries, use POST
+ * /v1/inventory-adjustments with reason: received.
+ */
+export type CreateInventoryReceiptRequestInput = ({
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Received lines, each with the item, receiving Location, quantity, and disposition. []
+     * (Value): {@link InventoryReceiptLineRequestInput}. One line of an inventory receipt you
+     * supply: a quantity of an item received at a Location with its disposition.
+     */
+    "lines": Array<InventoryReceiptLineRequestInput>;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
+     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string | globalThis.Date;
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. The source system
+     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
+     * identifier when it applies.
+     */
+    "source_system"?: InventorySourceSystemRequestInput;
+});
+/** The request body for: Create inventory reservation. */
+export type CreateInventoryReservationRequest = {
+    /**
+     * Items and quantities to reserve. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryRoutingDemand}. Stock you ask to reserve for one item: the item and quantity, plus
+     * optional Location limits and splitting behavior.
+     */
+    "demands": Array<InventoryRoutingDemand>;
+    /**
+     * Hold deadline, after now and at most 24 hours from now. Defaults to 15 minutes after
+     * creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string;
+    /**
+     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
+     * allocation policy, or a specific policy revision. When omitted, the reservation uses and
+     * stores `settings.inventory.default_routing_source`; without that default the request returns
+     * `400 INVALID_REQUEST` at `inventory_routing_source`. Where you want inventory routed from: a
+     * fixed Location, an inventory allocation policy, or one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequest;
+    /**
+     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. The
+     * owner of a merchant inventory reservation you create: your `key` for what holds the stock.
+     */
+    "owner": LookupLicenseKeyRequest;
+};
+/** The request body for: Create inventory reservation. */
+export type CreateInventoryReservationRequestInput = {
+    /**
+     * Items and quantities to reserve. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryRoutingDemandInput}. Stock you ask to reserve for one item: the item and quantity,
+     * plus optional Location limits and splitting behavior.
+     */
+    "demands": Array<InventoryRoutingDemandInput>;
+    /**
+     * Hold deadline, after now and at most 24 hours from now. Defaults to 15 minutes after
+     * creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string | globalThis.Date;
+    /**
+     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
+     * allocation policy, or a specific policy revision. When omitted, the reservation uses and
+     * stores `settings.inventory.default_routing_source`; without that default the request returns
+     * `400 INVALID_REQUEST` at `inventory_routing_source`. Where you want inventory routed from: a
+     * fixed Location, an inventory allocation policy, or one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequestInput;
+    /**
+     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. The
+     * owner of a merchant inventory reservation you create: your `key` for what holds the stock.
+     */
+    "owner": InventoryReservationOwnerRequestInput;
+};
+/** The request body for: Create inventory transfer. */
+export type CreateInventoryTransferRequest = {
+    /**
+     * ID of the Location the stock goes to. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "destination_location_id": string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Items to transfer, from 1 to 100 lines. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryTransferLineRequest}. One line of an inventory transfer you create: an item and the
+     * requested quantity.
+     */
+    "lines": Array<InventoryTransferLineRequest>;
+    /** Free-text note about the transfer. minLength: 1. */
+    "note"?: string;
+    /**
+     * ID of the Location the stock leaves. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "origin_location_id": string;
+};
+/** The request body for: Create inventory transfer. */
+export type CreateInventoryTransferRequestInput = {
+    /**
+     * ID of the Location the stock goes to. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "destination_location_id": string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Items to transfer, from 1 to 100 lines. minItems: 1. maxItems: 100. [] (Value): {@link
+     * InventoryTransferLineRequestInput}. One line of an inventory transfer you create: an item
+     * and the requested quantity.
+     */
+    "lines": Array<InventoryTransferLineRequestInput>;
+    /** Free-text note about the transfer. minLength: 1. */
+    "note"?: string;
+    /**
+     * ID of the Location the stock leaves. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "origin_location_id": string;
+};
+/**
+ * Options for issuing an invoice as you create it. `delivery_mode` chooses how the invoice reaches
+ * its recipient.
+ */
+export type CreateInvoiceIssueRequest = {
+    /**
+     * How the invoice reaches its recipient. Omit it to use merchant_default. Default:
+     * "merchant_default". Value enum: "merchant_default", "email", "caller_managed".
+     */
+    "delivery_mode"?: "merchant_default" | "email" | "caller_managed" | (string & {});
+};
+/**
+ * Options for issuing an invoice as you create it. `delivery_mode` chooses how the invoice reaches
+ * its recipient.
+ */
+export type CreateInvoiceIssueRequestInput = {
+    /**
+     * How the invoice reaches its recipient. Omit it to use merchant_default. Default:
+     * "merchant_default". Value enum: "merchant_default", "email", "caller_managed".
+     */
+    "delivery_mode"?: "merchant_default" | "email" | "caller_managed";
+};
+/** The request body for: Create invoice manual payment. */
+export type CreateInvoiceManualPaymentRequest = {
+    /**
+     * Positive amount received outside Flint, in the invoice currency, no more than
+     * outstanding_money for an open invoice or written_off_money for an uncollectible invoice.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /** Expected version of the invoice. Format: int64. minimum: 1. */
+    "expected_invoice_version"?: number;
+    /** Note about the offline payment, up to 4096 characters. minLength: 1. maxLength: 4096. */
+    "note"?: string;
+    /**
+     * Caller-owned check, wire, or bank reference, stored unmodified. minLength: 1. maxLength:
+     * 255.
+     */
+    "payment_reference"?: string;
+    /**
+     * When the payment was received. Defaults to now. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "received_at"?: string;
+};
 /** The request body for: Create invoice manual payment. */
 export type CreateInvoiceManualPaymentRequestInput = {
     /**
@@ -1756,6 +2662,24 @@ export type CreateMeCheckoutSessionReturnResolutionInput = ({
 }) & ({
     "invoice_schedule_entry_id"?: never;
 })));
+/** Catalog lines to price for the customer named by the session. */
+export type CreateMePricePreviewRequest = {
+    /**
+     * Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: 1.
+     * maxItems: 100. [] (Value): {@link PricePreviewLineRequest}. One variant and quantity to
+     * price.
+     */
+    "line_items": Array<PricePreviewLineRequest>;
+};
+/** Catalog lines to price for the customer named by the session. */
+export type CreateMePricePreviewRequestInput = {
+    /**
+     * Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: 1.
+     * maxItems: 100. [] (Value): {@link PricePreviewLineRequestInput}. One variant and quantity to
+     * price.
+     */
+    "line_items": Array<PricePreviewLineRequestInput>;
+};
 /** The request body for: Preview subscription. */
 export type CreateMeSubscriptionPreviewRequest = ((CreateMeSubscriptionPreviewRequestDeliveryOptions)
     | (CreateMeSubscriptionPreviewRequestNextRenewal)
@@ -1965,1714 +2889,3 @@ export type CreateMeSubscriptionPreviewRequestQuantityChangeInput = {
      */
     "subscription_id": string;
 };
-/** The request body for: Create a merchant signup. */
-export type CreateMerchantSignupRequest = {
-    /**
-     * The new merchant's display name until onboarding sets its legal name, 1 to 100 characters,
-     * without links or email addresses: the code email shows it. Without it, Flint names the
-     * merchant from the owner's email. minLength: 1. maxLength: 100.
-     */
-    "business_name"?: string;
-    /**
-     * The PKCE S256 challenge: base64url SHA-256 of a verifier you keep. The authorization codes
-     * verify returns are bound to it. minLength: 43. maxLength: 43. pattern: ^[A-Za-z0-9_-]{43}$.
-     */
-    "code_challenge": string;
-    /** Must be `S256`. Value enum: "S256". */
-    "code_challenge_method": "S256" | (string & {});
-    /**
-     * Your identifier for this business, such as your account ID. List signups by it. minLength:
-     * 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The modes to install the app in. `live` needs the app's live `create_merchants` capability.
-     * Until it is active, a signup may install only in `test`, and only for an owner on your
-     * merchant's team (plus-addresses included). minItems: 1. maxItems: 2. uniqueItems: true. []
-     * enum: "test", "live". [] (Value): string. Value enum: "test", "live".
-     */
-    "modes": Array<"test" | "live" | (string & {})>;
-    /**
-     * The owner Flint emails the code to. The person who will own the new merchant. Flint emails
-     * the code to this address.
-     */
-    "owner": MerchantSignupOwner;
-    /**
-     * Your partner app to install on the new merchant. It must be active and have a
-     * `merchant_action_url`. minLength: 1. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
-     */
-    "partner_app_id": string;
-    /**
-     * Optional manifest permissions to request besides the required ones. Defaults to the app's
-     * `default_requested_permissions`. Send `[]` to request only the required permissions.
-     * uniqueItems: true. [] (Value): string. minLength: 1. Example: "manage_orders".
-     */
-    "requested_permission_ids"?: Array<string>;
-    /**
-     * The onboarding state of the new merchant's default sandbox, which the test grant points at.
-     * Send `not_started` to rehearse verification in test mode. Default: "complete". Value enum:
-     * "complete", "not_started".
-     */
-    "sandbox_initial_onboarding"?: "complete" | "not_started" | (string & {});
-    /**
-     * IANA business time zone for the new merchant, such as America/Chicago. Used for reports and
-     * business dates. Omit to leave it unset until a live location or a merchant update sets it.
-     * minLength: 1.
-     */
-    "timezone"?: string;
-};
-/** The request body for: Create a merchant signup. */
-export type CreateMerchantSignupRequestInput = {
-    /**
-     * The new merchant's display name until onboarding sets its legal name, 1 to 100 characters,
-     * without links or email addresses: the code email shows it. Without it, Flint names the
-     * merchant from the owner's email. minLength: 1. maxLength: 100.
-     */
-    "business_name"?: string;
-    /**
-     * The PKCE S256 challenge: base64url SHA-256 of a verifier you keep. The authorization codes
-     * verify returns are bound to it. minLength: 43. maxLength: 43. pattern: ^[A-Za-z0-9_-]{43}$.
-     */
-    "code_challenge": string;
-    /** Must be `S256`. Value enum: "S256". */
-    "code_challenge_method": "S256";
-    /**
-     * Your identifier for this business, such as your account ID. List signups by it. minLength:
-     * 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The modes to install the app in. `live` needs the app's live `create_merchants` capability.
-     * Until it is active, a signup may install only in `test`, and only for an owner on your
-     * merchant's team (plus-addresses included). minItems: 1. maxItems: 2. uniqueItems: true. []
-     * enum: "test", "live". [] (Value): string. Value enum: "test", "live".
-     */
-    "modes": Array<"test" | "live">;
-    /**
-     * The owner Flint emails the code to. The person who will own the new merchant. Flint emails
-     * the code to this address.
-     */
-    "owner": MerchantSignupOwnerRequestInput;
-    /**
-     * Your partner app to install on the new merchant. It must be active and have a
-     * `merchant_action_url`. minLength: 1. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
-     */
-    "partner_app_id": string;
-    /**
-     * Optional manifest permissions to request besides the required ones. Defaults to the app's
-     * `default_requested_permissions`. Send `[]` to request only the required permissions.
-     * uniqueItems: true. [] (Value): string. minLength: 1. Example: "manage_orders".
-     */
-    "requested_permission_ids"?: Array<string>;
-    /**
-     * The onboarding state of the new merchant's default sandbox, which the test grant points at.
-     * Send `not_started` to rehearse verification in test mode. Default: "complete". Value enum:
-     * "complete", "not_started".
-     */
-    "sandbox_initial_onboarding"?: "complete" | "not_started";
-    /**
-     * IANA business time zone for the new merchant, such as America/Chicago. Used for reports and
-     * business dates. Omit to leave it unset until a live location or a merchant update sets it.
-     * minLength: 1.
-     */
-    "timezone"?: string;
-};
-/** The request body for: Create modifier group. */
-export type CreateModifierGroupRequest = {
-    /** Whether buyers can select more than one unit of a list modifier. Default: false. */
-    "allow_quantities"?: boolean;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Maximum whole-number quantity for each selected list modifier when allow_quantities is true;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "max_quantity"?: number;
-    /**
-     * Maximum number of distinct modifiers buyers can select from a list group. Omit it for no
-     * limit. A modifier set can override this value. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Maximum combined whole-number quantity across selected list modifiers; fractional quantities
-     * are not supported. Format: int64.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Minimum whole-number quantity for each selected list modifier when allow_quantities is true;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "min_quantity"?: number;
-    /**
-     * Minimum number of distinct modifiers buyers must select from a list group. Omit it to
-     * require no selections. A modifier set can override this value. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Whether buyers choose from a list of modifiers or enter text. On create, inferred as text
-     * when text configuration is supplied, otherwise list. Value enum: "list", "text".
-     */
-    "modifier_group_type"?: "list" | "text" | (string & {});
-    /**
-     * Choices in a list group. Only active modifiers whose set override's available is not false
-     * are offered to buyers. Text groups do not have choices. [] (Value): {@link
-     * CreateModifierRequest}. A modifier to create in a modifier group, with its name, price
-     * change, tax category, and default selection.
-     */
-    "modifiers"?: Array<CreateModifierRequest>;
-    /**
-     * Name of the modifier group shown to buyers. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Whether selections from this group appear in fulfillment details unless overridden for a
-     * modifier set.
-     */
-    "show_on_fulfillment"?: boolean;
-    /**
-     * Whether selections from this group appear on buyer receipts unless overridden for a modifier
-     * set.
-     */
-    "show_on_receipt"?: boolean;
-    /**
-     * Lifecycle status of the modifier group. Only active groups can be offered to buyers;
-     * archived groups remain readable and cannot be edited. Default: "active". Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * Text entry rules for a text group. Use text.required to require a value; list groups use
-     * min_selected instead. Settings for a text modifier group when creating or updating one:
-     * required, multiline, and length limits.
-     */
-    "text"?: TextModifierConfigRequest;
-};
-/** The request body for: Create modifier group. */
-export type CreateModifierGroupRequestInput = CreateInlineModifierGroupRequestInput;
-/**
- * A modifier to create in a modifier group, with its name, price change, tax category, and default
- * selection.
- */
-export type CreateModifierRequest = {
-    /**
-     * Whole-number quantity selected by default. Used only when the choice is available and
-     * selected_by_default is true. A modifier set can override this value; fractional quantities
-     * are not supported. Format: int64.
-     */
-    "default_quantity"?: number;
-    /**
-     * Flint line-item tax category. Value enum: "general", "physical_goods", "digital_goods",
-     * "software", "saas", "services", "professional_services", "food", "prepared_food",
-     * "clothing", "medical_goods", "admission".
-     */
-    "line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
-        | (string & {});
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Name of the choice shown to buyers. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Display position of the choice within its group; lower values appear first. Format: int32.
-     */
-    "position"?: number;
-    /**
-     * Whether this choice is selected when the buyer has not supplied selections for the group. A
-     * modifier set can override this value; unavailable choices are never selected by default.
-     * Default: false.
-     */
-    "selected_by_default"?: boolean;
-    /** Whether this modifier appears in fulfillment details. */
-    "show_on_fulfillment"?: boolean;
-    /** Whether this modifier appears on buyer receipts. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Lifecycle status of the modifier. Only active modifiers can be offered to buyers. Default:
-     * "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /** Whether this modifier's price is taxable. A modifier set can override this value. */
-    "taxable"?: boolean;
-    /**
-     * Amount added to the item's unit price for each unit of this modifier. A modifier set can
-     * override this value. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_delta_money"?: MoneyValue;
-};
-/**
- * A modifier to create in a modifier group, with its name, price change, tax category, and default
- * selection.
- */
-export type CreateModifierRequestInput = {
-    /**
-     * Whole-number quantity selected by default. Used only when the choice is available and
-     * selected_by_default is true. A modifier set can override this value; fractional quantities
-     * are not supported. Format: int64.
-     */
-    "default_quantity"?: number;
-    /**
-     * Flint line-item tax category. Value enum: "general", "physical_goods", "digital_goods",
-     * "software", "saas", "services", "professional_services", "food", "prepared_food",
-     * "clothing", "medical_goods", "admission".
-     */
-    "line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission";
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Name of the choice shown to buyers. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Display position of the choice within its group; lower values appear first. Format: int32.
-     */
-    "position"?: number;
-    /**
-     * Whether this choice is selected when the buyer has not supplied selections for the group. A
-     * modifier set can override this value; unavailable choices are never selected by default.
-     * Default: false.
-     */
-    "selected_by_default"?: boolean;
-    /** Whether this modifier appears in fulfillment details. */
-    "show_on_fulfillment"?: boolean;
-    /** Whether this modifier appears on buyer receipts. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Lifecycle status of the modifier. Only active modifiers can be offered to buyers. Default:
-     * "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /** Whether this modifier's price is taxable. A modifier set can override this value. */
-    "taxable"?: boolean;
-    /**
-     * Amount added to the item's unit price for each unit of this modifier. A modifier set can
-     * override this value. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_delta_money"?: MoneyValueInput;
-};
-/** The `existing` variant of `CreateModifierSetGroupInput`. */
-export type CreateModifierSetGroupInputExisting = ({
-    /**
-     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
-     * maxLength: 255.
-     */
-    "display_name"?: string;
-    /**
-     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; if neither value is set, there is no limit. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
-     * the minimum is 0. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group"?: CreateModifierGroupRequest;
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id": string;
-    /**
-     * Overrides for individual list modifiers in this set. A choice is offered only when its
-     * status is active and its override's available is not false. [] (Value): {@link
-     * ModifierOverride}. Settings for one modifier that apply only within a modifier set group,
-     * overriding the modifier group's own values.
-     */
-    "modifier_overrides"?: Array<ModifierOverride>;
-    /** Display position of this group within the set; lower values appear first. Format: int32. */
-    "position"?: number;
-    /**
-     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
-     * only for text groups; for a list group, set min_selected: 1 to require a selection.
-     */
-    "required"?: boolean;
-    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
-    "show_on_fulfillment"?: boolean;
-    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Use inline for a modifier group owned by this modifier set, or existing to reference an
-     * independent modifier group. Value enum: "existing".
-     */
-    "source": "existing" | (string & {});
-})
-    & (({
-    /** References an independent modifier group. Value enum: "existing". */
-    "source": "existing" | (string & {});
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id": string;
-}));
-/** The `existing` variant of `CreateModifierSetGroupInput`. */
-export type CreateModifierSetGroupInputExistingInput = ({
-    /**
-     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
-     * maxLength: 255.
-     */
-    "display_name"?: string;
-    /**
-     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; if neither value is set, there is no limit. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
-     * the minimum is 0. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group"?: CreateInlineModifierGroupRequestInput;
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id": string;
-    /**
-     * Overrides for individual list modifiers in this set. A choice is offered only when its
-     * status is active and its override's available is not false. [] (Value): {@link
-     * ModifierOverrideRequestInput}. Settings for one modifier that apply only within a modifier
-     * set group, overriding the modifier group's own values.
-     */
-    "modifier_overrides"?: Array<ModifierOverrideRequestInput>;
-    /** Display position of this group within the set; lower values appear first. Format: int32. */
-    "position"?: number;
-    /**
-     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
-     * only for text groups; for a list group, set min_selected: 1 to require a selection.
-     */
-    "required"?: boolean;
-    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
-    "show_on_fulfillment"?: boolean;
-    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Use inline for a modifier group owned by this modifier set, or existing to reference an
-     * independent modifier group. Value enum: "existing".
-     */
-    "source": "existing";
-})
-    & (({
-    /** References an independent modifier group. Value enum: "existing". */
-    "source": "existing";
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id": string;
-})
-    & ({
-    "modifier_group"?: never;
-}));
-/** The `inline` variant of `CreateModifierSetGroupInput`. */
-export type CreateModifierSetGroupInputInline = ({
-    /**
-     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
-     * maxLength: 255.
-     */
-    "display_name"?: string;
-    /**
-     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; if neither value is set, there is no limit. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
-     * the minimum is 0. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group": CreateModifierGroupRequest;
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id"?: string;
-    /**
-     * Overrides for individual list modifiers in this set. A choice is offered only when its
-     * status is active and its override's available is not false. [] (Value): {@link
-     * ModifierOverride}. Settings for one modifier that apply only within a modifier set group,
-     * overriding the modifier group's own values.
-     */
-    "modifier_overrides"?: Array<ModifierOverride>;
-    /** Display position of this group within the set; lower values appear first. Format: int32. */
-    "position"?: number;
-    /**
-     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
-     * only for text groups; for a list group, set min_selected: 1 to require a selection.
-     */
-    "required"?: boolean;
-    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
-    "show_on_fulfillment"?: boolean;
-    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Use inline for a modifier group owned by this modifier set, or existing to reference an
-     * independent modifier group. Value enum: "inline".
-     */
-    "source": "inline" | (string & {});
-})
-    & (({
-    /** Defines a modifier group owned by this modifier set. Value enum: "inline". */
-    "source": "inline" | (string & {});
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group": CreateModifierGroupRequest;
-}));
-/** The `inline` variant of `CreateModifierSetGroupInput`. */
-export type CreateModifierSetGroupInputInlineInput = ({
-    /**
-     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
-     * maxLength: 255.
-     */
-    "display_name"?: string;
-    /**
-     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; if neither value is set, there is no limit. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
-     * the minimum is 0. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group": CreateInlineModifierGroupRequestInput;
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id"?: string;
-    /**
-     * Overrides for individual list modifiers in this set. A choice is offered only when its
-     * status is active and its override's available is not false. [] (Value): {@link
-     * ModifierOverrideRequestInput}. Settings for one modifier that apply only within a modifier
-     * set group, overriding the modifier group's own values.
-     */
-    "modifier_overrides"?: Array<ModifierOverrideRequestInput>;
-    /** Display position of this group within the set; lower values appear first. Format: int32. */
-    "position"?: number;
-    /**
-     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
-     * only for text groups; for a list group, set min_selected: 1 to require a selection.
-     */
-    "required"?: boolean;
-    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
-    "show_on_fulfillment"?: boolean;
-    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Use inline for a modifier group owned by this modifier set, or existing to reference an
-     * independent modifier group. Value enum: "inline".
-     */
-    "source": "inline";
-})
-    & (({
-    /** Defines a modifier group owned by this modifier set. Value enum: "inline". */
-    "source": "inline";
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group": CreateInlineModifierGroupRequestInput;
-})
-    & ({
-    "modifier_group_id"?: never;
-}));
-/**
- * A modifier group to add to a modifier set, either an existing group by ID or one defined inline,
- * chosen by `source`.
- */
-export type CreateModifierSetGroupRequest = ({
-    /**
-     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
-     * maxLength: 255.
-     */
-    "display_name"?: string;
-    /**
-     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; if neither value is set, there is no limit. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
-     * the minimum is 0. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group"?: CreateModifierGroupRequest;
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id"?: string;
-    /**
-     * Overrides for individual list modifiers in this set. A choice is offered only when its
-     * status is active and its override's available is not false. [] (Value): {@link
-     * ModifierOverride}. Settings for one modifier that apply only within a modifier set group,
-     * overriding the modifier group's own values.
-     */
-    "modifier_overrides"?: Array<ModifierOverride>;
-    /** Display position of this group within the set; lower values appear first. Format: int32. */
-    "position"?: number;
-    /**
-     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
-     * only for text groups; for a list group, set min_selected: 1 to require a selection.
-     */
-    "required"?: boolean;
-    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
-    "show_on_fulfillment"?: boolean;
-    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Use inline for a modifier group owned by this modifier set, or existing to reference an
-     * independent modifier group. Value enum: "existing", "inline".
-     */
-    "source": "existing" | "inline" | (string & {});
-})
-    & ((Exclude<CreateModifierSetGroupInputExisting & object, readonly unknown[]>)
-    | (Exclude<CreateModifierSetGroupInputInline & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * A modifier group to add to a modifier set, either an existing group by ID or one defined inline,
- * chosen by `source`.
- */
-export type CreateModifierSetGroupRequestInput = ({
-    /**
-     * Overrides the group's name for this set. Omit it to use the group's name. minLength: 1.
-     * maxLength: 255.
-     */
-    "display_name"?: string;
-    /**
-     * Overrides the group's max_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; if neither value is set, there is no limit. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Overrides the group's min_selected for this set. Omit it to use the group's value. Accepted
-     * only for list groups; set min_selected: 1 to require a selection. If neither value is set,
-     * the minimum is 0. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Modifier group owned by this set when source is inline. Read this group through GET
-     * /v1/modifier-sets/{modifier_set_id}; /v1/modifier-groups doesn't return it. A modifier group
-     * defined inline when creating a modifier set, with its selection limits, modifiers or text
-     * rules, and display flags.
-     */
-    "modifier_group"?: CreateInlineModifierGroupRequestInput;
-    /**
-     * Identifier of the independent modifier group referenced when source is existing. minLength:
-     * 1. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9".
-     */
-    "modifier_group_id"?: string;
-    /**
-     * Overrides for individual list modifiers in this set. A choice is offered only when its
-     * status is active and its override's available is not false. [] (Value): {@link
-     * ModifierOverrideRequestInput}. Settings for one modifier that apply only within a modifier
-     * set group, overriding the modifier group's own values.
-     */
-    "modifier_overrides"?: Array<ModifierOverrideRequestInput>;
-    /** Display position of this group within the set; lower values appear first. Format: int32. */
-    "position"?: number;
-    /**
-     * Overrides the group's text.required for this set. Omit it to use the group's value. Accepted
-     * only for text groups; for a list group, set min_selected: 1 to require a selection.
-     */
-    "required"?: boolean;
-    /** Overrides the group's show_on_fulfillment for this set. Omit it to use the group's value. */
-    "show_on_fulfillment"?: boolean;
-    /** Overrides the group's show_on_receipt for this set. Omit it to use the group's value. */
-    "show_on_receipt"?: boolean;
-    /**
-     * Use inline for a modifier group owned by this modifier set, or existing to reference an
-     * independent modifier group. Value enum: "existing", "inline".
-     */
-    "source": "existing" | "inline";
-})
-    & ((Exclude<CreateModifierSetGroupInputExistingInput & object, readonly unknown[]>)
-    | (Exclude<CreateModifierSetGroupInputInlineInput & object, readonly unknown[]>));
-/** The request body for: Create modifier set. */
-export type CreateModifierSetRequest = {
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Ordered group entries in this set, including references to reusable groups and groups owned
-     * by the set. [] (Value): {@link CreateModifierSetGroupRequest}. A modifier group to add to a
-     * modifier set, either an existing group by ID or one defined inline, chosen by `source`.
-     */
-    "modifier_groups"?: Array<CreateModifierSetGroupRequest>;
-    /**
-     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
-     * sets remain readable and cannot be edited. Default: "active". Value enum: "active",
-     * "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-};
-/** The request body for: Create modifier set. */
-export type CreateModifierSetRequestInput = {
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Ordered group entries in this set, including references to reusable groups and groups owned
-     * by the set. [] (Value): {@link CreateModifierSetGroupRequestInput}. A modifier group to add
-     * to a modifier set, either an existing group by ID or one defined inline, chosen by `source`.
-     */
-    "modifier_groups"?: Array<CreateModifierSetGroupRequestInput>;
-    /**
-     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
-     * sets remain readable and cannot be edited. Default: "active". Value enum: "active",
-     * "inactive".
-     */
-    "status"?: "active" | "inactive";
-};
-/**
- * Where Flint's hosted onboarding page sends the person when they exit, finish, or open a used or
- * expired link.
- */
-export type CreateOnboardingAccessLinkRequest = {
-    /**
-     * An absolute https URL without credentials, up to 2,048 characters. Query strings and
-     * fragments are allowed. For a partner app install token, its origin must be the origin of the
-     * app's merchant_action_url or of one of its redirect URIs. Format: uri. minLength: 1.
-     * maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "return_url": string;
-};
-/**
- * Where Flint's hosted onboarding page sends the person when they exit, finish, or open a used or
- * expired link.
- */
-export type CreateOnboardingAccessLinkRequestInput = CreateOnboardingAccessLinkRequest;
-/**
- * A discount to apply when creating an order: either a manual discount or a reference to a
- * promotion.
- */
-export type CreateOrderDiscount = ({
-    /**
-     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
-     * order, with a name, an amount, and the order, line items, or charges it applies to.
-     */
-    "manual"?: ManualDiscountRequest;
-    /**
-     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
-     * ID.
-     */
-    "promotion"?: PromotionRefRequest;
-})
-    & ((Exclude<CreateOrderDiscountPromotion & object, readonly unknown[]>)
-    | (Exclude<CreateOrderDiscountManual & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * A discount to apply when creating an order: either a manual discount or a reference to a
- * promotion.
- */
-export type CreateOrderDiscountInput = ({
-    /**
-     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
-     * order, with a name, an amount, and the order, line items, or charges it applies to.
-     */
-    "manual"?: ManualDiscountRequestInput;
-    /**
-     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
-     * ID.
-     */
-    "promotion"?: PromotionRefRequestInput;
-})
-    & ((Exclude<CreateOrderDiscountPromotionInput & object, readonly unknown[]>)
-    | (Exclude<CreateOrderDiscountManualInput & object, readonly unknown[]>));
-/** The `Manual` variant of `CreateOrderDiscount`. */
-export type CreateOrderDiscountManual = ({
-    /**
-     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
-     * order, with a name, an amount, and the order, line items, or charges it applies to.
-     */
-    "manual": ManualDiscountRequest;
-    /**
-     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
-     * ID.
-     */
-    "promotion"?: PromotionRefRequest;
-});
-/** The `Manual` variant of `CreateOrderDiscount`. */
-export type CreateOrderDiscountManualInput = ({
-    /**
-     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
-     * order, with a name, an amount, and the order, line items, or charges it applies to.
-     */
-    "manual": ManualDiscountRequestInput;
-    /**
-     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
-     * ID.
-     */
-    "promotion"?: PromotionRefRequestInput;
-})
-    & (({
-    "promotion"?: never;
-}));
-/** The `Promotion` variant of `CreateOrderDiscount`. */
-export type CreateOrderDiscountPromotion = ({
-    /**
-     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
-     * order, with a name, an amount, and the order, line items, or charges it applies to.
-     */
-    "manual"?: ManualDiscountRequest;
-    /**
-     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
-     * ID.
-     */
-    "promotion": PromotionRefRequest;
-});
-/** The `Promotion` variant of `CreateOrderDiscount`. */
-export type CreateOrderDiscountPromotionInput = ({
-    /**
-     * A discount you set by hand, with a name and an amount. A discount you apply by hand to an
-     * order, with a name, an amount, and the order, line items, or charges it applies to.
-     */
-    "manual"?: ManualDiscountRequestInput;
-    /**
-     * The promotion to apply. Identifies the promotion to apply, by promotion code or by promotion
-     * ID.
-     */
-    "promotion": PromotionRefRequestInput;
-})
-    & (({
-    "manual"?: never;
-}));
-/**
- * Remove unassigned units from a paid order, add items, or do both. Removed value and released
- * charges pay for the additions; with `balance_due_behavior: collect`, the buyer pays the rest.
- * Flint queues any remaining refund atomically.
- */
-export type CreateOrderEditRequest = ({
-    /**
-     * Lines to add after removals, in the same shape as POST /v1/orders/{order_id}/line-items.
-     * Only variant, bundle, and custom lines with a delivery requirement can be added. Added lines
-     * are priced and taxed as usual, without promotions, and do not join the order's delivery
-     * selection. minItems: 1. maxItems: 100. [] (Value): {@link CreateOrderLineItemRequest}. A
-     * line item to add to an order: a catalog variant, a bundle, or a custom item with a name and
-     * unit price.
-     */
-    "add_line_items"?: Array<CreateOrderLineItemRequest>;
-    /**
-     * What happens when the added items cost more than the removed value and released charges.
-     * refuse returns 409 LIMIT_EXCEEDED and changes nothing. collect creates the edit as pending
-     * and a payment intent for the balance; the edit is applied when that payment succeeds.
-     * Default: "refuse". Value enum: "refuse", "collect".
-     */
-    "balance_due_behavior"?: "refuse" | "collect" | (string & {});
-    /**
-     * Charges to release. Released value pays for added lines first and the rest is refunded.
-     * Omitting amount_money releases the charge's remaining refundable amount. maxItems: 100. []
-     * (Value): {@link RefundCharge}. An order charge to refund when creating a refund, with an
-     * optional amount to refund.
-     */
-    "charge_refunds"?: Array<RefundCharge>;
-    /**
-     * Refund destinations, with the same defaults as POST /v1/refunds. Default refund destinations
-     * for payment intent and gift card redemption allocations planned by Flint. Each tender type
-     * defaults to original when omitted.
-     */
-    "destinations"?: RefundDestinations;
-    /**
-     * The balance you showed the buyer, usually the preview's amount_due_money. If the edit would
-     * freeze a different balance, the request returns 409 VERSION_CONFLICT and changes nothing.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "expected_amount_due_money"?: MoneyValue;
-    /**
-     * The order.version the edit draft was based on. On VERSION_CONFLICT, keep the draft, fetch
-     * the order, preview again, and reconcile before committing with the new version and a new
-     * Idempotency-Key. Format: int64. minimum: 1.
-     */
-    "expected_order_version": number;
-    /**
-     * Internal merchant note. Omitted from buyer and webhook payloads and refund messages.
-     * minLength: 1. maxLength: 500.
-     */
-    "note"?: string;
-    /**
-     * Reason for the edit and any refund it creates. Value enum: "duplicate", "fraudulent",
-     * "requested_by_customer", "defective_product", "wrong_item_shipped", "never_received",
-     * "not_as_described", "arrived_too_late", "customer_changed_mind", "better_price_found",
-     * "accidental_order", "other", "out_of_stock".
-     */
-    "reason"?: "duplicate"
-        | "fraudulent"
-        | "requested_by_customer"
-        | "defective_product"
-        | "wrong_item_shipped"
-        | "never_received"
-        | "not_as_described"
-        | "arrived_too_late"
-        | "customer_changed_mind"
-        | "better_price_found"
-        | "accidental_order"
-        | "other"
-        | "out_of_stock"
-        | (string & {});
-    /**
-     * Whole unassigned units to remove. Each line appears once. Original quantities and pricing
-     * stay unchanged. Send remove_line_items, add_line_items, or both. minItems: 1. maxItems: 100.
-     * [] (Value): {@link OrderEditRemovalRequest}. An order line and the whole units to take off
-     * it.
-     */
-    "remove_line_items"?: Array<OrderEditRemovalRequest>;
-})
-    & (({
-    /**
-     * Whole unassigned units to remove. Each line appears once. Original quantities and pricing
-     * stay unchanged. Send remove_line_items, add_line_items, or both. minItems: 1. maxItems: 100.
-     * [] (Value): {@link OrderEditRemovalRequest}. An order line and the whole units to take off
-     * it.
-     */
-    "remove_line_items": Array<OrderEditRemovalRequest>;
-})
-    | ({
-    /**
-     * Lines to add after removals, in the same shape as POST /v1/orders/{order_id}/line-items.
-     * Only variant, bundle, and custom lines with a delivery requirement can be added. Added lines
-     * are priced and taxed as usual, without promotions, and do not join the order's delivery
-     * selection. minItems: 1. maxItems: 100. [] (Value): {@link CreateOrderLineItemRequest}. A
-     * line item to add to an order: a catalog variant, a bundle, or a custom item with a name and
-     * unit price.
-     */
-    "add_line_items": Array<CreateOrderLineItemRequest>;
-})
-    | (Record<string, unknown>));
-/**
- * Remove unassigned units from a paid order, add items, or do both. Removed value and released
- * charges pay for the additions; with `balance_due_behavior: collect`, the buyer pays the rest.
- * Flint queues any remaining refund atomically.
- */
-export type CreateOrderEditRequestInput = ({
-    /**
-     * Lines to add after removals, in the same shape as POST /v1/orders/{order_id}/line-items.
-     * Only variant, bundle, and custom lines with a delivery requirement can be added. Added lines
-     * are priced and taxed as usual, without promotions, and do not join the order's delivery
-     * selection. minItems: 1. maxItems: 100. [] (Value): {@link CreateOrderLineItemRequestInput}.
-     * A line item to add to an order: a catalog variant, a bundle, or a custom item with a name
-     * and unit price.
-     */
-    "add_line_items"?: Array<CreateOrderLineItemRequestInput>;
-    /**
-     * What happens when the added items cost more than the removed value and released charges.
-     * refuse returns 409 LIMIT_EXCEEDED and changes nothing. collect creates the edit as pending
-     * and a payment intent for the balance; the edit is applied when that payment succeeds.
-     * Default: "refuse". Value enum: "refuse", "collect".
-     */
-    "balance_due_behavior"?: "refuse" | "collect";
-    /**
-     * Charges to release. Released value pays for added lines first and the rest is refunded.
-     * Omitting amount_money releases the charge's remaining refundable amount. maxItems: 100. []
-     * (Value): {@link RefundChargeInput}. An order charge to refund when creating a refund, with
-     * an optional amount to refund.
-     */
-    "charge_refunds"?: Array<RefundChargeInput>;
-    /**
-     * Refund destinations, with the same defaults as POST /v1/refunds. Default refund destinations
-     * for payment intent and gift card redemption allocations planned by Flint. Each tender type
-     * defaults to original when omitted.
-     */
-    "destinations"?: RefundDestinationsInput;
-    /**
-     * The balance you showed the buyer, usually the preview's amount_due_money. If the edit would
-     * freeze a different balance, the request returns 409 VERSION_CONFLICT and changes nothing.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "expected_amount_due_money"?: MoneyValueInput;
-    /**
-     * The order.version the edit draft was based on. On VERSION_CONFLICT, keep the draft, fetch
-     * the order, preview again, and reconcile before committing with the new version and a new
-     * Idempotency-Key. Format: int64. minimum: 1.
-     */
-    "expected_order_version": number;
-    /**
-     * Internal merchant note. Omitted from buyer and webhook payloads and refund messages.
-     * minLength: 1. maxLength: 500.
-     */
-    "note"?: string;
-    /**
-     * Reason for the edit and any refund it creates. Value enum: "duplicate", "fraudulent",
-     * "requested_by_customer", "defective_product", "wrong_item_shipped", "never_received",
-     * "not_as_described", "arrived_too_late", "customer_changed_mind", "better_price_found",
-     * "accidental_order", "other", "out_of_stock".
-     */
-    "reason"?: "duplicate"
-        | "fraudulent"
-        | "requested_by_customer"
-        | "defective_product"
-        | "wrong_item_shipped"
-        | "never_received"
-        | "not_as_described"
-        | "arrived_too_late"
-        | "customer_changed_mind"
-        | "better_price_found"
-        | "accidental_order"
-        | "other"
-        | "out_of_stock";
-    /**
-     * Whole unassigned units to remove. Each line appears once. Original quantities and pricing
-     * stay unchanged. Send remove_line_items, add_line_items, or both. minItems: 1. maxItems: 100.
-     * [] (Value): {@link OrderEditRemovalRequestInput}. An order line and the whole units to take
-     * off it.
-     */
-    "remove_line_items"?: Array<OrderEditRemovalRequestInput>;
-})
-    & (({
-    /**
-     * Whole unassigned units to remove. Each line appears once. Original quantities and pricing
-     * stay unchanged. Send remove_line_items, add_line_items, or both. minItems: 1. maxItems: 100.
-     * [] (Value): {@link OrderEditRemovalRequestInput}. An order line and the whole units to take
-     * off it.
-     */
-    "remove_line_items": Array<OrderEditRemovalRequestInput>;
-})
-    | ({
-    /**
-     * Lines to add after removals, in the same shape as POST /v1/orders/{order_id}/line-items.
-     * Only variant, bundle, and custom lines with a delivery requirement can be added. Added lines
-     * are priced and taxed as usual, without promotions, and do not join the order's delivery
-     * selection. minItems: 1. maxItems: 100. [] (Value): {@link CreateOrderLineItemRequestInput}.
-     * A line item to add to an order: a catalog variant, a bundle, or a custom item with a name
-     * and unit price.
-     */
-    "add_line_items": Array<CreateOrderLineItemRequestInput>;
-}));
-/** A response containing `CreateOrderEditResult` data. */
-export type CreateOrderEditResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The pending or completed
-     * edit, current order, and refunds created so far.
-     */
-    "data": CreateOrderEditResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The pending or completed edit, current order, and refunds created so far. */
-export type CreateOrderEditResult = {
-    /** The order after the edit. A customer's purchase and its payment and fulfillment progress. */
-    "order": Order;
-    /**
-     * The pending or completed edit, even when payment or refund processing is pending. Nested
-     * child of an order with frozen item changes, balance and refund amounts. A pending edit
-     * changes the order only when its balance payment succeeds. Refund completion is tracked on
-     * the refunds.
-     */
-    "order_edit": OrderEdit;
-    /**
-     * Refunds created so far. Empty for zero-value edits or while refund processing has not
-     * created them yet; refund.created follows when a refund is created. [] (Value): {@link
-     * Refund}. Money returned against a collected payment.
-     */
-    "refunds": Array<Refund>;
-};
-/**
- * A line item in a delivery preview: a catalog variant, a bundle, or a custom item with a name and
- * unit price.
- */
-export type CreateOrderLineItem = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details for an order line item: the `face_value_money` and
-     * the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /** Name of the item as it appears on the order. maxLength: 255. */
-    "name"?: string;
-    /**
-     * Parent product of variant_id, resolved by the preview. Required for variant lines; absent on
-     * bundle and custom lines, which have no parent product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "variant", "bundle", "custom". */
-    "type": "variant" | "bundle" | "custom" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<CreateOrderLineItemVariant & object, readonly unknown[]>)
-    | (Exclude<CreateOrderLineItemBundle & object, readonly unknown[]>)
-    | (Exclude<CreateOrderLineItemCustom & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `bundle` variant of `CreateOrderLineItem`. */
-export type CreateOrderLineItemBundle = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /** Description of the item as it appears on the order. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details for an order line item: the `face_value_money` and
-     * the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /** Name of the item as it appears on the order. maxLength: 255. */
-    "name"?: string;
-    /**
-     * Parent product of variant_id, resolved by the preview. Required for variant lines; absent on
-     * bundle and custom lines, which have no parent product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** How tax applies to this line item. */
-    "tax"?: unknown;
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-}));
-/** The `custom` variant of `CreateOrderLineItem`. */
-export type CreateOrderLineItemCustom = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the item as it appears on the order. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details for an order line item: the `face_value_money` and
-     * the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /** Name of the item as it appears on the order. maxLength: 255. */
-    "name": string;
-    /**
-     * Parent product of variant_id, resolved by the preview. Required for variant lines; absent on
-     * bundle and custom lines, which have no parent product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "custom". */
-    "type": "custom" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** Selects the type branch. Value enum: "custom". */
-    "type": "custom" | (string & {});
-    /** Name of the item as it appears on the order. maxLength: 255. */
-    "name": string;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequest;
-}));
-/** The `bundle` variant of `CreateOrderLineItemInput`. */
-export type CreateOrderLineItemInputBundle = ({
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /** Description of the item as it appears on the order. minLength: 1. */
-    "description"?: string;
-    /**
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card.
-     */
-    "gift_card_purchase"?: GiftCardPurchaseRequest;
-    /**
-     * Image of the item as it appears on the order. A reference to an image by `url`, with
-     * optional `alt` text, used on an order line item.
-     */
-    "image"?: ImageReferenceRequest;
-    /**
-     * Inventory items and quantities each unit of the line takes from stock. [] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory item that each unit
-     * of a draft order line item uses, supplied when creating the line item.
-     */
-    "inventory_demands"?: Array<OrderDraftLineItemInventoryDemandRequest>;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Modifiers sold with the item, each chosen from the catalog or typed as text. [] (Value):
-     * {@link OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].metadata (Optional): {@link
-     * MetadataMap}. Caller-owned metadata for this selection, returned on the order line item's
-     * modifier. Values can't be empty strings. Keys starting with flint_ are reserved for Flint,
-     * are not returned, and cannot be written through the public API. Caller-owned key-value data
-     * for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to
-     * 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values
-     * total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with
-     * flint_ are reserved for Flint. maxProperties: 50. [].modifier_id (Optional): string. ID of
-     * the existing modifier. Treated as an opaque resource reference; accepted spellings follow
-     * resource ID validation. Its resolved price and the resulting line subtotal must satisfy the
-     * order money ceiling. The amount and every computed order amount must not exceed 99999999
-     * minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].order_line_item_modifier_id (Optional): string. Existing selection ID to retain during
-     * replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity (Optional): integer. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. [].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].type (Required): string. Selects the
-     * type branch. Value enum: "catalog", "text". [].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalog}. The `catalog` variant of `OrderLineItemModifierInput`.
-     * [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}. The `text` variant of
-     * `OrderLineItemModifierInput`.
-     */
-    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
-    /**
-     * Name of the item as it appears on the order. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Number of units, from 1 through 9999. The extended line subtotal, including modifiers, must
-     * satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1.
-     */
-    "quantity"?: number;
-    /**
-     * Selected recurring terms for this variant. Lines with the same cadence start one
-     * subscription after payment. Makes an order line a subscription purchase, with the
-     * subscription offer and billing interval.
-     */
-    "subscription"?: SubscribedLineRequest;
-    /**
-     * How tax applies to this line item. Tax settings you supply for a draft order line item: its
-     * tax category, whether it is taxable, and an optional tax calculation.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * Dimensions of one unit. Accepted only for custom lines without variant_id or bundle_id.
-     * Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * ID of the product variant to add. A catalog line item sends this or `bundle_id`; a custom
-     * line item sends neither. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** How tax applies to this line item. */
-    "tax"?: unknown;
-    /** Selects the type branch. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom line item
-     * sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-}));

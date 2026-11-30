@@ -28,6 +28,7 @@ The requested bundle data. Several variants sold as one line at the bundle's pri
 | `description` | Optional | string | Description of the bundle shown to buyers. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. maxLength: `255`. Example: `"warehouse-1842"`. |
 | `images` | Required | Array of [ImageAttachment](../models/ImageAttachment.md#imageattachment) | Images attached to this resource, in display order. The first image is primary. `images[]`: [field definitions](../models/BundleResponse.md#bundleresponsedataimages). |
+| `inventory_availability` | Optional | [InventoryAvailability](../models/InventoryAvailability.md#inventoryavailability) | Stock availability for one order line, returned on bundle reads and list rows. `available_quantity` counts whole bundles, up to 9,999 bundles and 9,999 license keys on the line. Flint routes tracked components together and checks each license key pool against the total quantity its components need per bundle. Both generated and pool-backed keys count toward the line's key limit. `status` is `routing_source_required` if tracked components need a usable routing source, `not_tracked` if no component tracks inventory or uses a license key pool, `out_of_stock` if the available quantity is zero, `low_stock` if at least one bundle is available and any pool is at or below its low-stock threshold, and `in_stock` otherwise. `inventory_routing_source` reports the source evaluated for tracked components and is `null` when there are none. Reading availability holds no stock and has no effect on `version`. Write responses and webhooks omit this field. See `is_available_for_sale` for sale status. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock. `inventory_availability`: [field definitions](../models/BundleResponse.md#bundleresponsedatainventory_availability). |
 | `is_available_for_sale` | Required | boolean | Whether the bundle can be sold now: it is `active`, has at least one component, every component's variant and product are `active`, and `delivery_configuration_status` isn't `action_required`. Stock isn't considered. |
 | `merchant_id` | Optional | string | Identifier of the merchant that owns this resource. Example: `"mer_01KEZF7C00KPYH1DDFPCCX3B6E"`. |
 | `metadata` | Optional | Map of string | Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them. Map values: maxLength: `4096`. `metadata`: [field definitions](../models/BundleResponse.md#bundleresponsedatametadata). |
@@ -53,6 +54,36 @@ Field definitions: [OrderResponse.data.line_items[].bundle_components[]](../mode
 An image attached to a resource, with its display properties and attachment metadata.
 
 Field definitions: [shared fields](ImageAttachmentInput.md#imageattachmentinput).
+
+### BundleResponse.data.inventory_availability
+
+Stock availability for one order line, returned on bundle reads and list rows. `available_quantity` counts whole bundles, up to 9,999 bundles and 9,999 license keys on the line. Flint routes tracked components together and checks each license key pool against the total quantity its components need per bundle. Both generated and pool-backed keys count toward the line's key limit. `status` is `routing_source_required` if tracked components need a usable routing source, `not_tracked` if no component tracks inventory or uses a license key pool, `out_of_stock` if the available quantity is zero, `low_stock` if at least one bundle is available and any pool is at or below its low-stock threshold, and `in_stock` otherwise. `inventory_routing_source` reports the source evaluated for tracked components and is `null` when there are none. Reading availability holds no stock and has no effect on `version`. Write responses and webhooks omit this field. See `is_available_for_sale` for sale status. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `available_quantity` | Optional | integer or null | The largest whole quantity one order line can buy, capped at 9,999. Zero when the line can only be backordered. For a bundle this counts whole bundles. When both routed inventory and imported license keys apply, Flint uses the lower quantity. Availability accounts for offered delivery methods where applicable and includes backorders only when checkout can accept them. Held and committed stock is excluded. `null` when `status` is `not_tracked` or `routing_source_required`. On product and bundle catalog reads, the count is available to Dashboard users and credentials with `commerce.inventory.read` or `commerce.inventory.write`. Format: `int64`. minimum: `0`. maximum: `9999`. |
+| `inventory_routing_source` | Required | [InventoryRoutingSource](../models/InventoryRoutingSource.md#inventoryroutingsource) or null | The routing source evaluated for the catalog item, payment link, or shop. For an evaluated policy, `inventory_allocation_policy_revision_id` names the revision used. `null` when no routing source applies or Flint could not select one. `inventory_routing_source`: [declared alternatives](../models/BundleResponse.md#bundleresponsedatainventory_availabilityinventory_routing_source). |
+| `status` | Required | string | Whether the line has stock or can be backordered. Values: `"in_stock"`, `"out_of_stock"`, `"not_tracked"`, `"routing_source_required"`, `"low_stock"`, `"backorder"`. |
+
+### BundleResponse.data.inventory_availability.inventory_routing_source
+
+The routing source evaluated for the catalog item, payment link, or shop. For an evaluated policy, `inventory_allocation_policy_revision_id` names the revision used. `null` when no routing source applies or Flint could not select one.
+
+Field definitions: [shared fields](CheckoutSessionResponse.md#checkoutsessionresponsedatainventory_availabilityinventory_routing_source).
+
+### BundleResponse.data.inventory_availability.inventory_routing_source variant 1
+
+anyOf InventoryRoutingSource: Where an order, payment link, or reservation routes inventory from: a fixed Location, an inventory allocation policy, or one policy revision..
+
+- Required: `type`.
+- Optional: `inventory_allocation_policy_id`, `inventory_allocation_policy_revision_id`, `location_id`.
+
+### BundleResponse.data.inventory_availability.inventory_routing_source variant 2
+
+anyOf variant 2.
+
+- Undeclared: `inventory_allocation_policy_id`, `inventory_allocation_policy_revision_id`, `location_id`, `type`.
+- Value shape: null. The routing source evaluated for the catalog item, payment link, or shop. For an evaluated policy, `inventory_allocation_policy_revision_id` names the revision used. `null` when no routing source applies or Flint could not select one. 
 
 ### BundleResponse.data.metadata
 

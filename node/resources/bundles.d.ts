@@ -12,9 +12,9 @@ import type {
     BundlesListParams,
     BundlesUpdateParams
 } from '../declarations/types-1.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -44,32 +44,40 @@ export type {
     AuthMode,
     BundleComponentVariantSummary
 } from '../declarations/types-1.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
-export type { CreateBundleRequestInput, CreateBundleComponentRequestInput, CreateBundleComponentRequest } from '../declarations/types-8.js';
-export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment } from '../declarations/types-31.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type {
+    ClientOptions,
+    CreateBundleRequestInput,
+    CreateBundleComponentRequestInput,
+    CreateBundleComponentRequest
+} from '../declarations/types-8.js';
+export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment } from '../declarations/types-32.js';
 export type {
     MetadataRequestInput,
     MetadataMap,
+    ModifierSet,
+    ModifierSetGroup,
     ModifierGroup,
     Modifier,
     ModifierOverride,
     MetadataPatchRequestInput,
     MetadataPatchRequest
-} from '../declarations/types-43.js';
-export type { MoneyValueInput, ModifierSet, ModifierSetGroup, MoneyValue, NextAction } from '../declarations/types-44.js';
+} from '../declarations/types-45.js';
+export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { CategoryReference } from '../declarations/types-5.js';
-export type { TextModifierConfig } from '../declarations/types-75.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { SelectedProductOption } from '../declarations/types-68.js';
-export type { UpdateBundleRequestInput, UpdateBundleComponentRequestInput, UpdateBundleComponentRequest } from '../declarations/types-76.js';
-export { makeCreateBundleComponentRequest, makeCreateBundleRequest } from '../declarations/types-82.js';
-export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-88.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-89.js';
-export { makeUpdateBundleComponentRequest, makeUpdateBundleRequest } from '../declarations/types-94.js';
+export type { InventoryAvailability } from '../declarations/types-33.js';
+export type { InventoryRoutingSource } from '../declarations/types-35.js';
+export type { TextModifierConfig } from '../declarations/types-77.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { SelectedProductOption } from '../declarations/types-70.js';
+export type { UpdateBundleRequestInput, UpdateBundleComponentRequestInput, UpdateBundleComponentRequest } from '../declarations/types-78.js';
+export { makeCreateBundleComponentRequest, makeCreateBundleRequest } from '../declarations/types-85.js';
+export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-90.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
+export { makeUpdateBundleComponentRequest, makeUpdateBundleRequest } from '../declarations/types-97.js';
 export interface BundlesResource {
     /**
  * Creates a bundle: several product variants sold as one line at a single price. Send `name` and
@@ -107,7 +115,7 @@ export interface BundlesResource {
  */
     delete(bundle_id: InputValue<string>, params?: BundlesDeleteParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<Bundle, BundleResponse>>;
     /**
- * Returns one bundle by ID, with its price, components, and whether it is available for sale.
+ * Returns one bundle by ID with its price, components, sale status, and stock availability.
  *
  * `GET /v1/bundles/{bundle_id}`
  * @param bundle_id Flint bundle ID. Must be a valid ID with prefix bun_. Malformed IDs return 400

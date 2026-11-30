@@ -53,13 +53,13 @@ final class CLILoginAuthContextInput extends Model {
      */
     public function getName(): string { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
-    /** ID of the CLI login grant. Example: "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31".
+    /** ID of the authorization grant backing the CLI login or assistant connection. Example: "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31".
      * @return string
      * @throws SdkError When oauth_grant_id is omitted; use hasOauthGrantId() or valueOrDefault().
      */
     public function getOauthGrantId(): string { return $this->get('oauth_grant_id'); }
     public function hasOauthGrantId(): bool { return $this->has('oauth_grant_id'); }
-    /** ID of the CLI session. Example: "session_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".
+    /** Stable ID of the CLI session or assistant connection. It matches oauth_session_id in the token response. Example: "session_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".
      * @return string
      * @throws SdkError When oauth_session_id is omitted; use hasOauthSessionId() or valueOrDefault().
      */

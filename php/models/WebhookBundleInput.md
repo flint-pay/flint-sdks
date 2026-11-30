@@ -2,7 +2,7 @@
 
 ## WebhookBundleInput
 
-The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`.
+The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
 
 Request input.
 

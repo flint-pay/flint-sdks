@@ -89,7 +89,7 @@ final class WebhookSnapshotInvoicePaymentAttemptInput extends Model {
      */
     public function getPaymentIntentId(): string { return $this->get('payment_intent_id'); }
     public function hasPaymentIntentId(): bool { return $this->has('payment_intent_id'); }
-    /** How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit".
+    /** How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * @return string
      * @throws SdkError When rail is omitted; use hasRail() or valueOrDefault().
      */

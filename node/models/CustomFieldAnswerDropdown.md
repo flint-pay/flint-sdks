@@ -2,7 +2,7 @@
 
 ## CustomFieldAnswerDropdown
 
-One answer to a payment link custom field, with the field as it was when checkout started. `custom_field_type` determines the type of `value`.
+One answer to a checkout session or payment link question. `custom_field_type` determines the type of `value`.
 
 
 
@@ -13,8 +13,8 @@ One answer to a payment link custom field, with the field as it was when checkou
 | `custom_field_type` | Required | string | The kind of field answered, which determines the type of `value`. Values: `"dropdown"`. |
 | `key` | Required | string | The field's `key` when checkout started. minLength: `1`. maxLength: `243`. |
 | `label` | Required | string | The question the buyer saw: the field's `label` when checkout started. minLength: `1`. maxLength: `255`. |
-| `payment_link_custom_field_id` | Required | string | ID of the payment link custom field the buyer answered. The link may have changed or removed the field since. pattern: `^plcf_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"plcf_01KEZF7C00JBQMP98WBXZA3RHS"`. |
-| `value` | Required | (string or boolean) and string | The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for `checkbox`. minLength: `1`. maxLength: `4096`. The option the buyer chose, exactly as the link listed it when checkout started. The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for `checkbox`. minLength: `1`. maxLength: `4096`. The option the buyer chose, exactly as the link listed it when checkout started. `value`: [declared alternatives](../models/CustomFieldAnswer.md#customfieldanswer-variant-3value). |
+| `payment_link_custom_field_id` | Optional | string | Present for payment link answers. Identifies the payment link field the buyer answered, even if the link has since changed. pattern: `^plcf_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"plcf_01KEZF7C00JBQMP98WBXZA3RHS"`. |
+| `value` | Required | (string or boolean) and string | The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for `checkbox`. minLength: `1`. maxLength: `4096`. The option the buyer chose when checkout started. Only the last four digits of a stored card number are visible. The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for `checkbox`. minLength: `1`. maxLength: `4096`. The option the buyer chose when checkout started. Only the last four digits of a stored card number are visible. `value`: [declared alternatives](../models/CustomFieldAnswer.md#customfieldanswer-variant-3value). |
 
 ### CustomFieldAnswerDropdown.value
 

@@ -12,14 +12,16 @@ Response model.
 | `api_key_id` | Optional | string | ID of the API key. |
 | `auth_type` | Required | string | Credential type that selects this object's fields. Values: `"workload_identity"`. |
 | `can_manage_api_keys` | Optional | boolean | Whether the onboarding user's role permits managing API keys. |
+| `client_id` | Optional | string | Registered OAuth client ID for the assistant. |
+| `client_name` | Optional | string | Flint’s display name for the assistant. |
 | `context_id` | Optional | string | ID of the selected CLI context. |
 | `expires_at` | Required | string | Time the credential expires; absent for keys without an expiry. Format: `date-time`. |
 | `fresh_verification_expires_at` | Optional | string | Time fresh identity verification expires; it may be in the past. Format: `date-time`. |
 | `merchant_id` | Required | (string or null) and string | Merchant the credential acts for. Null when an onboarding session has no merchant yet. Merchant the credential acts for. Merchant the credential acts for. Null when an onboarding session has no merchant yet. Merchant the credential acts for. |
 | `mode` | Required | string | Whether the credential acts in test or live mode. Values: `"test"`, `"live"`. |
 | `name` | Required | string | Name of the key, CLI context, or workload identity. |
-| `oauth_grant_id` | Optional | string | ID of the CLI login grant. |
-| `oauth_session_id` | Optional | string | ID of the CLI session. |
+| `oauth_grant_id` | Optional | string | ID of the authorization grant backing the CLI login or assistant connection. |
+| `oauth_session_id` | Optional | string | Stable ID of the CLI session or assistant connection. It matches oauth_session_id in the token response. |
 | `organization_id` | Optional | string | Organization selected by the key's access scope, when available. |
 | `partner_app_id` | Optional | string | ID of the partner app. |
 | `partner_app_install_id` | Optional | string or null | ID of the partner app install. Null when the API key is not linked to an install. |

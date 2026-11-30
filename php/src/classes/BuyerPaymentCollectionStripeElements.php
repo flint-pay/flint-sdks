@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read ?MoneyValue $amount_money
+ * @property-read ?string $capture_method
  * @property-read ?list<string> $digital_wallets
  * @property-read string $mode
  * @property-read string $next_step
@@ -14,13 +15,18 @@ namespace Flint;
  * @property-read string $submit_to
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerPaymentCollectionStripeElements extends Model {
-    /** @param array{'amount_money'?: mixed, 'digital_wallets'?: list<string>, 'mode': string, 'next_step': string, 'payment_method_creation': string, 'payment_method_options'?: \stdClass, 'payment_method_types': list<string>, 'payment_options': list<string>, 'selectable_payment_intents'?: list<object{'amount_money': mixed, 'last_payment_error'?: mixed, 'payment_collection'?: mixed, 'payment_intent_id': string, 'status': string, 'tip_money': mixed}>, 'submit_to': string, ...}|object $values */
+    /** @param array{'amount_money'?: mixed, 'capture_method'?: string, 'digital_wallets'?: list<string>, 'mode': string, 'next_step': string, 'payment_method_creation': string, 'payment_method_options'?: \stdClass, 'payment_method_types': list<string>, 'payment_options': list<string>, 'selectable_payment_intents'?: list<object{'amount_money': mixed, 'last_payment_error'?: mixed, 'payment_collection'?: mixed, 'payment_intent_id': string, 'status': string, 'tip_money': mixed}>, 'submit_to': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerPaymentCollectionStripeElements')); }
     /** Amount and currency used to initialize the payment form. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return ?MoneyValue
      */
     public function getAmountMoney(): ?MoneyValue { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
+    /** Present on payments that use manual capture. Pass this value as captureMethod when you create Stripe Elements. Value enum: "manual".
+     * @return ?string
+     */
+    public function getCaptureMethod(): ?string { return $this->get('capture_method'); }
+    public function hasCaptureMethod(): bool { return $this->has('capture_method'); }
     /** Deprecated: use payment_options. Digital wallets that the payment form can offer. Removed in a later release. [] (Value): string.
      * @return ?list<string>
      */

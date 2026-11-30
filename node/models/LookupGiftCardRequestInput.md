@@ -2,15 +2,5 @@
 
 ## LookupGiftCardRequestInput
 
-Request input. Response: [LookupGiftCardRequest](../models/LookupGiftCardRequest.md#lookupgiftcardrequest).
-
-The request body for: Look up a gift card code.
-
-
-
-
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `code` | Required | string | The gift card's code. Spaces and hyphens are ignored. minLength: `1`. |
+Request input. Response: [LookupGiftCardRequest](../models/LookupGiftCardRequest.md#lookupgiftcardrequest). Fields, descriptions and enum values are shared with that model; request enums accept only the listed values.
 

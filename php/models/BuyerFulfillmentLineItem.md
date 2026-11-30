@@ -13,6 +13,7 @@ Response model.
 | `order_id` | Required | string | Order that owns the referenced line item. |
 | `order_line_item_id` | Required | string | Order line whose quantity is allocated to the fulfillment. |
 | `quantity` | Required | integer | Whole-number quantity in component units for a bundle component, or line units otherwise; fractional quantities are not supported. Format: `int64`. |
+| `refunded_quantity` | Required | integer | Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. Format: `int64`. minimum: `0`. |
 
 ### BuyerFulfillmentLineItem.modifiers[]
 

@@ -74,7 +74,7 @@ final class DisputesListInput extends Model {
      */
     public function getCaseType(): mixed { return $this->get('case_type'); }
     public function hasCaseType(): bool { return $this->has('case_type'); }
-    /** Filter by whether a merchant response is needed now. True includes needs_response and inquiry_needs_response disputes that allow evidence and whose evidence deadline has not passed; false includes the remaining disputes.
+    /** Filter by whether a merchant response is needed now. True includes disputes that need a response and whose response window is open. This includes disputes the merchant must respond to in the payment provider's dashboard. False includes the remaining disputes.
      * @return bool
      * @throws SdkError When is_action_required is omitted; use hasIsActionRequired() or valueOrDefault().
      */

@@ -27,6 +27,10 @@ Field definitions: [BuyerSubscriptionPlanChangeResultResponse.data.order variant
 
 Field definitions: [OrderResponse.data.authorization_amounts](../models/OrderResponse.md#orderresponsedataauthorization_amounts).
 
+### BuyerOrderListResponse.data[].available_store_credit[]
+
+Field definitions: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
+
 ### BuyerOrderListResponse.data[].buyer_actions[]
 
 Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
@@ -65,7 +69,7 @@ Field definitions: [OrderResponse.data.gift_card_settlements[]](../models/OrderR
 
 ### BuyerOrderListResponse.data[].gift_cards[]
 
-Field definitions: [OrderResponse.data.gift_cards[]](../models/OrderResponse.md#orderresponsedatagift_cards).
+Field definitions: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
 
 ### BuyerOrderListResponse.data[].line_items[]
 
