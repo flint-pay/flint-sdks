@@ -128,7 +128,8 @@ export function webhookConfigPath(root) {
   };
   for (const [name, field] of Object.entries(beta16OptionalFields)) {
     const schema = schemas[name];
-    schemas[name] = { ...schema, required: schema.required.filter((key) => key !== field) };
+    if (schema?.required?.includes(field))
+      schemas[name] = { ...schema, required: schema.required.filter((key) => key !== field) };
   }
 
   const config = JSON.parse(readFileSync(join(root, "sdk.json"), "utf8"));
