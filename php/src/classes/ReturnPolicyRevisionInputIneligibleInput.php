@@ -10,7 +10,6 @@ namespace Flint;
  * @property-read bool $is_merchandise_return_required
  * @property-read int $priority
  * @property-read string $receipt_disposition_mode
- * @property-read string $receiving_location_id
  * @property-read string $resolution_selection_mode
  * @property-read ReturnRestockingFeePolicyRequestInput|array<array-key, mixed>|\stdClass $restocking_fee
  * @property-read ReturnShippingPolicyRequestInput|array<array-key, mixed>|\stdClass $return_shipping
@@ -18,9 +17,9 @@ namespace Flint;
  * @property-read ReturnPolicyScopeRequestInput|array<array-key, mixed>|\stdClass $scope
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnPolicyRevisionInputIneligibleInput extends Model {
-    /** @param array{'approval_mode': string, 'automatic_resolution_type'?: string, 'eligibility_result': string, 'ineligibility_reason': string, 'is_inspection_required'?: bool, 'is_merchandise_return_required': bool, 'priority': int, 'receipt_disposition_mode'?: string, 'receiving_location_id'?: string, 'resolution_selection_mode'?: string, 'restocking_fee'?: ReturnRestockingFeePolicyRequestInput|array<array-key, mixed>|\stdClass, 'return_shipping'?: ReturnShippingPolicyRequestInput|array<array-key, mixed>|\stdClass, 'return_window'?: ReturnWindowRequestInput|array<array-key, mixed>|\stdClass, 'scope': ReturnPolicyScopeRequestInput|array<array-key, mixed>|\stdClass}|object $values */
+    /** @param array{'approval_mode'?: string, 'automatic_resolution_type'?: string, 'eligibility_result': string, 'ineligibility_reason': string, 'is_inspection_required'?: bool, 'is_merchandise_return_required'?: bool, 'priority': int, 'receipt_disposition_mode'?: string, 'resolution_selection_mode'?: string, 'restocking_fee'?: ReturnRestockingFeePolicyRequestInput|array<array-key, mixed>|\stdClass, 'return_shipping'?: ReturnShippingPolicyRequestInput|array<array-key, mixed>|\stdClass, 'return_window'?: ReturnWindowRequestInput|array<array-key, mixed>|\stdClass, 'scope': ReturnPolicyScopeRequestInput|array<array-key, mixed>|\stdClass}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnPolicyRevisionInputIneligibleInput')); }
-    /** Whether Flint approves eligible lines automatically or waits for merchant review. Automatic approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
+    /** Whether Flint approves eligible lines automatically or waits for merchant review. Required for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores `manual`. Value enum: "automatic", "manual".
      * @return string
      * @throws SdkError When approval_mode is omitted; use hasApprovalMode() or valueOrDefault().
      */
@@ -50,7 +49,7 @@ final class ReturnPolicyRevisionInputIneligibleInput extends Model {
      */
     public function getIsInspectionRequired(): bool { return $this->get('is_inspection_required'); }
     public function hasIsInspectionRequired(): bool { return $this->has('is_inspection_required'); }
-    /** Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the Return settles the money.
+    /** Whether the buyer has to send the merchandise back. Required for `eligible` and `review_required`. On an `ineligible` revision, omit this field or set it to `false`. Omit this field or set it to `false`. Value enum: false.
      * @return bool
      * @throws SdkError When is_merchandise_return_required is omitted; use hasIsMerchandiseReturnRequired() or valueOrDefault().
      */
@@ -68,12 +67,6 @@ final class ReturnPolicyRevisionInputIneligibleInput extends Model {
      */
     public function getReceiptDispositionMode(): string { return $this->get('receipt_disposition_mode'); }
     public function hasReceiptDispositionMode(): bool { return $this->has('receipt_disposition_mode'); }
-    /** Where returned merchandise is sent. Required when is_merchandise_return_required is true. Presence is checked when the revision is written; whether the Location exists, is active, and carries a postal address is checked when the policy is activated. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     * @return string
-     * @throws SdkError When receiving_location_id is omitted; use hasReceivingLocationId() or valueOrDefault().
-     */
-    public function getReceivingLocationId(): string { return $this->get('receiving_location_id'); }
-    public function hasReceivingLocationId(): bool { return $this->has('receiving_location_id'); }
     /** Who picks an automatic outcome. Value enum: "policy_default", "buyer_requested".
      * @return string
      * @throws SdkError When resolution_selection_mode is omitted; use hasResolutionSelectionMode() or valueOrDefault().

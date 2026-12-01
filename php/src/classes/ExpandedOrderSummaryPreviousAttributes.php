@@ -55,7 +55,7 @@ final class ExpandedOrderSummaryPreviousAttributes extends Model {
      */
     public function getDeferredPromotions(): array|null { return $this->get('deferred_promotions'); }
     public function hasDeferredPromotions(): bool { return $this->has('deferred_promotions'); }
-    /** Aggregate progress across the order's fulfillment quantities. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed". anyOf[1] (Value): string. Aggregate progress across the order's fulfillment quantities. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed". anyOf[2] (Value): null.
+    /** Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed". anyOf[1] (Value): string. Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed". anyOf[2] (Value): null.
      * @return string|null
      */
     public function getFulfillmentStatus(): string|null { return $this->get('fulfillment_status'); }

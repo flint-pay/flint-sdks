@@ -77,7 +77,7 @@ anyOf variant 2.
 | `payment_splits` | Optional | [PartnerEnvironmentGrantPaymentSplitsPreviousAttributes](../models/PartnerEnvironmentGrantPaymentSplitsPreviousAttributes.md#partnerenvironmentgrantpaymentsplitspreviousattributes) or null | The merchant's approval to receive split funds from the app in this mode, present while it lasts. A merchant approves by authorizing an app that declares payment_splits. The approval ends when the app removes payment_splits, or when the merchant or you revoke this grant or the install; authorizing again approves again. A payment's splits to this seller need the approval in the payment's mode. `payment_splits`: [declared alternatives](../models/EnvironmentGrantRevokedEvent.md#environmentgrantrevokedeventdata-fields-1previous_attributespayment_splits). |
 | `platform_fee_cap` | Optional | [PlatformFeeCapPreviousAttributes](../models/PlatformFeeCapPreviousAttributes.md#platformfeecappreviousattributes) or null | The platform fee cap the merchant approved for this mode: what the app's cap was when the merchant approved it, lowered at once whenever the app lowers its cap. Absent when the merchant approved none. A higher app cap applies only after the merchant authorizes again. |
 | `revoked_at` | Optional | string or null | RFC3339 timestamp. `revoked_at`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at). |
-| `revoked_by_user_id` | Optional | string or null | ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke. `revoked_by_user_id`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1revoked_by_user_id). |
+| `revoked_by_user_id` | Optional | string or null | Flint omits this field to protect merchant identities. `revoked_by_user_id`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1revoked_by_user_id). |
 | `sandbox_id` | Optional | string or null | ID of the sandbox this resource belongs to. `sandbox_id`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1sandbox_id). |
 | `status` | Optional | string or null | Where the grant is in its lifecycle. Only an active grant gives the app access to its environment. Values: `"pending_exchange"`, `"active"`, `"revoked"`. `status`: [declared alternatives](../models/EnvironmentGrantRevokedEvent.md#environmentgrantrevokedeventdata-fields-1previous_attributesstatus). |
 | `supported_actions` | Optional | Array of string or null | Lifecycle actions Flint accepts now. Revoke is accepted for pending and active grants and returns the current grant when it is already revoked. Items values: `"revoke"`. `supported_actions`: [declared alternatives](../models/EnvironmentGrantRevokedEvent.md#environmentgrantrevokedeventdata-fields-1previous_attributessupported_actions). |
@@ -153,15 +153,15 @@ Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.p
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.revoked_by_user_id variant 1
 
-anyOf variant 1: ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke..
+anyOf variant 1: Flint omits this field to protect merchant identities..
 
-- Value shape: string. ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke. ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke. Example: `"usr_01KEZF7C00YC8757ZYP9727JM0"`. 
+- Value shape: string. Flint omits this field to protect merchant identities. Flint omits this field to protect merchant identities. Example: `"usr_01KEZF7C00YC8757ZYP9727JM0"`. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.revoked_by_user_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke. 
+- Value shape: null. Flint omits this field to protect merchant identities. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.sandbox_id
 
@@ -193,15 +193,15 @@ Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.p
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.installed_by_user_id variant 1
 
-anyOf variant 1: ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded..
+anyOf variant 1: ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries..
 
-- Value shape: string. ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded. 
+- Value shape: string. ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.installed_by_user_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded. 
+- Value shape: null. ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.merchant_id
 
@@ -285,15 +285,15 @@ anyOf variant 2.
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.revoked_by_user_id variant 1
 
-anyOf variant 1: ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it..
+anyOf variant 1: ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries..
 
-- Value shape: string. ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it. 
+- Value shape: string. ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.revoked_by_user_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it. 
+- Value shape: null. ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.status
 

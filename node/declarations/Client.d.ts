@@ -1,8 +1,8 @@
 import type { Result, WithResponseInfo, InputValue, WebhookHeaders as _SdkWebhookHeaders } from '../runtime.js';
-import type { ClientOptions } from './types-7.js';
-import type { VerifiedWebhook } from './types-79.js';
-import type { WebhookVerificationOptions } from './types-81.js';
-import type { verifyWebhook, verifyWebhookAsync } from './types-96.js';
+import type { ClientOptions } from './types-8.js';
+import type { VerifiedWebhook } from './types-81.js';
+import type { WebhookVerificationOptions } from './types-83.js';
+import type { verifyWebhook, verifyWebhookAsync } from './types-99.js';
 /** API client; see README.md and RUNTIME.md#clientoptions. */
 export declare class Client {
     constructor(options?: ClientOptions);
@@ -47,11 +47,13 @@ export declare class Client {
     readonly fulfillmentNotifications: import('../resources/fulfillmentNotifications.js').FulfillmentNotificationsResource;
     readonly fulfillments: import('../resources/fulfillments.js').FulfillmentsResource;
     readonly giftCardFundingDispositions: import('../resources/giftCardFundingDispositions.js').GiftCardFundingDispositionsResource;
+    readonly giftCardImportAllowances: import('../resources/giftCardImportAllowances.js').GiftCardImportAllowancesResource;
     readonly giftCardLoads: import('../resources/giftCardLoads.js').GiftCardLoadsResource;
     readonly giftCardNotifications: import('../resources/giftCardNotifications.js').GiftCardNotificationsResource;
     readonly giftCardRedemptions: import('../resources/giftCardRedemptions.js').GiftCardRedemptionsResource;
     readonly giftCardTransactions: import('../resources/giftCardTransactions.js').GiftCardTransactionsResource;
     readonly giftCards: import('../resources/giftCards.js').GiftCardsResource;
+    readonly imports: import('../resources/imports.js').ImportsResource;
     readonly inventoryAdjustments: import('../resources/inventoryAdjustments.js').InventoryAdjustmentsResource;
     readonly inventoryAllocationPolicies: import('../resources/inventoryAllocationPolicies.js').InventoryAllocationPoliciesResource;
     readonly inventoryCounts: import('../resources/inventoryCounts.js').InventoryCountsResource;
@@ -76,6 +78,7 @@ export declare class Client {
     readonly merchantSignups: import('../resources/merchantSignups.js').MerchantSignupsResource;
     readonly modifierGroups: import('../resources/modifierGroups.js').ModifierGroupsResource;
     readonly modifierSets: import('../resources/modifierSets.js').ModifierSetsResource;
+    readonly notificationContacts: import('../resources/notificationContacts.js').NotificationContactsResource;
     readonly oauth: import('../resources/oauth.js').OauthResource;
     readonly onboarding: import('../resources/onboarding.js').OnboardingResource;
     readonly openapi: import('../resources/openapi.js').OpenapiResource;
@@ -98,10 +101,12 @@ export declare class Client {
     readonly platformFeePayouts: import('../resources/platformFeePayouts.js').PlatformFeePayoutsResource;
     readonly platformFees: import('../resources/platformFees.js').PlatformFeesResource;
     readonly priceLists: import('../resources/priceLists.js').PriceListsResource;
+    readonly pricePreviews: import('../resources/pricePreviews.js').PricePreviewsResource;
     readonly products: import('../resources/products.js').ProductsResource;
     readonly promotionCodes: import('../resources/promotionCodes.js').PromotionCodesResource;
     readonly promotions: import('../resources/promotions.js').PromotionsResource;
     readonly readers: import('../resources/readers.js').ReadersResource;
+    readonly refundPreviews: import('../resources/refundPreviews.js').RefundPreviewsResource;
     readonly refunds: import('../resources/refunds.js').RefundsResource;
     readonly rememberedBuyers: import('../resources/rememberedBuyers.js').RememberedBuyersResource;
     readonly reportDownloads: import('../resources/reportDownloads.js').ReportDownloadsResource;

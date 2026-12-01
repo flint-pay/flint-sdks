@@ -8,6 +8,7 @@ namespace Flint;
  * @property-read string $order_id
  * @property-read string $payment_intent_id
  * @property-read string $customer_id
+ * @property-read string $origin
  * @property-read list<string>|string $status
  * @property-read list<string>|string $reason
  * @property-read int $min_amount
@@ -27,7 +28,7 @@ namespace Flint;
  * @property-read list<string>|string $expand
  * Presence-aware input; omitted fields throw when accessed. */
 final class RefundsListParams extends Model {
-    /** @param array{'idempotency_key'?: string, 'page_size'?: int, 'page_token'?: string, 'order_id'?: string, 'payment_intent_id'?: string, 'customer_id'?: string, 'status'?: list<string>|string, 'reason'?: list<string>|string, 'min_amount'?: int, 'max_amount'?: int, 'currency'?: string, 'external_reference_id'?: string, 'credit_note_id'?: string, 'return_id'?: string, 'return_resolution_id'?: string, 'query'?: string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'idempotency_key'?: string, 'page_size'?: int, 'page_token'?: string, 'order_id'?: string, 'payment_intent_id'?: string, 'customer_id'?: string, 'origin'?: string, 'status'?: list<string>|string, 'reason'?: list<string>|string, 'min_amount'?: int, 'max_amount'?: int, 'currency'?: string, 'external_reference_id'?: string, 'credit_note_id'?: string, 'return_id'?: string, 'return_resolution_id'?: string, 'query'?: string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('RefundsListParams')); }
     /** Filter by the original Idempotency-Key, after trimming surrounding whitespace. Matching is exact and case-sensitive. Returns only resources created in your caller namespace, plus resources created before caller scoping under the original key. Returns current authorized resources, not the recorded response. A pending resource does not prove that the operation succeeded, and an empty list does not prove that it had no effect. A match can show `idempotency_key: null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
      * @return string
@@ -65,6 +66,12 @@ final class RefundsListParams extends Model {
      */
     public function getCustomerId(): string { return $this->get('customer_id'); }
     public function hasCustomerId(): bool { return $this->has('customer_id'); }
+    /** Exact match on the refund origin. Value enum: "flint", "provider_dashboard".
+     * @return string
+     * @throws SdkError When origin is omitted; use hasOrigin() or valueOrDefault().
+     */
+    public function getOrigin(): string { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Filter by refund status. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "pending", "succeeded", "partially_succeeded", "failed". Value enum: "pending", "succeeded", "partially_succeeded", "failed". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "pending", "succeeded", "partially_succeeded", "failed". anyOf[1][] (Value): string.  Value enum: "pending", "succeeded", "partially_succeeded", "failed". anyOf[2] (Value): string.  Value enum: "pending", "succeeded", "partially_succeeded", "failed".
      * @return list<string>|string
      * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
@@ -101,7 +108,7 @@ final class RefundsListParams extends Model {
      */
     public function getExternalReferenceId(): string { return $this->get('external_reference_id'); }
     public function hasExternalReferenceId(): bool { return $this->has('external_reference_id'); }
-    /** Exact match on the credit note whose credit was refunded. Unknown or other-merchant IDs return an empty page. pattern: ^cn_[0-9A-HJKMNP-TV-Z]{26}$. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H".
+    /** Exact match on the credit note through which the refund was requested. Unknown or other-merchant IDs return an empty page. pattern: ^cn_[0-9A-HJKMNP-TV-Z]{26}$. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H".
      * @return string
      * @throws SdkError When credit_note_id is omitted; use hasCreditNoteId() or valueOrDefault().
      */

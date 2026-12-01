@@ -5,6 +5,7 @@ namespace Flint;
  * @property-read AddressPreviousAttributes|null $billing_address
  * @property-read string|null $created_at
  * @property-read string|null $customer_id
+ * @property-read string|null $customer_since_at
  * @property-read string|null $default_invoice_payment_term_id
  * @property-read ExpandedPaymentMethodSummaryPreviousAttributes|null $default_payment_method
  * @property-read string|null $default_payment_method_id
@@ -12,9 +13,11 @@ namespace Flint;
  * @property-read string|null $external_reference_id
  * @property-read string|null $internal_note
  * @property-read bool|null $is_merchant_verified
+ * @property-read MarketingConsentPreviousAttributes|null $marketing_consent
  * @property-read string|null $merchant_id
  * @property-read array<array-key, string>|null $metadata
  * @property-read string|null $name
+ * @property-read string|null $origin
  * @property-read string|null $phone
  * @property-read string|null $price_list_id
  * @property-read CustomerReceivablesPreviousAttributes|null $receivables
@@ -28,7 +31,7 @@ namespace Flint;
  * @property-read int|null $version
  * Presence-aware response; omitted optional fields return null. */
 final class CustomerUpdatedMerchantEventDataPreviousAttributes extends Model {
-    /** @param array{'billing_address'?: mixed, 'created_at'?: mixed, 'customer_id'?: mixed, 'default_invoice_payment_term_id'?: mixed, 'default_payment_method'?: mixed, 'default_payment_method_id'?: mixed, 'email'?: mixed, 'external_reference_id'?: mixed, 'internal_note'?: mixed, 'is_merchant_verified'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'name'?: mixed, 'phone'?: mixed, 'price_list_id'?: mixed, 'receivables'?: mixed, 'segment'?: mixed, 'shipping_address'?: mixed, 'status'?: mixed, 'tax_exempt'?: mixed, 'tax_identity'?: mixed, 'test_clock_id'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
+    /** @param array{'billing_address'?: mixed, 'created_at'?: mixed, 'customer_id'?: mixed, 'customer_since_at'?: mixed, 'default_invoice_payment_term_id'?: mixed, 'default_payment_method'?: mixed, 'default_payment_method_id'?: mixed, 'email'?: mixed, 'external_reference_id'?: mixed, 'internal_note'?: mixed, 'is_merchant_verified'?: mixed, 'marketing_consent'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'name'?: mixed, 'origin'?: mixed, 'phone'?: mixed, 'price_list_id'?: mixed, 'receivables'?: mixed, 'segment'?: mixed, 'shipping_address'?: mixed, 'status'?: mixed, 'tax_exempt'?: mixed, 'tax_identity'?: mixed, 'test_clock_id'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CustomerUpdatedMerchantEventDataPreviousAttributes')); }
     /** The customer's default billing address: a copy of the address of the saved address marked is_default_billing. Read-only; change it through /v1/customers/{customer_id}/addresses. Flint taxes orders with no other tax location at this address. `null` when no saved address is the billing default. anyOf[1] (Value): {@see AddressPreviousAttributes}. anyOf[2] (Value): null.
      * @return AddressPreviousAttributes|null
@@ -45,6 +48,11 @@ final class CustomerUpdatedMerchantEventDataPreviousAttributes extends Model {
      */
     public function getCustomerId(): string|null { return $this->get('customer_id'); }
     public function hasCustomerId(): bool { return $this->has('customer_id'); }
+    /** When this person became your customer. Null when unset. Available on merchant responses. anyOf[1] (Value): string. When this person became your customer. Null when unset. Available on merchant responses. Format: date-time. anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getCustomerSinceAt(): string|null { return $this->get('customer_since_at'); }
+    public function hasCustomerSinceAt(): bool { return $this->has('customer_since_at'); }
     /** ID of the invoice payment term that applies to this customer's invoices created with `payment_due.type` set to `customer_default`. Absent when none is set. anyOf[1] (Value): string. ID of the invoice payment term that applies to this customer's invoices created with `payment_due.type` set to `customer_default`. Absent when none is set. anyOf[2] (Value): null.
      * @return string|null
      */
@@ -80,6 +88,11 @@ final class CustomerUpdatedMerchantEventDataPreviousAttributes extends Model {
      */
     public function getIsMerchantVerified(): bool|null { return $this->get('is_merchant_verified'); }
     public function hasIsMerchantVerified(): bool { return $this->has('is_merchant_verified'); }
+    /** Current consent to receive the merchant’s marketing email. Absent until a grant is recorded. A withdrawal retains the grant evidence. anyOf[1] (Value): {@see MarketingConsentPreviousAttributes}. anyOf[2] (Value): null.
+     * @return MarketingConsentPreviousAttributes|null
+     */
+    public function getMarketingConsent(): MarketingConsentPreviousAttributes|null { return $this->get('marketing_consent'); }
+    public function hasMarketingConsent(): bool { return $this->has('marketing_consent'); }
     /** ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the merchant this resource belongs to. anyOf[2] (Value): null.
      * @return string|null
      */
@@ -95,6 +108,11 @@ final class CustomerUpdatedMerchantEventDataPreviousAttributes extends Model {
      */
     public function getName(): string|null { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
+    /** `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Value enum: "flint", "provider_dashboard", "imported". anyOf[1] (Value): string. `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Value enum: "flint", "provider_dashboard", "imported". anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getOrigin(): string|null { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Customer phone number. `null` when none is set. anyOf[1] (Value): string. Customer phone number. `null` when none is set. anyOf[2] (Value): null.
      * @return string|null
      */

@@ -19,20 +19,20 @@ Send only fields to change. Omitted fields keep their stored values. null clears
 | `images` | Optional | Array of [ImageRequest](../models/ImageRequest.md#imagerequest) | Replaces the authored variant gallery atomically. Send [] to clear it and resume product-image inheritance. minItems: `0`. maxItems: `8`. |
 | `inventory_item` | Optional | [InventoryItemCreateRequest](../models/InventoryItemCreateRequest.md#inventoryitemcreaterequest) | New inventory item to create and track for this variant. Send either inventory_item or inventory_item_id. Inventory item details you supply when creating an inventory item for a product variant: `name`, `sku`, `barcode`, and metadata. |
 | `inventory_item_id` | Optional | string or null | Inventory item tracked by this variant. Send null to stop tracking inventory. minLength: `1`. Example: `"invi_01KEZF7C00A6YEM25MTHW2MPZY"`. |
-| `license_key_configuration` | Optional | [LicenseKeyConfigurationRequest](../models/LicenseKeyConfigurationRequest.md#licensekeyconfigurationrequest) or null | Replaced as a whole: send every field you want to keep. Only product_type digital supports this setting. It adds no delivery requirement and is independent of the delivery profile. Send null to remove every value you set in this section. Omission preserves it on update. |
+| `license_key_configuration` | Optional | [LicenseKeyConfigurationRequest](../models/LicenseKeyConfigurationRequest.md#licensekeyconfigurationrequest) or null | Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and service products. Payment triggers issuance for one-time orders, independent of delivery. Subscription plans accept generated keys. A pool variant can also track an inventory item. Both sources must have stock for checkout. Send null to clear the setting. Omission preserves it on update. |
 | `line_item_tax_category` | Optional | string or null | Flint line-item tax category to store. Send null to clear it and use the merchant default. Returns 409 ACTION_NOT_ALLOWED with reason mixed_tax_treatment and blocking_resources if a containing bundle would become mixed. Values: [13 declared values](#updateproductvariantrequest-line_item_tax_category-values). |
 | `metadata` | Optional | [MetadataPatchRequest](../models/MetadataPatchRequest.md#metadatapatchrequest) or null | Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge by key, set a key to null to remove it, or set metadata to null to clear all caller-owned metadata. An empty object makes no change. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. This operation also limits the metadata object you send, before merging: at most 50 keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8 bytes of keys plus values. |
 | `modifier_set_id` | Optional | string or null | Attached modifier set. Send null on update to remove it. minLength: `1`. Example: `"ms_01KEZF7C007EWZVVFAWVJJM8NR"`. |
 | `name` | Optional | string or null | Send null to clear it. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. maxLength: `255`. |
 | `position` | Optional | integer | Display order among the product's variants, starting at zero. Format: `int32`. |
-| `quantity_price_breaks` | Optional | Array of [QuantityPriceBreak](../models/QuantityPriceBreak.md#quantitypricebreak) | Complete array of up to 10 quantity price breaks. Replaces the whole array; [] clears it and omission preserves it on update. Minimum quantities start at 2 and strictly increase. Unit prices strictly decrease from the base unit price and use its currency. Gift card variants reject a nonempty array. null is invalid. Include expected_version on update to reject a concurrent variant change. maxItems: `10`. `quantity_price_breaks[]`: [field definitions](../models/PriceListPriceRequest.md#pricelistpricerequestquantity_price_breaks). |
+| `quantity_price_breaks` | Optional | Array of [QuantityPriceBreak](../models/QuantityPriceBreak.md#quantitypricebreak) | Complete array of up to 10 quantity price breaks. Replaces the whole array; [] clears it and omission preserves it on update. Minimum quantities start at 2 and strictly increase. Unit prices strictly decrease from the base unit price and use its currency. Gift card variants reject a nonempty array. null is invalid. Include expected_version on update to reject a concurrent variant change. maxItems: `10`. `quantity_price_breaks[]`: [field definitions](../models/ImportProductVariantRequest.md#importproductvariantrequestquantity_price_breaks). |
 | `release_date` | Optional | string or null | Calendar release date in YYYY-MM-DD format. Omit to preserve it; send null to clear it. Existing order line dates do not change. Format: `date`. minLength: `1`. Example: `"2026-08-02"`. |
 | `selected_options` | Optional | Array of [ProductVariantSelectedOptionRequest](../models/ProductVariantSelectedOptionRequest.md#productvariantselectedoptionrequest) | Option name and value selections for this variant. When present on an update, replaces the entire selection. Omit to leave unchanged. Select one active value for every active option. null is invalid. |
 | `sku` | Optional | string or null | Send null to clear it. minLength: `1`. maxLength: `100`. |
 | `status` | Optional | string | Whether the variant is active or inactive. An inactive variant cannot be sold. Values: `"active"`, `"inactive"`. |
 | `taxable` | Optional | boolean | Whether this item is subject to tax. |
 | `unit_dimensions` | Optional | [Dimensions](../models/Dimensions.md#dimensions) or null | Replaces the complete object. Send null to clear it. `unit_dimensions`: [declared alternatives](../models/UpdateProductVariantRequest.md#updateproductvariantrequestunit_dimensions). |
-| `unit_price_money` | Optional | object | Base unit price in the currency's smallest unit. It applies below the first quantity price break. `unit_price_money`: [field definitions](../models/ProductVariantRequest.md#productvariantrequestunit_price_money). |
+| `unit_price_money` | Optional | object | Base unit price in the currency's smallest unit. It applies below the first quantity price break. `unit_price_money`: [field definitions](../models/ImportProductVariantRequest.md#importproductvariantrequestunit_price_money). |
 | `unit_weight` | Optional | [Weight](../models/Weight.md#weight) or null | Replaces the complete object. Send null to clear it. `unit_weight`: [declared alternatives](../models/UpdateProductVariantRequest.md#updateproductvariantrequestunit_weight). |
 
 #### UpdateProductVariantRequest line_item_tax_category values
@@ -74,7 +74,7 @@ anyOf variant 2.
 
 Replaces the complete gift card configuration. Omission preserves it. Null is not accepted. Include expected_version to reject a concurrent variant change. Gift card settings on a product variant: its `face_value_money`, price mode (face value or discounted), and bounds for custom amounts.
 
-Field definitions: [shared fields](ProductVariantRequest.md#productvariantrequestgift_card_configuration).
+Field definitions: [shared fields](ImportProductVariantRequest.md#importproductvariantrequestgift_card_configuration).
 
 ### UpdateProductVariantRequest.gift_card_configuration.custom_amount_bounds
 
@@ -86,7 +86,7 @@ Field definitions: [GiftCardProductConfiguration.face_value_money](../models/Gif
 
 ### UpdateProductVariantRequest.quantity_price_breaks[]
 
-Field definitions: [PriceListPriceRequest.quantity_price_breaks[]](../models/PriceListPriceRequest.md#pricelistpricerequestquantity_price_breaks).
+Field definitions: [ImportProductVariantRequest.quantity_price_breaks[]](../models/ImportProductVariantRequest.md#importproductvariantrequestquantity_price_breaks).
 
 ### UpdateProductVariantRequest.unit_dimensions
 
@@ -109,7 +109,7 @@ anyOf variant 2.
 
 ### UpdateProductVariantRequest.unit_price_money
 
-Field definitions: [ProductVariantRequest.unit_price_money](../models/ProductVariantRequest.md#productvariantrequestunit_price_money).
+Field definitions: [ImportProductVariantRequest.unit_price_money](../models/ImportProductVariantRequest.md#importproductvariantrequestunit_price_money).
 
 ### UpdateProductVariantRequest.unit_weight
 

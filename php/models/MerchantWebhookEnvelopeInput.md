@@ -12,7 +12,7 @@ Request input.
 | `created_at` | Required | string | When Flint recorded the event. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `data` | Required | object | The resource snapshot recorded for this event and rendered at the delivery API version. `data`: [field definitions](../models/MerchantWebhookEnvelopeInput.md#merchantwebhookenvelopeinputdata). |
 | `event_source` | Required | string | The origin of the event. Selects the webhook envelope and the fields in source. Values: `"merchant"`. |
-| `event_type` | Required | string | The resource change or condition this event announces. Values: [301 declared values](#merchantwebhookenvelopeinput-event_type-values). |
+| `event_type` | Required | string | The resource change or condition this event announces. Values: [308 declared values](#merchantwebhookenvelopeinput-event_type-values). |
 | `merchant_id` | Required | string | ID of the merchant this resource belongs to. Example: `"mer_01KEZF7C00KPYH1DDFPCCX3B6E"`. |
 | `mode` | Required | string | Environment used for this resource or request. Values: `"test"`, `"live"`. |
 | `payload_version` | Required | integer | 2 for every current event. 1 only for an event queued before 2026-10-16 and delivered afterwards, which keeps its previous data shape. Values: `1`, `2`. |
@@ -85,6 +85,7 @@ Request input.
 - `"credit_note.created"`
 - `"credit_note.issued"`
 - `"credit_note.updated"`
+- `"credit_note.balance_updated"`
 - `"credit_note.voided"`
 - `"customer_email_preferences.updated"`
 - `"customer.created"`
@@ -121,6 +122,10 @@ Request input.
 - `"ticket.updated"`
 - `"gift_card.created"`
 - `"gift_card.updated"`
+- `"gift_card_import_allowance.created"`
+- `"gift_card_import_allowance.used_up"`
+- `"gift_card_import_allowance.expired"`
+- `"gift_card_import_allowance.canceled"`
 - `"gift_card_load.created"`
 - `"gift_card_load.updated"`
 - `"gift_card_notification.created"`
@@ -262,6 +267,8 @@ Request input.
 - `"refund.created"`
 - `"refund.failed"`
 - `"refund.updated"`
+- `"import.completed"`
+- `"import.canceled"`
 - `"report.failed"`
 - `"report.succeeded"`
 - `"return.canceled"`

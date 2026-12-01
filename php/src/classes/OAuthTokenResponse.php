@@ -21,7 +21,7 @@ namespace Flint;
 final class OAuthTokenResponse extends Model {
     /** @param array{'access_token': string, 'context_id'?: string, 'environment_grant_id'?: string, 'expires_in': int, 'issued_token_type'?: string, 'merchant_id'?: string, 'mode'?: string, 'oauth_session_id'?: string, 'partner_app_id'?: string, 'partner_app_install_id'?: string, 'refresh_token'?: string, 'sandbox_id'?: string, 'scope'?: string, 'token_type': string, 'workload_identity_id'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OAuthTokenResponse')); }
-    /** The access token. Send it as a bearer token. Partner app tokens start with `fpat_` and workload identity tokens with `fwat_`. minLength: 1.
+    /** The access token. Send it as a bearer token. Assistant tokens start with `fmat_`, CLI tokens with `fcat_`, partner app tokens with `fpat_`, and workload identity tokens with `fwat_`. minLength: 1.
      * @return string
      */
     public function getAccessToken(): string { return $this->get('access_token'); }
@@ -46,17 +46,17 @@ final class OAuthTokenResponse extends Model {
      */
     public function getIssuedTokenType(): ?string { return $this->get('issued_token_type'); }
     public function hasIssuedTokenType(): bool { return $this->has('issued_token_type'); }
-    /** Merchant the token acts for: the installing merchant for a code exchange, the bound merchant for a merchant-bound partner app token, or the workload identity's merchant. Absent from an app-level partner app token, which names the merchant per request.
+    /** Merchant the token acts for. Present for assistant connections, merchant-bound partner app tokens, and workload identity tokens. An app-level partner token names the merchant on each request.
      * @return ?string
      */
     public function getMerchantId(): ?string { return $this->get('merchant_id'); }
     public function hasMerchantId(): bool { return $this->has('merchant_id'); }
-    /** The token's mode, live or test. Present for partner app tokens and workload access tokens. Value enum: "test", "live".
+    /** The token's mode, live or test. Present for partner app tokens, assistant connections, and workload access tokens. Value enum: "test", "live".
      * @return ?string
      */
     public function getMode(): ?string { return $this->get('mode'); }
     public function hasMode(): bool { return $this->has('mode'); }
-    /** ID of the CLI OAuth session. It stays the same through every refresh. minLength: 1.
+    /** ID of the CLI OAuth session or assistant connection. It stays the same through every refresh. minLength: 1.
      * @return ?string
      */
     public function getOauthSessionId(): ?string { return $this->get('oauth_session_id'); }
@@ -71,7 +71,7 @@ final class OAuthTokenResponse extends Model {
      */
     public function getPartnerAppInstallId(): ?string { return $this->get('partner_app_install_id'); }
     public function hasPartnerAppInstallId(): bool { return $this->has('partner_app_install_id'); }
-    /** Rotating flint-cli refresh token. Absent for partner app tokens and workload access tokens. minLength: 1.
+    /** Rotating refresh token for flint-cli or an assistant connection. Absent for partner app tokens and workload access tokens. minLength: 1.
      * @return ?string
      */
     public function getRefreshToken(): ?string { return $this->get('refresh_token'); }
@@ -81,7 +81,7 @@ final class OAuthTokenResponse extends Model {
      */
     public function getSandboxId(): ?string { return $this->get('sandbox_id'); }
     public function hasSandboxId(): bool { return $this->has('sandbox_id'); }
-    /** Space-separated granted scope, in the vocabulary the client requested: permission IDs for a partner code exchange, API scope names for flint-cli and workload identities. Empty when the merchant granted no permissions or a workload identity has no scopes. Absent from client_credentials responses, because a partner app token's scopes are each install's grant.
+    /** Space-separated granted scope. Partner code exchanges return permission IDs. The Flint CLI, assistant connections, and workload identities return API scope names. Assistant responses can also include offline_access. Empty when the merchant granted no permissions or a workload identity has no scopes. Absent from client_credentials responses, because a partner app token's scopes are each install's grant.
      * @return ?string
      */
     public function getScope(): ?string { return $this->get('scope'); }

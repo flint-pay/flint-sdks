@@ -13,7 +13,7 @@ final class QuantityPriceBreak extends Model {
      */
     public function getMinimumQuantity(): int { return $this->get('minimum_quantity'); }
     public function hasMinimumQuantity(): bool { return $this->has('minimum_quantity'); }
-    /** Net unit price in the base unit price's currency. Must be greater than zero and below the preceding price, starting with the base unit price. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Net unit price in the base unit price's currency. Must be below the preceding price, starting with the base unit price. Variant schedules require a positive price. Customer price list schedules can use zero. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */
     public function getUnitPriceMoney(): MoneyValue { return $this->get('unit_price_money'); }

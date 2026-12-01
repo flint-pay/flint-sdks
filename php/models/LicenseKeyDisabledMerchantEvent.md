@@ -55,6 +55,10 @@ Declared alternatives: [LicenseKeyDisabledMerchantEventDataPreviousAttributes.ac
 
 Declared alternatives: [LicenseKeyDisabledMerchantEventDataPreviousAttributes.active_activation_count](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesactive_activation_count).
 
+### LicenseKeyDisabledMerchantEvent.data fields 1.previous_attributes.bundle_component_id
+
+Declared alternatives: [LicenseKeyDisabledMerchantEventDataPreviousAttributes.bundle_component_id](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributesbundle_component_id).
+
 ### LicenseKeyDisabledMerchantEvent.data fields 1.previous_attributes.created_at
 
 Declared alternatives: [LicenseKeyDisabledMerchantEventDataPreviousAttributes.created_at](../models/LicenseKeyDisabledMerchantEventDataPreviousAttributes.md#licensekeydisabledmerchanteventdatapreviousattributescreated_at).

@@ -11,7 +11,7 @@ Response model.
 | `amount_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | This source's share of the payment's original fee_money, in the same currency. |
 | `partner_app_id` | Optional | string or null | The partner app that charged the platform fee. Present for platform_fee. `partner_app_id`: [declared alternatives](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributespartner_app_id). |
 | `platform_fee_id` | Optional | string or null | The platform fee charged on this payment. Present for platform_fee. `platform_fee_id`: [declared alternatives](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesplatform_fee_id). |
-| `type` | Optional | string or null | Who charged this fee. flint includes Flint's processing and add-on fees; platform_fee is the partner app's fee. Values: `"flint"`, `"platform_fee"`. `type`: [declared alternatives](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributestype). |
+| `type` | Optional | string or null | Who charged this fee. Values: `"flint"`, `"platform_fee"`, `"processor_fee"`. `type`: [declared alternatives](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributestype). |
 
 ### BalanceTransactionFeeDetailPreviousAttributes.partner_app_id
 
@@ -45,13 +45,13 @@ anyOf variant 2.
 
 ### BalanceTransactionFeeDetailPreviousAttributes.type variant 1
 
-anyOf variant 1: Who charged this fee. flint includes Flint's processing and add-on fees; platform_fee is the partner app's fee..
+anyOf variant 1: Who charged this fee..
 
-- Value shape: string. Who charged this fee. flint includes Flint's processing and add-on fees; platform_fee is the partner app's fee. Values: `"flint"`, `"platform_fee"`.
+- Value shape: string. Who charged this fee. Values: `"flint"`, `"platform_fee"`, `"processor_fee"`.
 
 ### BalanceTransactionFeeDetailPreviousAttributes.type variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Who charged this fee. flint includes Flint's processing and add-on fees; platform_fee is the partner app's fee. 
+- Value shape: null. Who charged this fee. 
 

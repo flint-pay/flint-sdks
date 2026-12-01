@@ -13,7 +13,7 @@ final class QuantityPriceBreakPreviousAttributes extends Model {
      */
     public function getMinimumQuantity(): int|null { return $this->get('minimum_quantity'); }
     public function hasMinimumQuantity(): bool { return $this->has('minimum_quantity'); }
-    /** Net unit price in the base unit price's currency. Must be greater than zero and below the preceding price, starting with the base unit price. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+    /** Net unit price in the base unit price's currency. Must be below the preceding price, starting with the base unit price. Variant schedules require a positive price. Customer price list schedules can use zero. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getUnitPriceMoney(): MoneyValuePreviousAttributes|null { return $this->get('unit_price_money'); }

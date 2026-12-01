@@ -13,6 +13,7 @@ Request input.
 | `order_id` | Optional | string or null | Order that owns the referenced line item. `order_id`: [declared alternatives](../models/FulfillmentLineItemPreviousAttributesInput.md#fulfillmentlineitempreviousattributesinputorder_id). |
 | `order_line_item_id` | Optional | string or null | Order line whose quantity is allocated to the fulfillment. `order_line_item_id`: [declared alternatives](../models/FulfillmentLineItemPreviousAttributesInput.md#fulfillmentlineitempreviousattributesinputorder_line_item_id). |
 | `quantity` | Optional | integer or null | Whole-number quantity in component units for a bundle component, or line units otherwise; fractional quantities are not supported. `quantity`: [declared alternatives](../models/FulfillmentLineItemPreviousAttributesInput.md#fulfillmentlineitempreviousattributesinputquantity). |
+| `refunded_quantity` | Optional | integer or null | Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. `refunded_quantity`: [declared alternatives](../models/FulfillmentLineItemPreviousAttributesInput.md#fulfillmentlineitempreviousattributesinputrefunded_quantity). |
 
 ### FulfillmentLineItemPreviousAttributesInput.bundle_component_id
 
@@ -83,4 +84,18 @@ anyOf variant 1: Whole-number quantity in component units for a bundle component
 anyOf variant 2.
 
 - Value shape: null. Whole-number quantity in component units for a bundle component, or line units otherwise; fractional quantities are not supported. 
+
+### FulfillmentLineItemPreviousAttributesInput.refunded_quantity
+
+### FulfillmentLineItemPreviousAttributesInput.refunded_quantity variant 1
+
+anyOf variant 1: Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported..
+
+- Value shape: integer. Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. Format: `int64`. minimum: `0`. 
+
+### FulfillmentLineItemPreviousAttributesInput.refunded_quantity variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. 
 

@@ -1,1 +1,1 @@
-{"shared":"PublicCatalogVariant","dependencies":["Image","MoneyValue","PublicCatalogVariant","PublicResolvedModifierGroup","PublicResolvedModifierOption","PublicResolvedTextModifier","QuantityPriceBreak","SelectedProductOption","SharedCodec138"]}
+{"shared":"PublicCatalogVariant","dependencies":["CatalogSalePrice","Image","InventoryAvailability","MoneyValue","PublicCatalogVariant","PublicResolvedModifierGroup","PublicResolvedModifierOption","PublicResolvedTextModifier","QuantityPriceBreak","SelectedProductOption","SharedCodec140","SharedCodec1497","SharedCodec1498"]}

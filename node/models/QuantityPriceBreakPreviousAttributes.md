@@ -11,7 +11,7 @@
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `minimum_quantity` | Optional | integer or null | Minimum whole-number quantity on one line for this price to apply; fractional quantities are not supported. Must strictly increase between entries. `minimum_quantity`: [declared alternatives](../models/QuantityPriceBreakPreviousAttributes.md#quantitypricebreakpreviousattributesminimum_quantity). |
-| `unit_price_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Net unit price in the base unit price's currency. Must be greater than zero and below the preceding price, starting with the base unit price. `unit_price_money`: [declared alternatives](../models/QuantityPriceBreakPreviousAttributes.md#quantitypricebreakpreviousattributesunit_price_money). |
+| `unit_price_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Net unit price in the base unit price's currency. Must be below the preceding price, starting with the base unit price. Variant schedules require a positive price. Customer price list schedules can use zero. `unit_price_money`: [declared alternatives](../models/QuantityPriceBreakPreviousAttributes.md#quantitypricebreakpreviousattributesunit_price_money). |
 
 ### QuantityPriceBreakPreviousAttributes.minimum_quantity
 
@@ -29,7 +29,7 @@ anyOf variant 2.
 
 ### QuantityPriceBreakPreviousAttributes.unit_price_money
 
-Net unit price in the base unit price's currency. Must be greater than zero and below the preceding price, starting with the base unit price.
+Net unit price in the base unit price's currency. Must be below the preceding price, starting with the base unit price. Variant schedules require a positive price. Customer price list schedules can use zero.
 
 Field definitions: [shared fields](PromotionRuleValuePreviousAttributes.md#promotionrulevaluepreviousattributes).
 
@@ -44,7 +44,7 @@ anyOf MoneyValuePreviousAttributes.
 anyOf variant 2.
 
 - Undeclared: `amount`, `currency`.
-- Value shape: null. Net unit price in the base unit price's currency. Must be greater than zero and below the preceding price, starting with the base unit price. 
+- Value shape: null. Net unit price in the base unit price's currency. Must be below the preceding price, starting with the base unit price. Variant schedules require a positive price. Customer price list schedules can use zero. 
 
 ### QuantityPriceBreakPreviousAttributes.unit_price_money variant 1.amount
 

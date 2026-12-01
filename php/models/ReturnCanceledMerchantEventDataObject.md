@@ -135,6 +135,7 @@ An item included in a return request.
 | `requested_quantity` | Required | integer | Units the request asked to return. Whole-number quantity; fractional quantities are not supported. Format: `int64`. |
 | `requested_resolution_type` | Optional | string | Outcome requested for this line when it was created. Absent when none was requested. Values: `"refund"`, `"exchange"`, `"replacement"`, `"no_monetary_action"`, `"store_credit"`. |
 | `requested_variant` | Optional | string | ID of the variant requested for this exchange. The merchant chooses the replacement and confirms its price during resolution. |
+| `requested_variant_name` | Optional | string | Catalog name of the variant requested for this exchange, when available on a return detail read. |
 | `resolution_status` | Required | string | Whether the value for this line's approved quantity has been delivered. Values: `"not_selected"`, `"pending"`, `"requires_action"`, `"completed"`, `"failed"`. |
 | `resolved_quantity` | Required | integer | Units whose resolution has finished. Whole-number quantity; fractional quantities are not supported. Format: `int64`. |
 | `return_id` | Required | string | ID of the Return this line belongs to. Example: `"ret_01KEZF7C00PG93650ZKVQNGF7X"`. |
@@ -199,7 +200,7 @@ Present only when `expand` includes `line_items.fulfillment`; `null` when expand
 | `external_reference_id` | Conditional | string | Caller-owned identifier for this resource in an external system. maxLength: `255`. Example: `"warehouse-1842"`. |
 | `fulfillment_id` | Conditional | string | Stable identifier of the fulfillment. Example: `"ful_01KEZF7C00F24WVSTTWR1FQX5T"`. |
 | `idempotency_key` | Conditional | string or null | The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me` responses do not include this field. |
-| `line_items` | Conditional | Array of [FulfillmentLineItem](../models/FulfillmentLineItem.md#fulfillmentlineitem) | Order lines and quantities allocated to this fulfillment. `line_items[]`: [field definitions](../models/FulfillmentResponse.md#fulfillmentresponsedataline_items). |
+| `line_items` | Conditional | Array of [WebhookSnapshotFulfillmentLineItem](../models/WebhookSnapshotFulfillmentLineItem.md#webhooksnapshotfulfillmentlineitem) | Order lines and quantities allocated to this fulfillment. `line_items[]`: [field definitions](../models/FulfillmentCanceledMerchantEventDataObject.md#fulfillmentcanceledmerchanteventdataobjectline_items). |
 | `local_delivery_details` | Conditional | [DeliveryFulfillmentDetails](../models/DeliveryFulfillmentDetails.md#deliveryfulfillmentdetails) | Courier, delivery window, and handoff details for a local delivery fulfillment. Details of a local delivery fulfillment: courier, timing window, instructions, and tracking. Some fields are omitted for credentials that don't act for the verified customer. `local_delivery_details`: [field definitions](../models/FulfillmentResponse.md#fulfillmentresponsedatalocal_delivery_details). |
 | `location_id` | Conditional | string | Merchant location responsible for this fulfillment. Example: `"loc_01KEZF7C00CMHRRYA3MV996JB2"`. |
 | `metadata` | Conditional | Map of string | Caller-owned key-value metadata associated with the fulfillment. Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them. Map values: maxLength: `4096`. `metadata`: [field definitions](../models/FulfillmentResponse.md#fulfillmentresponsedatametadata). |
@@ -285,7 +286,7 @@ Field definitions: [FulfillmentResponse.data.digital_details](../models/Fulfillm
 
 ### ReturnCanceledMerchantEventDataObject.line_items[].fulfillment variant 1.line_items[]
 
-Field definitions: [FulfillmentResponse.data.line_items[]](../models/FulfillmentResponse.md#fulfillmentresponsedataline_items).
+Field definitions: [FulfillmentCanceledMerchantEventDataObject.line_items[]](../models/FulfillmentCanceledMerchantEventDataObject.md#fulfillmentcanceledmerchanteventdataobjectline_items).
 
 ### ReturnCanceledMerchantEventDataObject.line_items[].fulfillment variant 1.local_delivery_details
 

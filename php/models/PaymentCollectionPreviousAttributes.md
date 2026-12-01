@@ -8,6 +8,7 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
+| `expected_outstanding_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Amount to send as expected_outstanding_money when starting this order payment. For an invoice checkout, this is the amount the session collects, which may be one installment. Includes any gift card share. |
 | `stripe` | Optional | [PaymentCollectionStripePreviousAttributes](../models/PaymentCollectionStripePreviousAttributes.md#paymentcollectionstripepreviousattributes) or null | Client configuration for collecting the payment through Stripe. `stripe`: [declared alternatives](../models/PaymentCollectionPreviousAttributes.md#paymentcollectionpreviousattributesstripe). |
 
 ### PaymentCollectionPreviousAttributes.stripe

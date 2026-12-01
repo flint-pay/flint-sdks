@@ -105,7 +105,7 @@ $result = $client->subscriptionPlans->create([
 
 ### subscriptionPlans.delete
 
-Permanently archives a subscription plan from active or inactive status. Returns RESOURCE_IN_USE while active subscriptions, active payment links, or open checkout sessions reference the plan. To stop selling a plan while keeping its subscribers, set status to inactive.
+Permanently archives a subscription plan from active or inactive status. Returns RESOURCE_IN_USE while active subscriptions, scheduled subscription changes, active payment links, or open checkout sessions reference the plan. To stop selling a plan while keeping its subscribers, set status to inactive.
 
 `DELETE /v1/subscription-plans/{subscription_plan_id}`
 
@@ -278,7 +278,7 @@ $result = $client->subscriptionPlans->list([], new RequestOptions());
 
 ### subscriptionPlans.update
 
-Applies a sparse update to mutable subscription plan fields. Setting status to inactive returns RESOURCE_IN_USE while active payment links use the plan. Open checkout sessions do not block this change; buyers in those sessions are refused with ACTION_NOT_ALLOWED when they pay. Send line_items with expected_version to replace the plan's line items; omit line_items to keep them.
+Applies a sparse update to mutable subscription plan fields. Setting status to inactive returns RESOURCE_IN_USE while active payment links or scheduled subscription changes reference the plan. Open checkout sessions do not block this change; buyers in those sessions are refused with ACTION_NOT_ALLOWED when they pay. Send line_items with expected_version to replace the plan's line items; omit line_items to keep them.
 
 `PATCH /v1/subscription-plans/{subscription_plan_id}`
 

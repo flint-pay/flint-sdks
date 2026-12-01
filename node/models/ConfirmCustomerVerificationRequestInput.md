@@ -2,15 +2,5 @@
 
 ## ConfirmCustomerVerificationRequestInput
 
-Request input. Response: [LookupGiftCardRequest](../models/LookupGiftCardRequest.md#lookupgiftcardrequest).
-
-The request body for: Confirm a customer email verification.
-
-
-
-
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `code` | Required | string | The six-digit code Flint sent to the customer's email. minLength: `1`. pattern: `^[0-9]{6}$`. |
+Request input. Response: [ConfirmCustomerVerificationRequest](../models/ConfirmCustomerVerificationRequest.md#confirmcustomerverificationrequest). Fields, descriptions and enum values are shared with that model; request enums accept only the listed values.
 

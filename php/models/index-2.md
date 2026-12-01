@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# BuyerCustomerResponseInput to BuyerReturnPolicyEvaluationLineItemInput
+# BuyerCustomerDeletionRequestResponseInput to BuyerReturnLineItemModifierInput
 
+- [BuyerCustomerDeletionRequestResponseInput](BuyerCustomerDeletionRequestResponseInput.md)
 - [BuyerCustomerResponseInput](BuyerCustomerResponseInput.md)
 - [BuyerCustomerSessionInput](BuyerCustomerSessionInput.md)
 - [BuyerCustomerSessionResponseInput](BuyerCustomerSessionResponseInput.md)
@@ -80,9 +81,11 @@
 - [BuyerPaymentMethodWithSetupInput](BuyerPaymentMethodWithSetupInput.md)
 - [BuyerPaymentRefundInput](BuyerPaymentRefundInput.md)
 - [BuyerPaymentRefundPreviousAttributesInput](BuyerPaymentRefundPreviousAttributesInput.md)
+- [BuyerPricePreviewInput](BuyerPricePreviewInput.md)
+- [BuyerPricePreviewLineInput](BuyerPricePreviewLineInput.md)
+- [BuyerPricePreviewResponseInput](BuyerPricePreviewResponseInput.md)
 - [BuyerRefundInput](BuyerRefundInput.md)
 - [BuyerRefundListResponseInput](BuyerRefundListResponseInput.md)
-- [BuyerRefundPreviousAttributesInput](BuyerRefundPreviousAttributesInput.md)
 - [BuyerRefundResponseInput](BuyerRefundResponseInput.md)
 - [BuyerRememberedBuyerInput](BuyerRememberedBuyerInput.md)
 - [BuyerRememberedBuyerListResponseInput](BuyerRememberedBuyerListResponseInput.md)
@@ -99,7 +102,4 @@
 - [BuyerReturnLineItemInput](BuyerReturnLineItemInput.md)
 - [BuyerReturnLineItemEligibilityInput](BuyerReturnLineItemEligibilityInput.md)
 - [BuyerReturnLineItemModifierInput](BuyerReturnLineItemModifierInput.md)
-- [BuyerReturnListResponseInput](BuyerReturnListResponseInput.md)
-- [BuyerReturnPolicyEvaluationInput](BuyerReturnPolicyEvaluationInput.md)
-- [BuyerReturnPolicyEvaluationLineItemInput](BuyerReturnPolicyEvaluationLineItemInput.md)
 

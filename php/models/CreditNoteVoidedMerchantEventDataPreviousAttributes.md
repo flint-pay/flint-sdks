@@ -6,5 +6,5 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 
 Response model.
 
-Fields, types, descriptions and enum values: [CreditNoteIssuedMerchantEventDataPreviousAttributes](../models/CreditNoteIssuedMerchantEventDataPreviousAttributes.md#creditnoteissuedmerchanteventdatapreviousattributes).
+Fields, types, descriptions and enum values: [CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributes).
 

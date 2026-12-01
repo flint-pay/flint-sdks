@@ -2,7 +2,7 @@
 
 ## MarkPackageReturnedRequestInput
 
-Request input. Response: [VoidPackageRequest](../models/VoidPackageRequest.md#voidpackagerequest).
+Request input. Response: [CompleteFulfillmentRequest](../models/CompleteFulfillmentRequest.md#completefulfillmentrequest).
 
 Records the package action mark_returned.
 

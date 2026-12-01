@@ -1,1 +1,1 @@
-{"shared":"UpdatePriceListPriceRequest","dependencies":["MoneyValue","QuantityPriceBreakRequest","SharedCodec3223","UpdatePriceListPriceRequest"]}
+{"shared":"UpdatePriceListPriceRequest","dependencies":["MoneyValue","QuantityPriceBreakRequest","SharedCodec3289","UpdatePriceListPriceRequest"]}

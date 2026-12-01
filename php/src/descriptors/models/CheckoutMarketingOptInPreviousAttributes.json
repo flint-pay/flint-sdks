@@ -1,0 +1,1 @@
+{"shared":"CheckoutMarketingOptInPreviousAttributes","phpRepresentation":{"kind":"record","fields":{"consent_text":{"kind":"nullable","value":{"kind":"value","type":"string"}},"enabled":{"kind":"nullable","value":{"kind":"value","type":"bool"}}}},"dependencies":["CheckoutMarketingOptInPreviousAttributes","SharedCodec119","SharedCodec39"]}

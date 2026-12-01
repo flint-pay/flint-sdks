@@ -2,7 +2,7 @@
 
 ## BuyerPaymentMethodWithSetupInput
 
-The saved payment method, with `client_setup` when the buyer must still complete processor setup before the payment method can be used.
+The payment method setup result, with `client_setup` for Stripe.js collection or issuer authentication. A declined setup has status `failed` and returns `last_payment_error`.
 
 A customer's saved payment details.
 
@@ -23,5 +23,7 @@ Request input.
 | `type` | Required | string | Kind of payment method. Values: `"card"`. |
 | `updated_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `usage` | Required | string | When Flint may charge the payment method. off_session payment methods can pay subscriptions, automatic invoices, and other charges without the buyer, and can be a customer's default. on_session payment methods were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only in checkouts the buyer completes and refuses them for any charge without the buyer and as a default. Payment methods saved before usage existed are off_session. Values: `"on_session"`, `"off_session"`. |
-| `client_setup` | Optional | [StripeClientSetupInput](../models/StripeClientSetupInput.md#stripeclientsetupinput) | Present when the buyer must complete processor setup before using this payment method. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret. |
+| `client_setup` | Optional | [StripeClientSetupInput](../models/StripeClientSetupInput.md#stripeclientsetupinput) | Stripe.js collection configuration or an issuer authentication action. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret. |
+| `last_payment_error` | Optional | [BuyerPaymentErrorSummaryInput](../models/BuyerPaymentErrorSummaryInput.md#buyerpaymenterrorsummaryinput) | The reason a card confirmation failed. Present when the card was declined. Why a payment attempt failed: a normalized `code`, a message, when it failed, and recovery guidance. |
+| `setup_consent_text` | Optional | string | Wording to show the buyer before they submit this card setup. Present when Flint supplies the wording. After the card becomes active, consent records the wording and when the buyer submitted it. |
 

@@ -406,6 +406,7 @@ anyOf variant 2.
 | `order_id` | Optional | string or null | Order that owns the referenced line item. `order_id`: [declared alternatives](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesline_items-variant-1-fields-1order_id). |
 | `order_line_item_id` | Optional | string or null | Order line whose quantity is allocated to the fulfillment. `order_line_item_id`: [declared alternatives](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesline_items-variant-1-fields-1order_line_item_id). |
 | `quantity` | Optional | integer or null | Whole-number quantity in component units for a bundle component, or line units otherwise; fractional quantities are not supported. `quantity`: [declared alternatives](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributesquantity). |
+| `refunded_quantity` | Optional | integer or null | Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. `refunded_quantity`: [declared alternatives](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributesrefunded_quantity). |
 
 ### FulfillmentCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.bundle_component_id
 
@@ -456,6 +457,10 @@ anyOf variant 2.
 ### FulfillmentCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.quantity
 
 Declared alternatives: [FulfillmentLineItemPreviousAttributes.quantity](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributesquantity).
+
+### FulfillmentCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.refunded_quantity
+
+Declared alternatives: [FulfillmentLineItemPreviousAttributes.refunded_quantity](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributesrefunded_quantity).
 
 ### FulfillmentCanceledMerchantEventDataPreviousAttributes.local_delivery_details
 

@@ -1,0 +1,1 @@
+{"shared":"PricePreview","phpRepresentation":{"kind":"record","fields":{"customer_id":{"kind":"nullable","value":{"kind":"value","type":"string"}},"line_items":{"kind":"list","value":{"kind":"entity","name":"PricePreviewLine"}}}},"dependencies":["CatalogPricing","MoneyValue","PricePreview","PricePreviewLine","PricePreviewSchedule","QuantityPriceBreak"]}

@@ -71,7 +71,7 @@ final class CheckoutSessionCustomerVerificationInput extends Model {
      */
     public function getPhoneLastDigits(): string { return $this->get('phone_last_digits'); }
     public function hasPhoneLastDigits(): bool { return $this->has('phone_last_digits'); }
-    /** Why the buyer asked for the code, as sent in the request. Value enum: "gift_card_purchase", "save_payment_method", "use_saved_payment_methods", "confirm_saved_payment_method", "pay_to_new_address".
+    /** Why the buyer asked for the code, as sent in the request. Value enum: "gift_card_purchase", "identify_customer", "save_payment_method", "use_saved_payment_methods", "confirm_saved_payment_method", "pay_to_new_address".
      * @return string
      * @throws SdkError When purpose is omitted; use hasPurpose() or valueOrDefault().
      */

@@ -11,9 +11,7 @@ const result = await client.returnPolicies.create(
   {
     name: "example",
     revision: {
-      approval_mode: "automatic",
       eligibility_result: "ineligible",
-      is_merchandise_return_required: true,
       priority: 0,
       scope: {
         match_type: "all",

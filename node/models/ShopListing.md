@@ -13,6 +13,7 @@ An owned member of a shop.
 | `bundle_id` | Optional | string | The listed bundle. Omitted when the listing uses a product. Example: `"bun_01KEZF7C00TQ6S76Z6CVQF5SVN"`. |
 | `is_catalog_item_unavailable` | Required | boolean | Whether the catalog item is unavailable in the shop currency. |
 | `product_id` | Optional | string | The listed product. Omitted when the listing uses a bundle. Example: `"prod_01KEZF7C00BVSHCNWVH528HB66"`. |
+| `resolved_image_url` | Optional | string | First image of the listed product or bundle. Omitted when there is no image. Format: `uri`. Example: `"https://example.com/receipt"`. |
 | `resolved_name` | Optional | string | Current name from the catalog. |
 | `resolved_price_range` | Optional | [ProductPriceRange](../models/ProductPriceRange.md#productpricerange) | Current prices in the shop currency. Omitted when unavailable. The lowest and highest unit prices across a product's variants. |
 | `shop_id` | Required | string | Owning shop ID. pattern: `^shop_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"shop_01KEZF7C005VQBPV4FZHDZPAHE"`. |

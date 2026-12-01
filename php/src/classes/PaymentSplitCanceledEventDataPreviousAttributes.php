@@ -97,7 +97,7 @@ final class PaymentSplitCanceledEventDataPreviousAttributes extends Model {
      */
     public function getReversals(): array|null { return $this->get('reversals'); }
     public function hasReversals(): bool { return $this->has('reversals'); }
-    /** Reversals' total amount minus their reinstated amounts. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+    /** Reversals' total amount minus their reinstated amounts, capped at the split amount. anyOf[1] (Value): {@see MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributes|null
      */
     public function getReversedMoney(): MoneyValuePreviousAttributes|null { return $this->get('reversed_money'); }

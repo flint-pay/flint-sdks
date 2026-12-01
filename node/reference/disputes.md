@@ -4,7 +4,7 @@
 
 ### disputes.accept
 
-Accepts a chargeback: you won't contest it, and the disputed amount stays with the buyer. The dispute becomes `lost`, and Flint sends `dispute.lost`. You can accept while `status` is `needs_response` and `is_action_required` is `true`. An inquiry can't be accepted; refund the payment or respond with evidence instead. Accepting can't be undone. Requires `payments.disputes.write`. Send no body or `{}`. If you don't receive a response, retry with the same idempotency key, or read the dispute. A `closed_reason` of `merchant_accepted` confirms acceptance.
+Accepts a chargeback and leaves the disputed amount with the buyer. The dispute becomes `lost`, and Flint sends `dispute.lost`. Use this operation when `supported_actions` contains `accept`. For an inquiry, refund the payment or respond with evidence. Accepting can't be undone. Requires `payments.disputes.write`. Send no body or `{}`. If you don't receive a response, retry with the same idempotency key, or read the dispute. A `closed_reason` of `merchant_accepted` confirms acceptance. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `POST /v1/disputes/{dispute_id}/accept`
 
@@ -61,7 +61,7 @@ const result = await client.disputes.accept("du_01KEZF7C00DEJSF1KTXRT4BBQD", {},
 
 ### disputes.createResponseSession
 
-Creates a browser session for responding to or viewing a dispute with Stripe Connect. Requires payments.disputes.write. Allowed for closed disputes; bank returns cannot be contested. Pass the returned payment to setPayment or the React payment prop. Each completed retry creates a fresh single-use client secret. Keep your API key on your server.
+Creates a browser session for responding to or viewing a dispute with Stripe Connect. Requires payments.disputes.write. Allowed for closed disputes; bank returns cannot be contested. Pass the returned payment to setPayment or the React payment prop. Each completed retry creates a fresh single-use client secret. Keep your API key on your server. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `POST /v1/disputes/{dispute_id}/response-sessions`
 
@@ -185,7 +185,7 @@ Signature: `list(params?: DisputesListParams, options?: _SdkWithoutIdempotency<R
 | `status` | Optional | Array of string or string | Optional dispute status filter. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"inquiry_needs_response"`, `"inquiry_under_review"`, `"inquiry_closed"`, `"needs_response"`, `"under_review"`, `"won"`, `"lost"`, `"prevented"`, `"other"`. Values: `"inquiry_needs_response"`, `"inquiry_under_review"`, `"inquiry_closed"`, `"needs_response"`, `"under_review"`, `"won"`, `"lost"`, `"prevented"`, `"other"`. |
 | `reason` | Optional | Array of string or string | Optional normalized dispute reason filter. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [12 declared values](../models/Dispute.md#dispute-reason-values). Values: [12 declared values](../models/Dispute.md#dispute-reason-values). |
 | `case_type` | Optional | Array of string or string | Optional dispute case type filter. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"inquiry"`, `"chargeback"`, `"compliance"`, `"resolution"`, `"block"`, `"other"`, `"bank_return"`. Values: `"inquiry"`, `"chargeback"`, `"compliance"`, `"resolution"`, `"block"`, `"other"`, `"bank_return"`. |
-| `is_action_required` | Optional | boolean | Filter by whether a merchant response is needed now. True includes needs_response and inquiry_needs_response disputes that allow evidence and whose evidence deadline has not passed; false includes the remaining disputes. |
+| `is_action_required` | Optional | boolean | Filter by whether a merchant response is needed now. True includes disputes that need a response and whose response window is open. This includes disputes the merchant must respond to in the payment provider's dashboard. False includes the remaining disputes. |
 | `sort_by` | Optional | string | Field to sort by. Defaults to created_at; ties are broken by dispute_id. Default: `"created_at"`. Values: `"created_at"`, `"evidence_due_at"`, `"amount_money"`. |
 | `sort_direction` | Optional | string | Sort direction. Defaults to desc. Default: `"desc"`. Values: `"asc"`, `"desc"`. |
 | `created_after` | Optional | string | Inclusive lower bound on created_at. Format: `date-time`. |

@@ -538,7 +538,7 @@ export type SdkErrorCode = ("ACTION_NOT_ALLOWED"
     | "VERSION_CONFLICT"
     | (string & {}))
     & string;
-export type SdkErrorDetails = ReadonlyArray<import("./declarations/types-26.js").ErrorDetail>;
-export type SdkErrorRemediation = (import("./declarations/types-26.js").ErrorRemediation) & {
+export type SdkErrorDetails = ReadonlyArray<import("./declarations/types-27.js").ErrorDetail>;
+export type SdkErrorRemediation = (import("./declarations/types-27.js").ErrorRemediation) & {
     retry?: ErrorRetry;
 };

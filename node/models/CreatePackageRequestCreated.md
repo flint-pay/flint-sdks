@@ -10,6 +10,7 @@ Creates one package belonging to shipment_id. Inline packages omit shipment_id b
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
+| `allow_refunded_units` | Optional | boolean | Set to true to hand over units the buyer no longer paid for. Defaults to false. |
 | `buyer_notification_behavior` | Optional | string | Controls buyer email handling. Omit or use send to send when recipient, template, and deduplication rules allow it. Use suppress when another system owns buyer messaging. Values: `"send"`, `"suppress"`. |
 | `carrier` | Optional | string | Carrier that handles the package. minLength: `1`. |
 | `dimensions` | Optional | [Dimensions](../models/Dimensions.md#dimensions) | Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in the given `unit`. `dimensions`: [field definitions](../models/CreatePackageRequest.md#createpackagerequestdimensions). |

@@ -1,1 +1,1 @@
-{"shared":"Customer","dependencies":["CardDetails","Customer","CustomerReceivableBalance","CustomerReceivables","DocumentTaxID","MetadataMap","MoneyValue","SharedCodec100","SharedCodec101","SharedCodec102","SharedCodec103","SharedCodec685","SharedCodec686"]}
+{"shared":"Customer","dependencies":["CardDetails","Customer","CustomerReceivableBalance","CustomerReceivables","DocumentTaxID","MarketingConsent","MetadataMap","MoneyValue","SharedCodec102","SharedCodec103","SharedCodec104","SharedCodec105","SharedCodec714","SharedCodec715"]}

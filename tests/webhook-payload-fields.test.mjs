@@ -209,11 +209,15 @@ const webhookSamples = Object.entries(api.webhooks).flatMap(
             ),
           ]
         : [undefined];
-      return variants.map((previous, index) => {
+      const snapshots = variants.map((previous) => ({ previous, retained: false }));
+      if (event.startsWith("refund.") && Object.hasOwn(sample.data.object, "origin"))
+        snapshots.push({ previous: undefined, retained: true });
+      return snapshots.map(({ previous, retained }, index) => {
         const eventBody = structuredClone(sample);
         delete eventBody.data.previous_attributes;
         if (previous !== undefined)
           eventBody.data.previous_attributes = previous;
+        if (retained) delete eventBody.data.object.origin;
         const body = JSON.stringify(eventBody);
         const id = "msg_catalog_fixture";
         const timestamp = "1700000000";

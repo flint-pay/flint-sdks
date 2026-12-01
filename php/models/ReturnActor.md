@@ -6,5 +6,5 @@ Who performed a return action: a buyer, merchant, integration, or the system, wi
 
 Response model.
 
-Fields, types, descriptions and enum values: [ReturnCanceledMerchantEventDataActor](../models/ReturnCanceledMerchantEventDataActor.md#returncanceledmerchanteventdataactor).
+Fields, types, descriptions and enum values: [BundleArchivedMerchantEventDataActor](../models/BundleArchivedMerchantEventDataActor.md#bundlearchivedmerchanteventdataactor).
 

@@ -19,7 +19,7 @@ Response model.
 | `idempotency_key` | Optional | string or null | The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. `idempotency_key`: [declared alternatives](../models/CreditNoteAllocationReversedMerchantEventDataPreviousAttributes.md#creditnoteallocationreversedmerchanteventdatapreviousattributesidempotency_key). |
 | `last_loaded_at` | Optional | string or null | RFC3339 timestamp. `null` when no value has been loaded onto the card. `last_loaded_at`: [declared alternatives](../models/GiftCardUpdatedMerchantEventDataPreviousAttributes.md#giftcardupdatedmerchanteventdatapreviousattributeslast_loaded_at). |
 | `last_redeemed_at` | Optional | string or null | RFC3339 timestamp. `null` when the card has never been redeemed. `last_redeemed_at`: [declared alternatives](../models/GiftCardUpdatedMerchantEventDataPreviousAttributes.md#giftcardupdatedmerchanteventdatapreviousattributeslast_redeemed_at). |
-| `last4` | Optional | string or null | Last four characters of the card's current code. `last4`: [declared alternatives](../models/GiftCardUpdatedMerchantEventDataPreviousAttributes.md#giftcardupdatedmerchanteventdatapreviousattributeslast4). |
+| `last4` | Optional | string or null | Last four characters of the card's current code. Letters are uppercase. `last4`: [declared alternatives](../models/GiftCardUpdatedMerchantEventDataPreviousAttributes.md#giftcardupdatedmerchanteventdatapreviousattributeslast4). |
 | `merchant_id` | Optional | string or null | ID of the merchant this resource belongs to. `merchant_id`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributesmerchant_id). |
 | `reserved_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Value held for redemptions in progress. It isn't available to other payments until the redemption succeeds or is released. |
 | `restrictions` | Optional | Array of [GiftCardRestrictionPreviousAttributes](../models/GiftCardRestrictionPreviousAttributes.md#giftcardrestrictionpreviousattributes) or null | The restrictions that keep the card frozen. unfreeze is supported only when every restriction is merchant_freeze. A funding_dispute with dispute_status lost needs a gift card funding disposition. `restrictions`: [declared alternatives](../models/GiftCardUpdatedMerchantEventDataPreviousAttributes.md#giftcardupdatedmerchanteventdatapreviousattributesrestrictions). |
@@ -138,15 +138,15 @@ anyOf variant 2.
 
 ### GiftCardUpdatedMerchantEventDataPreviousAttributes.last4 variant 1
 
-anyOf variant 1: Last four characters of the card's current code..
+anyOf variant 1: Last four characters of the card's current code. Letters are uppercase..
 
-- Value shape: string. Last four characters of the card's current code. Last four characters of the card's current code. minLength: `4`. maxLength: `4`. 
+- Value shape: string. Last four characters of the card's current code. Letters are uppercase. Last four characters of the card's current code. Letters are uppercase. minLength: `4`. maxLength: `4`. 
 
 ### GiftCardUpdatedMerchantEventDataPreviousAttributes.last4 variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Last four characters of the card's current code. 
+- Value shape: null. Last four characters of the card's current code. Letters are uppercase. 
 
 ### GiftCardUpdatedMerchantEventDataPreviousAttributes.merchant_id
 

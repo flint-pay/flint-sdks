@@ -19,6 +19,7 @@ Response model.
 | `merchant_support` | Optional | [CheckoutMerchantSupport](../models/CheckoutMerchantSupport.md#checkoutmerchantsupport) | Merchant support contact information. The merchant's support contact. Each field is omitted when the merchant has not set it. `merchant_support`: [field definitions](../models/PublicShopResponse.md#publicshopresponsedatamerchant_support). |
 | `resolution_context` | Required | string | Private context for starting checkout from this shop. |
 | `resolution_context_expires_at` | Required | string | Resolution context expiry. Format: `date-time`. |
+| `sale_prices_refresh_at` | Optional | string | When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: `date-time`. |
 | `shop` | Required | [PublicShop](../models/PublicShop.md#publicshop) | Shop details. Buyer-facing shop. `shop`: [field definitions](../models/PublicShopResponse.md#publicshopresponsedatashop). |
 | `show_flint_mark` | Required | boolean | Whether the hosted shop shows the Flint mark. |
 

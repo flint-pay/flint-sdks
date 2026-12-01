@@ -5,9 +5,9 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/shops.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
+import r0 from '../descriptors/resources/shops.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
+import settings from '../descriptors/settings.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
 
 const _sdkDescriptors = new DescriptorSource(settings, {["createShop"]:r0,["deleteShop"]:r0,["getShop"]:r0,["getShopListingPublic"]:r0,["getShopPublic"]:r0,["listShopListings"]:r0,["listShops"]:r0,["resolveShop"]:r0,["updateShop"]:r0});
 export class Client {
@@ -49,7 +49,9 @@ this.shops = Object.freeze({
       getListingPublic: async (shop_id, shop_listing_id, params, options) => this.#runtime.request("getShopListingPublic", _sdkRequestInput([
   "shop_id",
   "shop_listing_id"
-], [shop_id, shop_listing_id], [], false, false, params, [
+], [shop_id, shop_listing_id], [
+  "sale_price_quantity"
+], false, false, params, [
   "Flint-Version",
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("getShopListingPublic", result, path))),
@@ -148,7 +150,9 @@ this.shops = Object.freeze({
 ]), options),
       resolve: async (shop_id, params, options) => this.#runtime.request("resolveShop", _sdkRequestInput([
   "shop_id"
-], [shop_id], [], true, true, params, [
+], [shop_id], [
+  "include_checkout"
+], true, true, params, [
   "Idempotency-Key",
   "Flint-Version",
   "X-Request-Id"
@@ -169,9 +173,12 @@ this.shops = Object.freeze({
 [Symbol.for('nodejs.util.inspect.custom')]() { return { resources: Object.keys(this).length }; }
 close() { return this.#runtime.close(); }
 }
+export { makeCheckoutBuyerFieldsPatchRequest } from '../models/CheckoutBuyerFieldsPatchRequest.js';
 export { makeCheckoutBuyerFieldsRequest } from '../models/CheckoutBuyerFieldsRequest.js';
 export { makeCheckoutCustomTextWriteConfig } from '../models/CheckoutCustomTextWriteConfig.js';
 export { makeCheckoutLegalConfigRequest } from '../models/CheckoutLegalConfigRequest.js';
+export { makeCheckoutMarketingOptIn } from '../models/CheckoutMarketingOptIn.js';
+export { makeCheckoutMarketingOptInPatchRequest } from '../models/CheckoutMarketingOptInPatchRequest.js';
 export { makeCheckoutPaymentConfigRequest } from '../models/CheckoutPaymentConfigRequest.js';
 export { makeCheckoutPromotionConfigRequest } from '../models/CheckoutPromotionConfigRequest.js';
 export { makeCheckoutRedirectsRequest } from '../models/CheckoutRedirectsRequest.js';
@@ -179,6 +186,7 @@ export { makeCheckoutTaxCalculationRequest } from '../models/CheckoutTaxCalculat
 export { makeCheckoutTaxConfigRequest } from '../models/CheckoutTaxConfigRequest.js';
 export { makeCheckoutTipConfigRequest } from '../models/CheckoutTipConfigRequest.js';
 export { makeCreateShopRequest } from '../models/CreateShopRequest.js';
+export { makeDeliveryWindowRequest } from '../models/DeliveryWindowRequest.js';
 export { makeImageInputFile } from '../models/ImageInputFile.js';
 export { makeImageInputSourceURL } from '../models/ImageInputSourceURL.js';
 export { makeImageRequest } from '../models/ImageRequest.js';
@@ -203,4 +211,5 @@ export { makeShopListingPatchInputProduct } from '../models/ShopListingPatchInpu
 export { makeShopListingPatchRequest } from '../models/ShopListingPatchRequest.js';
 export { makeShopListingRequest } from '../models/ShopListingRequest.js';
 export { makeTextModifierConfigRequest } from '../models/TextModifierConfigRequest.js';
+export { makeTextModifierRequest } from '../models/TextModifierRequest.js';
 export { makeUpdateShopRequest } from '../models/UpdateShopRequest.js';

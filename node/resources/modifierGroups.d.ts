@@ -1,5 +1,5 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     ModifierGroup,
     ModifierGroupListResponse,
@@ -9,9 +9,9 @@ import type {
     ModifierGroupsGetParams,
     ModifierGroupsListParams,
     ModifierGroupsUpdateParams
-} from '../declarations/types-43.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-45.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -39,32 +39,32 @@ export type {
     MetadataMap,
     Modifier,
     MetadataPatchRequestInput,
+    ModifierRequestInput,
     MetadataPatchRequest
-} from '../declarations/types-43.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
-export type { CreateModifierGroupRequestInput, CreateModifierRequestInput } from '../declarations/types-11.js';
-export type { MoneyValueInput, MoneyValue, NextAction, ModifierRequestInput } from '../declarations/types-44.js';
+} from '../declarations/types-45.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
+export type { CreateModifierGroupRequestInput, CreateModifierRequestInput } from '../declarations/types-12.js';
+export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { TextModifierConfigRequestInput } from '../declarations/types-78.js';
+export type { AuthMode } from '../declarations/types-1.js';
+export type { Credentials } from '../declarations/types-15.js';
 export type {
-    TextModifierConfigRequestInput,
     TextModifierConfig,
     TextModifierConfigPatchRequestInput,
     TextModifierConfigRequest,
     TextModifierConfigPatchRequest
-} from '../declarations/types-75.js';
-export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { UpdateModifierGroupRequestInput } from '../declarations/types-77.js';
-export type { DisputesAcceptParams } from '../declarations/types-26.js';
+} from '../declarations/types-77.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { UpdateModifierGroupRequestInput } from '../declarations/types-79.js';
+export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export type { CreateInlineModifierGroupRequestInput } from '../declarations/types-10.js';
-export { makeCreateInlineModifierGroupRequest } from '../declarations/types-83.js';
-export { makeCreateModifierGroupRequest, makeCreateModifierRequest } from '../declarations/types-84.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeModifierRequest, makeMoneyValue } from '../declarations/types-89.js';
-export { makeTextModifierConfigPatchRequest, makeTextModifierConfigRequest } from '../declarations/types-94.js';
-export { makeUpdateModifierGroupRequest } from '../declarations/types-95.js';
+export { makeCreateInlineModifierGroupRequest, makeCreateModifierGroupRequest, makeCreateModifierRequest } from '../declarations/types-86.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeModifierRequest, makeMoneyValue } from '../declarations/types-92.js';
+export { makeTextModifierConfigPatchRequest, makeTextModifierConfigRequest } from '../declarations/types-97.js';
+export { makeUpdateModifierGroupRequest } from '../declarations/types-98.js';
 export interface ModifierGroupsResource {
     /**
  * Creates a modifier group, a set of choices that customize an item, such as toppings or a custom

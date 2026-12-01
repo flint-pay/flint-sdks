@@ -34,7 +34,7 @@ final class TaxRegistrationInput extends Model {
      */
     public function getEndDate(): string|null { return $this->get('end_date'); }
     public function hasEndDate(): bool { return $this->has('end_date'); }
-    /** Last four characters of the registration number. The complete number is never returned.
+    /** Last four letters or digits of the registration number. The complete number is never returned.
      * @return string
      * @throws SdkError When registration_number_last4 is omitted; use hasRegistrationNumberLast4() or valueOrDefault().
      */

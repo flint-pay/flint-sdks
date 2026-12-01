@@ -10,5 +10,5 @@ Records the package action mark_packed.
 
 
 
-Fields, types, descriptions and enum values: [MarkPackageDeliveryAttemptedRequestInput](../models/MarkPackageDeliveryAttemptedRequestInput.md#markpackagedeliveryattemptedrequestinput).
+Fields, types, descriptions and enum values: [MarkPackageExceptionRequestInput](../models/MarkPackageExceptionRequestInput.md#markpackageexceptionrequestinput).
 

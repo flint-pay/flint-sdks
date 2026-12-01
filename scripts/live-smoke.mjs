@@ -89,13 +89,13 @@ async function scenario(name, run) {
 try {
   await scenario("sandbox authentication and identity", async () => {
     const auth = await client.authContext.get();
-    assert.equal(auth.environment, "sandbox");
+    assert.equal(auth.mode, "test");
     assert.ok(auth.merchant_id && auth.sandbox_id);
     if (expected) {
       assert.equal(auth.merchant_id, expected.merchant_id);
       assert.equal(auth.sandbox_id, expected.sandbox_id);
     }
-    return { environment: auth.environment };
+    return { mode: auth.mode };
   });
   for (const [resource, idField] of [
     ["customers", "customer_id"],

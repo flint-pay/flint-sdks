@@ -1,8 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { PaymentLink } from '../declarations/types-52.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { PaymentLink, PaymentLinkListResponse } from '../declarations/types-54.js';
 import type {
-    PaymentLinkListResponse,
     PaymentLinkResponse,
     PaymentLinksCreateParams,
     PaymentLinksGetParams,
@@ -10,10 +9,10 @@ import type {
     PaymentLinksListParams,
     PaymentLinksResolveParams,
     PaymentLinksUpdateParams
-} from '../declarations/types-53.js';
-import type { PublicPaymentLinkResponse, PublicPaymentLinkResult } from '../declarations/types-59.js';
-import type { RequestOptions, ResolvePaymentLinkResponse, ResolvedPaymentLinkCheckout } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-55.js';
+import type { PublicPaymentLinkResponse, PublicPaymentLinkResult } from '../declarations/types-61.js';
+import type { RequestOptions, ResolvePaymentLinkResponse, ResolvedPaymentLinkCheckout } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -34,23 +33,18 @@ export type {
     PaymentLinksGetParams,
     PaymentLinksGetPublicParams,
     PaymentLinksListParams,
-    PaymentLinkListResponse,
     PaymentLinksResolveParams,
     PaymentLinksUpdateParams,
-    PaymentLinkLineItemRequestInput,
-    PaymentLinkPaymentConfigInput,
     PaymentLinkThemeConfigInput,
-    PaymentLinkLineItemVariant,
     PaymentLinkSalesSummary,
     PaymentLinkSubscriptionPreview,
     PaymentLinkResolvePrefillRequestInput,
-    PaymentLinkLineItemPatchRequestInput,
     PaymentLinkPaymentPatchRequestInput,
     PaymentLinkRedirectsPatchRequestInput,
     PaymentLinkThemePatchRequestInput,
     PaymentLinkRedirectsPatchRequest,
     PaymentLinkThemePatchRequest
-} from '../declarations/types-53.js';
+} from '../declarations/types-55.js';
 export type {
     RequestOptions,
     ResolvedPaymentLinkCheckout,
@@ -58,20 +52,24 @@ export type {
     ResourceReference,
     ResolvePaymentLinkRequestInput,
     ResolvePaymentLinkLineItemModifiersInput
-} from '../declarations/types-62.js';
+} from '../declarations/types-64.js';
 export type {
     PaymentLink,
+    PaymentLinkListResponse,
     PaymentLinkCustomFieldRequestInput,
     PaymentLinkCustomTextConfigInput,
     PaymentLinkEventConfigRequestInput,
     PaymentLinkLegalConfigInput,
+    PaymentLinkLineItemRequestInput,
     PaymentLinkLineItemInputVariantInput,
     PaymentLinkLineItemInputBundleInput,
     PaymentLinkLineItemInputCustomFixedInput,
     PaymentLinkLineItemInputCustomVariableInput,
+    PaymentLinkPaymentConfigInput,
     PaymentLinkCustomField,
     PaymentLinkEventConfig,
     PaymentLinkLineItem,
+    PaymentLinkLineItemVariant,
     PaymentLinkLineItemBundle,
     PaymentLinkLineItemCustomFixed,
     PaymentLinkLineItemCustomVariable,
@@ -79,13 +77,14 @@ export type {
     PaymentLinkCustomTextPatchRequestInput,
     PaymentLinkEventConfigPatchRequestInput,
     PaymentLinkLegalPatchRequestInput,
+    PaymentLinkLineItemPatchRequestInput,
     PaymentLinkLineItemPatchInputVariantInput,
     PaymentLinkLineItemPatchInputBundleInput,
     PaymentLinkLineItemPatchInputCustomFixedInput,
     PaymentLinkLineItemPatchInputCustomVariableInput,
     PaymentLinkCustomTextPatchRequest
-} from '../declarations/types-52.js';
-export type { _SdkWithoutIdempotency, Weight } from '../declarations/types-81.js';
+} from '../declarations/types-54.js';
+export type { _SdkWithoutIdempotency, Weight } from '../declarations/types-83.js';
 export type {
     PublicPaymentLinkResult,
     PublicPaymentLinkResponse,
@@ -102,9 +101,58 @@ export type {
     PublicCatalogModifierInputCatalogInput,
     PublicCatalogModifierInputTextInput,
     PurchasedGiftCard
-} from '../declarations/types-59.js';
+} from '../declarations/types-61.js';
+export type { ClientOptions } from '../declarations/types-8.js';
+export type { CreatePaymentLinkRequestInput } from '../declarations/types-13.js';
 export type {
-    ClientOptions,
+    CheckoutBuyerFieldsRequestInput,
+    CheckoutMarketingOptInInput,
+    CheckoutPromotionConfigRequestInput,
+    CheckoutRedirectsRequestInput,
+    CheckoutBuyerFields,
+    CheckoutMarketingOptIn,
+    CheckoutCustomTextConfig,
+    CheckoutPaymentConfig,
+    CheckoutPromotionConfig,
+    CheckoutRedirects,
+    CheckoutMerchantSupport,
+    CheckoutBuyerContact,
+    CheckoutCustomerPrefill,
+    CheckoutDerivedDeliveryResource,
+    CheckoutGiftCardChallenge,
+    CheckoutPaymentMethodSave,
+    CheckoutPrefill,
+    CheckoutBuyerFieldsPatchRequestInput,
+    CheckoutMarketingOptInPatchRequestInput,
+    CheckoutMarketingOptInPatchRequest
+} from '../declarations/types-6.js';
+export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment, Image } from '../declarations/types-32.js';
+export type {
+    InventoryRoutingSourceRequestInput,
+    InventoryRoutingSourceInputFixedLocationInput,
+    InventoryRoutingSourceInputPolicyInput,
+    InventoryRoutingSourceInputPolicyRevisionInput,
+    InventoryRoutingSource
+} from '../declarations/types-35.js';
+export type {
+    OrderLineItemTaxRequestInput,
+    OrderLineItemTax,
+    OrderLineItemModifier,
+    OrderGiftCardAllocation,
+    OrderGiftCardSelection,
+    OrderGiftCardEstimate,
+    OrderGiftCardSettlement,
+    OrderLineItemFulfillmentQuantities,
+    OrderLineItemFulfillmentRequirements,
+    OrderLineItemFulfillmentComponent,
+    OrderLineItemFulfillmentProfile,
+    OrderLineItemRefundable,
+    OrderLineSubscriptionOfferDiscount
+} from '../declarations/types-48.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { PlatformFeeRuleRequestInput, PlatformFeeRule } from '../declarations/types-58.js';
+export type {
     CheckoutTaxConfigRequestInput,
     CheckoutTaxCalculationRequestInput,
     CheckoutTipConfigRequestInput,
@@ -118,94 +166,51 @@ export type {
     CheckoutSubscriptionRecurringShipping,
     CheckoutSessionTax
 } from '../declarations/types-7.js';
-export type { CreatePaymentLinkRequestInput } from '../declarations/types-12.js';
-export type {
-    CheckoutBuyerFieldsRequestInput,
-    CheckoutPromotionConfigRequestInput,
-    CheckoutRedirectsRequestInput,
-    CheckoutBuyerFields,
-    CheckoutCustomTextConfig,
-    CheckoutPaymentConfig,
-    CheckoutPromotionConfig,
-    CheckoutRedirects,
-    CheckoutMerchantSupport,
-    CheckoutBuyerContact,
-    CheckoutCustomerPrefill,
-    CheckoutDerivedDeliveryResource,
-    CheckoutGiftCardChallenge,
-    CheckoutPaymentMethodSave,
-    CheckoutPrefill
-} from '../declarations/types-6.js';
-export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-44.js';
-export type { ImageRequestInput, ImageInputSourceURLInput, ImageInputFileInput, ImageAttachment, Image } from '../declarations/types-31.js';
-export type { InventoryRoutingSourceRequestInput } from '../declarations/types-34.js';
-export type {
-    InventoryRoutingSourceInputFixedLocationInput,
-    InventoryRoutingSourceInputPolicyInput,
-    InventoryRoutingSourceInputPolicyRevisionInput,
-    InventoryRoutingSource
-} from '../declarations/types-33.js';
-export type {
-    OrderLineItemTaxRequestInput,
-    OrderLineItemTax,
-    OrderPaymentAttemptPaymentMethodSave,
-    OrderSettlementAmounts,
-    OrderLineItemRefundable,
-    OrderLineSubscriptionOfferSummary,
-    OrderLineSubscriptionOfferDiscount,
-    OrderReturnCreditSettlement
-} from '../declarations/types-47.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-43.js';
-export type { PlatformFeeRuleRequestInput, PlatformFeeRule, PricingAmounts } from '../declarations/types-56.js';
 export type {
     AuthMode,
     BundleComponent,
     BundleComponentVariantSummary,
-    BuyerCheckoutSession,
     BuyerCheckoutProblemResource,
     BuyerAction,
     BuyerCancelActionOptions,
     BuyerCancelRetentionOffer
 } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { LegalSettings } from '../declarations/types-39.js';
-export type { ProductPriceRange } from '../declarations/types-57.js';
-export type { ExpandedSubscriptionPlanSummary, FulfillmentChargeLink } from '../declarations/types-27.js';
+export type { LegalSettings, LicenseKeyInventoryAvailability } from '../declarations/types-40.js';
+export type { InventoryAvailability } from '../declarations/types-33.js';
+export type { ProductPriceRange, PricingAmounts } from '../declarations/types-59.js';
+export type { ExpandedSubscriptionPlanSummary, ExpandedCustomerSummary } from '../declarations/types-27.js';
 export type {
     SubscriptionIntervalOption,
     SubscriptionGiftRecipientRequestInput,
     SubscriptionEndAfterCycles,
     SubscriptionGiftRecipient,
     SubscriptionGiftRecipientRequest
-} from '../declarations/types-71.js';
+} from '../declarations/types-73.js';
 export type {
     SubscriptionPlanLineItem,
-    SubscriptionPlanSwapVariant,
     SubscriptionPlanLineItemVariant,
     SubscriptionPlanLineItemBundle,
     SubscriptionPlanLineItemCustom,
     SubscriptionPlanChangeLineItemRequestInput,
     SubscriptionPlanChangeLineItemRequest
-} from '../declarations/types-72.js';
-export type { SelectedProductOption, SettlementAmounts, ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from '../declarations/types-68.js';
-export type { CategoryReference } from '../declarations/types-5.js';
+} from '../declarations/types-74.js';
+export type { SelectedProductOption, SettlementAmounts, ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from '../declarations/types-70.js';
+export type { CategoryReference, CatalogSalePrice } from '../declarations/types-5.js';
 export type {
-    OrderLineItemModifier,
-    OrderGiftCardAllocation,
-    OrderGiftCardEstimate,
-    OrderGiftCardSettlement,
-    OrderGiftCardSelection,
-    OrderLineItemFulfillmentQuantities,
-    OrderLineItemFulfillmentRequirements,
-    OrderLineItemFulfillmentComponent,
-    OrderLineItemFulfillmentProfile
-} from '../declarations/types-46.js';
-export type { TextModifierRequest, TextModifierConfigRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-75.js';
-export type { ThemeConfig, TicketedEvent, TipPaymentIntentAllocation, TipValueSettlementAllocation } from '../declarations/types-76.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession, QuantityPriceBreak, RefundAdjustmentReason } from '../declarations/types-60.js';
+    TextModifierRequest,
+    ThemeConfig,
+    TicketedEvent,
+    TipPaymentIntentAllocation,
+    TipValueSettlementAllocation
+} from '../declarations/types-78.js';
+export type { SubscriptionPlanSwapVariant } from '../declarations/types-75.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession, QuantityPriceBreak, RefundAdjustmentReason } from '../declarations/types-62.js';
+export type { TextModifierConfigRequest, TaxComponentRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-77.js';
 export type {
     BuyerCheckoutSessionWithSecret,
+    BuyerCheckoutSession,
     BuyerErrorRemediation,
     BuyerInstructionsConfig,
     BuyerExpandedOrderSummary,
@@ -238,55 +243,59 @@ export type {
     BuyerOrderTaxExemption,
     BuyerOrderTaxLocation
 } from '../declarations/types-3.js';
+export type { PaymentAttemptGiftCardRedemption } from '../declarations/types-52.js';
 export type {
-    PaymentAttemptGiftCardRedemption,
-    PaymentClientAction,
-    PaymentClientActionURL,
-    PaymentClientActionStripe
-} from '../declarations/types-51.js';
+    OrderPaymentAttemptPaymentMethodSave,
+    OrderSettlementAmounts,
+    OrderLineSubscriptionOfferSummary,
+    OrderReturnCreditSettlement
+} from '../declarations/types-49.js';
 export type {
     PendingPaymentAction,
     PendingPaymentActionSubject,
     PendingPaymentActionPaymentIntentSubject,
     PendingPaymentActionSetupPaymentSourceSubject,
     PickupFulfillmentDetails
-} from '../declarations/types-55.js';
-export type {
-    StripePaymentClientAction,
-    StripeSetupIntentClientAction,
-    StripeTerminalPaymentIntentClientAction,
-    SubscribedLine
-} from '../declarations/types-69.js';
+} from '../declarations/types-57.js';
+export type { PaymentClientAction, PaymentClientActionURL, PaymentClientActionStripe } from '../declarations/types-53.js';
+export type { StripePaymentClientAction, StripeSetupIntentClientAction } from '../declarations/types-71.js';
+export type { StripeTerminalPaymentIntentClientAction, SubscribedLine } from '../declarations/types-72.js';
+export type { CustomField } from '../declarations/types-16.js';
 export type { Address } from '../declarations/types-0.js';
 export type {
     DeliveryQuoteChoiceGroupResource,
     DeliveryQuoteExecutionLegResource,
     DeliveryQuoteLineItemResource
-} from '../declarations/types-22.js';
+} from '../declarations/types-23.js';
 export type {
     DeliveryAddressAdvisoryResource,
-    DeliveryCandidateOutcomeResource,
     DeliveryArrivalEstimate,
+    DeferredPromotion,
+    CustomerTaxExemptionCoverage,
+    CustomerTaxExemptionCoverageAllStates,
+    CustomerTaxExemptionCoverageStates,
+    CustomerTaxID
+} from '../declarations/types-18.js';
+export type {
+    DeliveryCandidateOutcomeResource,
     DeliveryCandidateOutcomeResourceAvailable,
     DeliveryCandidateOutcomeResourceUnavailable,
     DeliveryCandidateOutcomeResourceInputRequired,
     DeliveryCandidateOutcomeResourceCannotCalculate,
     DeliveryCandidateOutcomeResourceRequiresCheckoutContext,
-    DeferredPromotion,
+    DeliveryEligibilityMismatch,
     DeliveryChargeTaxCalculationRequest
-} from '../declarations/types-18.js';
+} from '../declarations/types-19.js';
 export type {
     DeliveryInputRequirement,
     DeliveryInputConstraint,
     DeliveryLocationSummaryResource,
-    DeliveryMerchantDiagnostic,
-    DeliveryEligibilityMismatch
-} from '../declarations/types-19.js';
-export type { DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-24.js';
-export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails } from '../declarations/types-20.js';
-export type { DeliveryRecipientRequirement, DeliveryRecipientResource } from '../declarations/types-23.js';
+    DeliveryMerchantDiagnostic
+} from '../declarations/types-20.js';
+export type { DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-25.js';
+export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails } from '../declarations/types-21.js';
+export type { DeliveryRecipientRequirement, DeliveryRecipientResource } from '../declarations/types-24.js';
 export type { BuyerSelectableOrderPaymentIntent, BuyerSetupCollection, BuyerSetupCollectionStripe, BuyerTip } from '../declarations/types-4.js';
-export type { ExpandedCustomerSummary } from '../declarations/types-26.js';
 export type {
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
@@ -295,13 +304,13 @@ export type {
     RefundLineItemModifierAllocation,
     RefundTaxBreakdownRefund,
     RefundTenderAllocation
-} from '../declarations/types-61.js';
+} from '../declarations/types-63.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
-} from '../declarations/types-54.js';
+} from '../declarations/types-56.js';
 export type {
     OrderAuthorizationAmounts,
     OrderCalculatedChargeTax,
@@ -310,52 +319,39 @@ export type {
     OrderDeliveryDestinationRecipient,
     OrderDiscount,
     OrderCalculatedLineItemTax
-} from '../declarations/types-45.js';
-export type { FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-28.js';
-export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-30.js';
-export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-40.js';
-export type {
-    TaxCalculationRequest,
-    TaxComponentRequest,
-    TaxBreakdown,
-    TaxBreakdownPercentage,
-    TaxBreakdownFlatAmount
-} from '../declarations/types-74.js';
-export type { Dimensions } from '../declarations/types-25.js';
-export type {
-    CustomerTaxExemptionCoverage,
-    CustomerTaxExemptionCoverageAllStates,
-    CustomerTaxExemptionCoverageStates,
-    CustomerTaxID
-} from '../declarations/types-17.js';
-export type { UpdatePaymentLinkRequestInput } from '../declarations/types-78.js';
+} from '../declarations/types-47.js';
+export type { FulfillmentChargeLink } from '../declarations/types-28.js';
+export type { FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-29.js';
+export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-31.js';
+export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-41.js';
+export type { TaxCalculationRequest, TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-76.js';
+export type { Dimensions } from '../declarations/types-26.js';
+export type { UpdatePaymentLinkRequestInput } from '../declarations/types-80.js';
 export {
+    makeCheckoutBuyerFieldsPatchRequest,
     makeCheckoutBuyerFieldsRequest,
+    makeCheckoutMarketingOptIn,
+    makeCheckoutMarketingOptInPatchRequest,
     makeCheckoutPromotionConfigRequest,
     makeCheckoutRedirectsRequest,
     makeCheckoutSubscriptionTermsRequest,
     makeCheckoutTaxCalculationRequest,
     makeCheckoutTaxConfigRequest,
     makeCheckoutTipConfigRequest
-} from '../declarations/types-82.js';
-export { makeCreatePaymentLinkRequest } from '../declarations/types-84.js';
-export { makeDeliveryWindowRequest } from '../declarations/types-87.js';
+} from '../declarations/types-84.js';
+export { makeCreatePaymentLinkRequest } from '../declarations/types-87.js';
+export { makeDeliveryWindowRequest, makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-90.js';
 export {
-    makeImageInputFile,
-    makeImageInputSourceURL,
-    makeImageRequest,
     makeInventoryRoutingSourceInputFixedLocation,
     makeInventoryRoutingSourceInputPolicy,
     makeInventoryRoutingSourceInputPolicyRevision,
     makeInventoryRoutingSourceRequest
-} from '../declarations/types-88.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-89.js';
+} from '../declarations/types-91.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
 export {
     makeOrderLineItemTaxRequest,
     makePaymentLinkCustomFieldPatchRequest,
-    makePaymentLinkCustomFieldRequest
-} from '../declarations/types-90.js';
-export {
+    makePaymentLinkCustomFieldRequest,
     makePaymentLinkCustomTextConfig,
     makePaymentLinkCustomTextPatchRequest,
     makePaymentLinkEventConfigPatchRequest,
@@ -377,24 +373,19 @@ export {
     makePaymentLinkRedirectsPatchRequest,
     makePaymentLinkResolvePrefillRequest,
     makePaymentLinkThemeConfig,
-    makePaymentLinkThemePatchRequest,
+    makePaymentLinkThemePatchRequest
+} from '../declarations/types-93.js';
+export {
     makePlatformFeeRuleRequest,
     makePublicCatalogModifierInputCatalog,
-    makePublicCatalogModifierInputText
-} from '../declarations/types-91.js';
-export {
+    makePublicCatalogModifierInputText,
     makePublicCatalogModifierRequest,
-    makePublicCatalogTextModifierRequest,
-    makeResolvePaymentLinkLineItemModifiers,
-    makeResolvePaymentLinkRequest
-} from '../declarations/types-92.js';
-export {
-    makeSubscriptionGiftRecipientRequest,
-    makeSubscriptionPlanChangeLineItemRequest,
-    makeTextModifierConfigRequest,
-    makeTextModifierRequest
+    makePublicCatalogTextModifierRequest
 } from '../declarations/types-94.js';
-export { makeUpdatePaymentLinkRequest } from '../declarations/types-95.js';
+export { makeResolvePaymentLinkLineItemModifiers, makeResolvePaymentLinkRequest } from '../declarations/types-95.js';
+export { makeSubscriptionGiftRecipientRequest, makeSubscriptionPlanChangeLineItemRequest } from '../declarations/types-96.js';
+export { makeTextModifierConfigRequest, makeTextModifierRequest } from '../declarations/types-97.js';
+export { makeUpdatePaymentLinkRequest } from '../declarations/types-98.js';
 export interface PaymentLinksResource {
     /**
  * Creates a payment link for the authenticated merchant. Line items may use fixed prices,

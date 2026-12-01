@@ -1,0 +1,1 @@
+{"shared":"PaymentsAccount","phpRepresentation":{"kind":"record","fields":{"owner":{"kind":"value","type":"string"}}},"dependencies":["PaymentsAccount"]}

@@ -1,1 +1,1 @@
-{"shared":"RevealLicenseKeyRequest","dependencies":["RevealLicenseKeyRequest"]}
+{"codec":{"value":{"kind":"object"},"nullable":false,"objectOnlyAlternative":true,"modelObjectInput":true,"requiredInput":[],"requiredOutput":[],"rejectInput":false,"hiddenOutput":false,"sensitive":false,"checks":{},"fields":{"sale_price_quantity":{"value":{"kind":"safe-integer"},"nullable":false,"modelObjectInput":false,"requiredInput":[],"requiredOutput":[],"rejectInput":false,"hiddenOutput":false,"sensitive":false,"checks":{"minimum":1,"maximum":9999}}},"extra":false},"dependencies":[]}

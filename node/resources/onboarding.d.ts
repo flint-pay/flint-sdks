@@ -1,15 +1,13 @@
 import type { WithResponseInfo } from '../runtime.js';
 import type { AccessLink, AccessLinkResponse } from '../declarations/types-0.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     OnboardingAdvanceParams,
     OnboardingAdvanceRequest,
     OnboardingAdvanceRequestInput,
     OnboardingCreateAccessLinkParams,
     OnboardingGetStateParams,
-    OnboardingProfile
-} from '../declarations/types-44.js';
-import type {
+    OnboardingProfile,
     OnboardingProfileRequest,
     OnboardingProfileRequestInput,
     OnboardingSessionAuthContext,
@@ -23,11 +21,11 @@ import type {
     OnboardingVerifyEmailParams,
     OnboardingVerifyEmailRequest,
     OnboardingVerifyEmailRequestInput,
-    OnboardingVerifyEmailResponse,
-    OnboardingVerifyEmailResult
-} from '../declarations/types-45.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+    OnboardingVerifyEmailResponse
+} from '../declarations/types-46.js';
+import type { OnboardingVerifyEmailResult } from '../declarations/types-47.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -44,35 +42,33 @@ export type {
 } from '../runtime.js';
 export type {
     OnboardingAdvanceParams,
-    OnboardingCreateAccessLinkParams,
-    OnboardingGetStateParams,
-    OnboardingAdvanceRequest,
-    OnboardingAdvanceRequestInput,
-    OnboardingProfile,
-    NextAction,
-    MoneyValue
-} from '../declarations/types-44.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type {
     OnboardingState,
     OnboardingStateResponse,
+    OnboardingCreateAccessLinkParams,
+    OnboardingGetStateParams,
     OnboardingStartParams,
     OnboardingStartResult,
     OnboardingStartResponse,
     OnboardingVerifyEmailParams,
-    OnboardingVerifyEmailResult,
     OnboardingVerifyEmailResponse,
+    OnboardingAdvanceRequest,
+    OnboardingAdvanceRequestInput,
+    OnboardingProfile,
     OnboardingProfileRequest,
     OnboardingProfileRequestInput,
     OnboardingSessionAuthContext,
     OnboardingStartRequest,
     OnboardingStartRequestInput,
     OnboardingVerifyEmailRequest,
-    OnboardingVerifyEmailRequestInput
-} from '../declarations/types-45.js';
+    OnboardingVerifyEmailRequestInput,
+    NextAction,
+    MoneyValue
+} from '../declarations/types-46.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { AccessLink, AccessLinkResponse, Address } from '../declarations/types-0.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { OnboardingVerifyEmailResult } from '../declarations/types-47.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type {
@@ -81,23 +77,24 @@ export type {
     ReadinessRequirements,
     ReadinessRequirementError,
     ReadinessAxis
-} from '../declarations/types-60.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { CreateOnboardingAccessLinkRequestInput, CreateOnboardingAccessLinkRequest } from '../declarations/types-11.js';
-export type { Merchant } from '../declarations/types-42.js';
-export type { ImageAttachment } from '../declarations/types-31.js';
-export type { MetadataMap, MerchantReadiness } from '../declarations/types-43.js';
+} from '../declarations/types-62.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { CreateOnboardingAccessLinkRequestInput, CreateOnboardingAccessLinkRequest } from '../declarations/types-12.js';
+export type { Merchant, MerchantReadiness } from '../declarations/types-44.js';
+export type { ImageAttachment } from '../declarations/types-32.js';
+export type { MetadataMap } from '../declarations/types-45.js';
+export type { PaymentsAccount } from '../declarations/types-56.js';
 export type { CapabilityReadiness } from '../declarations/types-5.js';
-export type { User } from '../declarations/types-79.js';
-export type { DisputesAcceptParams } from '../declarations/types-26.js';
-export { makeCreateOnboardingAccessLinkRequest } from '../declarations/types-84.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
+export type { User } from '../declarations/types-81.js';
+export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export { makeCreateOnboardingAccessLinkRequest } from '../declarations/types-86.js';
 export {
+    makeMoneyValue,
     makeOnboardingAdvanceRequest,
     makeOnboardingProfileRequest,
     makeOnboardingStartRequest,
     makeOnboardingVerifyEmailRequest
-} from '../declarations/types-90.js';
+} from '../declarations/types-92.js';
 export interface OnboardingResource {
     /**
  * Submits whatever the caller currently knows, re-evaluates onboarding, reconciles onboarding
@@ -107,7 +104,9 @@ export interface OnboardingResource {
  * sandbox. A partner install token can't send profile.email, and in live mode works only while its
  * app's merchant_onboarding platform capability is active; otherwise it gets 409
  * ACTION_NOT_ALLOWED with the reason its platform status gives: platform_onboarding_required,
- * platform_pending_review, platform_rejected, or platform_capability_inactive.
+ * platform_pending_review, platform_rejected, or platform_capability_inactive. When
+ * payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason
+ * managed_externally. Manage it in the payment provider's dashboard.
  *
  * `POST /v1/onboarding/advance`
  * @see https://developers.withflintpay.com/docs/api/onboarding#advanceOnboarding
@@ -125,16 +124,18 @@ export interface OnboardingResource {
  * The link opens once, within 5 minutes, into a browser session of at most an hour, and every
  * refresh of the page rechecks the credential that created it: revoking the API key, CLI login, or
  * install, or authorizing the app again, ends the page. When the person exits or finishes, or
- * opens a used or expired link, the page offers one action: back to return_url. The url is a
- * bearer credential that lets whoever opens it enter identity and bank details for the merchant.
- * Create it only for a person you just authenticated and authorized for this merchant, redirect
- * them to it at once, and never email or log it. Takes the credentials of
+ * opens a used or expired link, the page offers one action: back to return_url. The URL is a
+ * bearer credential that lets whoever opens it enter identity and initial bank details for the
+ * merchant. Create it only for a person you just authenticated and authorized for this merchant,
+ * redirect them to it at once, and never email or log it. Takes the credentials of
  * `client.merchantAccountSessions.create`. A partner app install token works in live mode only
  * while its app's merchant_onboarding platform capability is active; otherwise it gets 409
  * ACTION_NOT_ALLOWED with the reason its platform status gives: platform_onboarding_required,
  * platform_pending_review, platform_rejected, or platform_capability_inactive. A same-key,
  * same-input retry replays the original link for 24 hours without extending its lifetime or
- * replenishing its open. Use a new key for a new link.
+ * replenishing its open. Use a new key for a new link. When payments_account.owner is merchant,
+ * this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the
+ * payment provider's dashboard.
  *
  * `POST /v1/onboarding/access-links`
  * @see

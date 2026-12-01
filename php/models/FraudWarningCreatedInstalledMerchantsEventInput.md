@@ -38,7 +38,7 @@ The affected public resource without expansions, client authority fields, or fie
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `dispute` | Optional | [DisputeInput](../models/DisputeInput.md#disputeinput) or null | Present only when `expand` includes `dispute`; `null` when expanded and there is no related dispute. |
+| `dispute` | Optional | [WebhookSnapshotDisputeInput](../models/WebhookSnapshotDisputeInput.md#webhooksnapshotdisputeinput) or null | Present only when `expand` includes `dispute`; `null` when expanded and there is no related dispute. |
 | `dispute_id` | Required | string or null | The dispute that opened on this payment after the warning. `null` when no dispute has opened. Example: `"du_01KEZF7C00DEJSF1KTXRT4BBQD"`. |
 | `fraud_type` | Required | string | The kind of fraud the card network reported. Values: [7 declared values](#fraudwarningcreatedinstalledmerchantseventinputdataobject-fraud_type-values). |
 | `fraud_warning_id` | Required | string | Unique identifier for this fraud warning, prefixed `frw_`. Example: `"frw_01KEZF7C00WD6W4TAFS0FH851W"`. |

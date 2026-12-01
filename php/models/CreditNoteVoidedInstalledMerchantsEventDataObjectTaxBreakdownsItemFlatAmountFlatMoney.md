@@ -1,0 +1,12 @@
+[Model index](../MODELS.md) · [Runtime guide](../RUNTIME.md)
+
+## CreditNoteVoidedInstalledMerchantsEventDataObjectTaxBreakdownsItemFlatAmountFlatMoney
+
+The flat rate on the source invoice.
+
+Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+
+Response model.
+
+Fields, types, descriptions and enum values: [CreditNoteTaxBreakdownsItemPercentageFlatMoney](../models/CreditNoteTaxBreakdownsItemPercentageFlatMoney.md#creditnotetaxbreakdownsitempercentageflatmoney).
+

@@ -17,7 +17,7 @@ namespace Flint;
  * @property-read ?string $external_reference_id
  * @property-read string $fulfillment_id
  * @property-read string|null $idempotency_key
- * @property-read list<FulfillmentLineItem> $line_items
+ * @property-read list<WebhookSnapshotFulfillmentLineItem> $line_items
  * @property-read ?DeliveryFulfillmentDetails $local_delivery_details
  * @property-read ?string $location_id
  * @property-read ?array<array-key, string> $metadata
@@ -119,8 +119,8 @@ final class FulfillmentUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getIdempotencyKey(): string|null { return $this->get('idempotency_key'); }
     public function hasIdempotencyKey(): bool { return $this->has('idempotency_key'); }
-    /** Order lines and quantities allocated to this fulfillment. [] (Value): {@see FulfillmentLineItem}. An order line item and quantity included in a fulfillment, with the modifiers applied to it.
-     * @return list<FulfillmentLineItem>
+    /** Order lines and quantities allocated to this fulfillment. [] (Value): {@see WebhookSnapshotFulfillmentLineItem}. An order line item and quantity included in a fulfillment, with the modifiers applied to it.
+     * @return list<WebhookSnapshotFulfillmentLineItem>
      */
     public function getLineItems(): array { return $this->get('line_items'); }
     public function hasLineItems(): bool { return $this->has('line_items'); }

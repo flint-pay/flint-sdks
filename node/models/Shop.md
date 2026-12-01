@@ -10,7 +10,7 @@ A hosted catalog configured by a merchant.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `buyer_fields` | Optional | [CheckoutBuyerFields](../models/CheckoutBuyerFields.md#checkoutbuyerfields) | Buyer information requested at checkout. Omitted when the shop has no override. What checkout asks the buyer for. Each field you leave out uses your checkout settings. `buyer_fields`: [field definitions](../models/Shop.md#shopbuyer_fields). |
+| `buyer_fields` | Optional | [CheckoutBuyerFields](../models/CheckoutBuyerFields.md#checkoutbuyerfields) | Buyer information requested at checkout. Omitted when the shop has no override. What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here. `buyer_fields`: [field definitions](../models/Shop.md#shopbuyer_fields). |
 | `checkout_session_expires_in_seconds` | Required | integer or null | Checkout lifetime in seconds. Null when checkout settings apply. Format: `int64`. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `currency` | Required | string or null | Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. |
@@ -40,7 +40,7 @@ A hosted catalog configured by a merchant.
 
 ### Shop.buyer_fields
 
-Buyer information requested at checkout. Omitted when the shop has no override. What checkout asks the buyer for. Each field you leave out uses your checkout settings.
+Buyer information requested at checkout. Omitted when the shop has no override. What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here.
 
 Field definitions: [shared fields](CheckoutBuyerFields.md#checkoutbuyerfields).
 

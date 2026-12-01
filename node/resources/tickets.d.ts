@@ -1,6 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { RequestOptions } from '../declarations/types-62.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { RequestOptions } from '../declarations/types-64.js';
 import type {
     Ticket,
     TicketListResponse,
@@ -15,8 +15,8 @@ import type {
     TicketsUndoCheckInParams,
     TicketsUpdateParams,
     TicketsVoidParams
-} from '../declarations/types-76.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-78.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -46,27 +46,27 @@ export type {
     TicketsUpdateParams,
     TicketsVoidParams,
     TicketVersionRequestInput
-} from '../declarations/types-76.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-78.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { CheckInTicketRequestInput, CheckoutBuyerContact, CheckInTicketRequest } from '../declarations/types-6.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { ExpandedOrderSummary } from '../declarations/types-26.js';
+export type { ExpandedOrderSummary } from '../declarations/types-27.js';
 export type { DeferredPromotion } from '../declarations/types-18.js';
-export type { PricingAmounts } from '../declarations/types-56.js';
-export type { MoneyValue, NextAction } from '../declarations/types-44.js';
-export type { OrderSettlementAmounts } from '../declarations/types-47.js';
-export type { SettlementAmounts } from '../declarations/types-68.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { LookupTicketRequestInput, LookupTicketRequest } from '../declarations/types-40.js';
-export type { UpdateTicketRequestInput, UpdateTicketRequest } from '../declarations/types-79.js';
-export { makeCheckInTicketRequest } from '../declarations/types-82.js';
-export { makeLookupTicketRequest, makeMoneyValue } from '../declarations/types-89.js';
-export { makeTicketVersionRequest } from '../declarations/types-94.js';
-export { makeUpdateTicketRequest } from '../declarations/types-96.js';
+export type { PricingAmounts } from '../declarations/types-59.js';
+export type { MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { OrderSettlementAmounts } from '../declarations/types-49.js';
+export type { SettlementAmounts } from '../declarations/types-70.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { LookupTicketRequestInput, LookupTicketRequest } from '../declarations/types-42.js';
+export type { UpdateTicketRequestInput, UpdateTicketRequest } from '../declarations/types-81.js';
+export { makeCheckInTicketRequest } from '../declarations/types-84.js';
+export { makeLookupTicketRequest, makeMoneyValue } from '../declarations/types-92.js';
+export { makeTicketVersionRequest } from '../declarations/types-97.js';
+export { makeUpdateTicketRequest } from '../declarations/types-98.js';
 export interface TicketsResource {
     /**
  * Admits an issued ticket. Concurrent check-ins of one ticket admit it once: the others return 409
@@ -93,9 +93,9 @@ export interface TicketsResource {
     /**
  * Returns an individual ticket. Merchant credentials never receive its admission code. The
  * checkout credential of a paid checkout session reads only its own order's tickets, without
- * expand, and receives admission_code unless the ticket is voided or the credential came from a
- * launch URL a merchant read or requested after payment; another order's ticket returns 404
- * RESOURCE_NOT_FOUND.
+ * expand, and receives admission_code on funded tickets that are still valid and whose attendee
+ * name and code have not changed, unless the credential came from a launch URL a merchant read or
+ * requested after payment; another order's ticket returns 404 RESOURCE_NOT_FOUND.
  *
  * `GET /v1/tickets/{ticket_id}`
  * @param ticket_id The ticket ID. Must be a valid ID with prefix tkt_. Malformed IDs return 400
@@ -111,9 +111,10 @@ export interface TicketsResource {
  * Lists individual event tickets, newest first by default. Merchant credentials never receive
  * admission codes. The checkout credential of a paid checkout session lists only its own order's
  * tickets: it must send that order_id, may not send other filters, search, sort or expand, and
- * receives admission_code on every ticket that isn't voided, unless the credential came from a
- * launch URL a merchant read or requested after payment. Any other order_id returns 403, as
- * reading another order does. Default order: created_at descending, then ticket_id descending.
+ * receives admission_code on funded tickets that are still valid and whose attendee name and code
+ * have not changed, unless the credential came from a launch URL a merchant read or requested
+ * after payment. Any other order_id returns 403, as reading another order does. Default order:
+ * created_at descending, then ticket_id descending.
  *
  * `GET /v1/tickets`
  * @see https://developers.withflintpay.com/docs/api/tickets#listTickets

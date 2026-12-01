@@ -4,7 +4,7 @@
 
 ### payouts.cancel
 
-Cancels an eligible payout before it leaves Flint-controlled processing and returns the resulting payout.
+Cancels an eligible payout before it leaves Flint-controlled processing and returns the resulting payout. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `POST /v1/payouts/{payout_id}/cancel`
 
@@ -64,7 +64,7 @@ $result = $client->payouts->cancel('po_01KEZF7C00PXK8XREWJA6K4FGV', null, new Re
 
 ### payouts.create
 
-Creates a payout from an available balance to an eligible payout destination. Safe to retry with the same idempotency key.
+Creates a payout from an available balance to an eligible payout destination. Safe to retry with the same idempotency key. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `POST /v1/payouts`
 
@@ -141,7 +141,7 @@ $result = $client->payouts->create([
 
 ### payouts.get
 
-Returns one payout by ID, with optional related payout and payout destination expansions.
+Returns one payout by ID, with optional related payout and payout destination expansions. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `GET /v1/payouts/{payout_id}`
 
@@ -194,7 +194,7 @@ $result = $client->payouts->get('po_01KEZF7C00PXK8XREWJA6K4FGV', [], new Request
 
 ### payouts.list
 
-Returns a paginated list of payouts with optional filters for status, currency, destination, method, and timing. Default order: created_at descending, then payout_id descending.
+Returns a paginated list of payouts with optional filters for status, currency, destination, method, and timing. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard. Default order: created_at descending, then payout_id descending.
 
 `GET /v1/payouts`
 

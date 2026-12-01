@@ -22,7 +22,7 @@ Resource, collection, or operation result returned by this request. The result o
 | `checkout_theme` | Optional | [CheckoutTheme](../models/CheckoutTheme.md#checkouttheme) | The theme a checkout opened from this link uses: your checkout branding settings, with the link's own `theme` over them. Use it to style a page that leads to the checkout. `payment_link.theme` is the link's own theme alone. Omitted when neither sets a value. It includes the branding settings' `background_color`, `text_color`, `font_family`, and `corner_radius`. Colors, corner radius, font family, and title that style a checkout, taken from the session or link theme or the merchant's branding settings. |
 | `is_before_sales_start` | Optional | boolean | True before the payment link’s scheduled sales start. Omitted otherwise. |
 | `is_past_sales_end` | Required | boolean | True when the link's sales end has passed: payment_link.sales_end_at, or event_config.event_at for an event link without sales_end_at. Resolve then fails with `ACTION_NOT_ALLOWED` and reason `not_offered`. |
-| `is_sold_out` | Required | boolean | True for an event when its overall capacity or every tier's capacity is exhausted. For other active links with tracked demand, true when any catalog line cannot be bought at its minimum quantity from the effective routing source, including the single-Location fallback. Untracked and ad hoc lines do not count. A choice line counts only when every offered variant is sold out. Fixed locations use available stock; policies use their allocatable locations. Stock is not reserved by this read. |
+| `is_sold_out` | Required | boolean | True for an event when its overall capacity is exhausted or every tier is sold out. For other active links, true when any catalog line cannot be bought at its minimum quantity. Flint checks tracked inventory from the effective routing source and available keys from the license key pool. A choice line counts only when every offered variant is sold out. This read holds no stock. |
 | `merchant_icon` | Optional | [Image](../models/Image.md#image) | The merchant's icon. An image with its URL, size, and alt text. |
 | `merchant_logo` | Optional | [Image](../models/Image.md#image) | The merchant's logo. An image with its URL, size, and alt text. |
 | `merchant_name` | Optional | string | The merchant's name. |
@@ -32,6 +32,7 @@ Resource, collection, or operation result returned by this request. The result o
 | `resolution_context` | Required | string | Private resolution context for this payment link. Send it unchanged to resolve the same link before checkout_start_due_at. The credential expires at resolution_context_expires_at. Keep the context private and do not cache this response; it is returned with Cache-Control: private, no-store. |
 | `resolution_context_expires_at` | Required | string | RFC3339 timestamp when the resolution_context credential expires. The earlier checkout_start_due_at governs starting new checkouts; committed replay remains available until this expiry. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `resolved_line_items` | Optional | Array of [PublicResolvedLineItemInfo](../models/PublicResolvedLineItemInfo.md#publicresolvedlineiteminfo) | The link's line items with their current catalog values. `resolved_line_items[]`: [field definitions](../models/PublicPaymentLinkResponse.md#publicpaymentlinkresponsedataresolved_line_items). |
+| `sale_prices_refresh_at` | Optional | string | When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `show_flint_mark` | Required | boolean | Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when the merchant's agreement with Flint removes it. |
 | `subscription_preview` | Optional | [PaymentLinkSubscriptionPreview](../models/PaymentLinkSubscriptionPreview.md#paymentlinksubscriptionpreview) | Present for active plan-backed payment links when authoritative subscription terms are available. Subscription terms shown before an active plan-backed payment link creates a checkout session. `subscription_preview`: [field definitions](../models/PublicPaymentLinkResponse.md#publicpaymentlinkresponsedatasubscription_preview). |
 
@@ -96,8 +97,9 @@ Current catalog details for a payment link line item, such as its name, price, i
 | `catalog_object_type` | Optional | string | What the line item sells. Values: `"variant"`, `"bundle"`. |
 | `compare_at_price_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) or null | Current catalog reference unit price for sale display. Null when no variant compare-at price is set. Does not affect the amount charged. |
 | `image` | Optional | [Image](../models/Image.md#image) | Image of the variant or bundle. An image with its URL, size, and alt text. |
+| `inventory_availability` | Optional | [InventoryAvailability](../models/InventoryAvailability.md#inventoryavailability) | Current stock in purchase units for a fixed variant or bundle. Variant choice lines report stock on each offered variant. Use `is_sold_out` to check the line's minimum quantity. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock. `inventory_availability`: [field definitions](../models/PublicPaymentLinkResponse.md#publicpaymentlinkresponsedataresolved_line_itemsinventory_availability). |
 | `is_inventory_tracked` | Optional | boolean | Whether Flint tracks stock for the item. |
-| `is_sold_out` | Required | boolean | True when the link inventory_routing_source cannot supply the fixed variant or bundle components at the line minimum quantity. Offered delivery methods affect availability for items that need a delivery quote. If no quote is needed, stock alone decides. Separate bundle components can use different fulfillment methods. Shipping can use remaining backorder capacity for a fixed variant. Pickup requires physical stock. The minimum is min_quantity when quantity adjustment is enabled, otherwise quantity. For variant choice lines, true only when every available_variants entry is sold out. Always false for untracked and ad hoc lines. Exposes no stock counts and reserves no stock. |
+| `is_sold_out` | Required | boolean | True when the link's inventory routing source cannot supply the fixed variant or bundle components at the line minimum quantity, or when the license key pool cannot supply the required keys. Offered delivery methods affect availability for items that need a delivery quote. If no quote is needed, stock alone decides. Separate bundle components can use different fulfillment methods. Shipping can use remaining backorder capacity for a fixed variant. Pickup requires physical stock. The minimum is `min_quantity` when quantity adjustment is enabled, otherwise `quantity`. For variant choice lines, true only when every `available_variants` entry is sold out. Always false for ad hoc lines. This read reserves no stock. |
 | `key` | Required | string | Key of the payment link line item this entry describes. |
 | `product_id` | Optional | string | ID of the product the variant belongs to. Example: `"prod_01KEZF7C00BVSHCNWVH528HB66"`. |
 | `product_options` | Optional | Array of [PublicCatalogOption](../models/PublicCatalogOption.md#publiccatalogoption) | Active product options for a variant_ids line, in option position order. Values include only those used by available_variants and retain value position order. Empty when the product has no options; omitted on fixed variant and bundle lines. `product_options[]`: [field definitions](../models/PublicPaymentLinkResponse.md#publicpaymentlinkresponsedataresolved_line_itemsproduct_options). |
@@ -105,6 +107,7 @@ Current catalog details for a payment link line item, such as its name, price, i
 | `resolved_description` | Optional | string | Current catalog description of the variant or bundle, as of this read. |
 | `resolved_name` | Optional | string | Current catalog name of the variant or bundle, as of this read. |
 | `resolved_unit_price_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Current catalog unit price of the variant or bundle, as of this read. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `sale_prices` | Optional | Array of [CatalogSalePrice](../models/CatalogSalePrice.md#catalogsaleprice) | Pre-tax price previews for current automatic promotions that apply to this line on its own, before modifiers and other cart adjustments. Omitted when there is no preview. Checkout evaluates eligibility and totals for the full order. |
 | `selected_options` | Optional | Array of [SelectedProductOption](../models/SelectedProductOption.md#selectedproductoption) | The product options the variant selects, such as size or color. `selected_options[]`: [field definitions](../models/OrderResponse.md#orderresponsedataline_itemsbundle_componentsvariantselected_options). |
 | `variant_id` | Optional | string | ID of the variant this line item sells. Example: `"var_01KEZF7C004GSH2KT8CNYVMHGX"`. |
 
@@ -172,10 +175,12 @@ A variant that can be sold now, with its current price, options, image, modifier
 | `available_modifiers` | Optional | Array of [PublicResolvedModifierGroup](../models/PublicResolvedModifierGroup.md#publicresolvedmodifiergroup) | Modifier groups available for this variant's effective modifier set. Omitted when the variant has none. `available_modifiers[]`: [field definitions](../models/PublicPaymentLinkResponse.md#publicpaymentlinkresponsedataresolved_line_itemsavailable_modifiers). |
 | `compare_at_price_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) or null | Current catalog reference unit price for sale display. Null when no variant compare-at price is set. Does not affect the amount charged. |
 | `image` | Optional | [Image](../models/Image.md#image) | Effective primary variant image, inherited from the product when the variant has none. Omitted when neither has an image. An image with its URL, size, and alt text. |
-| `is_sold_out` | Required | boolean | True when the starting quantity of a tracked variant cannot be supplied. For a variant that needs a delivery quote, the configured inventory routing source must supply that quantity for at least one offered delivery method. For a variant that needs no quote, stock alone decides. Shipping can use remaining backorder capacity. Pickup requires physical stock. Uses the minimum quantity when the buyer can adjust the quantity. Always false for untracked variants. Availability is advisory. Reads and checkout resolution do not hold stock or expose stock counts. |
+| `inventory_availability` | Optional | [InventoryAvailability](../models/InventoryAvailability.md#inventoryavailability) | Current stock in purchase units for this variant. Use `is_sold_out` to check the line's minimum quantity. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock. `inventory_availability`: [field definitions](../models/PublicPaymentLinkResponse.md#publicpaymentlinkresponsedataresolved_line_itemsavailable_variantsinventory_availability). |
+| `is_sold_out` | Required | boolean | True when tracked inventory or the license key pool cannot supply the starting quantity. Uses the minimum quantity when the buyer can adjust the quantity. For a tracked variant that needs a delivery quote, the configured inventory routing source must supply that quantity for at least one offered delivery method. For a variant that needs no quote, stock alone decides. Shipping can use remaining backorder capacity. Pickup requires physical stock. Availability is advisory. Reads and checkout resolution do not hold stock. |
 | `name` | Required | string | Order line name for this variant: the product name plus the variant label. |
 | `product_id` | Required | string | Identifier of the product the offered variant belongs to. Example: `"prod_01KEZF7C00BVSHCNWVH528HB66"`. |
 | `quantity_price_breaks` | Required | Array of [QuantityPriceBreak](../models/QuantityPriceBreak.md#quantitypricebreak) | Default quantity breaks for this variant. Use the largest `minimum_quantity` at or below the quantity on the order line. An empty array uses the base price. |
+| `sale_prices` | Optional | Array of [CatalogSalePrice](../models/CatalogSalePrice.md#catalogsaleprice) | Pre-tax price previews for current automatic promotions that apply to this line on its own, before modifiers and other cart adjustments. Omitted when there is no preview. Checkout evaluates eligibility and totals for the full order. |
 | `selected_options` | Required | Array of [SelectedProductOption](../models/SelectedProductOption.md#selectedproductoption) | The variant's product option values, in product option position order. Empty when the product has no options. `selected_options[]`: [field definitions](../models/OrderResponse.md#orderresponsedataline_itemsbundle_componentsvariantselected_options). |
 | `unit_price_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Current catalog base unit price. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `variant_id` | Required | string | ID of the offered product variant. Example: `"var_01KEZF7C004GSH2KT8CNYVMHGX"`. |
@@ -183,6 +188,16 @@ A variant that can be sold now, with its current price, options, image, modifier
 ### PublicPaymentLinkResponse.data.resolved_line_items[].available_variants[].available_modifiers[]
 
 Field definitions: [PublicPaymentLinkResponse.data.resolved_line_items[].available_modifiers[]](../models/PublicPaymentLinkResponse.md#publicpaymentlinkresponsedataresolved_line_itemsavailable_modifiers).
+
+### PublicPaymentLinkResponse.data.resolved_line_items[].available_variants[].inventory_availability
+
+Current stock in purchase units for this variant. Use `is_sold_out` to check the line's minimum quantity. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock.
+
+Field definitions: [shared fields](BundleResponse.md#bundleresponsedatainventory_availability).
+
+### PublicPaymentLinkResponse.data.resolved_line_items[].available_variants[].inventory_availability.inventory_routing_source
+
+Declared alternatives: [BundleResponse.data.inventory_availability.inventory_routing_source](../models/BundleResponse.md#bundleresponsedatainventory_availabilityinventory_routing_source).
 
 ### PublicPaymentLinkResponse.data.resolved_line_items[].available_variants[].selected_options[]
 
@@ -217,6 +232,16 @@ Summary of the component's variant. A summary of a bundle component's variant, w
 ### PublicPaymentLinkResponse.data.resolved_line_items[].bundle_components[].variant.selected_options[]
 
 Field definitions: [OrderResponse.data.line_items[].bundle_components[].variant.selected_options[]](../models/OrderResponse.md#orderresponsedataline_itemsbundle_componentsvariantselected_options).
+
+### PublicPaymentLinkResponse.data.resolved_line_items[].inventory_availability
+
+Current stock in purchase units for a fixed variant or bundle. Variant choice lines report stock on each offered variant. Use `is_sold_out` to check the line's minimum quantity. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock.
+
+Field definitions: [shared fields](BundleResponse.md#bundleresponsedatainventory_availability).
+
+### PublicPaymentLinkResponse.data.resolved_line_items[].inventory_availability.inventory_routing_source
+
+Declared alternatives: [BundleResponse.data.inventory_availability.inventory_routing_source](../models/BundleResponse.md#bundleresponsedatainventory_availabilityinventory_routing_source).
 
 ### PublicPaymentLinkResponse.data.resolved_line_items[].product_options[]
 

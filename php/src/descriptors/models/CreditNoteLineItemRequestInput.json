@@ -1,1 +1,1 @@
-{"shared":"CreditNoteLineItemRequest","dependencies":["CreditNoteCorrectionRequestModel","CreditNoteLineItemRequest","MoneyValue","SharedCodec645","SharedCodec646","SharedCodec647","SharedCodec648"]}
+{"shared":"CreditNoteLineItemRequest","dependencies":["CreditNoteCorrectionRequestModel","CreditNoteLineItemRequest","MoneyValue","SharedCodec669","SharedCodec670","SharedCodec671","SharedCodec672"]}

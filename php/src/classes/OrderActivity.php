@@ -16,20 +16,21 @@ namespace Flint;
  * @property-read string $order_id
  * @property-read ?string $order_line_item_id
  * @property-read ?string $order_tip_id
+ * @property-read ?string $origin
  * @property-read ?string $payment_intent_id
  * @property-read ?string $payment_review_id
  * @property-read ?string $refund_id
  * @property-read SignedMoney $running_balance_money
  * Presence-aware response; omitted optional fields return null. */
 final class OrderActivity extends Model {
-    /** @param array{'activity_type'?: string, 'actor'?: mixed, 'balance_delta_money': mixed, 'checkout_session_id'?: string, 'created_at': string, 'description': string, 'dispute_id'?: string, 'fulfillment_id'?: string, 'order_activity_id': string, 'order_charge_id'?: string, 'order_discount_id'?: string, 'order_id': string, 'order_line_item_id'?: string, 'order_tip_id'?: string, 'payment_intent_id'?: string, 'payment_review_id'?: string, 'refund_id'?: string, 'running_balance_money': mixed, ...}|object $values */
+    /** @param array{'activity_type'?: string, 'actor'?: mixed, 'balance_delta_money': mixed, 'checkout_session_id'?: string, 'created_at': string, 'description': string, 'dispute_id'?: string, 'fulfillment_id'?: string, 'order_activity_id': string, 'order_charge_id'?: string, 'order_discount_id'?: string, 'order_id': string, 'order_line_item_id'?: string, 'order_tip_id'?: string, 'origin'?: string, 'payment_intent_id'?: string, 'payment_review_id'?: string, 'refund_id'?: string, 'running_balance_money': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderActivity')); }
-    /** The action recorded on the order. Omitted when the activity type cannot be identified. Clients must accept values added in future releases. Value enum: "created", "dispute_opened", "dispute_closed", "line_item_added", "line_item_updated", "line_item_removed", "discount_applied", "discount_removed", "tax_updated", "requested_tip_added", "requested_tip_updated", "requested_tip_removed", "charge_added", "charge_updated", "charge_removed", "charge_fulfillment_updated", "order_edited", "payment_review_opened", "payment_review_closed", "order_updated", "adjustment", "closed", "payment", "payment_failed", "refund", "refund_failed", "checkout_session_created", "checkout_session_expired", "checkout_session_invalidated", "fulfillment_created", "fulfillment_updated", "fulfillment_state_changed".
+    /** The action recorded on the order. Omitted when the activity type cannot be identified. Clients must accept values added in future releases. Value enum: "created", "dispute_opened", "dispute_closed", "line_item_added", "line_item_updated", "line_item_removed", "discount_applied", "discount_removed", "tax_updated", "requested_tip_added", "requested_tip_updated", "requested_tip_removed", "charge_added", "charge_updated", "charge_removed", "charge_fulfillment_updated", "order_edited", "payment_review_opened", "payment_review_closed", "order_updated", "customer_prices_applied", "adjustment", "closed", "payment", "payment_failed", "refund", "refund_failed", "checkout_session_created", "checkout_session_expired", "checkout_session_invalidated", "fulfillment_created", "fulfillment_updated", "fulfillment_state_changed".
      * @return ?string
      */
     public function getActivityType(): ?string { return $this->get('activity_type'); }
     public function hasActivityType(): bool { return $this->has('activity_type'); }
-    /** The merchant identity that initiated the action, when recorded. Buyer activity lists omit it. The teammate, API key, or app that initiated the action.
+    /** The merchant identity recorded for this activity. Omitted for activities recorded from a change outside Flint, when no identity is recorded, or when the caller is a buyer. The teammate, API key, or app that initiated the action.
      * @return ?PaymentActivityActor
      */
     public function getActor(): ?PaymentActivityActor { return $this->get('actor'); }
@@ -94,6 +95,11 @@ final class OrderActivity extends Model {
      */
     public function getOrderTipId(): ?string { return $this->get('order_tip_id'); }
     public function hasOrderTipId(): bool { return $this->has('order_tip_id'); }
+    /** `provider_dashboard` for a capture, cancellation, or refund recorded from a change outside Flint. Omitted for other activities. Value enum: "provider_dashboard".
+     * @return ?string
+     */
+    public function getOrigin(): ?string { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Related payment intent when activity_type points at a payment attempt or payment outcome.
      * @return ?string
      */

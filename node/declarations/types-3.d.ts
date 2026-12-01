@@ -1,11 +1,11 @@
 import type {
+    BuyerLicenseKeyActivation,
     BuyerLicenseKey,
     BuyerFulfillment,
     BuyerErrorRemediation,
     BuyerExpandedPaymentIntentSummary,
     BuyerExpandedPaymentIntentSummaryPreviousAttributes,
-    BuyerExpandedOrderSummary,
-    BuyerExpandedOrderSummaryPreviousAttributes
+    BuyerExpandedOrderSummary
 } from './types-2.js';
 import type {
     ResponseMeta,
@@ -13,11 +13,17 @@ import type {
     ReturnFinancialSummary,
     ReturnEligibilitySelection,
     ReturnExchangeVariant
-} from './types-63.js';
+} from './types-65.js';
 import type { BuyerAction, BundleComponent } from './types-1.js';
-import type { BuyerSetupCollection, BuyerTip, BuyerSelectableOrderPaymentIntent, BuyerReturnResolutionPreview } from './types-4.js';
+import type {
+    BuyerSetupCollection,
+    BuyerTip,
+    BuyerSelectableOrderPaymentIntent,
+    BuyerReturnRefundEstimate,
+    BuyerReturnResolutionPreview
+} from './types-4.js';
 import type { CheckoutBuyerContact } from './types-6.js';
-import type { DeferredPromotion, DeliveryChargeTaxCalculationRequest } from './types-18.js';
+import type { DeferredPromotion, CustomerTaxExemptionCoverage } from './types-18.js';
 import type {
     OrderAuthorizationAmounts,
     OrderDeliveryDestination,
@@ -25,52 +31,90 @@ import type {
     OrderDiscount,
     OrderCalculatedChargeTax,
     OrderCalculatedLineItemTax
-} from './types-45.js';
+} from './types-47.js';
 import type {
     OrderGiftCardEstimate,
     OrderGiftCardSelection,
     OrderGiftCardSettlement,
     OrderLineItemFulfillmentQuantities,
-    OrderLineItemFulfillmentRequirements
-} from './types-46.js';
+    OrderLineItemFulfillmentRequirements,
+    OrderLineItemRefundable
+} from './types-48.js';
 import type {
     OrderReturnCreditSettlement,
     OrderSettlementAmounts,
-    OrderLineItemRefundable,
     OrderLineSubscriptionOfferSummary,
     OrderPaymentAttemptPaymentMethodSave
-} from './types-47.js';
-import type { PricingAmounts } from './types-56.js';
-import type { TicketedEvent } from './types-76.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-44.js';
+} from './types-49.js';
+import type { PricingAmounts } from './types-59.js';
+import type { TicketedEvent, TextModifierRequest } from './types-78.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
 import type { CategoryReference, CardDetails } from './types-5.js';
-import type { Dimensions } from './types-25.js';
-import type { GiftCardPurchaseSnapshot } from './types-30.js';
-import type { Image } from './types-31.js';
-import type { LineItemInventorySnapshot } from './types-40.js';
-import type { PurchasedGiftCard } from './types-59.js';
-import type { SelectedProductOption } from './types-68.js';
-import type { SubscribedLine, StripeClientSetup } from './types-69.js';
-import type { Weight } from './types-81.js';
-import type { TextModifierRequest, TaxReverseCharge } from './types-75.js';
-import type { PaymentAttemptGiftCardRedemption, PaymentErrorSummary, PaymentFulfillmentHold } from './types-51.js';
-import type { PendingPaymentAction } from './types-55.js';
-import type { TaxBreakdown } from './types-74.js';
-import type { CustomerTaxExemptionCoverage } from './types-17.js';
+import type { Dimensions } from './types-26.js';
+import type { GiftCardPurchaseSnapshot } from './types-31.js';
+import type { Image } from './types-32.js';
+import type { LineItemInventorySnapshot } from './types-41.js';
+import type { PurchasedGiftCard } from './types-61.js';
+import type { SelectedProductOption } from './types-70.js';
+import type { SubscribedLine } from './types-72.js';
+import type { Weight } from './types-83.js';
+import type { PaymentAttemptGiftCardRedemption } from './types-52.js';
+import type { PendingPaymentAction } from './types-57.js';
+import type { DeliveryChargeTaxCalculationRequest } from './types-19.js';
+import type { TaxBreakdown } from './types-76.js';
+import type { TaxReverseCharge } from './types-77.js';
 import type { Address } from './types-0.js';
-import type { PaymentSourceSummary } from './types-54.js';
-import type { PaymentMethodConsent } from './types-53.js';
-import type { ExpandedCustomerSummary, ExpandedCustomerSummaryPreviousAttributes } from './types-26.js';
-import type {
-    RefundLineItemAllocation,
-    RefundTaxBreakdownRefund,
-    RefundTenderAllocation,
-    RefundLineItemAllocationPreviousAttributes,
-    RefundTaxBreakdownRefundPreviousAttributes,
-    RefundTenderAllocationPreviousAttributes
-} from './types-61.js';
-import type { ReturnReasonSummary, ReturnRefundTenderEstimate } from './types-65.js';
-import type { ReturnLineItemValue, ReturnLineItemDecisionProposal, ReturnPolicyAdjustmentProposal } from './types-64.js';
+import type { PaymentErrorSummary, PaymentFulfillmentHold } from './types-53.js';
+import type { PaymentSourceSummary } from './types-56.js';
+import type { PaymentMethodConsent } from './types-55.js';
+import type { StripeClientSetup } from './types-71.js';
+import type { PricePreviewSchedule } from './types-58.js';
+import type { ExpandedCustomerSummary } from './types-27.js';
+import type { RefundLineItemAllocation, RefundTaxBreakdownRefund, RefundTenderAllocation } from './types-63.js';
+import type { ReturnReasonSummary } from './types-67.js';
+import type { ReturnLineItemValue, ReturnLineItemDecisionProposal, ReturnPolicyAdjustmentProposal } from './types-66.js';
+/** A page of `BuyerLicenseKeyActivation` objects. */
+export type BuyerLicenseKeyActivationListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * BuyerLicenseKeyActivation}. A top-level child of a license key representing one of the
+     * buyer's installations.
+     */
+    "data": Array<BuyerLicenseKeyActivation>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `BuyerLicenseKeyActivation` data. */
+export type BuyerLicenseKeyActivationResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A top-level child of a
+     * license key representing one of the buyer's installations.
+     */
+    "data": BuyerLicenseKeyActivation;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 /** A page of `BuyerLicenseKey` objects. */
 export type BuyerLicenseKeyListResponse = {
     /**
@@ -124,6 +168,13 @@ export type BuyerOrder = {
      * and still capturable on an order's payments, with the authorization expiry.
      */
     "authorization_amounts"?: OrderAuthorizationAmounts;
+    /**
+     * Spendable cards directly linked to the buyer whose email this checkout credential confirmed.
+     * Omitted when no credit is available. [] (Value): {@link OrderGiftCardSelection}. A gift card
+     * available to pay an order, with its available balance and the last four characters of its
+     * code.
+     */
+    "available_store_credit"?: Array<OrderGiftCardSelection>;
     /**
      * What the buyer can do with the order, in this order: start_return, then resend_receipt. A
      * buyer's read through a customer session on /v1/me, a checkout credential on GET
@@ -209,8 +260,9 @@ export type BuyerOrder = {
      */
     "discounts": Array<OrderDiscount>;
     /**
-     * Aggregate progress across the order's fulfillment quantities. Value enum: "not_fulfilled",
-     * "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+     * Aggregate progress across the order's fulfillment quantities. Units refunded before handoff
+     * are no longer required. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled",
+     * "canceled", "not_applicable", "closed".
      */
     "fulfillment_status"?: "not_fulfilled"
         | "partially_fulfilled"
@@ -259,8 +311,9 @@ export type BuyerOrder = {
      */
     "governing_delivery_selection_id": string | null;
     /**
-     * The invoice associated with this order. Null when the order has no invoice. A replacement
-     * invoice replaces this ID; voiding an invoice preserves it. Example:
+     * The invoice associated with this order. Null when the order has no linked invoice. A
+     * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
+     * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
      */
     "invoice_id": string | null;
@@ -610,11 +663,12 @@ export type BuyerOrderLineItem = ({
      */
     "inventory_snapshot": ((LineItemInventorySnapshot) | (null));
     /**
-     * Number of license keys promised by this line: quantity when its frozen catalog setting
-     * issues keys, otherwise 0. Includes keys for a subscription started by this line; renewal
-     * lines report 0. Refunds do not reduce this count. Keys arrive asynchronously after payment,
-     * so they may not exist yet when order.paid arrives. Whole-number quantity; fractional
-     * quantities are not supported. Format: int64. minimum: 0.
+     * Number of license keys promised by this line. The count is a whole number because fractional
+     * quantities are not supported. A variant that issues keys contributes one key per unit. For a
+     * bundle line, multiply the line quantity by each key-issuing component's quantity and add the
+     * results. Includes keys for a subscription started by this line. Renewal lines report 0.
+     * Refunds do not reduce this count. Keys arrive asynchronously after payment, so they may not
+     * exist yet when order.paid arrives. Format: int64. minimum: 0.
      */
     "license_key_quantity": number;
     /**
@@ -1474,6 +1528,13 @@ export type BuyerPaymentAttemptPaymentIntent = {
  */
 export type BuyerPaymentCollection = {
     /**
+     * Amount to send as expected_outstanding_money when starting this order payment. For an
+     * invoice checkout, this is the amount the session collects, which may be one installment.
+     * Includes any gift card share. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "expected_outstanding_money"?: MoneyValue;
+    /**
      * Client configuration for collecting the payment through Stripe. Stripe values for collecting
      * payment on a buyer's order: the account ID, publishable key, return URL, and Elements
      * settings.
@@ -1518,6 +1579,11 @@ export type BuyerPaymentCollectionStripeElements = {
      * integer minor units plus an ISO 4217 currency code.
      */
     "amount_money"?: MoneyValue;
+    /**
+     * Present on payments that use manual capture. Pass this value as captureMethod when you
+     * create Stripe Elements. Value enum: "manual".
+     */
+    "capture_method"?: "manual" | (string & {});
     /**
      * Deprecated: use payment_options. Digital wallets that the payment form can offer. Removed in
      * a later release. [] (Value): string.
@@ -1740,6 +1806,11 @@ export type BuyerPaymentIntent = {
     /** Order this payment belongs to. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
     "order_id"?: string;
     /**
+     * Always `flint`. Flint created this payment intent, even if the payment was later captured
+     * outside Flint. Value enum: "flint", "provider_dashboard", "imported".
+     */
+    "origin": "flint" | "provider_dashboard" | "imported" | (string & {});
+    /**
      * How the payment was started. Fixed when the payment is created. Value enum: "checkout",
      * "payment_link", "shop", "invoice", "subscription_initial", "subscription_renewal",
      * "virtual_terminal", "api".
@@ -1774,12 +1845,12 @@ export type BuyerPaymentIntent = {
      */
     "receipt_email"?: string | null;
     /**
-     * How much of captured_money has been refunded, including value issued as store credit, based
-     * on refunded_money. Value enum: "none", "partially_refunded", "refunded".
+     * How much of captured_money has been refunded to the original payment method, based on
+     * refunded_money. Value enum: "none", "partially_refunded", "refunded".
      */
     "refund_status"?: "none" | "partially_refunded" | "refunded" | (string & {});
     /**
-     * Total refunded against captured_money, including value issued as store credit and processor
+     * Total refunded to the original payment method against captured_money, including processor
      * refunds still pending. Failed and canceled refunds aren't counted. Zero when nothing has
      * been refunded. Monetary amount represented as integer minor units plus an ISO 4217 currency
      * code.
@@ -2008,17 +2079,29 @@ export type BuyerPaymentMethodResponse = {
     "request_id": string;
 };
 /**
- * The saved payment method, with `client_setup` when the buyer must still complete processor setup
- * before the payment method can be used. A customer's saved payment details.
+ * The payment method setup result, with `client_setup` for Stripe.js collection or issuer
+ * authentication. A declined setup has status `failed` and returns `last_payment_error`. A
+ * customer's saved payment details.
  */
 export type BuyerPaymentMethodWithSetup = (Exclude<BuyerPaymentMethod & object, readonly unknown[]>)
     & ({
     /**
-     * Present when the buyer must complete processor setup before using this payment method.
-     * Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call
-     * now. setup_collection is guidance instead and never carries a secret.
+     * Stripe.js collection configuration or an issuer authentication action. Stripe.js setup
+     * authority returned while saving a payment method. Follow its stripe_js_call now.
+     * setup_collection is guidance instead and never carries a secret.
      */
     "client_setup"?: StripeClientSetup;
+    /**
+     * The reason a card confirmation failed. Present when the card was declined. Why a payment
+     * attempt failed: a normalized `code`, a message, when it failed, and recovery guidance.
+     */
+    "last_payment_error"?: BuyerPaymentErrorSummary;
+    /**
+     * Wording to show the buyer before they submit this card setup. Present when Flint supplies
+     * the wording. After the card becomes active, consent records the wording and when the buyer
+     * submitted it.
+     */
+    "setup_consent_text"?: string;
 });
 /**
  * The part of a refund returned through one payment, with the amount, tip, status, and any failure
@@ -2190,6 +2273,49 @@ export type BuyerPaymentRefundPreviousAttributes = {
      */
     "succeeded_at"?: ((string) | (null));
 };
+/** The requested catalog lines and their prices for the current buyer. */
+export type BuyerPricePreview = {
+    /**
+     * The priced lines in request order. [] (Value): {@link BuyerPricePreviewLine}. The buyer's
+     * price for one catalog line.
+     */
+    "line_items": Array<BuyerPricePreviewLine>;
+};
+/** The buyer's price for one catalog line. */
+export type BuyerPricePreviewLine = {
+    /**
+     * Base price and quantity breaks used to select this unit price. The schedule used to select
+     * the line's net unit price.
+     */
+    "price_schedule": PricePreviewSchedule;
+    /**
+     * The requested whole-number quantity, since fractional quantities are not supported. Format:
+     * int64.
+     */
+    "quantity": number;
+    /**
+     * Net unit price for the requested quantity, before modifiers, promotions, tax, and delivery.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /** The requested variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id": string;
+};
+/** The result of a buyer's catalog price preview. */
+export type BuyerPricePreviewResponse = {
+    /** The previewed prices. The requested catalog lines and their prices for the current buyer. */
+    "data": BuyerPricePreview;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 /** Money returned against a collected payment. */
 export type BuyerRefund = {
     /**
@@ -2206,8 +2332,9 @@ export type BuyerRefund = {
      */
     "credit_adjustment_money": MoneyValue;
     /**
-     * ID of the credit note this refund paid out. Present only on refunds issued through a credit
-     * note. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H".
+     * The credit note that requested the refund or whose balance the direct refund claimed.
+     * Omitted if a direct refund claimed more than one note. Example:
+     * "cn_01KEZF7C00N1TRRCVDNY8S471H".
      */
     "credit_note_id"?: string;
     /**
@@ -2229,8 +2356,8 @@ export type BuyerRefund = {
      */
     "failure_reason"?: "refund_failed" | "refund_abandoned" | (string & {});
     /**
-     * ID of the invoice whose credit note this refund paid out. Present only on refunds issued
-     * through a credit note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     * The invoice for a refund issued through a credit note or a direct refund that claimed credit
+     * from a note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
      */
     "invoice_id"?: string;
     /**
@@ -2259,6 +2386,11 @@ export type BuyerRefund = {
      */
     "order_id"?: string;
     /**
+     * `flint` for a refund created in Flint, or `provider_dashboard` for a refund made outside
+     * Flint on a payment Flint created. Value enum: "flint", "provider_dashboard", "imported".
+     */
+    "origin": "flint" | "provider_dashboard" | "imported" | (string & {});
+    /**
      * The payment summary for `payment_intent_id`. Buyer refund endpoints take no `expand`
      * parameter, so it is never expanded here. `null` when the refund is not expanded. anyOf[1]
      * (Value): {@link BuyerExpandedPaymentIntentSummary}. A payment intent summary in a buyer
@@ -2280,10 +2412,10 @@ export type BuyerRefund = {
      */
     "payment_refunds"?: Array<BuyerPaymentRefund>;
     /**
-     * Why a pending refund is waiting. `null` when `status` isn't `pending`, or when the refund is
-     * on its way without review. Value enum: "manual_review", null.
+     * Why a pending refund is waiting. `null` when the refund has no reported hold or its status
+     * is no longer `pending`. Value enum: "manual_review", "awaiting_split_recovery", null.
      */
-    "pending_reason": "manual_review" | null | (string & {}) | null;
+    "pending_reason": "manual_review" | "awaiting_split_recovery" | null | (string & {}) | null;
     /**
      * Who moved or is moving the money for this refund. Flint processes refunds through a
      * processor or a gift card; merchant means the merchant returned the money outside Flint and
@@ -2391,250 +2523,6 @@ export type BuyerRefundListResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
-};
-export type BuyerRefundPreviousAttributes = {
-    /**
-     * Total refunded across all tenders, including `refunded_tip_money`. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Money paid for Return resolution credits, included in amount_money. It carries no
-     * merchandise, shipping, tax, or tip allocation. Zero for refunds without credits. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "credit_adjustment_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * ID of the credit note this refund paid out. Present only on refunds issued through a credit
-     * note. anyOf[1] (Value): string. ID of the credit note this refund paid out. Present only on
-     * refunds issued through a credit note. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H". anyOf[2]
-     * (Value): null.
-     */
-    "credit_note_id"?: ((string) | (null));
-    /**
-     * The customer summary for `customer_id`. Buyer refund endpoints take no `expand` parameter,
-     * so it is never expanded here. `null` when the refund is not expanded. anyOf[1] (Value):
-     * {@link ExpandedCustomerSummaryPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
-    /**
-     * ID of the customer on the refunded order or payment. Absent when neither has one. anyOf[1]
-     * (Value): string. ID of the customer on the refunded order or payment. Absent when neither
-     * has one. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-     */
-    "customer_id"?: ((string) | (null));
-    /**
-     * A coarse buyer-visible failure category. refund_abandoned means the refund could not be
-     * completed; contact the store to get your money back. refund_failed means the refund failed.
-     * Omitted when there is no failure. Value enum: "refund_failed", "refund_abandoned". anyOf[1]
-     * (Value): string. A coarse buyer-visible failure category. refund_abandoned means the refund
-     * could not be completed; contact the store to get your money back. refund_failed means the
-     * refund failed. Omitted when there is no failure. Value enum: "refund_failed",
-     * "refund_abandoned". anyOf[2] (Value): null.
-     */
-    "failure_reason"?: (("refund_failed" | "refund_abandoned" | (string & {})) | (null));
-    /**
-     * ID of the invoice whose credit note this refund paid out. Present only on refunds issued
-     * through a credit note. anyOf[1] (Value): string. ID of the invoice whose credit note this
-     * refund paid out. Present only on refunds issued through a credit note. Example:
-     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". anyOf[2] (Value): null.
-     */
-    "invoice_id"?: ((string) | (null));
-    /**
-     * How the refund applied to each order line item it covered, with quantity, tax, and
-     * adjustments. anyOf[1] (Value): Array of {@link RefundLineItemAllocationPreviousAttributes}.
-     * How the refund applied to each order line item it covered, with quantity, tax, and
-     * adjustments. anyOf[1][] (Value): {@link RefundLineItemAllocationPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "line_item_allocations"?: ((Array<RefundLineItemAllocationPreviousAttributes>) | (null));
-    /**
-     * The order summary for `order_id`. Buyer refund endpoints take no `expand` parameter, so it
-     * is never expanded here. `null` when the refund is not expanded. anyOf[1] (Value): {@link
-     * BuyerExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "order"?: ((BuyerExpandedOrderSummaryPreviousAttributes) | (null));
-    /**
-     * ID of the paid-order edit that created this refund. Present only on refunds issued through
-     * an order edit. anyOf[1] (Value): string. ID of the paid-order edit that created this refund.
-     * Present only on refunds issued through an order edit. Example:
-     * "oed_01KEZF7C00A6BQ4TBGWFDJ944A". anyOf[2] (Value): null.
-     */
-    "order_edit_id"?: ((string) | (null));
-    /**
-     * ID of the order the refund was issued against. For a refund with `reason`
-     * `payment_returned`, the order the returned payment was for; the order never received this
-     * money. Absent for a refund of a payment that has no order, and for a standalone gift card
-     * refund. anyOf[1] (Value): string. ID of the order the refund was issued against. For a
-     * refund with `reason` `payment_returned`, the order the returned payment was for; the order
-     * never received this money. Absent for a refund of a payment that has no order, and for a
-     * standalone gift card refund. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value):
-     * null.
-     */
-    "order_id"?: ((string) | (null));
-    /**
-     * The payment summary for `payment_intent_id`. Buyer refund endpoints take no `expand`
-     * parameter, so it is never expanded here. `null` when the refund is not expanded. anyOf[1]
-     * (Value): {@link BuyerExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "payment_intent"?: ((BuyerExpandedPaymentIntentSummaryPreviousAttributes) | (null));
-    /**
-     * ID of the payment the refund was issued against, when it targeted one payment.
-     * `payment_refunds` lists every payment it returned money through. anyOf[1] (Value): string.
-     * ID of the payment the refund was issued against, when it targeted one payment.
-     * `payment_refunds` lists every payment it returned money through. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
-     */
-    "payment_intent_id"?: ((string) | (null));
-    /**
-     * The part of the refund returned through each payment, with its own status. Absent when the
-     * refund was all gift card credit or store credit. anyOf[1] (Value): Array of {@link
-     * BuyerPaymentRefundPreviousAttributes}. The part of the refund returned through each payment,
-     * with its own status. Absent when the refund was all gift card credit or store credit.
-     * anyOf[1][] (Value): {@link BuyerPaymentRefundPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "payment_refunds"?: ((Array<BuyerPaymentRefundPreviousAttributes>) | (null));
-    /**
-     * Why a pending refund is waiting. `null` when `status` isn't `pending`, or when the refund is
-     * on its way without review. Value enum: "manual_review", null. anyOf[1] (Value): string. Why
-     * a pending refund is waiting. `null` when `status` isn't `pending`, or when the refund is on
-     * its way without review. Value enum: "manual_review", null. anyOf[2] (Value): null.
-     */
-    "pending_reason"?: (("manual_review" | null | (string & {})) | (null));
-    /**
-     * Who moved or is moving the money for this refund. Flint processes refunds through a
-     * processor or a gift card; merchant means the merchant returned the money outside Flint and
-     * recorded it here. Existing refunds are processed by Flint. Value enum: "flint", "merchant".
-     * anyOf[1] (Value): string. Who moved or is moving the money for this refund. Flint processes
-     * refunds through a processor or a gift card; merchant means the merchant returned the money
-     * outside Flint and recorded it here. Existing refunds are processed by Flint. Value enum:
-     * "flint", "merchant". anyOf[2] (Value): null.
-     */
-    "processed_by"?: (("flint" | "merchant" | (string & {})) | (null));
-    /**
-     * `payment_returned` when Flint refunded a payment it couldn't apply to the order. `null` when
-     * the store made the refund, because a store's reasons aren't shared with buyers. Value enum:
-     * "payment_returned", null. anyOf[1] (Value): string. `payment_returned` when Flint refunded a
-     * payment it couldn't apply to the order. `null` when the store made the refund, because a
-     * store's reasons aren't shared with buyers. Value enum: "payment_returned", null. anyOf[2]
-     * (Value): null.
-     */
-    "reason"?: (("payment_returned" | null | (string & {})) | (null));
-    /**
-     * Note explaining the refund, up to 1,024 characters. anyOf[1] (Value): string. Note
-     * explaining the refund, up to 1,024 characters. anyOf[2] (Value): null.
-     */
-    "reason_message"?: ((string) | (null));
-    /**
-     * Unique identifier for this refund, prefixed `ref_`. anyOf[1] (Value): string. Unique
-     * identifier for this refund, prefixed `ref_`. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-     * anyOf[2] (Value): null.
-     */
-    "refund_id"?: ((string) | (null));
-    /**
-     * The merchant's opaque check, wire, or other reference for money returned outside Flint,
-     * preserved exactly. Present only when processed_by is merchant and a reference was supplied.
-     * external_reference_id is the merchant's own refund ID. anyOf[1] (Value): string. The
-     * merchant's opaque check, wire, or other reference for money returned outside Flint,
-     * preserved exactly. Present only when processed_by is merchant and a reference was supplied.
-     * external_reference_id is the merchant's own refund ID. minLength: 1. maxLength: 255.
-     * anyOf[2] (Value): null.
-     */
-    "refund_reference"?: ((string) | (null));
-    /**
-     * When the merchant reports that the money was returned outside Flint. Present only when
-     * processed_by is merchant. anyOf[1] (Value): string. When the merchant reports that the money
-     * was returned outside Flint. Present only when processed_by is merchant. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "refunded_at"?: ((string) | (null));
-    /**
-     * Share of `amount_money` that refunds tips. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "refunded_tip_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * ID of the return this refund paid out. Present only on refunds issued by a return. anyOf[1]
-     * (Value): string. ID of the return this refund paid out. Present only on refunds issued by a
-     * return. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
-     */
-    "return_id"?: ((string) | (null));
-    /**
-     * ID of the return resolution that issued this refund. Present only on refunds issued by a
-     * return. anyOf[1] (Value): string. ID of the return resolution that issued this refund.
-     * Present only on refunds issued by a return. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     * anyOf[2] (Value): null.
-     */
-    "return_resolution_id"?: ((string) | (null));
-    /**
-     * Summary of payment_refunds and tender_allocations. Only failed is final: succeeded and
-     * partially_succeeded can still change when a bank rejects a refund after accepting it. A
-     * refund Flint made to return a payment it couldn't accept goes from succeeded back to
-     * pending, with pending_reason manual_review, when a bank reverses it. Follow refund.created
-     * when it is accepted, refund.succeeded, refund.partially_succeeded, or refund.failed when its
-     * outcome changes, and refund.updated for other changes. Value enum: "pending", "succeeded",
-     * "partially_succeeded", "failed". anyOf[1] (Value): string. Summary of payment_refunds and
-     * tender_allocations. Only failed is final: succeeded and partially_succeeded can still change
-     * when a bank rejects a refund after accepting it. A refund Flint made to return a payment it
-     * couldn't accept goes from succeeded back to pending, with pending_reason manual_review, when
-     * a bank reverses it. Follow refund.created when it is accepted, refund.succeeded,
-     * refund.partially_succeeded, or refund.failed when its outcome changes, and refund.updated
-     * for other changes. Value enum: "pending", "succeeded", "partially_succeeded", "failed".
-     * anyOf[2] (Value): null.
-     */
-    "status"?: (("pending" | "succeeded" | "partially_succeeded" | "failed" | (string & {})) | (null));
-    /**
-     * When `status` first became `succeeded`. For a refund with `payment_refunds` or
-     * `tender_allocations`, it's when the last of them first succeeded, so it equals the latest
-     * `succeeded_at` among them. For a refund Flint processes, it's when Flint recorded the
-     * outcome; with `processed_by` `merchant`, it equals `refunded_at`. Present only while
-     * `status` is `succeeded`; absent for every other status, including `partially_succeeded` and
-     * a refund that failed after it succeeded. A refund that succeeds again shows its first
-     * success time. anyOf[1] (Value): string. When `status` first became `succeeded`. For a refund
-     * with `payment_refunds` or `tender_allocations`, it's when the last of them first succeeded,
-     * so it equals the latest `succeeded_at` among them. For a refund Flint processes, it's when
-     * Flint recorded the outcome; with `processed_by` `merchant`, it equals `refunded_at`. Present
-     * only while `status` is `succeeded`; absent for every other status, including
-     * `partially_succeeded` and a refund that failed after it succeeded. A refund that succeeds
-     * again shows its first success time. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * anyOf[2] (Value): null.
-     */
-    "succeeded_at"?: ((string) | (null));
-    /**
-     * Tax reversed on order-level charges and flat taxes, one entry per tax breakdown. Tax
-     * reversed on line items is in `line_item_allocations[].tax_breakdown_refunds`. anyOf[1]
-     * (Value): Array of {@link RefundTaxBreakdownRefundPreviousAttributes}. Tax reversed on
-     * order-level charges and flat taxes, one entry per tax breakdown. Tax reversed on line items
-     * is in `line_item_allocations[].tax_breakdown_refunds`. anyOf[1][] (Value): {@link
-     * RefundTaxBreakdownRefundPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tax_breakdown_refunds"?: ((Array<RefundTaxBreakdownRefundPreviousAttributes>) | (null));
-    /**
-     * Every tender the refund drew from, payment or gift card, with its amount, tip share, status,
-     * and destination. anyOf[1] (Value): Array of {@link
-     * RefundTenderAllocationPreviousAttributes}. Every tender the refund drew from, payment or
-     * gift card, with its amount, tip share, status, and destination. anyOf[1][] (Value): {@link
-     * RefundTenderAllocationPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tender_allocations"?: ((Array<RefundTenderAllocationPreviousAttributes>) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. anyOf[1] (Value): integer. Persisted version of this
-     * resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
-     */
-    "version"?: ((number) | (null));
 };
 /** A response containing `BuyerRefund` data. */
 export type BuyerRefundResponse = {
@@ -3292,6 +3180,11 @@ export type BuyerReturnLineItem = {
      */
     "requested_variant"?: string;
     /**
+     * Catalog name of the variant requested for this exchange, when available on a return detail
+     * read.
+     */
+    "requested_variant_name"?: string;
+    /**
      * Whether the value for this line's approved quantity has been delivered. Value enum:
      * "not_selected", "pending", "requires_action", "completed", "failed".
      */
@@ -3767,131 +3660,3 @@ export type BuyerReturnPreviewResponse = {
      */
     "request_id": string;
 };
-/**
- * Estimated refund for the selected eligible quantities. The store's inspection and its final
- * decision can change the refund. Nothing is reserved.
- */
-export type BuyerReturnRefundEstimate = {
-    /**
-     * Returned total less policy deductions, floored at zero. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "buyer_refund_amount_money": MoneyValue;
-    /**
-     * Net store credit for explicitly selected eligible store-credit quantities after policy
-     * deductions, floored per line at zero. Separate from returned_total_money, deduction_money,
-     * and buyer_refund_amount_money, which cover refund quantities only. Zero when no store credit
-     * qualifies. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code.
-     */
-    "buyer_store_credit_amount_money": MoneyValue;
-    /**
-     * Sum of the policy deduction proposals for this selection. Zero when none apply. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "deduction_money": MoneyValue;
-    /**
-     * What the buyer paid for these quantities after discounts, including tax. Uses the same
-     * allocation as a return resolution. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "returned_total_money": MoneyValue;
-    /**
-     * Store credit is issued as a new gift card by email. Applies to
-     * buyer_store_credit_amount_money. Value enum: "new_gift_card".
-     */
-    "store_credit_destination": "new_gift_card" | (string & {});
-    /**
-     * Estimated original-payment destinations for the payable part of buyer_refund_amount_money,
-     * in refund order. Excludes store credit. Empty when no refund is payable. [] (Value): {@link
-     * ReturnRefundTenderEstimate}. One original tender and its estimated share of a return refund.
-     */
-    "tender_estimates": Array<ReturnRefundTenderEstimate>;
-};
-/** The `bundle` variant of `BuyerReturnReplacementLineItemInput`. */
-export type BuyerReturnReplacementLineItemInputBundle = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 1.
-     */
-    "quantity": number;
-    /** The catalog source of the replacement merchandise. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** The catalog source of the replacement merchandise. Value enum: "bundle". */
-    "type": unknown;
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-}));
-/** The `bundle` variant of `BuyerReturnReplacementLineItemInput`. */
-export type BuyerReturnReplacementLineItemInputBundleInput = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 1.
-     */
-    "quantity": number;
-    /** The catalog source of the replacement merchandise. Value enum: "bundle". */
-    "type": "bundle";
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /** The catalog source of the replacement merchandise. Value enum: "bundle". */
-    "type": "bundle";
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-})
-    & (({
-    "variant_id"?: never;
-})));
-/** The `variant` variant of `BuyerReturnReplacementLineItemInput`. */
-export type BuyerReturnReplacementLineItemInputVariant = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 1.
-     */
-    "quantity": number;
-    /** The catalog source of the replacement merchandise. Value enum: "variant". */
-    "type": "variant" | (string & {});
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /** The catalog source of the replacement merchandise. Value enum: "variant". */
-    "type": unknown;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-}));

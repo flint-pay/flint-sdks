@@ -16,27 +16,28 @@ namespace Flint;
  * @property-read string $redirect_uri
  * @property-read string $refresh_token
  * @property-read string $requested_token_type
+ * @property-read string $resource
  * @property-read string $scope
  * @property-read string $subject_token
  * @property-read string $subject_token_type
  * @property-read string $workload_identity_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class OAuthTokenRequestRefreshTokenInput extends Model {
-    /** @param array{'client_assertion'?: string, 'client_assertion_type'?: string, 'client_id'?: string, 'client_secret'?: string, 'code'?: string, 'code_verifier'?: string, 'context_id'?: string, 'device_code'?: string, 'grant_type': string, 'merchant_id'?: string, 'mode'?: string, 'redirect_uri'?: string, 'refresh_token': string, 'requested_token_type'?: string, 'scope'?: string, 'subject_token'?: string, 'subject_token_type'?: string, 'workload_identity_id'?: string, ...}|object $values */
+    /** @param array{'client_assertion'?: string, 'client_assertion_type'?: string, 'client_id'?: string, 'client_secret'?: string, 'code'?: string, 'code_verifier'?: string, 'context_id'?: string, 'device_code'?: string, 'grant_type': string, 'merchant_id'?: string, 'mode'?: string, 'redirect_uri'?: string, 'refresh_token': string, 'requested_token_type'?: string, 'resource'?: string, 'scope'?: string, 'subject_token'?: string, 'subject_token_type'?: string, 'workload_identity_id'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OAuthTokenRequestRefreshTokenInput')); }
-    /** Signed RFC 7523 JWT for partner client authentication. Send client_id and client_assertion_type, without HTTP Basic or client_secret. minLength: 1. maxLength: 8192.
+    /** Signed RFC 7523 JWT for partner or ChatGPT client authentication. Send client_id and client_assertion_type, without HTTP Basic or client_secret. minLength: 1. maxLength: 8192.
      * @return string
      * @throws SdkError When client_assertion is omitted; use hasClientAssertion() or valueOrDefault().
      */
     public function getClientAssertion(): string { return $this->get('client_assertion'); }
     public function hasClientAssertion(): bool { return $this->has('client_assertion'); }
-    /** Required with client_assertion for partner private_key_jwt authentication. Value enum: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer".
+    /** Required with client_assertion for private_key_jwt authentication. Value enum: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer".
      * @return string
      * @throws SdkError When client_assertion_type is omitted; use hasClientAssertionType() or valueOrDefault().
      */
     public function getClientAssertionType(): string { return $this->get('client_assertion_type'); }
     public function hasClientAssertionType(): bool { return $this->has('client_assertion_type'); }
-    /** Partner app client ID when using client_secret_post; flint-cli sends flint-cli. Omit when HTTP Basic supplies the partner client ID. Forbidden for workload identity token exchange. Example: "flint-cli".
+    /** Partner app client ID when using client_secret_post. CLI and assistant clients send their registered client ID. Omit when HTTP Basic supplies the partner client ID. Forbidden for workload identity token exchange. Example: "flint-cli".
      * @return string
      * @throws SdkError When client_id is omitted; use hasClientId() or valueOrDefault().
      */
@@ -48,13 +49,13 @@ final class OAuthTokenRequestRefreshTokenInput extends Model {
      */
     public function getClientSecret(): string { return $this->get('client_secret'); }
     public function hasClientSecret(): bool { return $this->has('client_secret'); }
-    /** Partner authorization code, required for authorization_code.
+    /** Partner or assistant authorization code, required for authorization_code.
      * @return string
      * @throws SdkError When code is omitted; use hasCode() or valueOrDefault().
      */
     public function getCode(): string { return $this->get('code'); }
     public function hasCode(): bool { return $this->has('code'); }
-    /** Partner PKCE verifier for the S256 challenge, required for authorization_code. minLength: 43. maxLength: 128. pattern: ^[A-Za-z0-9\-._~]+$.
+    /** PKCE verifier for the S256 challenge, required for authorization_code. minLength: 43. maxLength: 128. pattern: ^[A-Za-z0-9\-._~]+$.
      * @return string
      * @throws SdkError When code_verifier is omitted; use hasCodeVerifier() or valueOrDefault().
      */
@@ -72,7 +73,7 @@ final class OAuthTokenRequestRefreshTokenInput extends Model {
      */
     public function getDeviceCode(): string { return $this->get('device_code'); }
     public function hasDeviceCode(): bool { return $this->has('device_code'); }
-    /** OAuth grant to exchange. Partner apps use client_credentials or authorization_code; flint-cli uses device_code or refresh_token; workload identities use token-exchange. Value enum: "refresh_token".
+    /** OAuth grant to exchange. Partner apps use client_credentials or authorization_code. Assistant clients use authorization_code or refresh_token. The Flint CLI uses device_code or refresh_token. Workload identities use token-exchange. Value enum: "refresh_token".
      * @return string
      * @throws SdkError When grant_type is omitted; use hasGrantType() or valueOrDefault().
      */
@@ -90,13 +91,13 @@ final class OAuthTokenRequestRefreshTokenInput extends Model {
      */
     public function getMode(): string { return $this->get('mode'); }
     public function hasMode(): bool { return $this->has('mode'); }
-    /** The redirect URI the authorization request used, character for character. Required for a code from the consent screen. Omit it for a code from a merchant signup, which had no authorization request: a signup code sent with one, or a consent-screen code sent without one, returns invalid_grant.
+    /** The redirect URI the authorization request used, character for character. Required for an assistant code or a partner code from the consent screen. Omit it for a code from a merchant signup, which had no authorization request: a signup code sent with one, or a consent-screen code sent without one, returns invalid_grant.
      * @return string
      * @throws SdkError When redirect_uri is omitted; use hasRedirectUri() or valueOrDefault().
      */
     public function getRedirectUri(): string { return $this->get('redirect_uri'); }
     public function hasRedirectUri(): bool { return $this->has('redirect_uri'); }
-    /** flint-cli refresh token, required for refresh_token. Partner apps don't receive refresh tokens; a partner client that sends this grant gets unauthorized_client.
+    /** CLI or assistant refresh token, required for refresh_token. Partner apps don't receive refresh tokens; a partner client that sends this grant gets unauthorized_client.
      * @return string
      * @throws SdkError When refresh_token is omitted; use hasRefreshToken() or valueOrDefault().
      */
@@ -108,7 +109,13 @@ final class OAuthTokenRequestRefreshTokenInput extends Model {
      */
     public function getRequestedTokenType(): string { return $this->get('requested_token_type'); }
     public function hasRequestedTokenType(): bool { return $this->has('requested_token_type'); }
-    /** flint-cli and workload identities: optional subset of API scope names for this access token. Partner apps: omit. Partner app tokens carry each install's granted permissions, and client_credentials refuses scope with invalid_scope.
+    /** The Flint MCP resource URL. Required for assistant authorization codes and optional for assistant refresh. A trailing slash is accepted.
+     * @return string
+     * @throws SdkError When resource is omitted; use hasResource() or valueOrDefault().
+     */
+    public function getResource(): string { return $this->get('resource'); }
+    public function hasResource(): bool { return $this->has('resource'); }
+    /** CLI, assistant, and workload tokens can request a subset of the authorized API scopes. Assistant refresh requests can include offline_access. Sending only offline_access keeps all approved API scopes. Partner apps omit this field. Partner app tokens carry each install's granted permissions, and client_credentials returns invalid_scope if scope is sent.
      * @return string
      * @throws SdkError When scope is omitted; use hasScope() or valueOrDefault().
      */

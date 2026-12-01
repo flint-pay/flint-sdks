@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read ?bool $accepts_marketing
+ * @property-read string|null $company_name
  * @property-read string|null $email
  * @property-read bool $is_email_cleared
  * @property-read bool $is_phone_cleared
@@ -9,8 +11,18 @@ namespace Flint;
  * @property-read ?string $updated_at
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutBuyerContact extends Model {
-    /** @param array{'email': string|null, 'is_email_cleared': bool, 'is_phone_cleared': bool, 'phone': string|null, 'updated_at'?: string, ...}|object $values */
+    /** @param array{'accepts_marketing'?: bool, 'company_name'?: string|null, 'email': string|null, 'is_email_cleared': bool, 'is_phone_cleared': bool, 'phone': string|null, 'updated_at'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutBuyerContact')); }
+    /** Whether the buyer opted into marketing during checkout. On an order, this is the choice recorded when payment started. An omitted value in an older response means false.
+     * @return ?bool
+     */
+    public function getAcceptsMarketing(): ?bool { return $this->get('accepts_marketing'); }
+    public function hasAcceptsMarketing(): bool { return $this->has('accepts_marketing'); }
+    /** Company name saved in checkout or recorded when payment started. Null when no company name was saved. Older stored responses may omit it. maxLength: 255.
+     * @return string|null
+     */
+    public function getCompanyName(): string|null { return $this->get('company_name'); }
+    public function hasCompanyName(): bool { return $this->has('company_name'); }
     /** Email supplied for the buyer, exactly as sent. Null when no email is saved; is_email_cleared distinguishes an explicit clear. Format: email. maxLength: 255.
      * @return string|null
      */

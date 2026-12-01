@@ -11,9 +11,10 @@ namespace Flint;
  * @property-read string|\DateTimeInterface|null $created_at
  * @property-read string|null $decline_code
  * @property-read string|null $payment_attempt_id
+ * @property-read string|null $shop_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class FailedPaymentAttemptPreviousAttributesInput extends Model {
-    /** @param array{'buyer_email'?: string|null, 'buyer_ip_address'?: string|null, 'card_brand'?: string|null, 'card_country'?: string|null, 'card_fingerprint'?: string|null, 'card_last4'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'decline_code'?: string|null, 'payment_attempt_id'?: string|null, ...}|object $values */
+    /** @param array{'buyer_email'?: string|null, 'buyer_ip_address'?: string|null, 'card_brand'?: string|null, 'card_country'?: string|null, 'card_fingerprint'?: string|null, 'card_last4'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'decline_code'?: string|null, 'payment_attempt_id'?: string|null, 'shop_id'?: string|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('FailedPaymentAttemptPreviousAttributesInput')); }
     /** Email used for risk evaluation at admission. anyOf[1] (Value): string. Email used for risk evaluation at admission. anyOf[2] (Value): null.
      * @return string|null
@@ -69,4 +70,10 @@ final class FailedPaymentAttemptPreviousAttributesInput extends Model {
      */
     public function getPaymentAttemptId(): mixed { return $this->get('payment_attempt_id'); }
     public function hasPaymentAttemptId(): bool { return $this->has('payment_attempt_id'); }
+    /** Shop that created the order, when present. anyOf[1] (Value): string. Shop that created the order, when present. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". anyOf[2] (Value): null.
+     * @return string|null
+     * @throws SdkError When shop_id is omitted; use hasShopId() or valueOrDefault().
+     */
+    public function getShopId(): mixed { return $this->get('shop_id'); }
+    public function hasShopId(): bool { return $this->has('shop_id'); }
 }

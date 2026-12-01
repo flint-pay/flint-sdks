@@ -10,10 +10,9 @@ import type {
     ApiKeysRevokeParams,
     ApiKeysUpdateParams
 } from '../declarations/types-0.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { CreateAPIKeyResponse } from '../declarations/types-8.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+import type { ClientOptions, CreateAPIKeyResponse } from '../declarations/types-8.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -39,32 +38,32 @@ export type {
     ApiKeysRevokeParams,
     ApiKeysUpdateParams
 } from '../declarations/types-0.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     CreateAPIKeyResponse,
+    ClientOptions,
     CreateAPIKeyRequestInput,
     CreateAPIKeyRequestFullInput,
     CreateAPIKeyRequestReadOnlyInput,
     CreateAPIKeyRequestRestrictedInput,
     ConfigurationVersionRequestInput
 } from '../declarations/types-8.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { NextAction, MoneyValue } from '../declarations/types-44.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { UpdateAPIKeyRequestInput } from '../declarations/types-76.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { NextAction, MoneyValue } from '../declarations/types-46.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { UpdateAPIKeyRequestInput } from '../declarations/types-78.js';
+export { makeConfigurationVersionRequest } from '../declarations/types-84.js';
 export {
-    makeConfigurationVersionRequest,
     makeCreateAPIKeyRequest,
     makeCreateAPIKeyRequestFull,
     makeCreateAPIKeyRequestReadOnly,
     makeCreateAPIKeyRequestRestricted
-} from '../declarations/types-82.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
-export { makeUpdateAPIKeyRequest } from '../declarations/types-94.js';
+} from '../declarations/types-85.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
+export { makeUpdateAPIKeyRequest } from '../declarations/types-97.js';
 export interface ApiKeysResource {
     /**
  * Creates a merchant-bound external API key. A live credential creates a live key, or a test key
@@ -121,13 +120,15 @@ export interface ApiKeysResource {
      */
     listItems(params?: ApiKeysListParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<APIKey>;
     /**
- * Permanently revokes an external API key and returns metadata with status revoked. A CLI login
- * with accounts.api_keys.write can revoke a key in its own merchant and environment context even
- * when the key holds broader scopes. API keys and workload credentials must also hold the target
- * key's scopes. Dashboard sessions can manage only live keys in live mode or keys in the selected
- * sandbox in test mode. A key outside that environment returns 404 RESOURCE_NOT_FOUND. An
- * onboarding session with permission to manage API keys can revoke unlinked external keys in any
- * active sandbox of its merchant.
+ * Permanently revokes an external API key and returns metadata with status revoked. Revoking a
+ * sensitive live key you did not create requires a merchant owner or admin to verify their
+ * identity in the Dashboard. Sensitive keys have full access, read-only access, or scopes that
+ * require verification when granted. For other keys, a CLI login with accounts.api_keys.write can
+ * revoke a key in its own merchant and environment even when the key holds broader scopes. API
+ * keys and workload credentials must also hold the target key's scopes. Dashboard sessions can
+ * manage live keys in live mode or keys in the selected sandbox in test mode. A key outside that
+ * environment returns 404 RESOURCE_NOT_FOUND. An onboarding session with permission to manage API
+ * keys can revoke unlinked external keys in any active sandbox of its merchant.
  *
  * `POST /v1/api-keys/{api_key_id}/revoke`
  * @param api_key_id Flint API key ID. Must be a valid ID with prefix key_. Malformed IDs return

@@ -26,6 +26,10 @@ Field definitions: [BuyerSubscriptionPlanChangeResultResponse.data.order variant
 
 Field definitions: [OrderResponse.data.authorization_amounts](../models/OrderResponse.md#orderresponsedataauthorization_amounts).
 
+### BuyerSubscriptionRenewalResult.order.available_store_credit[]
+
+Field definitions: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
+
 ### BuyerSubscriptionRenewalResult.order.buyer_actions[]
 
 Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).
@@ -64,7 +68,7 @@ Field definitions: [OrderResponse.data.gift_card_settlements[]](../models/OrderR
 
 ### BuyerSubscriptionRenewalResult.order.gift_cards[]
 
-Field definitions: [OrderResponse.data.gift_cards[]](../models/OrderResponse.md#orderresponsedatagift_cards).
+Field definitions: [OrderResponse.data.available_store_credit[]](../models/OrderResponse.md#orderresponsedataavailable_store_credit).
 
 ### BuyerSubscriptionRenewalResult.order.line_items[]
 
@@ -113,6 +117,10 @@ Field definitions: [OrderResponse.data.active_payment_attempt.pending_actions[]]
 The subscription after the renewal attempt. A customer's recurring purchase.
 
 Field definitions: [shared fields](BuyerSubscriptionResponse.md#buyersubscriptionresponsedata).
+
+### BuyerSubscriptionRenewalResult.subscription.billing_hold
+
+Field definitions: [BuyerSubscriptionResponse.data.billing_hold](../models/BuyerSubscriptionResponse.md#buyersubscriptionresponsedatabilling_hold).
 
 ### BuyerSubscriptionRenewalResult.subscription.buyer_actions[]
 

@@ -23,7 +23,7 @@ Response model.
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id). |
 | `fulfillment_id` | Optional | string or null | Stable identifier of the fulfillment. `fulfillment_id`: [declared alternatives](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesfulfillment_id). |
 | `idempotency_key` | Optional | string or null | The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me` responses do not include this field. `idempotency_key`: [declared alternatives](../models/WebhookSnapshotOrderPaymentAttemptPreviousAttributes.md#webhooksnapshotorderpaymentattemptpreviousattributesidempotency_key). |
-| `line_items` | Optional | Array of [FulfillmentLineItemPreviousAttributes](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributes) or null | Order lines and quantities allocated to this fulfillment. `line_items`: [declared alternatives](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesline_items). |
+| `line_items` | Optional | Array of [WebhookSnapshotFulfillmentLineItemPreviousAttributes](../models/WebhookSnapshotFulfillmentLineItemPreviousAttributes.md#webhooksnapshotfulfillmentlineitempreviousattributes) or null | Order lines and quantities allocated to this fulfillment. `line_items`: [declared alternatives](../models/WebhookSnapshotFulfillmentPreviousAttributes.md#webhooksnapshotfulfillmentpreviousattributesline_items). |
 | `local_delivery_details` | Optional | [DeliveryFulfillmentDetailsPreviousAttributes](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributes) or null | Courier, delivery window, and handoff details for a local delivery fulfillment. `local_delivery_details`: [declared alternatives](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributeslocal_delivery_details). |
 | `location_id` | Optional | string or null | Merchant location responsible for this fulfillment. `location_id`: [declared alternatives](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributeslocation_id). |
 | `metadata` | Optional | Map of string or null | Caller-owned key-value metadata associated with the fulfillment. `metadata`: [declared alternatives](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesmetadata). |
@@ -143,7 +143,45 @@ Declared alternatives: [WebhookSnapshotOrderPaymentAttemptPreviousAttributes.ide
 
 ### WebhookSnapshotFulfillmentPreviousAttributes.line_items
 
-Declared alternatives: [FulfillmentCanceledMerchantEventDataPreviousAttributes.line_items](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesline_items).
+### WebhookSnapshotFulfillmentPreviousAttributes.line_items variant 1
+
+anyOf variant 1: Order lines and quantities allocated to this fulfillment..
+
+- Value shape: Array of ([WebhookSnapshotFulfillmentLineItemPreviousAttributes](../models/WebhookSnapshotFulfillmentLineItemPreviousAttributes.md#webhooksnapshotfulfillmentlineitempreviousattributes) and [FulfillmentLineItemPreviousAttributes](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributes)). Order lines and quantities allocated to this fulfillment. 
+
+### WebhookSnapshotFulfillmentPreviousAttributes.line_items variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Order lines and quantities allocated to this fulfillment. 
+
+### WebhookSnapshotFulfillmentPreviousAttributes.line_items variant 1.[] fields 1
+
+Field definitions: [shared fields](FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesline_items-variant-1-fields-1).
+
+### WebhookSnapshotFulfillmentPreviousAttributes.line_items variant 1.[] fields 1.bundle_component_id
+
+Declared alternatives: [FulfillmentCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.bundle_component_id](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesline_items-variant-1-fields-1bundle_component_id).
+
+### WebhookSnapshotFulfillmentPreviousAttributes.line_items variant 1.[] fields 1.modifiers
+
+Declared alternatives: [FulfillmentLineItemPreviousAttributes.modifiers](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributesmodifiers).
+
+### WebhookSnapshotFulfillmentPreviousAttributes.line_items variant 1.[] fields 1.order_id
+
+Declared alternatives: [FulfillmentCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.order_id](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesline_items-variant-1-fields-1order_id).
+
+### WebhookSnapshotFulfillmentPreviousAttributes.line_items variant 1.[] fields 1.order_line_item_id
+
+Declared alternatives: [FulfillmentCanceledMerchantEventDataPreviousAttributes.line_items variant 1.[] fields 1.order_line_item_id](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesline_items-variant-1-fields-1order_line_item_id).
+
+### WebhookSnapshotFulfillmentPreviousAttributes.line_items variant 1.[] fields 1.quantity
+
+Declared alternatives: [FulfillmentLineItemPreviousAttributes.quantity](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributesquantity).
+
+### WebhookSnapshotFulfillmentPreviousAttributes.line_items variant 1.[] fields 1.refunded_quantity
+
+Declared alternatives: [FulfillmentLineItemPreviousAttributes.refunded_quantity](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributesrefunded_quantity).
 
 ### WebhookSnapshotFulfillmentPreviousAttributes.local_delivery_details
 

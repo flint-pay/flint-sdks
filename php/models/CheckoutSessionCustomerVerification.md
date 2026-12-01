@@ -17,6 +17,15 @@ Response model.
 | `email` | Optional | string | The address the code is for, lowercased: the email the buyer typed, or for pay_to_new_address and emailed confirm_saved_payment_method codes, the customer's email masked to its first character and domain, such as a•••@example.com. Omitted for a texted confirm_saved_payment_method code. Only the create response carries the email as typed. Reads mask every email this way. |
 | `expires_at` | Required | string | When the code stops working: 15 minutes after the request for an emailed code, and 10 minutes after the text provider first sent a texted code, which a new request within them texts again. Format: `date-time`. |
 | `phone_last_digits` | Optional | string | Last two digits of the number a texted code went to, so the buyer knows which phone to check. Set only for channel sms. |
-| `purpose` | Required | string | Why the buyer asked for the code, as sent in the request. Values: `"gift_card_purchase"`, `"save_payment_method"`, `"use_saved_payment_methods"`, `"confirm_saved_payment_method"`, `"pay_to_new_address"`. |
+| `purpose` | Required | string | Why the buyer asked for the code, as sent in the request. Values: [6 declared values](#checkoutsessioncustomerverification-purpose-values). |
 | `supported_actions` | Required | Array of string | Lifecycle actions available on this code request. Contains confirm before expires_at; empty once the code expires. A wrong code is refused without revealing whether a code was sent. Items values: `"confirm"`. |
+
+#### CheckoutSessionCustomerVerification purpose values
+
+- `"gift_card_purchase"`
+- `"identify_customer"`
+- `"save_payment_method"`
+- `"use_saved_payment_methods"`
+- `"confirm_saved_payment_method"`
+- `"pay_to_new_address"`
 

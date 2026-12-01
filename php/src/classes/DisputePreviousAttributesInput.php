@@ -20,6 +20,7 @@ namespace Flint;
  * @property-read string|null $network_reason_code
  * @property-read ExpandedOrderSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null $order
  * @property-read string|null $order_id
+ * @property-read string|null $origin
  * @property-read ExpandedPaymentIntentSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null $payment_intent
  * @property-read string|null $payment_intent_id
  * @property-read string|null $payment_option
@@ -33,7 +34,7 @@ namespace Flint;
  * @property-read string|\DateTimeInterface|null $updated_at
  * Presence-aware input; omitted fields throw when accessed. */
 final class DisputePreviousAttributesInput extends Model {
-    /** @param array{'amount_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'can_respond_with_evidence'?: bool|null, 'case_type'?: string|null, 'closed_reason'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'customer'?: ExpandedCustomerSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'customer_id'?: string|null, 'dispute_id'?: string|null, 'evidence_due_at'?: string|\DateTimeInterface|null, 'evidence_submission_count'?: int|null, 'fraud_warning_id'?: string|null, 'has_evidence'?: bool|null, 'is_action_required'?: bool|null, 'is_evidence_deadline_passed'?: bool|null, 'merchant_id'?: string|null, 'network_reason_code'?: string|null, 'order'?: ExpandedOrderSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'order_id'?: string|null, 'payment_intent'?: ExpandedPaymentIntentSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'payment_intent_id'?: string|null, 'payment_option'?: string|null, 'reason'?: string|null, 'recommended_evidence_types'?: list<string>|null, 'response_unavailable_reason'?: string|null, 'split_reversals'?: list<SplitReversalReferencePreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'status'?: string|null, 'status_changed_at'?: string|\DateTimeInterface|null, 'supported_actions'?: list<string>|null, 'updated_at'?: string|\DateTimeInterface|null, ...}|object $values */
+    /** @param array{'amount_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'can_respond_with_evidence'?: bool|null, 'case_type'?: string|null, 'closed_reason'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'customer'?: ExpandedCustomerSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'customer_id'?: string|null, 'dispute_id'?: string|null, 'evidence_due_at'?: string|\DateTimeInterface|null, 'evidence_submission_count'?: int|null, 'fraud_warning_id'?: string|null, 'has_evidence'?: bool|null, 'is_action_required'?: bool|null, 'is_evidence_deadline_passed'?: bool|null, 'merchant_id'?: string|null, 'network_reason_code'?: string|null, 'order'?: ExpandedOrderSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'order_id'?: string|null, 'origin'?: string|null, 'payment_intent'?: ExpandedPaymentIntentSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'payment_intent_id'?: string|null, 'payment_option'?: string|null, 'reason'?: string|null, 'recommended_evidence_types'?: list<string>|null, 'response_unavailable_reason'?: string|null, 'split_reversals'?: list<SplitReversalReferencePreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'status'?: string|null, 'status_changed_at'?: string|\DateTimeInterface|null, 'supported_actions'?: list<string>|null, 'updated_at'?: string|\DateTimeInterface|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('DisputePreviousAttributesInput')); }
     /** Amount in dispute. For a chargeback, this amount left your balance when the case opened; an inquiry moves no money. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
@@ -41,7 +42,7 @@ final class DisputePreviousAttributesInput extends Model {
      */
     public function getAmountMoney(): mixed { return $this->get('amount_money'); }
     public function hasAmountMoney(): bool { return $this->has('amount_money'); }
-    /** Whether this dispute has an evidence response window. It stays true after the window closes or a decision is made. Use is_action_required to know whether a response is needed now. anyOf[1] (Value): boolean. Whether this dispute has an evidence response window. It stays true after the window closes or a decision is made. Use is_action_required to know whether a response is needed now. anyOf[2] (Value): null.
+    /** Whether Flint supports submitting evidence for this open dispute. It turns false when the dispute closes. Use is_action_required to know whether a response is needed now. anyOf[1] (Value): boolean. Whether Flint supports submitting evidence for this open dispute. It turns false when the dispute closes. Use is_action_required to know whether a response is needed now. anyOf[2] (Value): null.
      * @return bool|null
      * @throws SdkError When can_respond_with_evidence is omitted; use hasCanRespondWithEvidence() or valueOrDefault().
      */
@@ -107,13 +108,13 @@ final class DisputePreviousAttributesInput extends Model {
      */
     public function getHasEvidence(): mixed { return $this->get('has_evidence'); }
     public function hasHasEvidence(): bool { return $this->has('has_evidence'); }
-    /** True when status is needs_response or inquiry_needs_response, can_respond_with_evidence is true, and evidence_due_at hasn't passed. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event. anyOf[1] (Value): boolean. True when status is needs_response or inquiry_needs_response, can_respond_with_evidence is true, and evidence_due_at hasn't passed. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event. anyOf[2] (Value): null.
+    /** True when status is needs_response or inquiry_needs_response and the response window is open. When response_unavailable_reason is managed_externally, the merchant responds in the payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event. anyOf[1] (Value): boolean. True when status is needs_response or inquiry_needs_response and the response window is open. When response_unavailable_reason is managed_externally, the merchant responds in the payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at has passed, with no event. anyOf[2] (Value): null.
      * @return bool|null
      * @throws SdkError When is_action_required is omitted; use hasIsActionRequired() or valueOrDefault().
      */
     public function getIsActionRequired(): mixed { return $this->get('is_action_required'); }
     public function hasIsActionRequired(): bool { return $this->has('is_action_required'); }
-    /** Whether evidence_due_at has passed on a dispute with a response window. Always false when can_respond_with_evidence is false. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event. anyOf[1] (Value): boolean. Whether evidence_due_at has passed on a dispute with a response window. Always false when can_respond_with_evidence is false. Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event. anyOf[2] (Value): null.
+    /** Whether evidence_due_at has passed on a dispute that had a response window, including after the dispute closes. False when the dispute never had one (no deadline, or a bank return). Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event. anyOf[1] (Value): boolean. Whether evidence_due_at has passed on a dispute that had a response window, including after the dispute closes. False when the dispute never had one (no deadline, or a bank return). Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the change. It turns true once evidence_due_at has passed, with no event. anyOf[2] (Value): null.
      * @return bool|null
      * @throws SdkError When is_evidence_deadline_passed is omitted; use hasIsEvidenceDeadlinePassed() or valueOrDefault().
      */
@@ -143,6 +144,12 @@ final class DisputePreviousAttributesInput extends Model {
      */
     public function getOrderId(): mixed { return $this->get('order_id'); }
     public function hasOrderId(): bool { return $this->has('order_id'); }
+    /** Always `flint`. Flint recorded this dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported". anyOf[1] (Value): string. Always `flint`. Flint recorded this dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported". anyOf[2] (Value): null.
+     * @return string|null
+     * @throws SdkError When origin is omitted; use hasOrigin() or valueOrDefault().
+     */
+    public function getOrigin(): mixed { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Present only when `expand` includes `payment_intent`; `null` when expanded and there is no related payment intent. anyOf[1] (Value): {@see ExpandedPaymentIntentSummaryPreviousAttributesInput}. anyOf[2] (Value): null.
      * @return ExpandedPaymentIntentSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When payment_intent is omitted; use hasPaymentIntent() or valueOrDefault().
@@ -173,7 +180,7 @@ final class DisputePreviousAttributesInput extends Model {
      */
     public function getRecommendedEvidenceTypes(): mixed { return $this->get('recommended_evidence_types'); }
     public function hasRecommendedEvidenceTypes(): bool { return $this->has('recommended_evidence_types'); }
-    /** Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. Current values are bank_return_not_contestable and response_window_unavailable. response_window_unavailable means no evidence deadline was supplied. Value enum: "bank_return_not_contestable", "response_window_unavailable". anyOf[1] (Value): string. Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. Current values are bank_return_not_contestable and response_window_unavailable. response_window_unavailable means no evidence deadline was supplied. Value enum: "bank_return_not_contestable", "response_window_unavailable". anyOf[2] (Value): null.
+    /** Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. response_window_unavailable means no evidence deadline was supplied. managed_externally means the merchant responds in the payment provider's dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable", "managed_externally". anyOf[1] (Value): string. Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason is reported. response_window_unavailable means no evidence deadline was supplied. managed_externally means the merchant responds in the payment provider's dashboard. Value enum: "bank_return_not_contestable", "response_window_unavailable", "managed_externally". anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When response_unavailable_reason is omitted; use hasResponseUnavailableReason() or valueOrDefault().
      */

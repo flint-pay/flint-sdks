@@ -1,587 +1,196 @@
-import type {
-    CheckoutBuyerFields,
-    CheckoutCustomTextConfig,
-    CheckoutPaymentConfig,
-    CheckoutPromotionConfig,
-    CheckoutRedirects,
-    CheckoutBuyerFieldsPreviousAttributes,
-    CheckoutCustomTextConfigPreviousAttributes,
-    CheckoutLegalConfigPreviousAttributes,
-    CheckoutPaymentConfigPreviousAttributes,
-    CheckoutPromotionConfigPreviousAttributes,
-    CheckoutRedirectsPreviousAttributes
-} from './types-6.js';
-import type { CheckoutTaxConfig, CheckoutTipConfig, CheckoutTipConfigPreviousAttributes } from './types-7.js';
-import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-31.js';
-import type { InventoryRoutingSource } from './types-33.js';
-import type { LegalSettings } from './types-39.js';
-import type { MetadataMap, MerchantWebhookEnvelope, MetadataRequestInput } from './types-43.js';
-import type { PartnerWebhookEnvelope } from './types-50.js';
-import type { ResponseMeta } from './types-63.js';
-import type { Shop } from './types-68.js';
-import type { ProductPriceRange } from './types-57.js';
-import type { InventoryRoutingSourcePreviousAttributes } from './types-34.js';
-import type { SubscriptionTaxPreviousAttributes } from './types-73.js';
+import type { ResponseMeta, ResponseWarning } from './types-65.js';
+import type { ResourceReference } from './types-64.js';
 import type { InputValue } from '../runtime.js';
-import type { CreateShopRequestInput } from './types-14.js';
-import type { DisputesAcceptParams } from './types-26.js';
-import type { CustomersListAddressesParams } from './types-17.js';
-import type { ResolveShopRequestInput } from './types-62.js';
-import type { UpdateShopRequestInput } from './types-79.js';
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-44.js';
-import type { Dimensions, DimensionsRequestInput } from './types-25.js';
-import type { Weight, WeightRequestInput } from './types-81.js';
-import type { ConfigurationVersionRequestInput } from './types-8.js';
-import type { AcceptFulfillmentRequestInput } from './types-0.js';
+import type { AddRiskListItemsRequestInput } from './types-0.js';
+import type { CreateRiskListRequestInput, CreateRiskPreviewRequestInput, CreateRiskRuleRequestInput } from './types-14.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { UpdateRiskListRequestInput, UpdateRiskRuleRequestInput } from './types-81.js';
+import type { MoneyValue, MoneyValueInput } from './types-46.js';
+import type { GiftCardNotificationRecipient, GiftCardNotificationRecipientInput, GiftCardNotification } from './types-30.js';
+import type { GiftCard } from './types-29.js';
+import type { PartnerAppWithRotatedSecret } from './types-52.js';
 /**
- * The `shop.created` webhook payload for the `installed_merchants` event source. Fields shared by
- * partner webhook payloads.
+ * One attribute a risk rule can test, with its value type, allowed operators, and whether it is
+ * currently available.
  */
-export type ShopCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+export type RiskAttribute = {
     /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.buyer_fields (Optional): {@link CheckoutBuyerFields}. Buyer
-     * information requested at checkout. Omitted when the shop has no override. What checkout asks
-     * the buyer for. Each field you leave out uses your checkout settings.
-     * object.checkout_session_expires_in_seconds (Required): integer or null. Checkout lifetime in
-     * seconds. Null when checkout settings apply. Format: int64. object.created_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.currency (Required): string or null. Listing currency. Null when the shop is empty.
-     * Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
-     * "USD". object.custom_text (Optional): {@link CheckoutCustomTextConfig}. Merchant text shown
-     * in checkout. Omitted when the shop has no override. Custom text shown in checkout: an order
-     * summary message and a shipping address label. object.delivery_method_ids (Required): Array
-     * of string. An empty array follows checkout settings. object.delivery_method_ids[] (Value):
-     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". object.description (Required): string or
-     * null. Shop description. Null when unset. object.external_reference_id (Required): string or
-     * null. Caller-owned identifier for this resource in an external system. Null when unset.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
-     * object.inactive_message (Required): string or null. Inactive message. Null when unset.
-     * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
-     * inventory routing. Null when checkout settings apply.
-     * object.inventory_routing_source.anyOf[1] (Value): {@link InventoryRoutingSource}. Where an
-     * order, payment link, or reservation routes inventory from: a fixed Location, an inventory
-     * allocation policy, or one policy revision. object.inventory_routing_source.anyOf[2] (Value):
-     * null. object.legal (Optional): {@link LegalSettings}. Legal policies shown to buyers.
-     * Omitted when the shop has no override. Legal settings for a checkout: whether buyers must
-     * accept terms, and links to the terms, refund policy, shipping policy, and contract.
-     * object.listing_count (Required): integer. The number of listings on the shop, including
-     * unavailable entries. Format: int32. object.merchant_id (Required): string. ID of the
-     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * object.metadata (Required): {@link MetadataMap}. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. The title buyers see on the shop.
-     * object.payments (Optional): {@link CheckoutPaymentConfig}. Payment options for the shop.
-     * Omitted when the shop has no override. Payment settings for a checkout: the enabled payment
-     * options and a note shown with payment. object.promotion_config (Optional): {@link
-     * CheckoutPromotionConfig}. Promotion settings for shop checkouts. Omitted when the shop has
-     * no override. Promotion settings for a checkout: whether automatic promotions apply and
-     * whether the buyer can apply promotion codes. object.redirects (Required): {@link
-     * CheckoutRedirects}. Redirects configured for checkouts started from the shop. Where hosted
-     * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-     * object.shop_id (Required): string. Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "shop_01KEZF7C005VQBPV4FZHDZPAHE". object.status (Required): string. Availability or
-     * retirement status. Value enum: "active", "inactive", "archived". object.tax (Optional):
-     * {@link CheckoutTaxConfig}. Tax settings for shop checkouts. Omitted when the shop has no
-     * override. Whether tax is collected for a checkout session or payment link. object.tip
-     * (Optional): {@link CheckoutTipConfig}. Tipping options for the shop. Omitted when the shop
-     * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
-     * amount options, the default tip, and custom tips. object.updated_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1.
+     * The stage from which the attribute's value is known. Value enum: "pre_authorization",
+     * "post_authorization".
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * buyer_fields (Optional): {@link CheckoutBuyerFields}. Buyer information requested at
-         * checkout. Omitted when the shop has no override. What checkout asks the buyer for. Each
-         * field you leave out uses your checkout settings. checkout_session_expires_in_seconds
-         * (Required): integer or null. Checkout lifetime in seconds. Null when checkout settings
-         * apply. Format: int64. created_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string or null. Listing
-         * currency. Null when the shop is empty. Uses ISO 4217 currency codes. minLength: 3.
-         * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". custom_text (Optional): {@link
-         * CheckoutCustomTextConfig}. Merchant text shown in checkout. Omitted when the shop has no
-         * override. Custom text shown in checkout: an order summary message and a shipping address
-         * label. delivery_method_ids (Required): Array of string. An empty array follows checkout
-         * settings. delivery_method_ids[] (Value): string. Example:
-         * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". description (Required): string or null. Shop
-         * description. Null when unset. external_reference_id (Required): string or null.
-         * Caller-owned identifier for this resource in an external system. Null when unset.
-         * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
-         * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
-         * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
-         * refund policy, shipping policy, and contract. listing_count (Required): integer. The
-         * number of listings on the shop, including unavailable entries. Format: int32.
-         * merchant_id (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Required): {@link MetadataMap}. Stored
-         * caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-         * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved
-         * for Flint and are not returned. Writes follow the limits on MetadataInput and
-         * MetadataPatchInput; maps written before those limits may not satisfy them. name
-         * (Required): string. The title buyers see on the shop. payments (Optional): {@link
-         * CheckoutPaymentConfig}. Payment options for the shop. Omitted when the shop has no
-         * override. Payment settings for a checkout: the enabled payment options and a note shown
-         * with payment. promotion_config (Optional): {@link CheckoutPromotionConfig}. Promotion
-         * settings for shop checkouts. Omitted when the shop has no override. Promotion settings
-         * for a checkout: whether automatic promotions apply and whether the buyer can apply
-         * promotion codes. redirects (Required): {@link CheckoutRedirects}. Redirects configured
-         * for checkouts started from the shop. Where hosted checkout sends the buyer. Not allowed
-         * when surface is headless; use payment_return_url. shop_id (Required): string. Shop ID.
-         * pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-         * status (Required): string. Availability or retirement status. Value enum: "active",
-         * "inactive", "archived". tax (Optional): {@link CheckoutTaxConfig}. Tax settings for shop
-         * checkouts. Omitted when the shop has no override. Whether tax is collected for a
-         * checkout session or payment link. tip (Optional): {@link CheckoutTipConfig}. Tipping
-         * options for the shop. Omitted when the shop has no override. Tip settings for a
-         * checkout: whether tips are enabled, the percent or fixed amount options, the default
-         * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
-         */
-        "object": {
-            /**
-             * Buyer information requested at checkout. Omitted when the shop has no override. What
-             * checkout asks the buyer for. Each field you leave out uses your checkout settings.
-             */
-            "buyer_fields"?: CheckoutBuyerFields;
-            /** Checkout lifetime in seconds. Null when checkout settings apply. Format: int64. */
-            "checkout_session_expires_in_seconds": number | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes.
-             * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-             */
-            "currency": string | null;
-            /**
-             * Merchant text shown in checkout. Omitted when the shop has no override. Custom text
-             * shown in checkout: an order summary message and a shipping address label.
-             */
-            "custom_text"?: CheckoutCustomTextConfig;
-            /**
-             * An empty array follows checkout settings. [] (Value): string. Example:
-             * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-             */
-            "delivery_method_ids": Array<string>;
-            /** Shop description. Null when unset. */
-            "description": string | null;
-            /**
-             * Caller-owned identifier for this resource in an external system. Null when unset.
-             * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
-            "handle": string | null;
-            /**
-             * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
-             * attached to a resource, with its display properties and attachment metadata.
-             * anyOf[2] (Value): null.
-             */
-            "image": ((ImageAttachment) | (null));
-            /** Inactive message. Null when unset. */
-            "inactive_message": string | null;
-            /**
-             * Explicit inventory routing. Null when checkout settings apply. anyOf[1] (Value):
-             * {@link InventoryRoutingSource}. Where an order, payment link, or reservation routes
-             * inventory from: a fixed Location, an inventory allocation policy, or one policy
-             * revision. anyOf[2] (Value): null.
-             */
-            "inventory_routing_source": ((InventoryRoutingSource) | (null));
-            /**
-             * Legal policies shown to buyers. Omitted when the shop has no override. Legal
-             * settings for a checkout: whether buyers must accept terms, and links to the terms,
-             * refund policy, shipping policy, and contract.
-             */
-            "legal"?: LegalSettings;
-            /** The number of listings on the shop, including unavailable entries. Format: int32. */
-            "listing_count": number;
-            /**
-             * ID of the merchant this resource belongs to. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id": string;
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. Caller-owned key-value data stored on a resource. Keys starting with flint_
-             * are reserved for Flint and are not returned. Writes follow the limits on
-             * MetadataInput and MetadataPatchInput; maps written before those limits may not
-             * satisfy them.
-             */
-            "metadata": MetadataMap;
-            /** The title buyers see on the shop. */
-            "name": string;
-            /**
-             * Payment options for the shop. Omitted when the shop has no override. Payment
-             * settings for a checkout: the enabled payment options and a note shown with payment.
-             */
-            "payments"?: CheckoutPaymentConfig;
-            /**
-             * Promotion settings for shop checkouts. Omitted when the shop has no override.
-             * Promotion settings for a checkout: whether automatic promotions apply and whether
-             * the buyer can apply promotion codes.
-             */
-            "promotion_config"?: CheckoutPromotionConfig;
-            /**
-             * Redirects configured for checkouts started from the shop. Where hosted checkout
-             * sends the buyer. Not allowed when surface is headless; use payment_return_url.
-             */
-            "redirects": CheckoutRedirects;
-            /**
-             * Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-             * "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-             */
-            "shop_id": string;
-            /** Availability or retirement status. Value enum: "active", "inactive", "archived". */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /**
-             * Tax settings for shop checkouts. Omitted when the shop has no override. Whether tax
-             * is collected for a checkout session or payment link.
-             */
-            "tax"?: CheckoutTaxConfig;
-            /**
-             * Tipping options for the shop. Omitted when the shop has no override. Tip settings
-             * for a checkout: whether tips are enabled, the percent or fixed amount options, the
-             * default tip, and custom tips.
-             */
-            "tip"?: CheckoutTipConfig;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
-             */
-            "url": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "shop.created". */
-    "event_type"?: "shop.created";
+    "available_from": "pre_authorization" | "post_authorization" | (string & {});
+    /** The values the attribute can take. Present for `enum` attributes. [] (Value): string. */
+    "enum_values"?: Array<string>;
+    /** Whether the attribute can be used in rules in this environment. */
+    "is_available": boolean;
+    /** Whether the attribute can be missing from a payment. */
+    "is_nullable": boolean;
     /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     * How a comparison treats a payment that has no value for the attribute. Value enum:
+     * "not_applicable_except_is_missing".
      */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `shop.created` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type ShopCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+    "missing_value_behavior": "not_applicable_except_is_missing" | (string & {});
+    /** Name of the attribute, as a rule's `attribute` field uses it. */
+    "name": string;
     /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.buyer_fields (Optional): {@link CheckoutBuyerFields}. Buyer
-     * information requested at checkout. Omitted when the shop has no override. What checkout asks
-     * the buyer for. Each field you leave out uses your checkout settings.
-     * object.checkout_session_expires_in_seconds (Required): integer or null. Checkout lifetime in
-     * seconds. Null when checkout settings apply. Format: int64. object.created_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.currency (Required): string or null. Listing currency. Null when the shop is empty.
-     * Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
-     * "USD". object.custom_text (Optional): {@link CheckoutCustomTextConfig}. Merchant text shown
-     * in checkout. Omitted when the shop has no override. Custom text shown in checkout: an order
-     * summary message and a shipping address label. object.delivery_method_ids (Required): Array
-     * of string. An empty array follows checkout settings. object.delivery_method_ids[] (Value):
-     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". object.description (Required): string or
-     * null. Shop description. Null when unset. object.external_reference_id (Required): string or
-     * null. Caller-owned identifier for this resource in an external system. Null when unset.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
-     * object.inactive_message (Required): string or null. Inactive message. Null when unset.
-     * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
-     * inventory routing. Null when checkout settings apply.
-     * object.inventory_routing_source.anyOf[1] (Value): {@link InventoryRoutingSource}. Where an
-     * order, payment link, or reservation routes inventory from: a fixed Location, an inventory
-     * allocation policy, or one policy revision. object.inventory_routing_source.anyOf[2] (Value):
-     * null. object.legal (Optional): {@link LegalSettings}. Legal policies shown to buyers.
-     * Omitted when the shop has no override. Legal settings for a checkout: whether buyers must
-     * accept terms, and links to the terms, refund policy, shipping policy, and contract.
-     * object.listing_count (Required): integer. The number of listings on the shop, including
-     * unavailable entries. Format: int32. object.merchant_id (Required): string. ID of the
-     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * object.metadata (Required): {@link MetadataMap}. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. The title buyers see on the shop.
-     * object.payments (Optional): {@link CheckoutPaymentConfig}. Payment options for the shop.
-     * Omitted when the shop has no override. Payment settings for a checkout: the enabled payment
-     * options and a note shown with payment. object.promotion_config (Optional): {@link
-     * CheckoutPromotionConfig}. Promotion settings for shop checkouts. Omitted when the shop has
-     * no override. Promotion settings for a checkout: whether automatic promotions apply and
-     * whether the buyer can apply promotion codes. object.redirects (Required): {@link
-     * CheckoutRedirects}. Redirects configured for checkouts started from the shop. Where hosted
-     * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-     * object.shop_id (Required): string. Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "shop_01KEZF7C005VQBPV4FZHDZPAHE". object.status (Required): string. Availability or
-     * retirement status. Value enum: "active", "inactive", "archived". object.tax (Optional):
-     * {@link CheckoutTaxConfig}. Tax settings for shop checkouts. Omitted when the shop has no
-     * override. Whether tax is collected for a checkout session or payment link. object.tip
-     * (Optional): {@link CheckoutTipConfig}. Tipping options for the shop. Omitted when the shop
-     * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
-     * amount options, the default tip, and custom tips. object.updated_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1.
+     * Operators accepted by this attribute. [] enum: "eq", "neq", "gt", "gte", "lt", "lte", "in",
+     * "in_list", "is_missing". [] (Value): string. Value enum: "eq", "neq", "gt", "gte", "lt",
+     * "lte", "in", "in_list", "is_missing".
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * buyer_fields (Optional): {@link CheckoutBuyerFields}. Buyer information requested at
-         * checkout. Omitted when the shop has no override. What checkout asks the buyer for. Each
-         * field you leave out uses your checkout settings. checkout_session_expires_in_seconds
-         * (Required): integer or null. Checkout lifetime in seconds. Null when checkout settings
-         * apply. Format: int64. created_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string or null. Listing
-         * currency. Null when the shop is empty. Uses ISO 4217 currency codes. minLength: 3.
-         * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". custom_text (Optional): {@link
-         * CheckoutCustomTextConfig}. Merchant text shown in checkout. Omitted when the shop has no
-         * override. Custom text shown in checkout: an order summary message and a shipping address
-         * label. delivery_method_ids (Required): Array of string. An empty array follows checkout
-         * settings. delivery_method_ids[] (Value): string. Example:
-         * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". description (Required): string or null. Shop
-         * description. Null when unset. external_reference_id (Required): string or null.
-         * Caller-owned identifier for this resource in an external system. Null when unset.
-         * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
-         * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
-         * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
-         * refund policy, shipping policy, and contract. listing_count (Required): integer. The
-         * number of listings on the shop, including unavailable entries. Format: int32.
-         * merchant_id (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Required): {@link MetadataMap}. Stored
-         * caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-         * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved
-         * for Flint and are not returned. Writes follow the limits on MetadataInput and
-         * MetadataPatchInput; maps written before those limits may not satisfy them. name
-         * (Required): string. The title buyers see on the shop. payments (Optional): {@link
-         * CheckoutPaymentConfig}. Payment options for the shop. Omitted when the shop has no
-         * override. Payment settings for a checkout: the enabled payment options and a note shown
-         * with payment. promotion_config (Optional): {@link CheckoutPromotionConfig}. Promotion
-         * settings for shop checkouts. Omitted when the shop has no override. Promotion settings
-         * for a checkout: whether automatic promotions apply and whether the buyer can apply
-         * promotion codes. redirects (Required): {@link CheckoutRedirects}. Redirects configured
-         * for checkouts started from the shop. Where hosted checkout sends the buyer. Not allowed
-         * when surface is headless; use payment_return_url. shop_id (Required): string. Shop ID.
-         * pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-         * status (Required): string. Availability or retirement status. Value enum: "active",
-         * "inactive", "archived". tax (Optional): {@link CheckoutTaxConfig}. Tax settings for shop
-         * checkouts. Omitted when the shop has no override. Whether tax is collected for a
-         * checkout session or payment link. tip (Optional): {@link CheckoutTipConfig}. Tipping
-         * options for the shop. Omitted when the shop has no override. Tip settings for a
-         * checkout: whether tips are enabled, the percent or fixed amount options, the default
-         * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
-         */
-        "object": {
-            /**
-             * Buyer information requested at checkout. Omitted when the shop has no override. What
-             * checkout asks the buyer for. Each field you leave out uses your checkout settings.
-             */
-            "buyer_fields"?: CheckoutBuyerFields;
-            /** Checkout lifetime in seconds. Null when checkout settings apply. Format: int64. */
-            "checkout_session_expires_in_seconds": number | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes.
-             * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-             */
-            "currency": string | null;
-            /**
-             * Merchant text shown in checkout. Omitted when the shop has no override. Custom text
-             * shown in checkout: an order summary message and a shipping address label.
-             */
-            "custom_text"?: CheckoutCustomTextConfig;
-            /**
-             * An empty array follows checkout settings. [] (Value): string. Example:
-             * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-             */
-            "delivery_method_ids": Array<string>;
-            /** Shop description. Null when unset. */
-            "description": string | null;
-            /**
-             * Caller-owned identifier for this resource in an external system. Null when unset.
-             * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
-            "handle": string | null;
-            /**
-             * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
-             * attached to a resource, with its display properties and attachment metadata.
-             * anyOf[2] (Value): null.
-             */
-            "image": ((ImageAttachment) | (null));
-            /** Inactive message. Null when unset. */
-            "inactive_message": string | null;
-            /**
-             * Explicit inventory routing. Null when checkout settings apply. anyOf[1] (Value):
-             * {@link InventoryRoutingSource}. Where an order, payment link, or reservation routes
-             * inventory from: a fixed Location, an inventory allocation policy, or one policy
-             * revision. anyOf[2] (Value): null.
-             */
-            "inventory_routing_source": ((InventoryRoutingSource) | (null));
-            /**
-             * Legal policies shown to buyers. Omitted when the shop has no override. Legal
-             * settings for a checkout: whether buyers must accept terms, and links to the terms,
-             * refund policy, shipping policy, and contract.
-             */
-            "legal"?: LegalSettings;
-            /** The number of listings on the shop, including unavailable entries. Format: int32. */
-            "listing_count": number;
-            /**
-             * ID of the merchant this resource belongs to. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id": string;
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. Caller-owned key-value data stored on a resource. Keys starting with flint_
-             * are reserved for Flint and are not returned. Writes follow the limits on
-             * MetadataInput and MetadataPatchInput; maps written before those limits may not
-             * satisfy them.
-             */
-            "metadata": MetadataMap;
-            /** The title buyers see on the shop. */
-            "name": string;
-            /**
-             * Payment options for the shop. Omitted when the shop has no override. Payment
-             * settings for a checkout: the enabled payment options and a note shown with payment.
-             */
-            "payments"?: CheckoutPaymentConfig;
-            /**
-             * Promotion settings for shop checkouts. Omitted when the shop has no override.
-             * Promotion settings for a checkout: whether automatic promotions apply and whether
-             * the buyer can apply promotion codes.
-             */
-            "promotion_config"?: CheckoutPromotionConfig;
-            /**
-             * Redirects configured for checkouts started from the shop. Where hosted checkout
-             * sends the buyer. Not allowed when surface is headless; use payment_return_url.
-             */
-            "redirects": CheckoutRedirects;
-            /**
-             * Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-             * "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-             */
-            "shop_id": string;
-            /** Availability or retirement status. Value enum: "active", "inactive", "archived". */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /**
-             * Tax settings for shop checkouts. Omitted when the shop has no override. Whether tax
-             * is collected for a checkout session or payment link.
-             */
-            "tax"?: CheckoutTaxConfig;
-            /**
-             * Tipping options for the shop. Omitted when the shop has no override. Tip settings
-             * for a checkout: whether tips are enabled, the percent or fixed amount options, the
-             * default tip, and custom tips.
-             */
-            "tip"?: CheckoutTipConfig;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
-             */
-            "url": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "shop.created". */
-    "event_type"?: "shop.created";
-});
-/** A page of `Shop` objects. */
-export type ShopListResponse = {
+    "operators": Array<"eq" | "neq" | "gt" | "gte" | "lt" | "lte" | "in" | "in_list" | "is_missing" | (string & {})>;
+    /**
+     * Why the attribute can't be used in rules. Present when `is_available` is `false`. Value
+     * enum: "risk_scoring_not_enabled", "ip_geolocation_not_enabled".
+     */
+    "unavailable_reason"?: "risk_scoring_not_enabled" | "ip_geolocation_not_enabled" | (string & {});
+    /**
+     * The kind of value the attribute holds. Value enum: "money", "currency", "string", "enum",
+     * "country", "email", "ip_address", "boolean", "integer".
+     */
+    "value_type": "money"
+        | "currency"
+        | "string"
+        | "enum"
+        | "country"
+        | "email"
+        | "ip_address"
+        | "boolean"
+        | "integer"
+        | (string & {});
+};
+/** The attributes available to risk rules, in the current environment. */
+export type RiskAttributeRegistry = {
+    /**
+     * The attributes a risk rule can test. [] (Value): {@link RiskAttribute}. One attribute a risk
+     * rule can test, with its value type, allowed operators, and whether it is currently
+     * available.
+     */
+    "attributes": Array<RiskAttribute>;
+};
+/** A response containing `RiskAttributeRegistry` data. */
+export type RiskAttributeRegistryResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The attributes available
+     * to risk rules, in the current environment.
+     */
+    "data": RiskAttributeRegistry;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A collection of values used in payment risk rules. */
+export type RiskList = {
+    /**
+     * Name rules use to refer to this list, such as flagged_emails: a lowercase letter, then up to
+     * 127 lowercase letters, digits, or underscores. Set at creation and never changed.
+     */
+    "alias": string;
+    /**
+     * RFC3339 timestamp. `null` when the resource isn't archived. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "archived_at": string | null;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The credential that created this list. Null when Flint created it, as for Flint's default
+     * lists. The reference may name an API key in the other mode. anyOf[1] (Value): {@link
+     * ResourceReference}. A reference to another resource by `resource_type` and `resource_id`.
+     * anyOf[2] (Value): null.
+     */
+    "created_by": ((ResourceReference) | (null));
+    /** Number of values on the list now. Format: int64. */
+    "item_count": number;
+    /**
+     * Values are trimmed and compared exactly after item-type normalization for deduplication and
+     * membership. card_fingerprint is the 32-character hexadecimal value from
+     * PaymentMethod.fingerprint and is lowercased; case_sensitive_string preserves case and
+     * Unicode composition. string and email are lowercased, with accents preserved. email requires
+     * a bare address. email_domain is lowercased, has one final dot removed, and converts
+     * internationalized domains to ASCII. ip_address uses canonical IP form, including IPv4-mapped
+     * IPv6 conversion to IPv4. country uses uppercase ISO codes. card_bin preserves 6 through 8
+     * digits, including leading zeros, and matches the full value. customer_id preserves the
+     * validated ID. Value enum: "card_fingerprint", "card_bin", "email", "email_domain",
+     * "ip_address", "country", "customer_id", "string", "case_sensitive_string".
+     */
+    "item_type": "card_fingerprint"
+        | "card_bin"
+        | "email"
+        | "email_domain"
+        | "ip_address"
+        | "country"
+        | "customer_id"
+        | "string"
+        | "case_sensitive_string"
+        | (string & {});
+    /** Display name of the list. */
+    "name": string;
+    /**
+     * Whether Flint manages the list or the merchant created it. Value enum: "system_default",
+     * "merchant".
+     */
+    "origin": "system_default" | "merchant" | (string & {});
+    /**
+     * Unique identifier for this risk list, prefixed `rl_`. Example:
+     * "rl_01KEZF7C00VYSERA4QCTJP147A".
+     */
+    "risk_list_id": string;
+    /** Whether the list can still be used. Value enum: "active", "archived". */
+    "status": "active" | "archived" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Version of persisted list configuration and item-count changes. External observations do not
+     * advance this counter. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** One value in a payment risk list. */
+export type RiskListItem = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The credential that created this list item. Null when Flint created it. The reference may
+     * name an API key in the other mode. anyOf[1] (Value): {@link ResourceReference}. A reference
+     * to another resource by `resource_type` and `resource_id`. anyOf[2] (Value): null.
+     */
+    "created_by": ((ResourceReference) | (null));
+    /** ID of the risk list this value is on. Example: "rl_01KEZF7C00VYSERA4QCTJP147A". */
+    "risk_list_id": string;
+    /**
+     * Unique identifier for this risk list item, prefixed `rli_`. Example:
+     * "rli_01KEZF7C006BND1CJYPAJW9JWE".
+     */
+    "risk_list_item_id": string;
+    /**
+     * The value as stored after item_type normalization, which is what payments are matched
+     * against.
+     */
+    "value": string;
+};
+/** The risk list item matched or created for one requested value, and its creation outcome. */
+export type RiskListItemAddition = {
+    /**
+     * Whether the value was added or was already on the list. Value enum: "created", "existing".
+     */
+    "outcome": "created" | "existing" | (string & {});
+    /** The list item holding the value. One value in a payment risk list. */
+    "risk_list_item": RiskListItem;
+};
+/** A page of `RiskListItem` objects. */
+export type RiskListItemListResponse = {
     /**
      * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * Shop}. A hosted catalog configured by a merchant.
+     * RiskListItem}. One value in a payment risk list.
      */
-    "data": Array<Shop>;
+    "data": Array<RiskListItem>;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
@@ -598,87 +207,31 @@ export type ShopListResponse = {
      */
     "request_id": string;
 };
-/** An owned member of a shop. */
-export type ShopListing = {
+/** A response containing `RiskListItem` data. */
+export type RiskListItemResponse = {
     /**
-     * The listed bundle. Omitted when the listing uses a product. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     * Resource, collection, or operation result returned by this request. One value in a payment
+     * risk list.
      */
-    "bundle_id"?: string;
-    /** Whether the catalog item is unavailable in the shop currency. */
-    "is_catalog_item_unavailable": boolean;
+    "data": RiskListItem;
     /**
-     * The listed product. Omitted when the listing uses a bundle. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
-    "product_id"?: string;
-    /** Current name from the catalog. */
-    "resolved_name"?: string;
+    "meta"?: ResponseMeta;
     /**
-     * Current prices in the shop currency. Omitted when unavailable. The lowest and highest unit
-     * prices across a product's variants.
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "resolved_price_range"?: ProductPriceRange;
-    /**
-     * Owning shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-     */
-    "shop_id": string;
-    /**
-     * Permanent ID for this catalog item on the shop. pattern: ^shl_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA".
-     */
-    "shop_listing_id": string;
-    /** The catalog item this listing sells. Value enum: "product", "bundle". */
-    "type": "product" | "bundle" | (string & {});
+    "request_id": string;
 };
-/** The `bundle` variant of `ShopListingInput`. */
-export type ShopListingInputBundle = {
-    /**
-     * Catalog bundle ID. minLength: 1. pattern: ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /** Selects the catalog item to list. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-};
-/** The `bundle` variant of `ShopListingInput`. */
-export type ShopListingInputBundleInput = {
-    /**
-     * Catalog bundle ID. minLength: 1. pattern: ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /** Selects the catalog item to list. Value enum: "bundle". */
-    "type": "bundle";
-};
-/** The `product` variant of `ShopListingInput`. */
-export type ShopListingInputProduct = {
-    /**
-     * Catalog product ID. minLength: 1. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /** Selects the catalog item to list. Value enum: "product". */
-    "type": "product" | (string & {});
-};
-/** The `product` variant of `ShopListingInput`. */
-export type ShopListingInputProductInput = {
-    /**
-     * Catalog product ID. minLength: 1. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /** Selects the catalog item to list. Value enum: "product". */
-    "type": "product";
-};
-/** A page of `ShopListing` objects. */
-export type ShopListingListResponse = {
+/** A page of `RiskList` objects. */
+export type RiskListListResponse = {
     /**
      * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * ShopListing}. An owned member of a shop.
+     * RiskList}. A collection of values used in payment risk rules.
      */
-    "data": Array<ShopListing>;
+    "data": Array<RiskList>;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
@@ -695,153 +248,13 @@ export type ShopListingListResponse = {
      */
     "request_id": string;
 };
-/** The `bundle` variant of `ShopListingPatchInput`. */
-export type ShopListingPatchInputBundle = {
+/** A response containing `RiskList` data. */
+export type RiskListResourceResponse = {
     /**
-     * Catalog bundle ID. minLength: 1. pattern: ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     * Resource, collection, or operation result returned by this request. A collection of values
+     * used in payment risk rules.
      */
-    "bundle_id": string;
-    /**
-     * The existing listing ID, if supplied. minLength: 1. pattern: ^shl_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA".
-     */
-    "shop_listing_id"?: string;
-    /** Selects the catalog item to list. Value enum: "bundle". */
-    "type": "bundle" | (string & {});
-};
-/** The `bundle` variant of `ShopListingPatchInput`. */
-export type ShopListingPatchInputBundleInput = {
-    /**
-     * Catalog bundle ID. minLength: 1. pattern: ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id": string;
-    /**
-     * The existing listing ID, if supplied. minLength: 1. pattern: ^shl_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA".
-     */
-    "shop_listing_id"?: string;
-    /** Selects the catalog item to list. Value enum: "bundle". */
-    "type": "bundle";
-};
-/** The `product` variant of `ShopListingPatchInput`. */
-export type ShopListingPatchInputProduct = {
-    /**
-     * Catalog product ID. minLength: 1. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /**
-     * The existing listing ID, if supplied. minLength: 1. pattern: ^shl_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA".
-     */
-    "shop_listing_id"?: string;
-    /** Selects the catalog item to list. Value enum: "product". */
-    "type": "product" | (string & {});
-};
-/** The `product` variant of `ShopListingPatchInput`. */
-export type ShopListingPatchInputProductInput = {
-    /**
-     * Catalog product ID. minLength: 1. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /**
-     * The existing listing ID, if supplied. minLength: 1. pattern: ^shl_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA".
-     */
-    "shop_listing_id"?: string;
-    /** Selects the catalog item to list. Value enum: "product". */
-    "type": "product";
-};
-/** A catalog item to keep or add in a replacement list. */
-export type ShopListingPatchRequest = ({
-    /**
-     * Catalog bundle ID. minLength: 1. pattern: ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Catalog product ID. minLength: 1. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * The existing listing ID, if supplied. minLength: 1. pattern: ^shl_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA".
-     */
-    "shop_listing_id"?: string;
-    /** Selects the catalog item to list. Value enum: "product", "bundle". */
-    "type": "product" | "bundle" | (string & {});
-})
-    & ((Exclude<ShopListingPatchInputProduct & object, readonly unknown[]>)
-    | (Exclude<ShopListingPatchInputBundle & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** A catalog item to keep or add in a replacement list. */
-export type ShopListingPatchRequestInput = ({
-    /**
-     * Catalog bundle ID. minLength: 1. pattern: ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Catalog product ID. minLength: 1. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * The existing listing ID, if supplied. minLength: 1. pattern: ^shl_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA".
-     */
-    "shop_listing_id"?: string;
-    /** Selects the catalog item to list. Value enum: "product", "bundle". */
-    "type": "product" | "bundle";
-})
-    & ((Exclude<ShopListingPatchInputProductInput & object, readonly unknown[]>)
-    | (Exclude<ShopListingPatchInputBundleInput & object, readonly unknown[]>));
-/** A product or bundle to list in a shop. */
-export type ShopListingRequest = ({
-    /**
-     * Catalog bundle ID. minLength: 1. pattern: ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Catalog product ID. minLength: 1. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /** Selects the catalog item to list. Value enum: "product", "bundle". */
-    "type": "product" | "bundle" | (string & {});
-})
-    & ((Exclude<ShopListingInputProduct & object, readonly unknown[]>)
-    | (Exclude<ShopListingInputBundle & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** A product or bundle to list in a shop. */
-export type ShopListingRequestInput = ({
-    /**
-     * Catalog bundle ID. minLength: 1. pattern: ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /**
-     * Catalog product ID. minLength: 1. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /** Selects the catalog item to list. Value enum: "product", "bundle". */
-    "type": "product" | "bundle";
-})
-    & ((Exclude<ShopListingInputProductInput & object, readonly unknown[]>)
-    | (Exclude<ShopListingInputBundleInput & object, readonly unknown[]>));
-/** A response containing `Shop` data. */
-export type ShopResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A hosted catalog
-     * configured by a merchant.
-     */
-    "data": Shop;
+    "data": RiskList;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
@@ -853,1403 +266,7 @@ export type ShopResponse = {
      */
     "request_id": string;
 };
-export type ShopUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "buyer_fields"?: CheckoutBuyerFields;
-            "checkout_session_expires_in_seconds": number | null;
-            "created_at": string;
-            "currency": string | null;
-            "custom_text"?: CheckoutCustomTextConfig;
-            "delivery_method_ids": Array<string>;
-            "description": string | null;
-            "external_reference_id": string | null;
-            "handle": string | null;
-            "image": ((ImageAttachment) | (null));
-            "inactive_message": string | null;
-            "inventory_routing_source": ((InventoryRoutingSource) | (null));
-            "legal"?: LegalSettings;
-            "listing_count": number;
-            "merchant_id": string;
-            "metadata": MetadataMap;
-            "name": string;
-            "payments"?: CheckoutPaymentConfig;
-            "promotion_config"?: CheckoutPromotionConfig;
-            "redirects": CheckoutRedirects;
-            "shop_id": string;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "tax"?: CheckoutTaxConfig;
-            "tip"?: CheckoutTipConfig;
-            "updated_at": string;
-            "url": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "buyer_fields"?: ((CheckoutBuyerFieldsPreviousAttributes) | (null));
-            "checkout_session_expires_in_seconds"?: ((number) | (null));
-            "created_at"?: ((string) | (null));
-            "currency"?: ((string) | (null));
-            "custom_text"?: ((CheckoutCustomTextConfigPreviousAttributes) | (null));
-            "delivery_method_ids"?: ((Array<string>) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "handle"?: ((string) | (null));
-            "image"?: ((ImageAttachmentPreviousAttributes) | (null));
-            "inactive_message"?: ((string) | (null));
-            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
-            "legal"?: ((CheckoutLegalConfigPreviousAttributes) | (null));
-            "listing_count"?: ((number) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "payments"?: ((CheckoutPaymentConfigPreviousAttributes) | (null));
-            "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
-            "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
-            "shop_id"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
-            "tip"?: ((CheckoutTipConfigPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "url"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "shop.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "buyer_fields"?: CheckoutBuyerFields;
-            "checkout_session_expires_in_seconds": number | null;
-            "created_at": string;
-            "currency": string | null;
-            "custom_text"?: CheckoutCustomTextConfig;
-            "delivery_method_ids": Array<string>;
-            "description": string | null;
-            "external_reference_id": string | null;
-            "handle": string | null;
-            "image": ((ImageAttachment) | (null));
-            "inactive_message": string | null;
-            "inventory_routing_source": ((InventoryRoutingSource) | (null));
-            "legal"?: LegalSettings;
-            "listing_count": number;
-            "merchant_id": string;
-            "metadata": MetadataMap;
-            "name": string;
-            "payments"?: CheckoutPaymentConfig;
-            "promotion_config"?: CheckoutPromotionConfig;
-            "redirects": CheckoutRedirects;
-            "shop_id": string;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "tax"?: CheckoutTaxConfig;
-            "tip"?: CheckoutTipConfig;
-            "updated_at": string;
-            "url": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "buyer_fields"?: ((CheckoutBuyerFieldsPreviousAttributes) | (null));
-            "checkout_session_expires_in_seconds"?: ((number) | (null));
-            "created_at"?: ((string) | (null));
-            "currency"?: ((string) | (null));
-            "custom_text"?: ((CheckoutCustomTextConfigPreviousAttributes) | (null));
-            "delivery_method_ids"?: ((Array<string>) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "handle"?: ((string) | (null));
-            "image"?: ((ImageAttachmentPreviousAttributes) | (null));
-            "inactive_message"?: ((string) | (null));
-            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
-            "legal"?: ((CheckoutLegalConfigPreviousAttributes) | (null));
-            "listing_count"?: ((number) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "payments"?: ((CheckoutPaymentConfigPreviousAttributes) | (null));
-            "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
-            "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
-            "shop_id"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
-            "tip"?: ((CheckoutTipConfigPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "url"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "shop.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "shop.updated";
-});
-/**
- * The `shop.updated` webhook payload for the `installed_merchants` event source. Fields shared by
- * partner webhook payloads.
- */
-export type ShopUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.buyer_fields (Optional): {@link CheckoutBuyerFields}. Buyer
-     * information requested at checkout. Omitted when the shop has no override. What checkout asks
-     * the buyer for. Each field you leave out uses your checkout settings.
-     * object.checkout_session_expires_in_seconds (Required): integer or null. Checkout lifetime in
-     * seconds. Null when checkout settings apply. Format: int64. object.created_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.currency (Required): string or null. Listing currency. Null when the shop is empty.
-     * Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
-     * "USD". object.custom_text (Optional): {@link CheckoutCustomTextConfig}. Merchant text shown
-     * in checkout. Omitted when the shop has no override. Custom text shown in checkout: an order
-     * summary message and a shipping address label. object.delivery_method_ids (Required): Array
-     * of string. An empty array follows checkout settings. object.delivery_method_ids[] (Value):
-     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". object.description (Required): string or
-     * null. Shop description. Null when unset. object.external_reference_id (Required): string or
-     * null. Caller-owned identifier for this resource in an external system. Null when unset.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
-     * object.inactive_message (Required): string or null. Inactive message. Null when unset.
-     * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
-     * inventory routing. Null when checkout settings apply.
-     * object.inventory_routing_source.anyOf[1] (Value): {@link InventoryRoutingSource}. Where an
-     * order, payment link, or reservation routes inventory from: a fixed Location, an inventory
-     * allocation policy, or one policy revision. object.inventory_routing_source.anyOf[2] (Value):
-     * null. object.legal (Optional): {@link LegalSettings}. Legal policies shown to buyers.
-     * Omitted when the shop has no override. Legal settings for a checkout: whether buyers must
-     * accept terms, and links to the terms, refund policy, shipping policy, and contract.
-     * object.listing_count (Required): integer. The number of listings on the shop, including
-     * unavailable entries. Format: int32. object.merchant_id (Required): string. ID of the
-     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * object.metadata (Required): {@link MetadataMap}. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. The title buyers see on the shop.
-     * object.payments (Optional): {@link CheckoutPaymentConfig}. Payment options for the shop.
-     * Omitted when the shop has no override. Payment settings for a checkout: the enabled payment
-     * options and a note shown with payment. object.promotion_config (Optional): {@link
-     * CheckoutPromotionConfig}. Promotion settings for shop checkouts. Omitted when the shop has
-     * no override. Promotion settings for a checkout: whether automatic promotions apply and
-     * whether the buyer can apply promotion codes. object.redirects (Required): {@link
-     * CheckoutRedirects}. Redirects configured for checkouts started from the shop. Where hosted
-     * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-     * object.shop_id (Required): string. Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "shop_01KEZF7C005VQBPV4FZHDZPAHE". object.status (Required): string. Availability or
-     * retirement status. Value enum: "active", "inactive", "archived". object.tax (Optional):
-     * {@link CheckoutTaxConfig}. Tax settings for shop checkouts. Omitted when the shop has no
-     * override. Whether tax is collected for a checkout session or payment link. object.tip
-     * (Optional): {@link CheckoutTipConfig}. Tipping options for the shop. Omitted when the shop
-     * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
-     * amount options, the default tip, and custom tips. object.updated_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.buyer_fields (Optional): {@link
-     * CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information requested at checkout.
-     * Omitted when the shop has no override. previous_attributes.buyer_fields.anyOf[1] (Value):
-     * {@link CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2]
-     * (Value): null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer
-     * or null. Checkout lifetime in seconds. Null when checkout settings apply.
-     * previous_attributes.checkout_session_expires_in_seconds.anyOf[1] (Value): integer. Checkout
-     * lifetime in seconds. Null when checkout settings apply. Format: int64.
-     * previous_attributes.checkout_session_expires_in_seconds.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.currency (Optional): string or null. Listing currency. Null when
-     * the shop is empty. Uses ISO 4217 currency codes. previous_attributes.currency.anyOf[1]
-     * (Value): string. Listing currency. Null when the shop is empty. Uses ISO 4217 currency
-     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     * previous_attributes.currency.anyOf[2] (Value): null. previous_attributes.custom_text
-     * (Optional): {@link CheckoutCustomTextConfigPreviousAttributes} or null. Merchant text shown
-     * in checkout. Omitted when the shop has no override. previous_attributes.custom_text.anyOf[1]
-     * (Value): {@link CheckoutCustomTextConfigPreviousAttributes}.
-     * previous_attributes.custom_text.anyOf[2] (Value): null.
-     * previous_attributes.delivery_method_ids (Optional): Array of string or null. An empty array
-     * follows checkout settings. previous_attributes.delivery_method_ids.anyOf[1] (Value): Array
-     * of string. An empty array follows checkout settings.
-     * previous_attributes.delivery_method_ids.anyOf[1][] (Value): string. Example:
-     * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". previous_attributes.delivery_method_ids.anyOf[2] (Value):
-     * null. previous_attributes.description (Optional): string or null. Shop description. Null
-     * when unset. previous_attributes.description.anyOf[1] (Value): string. Shop description. Null
-     * when unset. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system. Null when unset.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Null when unset. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.handle (Optional): string or null. Readable address. Null when a handle
-     * has not been assigned. previous_attributes.handle.anyOf[1] (Value): string. Readable
-     * address. Null when a handle has not been assigned. previous_attributes.handle.anyOf[2]
-     * (Value): null. previous_attributes.image (Optional): {@link
-     * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
-     * previous_attributes.image.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
-     * previous_attributes.image.anyOf[2] (Value): null. previous_attributes.inactive_message
-     * (Optional): string or null. Inactive message. Null when unset.
-     * previous_attributes.inactive_message.anyOf[1] (Value): string. Inactive message. Null when
-     * unset. previous_attributes.inactive_message.anyOf[2] (Value): null.
-     * previous_attributes.inventory_routing_source (Optional): {@link
-     * InventoryRoutingSourcePreviousAttributes} or null. Explicit inventory routing. Null when
-     * checkout settings apply. previous_attributes.inventory_routing_source.anyOf[1] (Value):
-     * {@link InventoryRoutingSourcePreviousAttributes}.
-     * previous_attributes.inventory_routing_source.anyOf[2] (Value): null.
-     * previous_attributes.legal (Optional): {@link CheckoutLegalConfigPreviousAttributes} or null.
-     * Legal policies shown to buyers. Omitted when the shop has no override.
-     * previous_attributes.legal.anyOf[1] (Value): {@link CheckoutLegalConfigPreviousAttributes}.
-     * previous_attributes.legal.anyOf[2] (Value): null. previous_attributes.listing_count
-     * (Optional): integer or null. The number of listings on the shop, including unavailable
-     * entries. previous_attributes.listing_count.anyOf[1] (Value): integer. The number of listings
-     * on the shop, including unavailable entries. Format: int32.
-     * previous_attributes.listing_count.anyOf[2] (Value): null. previous_attributes.merchant_id
-     * (Optional): string or null. ID of the merchant this resource belongs to.
-     * previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant this resource
-     * belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
-     * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. The title buyers see on the shop.
-     * previous_attributes.name.anyOf[1] (Value): string. The title buyers see on the shop.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.payments (Optional):
-     * {@link CheckoutPaymentConfigPreviousAttributes} or null. Payment options for the shop.
-     * Omitted when the shop has no override. previous_attributes.payments.anyOf[1] (Value): {@link
-     * CheckoutPaymentConfigPreviousAttributes}. previous_attributes.payments.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Promotion settings for shop checkouts.
-     * Omitted when the shop has no override. previous_attributes.promotion_config.anyOf[1]
-     * (Value): {@link CheckoutPromotionConfigPreviousAttributes}.
-     * previous_attributes.promotion_config.anyOf[2] (Value): null. previous_attributes.redirects
-     * (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Redirects configured for
-     * checkouts started from the shop. previous_attributes.redirects.anyOf[1] (Value): {@link
-     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
-     * previous_attributes.shop_id (Optional): string or null. Shop ID.
-     * previous_attributes.shop_id.anyOf[1] (Value): string. Shop ID. pattern:
-     * ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-     * previous_attributes.shop_id.anyOf[2] (Value): null. previous_attributes.status (Optional):
-     * string or null. Availability or retirement status. Value enum: "active", "inactive",
-     * "archived". previous_attributes.status.anyOf[1] (Value): string. Availability or retirement
-     * status. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[2]
-     * (Value): null. previous_attributes.tax (Optional): {@link SubscriptionTaxPreviousAttributes}
-     * or null. Tax settings for shop checkouts. Omitted when the shop has no override.
-     * previous_attributes.tax.anyOf[1] (Value): {@link SubscriptionTaxPreviousAttributes}.
-     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
-     * CheckoutTipConfigPreviousAttributes} or null. Tipping options for the shop. Omitted when the
-     * shop has no override. previous_attributes.tip.anyOf[1] (Value): {@link
-     * CheckoutTipConfigPreviousAttributes}. previous_attributes.tip.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.url (Optional): string or null. The hosted shop address. Live
-     * shops use the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[1] (Value): string. The hosted shop address. Live shops use
-     * the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[2] (Value): null. previous_attributes.version (Optional):
-     * integer or null. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. previous_attributes.version.anyOf[1]
-     * (Value): integer. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * buyer_fields (Optional): {@link CheckoutBuyerFields}. Buyer information requested at
-         * checkout. Omitted when the shop has no override. What checkout asks the buyer for. Each
-         * field you leave out uses your checkout settings. checkout_session_expires_in_seconds
-         * (Required): integer or null. Checkout lifetime in seconds. Null when checkout settings
-         * apply. Format: int64. created_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string or null. Listing
-         * currency. Null when the shop is empty. Uses ISO 4217 currency codes. minLength: 3.
-         * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". custom_text (Optional): {@link
-         * CheckoutCustomTextConfig}. Merchant text shown in checkout. Omitted when the shop has no
-         * override. Custom text shown in checkout: an order summary message and a shipping address
-         * label. delivery_method_ids (Required): Array of string. An empty array follows checkout
-         * settings. delivery_method_ids[] (Value): string. Example:
-         * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". description (Required): string or null. Shop
-         * description. Null when unset. external_reference_id (Required): string or null.
-         * Caller-owned identifier for this resource in an external system. Null when unset.
-         * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
-         * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
-         * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
-         * refund policy, shipping policy, and contract. listing_count (Required): integer. The
-         * number of listings on the shop, including unavailable entries. Format: int32.
-         * merchant_id (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Required): {@link MetadataMap}. Stored
-         * caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-         * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved
-         * for Flint and are not returned. Writes follow the limits on MetadataInput and
-         * MetadataPatchInput; maps written before those limits may not satisfy them. name
-         * (Required): string. The title buyers see on the shop. payments (Optional): {@link
-         * CheckoutPaymentConfig}. Payment options for the shop. Omitted when the shop has no
-         * override. Payment settings for a checkout: the enabled payment options and a note shown
-         * with payment. promotion_config (Optional): {@link CheckoutPromotionConfig}. Promotion
-         * settings for shop checkouts. Omitted when the shop has no override. Promotion settings
-         * for a checkout: whether automatic promotions apply and whether the buyer can apply
-         * promotion codes. redirects (Required): {@link CheckoutRedirects}. Redirects configured
-         * for checkouts started from the shop. Where hosted checkout sends the buyer. Not allowed
-         * when surface is headless; use payment_return_url. shop_id (Required): string. Shop ID.
-         * pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-         * status (Required): string. Availability or retirement status. Value enum: "active",
-         * "inactive", "archived". tax (Optional): {@link CheckoutTaxConfig}. Tax settings for shop
-         * checkouts. Omitted when the shop has no override. Whether tax is collected for a
-         * checkout session or payment link. tip (Optional): {@link CheckoutTipConfig}. Tipping
-         * options for the shop. Omitted when the shop has no override. Tip settings for a
-         * checkout: whether tips are enabled, the percent or fixed amount options, the default
-         * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
-         */
-        "object": {
-            /**
-             * Buyer information requested at checkout. Omitted when the shop has no override. What
-             * checkout asks the buyer for. Each field you leave out uses your checkout settings.
-             */
-            "buyer_fields"?: CheckoutBuyerFields;
-            /** Checkout lifetime in seconds. Null when checkout settings apply. Format: int64. */
-            "checkout_session_expires_in_seconds": number | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes.
-             * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-             */
-            "currency": string | null;
-            /**
-             * Merchant text shown in checkout. Omitted when the shop has no override. Custom text
-             * shown in checkout: an order summary message and a shipping address label.
-             */
-            "custom_text"?: CheckoutCustomTextConfig;
-            /**
-             * An empty array follows checkout settings. [] (Value): string. Example:
-             * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-             */
-            "delivery_method_ids": Array<string>;
-            /** Shop description. Null when unset. */
-            "description": string | null;
-            /**
-             * Caller-owned identifier for this resource in an external system. Null when unset.
-             * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
-            "handle": string | null;
-            /**
-             * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
-             * attached to a resource, with its display properties and attachment metadata.
-             * anyOf[2] (Value): null.
-             */
-            "image": ((ImageAttachment) | (null));
-            /** Inactive message. Null when unset. */
-            "inactive_message": string | null;
-            /**
-             * Explicit inventory routing. Null when checkout settings apply. anyOf[1] (Value):
-             * {@link InventoryRoutingSource}. Where an order, payment link, or reservation routes
-             * inventory from: a fixed Location, an inventory allocation policy, or one policy
-             * revision. anyOf[2] (Value): null.
-             */
-            "inventory_routing_source": ((InventoryRoutingSource) | (null));
-            /**
-             * Legal policies shown to buyers. Omitted when the shop has no override. Legal
-             * settings for a checkout: whether buyers must accept terms, and links to the terms,
-             * refund policy, shipping policy, and contract.
-             */
-            "legal"?: LegalSettings;
-            /** The number of listings on the shop, including unavailable entries. Format: int32. */
-            "listing_count": number;
-            /**
-             * ID of the merchant this resource belongs to. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id": string;
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. Caller-owned key-value data stored on a resource. Keys starting with flint_
-             * are reserved for Flint and are not returned. Writes follow the limits on
-             * MetadataInput and MetadataPatchInput; maps written before those limits may not
-             * satisfy them.
-             */
-            "metadata": MetadataMap;
-            /** The title buyers see on the shop. */
-            "name": string;
-            /**
-             * Payment options for the shop. Omitted when the shop has no override. Payment
-             * settings for a checkout: the enabled payment options and a note shown with payment.
-             */
-            "payments"?: CheckoutPaymentConfig;
-            /**
-             * Promotion settings for shop checkouts. Omitted when the shop has no override.
-             * Promotion settings for a checkout: whether automatic promotions apply and whether
-             * the buyer can apply promotion codes.
-             */
-            "promotion_config"?: CheckoutPromotionConfig;
-            /**
-             * Redirects configured for checkouts started from the shop. Where hosted checkout
-             * sends the buyer. Not allowed when surface is headless; use payment_return_url.
-             */
-            "redirects": CheckoutRedirects;
-            /**
-             * Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-             * "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-             */
-            "shop_id": string;
-            /** Availability or retirement status. Value enum: "active", "inactive", "archived". */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /**
-             * Tax settings for shop checkouts. Omitted when the shop has no override. Whether tax
-             * is collected for a checkout session or payment link.
-             */
-            "tax"?: CheckoutTaxConfig;
-            /**
-             * Tipping options for the shop. Omitted when the shop has no override. Tip settings
-             * for a checkout: whether tips are enabled, the percent or fixed amount options, the
-             * default tip, and custom tips.
-             */
-            "tip"?: CheckoutTipConfig;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
-             */
-            "url": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. buyer_fields (Optional): {@link
-         * CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information requested at checkout.
-         * Omitted when the shop has no override. buyer_fields.anyOf[1] (Value): {@link
-         * CheckoutBuyerFieldsPreviousAttributes}. buyer_fields.anyOf[2] (Value): null.
-         * checkout_session_expires_in_seconds (Optional): integer or null. Checkout lifetime in
-         * seconds. Null when checkout settings apply. checkout_session_expires_in_seconds.anyOf[1]
-         * (Value): integer. Checkout lifetime in seconds. Null when checkout settings apply.
-         * Format: int64. checkout_session_expires_in_seconds.anyOf[2] (Value): null. created_at
-         * (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * created_at.anyOf[2] (Value): null. currency (Optional): string or null. Listing
-         * currency. Null when the shop is empty. Uses ISO 4217 currency codes. currency.anyOf[1]
-         * (Value): string. Listing currency. Null when the shop is empty. Uses ISO 4217 currency
-         * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         * currency.anyOf[2] (Value): null. custom_text (Optional): {@link
-         * CheckoutCustomTextConfigPreviousAttributes} or null. Merchant text shown in checkout.
-         * Omitted when the shop has no override. custom_text.anyOf[1] (Value): {@link
-         * CheckoutCustomTextConfigPreviousAttributes}. custom_text.anyOf[2] (Value): null.
-         * delivery_method_ids (Optional): Array of string or null. An empty array follows checkout
-         * settings. delivery_method_ids.anyOf[1] (Value): Array of string. An empty array follows
-         * checkout settings. delivery_method_ids.anyOf[1][] (Value): string. Example:
-         * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". delivery_method_ids.anyOf[2] (Value): null.
-         * description (Optional): string or null. Shop description. Null when unset.
-         * description.anyOf[1] (Value): string. Shop description. Null when unset.
-         * description.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
-         * Caller-owned identifier for this resource in an external system. Null when unset.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Null when unset. minLength: 1. maxLength: 255. Example:
-         * "warehouse-1842". external_reference_id.anyOf[2] (Value): null. handle (Optional):
-         * string or null. Readable address. Null when a handle has not been assigned.
-         * handle.anyOf[1] (Value): string. Readable address. Null when a handle has not been
-         * assigned. handle.anyOf[2] (Value): null. image (Optional): {@link
-         * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset. image.anyOf[1]
-         * (Value): {@link ImageAttachmentPreviousAttributes}. image.anyOf[2] (Value): null.
-         * inactive_message (Optional): string or null. Inactive message. Null when unset.
-         * inactive_message.anyOf[1] (Value): string. Inactive message. Null when unset.
-         * inactive_message.anyOf[2] (Value): null. inventory_routing_source (Optional): {@link
-         * InventoryRoutingSourcePreviousAttributes} or null. Explicit inventory routing. Null when
-         * checkout settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSourcePreviousAttributes}. inventory_routing_source.anyOf[2] (Value):
-         * null. legal (Optional): {@link CheckoutLegalConfigPreviousAttributes} or null. Legal
-         * policies shown to buyers. Omitted when the shop has no override. legal.anyOf[1] (Value):
-         * {@link CheckoutLegalConfigPreviousAttributes}. legal.anyOf[2] (Value): null.
-         * listing_count (Optional): integer or null. The number of listings on the shop, including
-         * unavailable entries. listing_count.anyOf[1] (Value): integer. The number of listings on
-         * the shop, including unavailable entries. Format: int32. listing_count.anyOf[2] (Value):
-         * null. merchant_id (Optional): string or null. ID of the merchant this resource belongs
-         * to. merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string or null. The
-         * title buyers see on the shop. name.anyOf[1] (Value): string. The title buyers see on the
-         * shop. name.anyOf[2] (Value): null. payments (Optional): {@link
-         * CheckoutPaymentConfigPreviousAttributes} or null. Payment options for the shop. Omitted
-         * when the shop has no override. payments.anyOf[1] (Value): {@link
-         * CheckoutPaymentConfigPreviousAttributes}. payments.anyOf[2] (Value): null.
-         * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
-         * Promotion settings for shop checkouts. Omitted when the shop has no override.
-         * promotion_config.anyOf[1] (Value): {@link CheckoutPromotionConfigPreviousAttributes}.
-         * promotion_config.anyOf[2] (Value): null. redirects (Optional): {@link
-         * CheckoutRedirectsPreviousAttributes} or null. Redirects configured for checkouts started
-         * from the shop. redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. shop_id (Optional): string or null. Shop ID.
-         * shop_id.anyOf[1] (Value): string. Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$.
-         * Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". shop_id.anyOf[2] (Value): null. status
-         * (Optional): string or null. Availability or retirement status. Value enum: "active",
-         * "inactive", "archived". status.anyOf[1] (Value): string. Availability or retirement
-         * status. Value enum: "active", "inactive", "archived". status.anyOf[2] (Value): null. tax
-         * (Optional): {@link SubscriptionTaxPreviousAttributes} or null. Tax settings for shop
-         * checkouts. Omitted when the shop has no override. tax.anyOf[1] (Value): {@link
-         * SubscriptionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. tip (Optional): {@link
-         * CheckoutTipConfigPreviousAttributes} or null. Tipping options for the shop. Omitted when
-         * the shop has no override. tip.anyOf[1] (Value): {@link
-         * CheckoutTipConfigPreviousAttributes}. tip.anyOf[2] (Value): null. updated_at (Optional):
-         * string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
-         * (Value): null. url (Optional): string or null. The hosted shop address. Live shops use
-         * the merchant's healthy custom checkout hostname when available. url.anyOf[1] (Value):
-         * string. The hosted shop address. Live shops use the merchant's healthy custom checkout
-         * hostname when available. url.anyOf[2] (Value): null. version (Optional): integer or
-         * null. Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. version.anyOf[1] (Value): integer. Persisted
-         * version of this resource's owned state. Expanded resources and external observations can
-         * change independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Buyer information requested at checkout. Omitted when the shop has no override.
-             * anyOf[1] (Value): {@link CheckoutBuyerFieldsPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "buyer_fields"?: ((CheckoutBuyerFieldsPreviousAttributes) | (null));
-            /**
-             * Checkout lifetime in seconds. Null when checkout settings apply. anyOf[1] (Value):
-             * integer. Checkout lifetime in seconds. Null when checkout settings apply. Format:
-             * int64. anyOf[2] (Value): null.
-             */
-            "checkout_session_expires_in_seconds"?: ((number) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes.
-             * anyOf[1] (Value): string. Listing currency. Null when the shop is empty. Uses ISO
-             * 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
-             * "USD". anyOf[2] (Value): null.
-             */
-            "currency"?: ((string) | (null));
-            /**
-             * Merchant text shown in checkout. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link CheckoutCustomTextConfigPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "custom_text"?: ((CheckoutCustomTextConfigPreviousAttributes) | (null));
-            /**
-             * An empty array follows checkout settings. anyOf[1] (Value): Array of string. An
-             * empty array follows checkout settings. anyOf[1][] (Value): string. Example:
-             * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". anyOf[2] (Value): null.
-             */
-            "delivery_method_ids"?: ((Array<string>) | (null));
-            /**
-             * Shop description. Null when unset. anyOf[1] (Value): string. Shop description. Null
-             * when unset. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Null when unset.
-             * anyOf[1] (Value): string. Caller-owned identifier for this resource in an external
-             * system. Null when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-             * anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Readable address. Null when a handle has not been assigned. anyOf[1] (Value):
-             * string. Readable address. Null when a handle has not been assigned. anyOf[2]
-             * (Value): null.
-             */
-            "handle"?: ((string) | (null));
-            /**
-             * Cover image. Null when unset. anyOf[1] (Value): {@link
-             * ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "image"?: ((ImageAttachmentPreviousAttributes) | (null));
-            /**
-             * Inactive message. Null when unset. anyOf[1] (Value): string. Inactive message. Null
-             * when unset. anyOf[2] (Value): null.
-             */
-            "inactive_message"?: ((string) | (null));
-            /**
-             * Explicit inventory routing. Null when checkout settings apply. anyOf[1] (Value):
-             * {@link InventoryRoutingSourcePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
-            /**
-             * Legal policies shown to buyers. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link CheckoutLegalConfigPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "legal"?: ((CheckoutLegalConfigPreviousAttributes) | (null));
-            /**
-             * The number of listings on the shop, including unavailable entries. anyOf[1] (Value):
-             * integer. The number of listings on the shop, including unavailable entries. Format:
-             * int32. anyOf[2] (Value): null.
-             */
-            "listing_count"?: ((number) | (null));
-            /**
-             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
-             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             * anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * The title buyers see on the shop. anyOf[1] (Value): string. The title buyers see on
-             * the shop. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Payment options for the shop. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link CheckoutPaymentConfigPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payments"?: ((CheckoutPaymentConfigPreviousAttributes) | (null));
-            /**
-             * Promotion settings for shop checkouts. Omitted when the shop has no override.
-             * anyOf[1] (Value): {@link CheckoutPromotionConfigPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
-            /**
-             * Redirects configured for checkouts started from the shop. anyOf[1] (Value): {@link
-             * CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
-            /**
-             * Shop ID. anyOf[1] (Value): string. Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$.
-             * Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". anyOf[2] (Value): null.
-             */
-            "shop_id"?: ((string) | (null));
-            /**
-             * Availability or retirement status. Value enum: "active", "inactive", "archived".
-             * anyOf[1] (Value): string. Availability or retirement status. Value enum: "active",
-             * "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * Tax settings for shop checkouts. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link SubscriptionTaxPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
-            /**
-             * Tipping options for the shop. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link CheckoutTipConfigPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "tip"?: ((CheckoutTipConfigPreviousAttributes) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available. anyOf[1] (Value): string. The hosted shop address. Live
-             * shops use the merchant's healthy custom checkout hostname when available. anyOf[2]
-             * (Value): null.
-             */
-            "url"?: ((string) | (null));
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "shop.updated". */
-    "event_type"?: "shop.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `shop.updated` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type ShopUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.buyer_fields (Optional): {@link CheckoutBuyerFields}. Buyer
-     * information requested at checkout. Omitted when the shop has no override. What checkout asks
-     * the buyer for. Each field you leave out uses your checkout settings.
-     * object.checkout_session_expires_in_seconds (Required): integer or null. Checkout lifetime in
-     * seconds. Null when checkout settings apply. Format: int64. object.created_at (Required):
-     * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.currency (Required): string or null. Listing currency. Null when the shop is empty.
-     * Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
-     * "USD". object.custom_text (Optional): {@link CheckoutCustomTextConfig}. Merchant text shown
-     * in checkout. Omitted when the shop has no override. Custom text shown in checkout: an order
-     * summary message and a shipping address label. object.delivery_method_ids (Required): Array
-     * of string. An empty array follows checkout settings. object.delivery_method_ids[] (Value):
-     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". object.description (Required): string or
-     * null. Shop description. Null when unset. object.external_reference_id (Required): string or
-     * null. Caller-owned identifier for this resource in an external system. Null when unset.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842". object.handle (Required): string or
-     * null. Readable address. Null when a handle has not been assigned. object.image (Required):
-     * {@link ImageAttachment} or null. Cover image. Null when unset. object.image.anyOf[1]
-     * (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata. object.image.anyOf[2] (Value): null.
-     * object.inactive_message (Required): string or null. Inactive message. Null when unset.
-     * object.inventory_routing_source (Required): {@link InventoryRoutingSource} or null. Explicit
-     * inventory routing. Null when checkout settings apply.
-     * object.inventory_routing_source.anyOf[1] (Value): {@link InventoryRoutingSource}. Where an
-     * order, payment link, or reservation routes inventory from: a fixed Location, an inventory
-     * allocation policy, or one policy revision. object.inventory_routing_source.anyOf[2] (Value):
-     * null. object.legal (Optional): {@link LegalSettings}. Legal policies shown to buyers.
-     * Omitted when the shop has no override. Legal settings for a checkout: whether buyers must
-     * accept terms, and links to the terms, refund policy, shipping policy, and contract.
-     * object.listing_count (Required): integer. The number of listings on the shop, including
-     * unavailable entries. Format: int32. object.merchant_id (Required): string. ID of the
-     * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * object.metadata (Required): {@link MetadataMap}. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. The title buyers see on the shop.
-     * object.payments (Optional): {@link CheckoutPaymentConfig}. Payment options for the shop.
-     * Omitted when the shop has no override. Payment settings for a checkout: the enabled payment
-     * options and a note shown with payment. object.promotion_config (Optional): {@link
-     * CheckoutPromotionConfig}. Promotion settings for shop checkouts. Omitted when the shop has
-     * no override. Promotion settings for a checkout: whether automatic promotions apply and
-     * whether the buyer can apply promotion codes. object.redirects (Required): {@link
-     * CheckoutRedirects}. Redirects configured for checkouts started from the shop. Where hosted
-     * checkout sends the buyer. Not allowed when surface is headless; use payment_return_url.
-     * object.shop_id (Required): string. Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "shop_01KEZF7C005VQBPV4FZHDZPAHE". object.status (Required): string. Availability or
-     * retirement status. Value enum: "active", "inactive", "archived". object.tax (Optional):
-     * {@link CheckoutTaxConfig}. Tax settings for shop checkouts. Omitted when the shop has no
-     * override. Whether tax is collected for a checkout session or payment link. object.tip
-     * (Optional): {@link CheckoutTipConfig}. Tipping options for the shop. Omitted when the shop
-     * has no override. Tip settings for a checkout: whether tips are enabled, the percent or fixed
-     * amount options, the default tip, and custom tips. object.updated_at (Required): string.
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.url
-     * (Required): string. The hosted shop address. Live shops use the merchant's healthy custom
-     * checkout hostname when available. object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1. previous_attributes (Optional): object. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.buyer_fields (Optional): {@link
-     * CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information requested at checkout.
-     * Omitted when the shop has no override. previous_attributes.buyer_fields.anyOf[1] (Value):
-     * {@link CheckoutBuyerFieldsPreviousAttributes}. previous_attributes.buyer_fields.anyOf[2]
-     * (Value): null. previous_attributes.checkout_session_expires_in_seconds (Optional): integer
-     * or null. Checkout lifetime in seconds. Null when checkout settings apply.
-     * previous_attributes.checkout_session_expires_in_seconds.anyOf[1] (Value): integer. Checkout
-     * lifetime in seconds. Null when checkout settings apply. Format: int64.
-     * previous_attributes.checkout_session_expires_in_seconds.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.currency (Optional): string or null. Listing currency. Null when
-     * the shop is empty. Uses ISO 4217 currency codes. previous_attributes.currency.anyOf[1]
-     * (Value): string. Listing currency. Null when the shop is empty. Uses ISO 4217 currency
-     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     * previous_attributes.currency.anyOf[2] (Value): null. previous_attributes.custom_text
-     * (Optional): {@link CheckoutCustomTextConfigPreviousAttributes} or null. Merchant text shown
-     * in checkout. Omitted when the shop has no override. previous_attributes.custom_text.anyOf[1]
-     * (Value): {@link CheckoutCustomTextConfigPreviousAttributes}.
-     * previous_attributes.custom_text.anyOf[2] (Value): null.
-     * previous_attributes.delivery_method_ids (Optional): Array of string or null. An empty array
-     * follows checkout settings. previous_attributes.delivery_method_ids.anyOf[1] (Value): Array
-     * of string. An empty array follows checkout settings.
-     * previous_attributes.delivery_method_ids.anyOf[1][] (Value): string. Example:
-     * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". previous_attributes.delivery_method_ids.anyOf[2] (Value):
-     * null. previous_attributes.description (Optional): string or null. Shop description. Null
-     * when unset. previous_attributes.description.anyOf[1] (Value): string. Shop description. Null
-     * when unset. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system. Null when unset.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. Null when unset. minLength: 1. maxLength: 255.
-     * Example: "warehouse-1842". previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.handle (Optional): string or null. Readable address. Null when a handle
-     * has not been assigned. previous_attributes.handle.anyOf[1] (Value): string. Readable
-     * address. Null when a handle has not been assigned. previous_attributes.handle.anyOf[2]
-     * (Value): null. previous_attributes.image (Optional): {@link
-     * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset.
-     * previous_attributes.image.anyOf[1] (Value): {@link ImageAttachmentPreviousAttributes}.
-     * previous_attributes.image.anyOf[2] (Value): null. previous_attributes.inactive_message
-     * (Optional): string or null. Inactive message. Null when unset.
-     * previous_attributes.inactive_message.anyOf[1] (Value): string. Inactive message. Null when
-     * unset. previous_attributes.inactive_message.anyOf[2] (Value): null.
-     * previous_attributes.inventory_routing_source (Optional): {@link
-     * InventoryRoutingSourcePreviousAttributes} or null. Explicit inventory routing. Null when
-     * checkout settings apply. previous_attributes.inventory_routing_source.anyOf[1] (Value):
-     * {@link InventoryRoutingSourcePreviousAttributes}.
-     * previous_attributes.inventory_routing_source.anyOf[2] (Value): null.
-     * previous_attributes.legal (Optional): {@link CheckoutLegalConfigPreviousAttributes} or null.
-     * Legal policies shown to buyers. Omitted when the shop has no override.
-     * previous_attributes.legal.anyOf[1] (Value): {@link CheckoutLegalConfigPreviousAttributes}.
-     * previous_attributes.legal.anyOf[2] (Value): null. previous_attributes.listing_count
-     * (Optional): integer or null. The number of listings on the shop, including unavailable
-     * entries. previous_attributes.listing_count.anyOf[1] (Value): integer. The number of listings
-     * on the shop, including unavailable entries. Format: int32.
-     * previous_attributes.listing_count.anyOf[2] (Value): null. previous_attributes.merchant_id
-     * (Optional): string or null. ID of the merchant this resource belongs to.
-     * previous_attributes.merchant_id.anyOf[1] (Value): string. ID of the merchant this resource
-     * belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-     * `MetadataInput` for key, value, and size rules. previous_attributes.metadata.anyOf[1]
-     * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. The title buyers see on the shop.
-     * previous_attributes.name.anyOf[1] (Value): string. The title buyers see on the shop.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.payments (Optional):
-     * {@link CheckoutPaymentConfigPreviousAttributes} or null. Payment options for the shop.
-     * Omitted when the shop has no override. previous_attributes.payments.anyOf[1] (Value): {@link
-     * CheckoutPaymentConfigPreviousAttributes}. previous_attributes.payments.anyOf[2] (Value):
-     * null. previous_attributes.promotion_config (Optional): {@link
-     * CheckoutPromotionConfigPreviousAttributes} or null. Promotion settings for shop checkouts.
-     * Omitted when the shop has no override. previous_attributes.promotion_config.anyOf[1]
-     * (Value): {@link CheckoutPromotionConfigPreviousAttributes}.
-     * previous_attributes.promotion_config.anyOf[2] (Value): null. previous_attributes.redirects
-     * (Optional): {@link CheckoutRedirectsPreviousAttributes} or null. Redirects configured for
-     * checkouts started from the shop. previous_attributes.redirects.anyOf[1] (Value): {@link
-     * CheckoutRedirectsPreviousAttributes}. previous_attributes.redirects.anyOf[2] (Value): null.
-     * previous_attributes.shop_id (Optional): string or null. Shop ID.
-     * previous_attributes.shop_id.anyOf[1] (Value): string. Shop ID. pattern:
-     * ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-     * previous_attributes.shop_id.anyOf[2] (Value): null. previous_attributes.status (Optional):
-     * string or null. Availability or retirement status. Value enum: "active", "inactive",
-     * "archived". previous_attributes.status.anyOf[1] (Value): string. Availability or retirement
-     * status. Value enum: "active", "inactive", "archived". previous_attributes.status.anyOf[2]
-     * (Value): null. previous_attributes.tax (Optional): {@link SubscriptionTaxPreviousAttributes}
-     * or null. Tax settings for shop checkouts. Omitted when the shop has no override.
-     * previous_attributes.tax.anyOf[1] (Value): {@link SubscriptionTaxPreviousAttributes}.
-     * previous_attributes.tax.anyOf[2] (Value): null. previous_attributes.tip (Optional): {@link
-     * CheckoutTipConfigPreviousAttributes} or null. Tipping options for the shop. Omitted when the
-     * shop has no override. previous_attributes.tip.anyOf[1] (Value): {@link
-     * CheckoutTipConfigPreviousAttributes}. previous_attributes.tip.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.url (Optional): string or null. The hosted shop address. Live
-     * shops use the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[1] (Value): string. The hosted shop address. Live shops use
-     * the merchant's healthy custom checkout hostname when available.
-     * previous_attributes.url.anyOf[2] (Value): null. previous_attributes.version (Optional):
-     * integer or null. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. previous_attributes.version.anyOf[1]
-     * (Value): integer. Persisted version of this resource's owned state. Expanded resources and
-     * external observations can change independently. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * buyer_fields (Optional): {@link CheckoutBuyerFields}. Buyer information requested at
-         * checkout. Omitted when the shop has no override. What checkout asks the buyer for. Each
-         * field you leave out uses your checkout settings. checkout_session_expires_in_seconds
-         * (Required): integer or null. Checkout lifetime in seconds. Null when checkout settings
-         * apply. Format: int64. created_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string or null. Listing
-         * currency. Null when the shop is empty. Uses ISO 4217 currency codes. minLength: 3.
-         * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". custom_text (Optional): {@link
-         * CheckoutCustomTextConfig}. Merchant text shown in checkout. Omitted when the shop has no
-         * override. Custom text shown in checkout: an order summary message and a shipping address
-         * label. delivery_method_ids (Required): Array of string. An empty array follows checkout
-         * settings. delivery_method_ids[] (Value): string. Example:
-         * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". description (Required): string or null. Shop
-         * description. Null when unset. external_reference_id (Required): string or null.
-         * Caller-owned identifier for this resource in an external system. Null when unset.
-         * minLength: 1. maxLength: 255. Example: "warehouse-1842". handle (Required): string or
-         * null. Readable address. Null when a handle has not been assigned. image (Required):
-         * {@link ImageAttachment} or null. Cover image. Null when unset. image.anyOf[1] (Value):
-         * {@link ImageAttachment}. An image attached to a resource, with its display properties
-         * and attachment metadata. image.anyOf[2] (Value): null. inactive_message (Required):
-         * string or null. Inactive message. Null when unset. inventory_routing_source (Required):
-         * {@link InventoryRoutingSource} or null. Explicit inventory routing. Null when checkout
-         * settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory
-         * from: a fixed Location, an inventory allocation policy, or one policy revision.
-         * inventory_routing_source.anyOf[2] (Value): null. legal (Optional): {@link
-         * LegalSettings}. Legal policies shown to buyers. Omitted when the shop has no override.
-         * Legal settings for a checkout: whether buyers must accept terms, and links to the terms,
-         * refund policy, shipping policy, and contract. listing_count (Required): integer. The
-         * number of listings on the shop, including unavailable entries. Format: int32.
-         * merchant_id (Required): string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Required): {@link MetadataMap}. Stored
-         * caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-         * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved
-         * for Flint and are not returned. Writes follow the limits on MetadataInput and
-         * MetadataPatchInput; maps written before those limits may not satisfy them. name
-         * (Required): string. The title buyers see on the shop. payments (Optional): {@link
-         * CheckoutPaymentConfig}. Payment options for the shop. Omitted when the shop has no
-         * override. Payment settings for a checkout: the enabled payment options and a note shown
-         * with payment. promotion_config (Optional): {@link CheckoutPromotionConfig}. Promotion
-         * settings for shop checkouts. Omitted when the shop has no override. Promotion settings
-         * for a checkout: whether automatic promotions apply and whether the buyer can apply
-         * promotion codes. redirects (Required): {@link CheckoutRedirects}. Redirects configured
-         * for checkouts started from the shop. Where hosted checkout sends the buyer. Not allowed
-         * when surface is headless; use payment_return_url. shop_id (Required): string. Shop ID.
-         * pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-         * status (Required): string. Availability or retirement status. Value enum: "active",
-         * "inactive", "archived". tax (Optional): {@link CheckoutTaxConfig}. Tax settings for shop
-         * checkouts. Omitted when the shop has no override. Whether tax is collected for a
-         * checkout session or payment link. tip (Optional): {@link CheckoutTipConfig}. Tipping
-         * options for the shop. Omitted when the shop has no override. Tip settings for a
-         * checkout: whether tips are enabled, the percent or fixed amount options, the default
-         * tip, and custom tips. updated_at (Required): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". url (Required): string. The hosted shop
-         * address. Live shops use the merchant's healthy custom checkout hostname when available.
-         * version (Required): integer. Persisted version of this resource's owned state. Expanded
-         * resources and external observations can change independently. Format: uint64. minimum:
-         * 1.
-         */
-        "object": {
-            /**
-             * Buyer information requested at checkout. Omitted when the shop has no override. What
-             * checkout asks the buyer for. Each field you leave out uses your checkout settings.
-             */
-            "buyer_fields"?: CheckoutBuyerFields;
-            /** Checkout lifetime in seconds. Null when checkout settings apply. Format: int64. */
-            "checkout_session_expires_in_seconds": number | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes.
-             * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-             */
-            "currency": string | null;
-            /**
-             * Merchant text shown in checkout. Omitted when the shop has no override. Custom text
-             * shown in checkout: an order summary message and a shipping address label.
-             */
-            "custom_text"?: CheckoutCustomTextConfig;
-            /**
-             * An empty array follows checkout settings. [] (Value): string. Example:
-             * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-             */
-            "delivery_method_ids": Array<string>;
-            /** Shop description. Null when unset. */
-            "description": string | null;
-            /**
-             * Caller-owned identifier for this resource in an external system. Null when unset.
-             * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-             */
-            "external_reference_id": string | null;
-            /** Readable address. Null when a handle has not been assigned. */
-            "handle": string | null;
-            /**
-             * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image
-             * attached to a resource, with its display properties and attachment metadata.
-             * anyOf[2] (Value): null.
-             */
-            "image": ((ImageAttachment) | (null));
-            /** Inactive message. Null when unset. */
-            "inactive_message": string | null;
-            /**
-             * Explicit inventory routing. Null when checkout settings apply. anyOf[1] (Value):
-             * {@link InventoryRoutingSource}. Where an order, payment link, or reservation routes
-             * inventory from: a fixed Location, an inventory allocation policy, or one policy
-             * revision. anyOf[2] (Value): null.
-             */
-            "inventory_routing_source": ((InventoryRoutingSource) | (null));
-            /**
-             * Legal policies shown to buyers. Omitted when the shop has no override. Legal
-             * settings for a checkout: whether buyers must accept terms, and links to the terms,
-             * refund policy, shipping policy, and contract.
-             */
-            "legal"?: LegalSettings;
-            /** The number of listings on the shop, including unavailable entries. Format: int32. */
-            "listing_count": number;
-            /**
-             * ID of the merchant this resource belongs to. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id": string;
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. Caller-owned key-value data stored on a resource. Keys starting with flint_
-             * are reserved for Flint and are not returned. Writes follow the limits on
-             * MetadataInput and MetadataPatchInput; maps written before those limits may not
-             * satisfy them.
-             */
-            "metadata": MetadataMap;
-            /** The title buyers see on the shop. */
-            "name": string;
-            /**
-             * Payment options for the shop. Omitted when the shop has no override. Payment
-             * settings for a checkout: the enabled payment options and a note shown with payment.
-             */
-            "payments"?: CheckoutPaymentConfig;
-            /**
-             * Promotion settings for shop checkouts. Omitted when the shop has no override.
-             * Promotion settings for a checkout: whether automatic promotions apply and whether
-             * the buyer can apply promotion codes.
-             */
-            "promotion_config"?: CheckoutPromotionConfig;
-            /**
-             * Redirects configured for checkouts started from the shop. Where hosted checkout
-             * sends the buyer. Not allowed when surface is headless; use payment_return_url.
-             */
-            "redirects": CheckoutRedirects;
-            /**
-             * Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-             * "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-             */
-            "shop_id": string;
-            /** Availability or retirement status. Value enum: "active", "inactive", "archived". */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /**
-             * Tax settings for shop checkouts. Omitted when the shop has no override. Whether tax
-             * is collected for a checkout session or payment link.
-             */
-            "tax"?: CheckoutTaxConfig;
-            /**
-             * Tipping options for the shop. Omitted when the shop has no override. Tip settings
-             * for a checkout: whether tips are enabled, the percent or fixed amount options, the
-             * default tip, and custom tips.
-             */
-            "tip"?: CheckoutTipConfig;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available.
-             */
-            "url": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. buyer_fields (Optional): {@link
-         * CheckoutBuyerFieldsPreviousAttributes} or null. Buyer information requested at checkout.
-         * Omitted when the shop has no override. buyer_fields.anyOf[1] (Value): {@link
-         * CheckoutBuyerFieldsPreviousAttributes}. buyer_fields.anyOf[2] (Value): null.
-         * checkout_session_expires_in_seconds (Optional): integer or null. Checkout lifetime in
-         * seconds. Null when checkout settings apply. checkout_session_expires_in_seconds.anyOf[1]
-         * (Value): integer. Checkout lifetime in seconds. Null when checkout settings apply.
-         * Format: int64. checkout_session_expires_in_seconds.anyOf[2] (Value): null. created_at
-         * (Optional): string or null. RFC3339 timestamp. created_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * created_at.anyOf[2] (Value): null. currency (Optional): string or null. Listing
-         * currency. Null when the shop is empty. Uses ISO 4217 currency codes. currency.anyOf[1]
-         * (Value): string. Listing currency. Null when the shop is empty. Uses ISO 4217 currency
-         * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         * currency.anyOf[2] (Value): null. custom_text (Optional): {@link
-         * CheckoutCustomTextConfigPreviousAttributes} or null. Merchant text shown in checkout.
-         * Omitted when the shop has no override. custom_text.anyOf[1] (Value): {@link
-         * CheckoutCustomTextConfigPreviousAttributes}. custom_text.anyOf[2] (Value): null.
-         * delivery_method_ids (Optional): Array of string or null. An empty array follows checkout
-         * settings. delivery_method_ids.anyOf[1] (Value): Array of string. An empty array follows
-         * checkout settings. delivery_method_ids.anyOf[1][] (Value): string. Example:
-         * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". delivery_method_ids.anyOf[2] (Value): null.
-         * description (Optional): string or null. Shop description. Null when unset.
-         * description.anyOf[1] (Value): string. Shop description. Null when unset.
-         * description.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
-         * Caller-owned identifier for this resource in an external system. Null when unset.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. Null when unset. minLength: 1. maxLength: 255. Example:
-         * "warehouse-1842". external_reference_id.anyOf[2] (Value): null. handle (Optional):
-         * string or null. Readable address. Null when a handle has not been assigned.
-         * handle.anyOf[1] (Value): string. Readable address. Null when a handle has not been
-         * assigned. handle.anyOf[2] (Value): null. image (Optional): {@link
-         * ImageAttachmentPreviousAttributes} or null. Cover image. Null when unset. image.anyOf[1]
-         * (Value): {@link ImageAttachmentPreviousAttributes}. image.anyOf[2] (Value): null.
-         * inactive_message (Optional): string or null. Inactive message. Null when unset.
-         * inactive_message.anyOf[1] (Value): string. Inactive message. Null when unset.
-         * inactive_message.anyOf[2] (Value): null. inventory_routing_source (Optional): {@link
-         * InventoryRoutingSourcePreviousAttributes} or null. Explicit inventory routing. Null when
-         * checkout settings apply. inventory_routing_source.anyOf[1] (Value): {@link
-         * InventoryRoutingSourcePreviousAttributes}. inventory_routing_source.anyOf[2] (Value):
-         * null. legal (Optional): {@link CheckoutLegalConfigPreviousAttributes} or null. Legal
-         * policies shown to buyers. Omitted when the shop has no override. legal.anyOf[1] (Value):
-         * {@link CheckoutLegalConfigPreviousAttributes}. legal.anyOf[2] (Value): null.
-         * listing_count (Optional): integer or null. The number of listings on the shop, including
-         * unavailable entries. listing_count.anyOf[1] (Value): integer. The number of listings on
-         * the shop, including unavailable entries. Format: int32. listing_count.anyOf[2] (Value):
-         * null. merchant_id (Optional): string or null. ID of the merchant this resource belongs
-         * to. merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
-         * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Stored caller-owned key-value data. See
-         * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string or null. The
-         * title buyers see on the shop. name.anyOf[1] (Value): string. The title buyers see on the
-         * shop. name.anyOf[2] (Value): null. payments (Optional): {@link
-         * CheckoutPaymentConfigPreviousAttributes} or null. Payment options for the shop. Omitted
-         * when the shop has no override. payments.anyOf[1] (Value): {@link
-         * CheckoutPaymentConfigPreviousAttributes}. payments.anyOf[2] (Value): null.
-         * promotion_config (Optional): {@link CheckoutPromotionConfigPreviousAttributes} or null.
-         * Promotion settings for shop checkouts. Omitted when the shop has no override.
-         * promotion_config.anyOf[1] (Value): {@link CheckoutPromotionConfigPreviousAttributes}.
-         * promotion_config.anyOf[2] (Value): null. redirects (Optional): {@link
-         * CheckoutRedirectsPreviousAttributes} or null. Redirects configured for checkouts started
-         * from the shop. redirects.anyOf[1] (Value): {@link CheckoutRedirectsPreviousAttributes}.
-         * redirects.anyOf[2] (Value): null. shop_id (Optional): string or null. Shop ID.
-         * shop_id.anyOf[1] (Value): string. Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$.
-         * Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". shop_id.anyOf[2] (Value): null. status
-         * (Optional): string or null. Availability or retirement status. Value enum: "active",
-         * "inactive", "archived". status.anyOf[1] (Value): string. Availability or retirement
-         * status. Value enum: "active", "inactive", "archived". status.anyOf[2] (Value): null. tax
-         * (Optional): {@link SubscriptionTaxPreviousAttributes} or null. Tax settings for shop
-         * checkouts. Omitted when the shop has no override. tax.anyOf[1] (Value): {@link
-         * SubscriptionTaxPreviousAttributes}. tax.anyOf[2] (Value): null. tip (Optional): {@link
-         * CheckoutTipConfigPreviousAttributes} or null. Tipping options for the shop. Omitted when
-         * the shop has no override. tip.anyOf[1] (Value): {@link
-         * CheckoutTipConfigPreviousAttributes}. tip.anyOf[2] (Value): null. updated_at (Optional):
-         * string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2]
-         * (Value): null. url (Optional): string or null. The hosted shop address. Live shops use
-         * the merchant's healthy custom checkout hostname when available. url.anyOf[1] (Value):
-         * string. The hosted shop address. Live shops use the merchant's healthy custom checkout
-         * hostname when available. url.anyOf[2] (Value): null. version (Optional): integer or
-         * null. Persisted version of this resource's owned state. Expanded resources and external
-         * observations can change independently. version.anyOf[1] (Value): integer. Persisted
-         * version of this resource's owned state. Expanded resources and external observations can
-         * change independently. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Buyer information requested at checkout. Omitted when the shop has no override.
-             * anyOf[1] (Value): {@link CheckoutBuyerFieldsPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "buyer_fields"?: ((CheckoutBuyerFieldsPreviousAttributes) | (null));
-            /**
-             * Checkout lifetime in seconds. Null when checkout settings apply. anyOf[1] (Value):
-             * integer. Checkout lifetime in seconds. Null when checkout settings apply. Format:
-             * int64. anyOf[2] (Value): null.
-             */
-            "checkout_session_expires_in_seconds"?: ((number) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes.
-             * anyOf[1] (Value): string. Listing currency. Null when the shop is empty. Uses ISO
-             * 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
-             * "USD". anyOf[2] (Value): null.
-             */
-            "currency"?: ((string) | (null));
-            /**
-             * Merchant text shown in checkout. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link CheckoutCustomTextConfigPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "custom_text"?: ((CheckoutCustomTextConfigPreviousAttributes) | (null));
-            /**
-             * An empty array follows checkout settings. anyOf[1] (Value): Array of string. An
-             * empty array follows checkout settings. anyOf[1][] (Value): string. Example:
-             * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0". anyOf[2] (Value): null.
-             */
-            "delivery_method_ids"?: ((Array<string>) | (null));
-            /**
-             * Shop description. Null when unset. anyOf[1] (Value): string. Shop description. Null
-             * when unset. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. Null when unset.
-             * anyOf[1] (Value): string. Caller-owned identifier for this resource in an external
-             * system. Null when unset. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-             * anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Readable address. Null when a handle has not been assigned. anyOf[1] (Value):
-             * string. Readable address. Null when a handle has not been assigned. anyOf[2]
-             * (Value): null.
-             */
-            "handle"?: ((string) | (null));
-            /**
-             * Cover image. Null when unset. anyOf[1] (Value): {@link
-             * ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "image"?: ((ImageAttachmentPreviousAttributes) | (null));
-            /**
-             * Inactive message. Null when unset. anyOf[1] (Value): string. Inactive message. Null
-             * when unset. anyOf[2] (Value): null.
-             */
-            "inactive_message"?: ((string) | (null));
-            /**
-             * Explicit inventory routing. Null when checkout settings apply. anyOf[1] (Value):
-             * {@link InventoryRoutingSourcePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
-            /**
-             * Legal policies shown to buyers. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link CheckoutLegalConfigPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "legal"?: ((CheckoutLegalConfigPreviousAttributes) | (null));
-            /**
-             * The number of listings on the shop, including unavailable entries. anyOf[1] (Value):
-             * integer. The number of listings on the shop, including unavailable entries. Format:
-             * int32. anyOf[2] (Value): null.
-             */
-            "listing_count"?: ((number) | (null));
-            /**
-             * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the
-             * merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             * anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * The title buyers see on the shop. anyOf[1] (Value): string. The title buyers see on
-             * the shop. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Payment options for the shop. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link CheckoutPaymentConfigPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "payments"?: ((CheckoutPaymentConfigPreviousAttributes) | (null));
-            /**
-             * Promotion settings for shop checkouts. Omitted when the shop has no override.
-             * anyOf[1] (Value): {@link CheckoutPromotionConfigPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
-            /**
-             * Redirects configured for checkouts started from the shop. anyOf[1] (Value): {@link
-             * CheckoutRedirectsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
-            /**
-             * Shop ID. anyOf[1] (Value): string. Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$.
-             * Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". anyOf[2] (Value): null.
-             */
-            "shop_id"?: ((string) | (null));
-            /**
-             * Availability or retirement status. Value enum: "active", "inactive", "archived".
-             * anyOf[1] (Value): string. Availability or retirement status. Value enum: "active",
-             * "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * Tax settings for shop checkouts. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link SubscriptionTaxPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
-            /**
-             * Tipping options for the shop. Omitted when the shop has no override. anyOf[1]
-             * (Value): {@link CheckoutTipConfigPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "tip"?: ((CheckoutTipConfigPreviousAttributes) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * The hosted shop address. Live shops use the merchant's healthy custom checkout
-             * hostname when available. anyOf[1] (Value): string. The hosted shop address. Live
-             * shops use the merchant's healthy custom checkout hostname when available. anyOf[2]
-             * (Value): null.
-             */
-            "url"?: ((string) | (null));
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. anyOf[1] (Value): integer. Persisted version
-             * of this resource's owned state. Expanded resources and external observations can
-             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "shop.updated". */
-    "event_type"?: "shop.updated";
-});
-export type ShopsCreateParams = (InputValue<CreateShopRequestInput>)
+export type RiskListsCreateItemsParams = (InputValue<AddRiskListItemsRequestInput>)
     & {
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with
@@ -2270,9 +287,32 @@ export type ShopsCreateParams = (InputValue<CreateShopRequestInput>)
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-export type ShopsDeleteParams = {
+export type RiskListsCreateParams = (InputValue<CreateRiskListRequestInput>)
+    & {
     /**
-     * Shop version last read by the caller. Format: uint64. minimum: 1. maximum: 9007199254740991.
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type RiskListsDeleteItemParams = DisputesAcceptParams;
+export type RiskListsDeleteParams = {
+    /**
+     * Optional risk list version last read by the caller. Format: uint64. minimum: 1. maximum:
+     * 9007199254740991.
      */
     "expected_version"?: InputValue<number>;
     /**
@@ -2294,11 +334,23 @@ export type ShopsDeleteParams = {
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-export type ShopsGetListingPublicParams = {};
-export type ShopsGetParams = DisputesAcceptParams;
-export type ShopsGetPublicParams = {};
-export type ShopsListListingsParams = CustomersListAddressesParams;
-export type ShopsListParams = {
+export type RiskListsGetItemParams = DisputesAcceptParams;
+export type RiskListsGetParams = DisputesAcceptParams;
+export type RiskListsListParams = {
+    /**
+     * Exact-match filter on the lowercase list alias. No whitespace or case normalization is
+     * applied. minLength: 1. maxLength: 128. pattern: ^[a-z][a-z0-9_]{0,127}$.
+     */
+    "alias"?: InputValue<string>;
+    /**
+     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
+     * "archived". Value enum: "active", "archived". anyOf[1] (Value): Array of string. minItems:
+     * 1. [] enum: "active", "archived". anyOf[1][] (Value): string. Value enum: "active",
+     * "archived". anyOf[2] (Value): string. Value enum: "active", "archived".
+     */
+    "status"?: InputValue<("active" | "archived") | readonly ("active" | "archived")[]>;
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
      * 100. Default: 20.
@@ -2311,35 +363,6 @@ export type ShopsListParams = {
      * invalid, expired, or mismatched token returns a validation error.
      */
     "page_token"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /**
-     * Match the external reference ID exactly. minLength: 1. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Search across shop ID, name, description, and external reference ID. Text fields match any
-     * part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the
-     * start and need the type prefix, such as shop_01.
-     */
-    "query"?: InputValue<string>;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with
      * a merchant-bound one, which it must match. Other credentials may send it only with their own
@@ -2359,8 +382,53 @@ export type ShopsListParams = {
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-export type ShopsResolveParams = (InputValue<ResolveShopRequestInput>);
-export type ShopsUpdateParams = (InputValue<UpdateShopRequestInput>)
+export type RiskListsListRiskListItemsParams = {
+    /**
+     * Exact-match filter after normalization for the parent list's item_type. Accepts 1 through
+     * 512 Unicode characters, following the same normalization as item creation. Commas are
+     * literal. Values are trimmed and compared exactly after item-type normalization for
+     * deduplication and membership. card_fingerprint is the 32-character hexadecimal value from
+     * PaymentMethod.fingerprint and is lowercased; case_sensitive_string preserves case and
+     * Unicode composition. string and email are lowercased, with accents preserved. email requires
+     * a bare address. email_domain is lowercased, has one final dot removed, and converts
+     * internationalized domains to ASCII. ip_address uses canonical IP form, including IPv4-mapped
+     * IPv6 conversion to IPv4. country uses uppercase ISO codes. card_bin preserves 6 through 8
+     * digits, including leading zeros, and matches the full value. customer_id preserves the
+     * validated ID. minLength: 1. maxLength: 512.
+     */
+    "value"?: InputValue<string>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type RiskListsUpdateParams = (InputValue<UpdateRiskListRequestInput>)
     & {
     /**
      * Merchant this request acts for. Required with an app-level partner app token; optional with
@@ -2381,65 +449,298 @@ export type ShopsUpdateParams = (InputValue<UpdateShopRequestInput>)
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-/** The request body for: Sign a sandbox webhook delivery. */
-export type SignWebhookEndpointDeliveryRequest = {
+/**
+ * A node in a risk rule condition: a comparison of an attribute, or an `all`, `any`, or `not`
+ * group of other nodes.
+ */
+export type RiskPredicateNode = ((RiskPredicateNodeAll)
+    | (RiskPredicateNodeAny)
+    | (RiskPredicateNodeNot)
+    | (RiskPredicateNodeComparison)
+    | (RiskPredicateNodeMoneyComparison)
+    | (RiskPredicateNodeIn)
+    | (RiskPredicateNodeInList)
+    | (RiskPredicateNodeIsMissing)
+    | (Record<string, unknown>));
+/** The `All` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeAll = {
     /**
-     * Retained merchant event in the endpoint's sandbox. The endpoint must subscribe to its event
-     * type. minLength: 1. Example: "whev_01KEZF7C00362MS3HV970TRZGS".
+     * Predicates that must all match. minItems: 1. maxItems: 50. [] (Value): {@link
+     * RiskPredicateNode}. A node in a risk rule condition: a comparison of an attribute, or an
+     * `all`, `any`, or `not` group of other nodes.
      */
-    "webhook_event_id": string;
+    "all": Array<RiskPredicateNode>;
 };
-/** The request body for: Sign a sandbox webhook delivery. */
-export type SignWebhookEndpointDeliveryRequestInput = SignWebhookEndpointDeliveryRequest;
-/** Signed monetary amount represented as integer minor units plus an ISO 4217 currency code. */
-export type SignedMoneyRequestInput = {
+/** The `All` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeAllRequest = {
     /**
-     * Signed amount in the currency's minor unit, such as cents for USD. Use an integer string
-     * (decimal digits), not a floating-point number. Format: int64.
+     * Predicates that must all match. minItems: 1. maxItems: 50. [] (Value): {@link
+     * RiskPredicateNodeRequest}. A node in a risk rule condition: a comparison of an attribute, or
+     * an `all`, `any`, or `not` group of other nodes.
      */
-    "amount": `${bigint}` | bigint;
+    "all": Array<RiskPredicateNodeRequest>;
+};
+/** The `All` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeAllRequestInput = {
     /**
-     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * Predicates that must all match. minItems: 1. maxItems: 50. [] (Value): {@link
+     * RiskPredicateNodeRequestInput}. A node in a risk rule condition: a comparison of an
+     * attribute, or an `all`, `any`, or `not` group of other nodes.
      */
-    "currency": string;
+    "all": Array<RiskPredicateNodeRequestInput>;
+};
+/** The `Any` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeAny = {
+    /**
+     * Predicates of which at least one must match. minItems: 1. maxItems: 50. [] (Value): {@link
+     * RiskPredicateNode}. A node in a risk rule condition: a comparison of an attribute, or an
+     * `all`, `any`, or `not` group of other nodes.
+     */
+    "any": Array<RiskPredicateNode>;
+};
+/** The `Any` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeAnyRequest = {
+    /**
+     * Predicates of which at least one must match. minItems: 1. maxItems: 50. [] (Value): {@link
+     * RiskPredicateNodeRequest}. A node in a risk rule condition: a comparison of an attribute, or
+     * an `all`, `any`, or `not` group of other nodes.
+     */
+    "any": Array<RiskPredicateNodeRequest>;
+};
+/** The `Any` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeAnyRequestInput = {
+    /**
+     * Predicates of which at least one must match. minItems: 1. maxItems: 50. [] (Value): {@link
+     * RiskPredicateNodeRequestInput}. A node in a risk rule condition: a comparison of an
+     * attribute, or an `all`, `any`, or `not` group of other nodes.
+     */
+    "any": Array<RiskPredicateNodeRequestInput>;
+};
+/** The `Comparison` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeComparison = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /** How the attribute is compared. Value enum: "eq", "neq", "gt", "gte", "lt", "lte". */
+    "operator": "eq" | "neq" | "gt" | "gte" | "lt" | "lte" | (string & {});
+    /**
+     * The value to compare with. oneOf[1] (Value): string. minLength: 1. oneOf[2] (Value):
+     * integer. oneOf[3] (Value): boolean.
+     */
+    "value": ((string) | (number) | (boolean) | (unknown));
+};
+/** The `Comparison` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeComparisonRequestInput = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /** How the attribute is compared. Value enum: "eq", "neq", "gt", "gte", "lt", "lte". */
+    "operator": "eq" | "neq" | "gt" | "gte" | "lt" | "lte";
+    /**
+     * The value to compare with. oneOf[1] (Value): string. minLength: 1. oneOf[2] (Value):
+     * integer. oneOf[3] (Value): boolean.
+     */
+    "value": ((string) | (number) | (boolean));
+};
+/** The `In` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeIn = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /** How the attribute is compared. Value enum: "in". */
+    "operator": "in" | (string & {});
+    /**
+     * The values to compare with. The predicate matches when the attribute equals any of them.
+     * minItems: 1. maxItems: 100. [] (Value): string or integer or boolean. [].oneOf[1] (Value):
+     * string. minLength: 1. [].oneOf[2] (Value): integer. [].oneOf[3] (Value): boolean.
+     */
+    "values": Array<((string) | (number) | (boolean) | (unknown))>;
+};
+/** The `In list` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeInList = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /**
+     * Alias of the risk list to look the attribute's value up in. minLength: 1. pattern:
+     * ^[a-z][a-z0-9_]{0,127}$.
+     */
+    "list_alias": string;
+    /** How the attribute is compared. Value enum: "in_list". */
+    "operator": "in_list" | (string & {});
+};
+/** The `In list` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeInListRequestInput = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /**
+     * Alias of the risk list to look the attribute's value up in. minLength: 1. pattern:
+     * ^[a-z][a-z0-9_]{0,127}$.
+     */
+    "list_alias": string;
+    /** How the attribute is compared. Value enum: "in_list". */
+    "operator": "in_list";
+};
+/** The `In` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeInRequestInput = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /** How the attribute is compared. Value enum: "in". */
+    "operator": "in";
+    /**
+     * The values to compare with. The predicate matches when the attribute equals any of them.
+     * minItems: 1. maxItems: 100. [] (Value): string or integer or boolean. [].oneOf[1] (Value):
+     * string. minLength: 1. [].oneOf[2] (Value): integer. [].oneOf[3] (Value): boolean.
+     */
+    "values": Array<((string) | (number) | (boolean))>;
+};
+/** The `Is missing` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeIsMissing = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /** How the attribute is compared. Value enum: "is_missing". */
+    "operator": "is_missing" | (string & {});
+};
+/** The `Is missing` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeIsMissingRequestInput = {
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * minLength: 1. maxLength: 280.
+     */
+    "attribute": string;
+    /** How the attribute is compared. Value enum: "is_missing". */
+    "operator": "is_missing";
+};
+/** The `Money comparison` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeMoneyComparison = {
+    /**
+     * The amount to compare with. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * Value enum: "amount_money".
+     */
+    "attribute": "amount_money" | (string & {});
+    /** How the attribute is compared. Value enum: "eq", "neq", "gt", "gte", "lt", "lte". */
+    "operator": "eq" | "neq" | "gt" | "gte" | "lt" | "lte" | (string & {});
+};
+/** The `Money comparison` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeMoneyComparisonRequestInput = {
+    /**
+     * The amount to compare with. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "amount_money": MoneyValueInput;
+    /**
+     * The payment attribute to test. Read the attribute registry for the names a rule can use.
+     * Value enum: "amount_money".
+     */
+    "attribute": "amount_money";
+    /** How the attribute is compared. Value enum: "eq", "neq", "gt", "gte", "lt", "lte". */
+    "operator": "eq" | "neq" | "gt" | "gte" | "lt" | "lte";
+};
+/** The `Not` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeNot = {
+    /**
+     * The predicate that must not match. A node in a risk rule condition: a comparison of an
+     * attribute, or an `all`, `any`, or `not` group of other nodes.
+     */
+    "not": RiskPredicateNode;
+};
+/** The `Not` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeNotRequest = {
+    /**
+     * The predicate that must not match. A node in a risk rule condition: a comparison of an
+     * attribute, or an `all`, `any`, or `not` group of other nodes.
+     */
+    "not": RiskPredicateNodeRequest;
+};
+/** The `Not` variant of `RiskPredicateNode`. */
+export type RiskPredicateNodeNotRequestInput = {
+    /**
+     * The predicate that must not match. A node in a risk rule condition: a comparison of an
+     * attribute, or an `all`, `any`, or `not` group of other nodes.
+     */
+    "not": RiskPredicateNodeRequestInput;
 };
 /**
- * A transient signed delivery for the caller's sandbox endpoint. Forward body bytes and headers
- * unchanged; this is not a persisted delivery or HTTP dispatch.
+ * A node in a risk rule condition: a comparison of an attribute, or an `all`, `any`, or `not`
+ * group of other nodes.
  */
-export type SignedWebhookEndpointDelivery = {
-    /** Exact UTF-8 JSON delivery bytes. Do not parse and reserialize before forwarding. */
-    "body": string;
+export type RiskPredicateNodeRequest = ((RiskPredicateNodeAllRequest)
+    | (RiskPredicateNodeAnyRequest)
+    | (RiskPredicateNodeNotRequest)
+    | (RiskPredicateNodeComparison)
+    | (RiskPredicateNodeMoneyComparison)
+    | (RiskPredicateNodeIn)
+    | (RiskPredicateNodeInList)
+    | (RiskPredicateNodeIsMissing)
+    | (Record<string, unknown>));
+/**
+ * A node in a risk rule condition: a comparison of an attribute, or an `all`, `any`, or `not`
+ * group of other nodes.
+ */
+export type RiskPredicateNodeRequestInput = ((RiskPredicateNodeAllRequestInput)
+    | (RiskPredicateNodeAnyRequestInput)
+    | (RiskPredicateNodeNotRequestInput)
+    | (RiskPredicateNodeComparisonRequestInput)
+    | (RiskPredicateNodeMoneyComparisonRequestInput)
+    | (RiskPredicateNodeInRequestInput)
+    | (RiskPredicateNodeInListRequestInput)
+    | (RiskPredicateNodeIsMissingRequestInput));
+/**
+ * The result of validating a proposed risk rule: whether it is valid, any issues found, warnings,
+ * and an analysis of the rule.
+ */
+export type RiskPreview = {
     /**
-     * JWT expiry, 300 seconds after signing. Existing receiver clock skew rules apply. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
+     * Rule analysis. Null when the proposed rule is invalid. anyOf[1] (Value): {@link
+     * RiskRuleAnalysis}. What a valid risk rule uses: its evaluation stage, the attributes and
+     * list aliases it references, and which payments it applies to. anyOf[2] (Value): null.
      */
-    "expires_at": string;
+    "analysis": ((RiskRuleAnalysis) | (null));
+    /** Whether the proposed rule is valid. */
+    "is_valid": boolean;
     /**
-     * Application headers from the real sender, including Authorization and any configured HMAC
-     * signature. Never log these credentials. * (Value): string.
+     * Every rule validation issue in validation order. Empty when the rule is valid. [] (Value):
+     * {@link RiskRuleIssue}. A problem that stops a saved or proposed risk rule from running, with
+     * a `code`, a message, and the `path` to the part of the rule at fault.
      */
-    "headers": Record<string, string>;
+    "issues": Array<RiskRuleIssue>;
     /**
-     * The authorized sandbox endpoint and JWT audience. Example:
-     * "whep_01KEZF7C006FXYTAJRZCGCBJTN".
+     * Advisory warnings. Empty when the proposed rule is invalid. [] (Value): {@link
+     * ResponseWarning}. A non-blocking condition reported with a response. The `code` identifies
+     * the condition and `severity` says how urgent it is.
      */
-    "webhook_endpoint_id": string;
-    /**
-     * The event ID, also sent as webhook-id for receiver deduplication. Example:
-     * "whev_01KEZF7C00362MS3HV970TRZGS".
-     */
-    "webhook_event_id": string;
+    "warnings": Array<ResponseWarning>;
 };
-/** A response containing `SignedWebhookEndpointDelivery` data. */
-export type SignedWebhookEndpointDeliveryResponse = {
+/** A response containing `RiskPreview` data. */
+export type RiskPreviewResponse = {
     /**
-     * Resource, collection, or operation result returned by this request. A transient signed
-     * delivery for the caller's sandbox endpoint. Forward body bytes and headers unchanged; this
-     * is not a persisted delivery or HTTP dispatch.
+     * Resource, collection, or operation result returned by this request. The result of validating
+     * a proposed risk rule: whether it is valid, any issues found, warnings, and an analysis of
+     * the rule.
      */
-    "data": SignedWebhookEndpointDelivery;
+    "data": RiskPreview;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
@@ -2451,532 +752,404 @@ export type SignedWebhookEndpointDeliveryResponse = {
      */
     "request_id": string;
 };
-/** The request body for: Simulate a dispute outcome. */
-export type SimulateDisputeRequest = {
+export type RiskPreviewsCreateParams = (CreateRiskPreviewRequestInput)
+    & {
     /**
-     * The ruling to simulate. `won` and `lost` decide a chargeback; `inquiry_closed` and
-     * `escalated` decide an inquiry. Value enum: "won", "lost", "inquiry_closed", "escalated".
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
      */
-    "outcome": "won" | "lost" | "inquiry_closed" | "escalated" | (string & {});
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
 };
-/** The request body for: Simulate a dispute outcome. */
-export type SimulateDisputeRequestInput = {
+/** A rule for assessing and handling payment risk. */
+export type RiskRule = {
     /**
-     * The ruling to simulate. `won` and `lost` decide a chargeback; `inquiry_closed` and
-     * `escalated` decide an inquiry. Value enum: "won", "lost", "inquiry_closed", "escalated".
+     * What Flint does with a payment the rule matches. Value enum: "allow", "block", "review",
+     * "require_3ds".
      */
-    "outcome": "won" | "lost" | "inquiry_closed" | "escalated";
+    "action": "allow" | "block" | "review" | "require_3ds" | (string & {});
+    /** Which payments the rule applies to. Value enum: "all_payments", "on_session_only". */
+    "applicability": "all_payments" | "on_session_only" | (string & {});
+    /**
+     * RFC3339 timestamp. `null` when the resource isn't archived. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "archived_at": string | null;
+    /** Names of the payment attributes the rule reads. [] (Value): string. */
+    "attributes_used": Array<string>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The credential that created this rule. Null when Flint created it, as for Flint's default
+     * rules. The reference may name an API key in the other mode. anyOf[1] (Value): {@link
+     * ResourceReference}. A reference to another resource by `resource_type` and `resource_id`.
+     * anyOf[2] (Value): null.
+     */
+    "created_by": ((ResourceReference) | (null));
+    /** Your note on what the rule is for. Leading and trailing whitespace is trimmed. */
+    "description": string;
+    /**
+     * Problems that stop Flint from evaluating this rule. Empty when the rule can run. An active
+     * rule with issues is skipped on every payment and protects nothing until you fix it. An
+     * inactive rule with issues can't be activated until you fix it. [] (Value): {@link
+     * RiskRuleIssue}. A problem that stops a saved or proposed risk rule from running, with a
+     * `code`, a message, and the `path` to the part of the rule at fault.
+     */
+    "issues": Array<RiskRuleIssue>;
+    /**
+     * Whether Flint manages the rule or you created it. Value enum: "system_default", "merchant".
+     */
+    "origin": "system_default" | "merchant" | (string & {});
+    /**
+     * The condition a payment must meet for the rule to match. A node in a risk rule condition: a
+     * comparison of an attribute, or an `all`, `any`, or `not` group of other nodes.
+     */
+    "predicate": RiskPredicateNode;
+    /** ID of the saved rule to check. Example: "rule_01KEZF7C00FWGAQJXXA8CRA319". */
+    "risk_rule_id": string;
+    /**
+     * When Flint evaluates the rule for a payment. Value enum: "pre_authorization",
+     * "post_authorization".
+     */
+    "stage": "pre_authorization" | "post_authorization" | (string & {});
+    /** Whether the rule runs. Value enum: "active", "inactive", "archived". */
+    "status": "active" | "inactive" | "archived" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Increases on every change to the rule. Send it as expected_version to avoid overwriting
+     * someone else's change. Format: int64.
+     */
+    "version": number;
 };
-/** Sandbox only. Presents a test card on a simulated reader. */
-export type SimulateReaderRequest = {
+/**
+ * What a valid risk rule uses: its evaluation stage, the attributes and list aliases it
+ * references, and which payments it applies to.
+ */
+export type RiskRuleAnalysis = {
+    /** Which payments the rule applies to. Value enum: "all_payments", "on_session_only". */
+    "applicability": "all_payments" | "on_session_only" | (string & {});
+    /** Names of the payment attributes the rule reads. [] (Value): string. */
+    "attributes_used": Array<string>;
+    /** Aliases of the risk lists the rule references. [] (Value): string. */
+    "list_aliases_used": Array<string>;
     /**
-     * The brand of the test card to present. Defaults to `visa`. Declines present Visa test cards
-     * whatever brand you send. Value enum: "visa", "mastercard", "amex", "discover".
+     * When Flint evaluates the rule for a payment. Value enum: "pre_authorization",
+     * "post_authorization".
      */
-    "card_brand"?: "visa" | "mastercard" | "amex" | "discover" | (string & {});
-    /**
-     * The buyer's and issuer's decision. Value enum: "approved", "declined", "insufficient_funds".
-     */
-    "outcome": "approved" | "declined" | "insufficient_funds" | (string & {});
-    /**
-     * The tip the buyer picks, when the payment was sent with the tip screen on. USD only.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "tip_money"?: MoneyValue;
-};
-/** Sandbox only. Presents a test card on a simulated reader. */
-export type SimulateReaderRequestInput = {
-    /**
-     * The brand of the test card to present. Defaults to `visa`. Declines present Visa test cards
-     * whatever brand you send. Value enum: "visa", "mastercard", "amex", "discover".
-     */
-    "card_brand"?: "visa" | "mastercard" | "amex" | "discover";
-    /**
-     * The buyer's and issuer's decision. Value enum: "approved", "declined", "insufficient_funds".
-     */
-    "outcome": "approved" | "declined" | "insufficient_funds";
-    /**
-     * The tip the buyer picks, when the payment was sent with the tip screen on. USD only.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "tip_money"?: MoneyValueInput;
+    "stage": "pre_authorization" | "post_authorization" | (string & {});
 };
 /**
- * The single package created with a shipment fulfillment. It receives the submitted fulfillment
- * line quantities. Set status to created or shipped; items and return_line_items are not accepted.
+ * A problem that stops a saved or proposed risk rule from running, with a `code`, a message, and
+ * the `path` to the part of the rule at fault.
  */
-export type SinglePackageCreateInputCreated = ({
+export type RiskRuleIssue = {
     /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
+     * Extensible rule issue code. Accept new codes as they are added. Risk rules and previews
+     * share these issue codes; invalid rule writes use the standard error codes. Value enum:
+     * "invalid_predicate", "invalid_predicate_node", "invalid_predicate_group",
+     * "unknown_predicate_field", "unknown_attribute", "attribute_unavailable", "invalid_operator",
+     * "invalid_operand", "invalid_list_alias", "invalid_money", "invalid_rule_action",
+     * "rule_action_unavailable_at_stage", "list_not_found", "list_archived", "list_type_mismatch".
      */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
+    "code": "invalid_predicate"
+        | "invalid_predicate_node"
+        | "invalid_predicate_group"
+        | "unknown_predicate_field"
+        | "unknown_attribute"
+        | "attribute_unavailable"
+        | "invalid_operator"
+        | "invalid_operand"
+        | "invalid_list_alias"
+        | "invalid_money"
+        | "invalid_rule_action"
+        | "rule_action_unavailable_at_stage"
+        | "list_not_found"
+        | "list_archived"
+        | "list_type_mismatch"
+        | (string & {});
+    /** Description of the rule issue and how to correct it. */
+    "message": string;
     /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
+     * Public request field path, as used by error param: predicate for the root,
+     * predicate.all[0].attribute for a nested field, or action.
      */
-    "dimensions"?: Dimensions;
+    "path": string;
     /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * Why an attribute is unavailable. Present only for attribute_unavailable issues. Value enum:
+     * "risk_scoring_not_enabled", "ip_geolocation_not_enabled".
      */
-    "expected_delivery_at"?: string | null;
+    "unavailable_reason"?: "risk_scoring_not_enabled" | "ip_geolocation_not_enabled" | (string & {});
+};
+/** A page of `RiskRule` objects. */
+export type RiskRuleListResponse = {
     /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * RiskRule}. A rule for assessing and handling payment risk.
      */
-    "external_reference_id"?: string;
+    "data": Array<RiskRule>;
     /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
-    "external_system"?: string;
+    "meta"?: ResponseMeta;
     /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
      */
-    "label_url"?: string;
+    "next_page_token"?: string;
     /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "metadata"?: MetadataMap;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
+    "request_id": string;
+};
+/** A response containing `RiskRule` data. */
+export type RiskRuleResponse = {
     /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * Resource, collection, or operation result returned by this request. A rule for assessing and
+     * handling payment risk.
      */
-    "shipped_at"?: string;
+    "data": RiskRule;
     /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created".
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
-    "status": "created" | (string & {});
+    "meta"?: ResponseMeta;
     /**
-     * Explanation of the package's status, kept as the package's `status_reason`. At most 500
-     * characters. `null` is the same as omitting the field. minLength: 1.
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
+    "request_id": string;
+};
+export type RiskRulesCreateParams = (InputValue<CreateRiskRuleRequestInput>)
+    & {
     /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
      */
-    "weight"?: Weight;
-});
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type RiskRulesDeleteParams = {
+    /**
+     * Optional risk rule version last read by the caller. Format: int64. minimum: 1. maximum:
+     * 9007199254740991.
+     */
+    "expected_version"?: InputValue<number>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type RiskRulesGetAttributesParams = DisputesAcceptParams;
+export type RiskRulesGetParams = DisputesAcceptParams;
+export type RiskRulesListParams = {
+    /**
+     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
+     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
+     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
+     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
+     * "active", "inactive", "archived".
+     */
+    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type RiskRulesUpdateParams = (UpdateRiskRuleRequestInput)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** The request body for: Replace a gift card code. */
+export type RotateGiftCardCodeRequest = {
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Explicitly send or schedule the replacement code through private recipient access. Requires
+     * commerce.gift_cards.secrets.write. Who receives a gift card notification: their `email`,
+     * optional `name` and `message`, and an optional `send_at` time.
+     */
+    "notification"?: GiftCardNotificationRecipient;
+};
+/** The request body for: Replace a gift card code. */
+export type RotateGiftCardCodeRequestInput = {
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Explicitly send or schedule the replacement code through private recipient access. Requires
+     * commerce.gift_cards.secrets.write. Who receives a gift card notification: their `email`,
+     * optional `name` and `message`, and an optional `send_at` time.
+     */
+    "notification"?: GiftCardNotificationRecipientInput;
+};
 /**
- * The single package created with a shipment fulfillment. It receives the submitted fulfillment
- * line quantities. Set status to created or shipped; items and return_line_items are not accepted.
+ * The gift card after its code was rotated, with the new `code` while it can be recovered and the
+ * notification sent.
  */
-export type SinglePackageCreateInputCreatedInput = ({
+export type RotateGiftCardCodeResult = {
     /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
+     * The full current code. Omitted after the 24-hour recovery window or when this code has been
+     * replaced.
      */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
+    "code"?: string;
     /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
+     * When recovery of this code expires. Omitted when the code cannot be recovered. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "dimensions"?: DimensionsRequestInput;
+    "code_recovery_expires_at"?: string;
     /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * The gift card after the command. Merchant-issued purchased gift card. Posted balance
+     * includes reserved value; available value is balance minus reservations. Frozen value remains
+     * part of outstanding liability. Gift cards are independent resources and cannot be
+     * transferred across merchants or currencies.
      */
-    "expected_delivery_at"?: string | globalThis.Date | null;
+    "gift_card": GiftCard;
     /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
+     * The notification the command created because the request included `notification`. Omitted
+     * otherwise. A message sent to a gift card recipient.
      */
-    "external_reference_id"?: string;
+    "gift_card_notification"?: GiftCardNotification;
+};
+/** A response containing `RotateGiftCardCodeResult` data. */
+export type RotateGiftCardCodeResultResponse = {
     /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
+     * Resource, collection, or operation result returned by this request. The gift card after its
+     * code was rotated, with the new `code` while it can be recovered and the notification sent.
      */
-    "external_system"?: string;
+    "data": RotateGiftCardCodeResult;
     /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
-    "label_url"?: string;
+    "meta"?: ResponseMeta;
     /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "metadata"?: MetadataRequestInput;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
+    "request_id": string;
+};
+/** The request body for: Rotate partner app secret. */
+export type RotatePartnerAppSecretRequestInput = {
     /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * Rotate only if this matches the app's current version. A mismatch returns HTTP 409
+     * VERSION_CONFLICT. Format: uint64. minimum: 1.
      */
-    "shipped_at"?: string | globalThis.Date;
+    "expected_version"?: number;
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "expire_previous_secret_at"?: string | globalThis.Date;
+};
+/** A response containing `PartnerAppWithRotatedSecret` data. */
+export type RotatePartnerAppSecretResponse = {
     /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created".
+     * Resource, collection, or operation result returned by this request. A partner app returned
+     * with its newly issued client secret after rotation. An application that merchants can
+     * authorize to access their accounts.
      */
-    "status": "created";
+    "data": PartnerAppWithRotatedSecret;
     /**
-     * Explanation of the package's status, kept as the package's `status_reason`. At most 500
-     * characters. `null` is the same as omitting the field. minLength: 1.
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
+    "meta"?: ResponseMeta;
     /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "weight"?: WeightRequestInput;
-})
-    & (({
-    "shipped_at"?: never;
-}))
-    & (({
-    "buyer_notification_behavior"?: never;
-}));
-/**
- * The single package created with a shipment fulfillment. It receives the submitted fulfillment
- * line quantities. Set status to created or shipped; items and return_line_items are not accepted.
- */
-export type SinglePackageCreateInputShipped = ({
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: Dimensions;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "shipped".
-     */
-    "status": "shipped" | (string & {});
-    /**
-     * Explanation of the package's status, kept as the package's `status_reason` and recorded as
-     * the reason on the shipped status change. At most 500 characters. `null` is the same as
-     * omitting the field. minLength: 1.
-     */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: Weight;
-});
-/**
- * The single package created with a shipment fulfillment. It receives the submitted fulfillment
- * line quantities. Set status to created or shipped; items and return_line_items are not accepted.
- */
-export type SinglePackageCreateInputShippedInput = ({
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: DimensionsRequestInput;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | globalThis.Date | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string | globalThis.Date;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "shipped".
-     */
-    "status": "shipped";
-    /**
-     * Explanation of the package's status, kept as the package's `status_reason` and recorded as
-     * the reason on the shipped status change. At most 500 characters. `null` is the same as
-     * omitting the field. minLength: 1.
-     */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: WeightRequestInput;
-})
-    & (({
-    "return_line_items"?: never;
-}));
-/**
- * The single package created with a shipment fulfillment. It receives the submitted fulfillment
- * line quantities. Set status to created or shipped; items and return_line_items are not accepted.
- */
-export type SinglePackageCreateRequest = ({
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: Dimensions;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created", "shipped".
-     */
-    "status": "created" | "shipped" | (string & {});
-    /** Additional explanation of the package's starting status. minLength: 1. */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: Weight;
-})
-    & ((Exclude<SinglePackageCreateInputCreated & object, readonly unknown[]>)
-    | (Exclude<SinglePackageCreateInputShipped & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * The single package created with a shipment fulfillment. It receives the submitted fulfillment
- * line quantities. Set status to created or shipped; items and return_line_items are not accepted.
- */
-export type SinglePackageCreateRequestInput = ({
-    /**
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Carrier that handles the package. minLength: 1. */
-    "carrier"?: string;
-    /**
-     * Dimensions of the package. Package or item dimensions as `length`, `width`, and `height` in
-     * the given `unit`.
-     */
-    "dimensions"?: DimensionsRequestInput;
-    /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expected_delivery_at"?: string | globalThis.Date | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1.
-     */
-    "external_system"?: string;
-    /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. minLength: 1.
-     */
-    "label_url"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /** Carrier's code for the shipping service used. minLength: 1. */
-    "service_code"?: string;
-    /**
-     * Package handoff time. Defaults to request time. Only allowed with status shipped. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "shipped_at"?: string | globalThis.Date;
-    /**
-     * Outbound packages can start as created or shipped. Return packages must start as created,
-     * omit items, and include return_line_items. Use mark_shipped after the buyer hands over the
-     * return package. Value enum: "created", "shipped".
-     */
-    "status": "created" | "shipped";
-    /** Additional explanation of the package's starting status. minLength: 1. */
-    "status_reason"?: string;
-    /** Carrier tracking number for the package. minLength: 1. */
-    "tracking_number"?: string;
-    /** Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. */
-    "tracking_url"?: string;
-    /**
-     * Weight of the package. A weight value in grams, kilograms, ounces, or pounds, used in
-     * delivery profile configuration.
-     */
-    "weight"?: WeightRequestInput;
-})
-    & ((Exclude<SinglePackageCreateInputCreatedInput & object, readonly unknown[]>)
-    | (Exclude<SinglePackageCreateInputShippedInput & object, readonly unknown[]>));
-/** The request body for: Skip subscription cycle. */
-export type SkipMeSubscriptionCycleRequestInput = ConfigurationVersionRequestInput;
-/** The request body for: Skip subscription cycle. */
-export type SkipSubscriptionCycleRequest = {
+    "request_id": string;
+};
+/** The request body for: Rotate webhook secret. */
+export type RotateWebhookSecretRequest = {
     /**
      * Version last read from the resource returned in `data` (the primary resource for a result
      * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
@@ -2984,16 +1157,14 @@ export type SkipSubscriptionCycleRequest = {
      */
     "expected_version"?: number;
     /**
-     * Who asked for the skip: buyer, merchant, or integration. Defaults to merchant. Attribution
-     * only; this does not apply the store's buyer limits. To enforce them, use a customer session
-     * on POST /v1/me/subscriptions/{subscription_id}/skip-cycle. Flint's skip email says the buyer
-     * skipped for buyer, and that the store skipped otherwise. Default: "merchant". Value enum:
-     * "buyer", "merchant", "integration".
+     * When the replaced secret stops signing. Omit for a 24-hour overlap; send a time at or before
+     * now to stop it immediately. Must be no later than 7 days from now. Null is not accepted.
+     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
      */
-    "initiated_by"?: "buyer" | "merchant" | "integration" | (string & {});
+    "expire_previous_secret_at"?: string;
 };
-/** The request body for: Skip subscription cycle. */
-export type SkipSubscriptionCycleRequestInput = {
+/** The request body for: Rotate webhook secret. */
+export type RotateWebhookSecretRequestInput = {
     /**
      * Version last read from the resource returned in `data` (the primary resource for a result
      * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
@@ -3001,321 +1172,46 @@ export type SkipSubscriptionCycleRequestInput = {
      */
     "expected_version"?: number;
     /**
-     * Who asked for the skip: buyer, merchant, or integration. Defaults to merchant. Attribution
-     * only; this does not apply the store's buyer limits. To enforce them, use a customer session
-     * on POST /v1/me/subscriptions/{subscription_id}/skip-cycle. Flint's skip email says the buyer
-     * skipped for buyer, and that the store skipped otherwise. Default: "merchant". Value enum:
-     * "buyer", "merchant", "integration".
+     * When the replaced secret stops signing. Omit for a 24-hour overlap; send a time at or before
+     * now to stop it immediately. Must be no later than 7 days from now. Null is not accepted.
+     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
      */
-    "initiated_by"?: "buyer" | "merchant" | "integration";
+    "expire_previous_secret_at"?: string | globalThis.Date;
 };
-/**
- * A fixed allocation referencing a read-only reversal nested in a payment split. This reference
- * has no independent lifecycle or write routes.
- */
-export type SplitReversalReference = {
+/** An isolated environment for testing an integration. */
+export type Sandbox = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
     /**
-     * The amount fixed at allocation, unchanged by recovery or reinstatement. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
+     * The onboarding state the sandbox starts in, and returns to when you reset it. `complete`
+     * prefills a verified test identity; `not_started` leaves requirements due so you can rehearse
+     * onboarding. Value enum: "complete", "not_started".
      */
-    "amount_money": MoneyValue;
-    /** The split whose seller share was allocated. Example: "psplit_01KEZF7C00Y5HA4Z8D4KRA07K8". */
-    "payment_split_id": string;
+    "initial_onboarding": "complete" | "not_started" | (string & {});
     /**
-     * The reversal in PaymentSplit.reversals that records recovery status. Example:
-     * "psrev_01KEZF7C00XC1HA7S8YCQJDBDM".
+     * Whether this is the merchant's one default sandbox. It can be reset but cannot be archived.
      */
-    "payment_split_reversal_id": string;
-};
-export type SplitReversalReferencePreviousAttributes = {
+    "is_default": boolean;
+    /** Sandbox name. Archiving appends (Archived XXXXXXXX) to free the original name for reuse. */
+    "name": string;
     /**
-     * The amount fixed at allocation, unchanged by recovery or reinstatement. anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     * When the last reset stopped after repeated failures. Before data deletion starts, the
+     * sandbox keeps its previous data and remains usable. Once deletion starts, requests are
+     * blocked until you retry the reset or archive a non-default sandbox. Null when no reset has
+     * failed or a later reset succeeded. Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    "reset_failed_at": string | null;
     /**
-     * The split whose seller share was allocated. anyOf[1] (Value): string. The split whose seller
-     * share was allocated. Example: "psplit_01KEZF7C00Y5HA4Z8D4KRA07K8". anyOf[2] (Value): null.
+     * Unique identifier for this sandbox, prefixed `test_`. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
      */
-    "payment_split_id"?: ((string) | (null));
+    "sandbox_id": string;
     /**
-     * The reversal in PaymentSplit.reversals that records recovery status. anyOf[1] (Value):
-     * string. The reversal in PaymentSplit.reversals that records recovery status. Example:
-     * "psrev_01KEZF7C00XC1HA7S8YCQJDBDM". anyOf[2] (Value): null.
+     * Sandbox availability. Active sandboxes accept test requests. Archived sandboxes are retired,
+     * with their API keys revoked; reset preserves an active sandbox and its credentials. Value
+     * enum: "active", "archived".
      */
-    "payment_split_reversal_id"?: ((string) | (null));
-};
-/** The seller amount to take back from one eligible payment split when creating a refund. */
-export type SplitReversalRequest = {
-    /**
-     * Positive seller amount to take back, in the payment's currency. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code. amount (Required): integer string.
-     * Use an integer string (decimal digits), not a floating-point number. Format: int64. minimum:
-     * 1. Amount in the currency's minor unit, such as cents for USD. Use an integer string
-     * (decimal digits), not a floating-point number. Format: int64. minimum: 0. currency
-     * (Required): string. Three-letter uppercase ISO 4217 currency code for this amount, such as
-     * USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}`;
-    })
-        & (Exclude<MoneyValue & object, readonly unknown[]>);
-    /**
-     * An eligible split on a payment this refund covers. Each split may appear once. minLength: 1.
-     * pattern: ^psplit_[0-9A-HJKMNP-TV-Z]{26}$. Example: "psplit_01KEZF7C00Y5HA4Z8D4KRA07K8".
-     */
-    "payment_split_id": string;
-};
-/** The seller amount to take back from one eligible payment split when creating a refund. */
-export type SplitReversalRequestInput = {
-    /**
-     * Positive seller amount to take back, in the payment's currency. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code. amount (Required): integer string.
-     * Use an integer string (decimal digits), not a floating-point number. Format: int64. minimum:
-     * 1. Amount in the currency's minor unit, such as cents for USD. Use an integer string
-     * (decimal digits), not a floating-point number. Format: int64. minimum: 0. currency
-     * (Required): string. Three-letter uppercase ISO 4217 currency code for this amount, such as
-     * USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     */
-    "amount_money": ({
-        /**
-         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
-         * minimum: 1.
-         */
-        "amount"?: `${bigint}` | bigint;
-    })
-        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
-    /**
-     * An eligible split on a payment this refund covers. Each split may appear once. minLength: 1.
-     * pattern: ^psplit_[0-9A-HJKMNP-TV-Z]{26}$. Example: "psplit_01KEZF7C00Y5HA4Z8D4KRA07K8".
-     */
-    "payment_split_id": string;
-};
-/** Starts fulfillment work. */
-export type StartFulfillmentRequestInput = AcceptFulfillmentRequestInput;
-/** Stripe's current decision about the card statement name. */
-export type StatementDescriptorStatus = {
-    /** Stripe's refusal reason in plain language. `null` when status is accepted or pending. */
-    "reason": string | null;
-    /**
-     * accepted when Stripe has no outstanding descriptor requirement, rejected when Stripe reports
-     * a refusal, or pending while a change or review is unresolved. Value enum: "accepted",
-     * "rejected", "pending".
-     */
-    "status": "accepted" | "rejected" | "pending" | (string & {});
-};
-/**
- * One-time client authority for the named Stripe object. This payload always names the Stripe.js
- * call and carries its client secret.
- */
-export type StripeClientAuthority = {
-    /** Stripe client secret for the named PaymentIntent or SetupIntent. */
-    "client_secret": string;
-    /**
-     * Stripe.js operation to perform now. confirm_setup applies to client_setup. Standalone
-     * PaymentIntents use payment_collection plus server confirmation instead of initial
-     * confirm_payment authority. Value enum: "confirm_payment", "confirm_setup".
-     */
-    "stripe_js_call": "confirm_payment" | "confirm_setup" | (string & {});
-};
-/**
- * Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now.
- * setup_collection is guidance instead and never carries a secret.
- */
-export type StripeClientSetup = {
-    /**
-     * Stripe.js initialization context and the SetupIntent authority for saving the payment
-     * method. Stripe.js initialization context and SetupIntent setup authority.
-     */
-    "stripe"?: StripeClientSetupStripe;
-};
-/** Stripe.js initialization context and SetupIntent setup authority. */
-export type StripeClientSetupStripe = {
-    /**
-     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. Example:
-     * "acct_1234567890".
-     */
-    "account_id"?: string;
-    /**
-     * Stripe publishable key for the active Flint payment mode; use this with account_id when
-     * loading Stripe.js.
-     */
-    "publishable_key"?: string;
-    /**
-     * One-time authority for the Stripe SetupIntent: its client secret and the Stripe.js call to
-     * make with it. One-time client authority for the named Stripe object. This payload always
-     * names the Stripe.js call and carries its client secret.
-     */
-    "setup_intent"?: StripeClientAuthority;
-};
-/**
- * Stripe initialization context plus one flow-specific authority object. Exactly one of
- * payment_intent, setup_intent, or terminal_payment_intent is present.
- */
-export type StripePaymentClientAction = ({
-    /**
-     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. Null when
-     * the payment has splits: initialize Stripe.js with publishable_key alone and omit
-     * stripeAccount. The Terminal SDK ignores this field. Example: "acct_1234567890".
-     */
-    "account_id": string | null;
-    /**
-     * The collecting merchant's Stripe account for a payment on Flint's Stripe account. It
-     * identifies the settlement account, not the Stripe.js account. Do not pass it as
-     * stripeAccount or to handleNextAction.
-     */
-    "on_behalf_of"?: string;
-    /**
-     * PaymentIntent authority for an order payment authentication action. The client action for a
-     * Stripe payment intent: the client secret to pass to Stripe.js `handleNextAction`.
-     */
-    "payment_intent"?: StripeSetupIntentClientAction;
-    /**
-     * Stripe publishable key for the active Flint payment mode; use this with account_id when
-     * loading Stripe.js. The Terminal SDK ignores this field.
-     */
-    "publishable_key": string;
-    /**
-     * SetupIntent authority for a saved-payment-method authentication action. The client action
-     * for a Stripe setup intent: the client secret to pass to Stripe.js `handleNextAction`.
-     */
-    "setup_intent"?: StripeSetupIntentClientAction;
-    /**
-     * Card-present PaymentIntent authority for the Stripe Terminal SDK on a connected Tap to Pay
-     * reader. Authority to collect and confirm a card-present payment with the Stripe Terminal SDK
-     * on the connected Tap to Pay reader.
-     */
-    "terminal_payment_intent"?: StripeTerminalPaymentIntentClientAction;
-});
-export type StripePaymentClientActionPreviousAttributes = ({
-    /**
-     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. Null when
-     * the payment has splits: initialize Stripe.js with publishable_key alone and omit
-     * stripeAccount. The Terminal SDK ignores this field. anyOf[1] (Value): string. Stripe
-     * connected account ID to pass as stripeAccount when initializing Stripe.js. Null when the
-     * payment has splits: initialize Stripe.js with publishable_key alone and omit stripeAccount.
-     * The Terminal SDK ignores this field. Example: "acct_1234567890". anyOf[2] (Value): null.
-     */
-    "account_id"?: ((string) | (null));
-    /**
-     * The collecting merchant's Stripe account for a payment on Flint's Stripe account. It
-     * identifies the settlement account, not the Stripe.js account. Do not pass it as
-     * stripeAccount or to handleNextAction. anyOf[1] (Value): string. The collecting merchant's
-     * Stripe account for a payment on Flint's Stripe account. It identifies the settlement
-     * account, not the Stripe.js account. Do not pass it as stripeAccount or to handleNextAction.
-     * anyOf[2] (Value): null.
-     */
-    "on_behalf_of"?: ((string) | (null));
-    /**
-     * PaymentIntent authority for an order payment authentication action. anyOf[1] (Value): {@link
-     * StripeSetupIntentClientActionPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "payment_intent"?: ((StripeSetupIntentClientActionPreviousAttributes) | (null));
-    /**
-     * Stripe publishable key for the active Flint payment mode; use this with account_id when
-     * loading Stripe.js. The Terminal SDK ignores this field. anyOf[1] (Value): string. Stripe
-     * publishable key for the active Flint payment mode; use this with account_id when loading
-     * Stripe.js. The Terminal SDK ignores this field. anyOf[2] (Value): null.
-     */
-    "publishable_key"?: ((string) | (null));
-    /**
-     * SetupIntent authority for a saved-payment-method authentication action. anyOf[1] (Value):
-     * {@link StripeSetupIntentClientActionPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "setup_intent"?: ((StripeSetupIntentClientActionPreviousAttributes) | (null));
-    /**
-     * Card-present PaymentIntent authority for the Stripe Terminal SDK on a connected Tap to Pay
-     * reader. anyOf[1] (Value): {@link StripeTerminalPaymentIntentClientActionPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "terminal_payment_intent"?: ((StripeTerminalPaymentIntentClientActionPreviousAttributes) | (null));
-});
-/**
- * The client action for a Stripe setup intent: the client secret to pass to Stripe.js
- * `handleNextAction`.
- */
-export type StripeSetupIntentClientAction = {
-    /** SetupIntent client secret to pass to Stripe.js handleNextAction. */
-    "client_secret": string;
-    /**
-     * Stripe.js operation to perform. Today this is handle_next_action. Value enum:
-     * "handle_next_action".
-     */
-    "stripe_js_call": "handle_next_action" | (string & {});
-};
-export type StripeSetupIntentClientActionPreviousAttributes = {
-    /**
-     * SetupIntent client secret to pass to Stripe.js handleNextAction. anyOf[1] (Value): string.
-     * SetupIntent client secret to pass to Stripe.js handleNextAction. anyOf[2] (Value): null.
-     */
-    "client_secret"?: ((string) | (null));
-    /**
-     * Stripe.js operation to perform. Today this is handle_next_action. Value enum:
-     * "handle_next_action". anyOf[1] (Value): string. Stripe.js operation to perform. Today this
-     * is handle_next_action. Value enum: "handle_next_action". anyOf[2] (Value): null.
-     */
-    "stripe_js_call"?: (("handle_next_action" | (string & {})) | (null));
-};
-/**
- * Authority to collect and confirm a card-present payment with the Stripe Terminal SDK on the
- * connected Tap to Pay reader.
- */
-export type StripeTerminalPaymentIntentClientAction = {
-    /**
-     * Card-present PaymentIntent client secret to pass to the Terminal SDK's
-     * retrievePaymentIntent, then collect and confirm on the connected Tap to Pay reader.
-     */
-    "client_secret": string;
-    /**
-     * Stripe Terminal SDK operation to perform. collect_and_confirm_payment_intent retrieves,
-     * collects, and confirms the payment. Value enum: "collect_and_confirm_payment_intent".
-     */
-    "stripe_terminal_sdk_call": "collect_and_confirm_payment_intent" | (string & {});
-};
-export type StripeTerminalPaymentIntentClientActionPreviousAttributes = {
-    /**
-     * Card-present PaymentIntent client secret to pass to the Terminal SDK's
-     * retrievePaymentIntent, then collect and confirm on the connected Tap to Pay reader. anyOf[1]
-     * (Value): string. Card-present PaymentIntent client secret to pass to the Terminal SDK's
-     * retrievePaymentIntent, then collect and confirm on the connected Tap to Pay reader. anyOf[2]
-     * (Value): null.
-     */
-    "client_secret"?: ((string) | (null));
-    /**
-     * Stripe Terminal SDK operation to perform. collect_and_confirm_payment_intent retrieves,
-     * collects, and confirms the payment. Value enum: "collect_and_confirm_payment_intent".
-     * anyOf[1] (Value): string. Stripe Terminal SDK operation to perform.
-     * collect_and_confirm_payment_intent retrieves, collects, and confirms the payment. Value
-     * enum: "collect_and_confirm_payment_intent". anyOf[2] (Value): null.
-     */
-    "stripe_terminal_sdk_call"?: (("collect_and_confirm_payment_intent" | (string & {})) | (null));
-};
-/**
- * The subscription offer and billing interval an order line was bought under, with the recurring
- * amount.
- */
-export type SubscribedLine = {
-    /**
-     * Unit of the billing period the line was bought on. Sent with `billing_interval_count`, the
-     * pair must be one of the offer's billing interval options. Value enum: "daily", "weekly",
-     * "monthly", "yearly".
-     */
-    "billing_interval": "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-    /** Number of billing_interval units between charges, from 1 to 365. Format: int32. */
-    "billing_interval_count": number;
-    /**
-     * Line amount for the first renewal, including modifiers and recurring discounts, before
-     * shipping and tax. Signup-only discounts are excluded. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "recurring_amount_money"?: MoneyValue;
-    /**
-     * ID of the subscription offer the line was bought under. Example:
-     * "soffer_01KEZF7C00KAA9Y1X1KM70YFAA".
-     */
-    "subscription_offer_id": string;
+    "status": "active" | "archived" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
 };

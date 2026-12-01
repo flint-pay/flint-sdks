@@ -12,7 +12,7 @@ Request input.
 | `email_delivery_enabled` | Optional | boolean or null | Whether Flint emails keys to the buyer. Defaults to true. `email_delivery_enabled`: [declared alternatives](../models/GeneratedLicenseKeyConfigurationPreviousAttributesInput.md#generatedlicensekeyconfigurationpreviousattributesinputemail_delivery_enabled). |
 | `key_prefix` | Optional | string or null | Prefix shown before each generated key. Null when no prefix is configured. `key_prefix`: [declared alternatives](../models/GeneratedLicenseKeyConfigurationPreviousAttributesInput.md#generatedlicensekeyconfigurationpreviousattributesinputkey_prefix). |
 | `source` | Optional | string or null | Source of the license keys. Values: `"generated"`. `source`: [declared alternatives](../models/GeneratedLicenseKeyConfigurationPreviousAttributesInput.md#generatedlicensekeyconfigurationpreviousattributesinputsource). |
-| `validity_period_days` | Optional | integer or null | Days from issuance until expiry. Null when keys do not expire. `validity_period_days`: [declared alternatives](../models/GeneratedLicenseKeyConfigurationPreviousAttributesInput.md#generatedlicensekeyconfigurationpreviousattributesinputvalidity_period_days). |
+| `validity_period_days` | Optional | integer or null | Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Null when keys do not expire. `validity_period_days`: [declared alternatives](../models/GeneratedLicenseKeyConfigurationPreviousAttributesInput.md#generatedlicensekeyconfigurationpreviousattributesinputvalidity_period_days). |
 
 ### GeneratedLicenseKeyConfigurationPreviousAttributesInput.activation_limit
 
@@ -74,13 +74,13 @@ anyOf variant 2.
 
 ### GeneratedLicenseKeyConfigurationPreviousAttributesInput.validity_period_days variant 1
 
-anyOf variant 1: Days from issuance until expiry. Null when keys do not expire..
+anyOf variant 1: Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Null when keys do not expire..
 
-- Value shape: integer. Days from issuance until expiry. Null when keys do not expire. Days from issuance until expiry. Null when keys do not expire. Format: `int32`. minimum: `1`. maximum: `36500`. 
+- Value shape: integer. Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Null when keys do not expire. Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Null when keys do not expire. Format: `int32`. minimum: `1`. maximum: `36500`. 
 
 ### GeneratedLicenseKeyConfigurationPreviousAttributesInput.validity_period_days variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Days from issuance until expiry. Null when keys do not expire. 
+- Value shape: null. Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Null when keys do not expire. 
 

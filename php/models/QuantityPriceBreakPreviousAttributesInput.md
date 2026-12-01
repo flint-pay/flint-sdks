@@ -9,7 +9,7 @@ Request input.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `minimum_quantity` | Optional | integer or null | Minimum whole-number quantity on one line for this price to apply; fractional quantities are not supported. Must strictly increase between entries. `minimum_quantity`: [declared alternatives](../models/QuantityPriceBreakPreviousAttributesInput.md#quantitypricebreakpreviousattributesinputminimum_quantity). |
-| `unit_price_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Net unit price in the base unit price's currency. Must be greater than zero and below the preceding price, starting with the base unit price. |
+| `unit_price_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Net unit price in the base unit price's currency. Must be below the preceding price, starting with the base unit price. Variant schedules require a positive price. Customer price list schedules can use zero. |
 
 ### QuantityPriceBreakPreviousAttributesInput.minimum_quantity
 

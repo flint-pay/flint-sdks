@@ -4,7 +4,7 @@
 
 ### payoutDestinations.delete
 
-Archives the payout destination and returns it with `status: archived`. It stays readable by ID. You can't delete the active default destination; make another destination the default with PATCH /v1/payout-settings first. Safe to retry with the same idempotency key.
+Archives the payout destination and returns it with `status: archived`. It stays readable by ID. You can't delete the active default destination; make another destination the default with PATCH /v1/payout-settings first. Safe to retry with the same idempotency key. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `DELETE /v1/payout-destinations/{payout_destination_id}`
 
@@ -60,7 +60,7 @@ $result = $client->payoutDestinations->delete('pdest_01KEZF7C00M55HZDZXZP6YVE6B'
 
 ### payoutDestinations.get
 
-Returns one payout destination by ID.
+Returns one payout destination by ID. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `GET /v1/payout-destinations/{payout_destination_id}`
 
@@ -112,7 +112,7 @@ $result = $client->payoutDestinations->get('pdest_01KEZF7C00M55HZDZXZP6YVE6B', [
 
 ### payoutDestinations.list
 
-Returns a paginated list of payout destinations available to the authenticated merchant. The account owner adds a destination in the `payouts` embedded component, opened with POST /v1/merchant-account-sessions; Flint never takes bank details through the API. Default order: created_at descending, then payout_destination_id descending.
+Returns a paginated list of payout destinations available to the authenticated merchant. To add or change a bank account after onboarding, the business owner verifies their identity in the Dashboard and opens Balances, Payout methods. Enter bank details in the embedded form. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard. Default order: created_at descending, then payout_destination_id descending.
 
 `GET /v1/payout-destinations`
 
@@ -171,7 +171,7 @@ $result = $client->payoutDestinations->list([], new RequestOptions());
 
 ### payoutDestinations.update
 
-Updates mutable metadata and settings for a payout destination. Safe to retry with the same idempotency key.
+Updates mutable metadata and settings for a payout destination. Safe to retry with the same idempotency key. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `PATCH /v1/payout-destinations/{payout_destination_id}`
 

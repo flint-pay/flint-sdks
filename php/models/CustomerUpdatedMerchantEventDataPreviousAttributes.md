@@ -11,6 +11,7 @@ Response model.
 | `billing_address` | Optional | [AddressPreviousAttributes](../models/AddressPreviousAttributes.md#addresspreviousattributes) or null | The customer's default billing address: a copy of the address of the saved address marked is_default_billing. Read-only; change it through /v1/customers/{customer_id}/addresses. Flint taxes orders with no other tax location at this address. `null` when no saved address is the billing default. `billing_address`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesbilling_address). |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `customer_id` | Optional | string or null | Unique identifier for this customer, prefixed `cus_`. `customer_id`: [declared alternatives](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributescustomer_id). |
+| `customer_since_at` | Optional | string or null | When this person became your customer. Null when unset. Available on merchant responses. `customer_since_at`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributescustomer_since_at). |
 | `default_invoice_payment_term_id` | Optional | string or null | ID of the invoice payment term that applies to this customer's invoices created with `payment_due.type` set to `customer_default`. Absent when none is set. `default_invoice_payment_term_id`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesdefault_invoice_payment_term_id). |
 | `default_payment_method` | Optional | [ExpandedPaymentMethodSummaryPreviousAttributes](../models/ExpandedPaymentMethodSummaryPreviousAttributes.md#expandedpaymentmethodsummarypreviousattributes) or null | Present only when `expand` includes `default_payment_method`; `null` when expanded and there is no related payment method. `default_payment_method`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesdefault_payment_method). |
 | `default_payment_method_id` | Optional | string or null | ID of the customer's default off-session payment method. Existing subscriptions keep their own payment_method_id when the default changes. `null` when none is set. `default_payment_method_id`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesdefault_payment_method_id). |
@@ -18,9 +19,11 @@ Response model.
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this customer in an external system. `null` when none is set. Not returned to customer sessions. `external_reference_id`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesexternal_reference_id). |
 | `internal_note` | Optional | string or null | Internal note about this customer. `null` when none is set. Not returned to customer sessions. `internal_note`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesinternal_note). |
 | `is_merchant_verified` | Optional | boolean or null | Flag you set on the customer, for example after checking ID in store. Promotion and delivery rules can match it. Flint does not set it; it is unrelated to customer verifications, which prove a buyer controls an email address. `is_merchant_verified`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesis_merchant_verified). |
+| `marketing_consent` | Optional | [MarketingConsentPreviousAttributes](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributes) or null | Current consent to receive the merchant’s marketing email. Absent until a grant is recorded. A withdrawal retains the grant evidence. `marketing_consent`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesmarketing_consent). |
 | `merchant_id` | Optional | string or null | ID of the merchant this resource belongs to. `merchant_id`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributesmerchant_id). |
 | `metadata` | Optional | Map of string or null | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. `metadata`: [declared alternatives](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata). |
 | `name` | Optional | string or null | Customer name. `null` when none is set. `name`: [declared alternatives](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributesname). |
+| `origin` | Optional | string or null | `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Values: `"flint"`, `"provider_dashboard"`, `"imported"`. `origin`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesorigin). |
 | `phone` | Optional | string or null | Customer phone number. `null` when none is set. `phone`: [declared alternatives](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributesphone). |
 | `price_list_id` | Optional | string or null | ID of the customer's direct wholesale price list. `null` when none is set. An inactive list can be assigned but does not apply. Not returned to customer sessions. `price_list_id`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesprice_list_id). |
 | `receivables` | Optional | [CustomerReceivablesPreviousAttributes](../models/CustomerReceivablesPreviousAttributes.md#customerreceivablespreviousattributes) or null | What this customer owes you on invoices: the outstanding and overdue amounts, one balance per currency. Present only when `expand` includes `receivables`. `receivables`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesreceivables). |
@@ -83,6 +86,20 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.cre
 ### CustomerUpdatedMerchantEventDataPreviousAttributes.customer_id
 
 Declared alternatives: [ExpandedCustomerSummaryPreviousAttributes.customer_id](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributescustomer_id).
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.customer_since_at
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.customer_since_at variant 1
+
+anyOf variant 1: When this person became your customer. Null when unset. Available on merchant responses..
+
+- Value shape: string. When this person became your customer. Null when unset. Available on merchant responses. When this person became your customer. Null when unset. Available on merchant responses. Format: `date-time`. 
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.customer_since_at variant 2
+
+anyOf variant 2.
+
+- Value shape: null. When this person became your customer. Null when unset. Available on merchant responses. 
 
 ### CustomerUpdatedMerchantEventDataPreviousAttributes.default_invoice_payment_term_id
 
@@ -229,6 +246,106 @@ anyOf variant 2.
 
 - Value shape: null. Flag you set on the customer, for example after checking ID in store. Promotion and delivery rules can match it. Flint does not set it; it is unrelated to customer verifications, which prove a buyer controls an email address. 
 
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent
+
+Current consent to receive the merchant’s marketing email. Absent until a grant is recorded. A withdrawal retains the grant evidence.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `checkout_session_id` | Conditional | string or null | The session where the buyer opted in. Present for checkout grants. `checkout_session_id`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesmarketing_consent-variant-1checkout_session_id). |
+| `consent_text` | Conditional | string or null | The words the buyer agreed to. `consent_text`: [declared alternatives](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributesconsent_text). |
+| `email` | Conditional | string or null | The address covered by this grant. Later changes to the customer's address leave this value unchanged. `email`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesmarketing_consent-variant-1email). |
+| `granted_at` | Conditional | string or null | When the buyer started payment with the box ticked or when they gave consent recorded by the merchant. `granted_at`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesmarketing_consent-variant-1granted_at). |
+| `source` | Conditional | string or null | Where the consent was collected. Values: `"checkout"`, `"merchant"`. `source`: [declared alternatives](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributessource). |
+| `status` | Conditional | string or null | Send marketing email only while this is granted. Values: `"granted"`, `"withdrawn"`. `status`: [declared alternatives](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributesstatus). |
+| `withdrawal_source` | Conditional | string or null | Who withdrew this grant. Present after withdrawal. Values: `"buyer"`, `"merchant"`. `withdrawal_source`: [declared alternatives](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributeswithdrawal_source). |
+| `withdrawn_at` | Conditional | string or null | When the buyer or merchant withdrew this grant. Present after withdrawal. `withdrawn_at`: [declared alternatives](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesmarketing_consent-variant-1withdrawn_at). |
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1
+
+anyOf MarketingConsentPreviousAttributes.
+
+- Optional: `checkout_session_id`, `consent_text`, `email`, `granted_at`, `source`, `status`, `withdrawal_source`, `withdrawn_at`.
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 2
+
+anyOf variant 2.
+
+- Undeclared: `checkout_session_id`, `consent_text`, `email`, `granted_at`, `source`, `status`, `withdrawal_source`, `withdrawn_at`.
+- Value shape: null. Current consent to receive the merchant’s marketing email. Absent until a grant is recorded. A withdrawal retains the grant evidence. 
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.checkout_session_id
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.checkout_session_id variant 1
+
+anyOf variant 1: The session where the buyer opted in. Present for checkout grants..
+
+- Value shape: string. The session where the buyer opted in. Present for checkout grants. The session where the buyer opted in. Present for checkout grants. Example: `"cs_01KEZF7C004JRWFW43H037MQRN"`. 
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.checkout_session_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The session where the buyer opted in. Present for checkout grants. 
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.consent_text
+
+Declared alternatives: [MarketingConsentPreviousAttributes.consent_text](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributesconsent_text).
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.email
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.email variant 1
+
+anyOf variant 1: The address covered by this grant. Later changes to the customer's address leave this value unchanged..
+
+- Value shape: string. The address covered by this grant. Later changes to the customer's address leave this value unchanged. The address covered by this grant. Later changes to the customer's address leave this value unchanged. Format: `email`. Example: `"buyer@example.com"`. 
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.email variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The address covered by this grant. Later changes to the customer's address leave this value unchanged. 
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.granted_at
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.granted_at variant 1
+
+anyOf variant 1: When the buyer started payment with the box ticked or when they gave consent recorded by the merchant..
+
+- Value shape: string. When the buyer started payment with the box ticked or when they gave consent recorded by the merchant. When the buyer started payment with the box ticked or when they gave consent recorded by the merchant. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.granted_at variant 2
+
+anyOf variant 2.
+
+- Value shape: null. When the buyer started payment with the box ticked or when they gave consent recorded by the merchant. 
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.source
+
+Declared alternatives: [MarketingConsentPreviousAttributes.source](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributessource).
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.status
+
+Declared alternatives: [MarketingConsentPreviousAttributes.status](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributesstatus).
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.withdrawal_source
+
+Declared alternatives: [MarketingConsentPreviousAttributes.withdrawal_source](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributeswithdrawal_source).
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.withdrawn_at
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.withdrawn_at variant 1
+
+anyOf variant 1: When the buyer or merchant withdrew this grant. Present after withdrawal..
+
+- Value shape: string. When the buyer or merchant withdrew this grant. Present after withdrawal. When the buyer or merchant withdrew this grant. Present after withdrawal. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.marketing_consent variant 1.withdrawn_at variant 2
+
+anyOf variant 2.
+
+- Value shape: null. When the buyer or merchant withdrew this grant. Present after withdrawal. 
+
 ### CustomerUpdatedMerchantEventDataPreviousAttributes.merchant_id
 
 Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.merchant_id](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributesmerchant_id).
@@ -240,6 +357,20 @@ Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes
 ### CustomerUpdatedMerchantEventDataPreviousAttributes.name
 
 Declared alternatives: [ExpandedCustomerSummaryPreviousAttributes.name](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributesname).
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.origin
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.origin variant 1
+
+anyOf variant 1: `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account..
+
+- Value shape: string. `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Values: `"flint"`, `"provider_dashboard"`, `"imported"`.
+
+### CustomerUpdatedMerchantEventDataPreviousAttributes.origin variant 2
+
+anyOf variant 2.
+
+- Value shape: null. `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. 
 
 ### CustomerUpdatedMerchantEventDataPreviousAttributes.phone
 

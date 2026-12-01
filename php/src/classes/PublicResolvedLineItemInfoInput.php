@@ -9,6 +9,7 @@ namespace Flint;
  * @property-read string $catalog_object_type
  * @property-read array{'amount': string, 'currency': string}|object|null $compare_at_price_money
  * @property-read ImageInput|array<array-key, mixed>|\stdClass $image
+ * @property-read InventoryAvailabilityInput|array<array-key, mixed>|\stdClass $inventory_availability
  * @property-read bool $is_inventory_tracked
  * @property-read bool $is_sold_out
  * @property-read string $key
@@ -18,11 +19,12 @@ namespace Flint;
  * @property-read string $resolved_description
  * @property-read string $resolved_name
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $resolved_unit_price_money
+ * @property-read list<CatalogSalePriceInput|array<array-key, mixed>|\stdClass> $sale_prices
  * @property-read list<SelectedProductOptionInput|array<array-key, mixed>|\stdClass> $selected_options
  * @property-read string $variant_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class PublicResolvedLineItemInfoInput extends Model {
-    /** @param array{'available_modifiers'?: list<PublicResolvedModifierGroupInput|array<array-key, mixed>|\stdClass>, 'available_variants'?: list<PublicCatalogVariantInput|array<array-key, mixed>|\stdClass>, 'bundle_components'?: list<PublicResolvedBundleComponentInput|array<array-key, mixed>|\stdClass>, 'bundle_id'?: string, 'catalog_object_type'?: string, 'compare_at_price_money': array{'amount': string, 'currency': string}|object|null, 'image'?: ImageInput|array<array-key, mixed>|\stdClass, 'is_inventory_tracked'?: bool, 'is_sold_out': bool, 'key': string, 'product_id'?: string, 'product_options'?: list<PublicCatalogOptionInput|array<array-key, mixed>|\stdClass>, 'quantity_price_breaks': list<QuantityPriceBreakInput|array<array-key, mixed>|\stdClass>, 'resolved_description'?: string, 'resolved_name'?: string, 'resolved_unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'selected_options'?: list<SelectedProductOptionInput|array<array-key, mixed>|\stdClass>, 'variant_id'?: string, ...}|object $values */
+    /** @param array{'available_modifiers'?: list<PublicResolvedModifierGroupInput|array<array-key, mixed>|\stdClass>, 'available_variants'?: list<PublicCatalogVariantInput|array<array-key, mixed>|\stdClass>, 'bundle_components'?: list<PublicResolvedBundleComponentInput|array<array-key, mixed>|\stdClass>, 'bundle_id'?: string, 'catalog_object_type'?: string, 'compare_at_price_money': array{'amount': string, 'currency': string}|object|null, 'image'?: ImageInput|array<array-key, mixed>|\stdClass, 'inventory_availability'?: InventoryAvailabilityInput|array<array-key, mixed>|\stdClass, 'is_inventory_tracked'?: bool, 'is_sold_out': bool, 'key': string, 'product_id'?: string, 'product_options'?: list<PublicCatalogOptionInput|array<array-key, mixed>|\stdClass>, 'quantity_price_breaks': list<QuantityPriceBreakInput|array<array-key, mixed>|\stdClass>, 'resolved_description'?: string, 'resolved_name'?: string, 'resolved_unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'sale_prices'?: list<CatalogSalePriceInput|array<array-key, mixed>|\stdClass>, 'selected_options'?: list<SelectedProductOptionInput|array<array-key, mixed>|\stdClass>, 'variant_id'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PublicResolvedLineItemInfoInput')); }
     /** Modifier groups the buyer can choose from for this item. [] (Value): {@see PublicResolvedModifierGroupInput}. A modifier group as resolved for a payment link line item, with its selection limits, display flags, and options or text settings.
      * @return list<PublicResolvedModifierGroupInput|array<array-key, mixed>|\stdClass>
@@ -66,13 +68,19 @@ final class PublicResolvedLineItemInfoInput extends Model {
      */
     public function getImage(): mixed { return $this->get('image'); }
     public function hasImage(): bool { return $this->has('image'); }
+    /** Current stock in purchase units for a fixed variant or bundle. Variant choice lines report stock on each offered variant. Use `is_sold_out` to check the line's minimum quantity. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock.
+     * @return InventoryAvailabilityInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When inventory_availability is omitted; use hasInventoryAvailability() or valueOrDefault().
+     */
+    public function getInventoryAvailability(): mixed { return $this->get('inventory_availability'); }
+    public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** Whether Flint tracks stock for the item.
      * @return bool
      * @throws SdkError When is_inventory_tracked is omitted; use hasIsInventoryTracked() or valueOrDefault().
      */
     public function getIsInventoryTracked(): bool { return $this->get('is_inventory_tracked'); }
     public function hasIsInventoryTracked(): bool { return $this->has('is_inventory_tracked'); }
-    /** True when the link inventory_routing_source cannot supply the fixed variant or bundle components at the line minimum quantity. Offered delivery methods affect availability for items that need a delivery quote. If no quote is needed, stock alone decides. Separate bundle components can use different fulfillment methods. Shipping can use remaining backorder capacity for a fixed variant. Pickup requires physical stock. The minimum is min_quantity when quantity adjustment is enabled, otherwise quantity. For variant choice lines, true only when every available_variants entry is sold out. Always false for untracked and ad hoc lines. Exposes no stock counts and reserves no stock.
+    /** True when the link's inventory routing source cannot supply the fixed variant or bundle components at the line minimum quantity, or when the license key pool cannot supply the required keys. Offered delivery methods affect availability for items that need a delivery quote. If no quote is needed, stock alone decides. Separate bundle components can use different fulfillment methods. Shipping can use remaining backorder capacity for a fixed variant. Pickup requires physical stock. The minimum is `min_quantity` when quantity adjustment is enabled, otherwise `quantity`. For variant choice lines, true only when every `available_variants` entry is sold out. Always false for ad hoc lines. This read reserves no stock.
      * @return bool
      * @throws SdkError When is_sold_out is omitted; use hasIsSoldOut() or valueOrDefault().
      */
@@ -120,6 +128,12 @@ final class PublicResolvedLineItemInfoInput extends Model {
      */
     public function getResolvedUnitPriceMoney(): mixed { return $this->get('resolved_unit_price_money'); }
     public function hasResolvedUnitPriceMoney(): bool { return $this->has('resolved_unit_price_money'); }
+    /** Pre-tax price previews for current automatic promotions that apply to this line on its own, before modifiers and other cart adjustments. Omitted when there is no preview. Checkout evaluates eligibility and totals for the full order. [] (Value): {@see CatalogSalePriceInput}. Pre-tax price previews for current automatic promotions that apply to this line on its own, before modifiers and other cart adjustments. Omitted when there is no preview. Checkout evaluates eligibility and totals for the full order.
+     * @return list<CatalogSalePriceInput|array<array-key, mixed>|\stdClass>
+     * @throws SdkError When sale_prices is omitted; use hasSalePrices() or valueOrDefault().
+     */
+    public function getSalePrices(): array { return $this->get('sale_prices'); }
+    public function hasSalePrices(): bool { return $this->has('sale_prices'); }
     /** The product options the variant selects, such as size or color. [] (Value): {@see SelectedProductOptionInput}. An option and value chosen for a product variant, such as size Large.
      * @return list<SelectedProductOptionInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When selected_options is omitted; use hasSelectedOptions() or valueOrDefault().

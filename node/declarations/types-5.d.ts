@@ -1,26 +1,374 @@
+import type { CallerSuppliedDeliveryOutcomeRequestAvailableInput } from './types-4.js';
+import type { DeliveryWindowRequestInput } from './types-25.js';
+import type { MoneyValueInput, MoneyValue } from './types-46.js';
 import type { AcceptFulfillmentRequestInput, ApplyInventoryCountRequestInput } from './types-0.js';
-import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-32.js';
-import type { ResponseMeta } from './types-63.js';
-import type { Order } from './types-45.js';
-import type { OrderEdit } from './types-46.js';
-import type { PayOrderResponse } from './types-51.js';
-import type { GetReturnDispositionResponse, GetReturnResponse, GetReturnResolutionResponse, GiftCard } from './types-28.js';
+import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-34.js';
+import type { ResponseMeta } from './types-65.js';
+import type { Order, OrderEdit } from './types-47.js';
+import type { PayOrderResponse, PartnerWebhookEnvelope } from './types-52.js';
+import type { GetReturnDispositionResponse, GetReturnResponse, GetReturnResolutionResponse, GiftCard } from './types-29.js';
 import type {
     ReadinessAction,
     ReadinessRequirements,
     ReadinessActionPreviousAttributes,
     ReadinessRequirementsPreviousAttributes
-} from './types-60.js';
-import type { MoneyValue, MoneyValueInput } from './types-44.js';
-import type { PlatformFeeRequest, PlatformFeeRequestInput } from './types-56.js';
-import type { SplitReversalRequest } from './types-69.js';
-import type { GiftCardTransaction } from './types-30.js';
+} from './types-62.js';
+import type { PlatformFeeRequest, PlatformFeeRequestInput } from './types-58.js';
+import type { SplitReversalRequest } from './types-71.js';
+import type { GiftCardTransaction } from './types-31.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateCategoryRequestInput } from './types-8.js';
-import type { DisputesAcceptParams } from './types-26.js';
-import type { UpdateCategoryRequestInput } from './types-76.js';
-import type { MetadataMap, MerchantWebhookEnvelope } from './types-43.js';
-import type { PartnerWebhookEnvelope } from './types-50.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { UpdateCategoryRequestInput } from './types-78.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
+/** The `cannot_calculate` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
+export type CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput = ({
+    /**
+     * Why Flint could not calculate the method and the action that can make calculation succeed. -
+     * `dependency_failure`: Retry after the dependent service recovers. - `timeout`: Retry after
+     * the timed-out dependency recovers. - `malformed_response`: Fix the callback response so it
+     * matches the documented response schema, then retry. - `pricing_failure`: Fix the method
+     * pricing configuration or matching rate, then retry. - `schedule_failure`: Fix the method
+     * schedule, timezone, or requested window, then retry. - `geography_failure`: Fix the
+     * destination, origin, or geographic configuration, then retry. - `routing_failure`: Fix
+     * inventory routing or origin assignment, then retry. - `address_verification_failed`: Correct
+     * the address fields rejected by verification, then retry. - `address_could_not_be_verified`:
+     * Confirm or correct the address, or retry when address verification is available. Value enum:
+     * "dependency_failure", "timeout", "malformed_response", "pricing_failure",
+     * "schedule_failure", "geography_failure", "routing_failure", "address_verification_failed",
+     * "address_could_not_be_verified".
+     */
+    "failure_category": "dependency_failure"
+        | "timeout"
+        | "malformed_response"
+        | "pricing_failure"
+        | "schedule_failure"
+        | "geography_failure"
+        | "routing_failure"
+        | "address_verification_failed"
+        | "address_could_not_be_verified";
+    /**
+     * Your private reference for this rate, up to 500 characters, with no leading or trailing
+     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
+     * 1. maxLength: 500.
+     */
+    "merchant_reference"?: string;
+    /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
+    "retryable": boolean;
+    /**
+     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
+     * "cannot_calculate".
+     */
+    "type": "cannot_calculate";
+})
+    & (({
+    /**
+     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
+     * "cannot_calculate".
+     */
+    "type": "cannot_calculate";
+    /**
+     * Why Flint could not calculate the method and the action that can make calculation succeed. -
+     * `dependency_failure`: Retry after the dependent service recovers. - `timeout`: Retry after
+     * the timed-out dependency recovers. - `malformed_response`: Fix the callback response so it
+     * matches the documented response schema, then retry. - `pricing_failure`: Fix the method
+     * pricing configuration or matching rate, then retry. - `schedule_failure`: Fix the method
+     * schedule, timezone, or requested window, then retry. - `geography_failure`: Fix the
+     * destination, origin, or geographic configuration, then retry. - `routing_failure`: Fix
+     * inventory routing or origin assignment, then retry. - `address_verification_failed`: Correct
+     * the address fields rejected by verification, then retry. - `address_could_not_be_verified`:
+     * Confirm or correct the address, or retry when address verification is available. Value enum:
+     * "dependency_failure", "timeout", "malformed_response", "pricing_failure",
+     * "schedule_failure", "geography_failure", "routing_failure", "address_verification_failed",
+     * "address_could_not_be_verified".
+     */
+    "failure_category": "dependency_failure"
+        | "timeout"
+        | "malformed_response"
+        | "pricing_failure"
+        | "schedule_failure"
+        | "geography_failure"
+        | "routing_failure"
+        | "address_verification_failed"
+        | "address_could_not_be_verified";
+    /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
+    "retryable": boolean;
+})
+    & (({
+    "amount_money"?: never;
+})
+    & ({
+    "expires_at"?: never;
+})
+    & ({
+    "selection_guarantee_expires_at"?: never;
+})
+    & ({
+    "window_start_at"?: never;
+})
+    & ({
+    "window_end_at"?: never;
+})
+    & ({
+    "offered_windows"?: never;
+})
+    & ({
+    "service_level"?: never;
+})
+    & ({
+    "unavailable_reason"?: never;
+})));
+/**
+ * Your outcome for a caller-priced delivery method, selected by `type`: available with a price and
+ * windows, unavailable with a reason, or cannot calculate.
+ */
+export type CallerSuppliedDeliveryOutcomeRequestInput = ({
+    /**
+     * Price of the delivery. Send it with type `available`. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "amount_money"?: MoneyValueInput;
+    /**
+     * Last moment this rate can be offered in the quote. It must be later than the evaluation time
+     * plus the method's minimum_option_lifetime_seconds and no later than the quote's expires_at.
+     * Send it with type available. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string | globalThis.Date;
+    /**
+     * Why Flint could not calculate the method and the action that can make calculation succeed. -
+     * `dependency_failure`: Retry after the dependent service recovers. - `timeout`: Retry after
+     * the timed-out dependency recovers. - `malformed_response`: Fix the callback response so it
+     * matches the documented response schema, then retry. - `pricing_failure`: Fix the method
+     * pricing configuration or matching rate, then retry. - `schedule_failure`: Fix the method
+     * schedule, timezone, or requested window, then retry. - `geography_failure`: Fix the
+     * destination, origin, or geographic configuration, then retry. - `routing_failure`: Fix
+     * inventory routing or origin assignment, then retry. - `address_verification_failed`: Correct
+     * the address fields rejected by verification, then retry. - `address_could_not_be_verified`:
+     * Confirm or correct the address, or retry when address verification is available. Value enum:
+     * "dependency_failure", "timeout", "malformed_response", "pricing_failure",
+     * "schedule_failure", "geography_failure", "routing_failure", "address_verification_failed",
+     * "address_could_not_be_verified".
+     */
+    "failure_category"?: "dependency_failure"
+        | "timeout"
+        | "malformed_response"
+        | "pricing_failure"
+        | "schedule_failure"
+        | "geography_failure"
+        | "routing_failure"
+        | "address_verification_failed"
+        | "address_could_not_be_verified";
+    /**
+     * Your private reference for this rate, up to 500 characters, with no leading or trailing
+     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
+     * 1. maxLength: 500.
+     */
+    "merchant_reference"?: string;
+    /**
+     * Delivery windows the buyer can choose from. Send either `offered_windows` or both
+     * `window_start_at` and `window_end_at` with type `available`. [] (Value): {@link
+     * DeliveryWindowRequestInput}. A delivery window you supply in a caller-supplied delivery
+     * outcome, with its time range, price, and the last moment a buyer can choose it.
+     */
+    "offered_windows"?: Array<DeliveryWindowRequestInput>;
+    /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
+    "retryable"?: boolean;
+    /**
+     * Last moment a delivery selection can lock this rate for payment. It must be at or after
+     * expires_at. Send it with type available. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "selection_guarantee_expires_at"?: string | globalThis.Date;
+    /** Buyer-visible service level of the rate. Send it with type `available`. minLength: 1. */
+    "service_level"?: string;
+    /**
+     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
+     * "available", "unavailable", "cannot_calculate".
+     */
+    "type": "available" | "unavailable" | "cannot_calculate";
+    /**
+     * Why the method is unavailable and the action that can make it eligible. -
+     * `destination_not_served`: Use a destination covered by this method or choose another method.
+     * - `pickup_unavailable`: Choose an available pickup method or location. -
+     * `no_window_available`: Choose another offered window or a method with availability for the
+     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
+     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
+     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
+     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
+     * replenish inventory, or choose another origin or method. Value enum:
+     * "destination_not_served", "pickup_unavailable", "no_window_available",
+     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
+     */
+    "unavailable_reason"?: "destination_not_served"
+        | "pickup_unavailable"
+        | "no_window_available"
+        | "eligibility_no_match"
+        | "pricing_unavailable"
+        | "inventory_unavailable";
+    /**
+     * End of the delivery window for this rate. When present, send it with window_start_at,
+     * including when offered_windows is supplied. Send it only with type available. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "window_end_at"?: string | globalThis.Date;
+    /**
+     * Start of the delivery window for this rate. When present, send it with window_end_at,
+     * including when offered_windows is supplied. Send it only with type available. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "window_start_at"?: string | globalThis.Date;
+})
+    & ((Exclude<CallerSuppliedDeliveryOutcomeRequestAvailableInput & object, readonly unknown[]>)
+    | (Exclude<CallerSuppliedDeliveryOutcomeRequestUnavailableInput & object, readonly unknown[]>)
+    | (Exclude<CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput & object, readonly unknown[]>));
+/** The `unavailable` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
+export type CallerSuppliedDeliveryOutcomeRequestUnavailable = ({
+    /**
+     * Your private reference for this rate, up to 500 characters, with no leading or trailing
+     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
+     * 1. maxLength: 500.
+     */
+    "merchant_reference"?: string;
+    /**
+     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
+     * "unavailable".
+     */
+    "type": "unavailable" | (string & {});
+    /**
+     * Why the method is unavailable and the action that can make it eligible. -
+     * `destination_not_served`: Use a destination covered by this method or choose another method.
+     * - `pickup_unavailable`: Choose an available pickup method or location. -
+     * `no_window_available`: Choose another offered window or a method with availability for the
+     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
+     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
+     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
+     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
+     * replenish inventory, or choose another origin or method. Value enum:
+     * "destination_not_served", "pickup_unavailable", "no_window_available",
+     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
+     */
+    "unavailable_reason": "destination_not_served"
+        | "pickup_unavailable"
+        | "no_window_available"
+        | "eligibility_no_match"
+        | "pricing_unavailable"
+        | "inventory_unavailable"
+        | (string & {});
+})
+    & (({
+    /**
+     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
+     * "unavailable".
+     */
+    "type": "unavailable" | (string & {});
+    /**
+     * Why the method is unavailable and the action that can make it eligible. -
+     * `destination_not_served`: Use a destination covered by this method or choose another method.
+     * - `pickup_unavailable`: Choose an available pickup method or location. -
+     * `no_window_available`: Choose another offered window or a method with availability for the
+     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
+     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
+     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
+     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
+     * replenish inventory, or choose another origin or method. Value enum:
+     * "destination_not_served", "pickup_unavailable", "no_window_available",
+     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
+     */
+    "unavailable_reason": "destination_not_served"
+        | "pickup_unavailable"
+        | "no_window_available"
+        | "eligibility_no_match"
+        | "pricing_unavailable"
+        | "inventory_unavailable"
+        | (string & {});
+}));
+/** The `unavailable` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
+export type CallerSuppliedDeliveryOutcomeRequestUnavailableInput = ({
+    /**
+     * Your private reference for this rate, up to 500 characters, with no leading or trailing
+     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
+     * 1. maxLength: 500.
+     */
+    "merchant_reference"?: string;
+    /**
+     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
+     * "unavailable".
+     */
+    "type": "unavailable";
+    /**
+     * Why the method is unavailable and the action that can make it eligible. -
+     * `destination_not_served`: Use a destination covered by this method or choose another method.
+     * - `pickup_unavailable`: Choose an available pickup method or location. -
+     * `no_window_available`: Choose another offered window or a method with availability for the
+     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
+     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
+     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
+     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
+     * replenish inventory, or choose another origin or method. Value enum:
+     * "destination_not_served", "pickup_unavailable", "no_window_available",
+     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
+     */
+    "unavailable_reason": "destination_not_served"
+        | "pickup_unavailable"
+        | "no_window_available"
+        | "eligibility_no_match"
+        | "pricing_unavailable"
+        | "inventory_unavailable";
+})
+    & (({
+    /**
+     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
+     * "unavailable".
+     */
+    "type": "unavailable";
+    /**
+     * Why the method is unavailable and the action that can make it eligible. -
+     * `destination_not_served`: Use a destination covered by this method or choose another method.
+     * - `pickup_unavailable`: Choose an available pickup method or location. -
+     * `no_window_available`: Choose another offered window or a method with availability for the
+     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
+     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
+     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
+     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
+     * replenish inventory, or choose another origin or method. Value enum:
+     * "destination_not_served", "pickup_unavailable", "no_window_available",
+     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
+     */
+    "unavailable_reason": "destination_not_served"
+        | "pickup_unavailable"
+        | "no_window_available"
+        | "eligibility_no_match"
+        | "pricing_unavailable"
+        | "inventory_unavailable";
+})
+    & (({
+    "amount_money"?: never;
+})
+    & ({
+    "expires_at"?: never;
+})
+    & ({
+    "selection_guarantee_expires_at"?: never;
+})
+    & ({
+    "window_start_at"?: never;
+})
+    & ({
+    "window_end_at"?: never;
+})
+    & ({
+    "offered_windows"?: never;
+})
+    & ({
+    "service_level"?: never;
+})
+    & ({
+    "failure_category"?: never;
+})
+    & ({
+    "retryable"?: never;
+})));
 /** Cancels fulfillment work that has not completed. */
 export type CancelFulfillmentRequestInput = AcceptFulfillmentRequestInput;
 /** The request body for: Cancel a gift card notification. */
@@ -496,7 +844,7 @@ export type CapabilityReadiness = {
      * money movement capabilities describe payout and balance movement readiness. Value enum:
      * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
      * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
-     * "manage_payout_destinations", "manage_payout_settings".
+     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
      */
     "capability": "accept_card_payments"
         | "save_payment_methods"
@@ -506,6 +854,7 @@ export type CapabilityReadiness = {
         | "create_standard_payouts"
         | "manage_payout_destinations"
         | "manage_payout_settings"
+        | "accept_apple_pay_payments"
         | (string & {});
     /**
      * Product domain this capability belongs to: payments for payment acceptance or money_movement
@@ -531,14 +880,15 @@ export type CapabilityReadiness = {
     /**
      * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
      * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
-     * and platform_review for Flint's own review. `null` when no reason applies. Value enum:
-     * "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due",
-     * "pending_verification", "account_rejected", "disabled_by_platform_policy",
-     * "billing_suspended", "platform_review", "processing_not_enabled",
-     * "platform_funding_unavailable", "tax_category_required", "service_unavailable",
-     * "payment_option_access_not_provisioned", "payment_option_activation_pending",
-     * "payment_option_not_in_plan", "payment_option_not_available", "capability_not_active",
-     * "other".
+     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
+     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
+     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
+     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
+     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
+     * "service_unavailable", "payment_option_access_not_provisioned",
+     * "payment_option_activation_pending", "payment_option_not_in_plan",
+     * "payment_option_not_available", "capability_not_active", "payment_account_disconnected",
+     * "managed_externally", "business_website_required", "other".
      */
     "status_reason"?: "provisioning"
         | "onboarding_not_started"
@@ -558,6 +908,9 @@ export type CapabilityReadiness = {
         | "payment_option_not_in_plan"
         | "payment_option_not_available"
         | "capability_not_active"
+        | "payment_account_disconnected"
+        | "managed_externally"
+        | "business_website_required"
         | "other"
         | (string & {});
 };
@@ -578,12 +931,13 @@ export type CapabilityReadinessPreviousAttributes = {
      * money movement capabilities describe payout and balance movement readiness. Value enum:
      * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
      * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
-     * "manage_payout_destinations", "manage_payout_settings". anyOf[1] (Value): string.
-     * Flint-owned capability name. Payment capabilities describe transaction acceptance readiness;
-     * money movement capabilities describe payout and balance movement readiness. Value enum:
-     * "accept_card_payments", "save_payment_methods", "accept_affirm_payments",
-     * "accept_ach_debit_payments", "receive_payouts", "create_standard_payouts",
-     * "manage_payout_destinations", "manage_payout_settings". anyOf[2] (Value): null.
+     * "manage_payout_destinations", "manage_payout_settings", "accept_apple_pay_payments".
+     * anyOf[1] (Value): string. Flint-owned capability name. Payment capabilities describe
+     * transaction acceptance readiness; money movement capabilities describe payout and balance
+     * movement readiness. Value enum: "accept_card_payments", "save_payment_methods",
+     * "accept_affirm_payments", "accept_ach_debit_payments", "receive_payouts",
+     * "create_standard_payouts", "manage_payout_destinations", "manage_payout_settings",
+     * "accept_apple_pay_payments". anyOf[2] (Value): null.
      */
     "capability"?: (("accept_card_payments"
         | "save_payment_methods"
@@ -593,6 +947,7 @@ export type CapabilityReadinessPreviousAttributes = {
         | "create_standard_payouts"
         | "manage_payout_destinations"
         | "manage_payout_settings"
+        | "accept_apple_pay_payments"
         | (string & {}))
         | (null));
     /**
@@ -625,23 +980,26 @@ export type CapabilityReadinessPreviousAttributes = {
     /**
      * Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
      * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
-     * and platform_review for Flint's own review. `null` when no reason applies. Value enum:
-     * "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due",
-     * "pending_verification", "account_rejected", "disabled_by_platform_policy",
-     * "billing_suspended", "platform_review", "processing_not_enabled",
-     * "platform_funding_unavailable", "tax_category_required", "service_unavailable",
-     * "payment_option_access_not_provisioned", "payment_option_activation_pending",
-     * "payment_option_not_in_plan", "payment_option_not_available", "capability_not_active",
-     * "other". anyOf[1] (Value): string. Why readiness has its current status. MERCHANT_NOT_READY
-     * uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due
-     * and pending_verification, and platform_review for Flint's own review. `null` when no reason
-     * applies. Value enum: "provisioning", "onboarding_not_started", "requirements_due",
-     * "requirements_past_due", "pending_verification", "account_rejected",
+     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
+     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
+     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
      * "disabled_by_platform_policy", "billing_suspended", "platform_review",
      * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
      * "service_unavailable", "payment_option_access_not_provisioned",
      * "payment_option_activation_pending", "payment_option_not_in_plan",
-     * "payment_option_not_available", "capability_not_active", "other". anyOf[2] (Value): null.
+     * "payment_option_not_available", "capability_not_active", "payment_account_disconnected",
+     * "managed_externally", "business_website_required", "other". anyOf[1] (Value): string. Why
+     * readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for
+     * onboarding_not_started, requirements_due, requirements_past_due and pending_verification,
+     * and platform_review when Flint pauses payments, payouts, or both for its own review. `null`
+     * when no reason applies. Value enum: "provisioning", "onboarding_not_started",
+     * "requirements_due", "requirements_past_due", "pending_verification", "account_rejected",
+     * "disabled_by_platform_policy", "billing_suspended", "platform_review",
+     * "processing_not_enabled", "platform_funding_unavailable", "tax_category_required",
+     * "service_unavailable", "payment_option_access_not_provisioned",
+     * "payment_option_activation_pending", "payment_option_not_in_plan",
+     * "payment_option_not_available", "capability_not_active", "payment_account_disconnected",
+     * "managed_externally", "business_website_required", "other". anyOf[2] (Value): null.
      */
     "status_reason"?: (("provisioning"
         | "onboarding_not_started"
@@ -661,6 +1019,9 @@ export type CapabilityReadinessPreviousAttributes = {
         | "payment_option_not_in_plan"
         | "payment_option_not_available"
         | "capability_not_active"
+        | "payment_account_disconnected"
+        | "managed_externally"
+        | "business_website_required"
         | "other"
         | (string & {}))
         | (null));
@@ -1059,6 +1420,40 @@ export type CatalogPricingPreviousAttributes = {
      * may be added. Value enum: "variant", "price_list". anyOf[2] (Value): null.
      */
     "source"?: (("variant" | "price_list" | (string & {})) | (null));
+};
+/**
+ * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+ * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+ * evaluates eligibility and totals for the full order.
+ */
+export type CatalogSalePrice = {
+    /**
+     * Catalog price before automatic promotions for the given quantity. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "original_price_money": MoneyValue;
+    /**
+     * When true, multiply the preview by your line quantity if its current catalog unit price
+     * still matches original_price_money. When false, use it only for the given quantity and
+     * original price.
+     */
+    "per_unit": boolean;
+    /**
+     * Buyer-facing names of the automatic promotions included in the sale price. [] (Value):
+     * string.
+     */
+    "promotion_names": Array<string>;
+    /**
+     * The line quantity this preview prices, or one when per_unit is true. Flint prices whole
+     * units because fractional quantities are not supported. Format: int64.
+     */
+    "quantity": number;
+    /**
+     * Catalog price after eligible automatic line promotions for the given quantity. Equals the
+     * original price when this quantity has no savings. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "sale_price_money": MoneyValue;
 };
 export type CategoriesCreateParams = (InputValue<CreateCategoryRequestInput>)
     & {
@@ -1992,849 +2387,3 @@ export type CategoryResponse = {
      */
     "request_id": string;
 };
-export type CategoryUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "assigned_bundle_count": number;
-            "assigned_product_count": number;
-            "category_id": string;
-            "created_at": string;
-            "description"?: string;
-            "external_reference_id"?: string;
-            "handle": string;
-            "merchant_id": string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "deleted" | (string & {});
-            "targeting_reference_count": number;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "assigned_bundle_count"?: ((number) | (null));
-            "assigned_product_count"?: ((number) | (null));
-            "category_id"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "handle"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "deleted" | (string & {})) | (null));
-            "targeting_reference_count"?: ((number) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "category.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "assigned_bundle_count": number;
-            "assigned_product_count": number;
-            "category_id": string;
-            "created_at": string;
-            "description"?: string;
-            "external_reference_id"?: string;
-            "handle": string;
-            "merchant_id": string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "deleted" | (string & {});
-            "targeting_reference_count": number;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "assigned_bundle_count"?: ((number) | (null));
-            "assigned_product_count"?: ((number) | (null));
-            "category_id"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "handle"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "deleted" | (string & {})) | (null));
-            "targeting_reference_count"?: ((number) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "category.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "category.updated";
-});
-/**
- * The `category.updated` webhook payload for the `installed_merchants` event source. Fields shared
- * by partner webhook payloads.
- */
-export type CategoryUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.assigned_bundle_count (Required): integer. Number of bundles
-     * currently assigned to the category. Format: int64. object.assigned_product_count (Required):
-     * integer. Number of products currently assigned to the category. Format: int64.
-     * object.category_id (Required): string. Stable identifier of the category. Example:
-     * "ctg_01KEZF7C001T4WWBPVGWRZD88Q". object.created_at (Required): string. When this resource
-     * was created, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.description (Optional): string. Description of the category.
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.handle (Required):
-     * string. Immutable handle used to assign this category to products and bundles.
-     * object.merchant_id (Required): string. Identifier of the merchant that owns this resource.
-     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
-     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. Category name shown to buyers.
-     * object.status (Required): string. Category lifecycle status. Active categories can be
-     * assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
-     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons
-     * and return policy versions that reference this category. Deleting the category is refused
-     * with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count`
-     * is above zero. Format: int64. object.updated_at (Required): string. When this resource last
-     * changed, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Persisted owned-state version. Clock-based availability
-     * and expanded resources do not advance this counter. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.assigned_bundle_count (Optional): integer or null. Number of bundles
-     * currently assigned to the category. previous_attributes.assigned_bundle_count.anyOf[1]
-     * (Value): integer. Number of bundles currently assigned to the category. Format: int64.
-     * previous_attributes.assigned_bundle_count.anyOf[2] (Value): null.
-     * previous_attributes.assigned_product_count (Optional): integer or null. Number of products
-     * currently assigned to the category. previous_attributes.assigned_product_count.anyOf[1]
-     * (Value): integer. Number of products currently assigned to the category. Format: int64.
-     * previous_attributes.assigned_product_count.anyOf[2] (Value): null.
-     * previous_attributes.category_id (Optional): string or null. Stable identifier of the
-     * category. previous_attributes.category_id.anyOf[1] (Value): string. Stable identifier of the
-     * category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q".
-     * previous_attributes.category_id.anyOf[2] (Value): null. previous_attributes.created_at
-     * (Optional): string or null. When this resource was created, as an RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When this resource was created, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.description
-     * (Optional): string or null. Description of the category.
-     * previous_attributes.description.anyOf[1] (Value): string. Description of the category.
-     * previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.handle
-     * (Optional): string or null. Immutable handle used to assign this category to products and
-     * bundles. previous_attributes.handle.anyOf[1] (Value): string. Immutable handle used to
-     * assign this category to products and bundles. previous_attributes.handle.anyOf[2] (Value):
-     * null. previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant
-     * that owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * Identifier of the merchant that owns this resource. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". previous_attributes.merchant_id.anyOf[2] (Value): null.
-     * previous_attributes.metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata
-     * stored on this resource. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
-     * string or null. Category name shown to buyers. previous_attributes.name.anyOf[1] (Value):
-     * string. Category name shown to buyers. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Category lifecycle status. Active
-     * categories can be assigned; deleted is returned only by DELETE. Value enum: "active",
-     * "deleted". previous_attributes.status.anyOf[1] (Value): string. Category lifecycle status.
-     * Active categories can be assigned; deleted is returned only by DELETE. Value enum: "active",
-     * "deleted". previous_attributes.status.anyOf[2] (Value): null.
-     * previous_attributes.targeting_reference_count (Optional): integer or null. Number of
-     * promotions, return reasons and return policy versions that reference this category. Deleting
-     * the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-     * `assigned_bundle_count` is above zero.
-     * previous_attributes.targeting_reference_count.anyOf[1] (Value): integer. Number of
-     * promotions, return reasons and return policy versions that reference this category. Deleting
-     * the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-     * `assigned_bundle_count` is above zero. Format: int64.
-     * previous_attributes.targeting_reference_count.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. When this resource last changed,
-     * as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
-     * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
-     * previous_attributes.version (Optional): integer or null. Persisted owned-state version.
-     * Clock-based availability and expanded resources do not advance this counter.
-     * previous_attributes.version.anyOf[1] (Value): integer. Persisted owned-state version.
-     * Clock-based availability and expanded resources do not advance this counter. Format: uint64.
-     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * assigned_bundle_count (Required): integer. Number of bundles currently assigned to the
-         * category. Format: int64. assigned_product_count (Required): integer. Number of products
-         * currently assigned to the category. Format: int64. category_id (Required): string.
-         * Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". created_at
-         * (Required): string. When this resource was created, as an RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". description (Optional): string. Description
-         * of the category. external_reference_id (Optional): string. Caller-owned identifier for
-         * this resource in an external system. maxLength: 255. Example: "warehouse-1842". handle
-         * (Required): string. Immutable handle used to assign this category to products and
-         * bundles. merchant_id (Required): string. Identifier of the merchant that owns this
-         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
-         * MetadataMap}. Caller-owned metadata stored on this resource. Caller-owned key-value data
-         * stored on a resource. Keys starting with flint_ are reserved for Flint and are not
-         * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
-         * before those limits may not satisfy them. name (Required): string. Category name shown
-         * to buyers. status (Required): string. Category lifecycle status. Active categories can
-         * be assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
-         * targeting_reference_count (Required): integer. Number of promotions, return reasons and
-         * return policy versions that reference this category. Deleting the category is refused
-         * with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-         * `assigned_bundle_count` is above zero. Format: int64. updated_at (Required): string.
-         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Persisted owned-state version.
-         * Clock-based availability and expanded resources do not advance this counter. Format:
-         * uint64. minimum: 1.
-         */
-        "object": {
-            /** Number of bundles currently assigned to the category. Format: int64. */
-            "assigned_bundle_count": number;
-            /** Number of products currently assigned to the category. Format: int64. */
-            "assigned_product_count": number;
-            /** Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". */
-            "category_id": string;
-            /**
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "created_at": string;
-            /** Description of the category. */
-            "description"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /** Immutable handle used to assign this category to products and bundles. */
-            "handle": string;
-            /**
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id": string;
-            /**
-             * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on
-             * a resource. Keys starting with flint_ are reserved for Flint and are not returned.
-             * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
-             * before those limits may not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /** Category name shown to buyers. */
-            "name": string;
-            /**
-             * Category lifecycle status. Active categories can be assigned; deleted is returned
-             * only by DELETE. Value enum: "active", "deleted".
-             */
-            "status": "active" | "deleted" | (string & {});
-            /**
-             * Number of promotions, return reasons and return policy versions that reference this
-             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
-             * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
-             */
-            "targeting_reference_count": number;
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z".
-             */
-            "updated_at": string;
-            /**
-             * Persisted owned-state version. Clock-based availability and expanded resources do
-             * not advance this counter. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. assigned_bundle_count (Optional): integer or
-         * null. Number of bundles currently assigned to the category.
-         * assigned_bundle_count.anyOf[1] (Value): integer. Number of bundles currently assigned to
-         * the category. Format: int64. assigned_bundle_count.anyOf[2] (Value): null.
-         * assigned_product_count (Optional): integer or null. Number of products currently
-         * assigned to the category. assigned_product_count.anyOf[1] (Value): integer. Number of
-         * products currently assigned to the category. Format: int64.
-         * assigned_product_count.anyOf[2] (Value): null. category_id (Optional): string or null.
-         * Stable identifier of the category. category_id.anyOf[1] (Value): string. Stable
-         * identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q".
-         * category_id.anyOf[2] (Value): null. created_at (Optional): string or null. When this
-         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
-         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. description (Optional):
-         * string or null. Description of the category. description.anyOf[1] (Value): string.
-         * Description of the category. description.anyOf[2] (Value): null. external_reference_id
-         * (Optional): string or null. Caller-owned identifier for this resource in an external
-         * system. external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. handle (Optional): string or null.
-         * Immutable handle used to assign this category to products and bundles. handle.anyOf[1]
-         * (Value): string. Immutable handle used to assign this category to products and bundles.
-         * handle.anyOf[2] (Value): null. merchant_id (Optional): string or null. Identifier of the
-         * merchant that owns this resource. merchant_id.anyOf[1] (Value): string. Identifier of
-         * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
-         * Caller-owned metadata stored on this resource. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string or null. Category
-         * name shown to buyers. name.anyOf[1] (Value): string. Category name shown to buyers.
-         * name.anyOf[2] (Value): null. status (Optional): string or null. Category lifecycle
-         * status. Active categories can be assigned; deleted is returned only by DELETE. Value
-         * enum: "active", "deleted". status.anyOf[1] (Value): string. Category lifecycle status.
-         * Active categories can be assigned; deleted is returned only by DELETE. Value enum:
-         * "active", "deleted". status.anyOf[2] (Value): null. targeting_reference_count
-         * (Optional): integer or null. Number of promotions, return reasons and return policy
-         * versions that reference this category. Deleting the category is refused with `409
-         * RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is
-         * above zero. targeting_reference_count.anyOf[1] (Value): integer. Number of promotions,
-         * return reasons and return policy versions that reference this category. Deleting the
-         * category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-         * `assigned_bundle_count` is above zero. Format: int64. targeting_reference_count.anyOf[2]
-         * (Value): null. updated_at (Optional): string or null. When this resource last changed,
-         * as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this resource last
-         * changed, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
-         * owned-state version. Clock-based availability and expanded resources do not advance this
-         * counter. version.anyOf[1] (Value): integer. Persisted owned-state version. Clock-based
-         * availability and expanded resources do not advance this counter. Format: uint64.
-         * minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Number of bundles currently assigned to the category. anyOf[1] (Value): integer.
-             * Number of bundles currently assigned to the category. Format: int64. anyOf[2]
-             * (Value): null.
-             */
-            "assigned_bundle_count"?: ((number) | (null));
-            /**
-             * Number of products currently assigned to the category. anyOf[1] (Value): integer.
-             * Number of products currently assigned to the category. Format: int64. anyOf[2]
-             * (Value): null.
-             */
-            "assigned_product_count"?: ((number) | (null));
-            /**
-             * Stable identifier of the category. anyOf[1] (Value): string. Stable identifier of
-             * the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". anyOf[2] (Value): null.
-             */
-            "category_id"?: ((string) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Description of the category. anyOf[1] (Value): string. Description of the category.
-             * anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Immutable handle used to assign this category to products and bundles. anyOf[1]
-             * (Value): string. Immutable handle used to assign this category to products and
-             * bundles. anyOf[2] (Value): null.
-             */
-            "handle"?: ((string) | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Category name shown to buyers. anyOf[1] (Value): string. Category name shown to
-             * buyers. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Category lifecycle status. Active categories can be assigned; deleted is returned
-             * only by DELETE. Value enum: "active", "deleted". anyOf[1] (Value): string. Category
-             * lifecycle status. Active categories can be assigned; deleted is returned only by
-             * DELETE. Value enum: "active", "deleted". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "deleted" | (string & {})) | (null));
-            /**
-             * Number of promotions, return reasons and return policy versions that reference this
-             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
-             * `assigned_product_count` or `assigned_bundle_count` is above zero. anyOf[1] (Value):
-             * integer. Number of promotions, return reasons and return policy versions that
-             * reference this category. Deleting the category is refused with `409 RESOURCE_IN_USE`
-             * while this or `assigned_product_count` or `assigned_bundle_count` is above zero.
-             * Format: int64. anyOf[2] (Value): null.
-             */
-            "targeting_reference_count"?: ((number) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Persisted owned-state version. Clock-based availability and expanded resources do
-             * not advance this counter. anyOf[1] (Value): integer. Persisted owned-state version.
-             * Clock-based availability and expanded resources do not advance this counter. Format:
-             * uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "category.updated". */
-    "event_type"?: "category.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `category.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type CategoryUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.assigned_bundle_count (Required): integer. Number of bundles
-     * currently assigned to the category. Format: int64. object.assigned_product_count (Required):
-     * integer. Number of products currently assigned to the category. Format: int64.
-     * object.category_id (Required): string. Stable identifier of the category. Example:
-     * "ctg_01KEZF7C001T4WWBPVGWRZD88Q". object.created_at (Required): string. When this resource
-     * was created, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.description (Optional): string. Description of the category.
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.handle (Required):
-     * string. Immutable handle used to assign this category to products and bundles.
-     * object.merchant_id (Required): string. Identifier of the merchant that owns this resource.
-     * Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
-     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. Category name shown to buyers.
-     * object.status (Required): string. Category lifecycle status. Active categories can be
-     * assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
-     * object.targeting_reference_count (Required): integer. Number of promotions, return reasons
-     * and return policy versions that reference this category. Deleting the category is refused
-     * with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count`
-     * is above zero. Format: int64. object.updated_at (Required): string. When this resource last
-     * changed, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Persisted owned-state version. Clock-based availability
-     * and expanded resources do not advance this counter. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.assigned_bundle_count (Optional): integer or null. Number of bundles
-     * currently assigned to the category. previous_attributes.assigned_bundle_count.anyOf[1]
-     * (Value): integer. Number of bundles currently assigned to the category. Format: int64.
-     * previous_attributes.assigned_bundle_count.anyOf[2] (Value): null.
-     * previous_attributes.assigned_product_count (Optional): integer or null. Number of products
-     * currently assigned to the category. previous_attributes.assigned_product_count.anyOf[1]
-     * (Value): integer. Number of products currently assigned to the category. Format: int64.
-     * previous_attributes.assigned_product_count.anyOf[2] (Value): null.
-     * previous_attributes.category_id (Optional): string or null. Stable identifier of the
-     * category. previous_attributes.category_id.anyOf[1] (Value): string. Stable identifier of the
-     * category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q".
-     * previous_attributes.category_id.anyOf[2] (Value): null. previous_attributes.created_at
-     * (Optional): string or null. When this resource was created, as an RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When this resource was created, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.description
-     * (Optional): string or null. Description of the category.
-     * previous_attributes.description.anyOf[1] (Value): string. Description of the category.
-     * previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.handle
-     * (Optional): string or null. Immutable handle used to assign this category to products and
-     * bundles. previous_attributes.handle.anyOf[1] (Value): string. Immutable handle used to
-     * assign this category to products and bundles. previous_attributes.handle.anyOf[2] (Value):
-     * null. previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant
-     * that owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string.
-     * Identifier of the merchant that owns this resource. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". previous_attributes.merchant_id.anyOf[2] (Value): null.
-     * previous_attributes.metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata
-     * stored on this resource. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
-     * string or null. Category name shown to buyers. previous_attributes.name.anyOf[1] (Value):
-     * string. Category name shown to buyers. previous_attributes.name.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Category lifecycle status. Active
-     * categories can be assigned; deleted is returned only by DELETE. Value enum: "active",
-     * "deleted". previous_attributes.status.anyOf[1] (Value): string. Category lifecycle status.
-     * Active categories can be assigned; deleted is returned only by DELETE. Value enum: "active",
-     * "deleted". previous_attributes.status.anyOf[2] (Value): null.
-     * previous_attributes.targeting_reference_count (Optional): integer or null. Number of
-     * promotions, return reasons and return policy versions that reference this category. Deleting
-     * the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-     * `assigned_bundle_count` is above zero.
-     * previous_attributes.targeting_reference_count.anyOf[1] (Value): integer. Number of
-     * promotions, return reasons and return policy versions that reference this category. Deleting
-     * the category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-     * `assigned_bundle_count` is above zero. Format: int64.
-     * previous_attributes.targeting_reference_count.anyOf[2] (Value): null.
-     * previous_attributes.updated_at (Optional): string or null. When this resource last changed,
-     * as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When this
-     * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
-     * previous_attributes.version (Optional): integer or null. Persisted owned-state version.
-     * Clock-based availability and expanded resources do not advance this counter.
-     * previous_attributes.version.anyOf[1] (Value): integer. Persisted owned-state version.
-     * Clock-based availability and expanded resources do not advance this counter. Format: uint64.
-     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * assigned_bundle_count (Required): integer. Number of bundles currently assigned to the
-         * category. Format: int64. assigned_product_count (Required): integer. Number of products
-         * currently assigned to the category. Format: int64. category_id (Required): string.
-         * Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". created_at
-         * (Required): string. When this resource was created, as an RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". description (Optional): string. Description
-         * of the category. external_reference_id (Optional): string. Caller-owned identifier for
-         * this resource in an external system. maxLength: 255. Example: "warehouse-1842". handle
-         * (Required): string. Immutable handle used to assign this category to products and
-         * bundles. merchant_id (Required): string. Identifier of the merchant that owns this
-         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
-         * MetadataMap}. Caller-owned metadata stored on this resource. Caller-owned key-value data
-         * stored on a resource. Keys starting with flint_ are reserved for Flint and are not
-         * returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
-         * before those limits may not satisfy them. name (Required): string. Category name shown
-         * to buyers. status (Required): string. Category lifecycle status. Active categories can
-         * be assigned; deleted is returned only by DELETE. Value enum: "active", "deleted".
-         * targeting_reference_count (Required): integer. Number of promotions, return reasons and
-         * return policy versions that reference this category. Deleting the category is refused
-         * with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-         * `assigned_bundle_count` is above zero. Format: int64. updated_at (Required): string.
-         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Persisted owned-state version.
-         * Clock-based availability and expanded resources do not advance this counter. Format:
-         * uint64. minimum: 1.
-         */
-        "object": {
-            /** Number of bundles currently assigned to the category. Format: int64. */
-            "assigned_bundle_count": number;
-            /** Number of products currently assigned to the category. Format: int64. */
-            "assigned_product_count": number;
-            /** Stable identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". */
-            "category_id": string;
-            /**
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "created_at": string;
-            /** Description of the category. */
-            "description"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /** Immutable handle used to assign this category to products and bundles. */
-            "handle": string;
-            /**
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id": string;
-            /**
-             * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on
-             * a resource. Keys starting with flint_ are reserved for Flint and are not returned.
-             * Writes follow the limits on MetadataInput and MetadataPatchInput; maps written
-             * before those limits may not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /** Category name shown to buyers. */
-            "name": string;
-            /**
-             * Category lifecycle status. Active categories can be assigned; deleted is returned
-             * only by DELETE. Value enum: "active", "deleted".
-             */
-            "status": "active" | "deleted" | (string & {});
-            /**
-             * Number of promotions, return reasons and return policy versions that reference this
-             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
-             * `assigned_product_count` or `assigned_bundle_count` is above zero. Format: int64.
-             */
-            "targeting_reference_count": number;
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z".
-             */
-            "updated_at": string;
-            /**
-             * Persisted owned-state version. Clock-based availability and expanded resources do
-             * not advance this counter. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. assigned_bundle_count (Optional): integer or
-         * null. Number of bundles currently assigned to the category.
-         * assigned_bundle_count.anyOf[1] (Value): integer. Number of bundles currently assigned to
-         * the category. Format: int64. assigned_bundle_count.anyOf[2] (Value): null.
-         * assigned_product_count (Optional): integer or null. Number of products currently
-         * assigned to the category. assigned_product_count.anyOf[1] (Value): integer. Number of
-         * products currently assigned to the category. Format: int64.
-         * assigned_product_count.anyOf[2] (Value): null. category_id (Optional): string or null.
-         * Stable identifier of the category. category_id.anyOf[1] (Value): string. Stable
-         * identifier of the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q".
-         * category_id.anyOf[2] (Value): null. created_at (Optional): string or null. When this
-         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
-         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. description (Optional):
-         * string or null. Description of the category. description.anyOf[1] (Value): string.
-         * Description of the category. description.anyOf[2] (Value): null. external_reference_id
-         * (Optional): string or null. Caller-owned identifier for this resource in an external
-         * system. external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. handle (Optional): string or null.
-         * Immutable handle used to assign this category to products and bundles. handle.anyOf[1]
-         * (Value): string. Immutable handle used to assign this category to products and bundles.
-         * handle.anyOf[2] (Value): null. merchant_id (Optional): string or null. Identifier of the
-         * merchant that owns this resource. merchant_id.anyOf[1] (Value): string. Identifier of
-         * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
-         * Caller-owned metadata stored on this resource. metadata.anyOf[1] (Value): {@link
-         * MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string or null. Category
-         * name shown to buyers. name.anyOf[1] (Value): string. Category name shown to buyers.
-         * name.anyOf[2] (Value): null. status (Optional): string or null. Category lifecycle
-         * status. Active categories can be assigned; deleted is returned only by DELETE. Value
-         * enum: "active", "deleted". status.anyOf[1] (Value): string. Category lifecycle status.
-         * Active categories can be assigned; deleted is returned only by DELETE. Value enum:
-         * "active", "deleted". status.anyOf[2] (Value): null. targeting_reference_count
-         * (Optional): integer or null. Number of promotions, return reasons and return policy
-         * versions that reference this category. Deleting the category is refused with `409
-         * RESOURCE_IN_USE` while this or `assigned_product_count` or `assigned_bundle_count` is
-         * above zero. targeting_reference_count.anyOf[1] (Value): integer. Number of promotions,
-         * return reasons and return policy versions that reference this category. Deleting the
-         * category is refused with `409 RESOURCE_IN_USE` while this or `assigned_product_count` or
-         * `assigned_bundle_count` is above zero. Format: int64. targeting_reference_count.anyOf[2]
-         * (Value): null. updated_at (Optional): string or null. When this resource last changed,
-         * as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this resource last
-         * changed, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Persisted
-         * owned-state version. Clock-based availability and expanded resources do not advance this
-         * counter. version.anyOf[1] (Value): integer. Persisted owned-state version. Clock-based
-         * availability and expanded resources do not advance this counter. Format: uint64.
-         * minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Number of bundles currently assigned to the category. anyOf[1] (Value): integer.
-             * Number of bundles currently assigned to the category. Format: int64. anyOf[2]
-             * (Value): null.
-             */
-            "assigned_bundle_count"?: ((number) | (null));
-            /**
-             * Number of products currently assigned to the category. anyOf[1] (Value): integer.
-             * Number of products currently assigned to the category. Format: int64. anyOf[2]
-             * (Value): null.
-             */
-            "assigned_product_count"?: ((number) | (null));
-            /**
-             * Stable identifier of the category. anyOf[1] (Value): string. Stable identifier of
-             * the category. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". anyOf[2] (Value): null.
-             */
-            "category_id"?: ((string) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Description of the category. anyOf[1] (Value): string. Description of the category.
-             * anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Immutable handle used to assign this category to products and bundles. anyOf[1]
-             * (Value): string. Immutable handle used to assign this category to products and
-             * bundles. anyOf[2] (Value): null.
-             */
-            "handle"?: ((string) | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Category name shown to buyers. anyOf[1] (Value): string. Category name shown to
-             * buyers. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Category lifecycle status. Active categories can be assigned; deleted is returned
-             * only by DELETE. Value enum: "active", "deleted". anyOf[1] (Value): string. Category
-             * lifecycle status. Active categories can be assigned; deleted is returned only by
-             * DELETE. Value enum: "active", "deleted". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "deleted" | (string & {})) | (null));
-            /**
-             * Number of promotions, return reasons and return policy versions that reference this
-             * category. Deleting the category is refused with `409 RESOURCE_IN_USE` while this or
-             * `assigned_product_count` or `assigned_bundle_count` is above zero. anyOf[1] (Value):
-             * integer. Number of promotions, return reasons and return policy versions that
-             * reference this category. Deleting the category is refused with `409 RESOURCE_IN_USE`
-             * while this or `assigned_product_count` or `assigned_bundle_count` is above zero.
-             * Format: int64. anyOf[2] (Value): null.
-             */
-            "targeting_reference_count"?: ((number) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Persisted owned-state version. Clock-based availability and expanded resources do
-             * not advance this counter. anyOf[1] (Value): integer. Persisted owned-state version.
-             * Clock-based availability and expanded resources do not advance this counter. Format:
-             * uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "category.updated". */
-    "event_type"?: "category.updated";
-});
-/** The request body for: Change subscription plan. */
-export type ChangeMeSubscriptionPlanRequest = ({
-    /**
-     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
-     * current interval if the target offers that pair, otherwise use the target plan's default
-     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-    /**
-     * Required when billing_interval is sent; billing_interval is required when this field is
-     * sent. minimum: 1. maximum: 365.
-     */
-    "billing_interval_count"?: number;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id": string;
-});
-/** The request body for: Change subscription plan. */
-export type ChangeMeSubscriptionPlanRequestInput = ({
-    /**
-     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
-     * current interval if the target offers that pair, otherwise use the target plan's default
-     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly";
-    /**
-     * Required when billing_interval is sent; billing_interval is required when this field is
-     * sent. minimum: 1. maximum: 365.
-     */
-    "billing_interval_count"?: number;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id": string;
-});

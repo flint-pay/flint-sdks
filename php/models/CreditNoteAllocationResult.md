@@ -34,6 +34,10 @@ Field definitions: [CreditNoteResponse.data.line_items[]](../models/CreditNoteRe
 
 Declared alternatives: [CreditNoteResponse.data.seller_tax_identity](../models/CreditNoteResponse.md#creditnoteresponsedataseller_tax_identity).
 
+### CreditNoteAllocationResult.credit_note.tax_breakdowns[]
+
+Declared alternatives: [CreditNoteResponse.data.tax_breakdowns[]](../models/CreditNoteResponse.md#creditnoteresponsedatatax_breakdowns).
+
 ### CreditNoteAllocationResult.credit_note.tax_currency_conversions[]
 
 Field definitions: [CreditNoteResponse.data.tax_currency_conversions[]](../models/CreditNoteResponse.md#creditnoteresponsedatatax_currency_conversions).

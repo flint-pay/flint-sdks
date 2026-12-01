@@ -80,7 +80,7 @@ final class GiftCardUpdatedMerchantEventDataPreviousAttributes extends Model {
      */
     public function getLastRedeemedAt(): string|null { return $this->get('last_redeemed_at'); }
     public function hasLastRedeemedAt(): bool { return $this->has('last_redeemed_at'); }
-    /** Last four characters of the card's current code. anyOf[1] (Value): string. Last four characters of the card's current code. minLength: 4. maxLength: 4. anyOf[2] (Value): null.
+    /** Last four characters of the card's current code. Letters are uppercase. anyOf[1] (Value): string. Last four characters of the card's current code. Letters are uppercase. minLength: 4. maxLength: 4. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getLast4(): string|null { return $this->get('last4'); }

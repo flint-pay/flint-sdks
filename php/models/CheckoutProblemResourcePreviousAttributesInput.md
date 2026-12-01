@@ -9,9 +9,18 @@ Request input.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `blocks_completion` | Optional | boolean or null | Whether the checkout cannot complete until the problem is resolved. `blocks_completion`: [declared alternatives](../models/CheckoutProblemResourcePreviousAttributesInput.md#checkoutproblemresourcepreviousattributesinputblocks_completion). |
-| `code` | Optional | string or null | Which condition affects the checkout. Values: `"delivery_selection_stale"`, `"delivery_selection_invalid"`, `"delivery_unreadable"`, `"payment_in_progress"`, `"processor_payments_paused"`. `code`: [declared alternatives](../models/CheckoutProblemResourcePreviousAttributesInput.md#checkoutproblemresourcepreviousattributesinputcode). |
+| `code` | Optional | string or null | Which condition affects the checkout. Values: [6 declared values](#checkoutproblemresourcepreviousattributesinput-code-values). `code`: [declared alternatives](../models/CheckoutProblemResourcePreviousAttributesInput.md#checkoutproblemresourcepreviousattributesinputcode). |
 | `remediation` | Optional | [ErrorRemediationPreviousAttributesInput](../models/ErrorRemediationPreviousAttributesInput.md#errorremediationpreviousattributesinput) or null | What the caller can do about the problem, and whether retrying the same request can help. |
 | `severity` | Optional | string or null | How serious the problem is. Values: `"error"`. `severity`: [declared alternatives](../models/CheckoutProblemResourcePreviousAttributesInput.md#checkoutproblemresourcepreviousattributesinputseverity). |
+
+#### CheckoutProblemResourcePreviousAttributesInput code values
+
+- `"delivery_selection_stale"`
+- `"delivery_selection_invalid"`
+- `"delivery_unreadable"`
+- `"payment_in_progress"`
+- `"processor_payments_paused"`
+- `"payment_account_disconnected"`
 
 ### CheckoutProblemResourcePreviousAttributesInput.blocks_completion
 
@@ -33,7 +42,7 @@ anyOf variant 2.
 
 anyOf variant 1: Which condition affects the checkout..
 
-- Value shape: string. Which condition affects the checkout. Values: `"delivery_selection_stale"`, `"delivery_selection_invalid"`, `"delivery_unreadable"`, `"payment_in_progress"`, `"processor_payments_paused"`.
+- Value shape: string. Which condition affects the checkout. Values: `"delivery_selection_stale"`, `"delivery_selection_invalid"`, `"delivery_unreadable"`, `"payment_in_progress"`, `"processor_payments_paused"`, `"payment_account_disconnected"`.
 
 ### CheckoutProblemResourcePreviousAttributesInput.code variant 2
 

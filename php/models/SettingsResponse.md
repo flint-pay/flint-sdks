@@ -71,7 +71,7 @@ Inventory defaults, such as the low stock threshold and what happens when stock 
 
 Where tracked demand is routed when a request omits `inventory_routing_source`: a fixed Location, an allocation policy, or one policy revision. It applies to orders, line items added to orders, quick pay invoices, payment links, subscription plans, inventory reservations, and delivery previews. The request stores the resolved source on the resource it creates or changes, as if the caller had sent it, so changing or clearing this default never moves routing for existing orders, payment links, plans, or reservations. A source the request sends always wins. `null` when no default is set. Orders, payment links, and subscription plans then use the active Location in the current environment that has had inventory allocation enabled the longest. Links and plans resolve the fallback again when they are used. If no Location is eligible, send a routing source or configure the merchant default.
 
-Field definitions: [shared fields](ProductResponse.md#productresponsedatadefault_variantinventory_availabilityinventory_routing_source).
+Field definitions: [shared fields](CheckoutSessionResponse.md#checkoutsessionresponsedatainventory_availabilityinventory_routing_source).
 
 ### SettingsResponse.data.inventory.default_routing_source variant 1
 

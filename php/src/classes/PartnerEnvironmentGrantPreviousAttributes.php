@@ -71,7 +71,7 @@ final class PartnerEnvironmentGrantPreviousAttributes extends Model {
      */
     public function getRevokedAt(): string|null { return $this->get('revoked_at'); }
     public function hasRevokedAt(): bool { return $this->has('revoked_at'); }
-    /** ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke. anyOf[1] (Value): string. ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke. anyOf[2] (Value): null.
+    /** Flint omits this field to protect merchant identities. anyOf[1] (Value): string. Flint omits this field to protect merchant identities. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getRevokedByUserId(): string|null { return $this->get('revoked_by_user_id'); }

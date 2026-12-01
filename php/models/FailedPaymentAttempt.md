@@ -17,4 +17,5 @@ Response model.
 | `created_at` | Required | string | UTC time the attempt was created. Format: `date-time`. |
 | `decline_code` | Required | string | Stable decline code recorded for this attempt. |
 | `payment_attempt_id` | Required | string | Identity of the failed attempt. |
+| `shop_id` | Optional | string | Shop that created the order, when present. |
 

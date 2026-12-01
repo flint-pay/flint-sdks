@@ -5,11 +5,11 @@ namespace Flint;
  * @property-read string $custom_field_type
  * @property-read string $key
  * @property-read string $label
- * @property-read string $payment_link_custom_field_id
+ * @property-read ?string $payment_link_custom_field_id
  * @property-read mixed $value
  * Presence-aware response; omitted optional fields return null. */
 final class OrderInventoryExceptionCreatedMerchantEventDataObjectCustomFieldAnswersItemTextarea extends Model {
-    /** @param array{'custom_field_type': string, 'key': string, 'label': string, 'payment_link_custom_field_id': string, 'value': mixed, ...}|object $values */
+    /** @param array{'custom_field_type': string, 'key': string, 'label': string, 'payment_link_custom_field_id'?: string, 'value': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderInventoryExceptionCreatedMerchantEventDataObjectCustomFieldAnswersItemTextarea')); }
     /** The kind of field answered, which determines the type of `value`. Value enum: "textarea".
      * @return string
@@ -26,12 +26,12 @@ final class OrderInventoryExceptionCreatedMerchantEventDataObjectCustomFieldAnsw
      */
     public function getLabel(): string { return $this->get('label'); }
     public function hasLabel(): bool { return $this->has('label'); }
-    /** ID of the payment link custom field the buyer answered. The link may have changed or removed the field since. pattern: ^plcf_[0-9A-HJKMNP-TV-Z]{26}$.
-     * @return string
+    /** Present for payment link answers. Identifies the payment link field the buyer answered, even if the link has since changed. pattern: ^plcf_[0-9A-HJKMNP-TV-Z]{26}$.
+     * @return ?string
      */
-    public function getPaymentLinkCustomFieldId(): string { return $this->get('payment_link_custom_field_id'); }
+    public function getPaymentLinkCustomFieldId(): ?string { return $this->get('payment_link_custom_field_id'); }
     public function hasPaymentLinkCustomFieldId(): bool { return $this->has('payment_link_custom_field_id'); }
-    /** The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for `checkbox`. The buyer's answer exactly as entered, from 1 to the field's `max_length` characters. minLength: 1. maxLength: 4096. anyOf[1] (Value): string. minLength: 1. maxLength: 4096. anyOf[2] (Value): boolean.
+    /** The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for `checkbox`. The buyer's answer, from 1 to the field's `max_length` characters. Only the last four digits of a stored card number are visible. minLength: 1. maxLength: 4096. anyOf[1] (Value): string. minLength: 1. maxLength: 4096. anyOf[2] (Value): boolean.
      * @return mixed
      */
     public function getValue(): mixed { return $this->get('value'); }

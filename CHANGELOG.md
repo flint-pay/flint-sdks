@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.0.0-beta.14
+
+Node and PHP target API date `2026-09-07` with Flint commit `a2ef622d8e923e013e277f5f2309bfe7153b8825` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.14` in Composer.
+
+- Payment intents can report `provider_fee_money`. Merchant responses include `payments_account`. Buyer subscriptions can report `billing_hold` with reason `payment_account_disconnected` or `other`. Checkout sessions can report the problem code `payment_account_disconnected`.
+- Filter supported resource lists by `origin`. Payment intents, refunds, disputes, and customers report their origin.
+- The SDKs add 17 operations for imports, gift card import allowances, notification contacts, merchant and buyer catalog price previews, and order refund previews.
+- The webhook verifiers accept retained deliveries that omit newly required snapshot fields, including refund and payment intent `origin`.
+
+The generator identified breaking changes against beta.13, including required fields in model factories, retired inventory models, and dispatch changes for authentication and payment-related requests. See the [beta.14 migration notes](MIGRATION.md#changes-in-800-beta14) before upgrading.
+
 ## 8.0.0-beta.13
 
 Node and PHP target API date `2026-09-07` with Flint commit `a99c1d7b204cfc2931e623b04a341ea296e897dd` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.13` in Composer.

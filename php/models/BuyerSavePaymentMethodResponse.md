@@ -8,13 +8,13 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `data` | Required | [BuyerPaymentMethodWithSetup](../models/BuyerPaymentMethodWithSetup.md#buyerpaymentmethodwithsetup) | Resource, collection, or operation result returned by this request. The saved payment method, with `client_setup` when the buyer must still complete processor setup before the payment method can be used. A customer's saved payment details. A customer's saved payment details. `data`: [field definitions](../models/BuyerSavePaymentMethodResponse.md#buyersavepaymentmethodresponsedata). |
+| `data` | Required | [BuyerPaymentMethodWithSetup](../models/BuyerPaymentMethodWithSetup.md#buyerpaymentmethodwithsetup) | Resource, collection, or operation result returned by this request. The payment method setup result, with `client_setup` for Stripe.js collection or issuer authentication. A declined setup has status `failed` and returns `last_payment_error`. A customer's saved payment details. A customer's saved payment details. `data`: [field definitions](../models/BuyerSavePaymentMethodResponse.md#buyersavepaymentmethodresponsedata). |
 | `meta` | Optional | [ResponseMeta](../models/ResponseMeta.md#responsemeta) | Additional information about this response. Metadata returned with a response: the `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings. `meta`: [field definitions](../models/DisputeResponse.md#disputeresponsemeta). |
 | `request_id` | Required | string | Identifier of this API request, used to correlate logs and support requests. maxLength: `128`. pattern: `^req_[0-9A-HJKMNP-TV-Z]{26}$`. |
 
 ### BuyerSavePaymentMethodResponse.data
 
-Resource, collection, or operation result returned by this request. The saved payment method, with `client_setup` when the buyer must still complete processor setup before the payment method can be used. A customer's saved payment details.
+Resource, collection, or operation result returned by this request. The payment method setup result, with `client_setup` for Stripe.js collection or issuer authentication. A declined setup has status `failed` and returns `last_payment_error`. A customer's saved payment details.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
@@ -31,7 +31,9 @@ Resource, collection, or operation result returned by this request. The saved pa
 | `type` | Required | string | Kind of payment method. Values: `"card"`. |
 | `updated_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `usage` | Required | string | When Flint may charge the payment method. off_session payment methods can pay subscriptions, automatic invoices, and other charges without the buyer, and can be a customer's default. on_session payment methods were saved by the buyer in checkout for faster checkout at this merchant; Flint charges them only in checkouts the buyer completes and refuses them for any charge without the buyer and as a default. Payment methods saved before usage existed are off_session. Values: `"on_session"`, `"off_session"`. |
-| `client_setup` | Optional | [StripeClientSetup](../models/StripeClientSetup.md#stripeclientsetup) | Present when the buyer must complete processor setup before using this payment method. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret. |
+| `client_setup` | Optional | [StripeClientSetup](../models/StripeClientSetup.md#stripeclientsetup) | Stripe.js collection configuration or an issuer authentication action. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret. |
+| `last_payment_error` | Optional | [BuyerPaymentErrorSummary](../models/BuyerPaymentErrorSummary.md#buyerpaymenterrorsummary) | The reason a card confirmation failed. Present when the card was declined. Why a payment attempt failed: a normalized `code`, a message, when it failed, and recovery guidance. `last_payment_error`: [field definitions](../models/BuyerSavePaymentMethodResponse.md#buyersavepaymentmethodresponsedatalast_payment_error). |
+| `setup_consent_text` | Optional | string | Wording to show the buyer before they submit this card setup. Present when Flint supplies the wording. After the card becomes active, consent records the wording and when the buyer submitted it. |
 
 ### BuyerSavePaymentMethodResponse.data.consent
 
@@ -39,7 +41,7 @@ Recorded consent for the card save. Null when Flint has no recorded wording for 
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `accepted_at` | Conditional | string | When the buyer accepted the wording, recorded when the payment attempt or card setup started. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `accepted_at` | Conditional | string | When the buyer accepted the wording, recorded when the payment attempt began or the buyer submitted the card setup. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `text` | Conditional | string | The wording the buyer agreed to when saving the card. |
 
 ### BuyerSavePaymentMethodResponse.data.consent variant 1
@@ -54,6 +56,12 @@ anyOf variant 2.
 
 - Undeclared: `accepted_at`, `text`.
 - Value shape: null. Recorded consent for the card save. Null when Flint has no recorded wording for this card. 
+
+### BuyerSavePaymentMethodResponse.data.last_payment_error
+
+The reason a card confirmation failed. Present when the card was declined. Why a payment attempt failed: a normalized `code`, a message, when it failed, and recovery guidance.
+
+Field definitions: [shared fields](BuyerSubscriptionPlanChangeResultResponse.md#buyersubscriptionplanchangeresultresponsedataorder-variant-1active_payment_attemptlast_payment_error).
 
 ### BuyerSavePaymentMethodResponse.meta
 

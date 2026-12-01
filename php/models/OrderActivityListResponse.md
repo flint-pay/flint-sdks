@@ -19,8 +19,8 @@ Read-only order history row for merchant timeline rendering and debugging. The o
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `activity_type` | Optional | string | The action recorded on the order. Omitted when the activity type cannot be identified. Clients must accept values added in future releases. Values: [32 declared values](OrderActivityInput.md#orderactivityinput-activity_type-values). |
-| `actor` | Optional | [PaymentActivityActor](../models/PaymentActivityActor.md#paymentactivityactor) | The merchant identity that initiated the action, when recorded. Buyer activity lists omit it. The teammate, API key, or app that initiated the action. `actor`: [field definitions](../models/OrderActivityListResponse.md#orderactivitylistresponsedataactor). |
+| `activity_type` | Optional | string | The action recorded on the order. Omitted when the activity type cannot be identified. Clients must accept values added in future releases. Values: [33 declared values](OrderActivityInput.md#orderactivityinput-activity_type-values). |
+| `actor` | Optional | [PaymentActivityActor](../models/PaymentActivityActor.md#paymentactivityactor) | The merchant identity recorded for this activity. Omitted for activities recorded from a change outside Flint, when no identity is recorded, or when the caller is a buyer. The teammate, API key, or app that initiated the action. `actor`: [field definitions](../models/OrderActivityListResponse.md#orderactivitylistresponsedataactor). |
 | `balance_delta_money` | Required | [SignedMoney](../models/SignedMoney.md#signedmoney) | Signed change this row made to the order balance: running_balance_money minus the balance before the row. Rows that do not change the balance, such as payment_failed, refund_failed, and most refund rows, have amount 0. A payment or refund amount is on the referenced resource. Do not sum activity deltas to compute the order balance. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `checkout_session_id` | Optional | string | Related checkout session when activity_type points at checkout session lifecycle. Example: `"cs_01KEZF7C004JRWFW43H037MQRN"`. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
@@ -33,6 +33,7 @@ Read-only order history row for merchant timeline rendering and debugging. The o
 | `order_id` | Required | string | Order that owns this record or its referenced line item and charge. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |
 | `order_line_item_id` | Optional | string | Related line item for a line_item_added, line_item_updated, or line_item_removed activity. Omitted when the row does not identify one line item. Example: `"li_01KEZF7C008YPRCK7VDKTGWR31"`. |
 | `order_tip_id` | Optional | string | Related requested tip for a requested_tip_added, requested_tip_updated, or requested_tip_removed activity. Omitted when the row does not identify one tip. Example: `"tip_01KEZF7C00JRPYP11RTMB97MYH"`. |
+| `origin` | Optional | string | `provider_dashboard` for a capture, cancellation, or refund recorded from a change outside Flint. Omitted for other activities. Values: `"provider_dashboard"`. |
 | `payment_intent_id` | Optional | string | Related payment intent when activity_type points at a payment attempt or payment outcome. Example: `"pi_01KEZF7C00G8H9D509YEV22P7R"`. |
 | `payment_review_id` | Optional | string | Payment review recorded by this row. Omitted for activities unrelated to payment reviews. Example: `"rev_01KEZF7C00BVBQ00XDFNKB1EF6"`. |
 | `refund_id` | Optional | string | Related refund when activity_type points at a refund outcome. Read the refund for the authoritative outcome. Example: `"ref_01KEZF7C003DTD59WKYHEXYQ1K"`. |
@@ -40,7 +41,7 @@ Read-only order history row for merchant timeline rendering and debugging. The o
 
 ### OrderActivityListResponse.data[].actor
 
-The merchant identity that initiated the action, when recorded. Buyer activity lists omit it. The teammate, API key, or app that initiated the action.
+The merchant identity recorded for this activity. Omitted for activities recorded from a change outside Flint, when no identity is recorded, or when the caller is a buyer. The teammate, API key, or app that initiated the action.
 
 Field definitions: [shared fields](PaymentActivityActorInput.md#paymentactivityactorinput).
 

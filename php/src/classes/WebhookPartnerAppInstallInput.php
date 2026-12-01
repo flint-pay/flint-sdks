@@ -32,7 +32,7 @@ final class WebhookPartnerAppInstallInput extends Model {
      */
     public function getEnvironmentGrants(): array { return $this->get('environment_grants'); }
     public function hasEnvironmentGrants(): bool { return $this->has('environment_grants'); }
-    /** ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded. Example: "usr_01KEZF7C00YC8757ZYP9727JM0".
+    /** ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries. Example: "usr_01KEZF7C00YC8757ZYP9727JM0".
      * @return string
      * @throws SdkError When installed_by_user_id is omitted; use hasInstalledByUserId() or valueOrDefault().
      */
@@ -80,7 +80,7 @@ final class WebhookPartnerAppInstallInput extends Model {
      */
     public function getRevokedBy(): string { return $this->get('revoked_by'); }
     public function hasRevokedBy(): bool { return $this->has('revoked_by'); }
-    /** ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it. Example: "usr_01KEZF7C00YC8757ZYP9727JM0".
+    /** ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries. Example: "usr_01KEZF7C00YC8757ZYP9727JM0".
      * @return string
      * @throws SdkError When revoked_by_user_id is omitted; use hasRevokedByUserId() or valueOrDefault().
      */

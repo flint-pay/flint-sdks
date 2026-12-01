@@ -43,7 +43,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | --- | --- | --- | --- |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
 | `environment_grants` | Optional | Array of [PartnerEnvironmentGrantPreviousAttributes](../models/PartnerEnvironmentGrantPreviousAttributes.md#partnerenvironmentgrantpreviousattributes) or null | The install's environment grants, at most one for each mode, live and test, that the merchant approved. Omitted when the install has none. `environment_grants`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributesenvironment_grants). |
-| `installed_by_user_id` | Optional | string or null | ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded. `installed_by_user_id`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributesinstalled_by_user_id). |
+| `installed_by_user_id` | Optional | string or null | ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries. `installed_by_user_id`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributesinstalled_by_user_id). |
 | `merchant_id` | Optional | string or null | ID of the merchant this resource belongs to. `merchant_id`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributesmerchant_id). |
 | `merchant_signup_id` | Optional | string or null | The merchant signup that created the merchant and this install, when one did. The installing merchant reads it too. A merchant has at most one such install. It stays after a revoke, as history, but Flint's emails lead to the app only until the install's first revoke. `merchant_signup_id`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributesmerchant_signup_id). |
 | `partner_app_id` | Optional | string or null | ID of the partner app the merchant installed. `partner_app_id`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributespartner_app_id). |
@@ -51,7 +51,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `partner_app_name` | Optional | string or null | The app’s current name. `partner_app_name`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributespartner_app_name). |
 | `revoked_at` | Optional | string or null | RFC3339 timestamp. `revoked_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
 | `revoked_by` | Optional | string or null | Who ended the install. Omitted while the install isn't revoked, and cleared when the merchant authorizes the app again. Values: `"merchant"`, `"partner_app"`. `revoked_by`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributesrevoked_by). |
-| `revoked_by_user_id` | Optional | string or null | ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it. `revoked_by_user_id`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributesrevoked_by_user_id). |
+| `revoked_by_user_id` | Optional | string or null | ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries. `revoked_by_user_id`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributesrevoked_by_user_id). |
 | `status` | Optional | string or null | Where the install is in its lifecycle. Values: `"pending_exchange"`, `"active"`, `"revoked"`. `status`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributesstatus). |
 | `supported_actions` | Optional | Array of string or null | Lifecycle actions Flint accepts now. Revoke is accepted for pending and active installations and returns the current installation when it is already revoked. Items values: `"revoke"`. `supported_actions`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdataprevious_attributessupported_actions). |
 | `updated_at` | Optional | string or null | RFC3339 timestamp. `updated_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
@@ -78,15 +78,15 @@ anyOf variant 2.
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data.previous_attributes.installed_by_user_id variant 1
 
-anyOf variant 1: ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded..
+anyOf variant 1: ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries..
 
-- Value shape: string. ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded. ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded. Example: `"usr_01KEZF7C00YC8757ZYP9727JM0"`. 
+- Value shape: string. ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries. ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries. Example: `"usr_01KEZF7C00YC8757ZYP9727JM0"`. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data.previous_attributes.installed_by_user_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. ID of the user who approved the install, or the signup's owner for an install a merchant signup created. Omitted when no user is recorded. 
+- Value shape: null. ID of the user who approved the install, or the signup owner. Only the installing merchant can see this field, and only when a user is recorded. Omitted in webhook deliveries. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data.previous_attributes.merchant_id
 
@@ -170,15 +170,15 @@ anyOf variant 2.
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data.previous_attributes.revoked_by_user_id variant 1
 
-anyOf variant 1: ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it..
+anyOf variant 1: ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries..
 
-- Value shape: string. ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it. ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it. Example: `"usr_01KEZF7C00YC8757ZYP9727JM0"`. 
+- Value shape: string. ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries. ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries. Example: `"usr_01KEZF7C00YC8757ZYP9727JM0"`. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data.previous_attributes.revoked_by_user_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. ID of the user who revoked the install. Omitted when the install isn't revoked or no user performed the revoke, as when the app's deletion ended it. 
+- Value shape: null. ID of the user who revoked the install. Only the installing merchant can see this field, and only when revoked_by is merchant. Omitted in webhook deliveries. 
 
 ### PartnerAppInstallPermissionsUpdatedEvent.data.previous_attributes.status
 

@@ -57,7 +57,7 @@ $result = $client->partnerAppInstalls->list([], new RequestOptions());
 
 ### partnerAppInstalls.revoke
 
-Disconnects a partner app from the authenticated merchant: revokes the install, its environment grants, its refresh tokens and linked API keys, and deletes linked webhook endpoints. The app is sent partner_app_install.revoked with revoked_by: merchant. A new request against an already revoked install returns empty ended-access arrays. Unlinked API keys and webhook endpoints keep working. To reconnect, install the app again.
+Disconnects a partner app from the authenticated merchant: revokes the install, its environment grants, its refresh tokens and linked API keys, and deletes linked webhook endpoints. The app is sent partner_app_install.revoked with revoked_by: merchant. A new request against an already revoked install returns empty ended-access arrays. A Dashboard user must verify their identity before removal revokes a sensitive live key created by someone else. Unlinked API keys and webhook endpoints keep working. To reconnect, install the app again.
 
 `POST /v1/partner-app-installs/{partner_app_install_id}/revoke`
 

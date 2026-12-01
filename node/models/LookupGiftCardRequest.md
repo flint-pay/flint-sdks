@@ -2,7 +2,7 @@
 
 ## LookupGiftCardRequest
 
-
+The request body for: Look up a gift card code.
 
 
 
@@ -10,17 +10,6 @@
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `code` | Required | string |  |
-
-### LookupGiftCardRequest variant 1
-
-anyOf variant 1: Declared schema ConfirmCustomerVerificationRequest. The request body for: Confirm a customer email verification..
-
-- Constraints for `code`: The six-digit code Flint sent to the customer's email. minLength: `1`. pattern: `^[0-9]{6}$`.
-
-### LookupGiftCardRequest variant 2
-
-anyOf variant 2: Declared schema LookupGiftCardRequest. The request body for: Look up a gift card code..
-
-- Constraints for `code`: The gift card's code. Spaces and hyphens are ignored. minLength: `1`.
+| `code` | Required | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. |
+| `include_inactive` | Optional | boolean | When true, find the merchant's card even if it cannot be spent. Defaults to false. |
 

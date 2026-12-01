@@ -24,6 +24,7 @@ Response model.
 | `logo` | Optional | [ImageAttachment](../models/ImageAttachment.md#imageattachment) | The merchant's public brand mark. An image attached to a resource, with its display properties and attachment metadata. `logo`: [field definitions](../models/MerchantResponse.md#merchantresponsedatalogo). |
 | `merchant_id` | Required | string | Stable identifier of the merchant. |
 | `metadata` | Optional | Map of string | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them. Map values: maxLength: `4096`. `metadata`: [field definitions](../models/OrderResponse.md#orderresponsedatachargesmetadata). |
+| `payments_account` | Optional | [PaymentsAccount](../models/PaymentsAccount.md#paymentsaccount) | The account payments run on in the environment selected by the credential. The account used to process payments in the environment selected by the credential. |
 | `phone` | Optional | string | The account's contact phone number, in international format such as +12125551234. |
 | `readiness` | Required | [MerchantReadiness](../models/MerchantReadiness.md#merchantreadiness) | Whether the merchant can accept payments and receive payouts, and what is still needed. A merchant's readiness to accept payments and receive payouts, with per-capability status and outstanding requirements. `readiness`: [field definitions](../models/MerchantResponse.md#merchantresponsedatareadiness). |
 | `status` | Required | string | Whether Flint lets the account operate. `readiness` says whether payments and payouts are available. Values: `"active"`, `"suspended"`, `"restricted"`, `"closed"`. |
@@ -32,7 +33,7 @@ Response model.
 | `support_url` | Optional | string | Support page shown to buyers. |
 | `timezone` | Optional | string | Business IANA time zone, such as America/New_York. If no zone is saved, GET /v1/merchant returns a zone inferred from live business geography when one is available, and omits the field otherwise. Existing resources keep their saved time zone. |
 | `updated_at` | Required | string | RFC3339 timestamp. Format: `date-time`. |
-| `version` | Required | integer | Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Readiness updates alone do not. Format: `int64`. minimum: `1`. |
+| `version` | Required | integer | Merchant version. Profile, status, and API version changes advance this version, including business name and business type changes synced from the payment provider. Payments account ownership changes also advance the version. Readiness updates alone do not. Format: `int64`. minimum: `1`. |
 | `website_url` | Optional | string | The business's website. |
 
 ### MerchantReadinessUpdatedMerchantEventDataObject.address

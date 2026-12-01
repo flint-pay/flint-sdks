@@ -1,5 +1,5 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     GiftCardFundingDisposition,
     GiftCardFundingDispositionListResponse,
@@ -8,8 +8,8 @@ import type {
     GiftCardFundingDispositionsGetParams,
     GiftCardFundingDispositionsListParams
 } from '../declarations/types-29.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-81.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -32,18 +32,18 @@ export type {
     GiftCardFundingDispositionsListParams,
     GiftCardFundingDispositionListResponse
 } from '../declarations/types-29.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateGiftCardFundingDispositionRequestInput } from '../declarations/types-10.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { MoneyValue, NextAction } from '../declarations/types-44.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { DisputesAcceptParams } from '../declarations/types-26.js';
-export { makeCreateGiftCardFundingDispositionRequest } from '../declarations/types-83.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
+export type { MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export { makeCreateGiftCardFundingDispositionRequest } from '../declarations/types-86.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
 export interface GiftCardFundingDispositionsResource {
     /**
  * Accepts a confirmed funding dispute loss and honors all gift card value funded by that payment,

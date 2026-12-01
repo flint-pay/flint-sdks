@@ -1,5 +1,5 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     InventoryAllocationPoliciesCreateParams,
     InventoryAllocationPoliciesDeleteParams,
@@ -14,9 +14,9 @@ import type {
     InventoryAllocationPolicyRevision,
     InventoryAllocationPolicyRevisionListResponse,
     InventoryAllocationPolicyRevisionResponse
-} from '../declarations/types-31.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-33.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -49,23 +49,24 @@ export type {
     InventoryAllocationPolicyLocationInput,
     InventoryAllocationPolicyLocation,
     InventoryAllocationConfigurationValue
-} from '../declarations/types-31.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
-export type { CreateInventoryAllocationPolicyRequestInput } from '../declarations/types-10.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-43.js';
+} from '../declarations/types-33.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
+export type { CreateInventoryAllocationPolicyRequestInput } from '../declarations/types-11.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { NextAction, MoneyValue } from '../declarations/types-44.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { UpdateInventoryAllocationPolicyRequestInput } from '../declarations/types-77.js';
-export type { DisputesAcceptParams } from '../declarations/types-26.js';
-export { makeCreateInventoryAllocationPolicyRequest } from '../declarations/types-84.js';
-export { makeInventoryAllocationPolicyConfigurationRequest, makeInventoryAllocationPolicyLocation } from '../declarations/types-88.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-89.js';
-export { makeUpdateInventoryAllocationPolicyRequest } from '../declarations/types-95.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { NextAction, MoneyValue } from '../declarations/types-46.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { UpdateInventoryAllocationPolicyRequestInput } from '../declarations/types-79.js';
+export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export { makeCreateInventoryAllocationPolicyRequest } from '../declarations/types-86.js';
+export { makeInventoryAllocationPolicyConfigurationRequest } from '../declarations/types-90.js';
+export { makeInventoryAllocationPolicyLocation } from '../declarations/types-91.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
+export { makeUpdateInventoryAllocationPolicyRequest } from '../declarations/types-97.js';
 export interface InventoryAllocationPoliciesResource {
     /**
  * Create an allocation policy with its routing configuration. Idempotency is scoped to the

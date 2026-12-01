@@ -97,7 +97,7 @@ final class PaymentSplitSucceededEventDataObject extends Model {
      */
     public function getReversals(): array { return $this->get('reversals'); }
     public function hasReversals(): bool { return $this->has('reversals'); }
-    /** Reversals' total amount minus their reinstated amounts. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Reversals' total amount minus their reinstated amounts, capped at the split amount. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */
     public function getReversedMoney(): MoneyValue { return $this->get('reversed_money'); }

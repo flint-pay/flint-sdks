@@ -40,7 +40,7 @@ final class PriceListPrice extends Model {
      */
     public function getQuantityPriceBreaks(): array { return $this->get('quantity_price_breaks'); }
     public function hasQuantityPriceBreaks(): bool { return $this->has('quantity_price_breaks'); }
-    /** Positive base net unit price in the price list's currency, in the currency's smallest unit. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+    /** Base net unit price in the price list's smallest currency unit. Zero makes the line free. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */
     public function getUnitPriceMoney(): MoneyValue { return $this->get('unit_price_money'); }

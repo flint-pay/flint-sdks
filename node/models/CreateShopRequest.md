@@ -37,21 +37,23 @@ Patch object: fields you send are applied, fields you omit are unchanged. Checko
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `address_autocomplete_enabled` | Conditional | boolean | Whether checkout offers address suggestions while the buyer enters an address. |
+| `company_name_collection` | Conditional | string | Whether checkout asks for the buyer’s company name. Default: `"off"`. Values: `"off"`, `"optional"`, `"required"`. |
+| `marketing_opt_in` | Conditional | [CheckoutMarketingOptIn](../models/CheckoutMarketingOptIn.md#checkoutmarketingoptin) | Whether checkout shows the buyer an optional marketing opt-in. Optional marketing checkbox shown below the buyer’s email. The buyer chooses whether to check it. |
 | `require_billing_address` | Conditional | boolean | Whether checkout requires the buyer's billing address. |
 | `require_email` | Conditional | boolean | Whether checkout requires the buyer's email address. Subscription plan sessions always require email, so only true is allowed with type: subscription_plan. |
 | `require_phone` | Conditional | boolean | Whether checkout requires the buyer's phone number. |
 
 ### CreateShopRequest.buyer_fields variant 1
 
-anyOf CheckoutBuyerFieldsRequest: What checkout asks the buyer for. Each field you leave out uses your checkout settings..
+anyOf CheckoutBuyerFieldsRequest: What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here..
 
-- Optional: `address_autocomplete_enabled`, `require_billing_address`, `require_email`, `require_phone`.
+- Optional: `address_autocomplete_enabled`, `company_name_collection`, `marketing_opt_in`, `require_billing_address`, `require_email`, `require_phone`.
 
 ### CreateShopRequest.buyer_fields variant 2
 
 anyOf variant 2.
 
-- Undeclared: `address_autocomplete_enabled`, `require_billing_address`, `require_email`, `require_phone`.
+- Undeclared: `address_autocomplete_enabled`, `company_name_collection`, `marketing_opt_in`, `require_billing_address`, `require_email`, `require_phone`.
 - Value shape: null. Patch object: fields you send are applied, fields you omit are unchanged. Checkout buyer fields. Send null to remove every value you set in this section. 
 
 ### CreateShopRequest.custom_text
@@ -111,7 +113,7 @@ Patch object: fields you send are applied, fields you omit are unchanged. Checko
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `enabled_payment_options` | Conditional | Array of string | Payment options for this session. The list replaces settings.checkout.enabled_payment_options; omit it to use that setting. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`. |
+| `enabled_payment_options` | Conditional | Array of string | Payment options to show at checkout. For direct checkout session creation, every option must be enabled in effective checkout settings. Omit this field to use the settings list. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`. |
 | `payment_note` | Conditional | string | A note shown to the buyer with the payment options. minLength: `1`. |
 
 ### CreateShopRequest.payments variant 1

@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 final class ResourceTimelinesResource {
     public function __construct(private readonly Runtime $runtime) {}
-    /** Returns summary-only API request, webhook event, webhook delivery attempt, image mutation, license key restriction change, and license key pool authorization entries for a single public API resource. The caller must have developer.resource_timelines.read and the matching read scope for the requested resource type. License key timelines include entries for the key and its device activations. Default order: occurred_at descending, then resource_timeline_entry_id descending.
+    /** Returns summary-only API request, webhook event, webhook delivery attempt, image mutation, license key restriction change, and license key pool authorization entries for a single public API resource. The caller must have developer.resource_timelines.read and the matching read scope for the requested resource type. Flint includes only entry types the caller can read. Request entries require request log access. Webhook events and delivery attempts require webhooks.read. Reveal and rotation entries also require commerce.license_keys.secrets.write. If none of the requested entry types are readable, the route returns 403. License key timelines can include entries for the key and its device activations. Default order: occurred_at descending, then resource_timeline_entry_id descending.
      * @param string|Model $resource_id Flint public API resource ID.
      * @param ResourceTimelinesGetParams|array<array-key, mixed>|Model|null $params Flat body fields and query/header parameters; path arguments follow URL order.
      * @return ResourceTimeline

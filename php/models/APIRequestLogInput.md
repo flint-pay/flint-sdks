@@ -28,7 +28,7 @@ Request input.
 | `requested_api_version` | Optional | string | The API version Flint resolved for the request. |
 | `requested_api_version_source` | Optional | string | Where `requested_api_version` came from. Absent when Flint did not record one. Values: `"header"`, `"partner_app"`, `"merchant"`, `"current"`. |
 | `resource_id` | Optional | string | The ID of the resource the request is about, when Flint can attribute it to one. A failed create can have a `resource_type` and no ID. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |
-| `resource_type` | Optional | string | The kind of resource the request is about, when Flint can attribute it to one. Example: `"order"`. Values: [160 declared values](#apirequestloginput-resource_type-values). |
+| `resource_type` | Optional | string | The kind of resource the request is about, when Flint can attribute it to one. Example: `"order"`. Values: [164 declared values](#apirequestloginput-resource_type-values). |
 | `retry` | Optional | string | Whether sending this request again can succeed, and how. It depends only on code and details[0].reason; the errors reference lists the value for each. Values: `"same_request"`, `"after_refresh"`, `"none"`. |
 | `route_pattern` | Required | string | The matched route as a method and path template, such as `POST /v1/orders`. |
 | `served_api_version` | Optional | string | The API version Flint used to encode the response. |
@@ -94,11 +94,14 @@ Request input.
 - `"fulfillment_notification"`
 - `"gift_card"`
 - `"gift_card_funding_disposition"`
+- `"gift_card_import_allowance"`
 - `"gift_card_load"`
 - `"gift_card_notification"`
 - `"gift_card_redemption"`
 - `"gift_card_transaction"`
 - `"image"`
+- `"import"`
+- `"import_entry"`
 - `"inventory_adjustment"`
 - `"inventory_allocation_policy"`
 - `"inventory_allocation_policy_revision"`
@@ -131,6 +134,7 @@ Request input.
 - `"modifier"`
 - `"modifier_group"`
 - `"modifier_set"`
+- `"notification_contact"`
 - `"order"`
 - `"order_charge"`
 - `"order_edit"`

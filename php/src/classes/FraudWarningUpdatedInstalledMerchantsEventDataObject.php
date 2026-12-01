@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read string $created_at
- * @property-read Dispute|null $dispute
+ * @property-read WebhookSnapshotDispute|null $dispute
  * @property-read string|null $dispute_id
  * @property-read string $fraud_type
  * @property-read string $fraud_warning_id
@@ -22,10 +22,10 @@ final class FraudWarningUpdatedInstalledMerchantsEventDataObject extends Model {
      */
     public function getCreatedAt(): string { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
-    /** Present only when `expand` includes `dispute`; `null` when expanded and there is no related dispute. anyOf[1] (Value): {@see Dispute}. A challenge to a collected payment. anyOf[2] (Value): null.
-     * @return Dispute|null
+    /** Present only when `expand` includes `dispute`; `null` when expanded and there is no related dispute. anyOf[1] (Value): {@see WebhookSnapshotDispute}. A challenge to a collected payment. anyOf[2] (Value): null.
+     * @return WebhookSnapshotDispute|null
      */
-    public function getDispute(): Dispute|null { return $this->get('dispute'); }
+    public function getDispute(): WebhookSnapshotDispute|null { return $this->get('dispute'); }
     public function hasDispute(): bool { return $this->has('dispute'); }
     /** The dispute that opened on this payment after the warning. `null` when no dispute has opened.
      * @return string|null

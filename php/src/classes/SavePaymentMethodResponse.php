@@ -9,7 +9,7 @@ namespace Flint;
 final class SavePaymentMethodResponse extends Model {
     /** @param array{'data': mixed, 'meta'?: mixed, 'request_id': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('SavePaymentMethodResponse')); }
-    /** Resource, collection, or operation result returned by this request. The saved payment method, with `client_setup` when the buyer must still complete processor setup before the payment method can be used. A customer's saved payment details.
+    /** Resource, collection, or operation result returned by this request. The payment method setup result, with `client_setup` for Stripe.js collection or issuer authentication. A declined setup has status `failed` and returns `last_payment_error`. A customer's saved payment details.
      * @return PaymentMethodWithSetup
      */
     public function getData(): PaymentMethodWithSetup { return $this->get('data'); }

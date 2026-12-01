@@ -1,8 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { Fulfillment } from '../declarations/types-27.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { Fulfillment, FulfillmentListResponse } from '../declarations/types-28.js';
 import type {
-    FulfillmentListResponse,
     FulfillmentResponse,
     FulfillmentsAcceptParams,
     FulfillmentsCancelParams,
@@ -22,9 +21,9 @@ import type {
     FulfillmentsScheduleParams,
     FulfillmentsStartParams,
     FulfillmentsUpdateParams
-} from '../declarations/types-28.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-29.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -50,7 +49,6 @@ export type {
     FulfillmentsGetParams,
     FulfillmentsHoldParams,
     FulfillmentsListParams,
-    FulfillmentListResponse,
     FulfillmentsMarkNoShowParams,
     FulfillmentsMarkPackedParams,
     FulfillmentsMarkPickedParams,
@@ -60,101 +58,105 @@ export type {
     FulfillmentsScheduleParams,
     FulfillmentsStartParams,
     FulfillmentsUpdateParams,
-    FulfillmentOutcome,
     FulfillmentRecipient,
-    FulfillmentLineItemRequestInput,
     FulfillmentRecipientRequestInput,
-    FulfillmentPackagingRequestInput,
-    FulfillmentSinglePackageRequestInput,
-    FulfillmentLineItemRequest
-} from '../declarations/types-28.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
+    FulfillmentSinglePackageRequestInput
+} from '../declarations/types-29.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     Fulfillment,
+    FulfillmentListResponse,
     FulfillmentHold,
     FulfillmentChargeLink,
     FulfillmentLineItem,
-    ExpandedShipmentSummary,
+    FulfillmentOutcome,
+    FulfillmentLineItemRequestInput,
+    FulfillmentPackagingRequestInput,
     FulfillmentItemizedPackagesRequestInput,
-    FailFulfillmentRequestInput
-} from '../declarations/types-27.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency, WeightRequestInput } from '../declarations/types-81.js';
-export type { ClientOptions, CompleteFulfillmentRequestInput } from '../declarations/types-7.js';
+    FulfillmentLineItemRequest
+} from '../declarations/types-28.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency, WeightRequestInput } from '../declarations/types-83.js';
+export type { ClientOptions, CompleteFulfillmentRequestInput } from '../declarations/types-8.js';
 export type { AcceptFulfillmentRequestInput, Address, AddressRequestInput, AddressRequest } from '../declarations/types-0.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { DigitalFulfillmentDetails, DimensionsRequestInput, DispatchFulfillmentRequestInput } from '../declarations/types-25.js';
-export type { OrderLineItemModifier } from '../declarations/types-46.js';
-export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-43.js';
-export type { TextModifierRequest } from '../declarations/types-75.js';
-export type { MoneyValue, NextAction } from '../declarations/types-44.js';
-export type { DeliveryFulfillmentDetails } from '../declarations/types-19.js';
-export type { ExpandedOrderSummary, ExpandedPackageSummary } from '../declarations/types-26.js';
+export type { DigitalFulfillmentDetails, DimensionsRequestInput, DispatchFulfillmentRequestInput } from '../declarations/types-26.js';
+export type { OrderLineItemModifier } from '../declarations/types-48.js';
+export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { TextModifierRequest } from '../declarations/types-78.js';
+export type { MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { DeliveryFulfillmentDetails } from '../declarations/types-20.js';
+export type {
+    ExpandedOrderSummary,
+    ExpandedPackageSummary,
+    ExpandedShipmentSummary,
+    FailFulfillmentRequestInput
+} from '../declarations/types-27.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-18.js';
-export type { PricingAmounts } from '../declarations/types-56.js';
-export type { OrderSettlementAmounts } from '../declarations/types-47.js';
+export type { PricingAmounts } from '../declarations/types-59.js';
+export type { OrderSettlementAmounts } from '../declarations/types-49.js';
 export type {
     SettlementAmounts,
     ServiceFulfillmentDetails,
     ShipmentFulfillmentDetails,
     ScheduleFulfillmentRequestInput
-} from '../declarations/types-68.js';
-export type { PickupFulfillmentDetails } from '../declarations/types-55.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
+} from '../declarations/types-70.js';
+export type { PickupFulfillmentDetails } from '../declarations/types-57.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { CancelFulfillmentRequestInput } from '../declarations/types-5.js';
 export type {
     CreateFulfillmentRequestInput,
+    CreateDigitalFulfillmentDetailsInput,
     CreateFulfillmentRequestShipmentInput,
     CreateFulfillmentRequestPickupInput,
     CreateFulfillmentRequestLocalDeliveryInput,
     CreateFulfillmentRequestDigitalInput,
-    CreateFulfillmentRequestServiceInput
-} from '../declarations/types-10.js';
-export type {
-    CreateDigitalFulfillmentDetailsInput,
-    CreateDeliveryFulfillmentDetailsInput,
+    CreateFulfillmentRequestServiceInput,
     CreateDigitalFulfillmentDetails
-} from '../declarations/types-9.js';
-export type { CreatePickupFulfillmentDetailsInput, CreatePackageItemRequestInput } from '../declarations/types-12.js';
+} from '../declarations/types-10.js';
+export type { CreateDeliveryFulfillmentDetailsInput } from '../declarations/types-9.js';
+export type { CreatePickupFulfillmentDetailsInput } from '../declarations/types-13.js';
 export type { CreateServiceFulfillmentDetailsInput } from '../declarations/types-14.js';
 export type {
     SinglePackageCreateRequestInput,
     SinglePackageCreateInputCreatedInput,
     SinglePackageCreateInputShippedInput,
     StartFulfillmentRequestInput
-} from '../declarations/types-69.js';
-export type { PackageCreateRequestInput } from '../declarations/types-49.js';
-export type { ReturnShipmentLineItemAllocationRequestInput } from '../declarations/types-66.js';
-export type { PackageCreateInputCreatedInput, PackageCreateInputShippedInput } from '../declarations/types-48.js';
-export type { HoldFulfillmentRequestInput } from '../declarations/types-31.js';
+} from '../declarations/types-71.js';
+export type { CreatePackageItemRequestInput } from '../declarations/types-12.js';
+export type { PackageCreateRequestInput, PackageCreateInputCreatedInput, PackageCreateInputShippedInput } from '../declarations/types-50.js';
+export type { ReturnShipmentLineItemAllocationRequestInput } from '../declarations/types-68.js';
+export type { HoldFulfillmentRequestInput } from '../declarations/types-32.js';
 export type {
     MarkFulfillmentNoShowRequestInput,
     MarkFulfillmentPackedRequestInput,
     MarkFulfillmentPickedRequestInput,
     MarkFulfillmentPreparingRequestInput,
     MarkFulfillmentReadyRequestInput
-} from '../declarations/types-41.js';
-export type { ReleaseFulfillmentHoldRequestInput } from '../declarations/types-61.js';
-export type { UpdateFulfillmentRequestInput, UpdateDigitalFulfillmentDetailsInput } from '../declarations/types-77.js';
-export type { UpdateDeliveryFulfillmentDetailsInput } from '../declarations/types-76.js';
-export type { UpdatePickupFulfillmentDetailsInput } from '../declarations/types-78.js';
-export type { UpdateServiceFulfillmentDetailsInput } from '../declarations/types-79.js';
-export { makeAcceptFulfillmentRequest, makeAddressRequest, makeCancelFulfillmentRequest } from '../declarations/types-81.js';
-export { makeCompleteFulfillmentRequest } from '../declarations/types-82.js';
+} from '../declarations/types-42.js';
+export type { ReleaseFulfillmentHoldRequestInput } from '../declarations/types-63.js';
+export type {
+    UpdateFulfillmentRequestInput,
+    UpdateDigitalFulfillmentDetailsInput,
+    UpdateDeliveryFulfillmentDetailsInput
+} from '../declarations/types-79.js';
+export type { UpdatePickupFulfillmentDetailsInput } from '../declarations/types-80.js';
+export type { UpdateServiceFulfillmentDetailsInput } from '../declarations/types-81.js';
+export { makeAcceptFulfillmentRequest, makeAddressRequest } from '../declarations/types-83.js';
+export { makeCancelFulfillmentRequest, makeCompleteFulfillmentRequest } from '../declarations/types-84.js';
+export { makeCreateDeliveryFulfillmentDetails, makeCreateDigitalFulfillmentDetails } from '../declarations/types-85.js';
 export {
-    makeCreateDeliveryFulfillmentDetails,
-    makeCreateDigitalFulfillmentDetails,
     makeCreateFulfillmentRequest,
     makeCreateFulfillmentRequestDigital,
     makeCreateFulfillmentRequestLocalDelivery,
     makeCreateFulfillmentRequestPickup,
     makeCreateFulfillmentRequestService,
     makeCreateFulfillmentRequestShipment
-} from '../declarations/types-83.js';
-export { makeCreatePackageItemRequest, makeCreatePickupFulfillmentDetails } from '../declarations/types-84.js';
-export { makeCreateServiceFulfillmentDetails } from '../declarations/types-85.js';
+} from '../declarations/types-86.js';
+export { makeCreatePackageItemRequest, makeCreatePickupFulfillmentDetails } from '../declarations/types-87.js';
+export { makeCreateServiceFulfillmentDetails } from '../declarations/types-88.js';
 export {
     makeDimensionsRequest,
     makeDispatchFulfillmentRequest,
@@ -163,9 +165,9 @@ export {
     makeFulfillmentLineItemRequest,
     makeFulfillmentPackagingRequest,
     makeFulfillmentRecipientRequest,
-    makeFulfillmentSinglePackageRequest
-} from '../declarations/types-87.js';
-export { makeHoldFulfillmentRequest } from '../declarations/types-88.js';
+    makeFulfillmentSinglePackageRequest,
+    makeHoldFulfillmentRequest
+} from '../declarations/types-90.js';
 export {
     makeMarkFulfillmentNoShowRequest,
     makeMarkFulfillmentPackedRequest,
@@ -175,25 +177,25 @@ export {
     makeMetadataPatchRequest,
     makeMetadataRequest,
     makeMoneyValue
-} from '../declarations/types-89.js';
-export { makePackageCreateInputCreated, makePackageCreateInputShipped, makePackageCreateRequest } from '../declarations/types-90.js';
-export { makeReleaseFulfillmentHoldRequest } from '../declarations/types-92.js';
+} from '../declarations/types-92.js';
+export { makePackageCreateInputCreated, makePackageCreateInputShipped, makePackageCreateRequest } from '../declarations/types-93.js';
+export { makeReleaseFulfillmentHoldRequest } from '../declarations/types-94.js';
+export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-95.js';
 export {
-    makeReturnShipmentLineItemAllocationRequest,
     makeScheduleFulfillmentRequest,
     makeSinglePackageCreateInputCreated,
     makeSinglePackageCreateInputShipped,
     makeSinglePackageCreateRequest,
     makeStartFulfillmentRequest
-} from '../declarations/types-93.js';
-export { makeTextModifierRequest, makeUpdateDeliveryFulfillmentDetails } from '../declarations/types-94.js';
+} from '../declarations/types-96.js';
 export {
+    makeTextModifierRequest,
+    makeUpdateDeliveryFulfillmentDetails,
     makeUpdateDigitalFulfillmentDetails,
-    makeUpdateFulfillmentRequest,
-    makeUpdatePickupFulfillmentDetails,
-    makeUpdateServiceFulfillmentDetails
-} from '../declarations/types-95.js';
-export { makeWeightRequest } from '../declarations/types-96.js';
+    makeUpdateFulfillmentRequest
+} from '../declarations/types-97.js';
+export { makeUpdatePickupFulfillmentDetails, makeUpdateServiceFulfillmentDetails } from '../declarations/types-98.js';
+export { makeWeightRequest } from '../declarations/types-99.js';
 export interface FulfillmentsResource {
     /**
  * Accepts pending fulfillment work so preparation can begin. Read supported_actions for actions
@@ -238,8 +240,15 @@ export interface FulfillmentsResource {
  */
     cancel(fulfillment_id: InputValue<string>, params?: FulfillmentsCancelParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<Fulfillment, FulfillmentResponse>>;
     /**
- * Completes the fulfillment and records its completion time. Read supported_actions for actions
- * available now. occurred_at records when the action occurred; on complete it also records
+ * Completes the fulfillment and records its completion time. When this action hands over goods, a
+ * fulfillment holding refunded units returns 409 ACTION_NOT_ALLOWED with reason
+ * holds_refunded_units. If no parcel has shipped yet and all active shipments can be voided, void
+ * any active shipments with `client.shipments.void`. Then cancel the fulfillment if nothing is
+ * still owed, or fail it with release_quantity: true and create a new fulfillment for the units
+ * still owed. If a parcel has already shipped or an active shipment cannot be voided, you can stop
+ * an unsent package that lists void in supported_actions with `client.packages.void`. To continue
+ * the handoff with refunded units, send allow_refunded_units: true. Read supported_actions for
+ * actions available now. occurred_at records when the action occurred; on complete it also records
  * completion evidence. expected_version optionally rejects a stale fulfillment version. Read
  * timeline events with `client.fulfillmentEvents.list` filtered by package_id, shipment_id, or
  * fulfillment_id, and notifications with `client.fulfillmentNotifications.list` filtered by
@@ -271,7 +280,9 @@ export interface FulfillmentsResource {
  * delivery selections. While Flint is creating those fulfillments, requests for their quantities
  * return OPERATION_IN_PROGRESS with reason delivery_selection_materializing. Retrieve the order
  * and use its fulfillments. Fails with `ACTION_NOT_ALLOWED` and reason `status_not_reached` when
- * the order is not paid. See the [fulfillment guide](/docs/guides/fulfillment).
+ * the order is not paid. See the [fulfillment guide](/docs/guides/fulfillment). Refunded units
+ * that still needed fulfillment are unavailable for assignment, including when creating a
+ * fulfillment with shipped packages.
  *
  * `POST /v1/fulfillments`
  * @see https://developers.withflintpay.com/docs/api/fulfillment#createFulfillment
@@ -287,7 +298,14 @@ export interface FulfillmentsResource {
  */
     create(params: FulfillmentsCreateParams, options: _SdkRequiredIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<Fulfillment, FulfillmentResponse>>;
     /**
- * Records that a shipment or local delivery fulfillment has left for its destination. Read
+ * Records that a shipment or local delivery fulfillment has left for its destination. When this
+ * action hands over goods, a fulfillment holding refunded units returns 409 ACTION_NOT_ALLOWED
+ * with reason holds_refunded_units. If no parcel has shipped yet and all active shipments can be
+ * voided, void any active shipments with `client.shipments.void`. Then cancel the fulfillment if
+ * nothing is still owed, or fail it with release_quantity: true and create a new fulfillment for
+ * the units still owed. If a parcel has already shipped or an active shipment cannot be voided,
+ * you can stop an unsent package that lists void in supported_actions with `client.packages.void`.
+ * To continue the handoff with refunded units, send allow_refunded_units: true. Read
  * supported_actions for actions available now. occurred_at records when the action occurred; on
  * complete it also records completion evidence. expected_version optionally rejects a stale
  * fulfillment version. Read timeline events with `client.fulfillmentEvents.list` filtered by

@@ -61,7 +61,7 @@ final class ExpandedOrderSummaryInput extends Model {
      */
     public function getDeferredPromotions(): array { return $this->get('deferred_promotions'); }
     public function hasDeferredPromotions(): bool { return $this->has('deferred_promotions'); }
-    /** Aggregate progress across the order's fulfillment quantities. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
+    /** Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled", "canceled", "not_applicable", "closed".
      * @return string
      * @throws SdkError When fulfillment_status is omitted; use hasFulfillmentStatus() or valueOrDefault().
      */

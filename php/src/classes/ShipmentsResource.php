@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 final class ShipmentsResource {
     public function __construct(private readonly Runtime $runtime) {}
-    /** Creates an outbound shipment for fulfillment_id or a return shipment for return_id. For outbound shipments, include 1 to 20 packages to create the parcels atomically and return their IDs. Set each package's status to shipped to report handoff in the same call. Return shipments cannot include packages.
+    /** Creates an outbound shipment for fulfillment_id or a return shipment for return_id. For outbound shipments, include 1 to 20 packages to create the parcels atomically and return their IDs. Set each package's status to shipped to report handoff in the same call. Return shipments cannot include packages. Creating a shipped outbound package for an unsent fulfillment that holds refunded units returns 409 ACTION_NOT_ALLOWED with reason holds_refunded_units, even if the package covers only part of the fulfillment. If no parcel has shipped yet and all active shipments can be voided, void any active shipments with POST /v1/shipments/{shipment_id}/void. Then cancel the fulfillment if nothing is still owed, or fail it with release_quantity: true and create a new fulfillment for the units still owed. If a parcel has already shipped or an active shipment cannot be voided, you can stop an unsent package that lists void in supported_actions with POST /v1/packages/{package_id}/void. To continue the handoff with refunded units, send allow_refunded_units: true.
      * @param ShipmentsCreateParams|array<array-key, mixed>|Model $params Flat body fields and query/header parameters; path arguments follow URL order.
      * @return Shipment
      */

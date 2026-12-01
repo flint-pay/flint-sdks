@@ -1,5 +1,5 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     DeliveryQuote,
     DeliveryQuoteListResponse,
@@ -7,9 +7,9 @@ import type {
     DeliveryQuotesCreateParams,
     DeliveryQuotesGetParams,
     DeliveryQuotesListParams
-} from '../declarations/types-22.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-23.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -35,28 +35,30 @@ export type {
     DeliveryQuoteExecutionLegResource,
     DeliveryQuoteLineItemResource,
     DeliveryQuoteMethodResource
-} from '../declarations/types-22.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
-export type { CreateCheckoutDeliveryQuoteRequestInput } from '../declarations/types-8.js';
+} from '../declarations/types-23.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions, CreateCheckoutDeliveryQuoteRequestInput } from '../declarations/types-8.js';
 export type {
     DeliveryBuyerLocationRequestInput,
-    DeliveryAddressRequestInput,
     DeliveryCoordinateRequestInput,
     DeliveryBuyerLocationInputAddressInput,
     DeliveryBuyerLocationInputCoordinateInput,
     DeliveryBuyerLocationResource,
     DeliveryBuyerLocationResourceAddress,
     DeliveryBuyerLocationResourceCoordinate,
-    DeliveryAddressAdvisoryResource,
     DeliveryCandidateOutcomeResource,
-    DeliveryArrivalEstimate,
     DeliveryCandidateOutcomeResourceAvailable,
     DeliveryCandidateOutcomeResourceUnavailable,
     DeliveryCandidateOutcomeResourceInputRequired,
     DeliveryCandidateOutcomeResourceCannotCalculate,
     DeliveryCandidateOutcomeResourceRequiresCheckoutContext,
+    DeliveryEligibilityMismatch
+} from '../declarations/types-19.js';
+export type {
+    DeliveryAddressRequestInput,
+    DeliveryAddressAdvisoryResource,
+    DeliveryArrivalEstimate,
     DeliveryAddressRequest
 } from '../declarations/types-18.js';
 export type {
@@ -65,46 +67,47 @@ export type {
     DeliveryInputConstraint,
     DeliveryLocationSummaryResource,
     DeliveryMerchantDiagnostic,
-    DeliveryEligibilityMismatch,
     DeliveryInventoryAssignmentRequest
-} from '../declarations/types-19.js';
+} from '../declarations/types-20.js';
 export type {
     CallerSuppliedDeliveryMethodResultRequestInput,
+    CallerSuppliedDeliveryOutcomeRequestAvailableInput
+} from '../declarations/types-4.js';
+export type {
     CallerSuppliedDeliveryOutcomeRequestInput,
-    CallerSuppliedDeliveryOutcomeRequestAvailableInput,
     CallerSuppliedDeliveryOutcomeRequestUnavailableInput,
     CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput
-} from '../declarations/types-4.js';
-export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-44.js';
-export type { DeliveryWindowRequestInput, DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-24.js';
+} from '../declarations/types-5.js';
+export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
+export type { DeliveryWindowRequestInput, DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-25.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { Address } from '../declarations/types-0.js';
-export type { LocationCoordinate } from '../declarations/types-40.js';
-export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails, DeliveryPendingCallerRateRequest } from '../declarations/types-20.js';
+export type { LocationCoordinate } from '../declarations/types-42.js';
+export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails, DeliveryPendingCallerRateRequest } from '../declarations/types-21.js';
 export type { BuyerInstructionsConfig } from '../declarations/types-2.js';
-export type { DeliveryRecipientRequirement } from '../declarations/types-23.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { DisputesAcceptParams } from '../declarations/types-26.js';
+export type { DeliveryRecipientRequirement } from '../declarations/types-24.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export {
     makeCallerSuppliedDeliveryMethodResultRequest,
     makeCallerSuppliedDeliveryOutcomeRequest,
     makeCallerSuppliedDeliveryOutcomeRequestAvailable,
     makeCallerSuppliedDeliveryOutcomeRequestCannotCalculate,
     makeCallerSuppliedDeliveryOutcomeRequestUnavailable
-} from '../declarations/types-81.js';
-export { makeCreateCheckoutDeliveryQuoteRequest } from '../declarations/types-82.js';
+} from '../declarations/types-84.js';
+export { makeCreateCheckoutDeliveryQuoteRequest } from '../declarations/types-85.js';
 export {
     makeDeliveryAddressRequest,
     makeDeliveryBuyerLocationInputAddress,
     makeDeliveryBuyerLocationInputCoordinate,
     makeDeliveryBuyerLocationRequest,
-    makeDeliveryCoordinateRequest,
-    makeDeliveryInventoryAssignmentRequest
-} from '../declarations/types-86.js';
-export { makeDeliveryWindowRequest } from '../declarations/types-87.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
+    makeDeliveryCoordinateRequest
+} from '../declarations/types-88.js';
+export { makeDeliveryInventoryAssignmentRequest } from '../declarations/types-89.js';
+export { makeDeliveryWindowRequest } from '../declarations/types-90.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
 export interface DeliveryQuotesResource {
     /**
  * Creates an exact delivery quote for the checkout session named by checkout_session_id, without

@@ -1,9 +1,9 @@
-import { d11126 as c0, d11127 as c1, d11141 as c2 } from '../descriptors/data/532.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
-import { d11141 as d11141 } from '../descriptors/data/532.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
+import { d11389 as c0, d11390 as c1, d11404 as c2 } from '../descriptors/data/549.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d11404 as d11404 } from '../descriptors/data/549.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11141;
+const read = d11404;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3035"]:c0(),["SharedCodec3036"]:c1(),["SubscriptionTaxRequest"]:c2()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3110"]:c0(),["SharedCodec3111"]:c1(),["SubscriptionTaxRequest"]:c2()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeSubscriptionTaxRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

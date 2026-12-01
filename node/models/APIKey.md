@@ -144,7 +144,7 @@ Who created this key: the API key or workload identity whose credential made the
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `resource_id` | Required | string | Public Flint ID of the referenced resource. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |
-| `resource_type` | Required | string | Public resource kind identified by resource_id, such as payment_intent for a payment. Example: `"order"`. Values: [160 declared values](#apikeycreated_by-resource_type-values). |
+| `resource_type` | Required | string | Public resource kind identified by resource_id, such as payment_intent for a payment. Example: `"order"`. Values: [164 declared values](#apikeycreated_by-resource_type-values). |
 
 #### APIKey.created_by resource_type values
 
@@ -192,11 +192,14 @@ Who created this key: the API key or workload identity whose credential made the
 - `"fulfillment_notification"`
 - `"gift_card"`
 - `"gift_card_funding_disposition"`
+- `"gift_card_import_allowance"`
 - `"gift_card_load"`
 - `"gift_card_notification"`
 - `"gift_card_redemption"`
 - `"gift_card_transaction"`
 - `"image"`
+- `"import"`
+- `"import_entry"`
 - `"inventory_adjustment"`
 - `"inventory_allocation_policy"`
 - `"inventory_allocation_policy_revision"`
@@ -229,6 +232,7 @@ Who created this key: the API key or workload identity whose credential made the
 - `"modifier"`
 - `"modifier_group"`
 - `"modifier_set"`
+- `"notification_contact"`
 - `"order"`
 - `"order_charge"`
 - `"order_edit"`

@@ -11,7 +11,7 @@ Response model.
 | `completed_at` | Optional | string or null | RFC3339 timestamp. `completed_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `idempotency_key` | Optional | string or null | The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. Buyer routes return only keys from the buyer's namespace. `idempotency_key`: [declared alternatives](../models/ReturnCanceledMerchantEventDataPreviousAttributes.md#returncanceledmerchanteventdatapreviousattributesidempotency_key). |
-| `last_payment_error` | Optional | [PaymentErrorSummaryPreviousAttributes](../models/PaymentErrorSummaryPreviousAttributes.md#paymenterrorsummarypreviousattributes) or null | Why the payment failed. Present only when the retry's status is `failed` and a payment attempt was made. `last_payment_error`: [declared alternatives](../models/SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.md#subscriptionpaymentretryfailedmerchanteventdatapreviousattributeslast_payment_error). |
+| `last_payment_error` | Optional | [PaymentErrorSummaryPreviousAttributes](../models/PaymentErrorSummaryPreviousAttributes.md#paymenterrorsummarypreviousattributes) or null | Why the retry failed. Present for a recorded payment failure or a temporary card protection refusal before an attempt. `last_payment_error`: [declared alternatives](../models/SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.md#subscriptionpaymentretryfailedmerchanteventdatapreviousattributeslast_payment_error). |
 | `order_id` | Optional | string or null | ID of the renewal order the retry collects. Omitted until Flint records it, which can be after processing starts. `order_id`: [declared alternatives](../models/SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.md#subscriptionpaymentretryfailedmerchanteventdatapreviousattributesorder_id). |
 | `payment_intent_id` | Optional | string or null | The payment intent this retry started. Omitted before charging begins or when no payment intent was created. `payment_intent_id`: [declared alternatives](../models/SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.md#subscriptionpaymentretryfailedmerchanteventdatapreviousattributespayment_intent_id). |
 | `started_at` | Optional | string or null | RFC3339 timestamp. `started_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
@@ -34,7 +34,7 @@ Declared alternatives: [ReturnCanceledMerchantEventDataPreviousAttributes.idempo
 
 ### SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.last_payment_error
 
-Why the payment failed. Present only when the retry's status is `failed` and a payment attempt was made.
+Why the retry failed. Present for a recorded payment failure or a temporary card protection refusal before an attempt.
 
 Field definitions: [shared fields](PaymentAttemptPaymentIntentPreviousAttributes.md#paymentattemptpaymentintentpreviousattributeslast_payment_error).
 
@@ -49,7 +49,7 @@ anyOf PaymentErrorSummaryPreviousAttributes.
 anyOf variant 2.
 
 - Undeclared: `code`, `failed_at`, `message`, `remediation`.
-- Value shape: null. Why the payment failed. Present only when the retry's status is `failed` and a payment attempt was made. 
+- Value shape: null. Why the retry failed. Present for a recorded payment failure or a temporary card protection refusal before an attempt. 
 
 ### SubscriptionPaymentRetryFailedMerchantEventDataPreviousAttributes.last_payment_error variant 1.code
 

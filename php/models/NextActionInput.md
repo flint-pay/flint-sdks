@@ -8,7 +8,7 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `action_type` | Required | string | Action to take next. Use its target resource and required_fields to prepare the request. Values: [172 declared values](#nextactioninput-action_type-values). |
+| `action_type` | Required | string | Action to take next. Use its target resource and required_fields to prepare the request. Values: [176 declared values](#nextactioninput-action_type-values). |
 | `expires_at` | Optional | string | When this suggested action expires, in RFC3339 format. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `merchant_account_session` | Optional | [ReadinessMerchantAccountSessionInput](../models/ReadinessMerchantAccountSessionInput.md#readinessmerchantaccountsessioninput) | Request body to send unchanged to POST /v1/merchant-account-sessions when action_type is create_merchant_account_session. When absent, GET merchant readiness and use its recommended session body. Shared request body for `create_merchant_account_session` next actions in readiness, onboarding, errors, and warnings. Send unchanged to POST /v1/merchant-account-sessions; components and collection policy describe which requirements to collect. |
 | `method` | Optional | string | HTTP method for the recovery read. Values: `"GET"`. |
@@ -62,6 +62,7 @@ Request input.
 - `"get_gift_card"`
 - `"get_gift_card_notification"`
 - `"get_gift_card_redemption"`
+- `"get_import"`
 - `"get_inventory_count"`
 - `"get_inventory_item"`
 - `"get_inventory_level"`
@@ -84,6 +85,7 @@ Request input.
 - `"get_merchant_signup"`
 - `"get_modifier_group"`
 - `"get_modifier_set"`
+- `"get_notification_contact"`
 - `"get_onboarding_state"`
 - `"get_operation"`
 - `"get_order"`
@@ -142,6 +144,7 @@ Request input.
 - `"list_gift_card_redemptions"`
 - `"list_gift_card_transactions"`
 - `"list_gift_cards"`
+- `"list_imports"`
 - `"list_inventory_counts"`
 - `"list_inventory_movements"`
 - `"list_inventory_receipts"`
@@ -179,6 +182,7 @@ Request input.
 - `"list_subscription_line_items"`
 - `"list_subscription_payment_retries"`
 - `"list_subscriptions"`
+- `"open_dashboard_verification"`
 - `"pay_order"`
 - `"payment_authentication"`
 - `"recreate_delivery_quote"`

@@ -1,16 +1,16 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { PayoutDestination } from '../declarations/types-56.js';
 import type {
-    PayoutDestination,
     PayoutDestinationListResponse,
     PayoutDestinationResponse,
     PayoutDestinationsDeleteParams,
     PayoutDestinationsGetParams,
     PayoutDestinationsListParams,
     PayoutDestinationsUpdateParams
-} from '../declarations/types-55.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-57.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -27,31 +27,33 @@ export type {
 } from '../runtime.js';
 export type {
     PayoutDestinationsDeleteParams,
-    PayoutDestination,
     PayoutDestinationResponse,
     PayoutDestinationsGetParams,
     PayoutDestinationsListParams,
     PayoutDestinationListResponse,
     PayoutDestinationsUpdateParams
-} from '../declarations/types-55.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-57.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { PayoutDestination } from '../declarations/types-56.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-43.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { NextAction, MoneyValue, MoneyMovementListMeta, MoneyMovementHistoryMeta } from '../declarations/types-44.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { UpdatePayoutDestinationRequestInput } from '../declarations/types-78.js';
-export type { DisputesAcceptParams } from '../declarations/types-26.js';
-export { makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-89.js';
-export { makeUpdatePayoutDestinationRequest } from '../declarations/types-95.js';
+export type { MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { NextAction, MoneyValue, MoneyMovementListMeta, MoneyMovementHistoryMeta } from '../declarations/types-46.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { UpdatePayoutDestinationRequestInput } from '../declarations/types-80.js';
+export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export { makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-92.js';
+export { makeUpdatePayoutDestinationRequest } from '../declarations/types-98.js';
 export interface PayoutDestinationsResource {
     /**
  * Archives the payout destination and returns it with `status: archived`. It stays readable by ID.
  * You can't delete the active default destination; make another destination the default with
- * `client.payoutSettings.update` first. Safe to retry with the same idempotency key.
+ * `client.payoutSettings.update` first. Safe to retry with the same idempotency key. When
+ * payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason
+ * managed_externally. Manage it in the payment provider's dashboard.
  *
  * `DELETE /v1/payout-destinations/{payout_destination_id}`
  * @param payout_destination_id Flint payout destination ID. Must be a valid ID with prefix pdest_.
@@ -67,7 +69,9 @@ export interface PayoutDestinationsResource {
  */
     delete(payout_destination_id: InputValue<string>, params?: PayoutDestinationsDeleteParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<PayoutDestination, PayoutDestinationResponse>>;
     /**
- * Returns one payout destination by ID.
+ * Returns one payout destination by ID. When payments_account.owner is merchant, this operation
+ * returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment
+ * provider's dashboard.
  *
  * `GET /v1/payout-destinations/{payout_destination_id}`
  * @param payout_destination_id Flint payout destination ID. Must be a valid ID with prefix pdest_.
@@ -80,10 +84,12 @@ export interface PayoutDestinationsResource {
  */
     get(payout_destination_id: InputValue<string>, params?: PayoutDestinationsGetParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<PayoutDestination, PayoutDestinationResponse>>;
     /**
- * Returns a paginated list of payout destinations available to the authenticated merchant. The
- * account owner adds a destination in the `payouts` embedded component, opened with
- * `client.merchantAccountSessions.create`; Flint never takes bank details through the API. Default
- * order: created_at descending, then payout_destination_id descending.
+ * Returns a paginated list of payout destinations available to the authenticated merchant. To add
+ * or change a bank account after onboarding, the business owner verifies their identity in the
+ * Dashboard and opens Balances, Payout methods. Enter bank details in the embedded form. When
+ * payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason
+ * managed_externally. Manage it in the payment provider's dashboard. Default order: created_at
+ * descending, then payout_destination_id descending.
  *
  * `GET /v1/payout-destinations`
  * @see https://developers.withflintpay.com/docs/api/money-movement#listPayoutDestinations
@@ -102,7 +108,9 @@ export interface PayoutDestinationsResource {
     listItems(params?: PayoutDestinationsListParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<PayoutDestination>;
     /**
  * Updates mutable metadata and settings for a payout destination. Safe to retry with the same
- * idempotency key.
+ * idempotency key. When payments_account.owner is merchant, this operation returns 409
+ * ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's
+ * dashboard.
  *
  * `PATCH /v1/payout-destinations/{payout_destination_id}`
  * @param payout_destination_id Flint payout destination ID. Must be a valid ID with prefix pdest_.

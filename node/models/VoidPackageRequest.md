@@ -35,7 +35,7 @@ anyOf CancelFulfillmentRequest: Declared schema CancelFulfillmentRequest. Cancel
 
 ### VoidPackageRequest variant 3
 
-anyOf CompleteFulfillmentRequest: Declared schema CompleteFulfillmentRequest. Completes the fulfillment and records its completion time..
+anyOf MarkFulfillmentPackedRequest: Declared schema MarkFulfillmentPackedRequest. Records that the items for a shipment fulfillment have been packed..
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
@@ -44,7 +44,7 @@ anyOf CompleteFulfillmentRequest: Declared schema CompleteFulfillmentRequest. Co
 
 ### VoidPackageRequest variant 4
 
-anyOf DispatchFulfillmentRequest: Declared schema DispatchFulfillmentRequest. Records that a shipment or local delivery fulfillment has left for its destination..
+anyOf MarkFulfillmentPickedRequest: Declared schema MarkFulfillmentPickedRequest. Records that the items for a shipment fulfillment have been picked..
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
@@ -53,7 +53,7 @@ anyOf DispatchFulfillmentRequest: Declared schema DispatchFulfillmentRequest. Re
 
 ### VoidPackageRequest variant 5
 
-anyOf MarkFulfillmentPackedRequest: Declared schema MarkFulfillmentPackedRequest. Records that the items for a shipment fulfillment have been packed..
+anyOf MarkFulfillmentPreparingRequest: Declared schema MarkFulfillmentPreparingRequest. Records that preparation of a pickup or delivery fulfillment has begun..
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
@@ -62,7 +62,7 @@ anyOf MarkFulfillmentPackedRequest: Declared schema MarkFulfillmentPackedRequest
 
 ### VoidPackageRequest variant 6
 
-anyOf MarkFulfillmentPickedRequest: Declared schema MarkFulfillmentPickedRequest. Records that the items for a shipment fulfillment have been picked..
+anyOf MarkFulfillmentReadyRequest: Declared schema MarkFulfillmentReadyRequest. Records that a pickup is ready for collection or a delivery is ready for dispatch..
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
@@ -71,42 +71,6 @@ anyOf MarkFulfillmentPickedRequest: Declared schema MarkFulfillmentPickedRequest
 
 ### VoidPackageRequest variant 7
 
-anyOf MarkFulfillmentPreparingRequest: Declared schema MarkFulfillmentPreparingRequest. Records that preparation of a pickup or delivery fulfillment has begun..
-
-- Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
-- Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
-- Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
-
-### VoidPackageRequest variant 8
-
-anyOf MarkFulfillmentReadyRequest: Declared schema MarkFulfillmentReadyRequest. Records that a pickup is ready for collection or a delivery is ready for dispatch..
-
-- Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
-- Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
-- Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
-
-### VoidPackageRequest variant 9
-
-anyOf MarkPackageDeliveredRequest: Declared schema MarkPackageDeliveredRequest. Records the package action mark_delivered..
-
-- Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
-- Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
-- Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
-
-### VoidPackageRequest variant 10
-
-anyOf MarkPackageDeliveryAttemptedRequest: Declared schema MarkPackageDeliveryAttemptedRequest. Records the package action mark_delivery_attempted..
-
-- Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
-- Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
-- Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
-
-### VoidPackageRequest variant 11
-
 anyOf MarkPackageExceptionRequest: Declared schema MarkPackageExceptionRequest. Records the package action mark_exception..
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
@@ -114,7 +78,7 @@ anyOf MarkPackageExceptionRequest: Declared schema MarkPackageExceptionRequest. 
 - Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
-### VoidPackageRequest variant 12
+### VoidPackageRequest variant 8
 
 anyOf MarkPackagePackedRequest: Declared schema MarkPackagePackedRequest. Records the package action mark_packed..
 
@@ -123,16 +87,7 @@ anyOf MarkPackagePackedRequest: Declared schema MarkPackagePackedRequest. Record
 - Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
-### VoidPackageRequest variant 13
-
-anyOf MarkPackageReturnedRequest: Declared schema MarkPackageReturnedRequest. Records the package action mark_returned..
-
-- Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
-- Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
-- Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
-
-### VoidPackageRequest variant 14
+### VoidPackageRequest variant 9
 
 anyOf StartFulfillmentRequest: Declared schema StartFulfillmentRequest. Starts fulfillment work..
 
@@ -141,9 +96,9 @@ anyOf StartFulfillmentRequest: Declared schema StartFulfillmentRequest. Starts f
 - Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
-### VoidPackageRequest variant 15
+### VoidPackageRequest variant 10
 
-anyOf variant 15: Declared schema VoidShipmentRequest. The request body for: Void shipment..
+anyOf variant 10: Declared schema VoidShipmentRequest. The request body for: Void shipment..
 
 - Constraints for `buyer_notification_behavior`: Controls buyer email handling. Omit or use send to send when recipient, template, and deduplication rules allow it. Use suppress when another system owns buyer messaging. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Optional resource version last read by the caller.

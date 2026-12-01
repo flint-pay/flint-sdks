@@ -4,7 +4,7 @@
 
 ### resourceTimelines.get
 
-Returns summary-only API request, webhook event, webhook delivery attempt, image mutation, license key restriction change, and license key pool authorization entries for a single public API resource. The caller must have developer.resource_timelines.read and the matching read scope for the requested resource type. License key timelines include entries for the key and its device activations. Default order: occurred_at descending, then resource_timeline_entry_id descending.
+Returns summary-only API request, webhook event, webhook delivery attempt, image mutation, license key restriction change, and license key pool authorization entries for a single public API resource. The caller must have developer.resource_timelines.read and the matching read scope for the requested resource type. Flint includes only entry types the caller can read. Request entries require request log access. Webhook events and delivery attempts require webhooks.read. Reveal and rotation entries also require commerce.license_keys.secrets.write. If none of the requested entry types are readable, the route returns 403. License key timelines can include entries for the key and its device activations. Default order: occurred_at descending, then resource_timeline_entry_id descending.
 
 `GET /v1/resource-timelines/{resource_id}`
 
@@ -15,7 +15,7 @@ Signature: `get(resource_id: InputValue<string>, params?: ResourceTimelinesGetPa
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `resource_id` | Required | string | Flint public API resource ID. |
-| `resource_type` | Optional | string | Optional resource type. Must match the resource_id prefix when present. Values: [56 declared values](#resourcetimelinesget-input-resource_type-values). |
+| `resource_type` | Optional | string | Optional resource type. Must match the resource_id prefix when present. Values: [57 declared values](#resourcetimelinesget-input-resource_type-values). |
 | `include` | Optional | Array of string | Timeline entry groups to include. Defaults to all applicable groups. Items values: `"requests"`, `"webhooks"`, `"attempts"`, `"image_mutations"`, `"license_key_pool_attestations"`, `"license_key_restriction_changes"`. |
 | `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
@@ -80,6 +80,7 @@ Signature: `get(resource_id: InputValue<string>, params?: ResourceTimelinesGetPa
 - `"subscription"`
 - `"subscription_plan"`
 - `"test_clock"`
+- `"ticket"`
 
 #### Response
 

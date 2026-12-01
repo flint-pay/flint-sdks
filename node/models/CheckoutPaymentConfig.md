@@ -17,13 +17,13 @@
 
 anyOf variant 1: Declared schema CheckoutPaymentConfig. Payment settings for a checkout: the enabled payment options and a note shown with payment..
 
-- Constraints for `enabled_payment_options`: Payment options for this session. The list replaces settings.checkout.enabled_payment_options; omit it to use that setting. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`.
+- Constraints for `enabled_payment_options`: Payment options to show at checkout. For direct checkout session creation, every option must be enabled in effective checkout settings. Omit this field to use the settings list. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`.
 
 ### CheckoutPaymentConfig variant 2
 
 anyOf variant 2: Declared schema CheckoutPaymentConfigRequest. Payment settings you supply when creating a checkout session: the enabled payment options and a note shown with payment..
 
-- Constraints for `enabled_payment_options`: Payment options for this session. The list replaces settings.checkout.enabled_payment_options; omit it to use that setting. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`.
+- Constraints for `enabled_payment_options`: Payment options to show at checkout. For direct checkout session creation, every option must be enabled in effective checkout settings. Omit this field to use the settings list. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`.
 - Constraints for `payment_note`: minLength: `1`.
 
 ### CheckoutPaymentConfig variant 3

@@ -1,1 +1,1 @@
-{"shared":"CreateGiftCardRedemptionRequest","dependencies":["CreateGiftCardRedemptionRequest","MoneyValue","SharedCodec219","SharedCodec454","SharedCodec455","SharedCodec456"]}
+{"shared":"CreateGiftCardRedemptionRequest","dependencies":["CreateGiftCardRedemptionRequest","MoneyValue","SharedCodec211","SharedCodec452","SharedCodec453","SharedCodec454"]}

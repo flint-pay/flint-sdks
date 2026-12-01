@@ -5,6 +5,7 @@ namespace Flint;
  * @property-read Address|null $billing_address
  * @property-read string $created_at
  * @property-read string $customer_id
+ * @property-read string|null $customer_since_at
  * @property-read ?string $default_invoice_payment_term_id
  * @property-read ExpandedPaymentMethodSummary|null $default_payment_method
  * @property-read string|null $default_payment_method_id
@@ -12,9 +13,11 @@ namespace Flint;
  * @property-read string|null $external_reference_id
  * @property-read string|null $internal_note
  * @property-read ?bool $is_merchant_verified
+ * @property-read ?MarketingConsent $marketing_consent
  * @property-read string $merchant_id
  * @property-read ?array<array-key, string> $metadata
  * @property-read string|null $name
+ * @property-read string $origin
  * @property-read string|null $phone
  * @property-read string|null $price_list_id
  * @property-read ?CustomerReceivables $receivables
@@ -28,7 +31,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware response; omitted optional fields return null. */
 final class Customer extends Model {
-    /** @param array{'billing_address': mixed, 'created_at': string, 'customer_id': string, 'default_invoice_payment_term_id'?: string, 'default_payment_method'?: mixed, 'default_payment_method_id': string|null, 'email': string|null, 'external_reference_id': string|null, 'internal_note': string|null, 'is_merchant_verified'?: bool, 'merchant_id': string, 'metadata'?: mixed, 'name': string|null, 'phone': string|null, 'price_list_id': string|null, 'receivables'?: mixed, 'segment': string|null, 'shipping_address': mixed, 'status': string, 'tax_exempt'?: bool, 'tax_identity': mixed, 'test_clock_id'?: string, 'updated_at': string, 'version': int, ...}|object $values */
+    /** @param array{'billing_address': mixed, 'created_at': string, 'customer_id': string, 'customer_since_at': string|null, 'default_invoice_payment_term_id'?: string, 'default_payment_method'?: mixed, 'default_payment_method_id': string|null, 'email': string|null, 'external_reference_id': string|null, 'internal_note': string|null, 'is_merchant_verified'?: bool, 'marketing_consent'?: mixed, 'merchant_id': string, 'metadata'?: mixed, 'name': string|null, 'origin': string, 'phone': string|null, 'price_list_id': string|null, 'receivables'?: mixed, 'segment': string|null, 'shipping_address': mixed, 'status': string, 'tax_exempt'?: bool, 'tax_identity': mixed, 'test_clock_id'?: string, 'updated_at': string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('Customer')); }
     /** The customer's default billing address: a copy of the address of the saved address marked is_default_billing. Read-only; change it through /v1/customers/{customer_id}/addresses. Flint taxes orders with no other tax location at this address. `null` when no saved address is the billing default. anyOf[1] (Value): {@see Address}. A postal address. Every address has country. Addresses Flint checked as complete (customer and saved addresses, merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient and pickup addresses) always have line1 and city, and US ones always have state and postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold only what was provided, such as postal_code and country. anyOf[2] (Value): null.
      * @return Address|null
@@ -45,6 +48,11 @@ final class Customer extends Model {
      */
     public function getCustomerId(): string { return $this->get('customer_id'); }
     public function hasCustomerId(): bool { return $this->has('customer_id'); }
+    /** When this person became your customer. Null when unset. Available on merchant responses. Format: date-time.
+     * @return string|null
+     */
+    public function getCustomerSinceAt(): string|null { return $this->get('customer_since_at'); }
+    public function hasCustomerSinceAt(): bool { return $this->has('customer_since_at'); }
     /** ID of the invoice payment term that applies to this customer's invoices created with `payment_due.type` set to `customer_default`. Absent when none is set.
      * @return ?string
      */
@@ -80,6 +88,11 @@ final class Customer extends Model {
      */
     public function getIsMerchantVerified(): ?bool { return $this->get('is_merchant_verified'); }
     public function hasIsMerchantVerified(): bool { return $this->has('is_merchant_verified'); }
+    /** Current consent to receive the merchant’s marketing email. Absent until a grant is recorded. A withdrawal retains the grant evidence. The buyer's recorded consent to receive marketing email at a specific address.
+     * @return ?MarketingConsent
+     */
+    public function getMarketingConsent(): ?MarketingConsent { return $this->get('marketing_consent'); }
+    public function hasMarketingConsent(): bool { return $this->has('marketing_consent'); }
     /** ID of the merchant this resource belongs to.
      * @return string
      */
@@ -95,6 +108,11 @@ final class Customer extends Model {
      */
     public function getName(): string|null { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
+    /** `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Value enum: "flint", "provider_dashboard", "imported".
+     * @return string
+     */
+    public function getOrigin(): string { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Customer phone number. `null` when none is set.
      * @return string|null
      */

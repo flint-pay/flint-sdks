@@ -12,6 +12,7 @@ namespace Flint;
  * @property-read string $description
  * @property-read string $external_reference_id
  * @property-read list<ImageAttachmentInput|array<array-key, mixed>|\stdClass> $images
+ * @property-read InventoryAvailabilityInput|array<array-key, mixed>|\stdClass $inventory_availability
  * @property-read bool $is_available_for_sale
  * @property-read string $merchant_id
  * @property-read MetadataMapInput|array<array-key, mixed>|\stdClass $metadata
@@ -25,7 +26,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class BundleInput extends Model {
-    /** @param array{'barcode'?: string, 'bundle_id': string, 'categories': list<CategoryReferenceInput|array<array-key, mixed>|\stdClass>, 'component_count': int, 'components': list<BundleComponentInput|array<array-key, mixed>|\stdClass>, 'created_at'?: string|\DateTimeInterface, 'delivery_configuration_status': string, 'description'?: string, 'external_reference_id'?: string, 'images': list<ImageAttachmentInput|array<array-key, mixed>|\stdClass>, 'is_available_for_sale': bool, 'merchant_id'?: string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'modifier_set'?: array{'created_at'?: string|\DateTimeInterface, 'external_reference_id'?: string, 'merchant_id'?: string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'modifier_groups': list<ModifierSetGroupInput|array<array-key, mixed>|\stdClass>, 'modifier_set_id': string, 'name': string, 'status': string, 'updated_at'?: string|\DateTimeInterface, 'version': int, ...}|object|null, 'modifier_set_id': string|null, 'name': string, 'sku'?: string, 'status': string, 'unit_price_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'updated_at'?: string|\DateTimeInterface, 'version': int, ...}|object $values */
+    /** @param array{'barcode'?: string, 'bundle_id': string, 'categories': list<CategoryReferenceInput|array<array-key, mixed>|\stdClass>, 'component_count': int, 'components': list<BundleComponentInput|array<array-key, mixed>|\stdClass>, 'created_at'?: string|\DateTimeInterface, 'delivery_configuration_status': string, 'description'?: string, 'external_reference_id'?: string, 'images': list<ImageAttachmentInput|array<array-key, mixed>|\stdClass>, 'inventory_availability'?: InventoryAvailabilityInput|array<array-key, mixed>|\stdClass, 'is_available_for_sale': bool, 'merchant_id'?: string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'modifier_set'?: array{'created_at'?: string|\DateTimeInterface, 'external_reference_id'?: string, 'merchant_id'?: string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'modifier_groups': list<ModifierSetGroupInput|array<array-key, mixed>|\stdClass>, 'modifier_set_id': string, 'name': string, 'status': string, 'updated_at'?: string|\DateTimeInterface, 'version': int, ...}|object|null, 'modifier_set_id': string|null, 'name': string, 'sku'?: string, 'status': string, 'unit_price_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'updated_at'?: string|\DateTimeInterface, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BundleInput')); }
     /** Barcode assigned to this sellable item.
      * @return string
@@ -87,6 +88,12 @@ final class BundleInput extends Model {
      */
     public function getImages(): array { return $this->get('images'); }
     public function hasImages(): bool { return $this->has('images'); }
+    /** Stock availability for one order line, returned on bundle reads and list rows. `available_quantity` counts whole bundles, up to 9,999 bundles and 9,999 license keys on the line. Flint routes tracked components together and checks each license key pool against the total quantity its components need per bundle. Both generated and pool-backed keys count toward the line's key limit. `status` is `routing_source_required` if tracked components need a usable routing source, `not_tracked` if no component tracks inventory or uses a license key pool, `out_of_stock` if the available quantity is zero, `low_stock` if at least one bundle is available and any pool is at or below its low-stock threshold, and `in_stock` otherwise. `inventory_routing_source` reports the source evaluated for tracked components and is `null` when there are none. Reading availability holds no stock and has no effect on `version`. Write responses and webhooks omit this field. See `is_available_for_sale` for sale status. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock.
+     * @return InventoryAvailabilityInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When inventory_availability is omitted; use hasInventoryAvailability() or valueOrDefault().
+     */
+    public function getInventoryAvailability(): mixed { return $this->get('inventory_availability'); }
+    public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** Whether the bundle can be sold now: it is `active`, has at least one component, every component's variant and product are `active`, and `delivery_configuration_status` isn't `action_required`. Stock isn't considered.
      * @return bool
      * @throws SdkError When is_available_for_sale is omitted; use hasIsAvailableForSale() or valueOrDefault().

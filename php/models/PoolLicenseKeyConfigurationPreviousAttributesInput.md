@@ -12,7 +12,7 @@ Request input.
 | `email_delivery_enabled` | Optional | boolean or null | Whether Flint emails keys to the buyer. Defaults to true. `email_delivery_enabled`: [declared alternatives](../models/GeneratedLicenseKeyConfigurationPreviousAttributesInput.md#generatedlicensekeyconfigurationpreviousattributesinputemail_delivery_enabled). |
 | `license_key_pool_id` | Optional | string or null | Active pool in this merchant and environment. Required when source is pool. `license_key_pool_id`: [declared alternatives](../models/LicenseKeyConfigurationPreviousAttributesInput.md#licensekeyconfigurationpreviousattributesinputlicense_key_pool_id). |
 | `source` | Optional | string or null | Source of the license keys. Values: `"pool"`. `source`: [declared alternatives](../models/PoolLicenseKeyConfigurationPreviousAttributesInput.md#poollicensekeyconfigurationpreviousattributesinputsource). |
-| `validity_period_days` | Optional | integer or null | Days from issuance until expiry. Null when keys do not expire. `validity_period_days`: [declared alternatives](../models/GeneratedLicenseKeyConfigurationPreviousAttributesInput.md#generatedlicensekeyconfigurationpreviousattributesinputvalidity_period_days). |
+| `validity_period_days` | Optional | integer or null | Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Null when keys do not expire. `validity_period_days`: [declared alternatives](../models/GeneratedLicenseKeyConfigurationPreviousAttributesInput.md#generatedlicensekeyconfigurationpreviousattributesinputvalidity_period_days). |
 
 ### PoolLicenseKeyConfigurationPreviousAttributesInput.activation_limit
 

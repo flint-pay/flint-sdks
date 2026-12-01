@@ -32,7 +32,7 @@ final class OrderLineItemFulfillmentQuantitiesInput extends Model {
      */
     public function getCanceledQuantity(): int { return $this->get('canceled_quantity'); }
     public function hasCanceledQuantity(): bool { return $this->has('canceled_quantity'); }
-    /** Whole-number quantity; fractional quantities are not supported. Quantity owned by failed fulfillments that kept their quantity. Failed fulfillments that released quantity own nothing; their quantity becomes unassigned again. Format: int64.
+    /** Whole-number quantity; fractional quantities are not supported. Quantity owned by failed fulfillments that kept their quantity. When a failed fulfillment releases quantity, its unrefunded units become unassigned again. Format: int64.
      * @return int
      * @throws SdkError When failed_quantity is omitted; use hasFailedQuantity() or valueOrDefault().
      */
@@ -50,13 +50,13 @@ final class OrderLineItemFulfillmentQuantitiesInput extends Model {
      */
     public function getRemovedQuantity(): int { return $this->get('removed_quantity'); }
     public function hasRemovedQuantity(): bool { return $this->has('removed_quantity'); }
-    /** Whole-number quantity; fractional quantities are not supported. Original quantity requiring fulfillment, in line units for a single item or component units for a bundle component. Equals the sum of the other six quantity fields. Format: int64.
+    /** Whole-number quantity; fractional quantities are not supported. Quantity requiring fulfillment, in line units for a single item or component units for a bundle component. Excludes units refunded before handoff and includes units removed by paid-order edits. Equals the sum of the other six quantity fields. Format: int64.
      * @return int
      * @throws SdkError When required_quantity is omitted; use hasRequiredQuantity() or valueOrDefault().
      */
     public function getRequiredQuantity(): int { return $this->get('required_quantity'); }
     public function hasRequiredQuantity(): bool { return $this->has('required_quantity'); }
-    /** Whole-number quantity; fractional quantities are not supported. Required quantity still available for assignment to a fulfillment, in any resolution mode. Includes quantity released by a failed fulfillment. Units reserved by pending_order_edit_id's edit can't be assigned until that edit ends. Format: int64.
+    /** Whole-number quantity; fractional quantities are not supported. Required quantity still available for assignment to a fulfillment, in any resolution mode. Includes unrefunded units released by a failed fulfillment. Units reserved by pending_order_edit_id's edit can't be assigned until that edit ends. Format: int64.
      * @return int
      * @throws SdkError When unassigned_quantity is omitted; use hasUnassignedQuantity() or valueOrDefault().
      */

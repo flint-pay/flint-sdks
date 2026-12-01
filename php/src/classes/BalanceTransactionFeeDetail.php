@@ -25,7 +25,7 @@ final class BalanceTransactionFeeDetail extends Model {
      */
     public function getPlatformFeeId(): ?string { return $this->get('platform_fee_id'); }
     public function hasPlatformFeeId(): bool { return $this->has('platform_fee_id'); }
-    /** Who charged this fee. flint includes Flint's processing and add-on fees; platform_fee is the partner app's fee. Value enum: "flint", "platform_fee".
+    /** Who charged this fee. Value enum: "flint", "platform_fee", "processor_fee".
      * @return string
      */
     public function getType(): string { return $this->get('type'); }

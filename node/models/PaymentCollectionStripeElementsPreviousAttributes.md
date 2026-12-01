@@ -11,6 +11,7 @@
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `amount_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Amount and currency used to initialize the payment form. `amount_money`: [declared alternatives](../models/PaymentCollectionStripeElementsPreviousAttributes.md#paymentcollectionstripeelementspreviousattributesamount_money). |
+| `capture_method` | Optional | string or null | Present on payments that use manual capture. Pass this value as captureMethod when you create Stripe Elements. Values: `"manual"`. `capture_method`: [declared alternatives](../models/PaymentCollectionStripeElementsPreviousAttributes.md#paymentcollectionstripeelementspreviousattributescapture_method). |
 | `digital_wallets` | Optional | Array of string or null | Deprecated: use payment_options. Digital wallets that the payment form can offer. Removed in a later release. `digital_wallets`: [declared alternatives](../models/PaymentCollectionStripeElementsPreviousAttributes.md#paymentcollectionstripeelementspreviousattributesdigital_wallets). |
 | `mode` | Optional | string or null | Whether Elements is collecting a payment source for an immediate payment or a setup source for future use. Values: `"payment"`, `"setup"`. `mode`: [declared alternatives](../models/PaymentCollectionStripeElementsPreviousAttributes.md#paymentcollectionstripeelementspreviousattributesmode). |
 | `next_step` | Optional | string or null | Browser collection operation to perform before calling submit_to. Values: `"collect_setup_payment_source"`, `"create_confirmation_token"`. `next_step`: [declared alternatives](../models/PaymentCollectionStripeElementsPreviousAttributes.md#paymentcollectionstripeelementspreviousattributesnext_step). |
@@ -47,6 +48,20 @@ Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_mon
 ### PaymentCollectionStripeElementsPreviousAttributes.amount_money variant 1.currency
 
 Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
+
+### PaymentCollectionStripeElementsPreviousAttributes.capture_method
+
+### PaymentCollectionStripeElementsPreviousAttributes.capture_method variant 1
+
+anyOf variant 1: Present on payments that use manual capture. Pass this value as captureMethod when you create Stripe Elements..
+
+- Value shape: string. Present on payments that use manual capture. Pass this value as captureMethod when you create Stripe Elements. Values: `"manual"`.
+
+### PaymentCollectionStripeElementsPreviousAttributes.capture_method variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Present on payments that use manual capture. Pass this value as captureMethod when you create Stripe Elements. 
 
 ### PaymentCollectionStripeElementsPreviousAttributes.digital_wallets
 

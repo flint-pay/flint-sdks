@@ -16,7 +16,7 @@ The `variant` variant of `ReturnReplacementLineItemInput`.
 | `name` | Optional | string | Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. |
 | `quantity` | Required | integer | Whole-number quantity; fractional quantities are not supported. Format: `int64`. |
 | `sku` | Optional | string | SKU of the replacement item. minLength: `1`. |
-| `tax` | Optional | [ReturnReplacementTaxRequest](../models/ReturnReplacementTaxRequest.md#returnreplacementtaxrequest) | Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse an unambiguous original calculation for matching returned merchandise at the original destination. Automatic and callback orders calculate their own tax. External tax for replacement merchandise. Allowed only on merchant requests for external-tax orders. |
+| `tax` | Optional | [ReturnReplacementTaxRequest](../models/ReturnReplacementTaxRequest.md#returnreplacementtaxrequest) and object | Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse an unambiguous original calculation for matching returned merchandise at the original destination. Automatic and callback orders calculate their own tax. External tax calculation for this catalog replacement. Its taxability comes from the catalog. Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse an unambiguous original calculation for matching returned merchandise at the original destination. Automatic and callback orders calculate their own tax. External tax for replacement merchandise. Allowed only on merchant requests for external-tax orders. External tax calculation for this catalog replacement. Its taxability comes from the catalog. `tax`: [field definitions](../models/ReturnReplacementLineItemInputBundle.md#returnreplacementlineiteminputbundletax). |
 | `type` | Required | string | The source of the replacement merchandise: variant, bundle, or custom. Values: `"variant"`. |
 | `unit_price_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `unit_price_money`: [field definitions](../models/ReturnReplacementLineItemInputBundle.md#returnreplacementlineiteminputbundleunit_price_money). |
 | `variant_id` | Required | string | ID of the variant to send. Used when `type` is `variant`. minLength: `1`. Example: `"var_01KEZF7C004GSH2KT8CNYVMHGX"`. |
@@ -24,6 +24,10 @@ The `variant` variant of `ReturnReplacementLineItemInput`.
 ### ReturnReplacementLineItemInputVariant.fulfillment
 
 Field definitions: [ReturnReplacementLineItemInputBundle.fulfillment](../models/ReturnReplacementLineItemInputBundle.md#returnreplacementlineiteminputbundlefulfillment).
+
+### ReturnReplacementLineItemInputVariant.tax
+
+Field definitions: [ReturnReplacementLineItemInputBundle.tax](../models/ReturnReplacementLineItemInputBundle.md#returnreplacementlineiteminputbundletax).
 
 ### ReturnReplacementLineItemInputVariant.unit_price_money
 

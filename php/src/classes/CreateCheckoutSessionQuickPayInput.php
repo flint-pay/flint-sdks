@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read CheckoutBuyerFieldsRequestInput|array<array-key, mixed>|\stdClass $buyer_fields
+ * @property-read list<CustomFieldRequestInput|array<array-key, mixed>|\stdClass> $custom_fields
  * @property-read CheckoutCustomTextWriteConfigInput|array<array-key, mixed>|\stdClass $custom_text
  * @property-read string $customer_id
  * @property-read list<string> $delivery_method_ids
@@ -27,14 +28,20 @@ namespace Flint;
  * @property-read string $type
  * Presence-aware input; omitted fields throw when accessed. */
 final class CreateCheckoutSessionQuickPayInput extends Model {
-    /** @param array{'buyer_fields'?: CheckoutBuyerFieldsRequestInput|array<array-key, mixed>|\stdClass, 'custom_text'?: CheckoutCustomTextWriteConfigInput|array<array-key, mixed>|\stdClass, 'customer_id'?: string, 'delivery_method_ids'?: list<string>, 'discounts'?: list<CreateCheckoutSessionDiscountInput|array<array-key, mixed>|\stdClass>, 'expires_in_seconds'?: int, 'external_reference_id'?: string, 'legal'?: CheckoutLegalConfigRequestInput|array<array-key, mixed>|\stdClass, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'page_origin'?: string, 'payment_return_url'?: string, 'payments'?: CheckoutPaymentConfigRequestInput|array<array-key, mixed>|\stdClass, 'platform_fee'?: PlatformFeeRequestInput|array<array-key, mixed>|\stdClass, 'platform_fee_rule'?: PlatformFeeRuleRequestInput|array<array-key, mixed>|\stdClass, 'prefill'?: CheckoutPrefillRequestInput|array<array-key, mixed>|\stdClass, 'promotion_config'?: CheckoutPromotionConfigRequestInput|array<array-key, mixed>|\stdClass, 'quick_pay_item': CheckoutQuickPayItemRequestInput|array<array-key, mixed>|\stdClass, 'redirects'?: CheckoutRedirectsRequestInput|array<array-key, mixed>|\stdClass, 'surface'?: string, 'tax'?: CheckoutTaxConfigRequestInput|array<array-key, mixed>|\stdClass, 'theme'?: ThemeConfigRequestInput|array<array-key, mixed>|\stdClass, 'tip'?: CheckoutTipConfigRequestInput|array<array-key, mixed>|\stdClass, 'type': string}|object $values */
+    /** @param array{'buyer_fields'?: CheckoutBuyerFieldsRequestInput|array<array-key, mixed>|\stdClass, 'custom_fields'?: list<CustomFieldRequestInput|array<array-key, mixed>|\stdClass>, 'custom_text'?: CheckoutCustomTextWriteConfigInput|array<array-key, mixed>|\stdClass, 'customer_id'?: string, 'delivery_method_ids'?: list<string>, 'discounts'?: list<CreateCheckoutSessionDiscountInput|array<array-key, mixed>|\stdClass>, 'expires_in_seconds'?: int, 'external_reference_id'?: string, 'legal'?: CheckoutLegalConfigRequestInput|array<array-key, mixed>|\stdClass, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'page_origin'?: string, 'payment_return_url'?: string, 'payments'?: CheckoutPaymentConfigRequestInput|array<array-key, mixed>|\stdClass, 'platform_fee'?: PlatformFeeRequestInput|array<array-key, mixed>|\stdClass, 'platform_fee_rule'?: PlatformFeeRuleRequestInput|array<array-key, mixed>|\stdClass, 'prefill'?: CheckoutPrefillRequestInput|array<array-key, mixed>|\stdClass, 'promotion_config'?: CheckoutPromotionConfigRequestInput|array<array-key, mixed>|\stdClass, 'quick_pay_item': CheckoutQuickPayItemRequestInput|array<array-key, mixed>|\stdClass, 'redirects'?: CheckoutRedirectsRequestInput|array<array-key, mixed>|\stdClass, 'surface'?: string, 'tax'?: CheckoutTaxConfigRequestInput|array<array-key, mixed>|\stdClass, 'theme'?: ThemeConfigRequestInput|array<array-key, mixed>|\stdClass, 'tip'?: CheckoutTipConfigRequestInput|array<array-key, mixed>|\stdClass, 'type': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateCheckoutSessionQuickPayInput')); }
-    /** What checkout asks the buyer for. Each field you leave out uses your checkout settings.
+    /** What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here.
      * @return CheckoutBuyerFieldsRequestInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When buyer_fields is omitted; use hasBuyerFields() or valueOrDefault().
      */
     public function getBuyerFields(): mixed { return $this->get('buyer_fields'); }
     public function hasBuyerFields(): bool { return $this->has('buyer_fields'); }
+    /** Questions owned by this session, in display order. Keys must be unique. Allowed for order, quick_pay and subscription_plan sessions. Orders from payment links already have the link’s answers. To change an order session’s questions, replace the session. maxItems: 20. [] (Value): {@see CustomFieldRequestInput}. A question for the buyer during checkout. The key identifies the answer and the array determines display order.
+     * @return list<CustomFieldRequestInput|array<array-key, mixed>|\stdClass>
+     * @throws SdkError When custom_fields is omitted; use hasCustomFields() or valueOrDefault().
+     */
+    public function getCustomFields(): array { return $this->get('custom_fields'); }
+    public function hasCustomFields(): bool { return $this->has('custom_fields'); }
     /** Custom text for this session's checkout: an order summary message and a shipping address label. Custom checkout text you supply when creating a checkout session: an order summary message and a shipping address label.
      * @return CheckoutCustomTextWriteConfigInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When custom_text is omitted; use hasCustomText() or valueOrDefault().
@@ -107,7 +114,7 @@ final class CreateCheckoutSessionQuickPayInput extends Model {
      */
     public function getPlatformFee(): mixed { return $this->get('platform_fee'); }
     public function hasPlatformFee(): bool { return $this->has('platform_fee'); }
-    /** The platform fee rule for payments the session creates. Only a partner app install token can set or remove a platform fee rule. Replaced as a whole: send every field you want to keep.
+    /** The platform fee rule for payments the session creates. Only a partner app install token can set it when creating an order, quick_pay, or subscription_plan session. Use replace_checkout_session_id to inherit the original session's rule. Once created, a session's rule cannot be changed or removed. Replaced as a whole: send every field you want to keep.
      * @return PlatformFeeRuleRequestInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When platform_fee_rule is omitted; use hasPlatformFeeRule() or valueOrDefault().
      */

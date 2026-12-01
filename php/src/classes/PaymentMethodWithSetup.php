@@ -19,9 +19,11 @@ namespace Flint;
  * @property-read string $updated_at
  * @property-read string $usage
  * @property-read ?StripeClientSetup $client_setup
+ * @property-read ?PaymentErrorSummary $last_payment_error
+ * @property-read ?string $setup_consent_text
  * Presence-aware response; omitted optional fields return null. */
 final class PaymentMethodWithSetup extends Model {
-    /** @param array{'card'?: mixed, 'consent': mixed, 'created_at': string, 'customer'?: mixed, 'customer_id': string, 'fingerprint'?: string, 'is_default': bool, 'is_removing': bool, 'merchant_id': string, 'origin'?: string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string, 'usage': string, 'client_setup'?: mixed, ...}|object $values */
+    /** @param array{'card'?: mixed, 'consent': mixed, 'created_at': string, 'customer'?: mixed, 'customer_id': string, 'fingerprint'?: string, 'is_default': bool, 'is_removing': bool, 'merchant_id': string, 'origin'?: string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string, 'usage': string, 'client_setup'?: mixed, 'last_payment_error'?: mixed, 'setup_consent_text'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentMethodWithSetup')); }
     /** Brand, expiry and last four digits. Present when `type` is `card`. Card details on a payment method: brand, expiration month and year, last four digits, and the wallet when one was used.
      * @return ?CardDetails
@@ -68,7 +70,7 @@ final class PaymentMethodWithSetup extends Model {
      */
     public function getMerchantId(): string { return $this->get('merchant_id'); }
     public function hasMerchantId(): bool { return $this->has('merchant_id'); }
-    /** `imported` for a saved card that Flint migrated from another processor account. Omitted for other cards. Value enum: "imported".
+    /** `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. Value enum: "imported".
      * @return ?string
      */
     public function getOrigin(): ?string { return $this->get('origin'); }
@@ -103,9 +105,19 @@ final class PaymentMethodWithSetup extends Model {
      */
     public function getUsage(): string { return $this->get('usage'); }
     public function hasUsage(): bool { return $this->has('usage'); }
-    /** Present when the buyer must complete processor setup before using this payment method. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret.
+    /** Stripe.js collection configuration or an issuer authentication action. Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now. setup_collection is guidance instead and never carries a secret.
      * @return ?StripeClientSetup
      */
     public function getClientSetup(): ?StripeClientSetup { return $this->get('client_setup'); }
     public function hasClientSetup(): bool { return $this->has('client_setup'); }
+    /** The reason a card confirmation failed. Present when the card was declined. A summary of why a payment attempt failed, with a normalized error code, a message, the failure time, and remediation.
+     * @return ?PaymentErrorSummary
+     */
+    public function getLastPaymentError(): ?PaymentErrorSummary { return $this->get('last_payment_error'); }
+    public function hasLastPaymentError(): bool { return $this->has('last_payment_error'); }
+    /** Wording to show the buyer before they submit this card setup. Present when Flint supplies the wording. After the card becomes active, consent records the wording and when the buyer submitted it.
+     * @return ?string
+     */
+    public function getSetupConsentText(): ?string { return $this->get('setup_consent_text'); }
+    public function hasSetupConsentText(): bool { return $this->has('setup_consent_text'); }
 }

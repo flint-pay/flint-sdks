@@ -4,6 +4,7 @@ namespace Flint;
 /**
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $amount_money
  * @property-read list<RefundChargeAllocationInput|array<array-key, mixed>|\stdClass> $charge_allocations
+ * @property-read list<string> $claimed_credit_note_ids
  * @property-read string|\DateTimeInterface $created_at
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $credit_adjustment_money
  * @property-read string $credit_note_id
@@ -20,6 +21,7 @@ namespace Flint;
  * @property-read array{'buyer_contact'?: CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass, 'closed_at'?: string|\DateTimeInterface, 'closed_reason'?: string, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'deferred_promotions': list<DeferredPromotionInput|array<array-key, mixed>|\stdClass>, 'fulfillment_status'?: string, 'governing_delivery_selection_id': string|null, 'order_id': string, 'order_number'?: string, 'paid_at': string|\DateTimeInterface|null, 'payment_intent_ids'?: list<string>, 'payment_status': string, 'pricing_amounts': PricingAmountsInput|array<array-key, mixed>|\stdClass, 'refund_status': string, 'settlement_amounts': OrderSettlementAmountsInput|array<array-key, mixed>|\stdClass, 'status': string, 'supported_actions'?: list<string>, 'updated_at'?: string|\DateTimeInterface, ...}|object|null $order
  * @property-read string $order_edit_id
  * @property-read string $order_id
+ * @property-read string $origin
  * @property-read array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'capture_method'?: string, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'dispute_status': string, 'order_id'?: string, 'payment_intent_id': string, 'payment_source'?: PaymentSourceSummaryInput|array<array-key, mixed>|\stdClass, 'refund_status'?: string, 'status': string, 'supported_actions'?: list<string>, 'updated_at'?: string|\DateTimeInterface, 'version': int, ...}|object|null $payment_intent
  * @property-read string $payment_intent_id
  * @property-read list<PaymentRefundInput|array<array-key, mixed>|\stdClass> $payment_refunds
@@ -44,7 +46,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class RefundInput extends Model {
-    /** @param array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'charge_allocations'?: list<RefundChargeAllocationInput|array<array-key, mixed>|\stdClass>, 'created_at': string|\DateTimeInterface, 'credit_adjustment_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'credit_note_id'?: string, 'customer'?: array{'created_at'?: string|\DateTimeInterface, 'customer_id': string, 'email': string|null, 'name': string|null, 'phone': string|null, 'status': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'customer_id'?: string, 'external_reference_id'?: string, 'failure_reason'?: string, 'idempotency_key': string|null, 'initiated_by': string, 'invoice_id'?: string, 'line_item_allocations'?: list<RefundLineItemAllocationInput|array<array-key, mixed>|\stdClass>, 'merchant_id': string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'order'?: array{'buyer_contact'?: CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass, 'closed_at'?: string|\DateTimeInterface, 'closed_reason'?: string, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'deferred_promotions': list<DeferredPromotionInput|array<array-key, mixed>|\stdClass>, 'fulfillment_status'?: string, 'governing_delivery_selection_id': string|null, 'order_id': string, 'order_number'?: string, 'paid_at': string|\DateTimeInterface|null, 'payment_intent_ids'?: list<string>, 'payment_status': string, 'pricing_amounts': PricingAmountsInput|array<array-key, mixed>|\stdClass, 'refund_status': string, 'settlement_amounts': OrderSettlementAmountsInput|array<array-key, mixed>|\stdClass, 'status': string, 'supported_actions'?: list<string>, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'order_edit_id'?: string, 'order_id'?: string, 'payment_intent'?: array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'capture_method'?: string, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'dispute_status': string, 'order_id'?: string, 'payment_intent_id': string, 'payment_source'?: PaymentSourceSummaryInput|array<array-key, mixed>|\stdClass, 'refund_status'?: string, 'status': string, 'supported_actions'?: list<string>, 'updated_at'?: string|\DateTimeInterface, 'version': int, ...}|object|null, 'payment_intent_id'?: string, 'payment_refunds'?: list<PaymentRefundInput|array<array-key, mixed>|\stdClass>, 'payment_review_id'?: string, 'pending_reason': string|null, 'processed_by': string, 'reason': string|null, 'reason_message'?: string, 'refund_id': string, 'refund_platform_fee': bool, 'refund_reference'?: string, 'refunded_at'?: string|\DateTimeInterface, 'refunded_tip_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'return_id'?: string, 'return_resolution_id'?: string, 'status': string, 'succeeded_at'?: string|\DateTimeInterface, 'tax_breakdown_refunds'?: list<RefundTaxBreakdownRefundInput|array<array-key, mixed>|\stdClass>, 'tender_allocations'?: list<RefundTenderAllocationInput|array<array-key, mixed>|\stdClass>, 'unissued_gift_card_recoveries'?: list<RefundUnissuedGiftCardRecoveryInput|array<array-key, mixed>|\stdClass>, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
+    /** @param array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'charge_allocations'?: list<RefundChargeAllocationInput|array<array-key, mixed>|\stdClass>, 'claimed_credit_note_ids'?: list<string>, 'created_at': string|\DateTimeInterface, 'credit_adjustment_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'credit_note_id'?: string, 'customer'?: array{'created_at'?: string|\DateTimeInterface, 'customer_id': string, 'email': string|null, 'name': string|null, 'phone': string|null, 'status': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'customer_id'?: string, 'external_reference_id'?: string, 'failure_reason'?: string, 'idempotency_key': string|null, 'initiated_by': string, 'invoice_id'?: string, 'line_item_allocations'?: list<RefundLineItemAllocationInput|array<array-key, mixed>|\stdClass>, 'merchant_id': string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'order'?: array{'buyer_contact'?: CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass, 'closed_at'?: string|\DateTimeInterface, 'closed_reason'?: string, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'deferred_promotions': list<DeferredPromotionInput|array<array-key, mixed>|\stdClass>, 'fulfillment_status'?: string, 'governing_delivery_selection_id': string|null, 'order_id': string, 'order_number'?: string, 'paid_at': string|\DateTimeInterface|null, 'payment_intent_ids'?: list<string>, 'payment_status': string, 'pricing_amounts': PricingAmountsInput|array<array-key, mixed>|\stdClass, 'refund_status': string, 'settlement_amounts': OrderSettlementAmountsInput|array<array-key, mixed>|\stdClass, 'status': string, 'supported_actions'?: list<string>, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'order_edit_id'?: string, 'order_id'?: string, 'origin': string, 'payment_intent'?: array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'capture_method'?: string, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'dispute_status': string, 'order_id'?: string, 'payment_intent_id': string, 'payment_source'?: PaymentSourceSummaryInput|array<array-key, mixed>|\stdClass, 'refund_status'?: string, 'status': string, 'supported_actions'?: list<string>, 'updated_at'?: string|\DateTimeInterface, 'version': int, ...}|object|null, 'payment_intent_id'?: string, 'payment_refunds'?: list<PaymentRefundInput|array<array-key, mixed>|\stdClass>, 'payment_review_id'?: string, 'pending_reason': string|null, 'processed_by': string, 'reason': string|null, 'reason_message'?: string, 'refund_id': string, 'refund_platform_fee': bool, 'refund_reference'?: string, 'refunded_at'?: string|\DateTimeInterface, 'refunded_tip_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'return_id'?: string, 'return_resolution_id'?: string, 'status': string, 'succeeded_at'?: string|\DateTimeInterface, 'tax_breakdown_refunds'?: list<RefundTaxBreakdownRefundInput|array<array-key, mixed>|\stdClass>, 'tender_allocations'?: list<RefundTenderAllocationInput|array<array-key, mixed>|\stdClass>, 'unissued_gift_card_recoveries'?: list<RefundUnissuedGiftCardRecoveryInput|array<array-key, mixed>|\stdClass>, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('RefundInput')); }
     /** Total refunded across all tenders, including `refunded_tip_money`. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
@@ -58,6 +60,12 @@ final class RefundInput extends Model {
      */
     public function getChargeAllocations(): array { return $this->get('charge_allocations'); }
     public function hasChargeAllocations(): bool { return $this->has('charge_allocations'); }
+    /** Credit notes whose balances the direct refund claimed. Omitted when the refund was issued through a credit note. [] (Value): string. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H".
+     * @return list<string>
+     * @throws SdkError When claimed_credit_note_ids is omitted; use hasClaimedCreditNoteIds() or valueOrDefault().
+     */
+    public function getClaimedCreditNoteIds(): array { return $this->get('claimed_credit_note_ids'); }
+    public function hasClaimedCreditNoteIds(): bool { return $this->has('claimed_credit_note_ids'); }
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When created_at is omitted; use hasCreatedAt() or valueOrDefault().
@@ -70,7 +78,7 @@ final class RefundInput extends Model {
      */
     public function getCreditAdjustmentMoney(): mixed { return $this->get('credit_adjustment_money'); }
     public function hasCreditAdjustmentMoney(): bool { return $this->has('credit_adjustment_money'); }
-    /** ID of the credit note this refund paid out. Present only on refunds issued through a credit note. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H".
+    /** The credit note that requested the refund or whose balance the direct refund claimed. Omitted if a direct refund claimed more than one note. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H".
      * @return string
      * @throws SdkError When credit_note_id is omitted; use hasCreditNoteId() or valueOrDefault().
      */
@@ -112,7 +120,7 @@ final class RefundInput extends Model {
      */
     public function getInitiatedBy(): string { return $this->get('initiated_by'); }
     public function hasInitiatedBy(): bool { return $this->has('initiated_by'); }
-    /** ID of the invoice whose credit note this refund paid out. Present only on refunds issued through a credit note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+    /** The invoice for a refund issued through a credit note or a direct refund that claimed credit from a note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
      * @return string
      * @throws SdkError When invoice_id is omitted; use hasInvoiceId() or valueOrDefault().
      */
@@ -154,6 +162,12 @@ final class RefundInput extends Model {
      */
     public function getOrderId(): string { return $this->get('order_id'); }
     public function hasOrderId(): bool { return $this->has('order_id'); }
+    /** `flint` for a refund created in Flint, or `provider_dashboard` for a refund made outside Flint on a payment Flint created. Value enum: "flint", "provider_dashboard", "imported".
+     * @return string
+     * @throws SdkError When origin is omitted; use hasOrigin() or valueOrDefault().
+     */
+    public function getOrigin(): string { return $this->get('origin'); }
+    public function hasOrigin(): bool { return $this->has('origin'); }
     /** Present only when `expand` includes `payment_intent`; `null` when expanded and there is no related payment intent. anyOf[1] (Value): {@see ExpandedPaymentIntentSummaryInput}. A payment intent's summary fields, including amount, status, and capture method, returned when the payment intent is expanded. anyOf[2] (Value): null.
      * @return array{'amount_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'capture_method'?: string, 'created_at'?: string|\DateTimeInterface, 'customer_id'?: string, 'dispute_status': string, 'order_id'?: string, 'payment_intent_id': string, 'payment_source'?: PaymentSourceSummaryInput|array<array-key, mixed>|\stdClass, 'refund_status'?: string, 'status': string, 'supported_actions'?: list<string>, 'updated_at'?: string|\DateTimeInterface, 'version': int, ...}|object|null
      * @throws SdkError When payment_intent is omitted; use hasPaymentIntent() or valueOrDefault().
@@ -178,7 +192,7 @@ final class RefundInput extends Model {
      */
     public function getPaymentReviewId(): string { return $this->get('payment_review_id'); }
     public function hasPaymentReviewId(): bool { return $this->has('payment_review_id'); }
-    /** Why a pending refund is waiting. `null` when `status` isn't `pending`, or when the refund is on its way without review. Value enum: "manual_review", null.
+    /** Why a pending refund is waiting. `null` when the refund has no reported hold or its status is no longer `pending`. Value enum: "manual_review", "awaiting_split_recovery", null.
      * @return string|null
      * @throws SdkError When pending_reason is omitted; use hasPendingReason() or valueOrDefault().
      */

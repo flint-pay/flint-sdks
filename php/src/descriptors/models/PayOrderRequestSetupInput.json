@@ -1,1 +1,1 @@
-{"shared":"PayOrderRequestSetup","dependencies":["MoneyValue","PayOrderRequestSetup","PaymentSourceCredentialStripePaymentMethod","SharedCodec2299","SharedCodec2300","SharedCodec2301","SharedCodec2316","SharedCodec2317"]}
+{"shared":"PayOrderRequestSetup","dependencies":["MoneyValue","PayOrderRequestSetup","PaymentSourceCredentialStripePaymentMethod","SharedCodec2373","SharedCodec2374","SharedCodec2375","SharedCodec2376","SharedCodec2377","SharedCodec2392","SharedCodec2393"]}

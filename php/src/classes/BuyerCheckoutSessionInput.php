@@ -5,11 +5,14 @@ namespace Flint;
  * @property-read BuyerOrderPaymentAttemptInput|array<array-key, mixed>|\stdClass $active_payment_attempt
  * @property-read CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass $buyer_contact
  * @property-read CheckoutBuyerFieldsInput|array<array-key, mixed>|\stdClass $buyer_fields
+ * @property-read bool $can_apply_customer_prices
  * @property-read bool $can_apply_promotion_code
+ * @property-read bool $can_identify_customer
  * @property-read bool $can_save_payment_method
  * @property-read bool $can_save_payment_method_with_phone
  * @property-read string $checkout_session_id
  * @property-read string|\DateTimeInterface $created_at
+ * @property-read list<CustomFieldInput|array<array-key, mixed>|\stdClass> $custom_fields
  * @property-read CheckoutCustomTextConfigInput|array<array-key, mixed>|\stdClass $custom_text
  * @property-read string $customer_account_url
  * @property-read string $customer_id
@@ -20,6 +23,7 @@ namespace Flint;
  * @property-read string|\DateTimeInterface $expires_at
  * @property-read int $expires_in_seconds
  * @property-read CheckoutGiftCardChallengeInput|array<array-key, mixed>|\stdClass $gift_card_challenge
+ * @property-read LicenseKeyInventoryAvailabilityInput|array<array-key, mixed>|\stdClass $inventory_availability
  * @property-read string $invoice_id
  * @property-read bool $is_in_recovery
  * @property-read CheckoutLegalConfigInput|array<array-key, mixed>|\stdClass $legal
@@ -65,7 +69,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class BuyerCheckoutSessionInput extends Model {
-    /** @param array{'active_payment_attempt'?: BuyerOrderPaymentAttemptInput|array<array-key, mixed>|\stdClass, 'buyer_contact'?: CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass, 'buyer_fields'?: CheckoutBuyerFieldsInput|array<array-key, mixed>|\stdClass, 'can_apply_promotion_code': bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_session_id': string, 'created_at': string|\DateTimeInterface, 'custom_text'?: CheckoutCustomTextConfigInput|array<array-key, mixed>|\stdClass, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: CheckoutCustomerPrefillInput|array<array-key, mixed>|\stdClass, 'delivery'?: CheckoutDerivedDeliveryResourceInput|array<array-key, mixed>|\stdClass, 'delivery_method_ids': list<string>, 'delivery_selection_required': bool, 'expires_at'?: string|\DateTimeInterface, 'expires_in_seconds'?: int, 'gift_card_challenge'?: CheckoutGiftCardChallengeInput|array<array-key, mixed>|\stdClass, 'invoice_id'?: string, 'is_in_recovery': bool, 'legal'?: CheckoutLegalConfigInput|array<array-key, mixed>|\stdClass, 'merchant_icon'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_id': string, 'merchant_logo'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_name'?: string, 'merchant_support'?: CheckoutMerchantSupportInput|array<array-key, mixed>|\stdClass, 'order_id'?: string, 'page_origin'?: string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: BuyerPaymentCollectionInput|array<array-key, mixed>|\stdClass, 'payment_intent_ids'?: list<string>, 'payment_link_id'?: string, 'payment_link_image'?: ImageInput|array<array-key, mixed>|\stdClass, 'payment_method_save'?: CheckoutPaymentMethodSaveInput|array<array-key, mixed>|\stdClass, 'payment_return_url'?: string, 'payments'?: CheckoutPaymentConfigInput|array<array-key, mixed>|\stdClass, 'prefill'?: CheckoutPrefillInput|array<array-key, mixed>|\stdClass, 'problems': list<BuyerCheckoutProblemResourceInput|array<array-key, mixed>|\stdClass>, 'promotion_config'?: CheckoutPromotionConfigInput|array<array-key, mixed>|\stdClass, 'recovery_expires_at'?: string|\DateTimeInterface|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: CheckoutRedirectsInput|array<array-key, mixed>|\stdClass, 'refunds'?: list<BuyerRefundInput|array<array-key, mixed>|\stdClass>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: BuyerSetupCollectionInput|array<array-key, mixed>|\stdClass, 'shop_id'?: string, 'show_flint_mark'?: bool, 'status': string, 'subscription_plan_id'?: string, 'subscription_terms'?: CheckoutSubscriptionTermsInput|array<array-key, mixed>|\stdClass, 'superseding_checkout_session_id'?: string, 'surface': string, 'tax'?: CheckoutSessionTaxInput|array<array-key, mixed>|\stdClass, 'terminal_reason'?: string, 'theme'?: CheckoutThemeInput|array<array-key, mixed>|\stdClass, 'tip'?: CheckoutTipConfigInput|array<array-key, mixed>|\stdClass, 'type': string, 'updated_at': string|\DateTimeInterface, 'url'?: string, 'version': int, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: BuyerOrderPaymentAttemptInput|array<array-key, mixed>|\stdClass, 'buyer_contact'?: CheckoutBuyerContactInput|array<array-key, mixed>|\stdClass, 'buyer_fields'?: CheckoutBuyerFieldsInput|array<array-key, mixed>|\stdClass, 'can_apply_customer_prices'?: bool, 'can_apply_promotion_code': bool, 'can_identify_customer'?: bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_session_id': string, 'created_at': string|\DateTimeInterface, 'custom_fields'?: list<CustomFieldInput|array<array-key, mixed>|\stdClass>, 'custom_text'?: CheckoutCustomTextConfigInput|array<array-key, mixed>|\stdClass, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: CheckoutCustomerPrefillInput|array<array-key, mixed>|\stdClass, 'delivery'?: CheckoutDerivedDeliveryResourceInput|array<array-key, mixed>|\stdClass, 'delivery_method_ids': list<string>, 'delivery_selection_required': bool, 'expires_at'?: string|\DateTimeInterface, 'expires_in_seconds'?: int, 'gift_card_challenge'?: CheckoutGiftCardChallengeInput|array<array-key, mixed>|\stdClass, 'inventory_availability'?: LicenseKeyInventoryAvailabilityInput|array<array-key, mixed>|\stdClass, 'invoice_id'?: string, 'is_in_recovery': bool, 'legal'?: CheckoutLegalConfigInput|array<array-key, mixed>|\stdClass, 'merchant_icon'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_id': string, 'merchant_logo'?: ImageInput|array<array-key, mixed>|\stdClass, 'merchant_name'?: string, 'merchant_support'?: CheckoutMerchantSupportInput|array<array-key, mixed>|\stdClass, 'order_id'?: string, 'page_origin'?: string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: BuyerPaymentCollectionInput|array<array-key, mixed>|\stdClass, 'payment_intent_ids'?: list<string>, 'payment_link_id'?: string, 'payment_link_image'?: ImageInput|array<array-key, mixed>|\stdClass, 'payment_method_save'?: CheckoutPaymentMethodSaveInput|array<array-key, mixed>|\stdClass, 'payment_return_url'?: string, 'payments'?: CheckoutPaymentConfigInput|array<array-key, mixed>|\stdClass, 'prefill'?: CheckoutPrefillInput|array<array-key, mixed>|\stdClass, 'problems': list<BuyerCheckoutProblemResourceInput|array<array-key, mixed>|\stdClass>, 'promotion_config'?: CheckoutPromotionConfigInput|array<array-key, mixed>|\stdClass, 'recovery_expires_at'?: string|\DateTimeInterface|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: CheckoutRedirectsInput|array<array-key, mixed>|\stdClass, 'refunds'?: list<BuyerRefundInput|array<array-key, mixed>|\stdClass>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: BuyerSetupCollectionInput|array<array-key, mixed>|\stdClass, 'shop_id'?: string, 'show_flint_mark'?: bool, 'status': string, 'subscription_plan_id'?: string, 'subscription_terms'?: CheckoutSubscriptionTermsInput|array<array-key, mixed>|\stdClass, 'superseding_checkout_session_id'?: string, 'surface': string, 'tax'?: CheckoutSessionTaxInput|array<array-key, mixed>|\stdClass, 'terminal_reason'?: string, 'theme'?: CheckoutThemeInput|array<array-key, mixed>|\stdClass, 'tip'?: CheckoutTipConfigInput|array<array-key, mixed>|\stdClass, 'type': string, 'updated_at': string|\DateTimeInterface, 'url'?: string, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerCheckoutSessionInput')); }
     /** The payment attempt now collecting this checkout's order, the same attempt as the order's active_payment_attempt. Read it to recover after losing a pay response, and resume it only when is_resumable is true. Omitted when no attempt is active. Pending actions that open a URL are left out; the pay response carries them. An attempt to pay an order.
      * @return BuyerOrderPaymentAttemptInput|array<array-key, mixed>|\stdClass
@@ -79,18 +83,30 @@ final class BuyerCheckoutSessionInput extends Model {
      */
     public function getBuyerContact(): mixed { return $this->get('buyer_contact'); }
     public function hasBuyerContact(): bool { return $this->has('buyer_contact'); }
-    /** What checkout asks the buyer for. Each field you leave out uses your checkout settings.
+    /** What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here.
      * @return CheckoutBuyerFieldsInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When buyer_fields is omitted; use hasBuyerFields() or valueOrDefault().
      */
     public function getBuyerFields(): mixed { return $this->get('buyer_fields'); }
     public function hasBuyerFields(): bool { return $this->has('buyer_fields'); }
+    /** Whether the order is eligible for repricing and the merchant has an active price list with at least one price. This flag is independent of the buyer's email. Returned only to the checkout credential. Returned only to the checkout credential; never in webhook payloads.
+     * @return bool
+     * @throws SdkError When can_apply_customer_prices is omitted; use hasCanApplyCustomerPrices() or valueOrDefault().
+     */
+    public function getCanApplyCustomerPrices(): bool { return $this->get('can_apply_customer_prices'); }
+    public function hasCanApplyCustomerPrices(): bool { return $this->has('can_apply_customer_prices'); }
     /** Whether to offer promotion-code entry now. True only while the session is open, is not in recovery, and merchant promotion policy allows codes. An explicit promotion_config.codes_enabled wins; null offers entry only when this merchant has an active code promotion whose schedule includes now, in the session's environment. Recomputed on each read. This hint does not change code admission: checkout lifecycle, promotion_config, and merchant policy still apply.
      * @return bool
      * @throws SdkError When can_apply_promotion_code is omitted; use hasCanApplyPromotionCode() or valueOrDefault().
      */
     public function getCanApplyPromotionCode(): bool { return $this->get('can_apply_promotion_code'); }
     public function hasCanApplyPromotionCode(): bool { return $this->has('can_apply_promotion_code'); }
+    /** Whether this open checkout can request an identify_customer email code. The order and the calling credential have no customer, and email verification is available. Returned only to the checkout credential. Returned only to the checkout credential; never in webhook payloads.
+     * @return bool
+     * @throws SdkError When can_identify_customer is omitted; use hasCanIdentifyCustomer() or valueOrDefault().
+     */
+    public function getCanIdentifyCustomer(): bool { return $this->get('can_identify_customer'); }
+    public function hasCanIdentifyCustomer(): bool { return $this->has('can_identify_customer'); }
     /** Whether checkout offers the buyer the option to save the card they type for faster checkout at this merchant. When true, PayOrder accepts save_payment_method: true for one newly collected card. False when the merchant turned checkout.saved_payment_details off, customer accounts are merchant hosted, card is not an available payment option, the checkout collects an invoice, a subscription, or a return, or the checkout acts for no customer and Flint cannot email the buyer a verification code. Returned only to the checkout credential; never in webhook payloads.
      * @return bool
      * @throws SdkError When can_save_payment_method is omitted; use hasCanSavePaymentMethod() or valueOrDefault().
@@ -115,6 +131,12 @@ final class BuyerCheckoutSessionInput extends Model {
      */
     public function getCreatedAt(): string|\DateTimeInterface { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
+    /** Questions defined for this session, in display order. Returns an empty list when there are no session questions. Older stored responses and webhook payloads may omit this field. maxItems: 20. [] (Value): {@see CustomFieldInput}. A question for the buyer during checkout. The key identifies the answer and the array determines display order.
+     * @return list<CustomFieldInput|array<array-key, mixed>|\stdClass>
+     * @throws SdkError When custom_fields is omitted; use hasCustomFields() or valueOrDefault().
+     */
+    public function getCustomFields(): array { return $this->get('custom_fields'); }
+    public function hasCustomFields(): bool { return $this->has('custom_fields'); }
     /** The custom text this session shows in checkout. Custom text shown in checkout: an order summary message and a shipping address label.
      * @return CheckoutCustomTextConfigInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When custom_text is omitted; use hasCustomText() or valueOrDefault().
@@ -175,6 +197,12 @@ final class BuyerCheckoutSessionInput extends Model {
      */
     public function getGiftCardChallenge(): mixed { return $this->get('gift_card_challenge'); }
     public function hasGiftCardChallenge(): bool { return $this->has('gift_card_challenge'); }
+    /** Stock for order lines that use imported license keys. Returned when reading an open or partially paid checkout session or launching an open session, while the order remains open and has not been paid in full. Keys held for the order count as available. For each pool, Flint divides available keys by the most keys any one line needs per unit, then rounds down. Components of a bundle that use the same pool count together. Flint checks each pool against the order's total demand. It reports the pool with the fewest purchase units within the highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check holds no stock. Current stock of imported license keys for a purchase. Generated keys have no pool stock limit.
+     * @return LicenseKeyInventoryAvailabilityInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When inventory_availability is omitted; use hasInventoryAvailability() or valueOrDefault().
+     */
+    public function getInventoryAvailability(): mixed { return $this->get('inventory_availability'); }
+    public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** ID of the invoice a session of type `invoice` collects payment for. Absent for other types. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
      * @return string
      * @throws SdkError When invoice_id is omitted; use hasInvoiceId() or valueOrDefault().

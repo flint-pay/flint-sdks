@@ -4,7 +4,7 @@
 
 ### readers.create
 
-Readers are payment hardware at a location: a Stripe Reader S710 or S700 your server sends payments to through Flint (`smart_reader`), or a phone that takes Tap to Pay in your app with the Stripe Terminal SDK (`tap_to_pay`). A reader is separate from a device, which records the register or phone that runs your app. Registers a smart reader with its pairing code, or a Tap to Pay reader for a phone, at a location with a complete US address. A pairing code works once, so send an `Idempotency-Key`: a retry with the same key returns the same reader. Registering needs no live payment readiness; payments on the reader do. Sends `reader.created`.
+Readers are payment hardware at a location: a Stripe Reader S710 or S700 your server sends payments to through Flint (`smart_reader`), or a phone that takes Tap to Pay in your app with the Stripe Terminal SDK (`tap_to_pay`). A reader is separate from a device, which records the register or phone that runs your app. Registers a smart reader with its pairing code, or a Tap to Pay reader for a phone, at a location with a complete US address. A pairing code works once, so send an `Idempotency-Key`: a retry with the same key returns the same reader. Registering needs no live payment readiness; payments on the reader do. Sends `reader.created`. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `POST /v1/readers`
 
@@ -85,7 +85,7 @@ $result = $client->readers->create([
 
 ### readers.createConnectionSession
 
-Tap to Pay readers only. Creates a fresh single-use Stripe Terminal connection token for the reader's location: return `client_session.stripe.connection_token` from the SDK's `fetchConnectionToken` callback, and pass `client_session.stripe.location_id` to `TapToPayConnectionConfiguration`. Each call creates a new token, including a retry with the same `Idempotency-Key`. The token works with readers at the reader's location, not only this phone, so your server decides which phone gets which session. Keep your credential on your server.
+Tap to Pay readers only. Creates a fresh single-use Stripe Terminal connection token for the reader's location: return `client_session.stripe.connection_token` from the SDK's `fetchConnectionToken` callback, and pass `client_session.stripe.location_id` to `TapToPayConnectionConfiguration`. Each call creates a new token, including a retry with the same `Idempotency-Key`. The token works with readers at the reader's location, not only this phone, so your server decides which phone gets which session. Keep your credential on your server. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `POST /v1/readers/{reader_id}/connection-sessions`
 
@@ -144,7 +144,7 @@ $result = $client->readers->createConnectionSession('rdr_01KEZF7C007JA0G24M7SD6P
 
 ### readers.delete
 
-Archives a reader and returns it with `status: archived`. A smart reader is unregistered from Stripe shortly after, so its hardware can be paired again; a Tap to Pay reader stops getting connection sessions at once. Refused with `RESOURCE_IN_USE` while a payment is presented on the reader. Archiving an archived reader returns it unchanged. Sends `reader.archived`.
+Archives a reader and returns it with `status: archived`. A smart reader is unregistered from Stripe shortly after, so its hardware can be paired again; a Tap to Pay reader stops getting connection sessions at once. Refused with `RESOURCE_IN_USE` while a payment is presented on the reader. Archiving an archived reader returns it unchanged. Sends `reader.archived`. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `DELETE /v1/readers/{reader_id}`
 
@@ -202,7 +202,7 @@ $result = $client->readers->delete('rdr_01KEZF7C007JA0G24M7SD6P46C', [], new Req
 
 ### readers.get
 
-Returns a reader, including an archived one, with the payment presented on it now in `active_payment_intent_id`.
+Returns a reader, including an archived one, with the payment presented on it now in `active_payment_intent_id`. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `GET /v1/readers/{reader_id}`
 
@@ -249,7 +249,7 @@ $result = $client->readers->get('rdr_01KEZF7C007JA0G24M7SD6P46C', [], new Reques
 
 ### readers.list
 
-Lists readers newest first, then by `reader_id`. Archived readers are listed only when the `status` filter names `archived`. Default order: created_at descending, then reader_id descending.
+Lists readers newest first, then by `reader_id`. Archived readers are listed only when the `status` filter names `archived`. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard. Default order: created_at descending, then reader_id descending.
 
 `GET /v1/readers`
 
@@ -381,7 +381,7 @@ $result = $client->readers->simulate('rdr_01KEZF7C007JA0G24M7SD6P46C', [
 
 ### readers.update
 
-Changes a reader's `name`, `device_id` (`null` clears it) and `metadata` (merged by key). A reader's `type` and `location_id` never change: to move a reader, archive it and register it again at the new location. An archived reader can't change. Sends `reader.updated`.
+Changes a reader's `name`, `device_id` (`null` clears it) and `metadata` (merged by key). A reader's `type` and `location_id` never change: to move a reader, archive it and register it again at the new location. An archived reader can't change. Sends `reader.updated`. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `PATCH /v1/readers/{reader_id}`
 

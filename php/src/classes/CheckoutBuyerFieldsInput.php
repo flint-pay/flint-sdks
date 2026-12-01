@@ -3,12 +3,14 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read bool $address_autocomplete_enabled
+ * @property-read string $company_name_collection
+ * @property-read CheckoutMarketingOptInInput|array<array-key, mixed>|\stdClass $marketing_opt_in
  * @property-read bool $require_billing_address
  * @property-read bool $require_email
  * @property-read bool $require_phone
  * Presence-aware input; omitted fields throw when accessed. */
 final class CheckoutBuyerFieldsInput extends Model {
-    /** @param array{'address_autocomplete_enabled'?: bool, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool, ...}|object $values */
+    /** @param array{'address_autocomplete_enabled'?: bool, 'company_name_collection'?: string, 'marketing_opt_in'?: CheckoutMarketingOptInInput|array<array-key, mixed>|\stdClass, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutBuyerFieldsInput')); }
     /** Whether checkout offers address suggestions while the buyer enters an address.
      * @return bool
@@ -16,6 +18,18 @@ final class CheckoutBuyerFieldsInput extends Model {
      */
     public function getAddressAutocompleteEnabled(): bool { return $this->get('address_autocomplete_enabled'); }
     public function hasAddressAutocompleteEnabled(): bool { return $this->has('address_autocomplete_enabled'); }
+    /** Whether checkout asks for the buyer’s company name. Default: "off". Value enum: "off", "optional", "required".
+     * @return string
+     * @throws SdkError When company_name_collection is omitted; use hasCompanyNameCollection() or valueOrDefault().
+     */
+    public function getCompanyNameCollection(): string { return $this->get('company_name_collection'); }
+    public function hasCompanyNameCollection(): bool { return $this->has('company_name_collection'); }
+    /** Whether checkout shows the buyer an optional marketing opt-in. Optional marketing checkbox shown below the buyer’s email. The buyer chooses whether to check it.
+     * @return CheckoutMarketingOptInInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When marketing_opt_in is omitted; use hasMarketingOptIn() or valueOrDefault().
+     */
+    public function getMarketingOptIn(): mixed { return $this->get('marketing_opt_in'); }
+    public function hasMarketingOptIn(): bool { return $this->has('marketing_opt_in'); }
     /** Whether checkout requires the buyer's billing address.
      * @return bool
      * @throws SdkError When require_billing_address is omitted; use hasRequireBillingAddress() or valueOrDefault().

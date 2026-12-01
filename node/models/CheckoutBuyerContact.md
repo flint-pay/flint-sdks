@@ -10,6 +10,8 @@ Buyer contact supplied with payment or saved during checkout.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
+| `accepts_marketing` | Optional | boolean | Whether the buyer opted into marketing during checkout. On an order, this is the choice recorded when payment started. An omitted value in an older response means false. |
+| `company_name` | Optional | string or null | Company name saved in checkout or recorded when payment started. Null when no company name was saved. Older stored responses may omit it. maxLength: `255`. |
 | `email` | Required | string or null | Email supplied for the buyer, exactly as sent. Null when no email is saved; is_email_cleared distinguishes an explicit clear. Format: `email`. maxLength: `255`. Example: `"buyer@example.com"`. |
 | `is_email_cleared` | Required | boolean | True when the buyer explicitly cleared the email, including before entering one. Saving an email resets it to false. Do not restore a prefilled email while true. |
 | `is_phone_cleared` | Required | boolean | True when the buyer explicitly cleared the phone, including before entering one. Saving a phone resets it to false. Do not restore a prefilled phone while true. |

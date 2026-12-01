@@ -123,15 +123,15 @@ Declared alternatives: [ApiKeyRevokedEvent.data.previous_attributes.created_at](
 
 ### EnvironmentGrantRevokedEvent.data.previous_attributes.revoked_by_user_id variant 1
 
-anyOf variant 1: ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke..
+anyOf variant 1: Flint omits this field to protect merchant identities..
 
-- Value shape: string. ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke. ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke. Example: `"usr_01KEZF7C00YC8757ZYP9727JM0"`. 
+- Value shape: string. Flint omits this field to protect merchant identities. Flint omits this field to protect merchant identities. Example: `"usr_01KEZF7C00YC8757ZYP9727JM0"`. 
 
 ### EnvironmentGrantRevokedEvent.data.previous_attributes.revoked_by_user_id variant 2
 
 anyOf variant 2.
 
-- Value shape: null. ID of the user who revoked the grant, or the install it belongs to. Omitted when the grant isn't revoked or no user performed the revoke. 
+- Value shape: null. Flint omits this field to protect merchant identities. 
 
 ### EnvironmentGrantRevokedEvent.data.previous_attributes.sandbox_id
 

@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# AcceptFulfillmentRequestInput to BuyerCheckoutSessionLaunch
+# AcceptFulfillmentRequestInput to BuyerCheckoutProblemResource
 
 - [AcceptFulfillmentRequestInput](AcceptFulfillmentRequestInput.md)
 - [AcceptPartnerAppPlatformTermsRequest](AcceptPartnerAppPlatformTermsRequest.md)
@@ -50,12 +50,14 @@
 - [ApplyDiscountRequestPromotion](ApplyDiscountRequestPromotion.md)
 - [ApplyDiscountRequestPromotionInput](ApplyDiscountRequestPromotionInput.md)
 - [ApplyInventoryCountRequestInput](ApplyInventoryCountRequestInput.md)
+- [ApplyOrderGiftCardRequest](ApplyOrderGiftCardRequest.md)
 - [ApplyOrderGiftCardRequestInput](ApplyOrderGiftCardRequestInput.md)
 - [ApplySubscriptionPromotionRequest](ApplySubscriptionPromotionRequest.md)
 - [ApplySubscriptionPromotionRequestInput](ApplySubscriptionPromotionRequestInput.md)
 - [AssessInvoiceLateFeeRequest](AssessInvoiceLateFeeRequest.md)
 - [AssessInvoiceLateFeeRequestInput](AssessInvoiceLateFeeRequestInput.md)
 - [AssignToUnconfiguredDeliveryProfileRequestInput](AssignToUnconfiguredDeliveryProfileRequestInput.md)
+- [AssistantConnectionAuthContext](AssistantConnectionAuthContext.md)
 - [AuthContext](AuthContext.md)
 - [AuthContextResponse](AuthContextResponse.md)
 - [BackorderPolicy](BackorderPolicy.md)
@@ -100,6 +102,4 @@
 - [BuyerCapabilities](BuyerCapabilities.md)
 - [BuyerCapabilitiesRequestInput](BuyerCapabilitiesRequestInput.md)
 - [BuyerCheckoutProblemResource](BuyerCheckoutProblemResource.md)
-- [BuyerCheckoutSession](BuyerCheckoutSession.md)
-- [BuyerCheckoutSessionLaunch](BuyerCheckoutSessionLaunch.md)
 

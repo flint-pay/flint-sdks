@@ -1,21 +1,20 @@
-import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-62.js';
-import type { ResponseMeta } from './types-63.js';
+import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-64.js';
+import type { ResponseMeta } from './types-65.js';
 import type { CreateOrderLineItemRequest, CreateOrderLineItemRequestInput } from './types-12.js';
-import type { OrderChargeRequest, OrderChargeRequestInput } from './types-45.js';
-import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-64.js';
-import type { GetReturnResponse, GiftCard } from './types-28.js';
-import type { RiskListItemAddition } from './types-67.js';
-import type { MoneyValue } from './types-44.js';
-import type { SignedMoneyRequestInput } from './types-69.js';
-import type { GiftCardLoad } from './types-29.js';
-import type { GiftCardTransaction } from './types-30.js';
+import type { OrderChargeRequest, OrderChargeRequestInput } from './types-47.js';
+import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-66.js';
+import type { GetReturnResponse, GiftCard } from './types-29.js';
+import type { RiskListItemAddition } from './types-69.js';
+import type { MoneyValue } from './types-46.js';
+import type { SignedMoneyRequestInput } from './types-71.js';
+import type { GiftCardLoad } from './types-30.js';
+import type { GiftCardTransaction } from './types-31.js';
 import type { InputValue } from '../runtime.js';
-import type { MerchantWebhookEnvelope } from './types-43.js';
+import type { MerchantWebhookEnvelope } from './types-45.js';
 import type { CreateAPIKeyRequestInput, ConfigurationVersionRequestInput } from './types-8.js';
-import type { UpdateAPIKeyRequestInput } from './types-76.js';
-import type { ManualDiscountRequest } from './types-40.js';
-import type { PromotionRefRequest, PromotionRefRequestInput } from './types-59.js';
-import type { ManualDiscountRequestInput } from './types-41.js';
+import type { UpdateAPIKeyRequestInput } from './types-78.js';
+import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-42.js';
+import type { PromotionRefRequest, PromotionRefRequestInput } from './types-61.js';
 /** A credential used to authenticate API requests. */
 export type APIKey = {
     /**
@@ -492,17 +491,18 @@ export type APIRequestLog = {
      * "demo_session", "device", "discount", "dispute", "email_change_request",
      * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
      * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_load", "gift_card_notification",
-     * "gift_card_redemption", "gift_card_transaction", "image", "inventory_adjustment",
-     * "inventory_allocation_policy", "inventory_allocation_policy_revision", "inventory_count",
-     * "inventory_item", "inventory_level", "inventory_movement", "inventory_receipt",
-     * "inventory_reservation", "inventory_reservation_line", "inventory_transfer",
-     * "inventory_transfer_line", "invoice", "invoice_delivery_attempt", "invoice_late_fee",
-     * "invoice_line_item", "invoice_manual_payment", "invoice_payment_attempt",
-     * "invoice_payment_term", "license_key", "license_key_activation", "license_key_pool",
-     * "license_key_pool_key", "location", "merchant", "merchant_billing_balance",
-     * "merchant_billing_entry", "merchant_billing_invoice", "merchant_signup", "modifier",
-     * "modifier_group", "modifier_set", "order", "order_charge", "order_edit", "order_line_item",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
      * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
      * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
@@ -566,11 +566,14 @@ export type APIRequestLog = {
         | "fulfillment_notification"
         | "gift_card"
         | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
         | "gift_card_load"
         | "gift_card_notification"
         | "gift_card_redemption"
         | "gift_card_transaction"
         | "image"
+        | "import"
+        | "import_entry"
         | "inventory_adjustment"
         | "inventory_allocation_policy"
         | "inventory_allocation_policy_revision"
@@ -603,6 +606,7 @@ export type APIRequestLog = {
         | "modifier"
         | "modifier_group"
         | "modifier_set"
+        | "notification_contact"
         | "order"
         | "order_charge"
         | "order_edit"
@@ -842,17 +846,18 @@ export type APIRequestLogDetail = {
      * "demo_session", "device", "discount", "dispute", "email_change_request",
      * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
      * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_load", "gift_card_notification",
-     * "gift_card_redemption", "gift_card_transaction", "image", "inventory_adjustment",
-     * "inventory_allocation_policy", "inventory_allocation_policy_revision", "inventory_count",
-     * "inventory_item", "inventory_level", "inventory_movement", "inventory_receipt",
-     * "inventory_reservation", "inventory_reservation_line", "inventory_transfer",
-     * "inventory_transfer_line", "invoice", "invoice_delivery_attempt", "invoice_late_fee",
-     * "invoice_line_item", "invoice_manual_payment", "invoice_payment_attempt",
-     * "invoice_payment_term", "license_key", "license_key_activation", "license_key_pool",
-     * "license_key_pool_key", "location", "merchant", "merchant_billing_balance",
-     * "merchant_billing_entry", "merchant_billing_invoice", "merchant_signup", "modifier",
-     * "modifier_group", "modifier_set", "order", "order_charge", "order_edit", "order_line_item",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
      * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
      * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
@@ -916,11 +921,14 @@ export type APIRequestLogDetail = {
         | "fulfillment_notification"
         | "gift_card"
         | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
         | "gift_card_load"
         | "gift_card_notification"
         | "gift_card_redemption"
         | "gift_card_transaction"
         | "image"
+        | "import"
+        | "import_entry"
         | "inventory_adjustment"
         | "inventory_allocation_policy"
         | "inventory_allocation_policy_revision"
@@ -953,6 +961,7 @@ export type APIRequestLogDetail = {
         | "modifier"
         | "modifier_group"
         | "modifier_set"
+        | "notification_contact"
         | "order"
         | "order_charge"
         | "order_edit"
@@ -2636,17 +2645,18 @@ export type ApiRequestLogsListParams = {
      * "demo_session", "device", "discount", "dispute", "email_change_request",
      * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
      * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_load", "gift_card_notification",
-     * "gift_card_redemption", "gift_card_transaction", "image", "inventory_adjustment",
-     * "inventory_allocation_policy", "inventory_allocation_policy_revision", "inventory_count",
-     * "inventory_item", "inventory_level", "inventory_movement", "inventory_receipt",
-     * "inventory_reservation", "inventory_reservation_line", "inventory_transfer",
-     * "inventory_transfer_line", "invoice", "invoice_delivery_attempt", "invoice_late_fee",
-     * "invoice_line_item", "invoice_manual_payment", "invoice_payment_attempt",
-     * "invoice_payment_term", "license_key", "license_key_activation", "license_key_pool",
-     * "license_key_pool_key", "location", "merchant", "merchant_billing_balance",
-     * "merchant_billing_entry", "merchant_billing_invoice", "merchant_signup", "modifier",
-     * "modifier_group", "modifier_set", "order", "order_charge", "order_edit", "order_line_item",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
      * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
      * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
@@ -2675,17 +2685,18 @@ export type ApiRequestLogsListParams = {
      * "demo_session", "device", "discount", "dispute", "email_change_request",
      * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
      * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_load", "gift_card_notification",
-     * "gift_card_redemption", "gift_card_transaction", "image", "inventory_adjustment",
-     * "inventory_allocation_policy", "inventory_allocation_policy_revision", "inventory_count",
-     * "inventory_item", "inventory_level", "inventory_movement", "inventory_receipt",
-     * "inventory_reservation", "inventory_reservation_line", "inventory_transfer",
-     * "inventory_transfer_line", "invoice", "invoice_delivery_attempt", "invoice_late_fee",
-     * "invoice_line_item", "invoice_manual_payment", "invoice_payment_attempt",
-     * "invoice_payment_term", "license_key", "license_key_activation", "license_key_pool",
-     * "license_key_pool_key", "location", "merchant", "merchant_billing_balance",
-     * "merchant_billing_entry", "merchant_billing_invoice", "merchant_signup", "modifier",
-     * "modifier_group", "modifier_set", "order", "order_charge", "order_edit", "order_line_item",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
      * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
      * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
@@ -2715,17 +2726,18 @@ export type ApiRequestLogsListParams = {
      * "demo_session", "device", "discount", "dispute", "email_change_request",
      * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
      * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_load", "gift_card_notification",
-     * "gift_card_redemption", "gift_card_transaction", "image", "inventory_adjustment",
-     * "inventory_allocation_policy", "inventory_allocation_policy_revision", "inventory_count",
-     * "inventory_item", "inventory_level", "inventory_movement", "inventory_receipt",
-     * "inventory_reservation", "inventory_reservation_line", "inventory_transfer",
-     * "inventory_transfer_line", "invoice", "invoice_delivery_attempt", "invoice_late_fee",
-     * "invoice_line_item", "invoice_manual_payment", "invoice_payment_attempt",
-     * "invoice_payment_term", "license_key", "license_key_activation", "license_key_pool",
-     * "license_key_pool_key", "location", "merchant", "merchant_billing_balance",
-     * "merchant_billing_entry", "merchant_billing_invoice", "merchant_signup", "modifier",
-     * "modifier_group", "modifier_set", "order", "order_charge", "order_edit", "order_line_item",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
      * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
      * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
@@ -2754,17 +2766,18 @@ export type ApiRequestLogsListParams = {
      * "delivery_zone", "demo_session", "device", "discount", "dispute", "email_change_request",
      * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
      * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_load", "gift_card_notification",
-     * "gift_card_redemption", "gift_card_transaction", "image", "inventory_adjustment",
-     * "inventory_allocation_policy", "inventory_allocation_policy_revision", "inventory_count",
-     * "inventory_item", "inventory_level", "inventory_movement", "inventory_receipt",
-     * "inventory_reservation", "inventory_reservation_line", "inventory_transfer",
-     * "inventory_transfer_line", "invoice", "invoice_delivery_attempt", "invoice_late_fee",
-     * "invoice_line_item", "invoice_manual_payment", "invoice_payment_attempt",
-     * "invoice_payment_term", "license_key", "license_key_activation", "license_key_pool",
-     * "license_key_pool_key", "location", "merchant", "merchant_billing_balance",
-     * "merchant_billing_entry", "merchant_billing_invoice", "merchant_signup", "modifier",
-     * "modifier_group", "modifier_set", "order", "order_charge", "order_edit", "order_line_item",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
      * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
      * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
@@ -2793,17 +2806,18 @@ export type ApiRequestLogsListParams = {
      * "delivery_zone", "demo_session", "device", "discount", "dispute", "email_change_request",
      * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
      * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_load", "gift_card_notification",
-     * "gift_card_redemption", "gift_card_transaction", "image", "inventory_adjustment",
-     * "inventory_allocation_policy", "inventory_allocation_policy_revision", "inventory_count",
-     * "inventory_item", "inventory_level", "inventory_movement", "inventory_receipt",
-     * "inventory_reservation", "inventory_reservation_line", "inventory_transfer",
-     * "inventory_transfer_line", "invoice", "invoice_delivery_attempt", "invoice_late_fee",
-     * "invoice_line_item", "invoice_manual_payment", "invoice_payment_attempt",
-     * "invoice_payment_term", "license_key", "license_key_activation", "license_key_pool",
-     * "license_key_pool_key", "location", "merchant", "merchant_billing_balance",
-     * "merchant_billing_entry", "merchant_billing_invoice", "merchant_signup", "modifier",
-     * "modifier_group", "modifier_set", "order", "order_charge", "order_edit", "order_line_item",
+     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
+     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
+     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
+     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
+     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
+     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
+     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
+     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
+     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
+     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
+     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
+     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
      * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
      * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
      * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
@@ -2867,11 +2881,14 @@ export type ApiRequestLogsListParams = {
         | "fulfillment_notification"
         | "gift_card"
         | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
         | "gift_card_load"
         | "gift_card_notification"
         | "gift_card_redemption"
         | "gift_card_transaction"
         | "image"
+        | "import"
+        | "import_entry"
         | "inventory_adjustment"
         | "inventory_allocation_policy"
         | "inventory_allocation_policy_revision"
@@ -2904,6 +2921,7 @@ export type ApiRequestLogsListParams = {
         | "modifier"
         | "modifier_group"
         | "modifier_set"
+        | "notification_contact"
         | "order"
         | "order_charge"
         | "order_edit"
@@ -3027,11 +3045,14 @@ export type ApiRequestLogsListParams = {
         | "fulfillment_notification"
         | "gift_card"
         | "gift_card_funding_disposition"
+        | "gift_card_import_allowance"
         | "gift_card_load"
         | "gift_card_notification"
         | "gift_card_redemption"
         | "gift_card_transaction"
         | "image"
+        | "import"
+        | "import_entry"
         | "inventory_adjustment"
         | "inventory_allocation_policy"
         | "inventory_allocation_policy_revision"
@@ -3064,6 +3085,7 @@ export type ApiRequestLogsListParams = {
         | "modifier"
         | "modifier_group"
         | "modifier_set"
+        | "notification_contact"
         | "order"
         | "order_charge"
         | "order_edit"
@@ -3145,7 +3167,7 @@ export type ApiRequestLogsListParams = {
         | "workload_identity")[]>;
     /**
      * Filter by resource ID. pattern:
-     * ^((ad|afri|ba|bag|bal|bam|baoa|basa|bav|bepevt|betr|bses|btxn|bue|bun|bunc|bup|busrc|caddr|cagr|capsnap|catid|ccaevt|ccop|cdel|cdom|cecr|ch|clg|clla|cn|cna|cnart|cnlease|cnli|cnmut|cof|cpoc|cpop|cs|cscv|cses|cslimr|csrt|ctex|ctg|cus|cver|dca|dcb|dcbr|dcgrp|ddiag|defc|deff|demo|dev|dleg|dls|dlsr|dmet|dmetr|dms|dmsevt|dmslink|dmsopen|dopt|dp|dprof|dprofr|dqt|drate|drev|dreval|dsel|dsle|dti|du|dzone|dzoner|edat|edel|egrt|fbc|fbr|fev|file|fnt|frw|fsu|ful|fw|fwad|fwcmd|fwcon|fwph|fwpm|fwss|gc|gcg|gcl|gcn|gcpra|gcr|gct|gfd|hat|hce|hcr|hev|hin|hlk|hnt|hrp|hsl|hsr|hth|hwm|iacr|iaevt|iksevt|iksop|img|indel|inevt|inlf|inv|inv_cmd|invadj|invapp|invart|invc|invcln|invi|invl|invlease|invli|invm|invp|invpa|invpay|invpv|invr|invrea|invrec|invrecln|invrln|invse|invt|invtr|invtrln|iomevt|ipt|ivat|key|li|lk|lka|lkp|lkpa|lkpk|lkr|loc|mac|mace|mbbal|mbclaim|mbe|mbin|mbout|mca|mcdchg|mcdsub|mcfr|mcr|mcra|mcrecon|mcrve|menv|mer|mfa|mfce|mg|mod|mpafc|mpagr|mpfa|mpfc|mre|mrecv|mrp|ms|msa|msg|msinv|msinvl|mso|msu|mtac|ntc|ntf|oacr|oact|oalk|och|ocra|oed|olim|olimas|olra|omp|opahold|opaleg|opaobs|opaop|opard|oparp|opasd|opasgen|opasm|opasp|opat|opaum|opcred|opra|oprhold|opsa|opt|optv|ord|ordisp|org|orp|orr|otpial|otra|ovst|pac|pacr|pact|paog|papp|pasg|pat|patok|pava|pavc|pcae|pcal|pcb|pcfg|pchkr|pcode|pcri|pcrr|pcsch|pdest|peat|pendact|pfbal|pfbt|pfee|pfhi|pfhold|pfi|pfinc|pfloss|pflrec|pfpo|pfr|pfrb|pfrf|pfrl|pfs|phold|pi|pia|pilm|pinst|piop|pipf|pkg|pki|pl|plan|plcf|ple|plli|plog|pm|pmcr|pmdom|po|poe|polog|ppac|ppd|pppa|pppr|ppta|pra|pref|prl|prlp|prod|promo|prrc|prt|prtn|psact|pses|pset|psetop|psinc|psplit|psrev|psu|pvimg|pvlaunch|pvscn|pvses|pvshare|pvw|ra|rbuy|rcaa|rcs|rdl|rdr|rdrcfg|rdrpres|recon|ref|rep|ret|retact|retadj|retcmd|retdsp|retfx|retinli|retins|retli|retrc|retrcli|retrepli|retres|retresli|retshli|rev|rl|rli|rlia|rliar|rlima|rlog|rpoe|rpol|rpolv|rprev|rra|rrq|rrsn|rta|rtba|rule|saa|sdmig|sdts|sdtu|set|sfba|sfpd|shl|shop|shp|sli|smf|soffer|spc|spcc|spli|spol|sppd|spr|ssu|sub|tac|tae|tcae|tcb|tcbr|tce|tclk|tcn|test|tip|tkt|trg|txb|usr|var|watt|wdel|whcl|whep|whev|whout|whrc|wid|ws)_[0-9A-HJKMNP-TV-Z]{26}|fwa_[A-Z2-7]+|fwc_[A-Z2-7]+|fwin_[0-9a-f]+|req_([0-9a-f]+|caller_supplied_rate|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$.
+     * ^((ad|afri|ba|bag|bal|bam|baoa|basa|bav|bepevt|betr|bses|btxn|bue|bun|bunc|bup|busrc|caddr|cagr|capsnap|catid|ccaevt|ccop|cdel|cdom|cecr|ch|clg|clla|cn|cna|cnart|cnlease|cnli|cnmut|cof|cpoc|cpop|cs|cscv|cses|cslimr|csrt|ctex|ctg|cus|cver|dca|dcb|dcbr|dcgrp|ddiag|defc|deff|demo|dev|dleg|dls|dlsr|dmet|dmetr|dms|dmsevt|dmslink|dmsopen|dopt|dp|dprof|dprofr|dqt|drate|drev|dreval|dsel|dsle|dti|du|dzone|dzoner|edat|edel|egrt|fbc|fbr|fev|file|fnt|frw|fsu|ful|fw|fwad|fwcmd|fwcon|fwph|fwpm|fwss|gc|gcg|gcia|gcl|gcn|gcpra|gcr|gct|gfd|hat|hce|hcr|hev|hin|hlk|hnt|hrp|hsl|hsr|hth|hwm|iacr|iaevt|iksevt|iksop|img|imp|impe|indel|inevt|inlf|inv|inv_cmd|invadj|invapp|invart|invc|invcln|invi|invl|invlease|invli|invm|invp|invpa|invpay|invpv|invr|invrea|invrec|invrecln|invrln|invse|invt|invtr|invtrln|iomevt|ipt|ivat|key|li|lk|lka|lkp|lkpa|lkpk|lkr|loc|mac|mace|mbbal|mbclaim|mbe|mbin|mbout|mca|mcdchg|mcdsub|mcfr|mcr|mcra|mcrecon|mcrve|menv|mer|mfa|mfce|mg|mod|mpafc|mpagr|mpfa|mpfc|mre|mrecv|mrp|ms|msa|msg|msinv|msinvl|mso|msu|mtac|ntc|ntf|oacr|oact|oalk|och|ocra|oed|olim|olimas|olra|omp|opahold|opaleg|opaobs|opaop|opard|oparp|opasd|opasgen|opasm|opasp|opat|opaum|opcred|opra|oprhold|opsa|opt|optv|ord|ordisp|org|orp|orr|otpial|otra|ovst|pac|pacr|pact|paog|papp|pasg|pat|patok|pava|pavc|pcae|pcal|pcb|pcfg|pchkr|pcode|pcri|pcrr|pcsch|pdest|peat|pendact|pfbal|pfbt|pfee|pfhi|pfhold|pfi|pfinc|pfloss|pflrec|pfpo|pfr|pfrb|pfrf|pfrl|pfs|phold|pi|pia|pilm|pinst|piop|pipf|pkg|pki|pl|plan|plcf|ple|plli|plog|pm|pmcr|pmdom|po|poe|polog|ppac|ppd|pppa|pppr|ppta|pra|pref|prl|prlp|prod|promo|prrc|prt|prtn|psact|pses|pset|psetop|psinc|psplit|psrev|psu|pvimg|pvlaunch|pvscn|pvses|pvshare|pvw|ra|rbuy|rcaa|rcs|rdl|rdr|rdrcfg|rdrpres|recon|ref|rep|ret|retact|retadj|retcmd|retdsp|retfx|retinli|retins|retli|retrc|retrcli|retrepli|retres|retresli|retshli|rev|rl|rli|rlia|rliar|rlima|rlog|rpoe|rpol|rpolv|rprev|rra|rrq|rrsn|rta|rtba|rule|saa|sdmig|sdts|sdtu|set|sfba|sfpd|shl|shop|shp|sli|smf|soffer|spc|spcc|spli|spol|sppd|spr|ssu|sub|tac|tae|tcae|tcb|tcbr|tce|tclk|tcn|test|tip|tkt|trg|txb|usr|var|watt|wdel|whcl|whep|whev|whout|whrc|wid|ws)_[0-9A-HJKMNP-TV-Z]{26}|fwa_[A-Z2-7]+|fwc_[A-Z2-7]+|fwin_[0-9a-f]+|req_([0-9a-f]+|caller_supplied_rate|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$.
      * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
     "resource_id"?: InputValue<string>;
@@ -3300,15 +3322,63 @@ export type ApplyInventoryCountRequestInput = {
     "expected_version"?: number;
 };
 /** The request body for: Apply a gift card to an order. */
-export type ApplyOrderGiftCardRequestInput = {
-    /** The gift card's code. Spaces and hyphens are ignored. minLength: 1. maxLength: 64. */
-    "code": string;
+export type ApplyOrderGiftCardRequest = ({
     /**
      * Optional order version from the last order read. The mutation fails if the order changed.
      * Format: int64. minimum: 1.
      */
     "expected_version"?: number;
-};
+    /**
+     * ID of a card in available_store_credit. Requires a checkout credential issued by email
+     * confirmation. Send either this field or code. minLength: 1. pattern:
+     * ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "store_credit_id"?: string;
+})
+    & ((unknown)
+    | (({
+    /**
+     * ID of a card in available_store_credit. Requires a checkout credential issued by email
+     * confirmation. Send either this field or code. minLength: 1. pattern:
+     * ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "store_credit_id": string;
+}))
+    | (Record<string, unknown>));
+/** The request body for: Apply a gift card to an order. */
+export type ApplyOrderGiftCardRequestInput = ({
+    /** The gift card's code. Case, spaces and hyphens are ignored. minLength: 1. maxLength: 64. */
+    "code"?: string;
+    /**
+     * Optional order version from the last order read. The mutation fails if the order changed.
+     * Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * ID of a card in available_store_credit. Requires a checkout credential issued by email
+     * confirmation. Send either this field or code. minLength: 1. pattern:
+     * ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "store_credit_id"?: string;
+})
+    & ((({
+    /** The gift card's code. Case, spaces and hyphens are ignored. minLength: 1. maxLength: 64. */
+    "code": string;
+})
+    & ({
+    "store_credit_id"?: never;
+}))
+    | (({
+    /**
+     * ID of a card in available_store_credit. Requires a checkout credential issued by email
+     * confirmation. Send either this field or code. minLength: 1. pattern:
+     * ^gc_[0-9A-HJKMNP-TV-Z]{26}$. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "store_credit_id": string;
+})
+    & ({
+    "code"?: never;
+})));
 /** The request body for: Apply subscription promotion. */
 export type ApplySubscriptionPromotionRequest = {
     /**
@@ -3370,5 +3440,3 @@ export type AssessInvoiceLateFeeRequest = {
      */
     "invoice_schedule_entry_id"?: string;
 };
-/** The request body for: Assess an invoice late fee. */
-export type AssessInvoiceLateFeeRequestInput = AssessInvoiceLateFeeRequest;

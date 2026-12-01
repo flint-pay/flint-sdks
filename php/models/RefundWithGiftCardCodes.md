@@ -13,9 +13,10 @@ Response model.
 | `amount_money` | Required | [RefundWithGiftCardCodesAmountMoney](../models/RefundWithGiftCardCodesAmountMoney.md#refundwithgiftcardcodesamountmoney) | Total refunded across all tenders, including `refunded_tip_money`. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `canceled_shipment_fulfillment_ids` | Optional | Array of string | Canceled shipment fulfillment IDs on a fully refunded subscription renewal with reason out_of_stock. Present when the caller can read the order and shipment cancellations have been recorded. Read the order for later changes. |
 | `charge_allocations` | Optional | Array of ([RefundWithGiftCardCodesChargeAllocationsItem](../models/RefundWithGiftCardCodesChargeAllocationsItem.md#refundwithgiftcardcodeschargeallocationsitem) and [RefundChargeAllocation](../models/RefundChargeAllocation.md#refundchargeallocation)) | Money returned for each order charge, including subtotal, discount, and tax, combined across payment refunds. |
+| `claimed_credit_note_ids` | Optional | Array of string | Credit notes whose balances the direct refund claimed. Omitted when the refund was issued through a credit note. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. |
 | `credit_adjustment_money` | Required | [RefundWithGiftCardCodesCreditAdjustmentMoney](../models/RefundWithGiftCardCodesCreditAdjustmentMoney.md#refundwithgiftcardcodescreditadjustmentmoney) | Money paid for Return resolution credits, included in amount_money. It carries no merchandise, shipping, tax, or tip allocation. Zero for refunds without credits. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
-| `credit_note_id` | Optional | string | ID of the credit note this refund paid out. Present only on refunds issued through a credit note. |
+| `credit_note_id` | Optional | string | The credit note that requested the refund or whose balance the direct refund claimed. Omitted if a direct refund claimed more than one note. |
 | `customer` | Optional | [ExpandedCustomerSummary](../models/ExpandedCustomerSummary.md#expandedcustomersummary) or null |  |
 | `customer_id` | Optional | string | ID of the customer on the refunded order or payment. Absent when neither has one. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. maxLength: `255`. |
@@ -23,18 +24,19 @@ Response model.
 | `gift_card_codes` | Optional | Array of ([RefundWithGiftCardCodesGiftCardCodesItem](../models/RefundWithGiftCardCodesGiftCardCodesItem.md#refundwithgiftcardcodesgiftcardcodesitem) and object) | New gift card codes recovered only within 24 hours of the original command and only while each code remains current. Omitted after the recovery window and never returned by ordinary refund reads or events. |
 | `idempotency_key` | Required | (string or null) or null | `idempotency_key`: [declared alternatives](../models/RefundWithGiftCardCodes.md#refundwithgiftcardcodesidempotency_key). |
 | `initiated_by` | Required | string | Who decided to make this refund: `merchant` for you or your integration, `flint` for a refund Flint made on its own to return a payment it couldn't accept. Unlike a Return's `initiated_by`, it doesn't say which credential asked. Read-only. Values: `"merchant"`, `"flint"`. |
-| `invoice_id` | Optional | string | ID of the invoice whose credit note this refund paid out. Present only on refunds issued through a credit note. |
+| `invoice_id` | Optional | string | The invoice for a refund issued through a credit note or a direct refund that claimed credit from a note. |
 | `line_item_allocations` | Optional | Array of ([RefundWithGiftCardCodesLineItemAllocationsItem](../models/RefundWithGiftCardCodesLineItemAllocationsItem.md#refundwithgiftcardcodeslineitemallocationsitem) and [RefundLineItemAllocation](../models/RefundLineItemAllocation.md#refundlineitemallocation)) | How the refund applied to each order line item it covered, with quantity, tax, and adjustments. |
 | `merchant_id` | Required | string | ID of the merchant this resource belongs to. |
 | `metadata` | Optional | Map of string | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them. Map values: maxLength: `4096`. `metadata`: [field definitions](../models/RefundWithGiftCardCodes.md#refundwithgiftcardcodesmetadata). |
 | `order` | Optional | [ExpandedOrderSummary](../models/ExpandedOrderSummary.md#expandedordersummary) or null |  |
 | `order_edit_id` | Optional | string | ID of the paid-order edit that created this refund. Present only on refunds issued through an order edit. |
 | `order_id` | Optional | string | ID of the order the refund was issued against. For a refund with `reason` `payment_returned`, the order the returned payment was for; the order never received this money. Absent for a refund of a payment that has no order, and for a standalone gift card refund. |
+| `origin` | Required | string | `flint` for a refund created in Flint, or `provider_dashboard` for a refund made outside Flint on a payment Flint created. Values: `"flint"`, `"provider_dashboard"`, `"imported"`. |
 | `payment_intent` | Optional | [ExpandedPaymentIntentSummary](../models/ExpandedPaymentIntentSummary.md#expandedpaymentintentsummary) or null |  |
 | `payment_intent_id` | Optional | string | ID of the payment the refund was issued against, when it targeted one payment. `payment_refunds` lists every payment it returned money through. |
 | `payment_refunds` | Optional | Array of ([RefundWithGiftCardCodesPaymentRefundsItem](../models/RefundWithGiftCardCodesPaymentRefundsItem.md#refundwithgiftcardcodespaymentrefundsitem) and [PaymentRefund](../models/PaymentRefund.md#paymentrefund)) | The part of the refund returned through each payment, with its own status. Absent when the refund was all gift card credit or store credit. |
 | `payment_review_id` | Optional | string | ID of the payment review whose decline created this refund. Present only on refunds issued for a declined review. |
-| `pending_reason` | Required | (string or null) or null | Values: `"manual_review"`, `null`. `pending_reason`: [declared alternatives](../models/RefundWithGiftCardCodes.md#refundwithgiftcardcodespending_reason). |
+| `pending_reason` | Required | (string or null) or null | Values: `"manual_review"`, `"awaiting_split_recovery"`, `null`. `pending_reason`: [declared alternatives](../models/RefundWithGiftCardCodes.md#refundwithgiftcardcodespending_reason). |
 | `processed_by` | Required | string | Who moved or is moving the money for this refund. Flint processes refunds through a processor or a gift card; merchant means the merchant returned the money outside Flint and recorded it here. Existing refunds are processed by Flint. Values: `"flint"`, `"merchant"`. |
 | `reason` | Required | (string or null) or null | Values: [15 declared values](RefundInput.md#refundinput-reason-values). `reason`: [declared alternatives](../models/RefundWithGiftCardCodes.md#refundwithgiftcardcodesreason). |
 | `reason_message` | Optional | string | Note explaining the refund, up to 1,024 characters. |
@@ -77,7 +79,7 @@ Value shape: Map of string. Stored caller-owned key-value data. See `MetadataInp
 
 anyOf variant 1.
 
-- Value shape: (string or null). Why a pending refund is waiting. `null` when `status` isn't `pending`, or when the refund is on its way without review. Values: `"manual_review"`, `null`.
+- Value shape: (string or null). Why a pending refund is waiting. `null` when the refund has no reported hold or its status is no longer `pending`. Values: `"manual_review"`, `"awaiting_split_recovery"`, `null`.
 
 ### RefundWithGiftCardCodes.pending_reason variant 2
 

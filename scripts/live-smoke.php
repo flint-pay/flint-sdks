@@ -22,7 +22,7 @@ $client = new Client(new ClientOptions(
 ));
 try {
     $auth = $client->authContext->get();
-    check($auth->getEnvironment() === 'sandbox');
+    check($auth->getMode() === 'test');
     $page = $client->customers->list(['page_size' => 1]);
     check(is_array($page->getData()));
     check(is_array($page->lastResponse()?->body->getData()));

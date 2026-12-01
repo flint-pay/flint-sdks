@@ -1,5 +1,5 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     PaymentMethod,
     PaymentMethodListResponse,
@@ -9,10 +9,10 @@ import type {
     PaymentMethodsDeleteParams,
     PaymentMethodsGetParams,
     PaymentMethodsListParams
-} from '../declarations/types-53.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { SavePaymentMethodResponse } from '../declarations/types-68.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-55.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { SavePaymentMethodResponse } from '../declarations/types-70.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -37,25 +37,28 @@ export type {
     PaymentMethodsListParams,
     PaymentMethodListResponse,
     PaymentMethodConsent
-} from '../declarations/types-53.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { SavePaymentMethodResponse, SavePaymentMethodRequestInput } from '../declarations/types-68.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-55.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { SavePaymentMethodResponse, SavePaymentMethodRequestInput } from '../declarations/types-70.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { StripeClientSetup, StripeClientSetupStripe, StripeClientAuthority } from '../declarations/types-69.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { NextAction, MoneyValue } from '../declarations/types-44.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
+export type { StripeClientSetup, StripeClientSetupStripe, StripeClientAuthority } from '../declarations/types-71.js';
+export type { PaymentErrorSummary } from '../declarations/types-53.js';
+export type { ErrorRemediation, ExpandedCustomerSummary, DisputesAcceptParams } from '../declarations/types-27.js';
+export type { NextAction, MoneyValue } from '../declarations/types-46.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { CardDetails } from '../declarations/types-5.js';
-export type { ExpandedCustomerSummary, DisputesAcceptParams } from '../declarations/types-26.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
-export { makeSavePaymentMethodRequest } from '../declarations/types-93.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
+export { makeSavePaymentMethodRequest } from '../declarations/types-96.js';
 export interface PaymentMethodsResource {
     /**
- * Initiates saving a payment method and returns the client setup payload needed to complete setup
- * on the frontend.
+ * Gets Stripe.js collection configuration or saves a card collected on the connected account. Send
+ * stripe_payment_method after collection to confirm the setup. Complete issuer authentication if
+ * client_setup carries a handle_next_action action. A declined card returns status failed with the
+ * failure in last_payment_error.
  *
  * `POST /v1/payment-methods`
  * @see https://developers.withflintpay.com/docs/api/payment-methods#createPaymentMethod

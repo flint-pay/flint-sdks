@@ -12,19 +12,19 @@ namespace Flint;
 final class OauthRevokeTokenParams extends Model {
     /** @param array{'client_assertion'?: string, 'client_assertion_type'?: string, 'client_id'?: string, 'client_secret'?: string, 'token': string, 'token_type_hint'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OauthRevokeTokenParams')); }
-    /** Signed RFC 7523 JWT for partner client authentication. Send client_id and client_assertion_type, without HTTP Basic or client_secret. minLength: 1. maxLength: 8192.
+    /** Signed RFC 7523 JWT for partner or ChatGPT client authentication. Send client_id and client_assertion_type, without HTTP Basic or client_secret. minLength: 1. maxLength: 8192.
      * @return string
      * @throws SdkError When client_assertion is omitted; use hasClientAssertion() or valueOrDefault().
      */
     public function getClientAssertion(): string { return $this->get('client_assertion'); }
     public function hasClientAssertion(): bool { return $this->has('client_assertion'); }
-    /** Required with client_assertion for partner private_key_jwt authentication. Value enum: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer".
+    /** Required with client_assertion for private_key_jwt authentication. Value enum: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer".
      * @return string
      * @throws SdkError When client_assertion_type is omitted; use hasClientAssertionType() or valueOrDefault().
      */
     public function getClientAssertionType(): string { return $this->get('client_assertion_type'); }
     public function hasClientAssertionType(): bool { return $this->has('client_assertion_type'); }
-    /** Partner client ID for client_secret_post, or flint-cli for the public CLI client. Example: "fpc_00112233445566778899aabbccddeeff".
+    /** Partner client ID for client_secret_post, or the registered ID for a CLI or assistant client. Example: "fpc_00112233445566778899aabbccddeeff".
      * @return string
      * @throws SdkError When client_id is omitted; use hasClientId() or valueOrDefault().
      */
@@ -36,7 +36,7 @@ final class OauthRevokeTokenParams extends Model {
      */
     public function getClientSecret(): string { return $this->get('client_secret'); }
     public function hasClientSecret(): bool { return $this->has('client_secret'); }
-    /** Partner app token, or flint-cli access or refresh token, to revoke.
+    /** Partner app token, or a CLI or assistant access or refresh token, to revoke.
      * @return string
      * @throws SdkError When token is omitted; use hasToken() or valueOrDefault().
      */

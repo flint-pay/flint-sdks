@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 const prefix = "#/components/schemas/";
 const key = "idempotency_key";
-const webhookOnly = new Set(["WebhookCheckoutSession", "WebhookInvoice", "WebhookOrder", "WebhookPaymentIntent"]);
+const webhookOnly = new Set(["WebhookCheckoutSession", "WebhookInvoice", "WebhookMerchant", "WebhookOrder", "WebhookPaymentIntent"]);
 const historicalOptionalKeys = new Set([
   "Fulfillment",
   "GiftCard",
@@ -24,6 +24,18 @@ const historicalOptionalKeys = new Set([
   "WebhookInvoice",
   "WebhookPaymentIntent",
 ]);
+// Retained deliveries use the shape emitted before these fields were required.
+const historicalOptionalFields = {
+  BuyerRefund: ["origin"],
+  CreditNote: ["tax_breakdowns"],
+  Customer: ["customer_since_at", "origin"],
+  Dispute: ["origin"],
+  FulfillmentLineItem: ["refunded_quantity"],
+  LicenseKey: ["bundle_component_id"],
+  Refund: ["origin"],
+  WebhookMerchant: ["payments_account"],
+  WebhookPaymentIntent: ["origin"],
+};
 
 function reference(value) {
   const ref = value?.$ref;
@@ -65,11 +77,15 @@ export function projectWebhookSnapshots(schemas) {
   for (const [, envelope] of envelopes)
     for (const object of snapshots(envelope)) mapSchema(object, visit);
 
-  const optional = new Set([...historicalOptionalKeys].filter((name) =>
-    dependencies.has(name) && schemas[name].required?.includes(key) &&
-    schemas[name].properties?.[key]?.type?.includes("null"),
-  ));
-  const projected = new Set(optional);
+  const optional = new Map();
+  for (const name of dependencies.keys()) {
+    const schema = schemas[name];
+    const fields = new Set(historicalOptionalFields[name] ?? []);
+    if (historicalOptionalKeys.has(name) && schema.properties?.[key]?.type?.includes("null")) fields.add(key);
+    const omitted = (schema.required ?? []).filter((field) => fields.has(field));
+    if (omitted.length) optional.set(name, omitted);
+  }
+  const projected = new Set(optional.keys());
   for (let size = -1; projected.size !== size;) {
     size = projected.size;
     for (const [name, children] of dependencies)
@@ -83,7 +99,8 @@ export function projectWebhookSnapshots(schemas) {
     if (target !== name && Object.hasOwn(schemas, target))
       throw new Error(`Webhook snapshot name already exists: ${target}`);
     result[target] = mapSchema(schemas[name], projection);
-    if (optional.has(name)) result[target].required = schemas[name].required.filter((field) => field !== key);
+    const omitted = optional.get(name);
+    if (omitted) result[target].required = schemas[name].required.filter((field) => !omitted.includes(field));
   }
   const projectEnvelopePart = (part) => {
     const data = part.properties?.data;

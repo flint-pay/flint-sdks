@@ -15,12 +15,13 @@ namespace Flint;
  * @property-read MoneyValue $refunded_money
  * @property-read TaxIdentity|null $seller_tax_identity
  * @property-read string $status
+ * @property-read list<BuyerCreditNoteTaxBreakdownsItemPercentage|BuyerCreditNoteTaxBreakdownsItemFlatAmount|\stdClass> $tax_breakdowns
  * @property-read list<TaxCurrencyConversion> $tax_currency_conversions
  * @property-read MoneyValue $total_money
  * @property-read ?string $voided_at
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerCreditNote extends Model {
-    /** @param array{'buyer_tax_identity': mixed, 'credit_note_id': string, 'credit_note_number': string, 'invoice_id': string, 'issued_at': string, 'latest_refund_status'?: string, 'line_items': list<mixed>, 'memo': string|null, 'pending_refund_money': mixed, 'reason': string, 'refunded_money': mixed, 'seller_tax_identity': mixed, 'status': string, 'tax_currency_conversions': list<mixed>, 'total_money': mixed, 'voided_at'?: string, ...}|object $values */
+    /** @param array{'buyer_tax_identity': mixed, 'credit_note_id': string, 'credit_note_number': string, 'invoice_id': string, 'issued_at': string, 'latest_refund_status'?: string, 'line_items': list<mixed>, 'memo': string|null, 'pending_refund_money': mixed, 'reason': string, 'refunded_money': mixed, 'seller_tax_identity': mixed, 'status': string, 'tax_breakdowns': list<mixed>, 'tax_currency_conversions': list<mixed>, 'total_money': mixed, 'voided_at'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerCreditNote')); }
     /** Identity frozen on the source invoice at issue. Later profile edits do not change this document. `null` when no buyer tax identity was captured on the source invoice. Customer deletion preserves identities captured on issued invoices and credit notes. anyOf[1] (Value): {@see TaxIdentity}. Merchant-provided legal identity displayed on invoices and credit notes. Flint does not verify IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ destination to its tax provider, which can apply a reverse charge; other IDs do not change tax treatment. Tax IDs are an owned collection in display order; replacing the array requires the parent's expected_version. Existing entries retain their document_tax_id; omit an entry to remove it, or omit its ID to add one. anyOf[2] (Value): null.
      * @return TaxIdentity|null
@@ -47,7 +48,7 @@ final class BuyerCreditNote extends Model {
      */
     public function getIssuedAt(): string { return $this->get('issued_at'); }
     public function hasIssuedAt(): bool { return $this->has('issued_at'); }
-    /** Status of the most recent refund linked to this credit note. Absent when no refund has been requested. Value enum: "pending", "succeeded", "partially_succeeded", "failed".
+    /** Status of the latest refund requested through this credit note. Absent when the note has no requested refund. Value enum: "pending", "succeeded", "partially_succeeded", "failed".
      * @return ?string
      */
     public function getLatestRefundStatus(): ?string { return $this->get('latest_refund_status'); }
@@ -87,6 +88,11 @@ final class BuyerCreditNote extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
+    /** Tax credited on the corrected lines, apportioned from the invoice's frozen tax breakdowns. Empty when no frozen tax rows match the corrections. [] (Value): {@see CreditNoteTaxBreakdown}. The credited share of a frozen invoice tax row on a credit note line.
+     * @return list<BuyerCreditNoteTaxBreakdownsItemPercentage|BuyerCreditNoteTaxBreakdownsItemFlatAmount|\stdClass>
+     */
+    public function getTaxBreakdowns(): array { return $this->get('tax_breakdowns'); }
+    public function hasTaxBreakdowns(): bool { return $this->has('tax_breakdowns'); }
     /** The credit note's VAT stated in the currency of the country that charges it, frozen at issue. Each entry reuses the invoice's currency, exchange_rate, rate_date, and rate_source from snapshot.tax_currency_conversions, with this note's credited VAT and taxable amount converted the same way. Always [] on drafts and when the invoice froze no conversion. The credit note PDF prints the same figures. [] (Value): {@see TaxCurrencyConversion}. VAT on an issued document converted into the currency of the country whose VAT is charged.
      * @return list<TaxCurrencyConversion>
      */

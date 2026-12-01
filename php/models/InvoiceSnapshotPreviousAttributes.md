@@ -714,7 +714,7 @@ anyOf variant 2.
 
 ### InvoiceSnapshotPreviousAttributes.tax_currency_conversions variant 1.[] fields 1
 
-Field definitions: [CreditNoteIssuedMerchantEventDataPreviousAttributes.tax_currency_conversions variant 1.[] fields 1](../models/CreditNoteIssuedMerchantEventDataPreviousAttributes.md#creditnoteissuedmerchanteventdatapreviousattributestax_currency_conversions-variant-1-fields-1).
+Field definitions: [CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.tax_currency_conversions variant 1.[] fields 1](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributestax_currency_conversions-variant-1-fields-1).
 
 ### InvoiceSnapshotPreviousAttributes.tax_exemption
 

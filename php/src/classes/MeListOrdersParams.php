@@ -76,7 +76,7 @@ final class MeListOrdersParams extends Model {
      */
     public function getOrderNumber(): string { return $this->get('order_number'); }
     public function hasOrderNumber(): bool { return $this->has('order_number'); }
-    /** Filter by whether invoice_id is set, including a voided invoice. False includes orders with no invoice.
+    /** Filter by whether invoice_id is set. True includes orders whose link points to a voided invoice. False includes orders without a current link, even if they have historical invoices. To find those invoices, filter the invoice list by order_id.
      * @return bool
      * @throws SdkError When has_invoice is omitted; use hasHasInvoice() or valueOrDefault().
      */

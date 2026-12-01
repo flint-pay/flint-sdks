@@ -1,24 +1,25 @@
 import type { Result, WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions, CollectInvoiceResponse, CollectInvoiceResult } from '../declarations/types-7.js';
-import type { Invoice, InvoiceActivity, InvoiceActivityListResponse } from '../declarations/types-34.js';
+import type { ClientOptions, CollectInvoiceResponse, CollectInvoiceResult } from '../declarations/types-8.js';
 import type {
+    Invoice,
+    InvoiceActivity,
+    InvoiceActivityListResponse,
     InvoiceDeliveryAttempt,
-    InvoiceDeliveryAttemptListResponse,
+    InvoiceDeliveryAttemptListResponse
+} from '../declarations/types-36.js';
+import type {
     InvoiceLateFee,
     InvoiceLateFeesListResponse,
     InvoiceListResponse,
-    InvoiceManualPayment
-} from '../declarations/types-35.js';
-import type {
+    InvoiceManualPayment,
     InvoiceManualPaymentListResponse,
     InvoiceManualPaymentResponse,
     InvoiceManualPaymentResult,
     InvoiceManualPaymentResultResponse,
-    InvoicePaymentAttempt,
-    InvoicePaymentAttemptListResponse,
-    InvoicePaymentAttemptResponse
-} from '../declarations/types-36.js';
-import type { InvoiceResponse } from '../declarations/types-37.js';
+    InvoicePaymentAttempt
+} from '../declarations/types-37.js';
+import type { InvoicePaymentAttemptListResponse, InvoicePaymentAttemptResponse } from '../declarations/types-38.js';
+import type { InvoiceResponse } from '../declarations/types-39.js';
 import type {
     InvoicesCancelPaymentAttemptParams,
     InvoicesCollectParams,
@@ -44,9 +45,9 @@ import type {
     InvoicesUpdateParams,
     InvoicesVoidParams,
     InvoicesWaiveLateFeeParams
-} from '../declarations/types-38.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-40.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -86,7 +87,82 @@ export type {
     InvoicesUpdateParams,
     InvoicesVoidParams,
     InvoicesWaiveLateFeeParams,
+    IssueInvoiceRequestInput
+} from '../declarations/types-40.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    InvoicePaymentAttempt,
+    InvoiceManualPaymentResult,
+    InvoiceManualPaymentResultResponse,
+    InvoiceManualPayment,
+    InvoiceManualPaymentResponse,
+    InvoiceLateFeesListResponse,
+    InvoiceLateFee,
+    InvoiceManualPaymentListResponse,
+    InvoiceListResponse,
+    InvoiceLateFeePolicy,
+    InvoiceLateFeePolicyFixed,
+    InvoiceLateFeePolicyPercentage,
+    InvoiceLineItem
+} from '../declarations/types-37.js';
+export type {
+    InvoicePaymentAttemptResponse,
+    InvoicePaymentAttemptListResponse,
+    InvoicePaymentPolicyRequestInput,
+    InvoicePaymentOptionLimitRequestInput,
+    InvoicePaymentDueRequestInput,
+    InvoicePaymentDueInputNoneInput,
+    InvoicePaymentDueInputDateInput,
+    InvoicePaymentDueInputPaymentTermsInput,
+    InvoicePaymentDueInputCustomerDefaultInput,
+    InvoicePaymentDueInputMerchantDefaultInput,
+    InvoicePaymentPolicy,
+    InvoicePaymentOptionLimit,
+    InvoicePaymentDue,
+    InvoicePaymentDueNone,
+    InvoicePaymentDueDate,
+    InvoicePaymentDuePaymentTerms,
+    InvoicePaymentTermsSnapshot,
+    InvoicePaymentTermCalculation,
+    InvoicePaymentTermCalculationOnReceipt,
+    InvoicePaymentTermCalculationNetDays,
+    InvoicePaymentTermCalculationDaysAfterMonthEnd,
+    InvoicePaymentTermCalculationDayOfMonth,
+    InvoicePaymentTermCalculationDayOfNextMonth
+} from '../declarations/types-38.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency, WeightRequestInput } from '../declarations/types-83.js';
+export type {
+    CollectInvoiceResult,
+    CollectInvoiceResponse,
+    ClientOptions,
+    CollectInvoiceRequestInput,
+    CollectInvoiceRequest,
+    ConfirmReturnResolutionRequestInput
+} from '../declarations/types-8.js';
+export type {
+    Invoice,
+    InvoiceActivityListResponse,
+    InvoiceActivity,
+    InvoiceDeliveryAttemptListResponse,
+    InvoiceDeliveryAttempt,
+    InvoiceCollectionRequestInput,
+    InvoiceCollectionInputMerchantDefaultInput,
+    InvoiceCollectionInputBuyerInitiatedInput,
+    InvoiceCollectionInputAutomaticInput,
+    InvoiceCollectionInputExternalInput,
+    InvoiceCollection,
+    InvoiceCollectionBuyerInitiated,
+    InvoiceCollectionAutomatic,
+    InvoiceCollectionExternal,
+    InvoiceDiscount
+} from '../declarations/types-36.js';
+export type {
+    InvoiceResponse,
     InvoiceScheduleEntryWriteInput,
+    InvoiceScheduleAmountSpecificationRequestInput,
+    InvoiceScheduleAmountSpecificationFixedRequestInput,
+    InvoiceScheduleAmountSpecificationPercentageRequestInput,
+    InvoiceScheduleAmountSpecificationRemainingBalanceRequestInput,
     InvoiceScheduleDueWriteInput,
     InvoiceScheduleDueWriteAtIssueInput,
     InvoiceScheduleDueWriteDateInput,
@@ -95,64 +171,6 @@ export type {
     InvoiceScheduleEntryWriteInstallmentInput,
     InvoiceScheduleEntryWriteBalanceInput,
     InvoiceScheduleEntry,
-    InvoiceSettlementAmounts,
-    InvoiceSnapshot,
-    InvoiceTip
-} from '../declarations/types-38.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type {
-    InvoicePaymentAttempt,
-    InvoicePaymentAttemptResponse,
-    InvoiceManualPaymentResult,
-    InvoiceManualPaymentResultResponse,
-    InvoiceManualPaymentResponse,
-    InvoiceManualPaymentListResponse,
-    InvoicePaymentAttemptListResponse,
-    InvoicePaymentOptionLimitRequestInput,
-    InvoicePaymentDueRequestInput,
-    InvoicePaymentDueInputNoneInput,
-    InvoicePaymentDueInputDateInput,
-    InvoicePaymentDueInputPaymentTermsInput,
-    InvoicePaymentDueInputCustomerDefaultInput,
-    InvoicePaymentDueInputMerchantDefaultInput,
-    InvoicePaymentOptionLimit,
-    InvoicePaymentDue,
-    InvoicePaymentDueNone,
-    InvoicePaymentDueDate,
-    InvoicePaymentDuePaymentTerms
-} from '../declarations/types-36.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency, WeightRequestInput } from '../declarations/types-81.js';
-export type {
-    CollectInvoiceResult,
-    CollectInvoiceResponse,
-    ClientOptions,
-    CollectInvoiceRequestInput,
-    CollectInvoiceRequest
-} from '../declarations/types-7.js';
-export type {
-    Invoice,
-    InvoiceActivityListResponse,
-    InvoiceActivity,
-    InventoryRoutingSourceRequestInput,
-    InvoiceCollection,
-    InvoiceCollectionBuyerInitiated,
-    InvoiceCollectionAutomatic
-} from '../declarations/types-34.js';
-export type {
-    InvoiceResponse,
-    InvoicePaymentPolicyRequestInput,
-    InvoiceScheduleAmountSpecificationRequestInput,
-    InvoiceScheduleAmountSpecificationFixedRequestInput,
-    InvoiceScheduleAmountSpecificationPercentageRequestInput,
-    InvoiceScheduleAmountSpecificationRemainingBalanceRequestInput,
-    InvoicePaymentPolicy,
-    InvoicePaymentTermsSnapshot,
-    InvoicePaymentTermCalculation,
-    InvoicePaymentTermCalculationOnReceipt,
-    InvoicePaymentTermCalculationNetDays,
-    InvoicePaymentTermCalculationDaysAfterMonthEnd,
-    InvoicePaymentTermCalculationDayOfMonth,
-    InvoicePaymentTermCalculationDayOfNextMonth,
     InvoiceScheduleAmountSpecification,
     InvoiceScheduleAmountSpecificationFixed,
     InvoiceScheduleAmountSpecificationPercentage,
@@ -160,53 +178,34 @@ export type {
     InvoiceScheduleDue,
     InvoiceScheduleDueAtIssue,
     InvoiceScheduleDueDate,
-    InvoiceScheduleDueInvoiceDueDate
-} from '../declarations/types-37.js';
-export type {
-    InvoiceManualPayment,
-    InvoiceDeliveryAttemptListResponse,
-    InvoiceDeliveryAttempt,
-    InvoiceLateFeesListResponse,
-    InvoiceLateFee,
-    InvoiceListResponse,
-    InvoiceCollectionRequestInput,
-    InvoiceCollectionInputMerchantDefaultInput,
-    InvoiceCollectionInputBuyerInitiatedInput,
-    InvoiceCollectionInputAutomaticInput,
-    InvoiceCollectionInputExternalInput,
-    InvoiceCollectionExternal,
-    InvoiceLateFeePolicy,
-    InvoiceLateFeePolicyFixed,
-    InvoiceLateFeePolicyPercentage,
-    InvoiceDiscount,
-    InvoiceLineItem
-} from '../declarations/types-35.js';
-export type { AuthMode, BundleComponent, BundleComponentVariantSummary } from '../declarations/types-1.js';
-export type { Credentials, CreditNotesListAllocationsParams } from '../declarations/types-15.js';
-export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-44.js';
-export type { PaymentErrorSummary } from '../declarations/types-51.js';
+    InvoiceScheduleDueInvoiceDueDate,
+    InvoiceSettlementAmounts,
+    InvoiceSnapshot,
+    InvoiceTip
+} from '../declarations/types-39.js';
+export type { AuthMode, BundleComponent, BundleComponentVariantSummary, AssessInvoiceLateFeeRequestInput } from '../declarations/types-1.js';
+export type { Credentials } from '../declarations/types-15.js';
+export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-46.js';
+export type { PaymentErrorSummary } from '../declarations/types-53.js';
 export type {
     ErrorRemediation,
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
     DocumentTaxID,
     DisputesAcceptParams
-} from '../declarations/types-26.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { ResponseMeta, ResponseWarning, ResourceVersionRequestInput } from '../declarations/types-63.js';
+} from '../declarations/types-27.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { ResponseMeta, ResponseWarning, ResourceVersionRequestInput } from '../declarations/types-65.js';
 export type {
     CreateInvoiceRequestInput,
+    CreateInvoiceIssueRequestInput,
     CreateInvoiceQuickPayRequestInput,
-    CreateOrderDiscountInput,
-    CreateOrderDiscountPromotionInput,
-    CreateOrderDiscountManualInput,
     CreateInvoiceRequestOrderInput,
     CreateInvoiceRequestQuickPayInput,
     CreateInvoiceManualPaymentRequestInput
 } from '../declarations/types-11.js';
-export type { CreateInvoiceIssueRequestInput } from '../declarations/types-10.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-43.js';
-export type { PlatformFeeRuleRequestInput, PricingAmounts, PlatformFeeRule } from '../declarations/types-56.js';
+export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { PlatformFeeRuleRequestInput, PlatformFeeRule } from '../declarations/types-58.js';
 export type {
     OrderDeliveryDestinationRequestInput,
     OrderDeliveryDestinationRecipientRequestInput,
@@ -214,26 +213,17 @@ export type {
     OrderDraftLineItemTaxRequestModelInput,
     OrderDraftLineItemTaxCalculationRequestModelInput,
     OrderDraftTaxComponentRequestModelInput,
+    OrderDraftTaxJurisdictionRequestModelInput,
     OrderCharge,
     OrderCalculatedChargeTax,
     OrderDeliveryDestinationRecipientRequest,
     OrderDraftLineItemInventoryDemandRequest
-} from '../declarations/types-45.js';
+} from '../declarations/types-47.js';
+export type { AddressRequestInput, Address, AddressRequest, AssessInvoiceLateFeeRequest } from '../declarations/types-0.js';
 export type {
-    AddressRequestInput,
-    Address,
-    AssessInvoiceLateFeeRequestInput,
-    AddressRequest,
-    AssessInvoiceLateFeeRequest
-} from '../declarations/types-0.js';
-export type { ManualDiscountRequestInput } from '../declarations/types-41.js';
-export type { PromotionRefRequestInput, PromotionRefInputPromotionIDInput, PromotionRefInputPromotionCodeInput } from '../declarations/types-59.js';
-export type {
-    InventoryRoutingSourceInputFixedLocationInput,
-    InventoryRoutingSourceInputPolicyInput,
-    InventoryRoutingSourceInputPolicyRevisionInput
-} from '../declarations/types-33.js';
-export type {
+    CreateOrderDiscountInput,
+    CreateOrderDiscountPromotionInput,
+    CreateOrderDiscountManualInput,
     CreateOrderLineItemRequestInput,
     CreateOrderLineItemInputVariantInput,
     CreateOrderLineItemInputBundleInput,
@@ -242,73 +232,81 @@ export type {
     CreateOrderTipAmountInput,
     CreateOrderTipPercentInput
 } from '../declarations/types-12.js';
-export type { LineItemFulfillmentRequestModelInput, LineItemFulfillmentOriginRequestModelInput } from '../declarations/types-40.js';
-export type { GiftCardPurchaseDetailsRequestInput, GiftCardPurchaseRecipientRequestInput } from '../declarations/types-30.js';
-export type { ImageReferenceRequestInput, Image, ImageReferenceRequest } from '../declarations/types-31.js';
+export type { ManualDiscountRequestInput } from '../declarations/types-42.js';
+export type { PromotionRefRequestInput, PromotionRefInputPromotionIDInput, PromotionRefInputPromotionCodeInput } from '../declarations/types-61.js';
+export type {
+    InventoryRoutingSourceRequestInput,
+    InventoryRoutingSourceInputFixedLocationInput,
+    InventoryRoutingSourceInputPolicyInput,
+    InventoryRoutingSourceInputPolicyRevisionInput
+} from '../declarations/types-35.js';
+export type { LineItemFulfillmentRequestModelInput, LineItemFulfillmentOriginRequestModelInput } from '../declarations/types-41.js';
+export type { GiftCardPurchaseDetailsRequestInput, GiftCardPurchaseRecipientRequestInput } from '../declarations/types-31.js';
+export type { ImageReferenceRequestInput, Image, ImageReferenceRequest } from '../declarations/types-32.js';
 export type {
     OrderLineItemModifierRequestModelInput,
-    OrderTaxCalculationRequestInput,
-    OrderTaxComponentRequestInput,
-    OrderTaxCalculationInputAutomaticInput,
-    OrderTaxCalculationInputExternalInput,
-    OrderTaxExemptionInputCustomerInput,
-    OrderTaxExemptionInputNoneInput,
-    OrderSettlementAmounts,
-    OrderTaxExemption
-} from '../declarations/types-47.js';
-export type {
-    TextModifierRequestInput,
-    TaxComponentRequestModelInput,
-    TaxJurisdictionRequestModelInput,
-    TaxIdentity,
-    TextModifierRequest,
-    TaxJurisdiction,
-    TaxCurrencyConversion,
-    TaxReverseCharge
-} from '../declarations/types-75.js';
-export type {
     OrderLineItemModifierInputCatalogRequestInput,
     OrderLineItemModifierInputTextRequestInput,
-    OrderDraftTaxJurisdictionRequestModelInput,
     OrderLineItemModifier
-} from '../declarations/types-46.js';
-export type { SubscribedLineRequestModelInput } from '../declarations/types-70.js';
-export type { DimensionsRequestInput } from '../declarations/types-25.js';
+} from '../declarations/types-48.js';
+export type { TextModifierRequestInput, TextModifierRequest } from '../declarations/types-78.js';
+export type { SubscribedLineRequestModelInput } from '../declarations/types-72.js';
+export type { DimensionsRequestInput } from '../declarations/types-26.js';
 export type {
     OrderTaxRequestInput,
-    OrderTaxJurisdictionRequestInput,
-    OrderTaxExemptionRequestInput,
-    OrderTaxExemptionInputOrderInput,
     OrderTaxLocationRequestInput,
     OrderTaxLocationInputPostalCodeInput,
     OrderTaxLocationPostalAddressRequestInput,
     OrderTaxLocationInputFullAddressInput,
+    OrderTaxLocationPostalAddressRequest
+} from '../declarations/types-50.js';
+export type {
+    OrderTaxCalculationRequestInput,
+    OrderTaxComponentRequestInput,
+    OrderTaxJurisdictionRequestInput,
+    OrderTaxCalculationInputAutomaticInput,
+    OrderTaxCalculationInputExternalInput,
+    OrderTaxExemptionRequestInput,
+    OrderTaxExemptionInputCustomerInput,
+    OrderTaxExemptionInputNoneInput,
+    OrderTaxExemptionInputOrderInput,
     OrderTaxLocationFullAddressRequestInput,
-    OrderTaxLocationPostalAddressRequest,
+    OrderSettlementAmounts,
+    OrderTaxExemption,
     OrderTaxLocationFullAddressRequest
-} from '../declarations/types-48.js';
-export type { DeliveryChargeTaxCalculationRequestModelInput, DeferredPromotion } from '../declarations/types-18.js';
+} from '../declarations/types-49.js';
+export type { DeliveryChargeTaxCalculationRequestModelInput } from '../declarations/types-19.js';
+export type {
+    TaxComponentRequestModelInput,
+    TaxJurisdictionRequestModelInput,
+    TaxIdentity,
+    TaxJurisdiction,
+    TaxCurrencyConversion,
+    TaxReverseCharge
+} from '../declarations/types-77.js';
 export type {
     CustomerTaxExemptionCoverageRequestInput,
     CustomerTaxExemptionCoverageAllStatesRequestInput,
     CustomerTaxExemptionCoverageStatesRequestInput,
+    DeferredPromotion,
     CustomerTaxExemptionCoverage,
     CustomerTaxExemptionCoverageAllStates,
     CustomerTaxExemptionCoverageStates,
     CustomerTaxID,
     CustomersListAddressesParams
-} from '../declarations/types-17.js';
+} from '../declarations/types-18.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
-export type { SettlementAmounts, SelectedProductOption } from '../declarations/types-68.js';
+export type { PricingAmounts } from '../declarations/types-59.js';
+export type { SettlementAmounts, SelectedProductOption } from '../declarations/types-70.js';
 export type { CategoryReference } from '../declarations/types-5.js';
-export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-74.js';
-export type { IssueInvoiceRequestInput } from '../declarations/types-39.js';
-export type { ReverseInvoiceManualPaymentRequestInput } from '../declarations/types-66.js';
-export type { UpdateInvoiceRequestInput, UpdateInvoiceQuickPayRequestInput } from '../declarations/types-77.js';
-export type { WaiveInvoiceLateFeeRequestInput, WaiveInvoiceLateFeeRequest } from '../declarations/types-79.js';
-export type { ConfirmReturnResolutionRequestInput } from '../declarations/types-8.js';
-export { makeAddressRequest, makeAssessInvoiceLateFeeRequest } from '../declarations/types-81.js';
-export { makeCollectInvoiceRequest, makeConfirmReturnResolutionRequest } from '../declarations/types-82.js';
+export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-76.js';
+export type { ReverseInvoiceManualPaymentRequestInput } from '../declarations/types-68.js';
+export type { UpdateInvoiceRequestInput, UpdateInvoiceQuickPayRequestInput } from '../declarations/types-79.js';
+export type { WaiveInvoiceLateFeeRequestInput, WaiveInvoiceLateFeeRequest } from '../declarations/types-81.js';
+export type { CreditNotesListAllocationsParams } from '../declarations/types-16.js';
+export { makeAddressRequest, makeAssessInvoiceLateFeeRequest } from '../declarations/types-83.js';
+export { makeCollectInvoiceRequest } from '../declarations/types-84.js';
+export { makeConfirmReturnResolutionRequest } from '../declarations/types-85.js';
 export {
     makeCreateInvoiceIssueRequest,
     makeCreateInvoiceManualPaymentRequest,
@@ -318,7 +316,9 @@ export {
     makeCreateInvoiceRequestQuickPay,
     makeCreateOrderDiscount,
     makeCreateOrderDiscountManual,
-    makeCreateOrderDiscountPromotion,
+    makeCreateOrderDiscountPromotion
+} from '../declarations/types-86.js';
+export {
     makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
@@ -326,18 +326,20 @@ export {
     makeCreateOrderTip,
     makeCreateOrderTipAmount,
     makeCreateOrderTipPercent
-} from '../declarations/types-84.js';
+} from '../declarations/types-87.js';
 export {
     makeCustomerTaxExemptionCoverageAllStatesRequest,
     makeCustomerTaxExemptionCoverageRequest,
     makeCustomerTaxExemptionCoverageStatesRequest,
     makeDeliveryChargeTaxCalculationRequestModel
-} from '../declarations/types-86.js';
-export { makeDimensionsRequest } from '../declarations/types-87.js';
+} from '../declarations/types-88.js';
 export {
+    makeDimensionsRequest,
     makeGiftCardPurchaseDetailsRequest,
     makeGiftCardPurchaseRecipientRequest,
-    makeImageReferenceRequest,
+    makeImageReferenceRequest
+} from '../declarations/types-90.js';
+export {
     makeInventoryRoutingSourceInputFixedLocation,
     makeInventoryRoutingSourceInputPolicy,
     makeInventoryRoutingSourceInputPolicyRevision,
@@ -354,9 +356,7 @@ export {
     makeInvoicePaymentDueInputPaymentTerms,
     makeInvoicePaymentDueRequest,
     makeInvoicePaymentOptionLimitRequest,
-    makeInvoicePaymentPolicyRequest
-} from '../declarations/types-88.js';
-export {
+    makeInvoicePaymentPolicyRequest,
     makeInvoiceScheduleAmountSpecificationFixedRequest,
     makeInvoiceScheduleAmountSpecificationPercentageRequest,
     makeInvoiceScheduleAmountSpecificationRemainingBalanceRequest,
@@ -371,13 +371,13 @@ export {
     makeInvoiceScheduleEntryWriteInstallment,
     makeIssueInvoiceRequest,
     makeLineItemFulfillmentOriginRequestModel,
-    makeLineItemFulfillmentRequestModel,
+    makeLineItemFulfillmentRequestModel
+} from '../declarations/types-91.js';
+export {
     makeManualDiscountRequest,
     makeMetadataPatchRequest,
     makeMetadataRequest,
-    makeMoneyValue
-} from '../declarations/types-89.js';
-export {
+    makeMoneyValue,
     makeOrderDeliveryDestinationRecipientRequest,
     makeOrderDeliveryDestinationRequest,
     makeOrderDraftLineItemInventoryDemandRequest,
@@ -386,7 +386,9 @@ export {
     makeOrderDraftTaxComponentRequestModel,
     makeOrderDraftTaxJurisdictionRequestModel,
     makeOrderLineItemModifierInputCatalogRequest,
-    makeOrderLineItemModifierInputTextRequest,
+    makeOrderLineItemModifierInputTextRequest
+} from '../declarations/types-92.js';
+export {
     makeOrderLineItemModifierRequestModel,
     makeOrderTaxCalculationInputAutomatic,
     makeOrderTaxCalculationInputExternal,
@@ -403,18 +405,23 @@ export {
     makeOrderTaxLocationPostalAddressRequest,
     makeOrderTaxLocationRequest,
     makeOrderTaxRequest
-} from '../declarations/types-90.js';
+} from '../declarations/types-93.js';
 export {
     makePlatformFeeRuleRequest,
     makePromotionRefInputPromotionCode,
     makePromotionRefInputPromotionID,
     makePromotionRefRequest
-} from '../declarations/types-91.js';
-export { makeResourceVersionRequest } from '../declarations/types-92.js';
-export { makeReverseInvoiceManualPaymentRequest, makeSubscribedLineRequestModel } from '../declarations/types-93.js';
-export { makeTaxComponentRequestModel, makeTaxJurisdictionRequestModel, makeTextModifierRequest } from '../declarations/types-94.js';
-export { makeUpdateInvoiceQuickPayRequest, makeUpdateInvoiceRequest } from '../declarations/types-95.js';
-export { makeWaiveInvoiceLateFeeRequest, makeWeightRequest } from '../declarations/types-96.js';
+} from '../declarations/types-94.js';
+export { makeResourceVersionRequest, makeReverseInvoiceManualPaymentRequest } from '../declarations/types-95.js';
+export { makeSubscribedLineRequestModel } from '../declarations/types-96.js';
+export {
+    makeTaxComponentRequestModel,
+    makeTaxJurisdictionRequestModel,
+    makeTextModifierRequest,
+    makeUpdateInvoiceQuickPayRequest,
+    makeUpdateInvoiceRequest
+} from '../declarations/types-97.js';
+export { makeWaiveInvoiceLateFeeRequest, makeWeightRequest } from '../declarations/types-99.js';
 export interface InvoicesResource {
     /**
  * Cancels an active invoice payment attempt and its payment intent before the payment is

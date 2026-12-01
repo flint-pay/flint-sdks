@@ -67,7 +67,7 @@ final class PaymentMethodFailedMerchantEventDataPreviousAttributes extends Model
      */
     public function getMerchantId(): string|null { return $this->get('merchant_id'); }
     public function hasMerchantId(): bool { return $this->has('merchant_id'); }
-    /** `imported` for a saved card that Flint migrated from another processor account. Omitted for other cards. Value enum: "imported". anyOf[1] (Value): string. `imported` for a saved card that Flint migrated from another processor account. Omitted for other cards. Value enum: "imported". anyOf[2] (Value): null.
+    /** `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. Value enum: "imported". anyOf[1] (Value): string. `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. Value enum: "imported". anyOf[2] (Value): null.
      * @return string|null
      */
     public function getOrigin(): string|null { return $this->get('origin'); }

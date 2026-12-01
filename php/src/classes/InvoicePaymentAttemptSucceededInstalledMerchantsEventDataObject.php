@@ -78,7 +78,7 @@ final class InvoicePaymentAttemptSucceededInstalledMerchantsEventDataObject exte
      */
     public function getPaymentIntentId(): ?string { return $this->get('payment_intent_id'); }
     public function hasPaymentIntentId(): bool { return $this->has('payment_intent_id'); }
-    /** How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit".
+    /** How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit. Value enum: "card", "ach_debit", "gift_card".
      * @return string
      */
     public function getRail(): string { return $this->get('rail'); }

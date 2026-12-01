@@ -7,6 +7,7 @@ namespace Flint;
  * @property-read string $bundle_id
  * @property-read string $default_variant_id
  * @property-read string $description
+ * @property-read InventoryAvailabilityInput|array<array-key, mixed>|\stdClass $inventory_availability
  * @property-read bool $is_catalog_item_unavailable
  * @property-read bool $is_sold_out
  * @property-read string $key
@@ -32,7 +33,7 @@ namespace Flint;
  * @property-read list<string> $variant_ids
  * Presence-aware input; omitted fields throw when accessed. */
 final class PaymentLinkLineItemBundleInput extends Model {
-    /** @param array{'allow_quantity_adjustment'?: bool, 'allow_unit_price_adjustment'?: bool, 'bundle_id': string, 'default_variant_id'?: string, 'description'?: string, 'is_catalog_item_unavailable': bool, 'is_sold_out'?: bool, 'key'?: string, 'max_quantity'?: int, 'max_total_quantity'?: int, 'max_unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'min_quantity'?: int, 'min_unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'name'?: string, 'payment_link_line_item_id': string, 'product_id'?: string, 'product_type': string|null, 'quantity': int, 'remaining_quantity'?: int, 'resolved_name'?: string, 'resolved_price_range'?: ProductPriceRangeInput|array<array-key, mixed>|\stdClass, 'resolved_unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'suggested_unit_price_money_options'?: list<MoneyValueInput|array<array-key, mixed>|\stdClass>, 'tax'?: OrderLineItemTaxInput|array<array-key, mixed>|\stdClass, 'type': string, 'unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'variant_id'?: string, 'variant_ids'?: list<string>, ...}|object $values */
+    /** @param array{'allow_quantity_adjustment'?: bool, 'allow_unit_price_adjustment'?: bool, 'bundle_id': string, 'default_variant_id'?: string, 'description'?: string, 'inventory_availability'?: InventoryAvailabilityInput|array<array-key, mixed>|\stdClass, 'is_catalog_item_unavailable': bool, 'is_sold_out'?: bool, 'key'?: string, 'max_quantity'?: int, 'max_total_quantity'?: int, 'max_unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'min_quantity'?: int, 'min_unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'name'?: string, 'payment_link_line_item_id': string, 'product_id'?: string, 'product_type': string|null, 'quantity': int, 'remaining_quantity'?: int, 'resolved_name'?: string, 'resolved_price_range'?: ProductPriceRangeInput|array<array-key, mixed>|\stdClass, 'resolved_unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'suggested_unit_price_money_options'?: list<MoneyValueInput|array<array-key, mixed>|\stdClass>, 'tax'?: OrderLineItemTaxInput|array<array-key, mixed>|\stdClass, 'type': string, 'unit_price_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'variant_id'?: string, 'variant_ids'?: list<string>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentLinkLineItemBundleInput')); }
     /** Whether the buyer can change the quantity in checkout.
      * @return bool
@@ -64,13 +65,19 @@ final class PaymentLinkLineItemBundleInput extends Model {
      */
     public function getDescription(): string { return $this->get('description'); }
     public function hasDescription(): bool { return $this->has('description'); }
+    /** Current stock in purchase units for a fixed variant or bundle on merchant reads. Omitted for event tiers, ad hoc and variant choice lines, and when stock could not be read. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock.
+     * @return InventoryAvailabilityInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When inventory_availability is omitted; use hasInventoryAvailability() or valueOrDefault().
+     */
+    public function getInventoryAvailability(): mixed { return $this->get('inventory_availability'); }
+    public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
     /** True when the referenced variant or bundle cannot be sold, or no listed variant in variant_ids can be sold in the line currency. Always false on ad hoc line items.
      * @return bool
      * @throws SdkError When is_catalog_item_unavailable is omitted; use hasIsCatalogItemUnavailable() or valueOrDefault().
      */
     public function getIsCatalogItemUnavailable(): bool { return $this->get('is_catalog_item_unavailable'); }
     public function hasIsCatalogItemUnavailable(): bool { return $this->has('is_catalog_item_unavailable'); }
-    /** Public event read: true when the tier or event has no capacity left.
+    /** True when event capacity or catalog stock cannot supply the line minimum. For a choice line, true when every offered variant is sold out.
      * @return bool
      * @throws SdkError When is_sold_out is omitted; use hasIsSoldOut() or valueOrDefault().
      */
@@ -142,7 +149,7 @@ final class PaymentLinkLineItemBundleInput extends Model {
      */
     public function getQuantity(): int { return $this->get('quantity'); }
     public function hasQuantity(): bool { return $this->has('quantity'); }
-    /** Public event read: whole-number admissions left after sales and payment holds; fractional quantities are not supported. This quantity is bounded by both the tier and event caps. Omitted when neither is capped. Format: int32.
+    /** For an event tier, the whole number of admissions left after sales and payment holds, limited by both the tier and event caps. Omitted when neither cap applies. The count uses whole admissions because fractional quantities are not supported. Format: int32.
      * @return int
      * @throws SdkError When remaining_quantity is omitted; use hasRemainingQuantity() or valueOrDefault().
      */

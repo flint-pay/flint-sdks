@@ -6,9 +6,9 @@ import type {
     BalanceTransactionsGetParams,
     BalanceTransactionsListParams
 } from '../declarations/types-1.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -32,23 +32,26 @@ export type {
     AuthMode,
     BalanceTransactionFeeDetail
 } from '../declarations/types-1.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { MoneyValue, NextAction, MoneyMovementListMeta, MoneyMovementHistoryMeta } from '../declarations/types-44.js';
-export type { ExpandedOrderSummary } from '../declarations/types-26.js';
+export type { MoneyValue, NextAction, MoneyMovementListMeta, MoneyMovementHistoryMeta } from '../declarations/types-46.js';
+export type { ExpandedOrderSummary } from '../declarations/types-27.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-18.js';
-export type { PricingAmounts } from '../declarations/types-56.js';
-export type { OrderSettlementAmounts } from '../declarations/types-47.js';
-export type { SettlementAmounts } from '../declarations/types-68.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
+export type { PricingAmounts } from '../declarations/types-59.js';
+export type { OrderSettlementAmounts } from '../declarations/types-49.js';
+export type { SettlementAmounts } from '../declarations/types-70.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
 export interface BalanceTransactionsResource {
     /**
- * Returns one balance transaction by ID, with optional related order expansion.
+ * Returns one balance transaction by ID, with optional related order expansion. For a
+ * merchant-owned payments account, this ledger covers only Flint payments, refunds, and disputes,
+ * with gross, the payment provider's fee, Flint's fee, and net. Payouts and activity from the
+ * merchant's other integrations are excluded.
  *
  * `GET /v1/balance-transactions/{balance_transaction_id}`
  * @param balance_transaction_id Flint balance transaction ID. Must be a valid ID with prefix
@@ -62,8 +65,10 @@ export interface BalanceTransactionsResource {
     get(balance_transaction_id: InputValue<string>, params?: BalanceTransactionsGetParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<BalanceTransaction, BalanceTransactionResponse>>;
     /**
  * Returns a paginated ledger of balance-affecting transactions, including availability timing and
- * related public resources. Default order: occurred_at descending, then balance_transaction_id
- * descending.
+ * related public resources. For a merchant-owned payments account, the ledger covers only Flint
+ * payments, refunds, and disputes, with gross, the payment provider's fee, Flint's fee, and net.
+ * Payouts and activity from the merchant's other integrations are excluded. Default order:
+ * occurred_at descending, then balance_transaction_id descending.
  *
  * `GET /v1/balance-transactions`
  * @see https://developers.withflintpay.com/docs/api/money-movement#listBalanceTransactions

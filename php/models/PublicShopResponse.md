@@ -29,6 +29,7 @@ Resource, collection, or operation result returned by this request. Public shop 
 | `merchant_support` | Optional | [CheckoutMerchantSupport](../models/CheckoutMerchantSupport.md#checkoutmerchantsupport) | Merchant support contact information. The merchant's support contact. Each field is omitted when the merchant has not set it. `merchant_support`: [field definitions](../models/PublicShopResponse.md#publicshopresponsedatamerchant_support). |
 | `resolution_context` | Required | string | Private context for starting checkout from this shop. |
 | `resolution_context_expires_at` | Required | string | Resolution context expiry. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `sale_prices_refresh_at` | Optional | string | When to reread this page for the next scheduled automatic line promotion start or end. Omitted when no change is scheduled. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `shop` | Required | [PublicShop](../models/PublicShop.md#publicshop) | Shop details. Buyer-facing shop. `shop`: [field definitions](../models/PublicShopResponse.md#publicshopresponsedatashop). |
 | `show_flint_mark` | Required | boolean | Whether the hosted shop shows the Flint mark. |
 
@@ -48,13 +49,20 @@ Summary of a public listing.
 | `category_handles` | Required | Array of string | Active category handles for this listing. |
 | `compare_at_price_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) or null | Compare-at price for a single variant. Null when the listing has no single variant compare-at price. |
 | `image` | Optional | [Image](../models/Image.md#image) | First listed item image. An image with its URL, size, and alt text. |
+| `inventory_availability` | Optional | [InventoryAvailability](../models/InventoryAvailability.md#inventoryavailability) | Current stock in whole bundles for a bundle listing. A product listing reports backorder here when all sellable variants are on backorder. See listing details for each variant's stock. Routed inventory and license key stock for one order line, computed at read time. Reads hold no stock. `inventory_availability`: [field definitions](../models/PublicShopListingResponse.md#publicshoplistingresponsedatainventory_availability). |
 | `is_sold_out` | Required | boolean | Whether all sellable choices are sold out. |
 | `name` | Required | string | Listed item name. |
 | `price_range` | Required | [ProductPriceRange](../models/ProductPriceRange.md#productpricerange) | Current price range in the shop currency. The lowest and highest unit prices across a product's variants. |
 | `product_id` | Optional | string | Listed product ID. Example: `"prod_01KEZF7C00BVSHCNWVH528HB66"`. |
 | `requires_selection` | Required | boolean | Whether a variant or required modifier must be selected. |
+| `sale_price_range` | Optional | [ProductPriceRange](../models/ProductPriceRange.md#productpricerange) | Unit price range after eligible automatic line promotions. Omitted when no choice is on sale. The lowest and highest unit prices across a product's variants. |
+| `sale_prices` | Optional | Array of [CatalogSalePrice](../models/CatalogSalePrice.md#catalogsaleprice) | Automatic line promotion price previews for a bundle, before modifiers and tax. Checkout evaluates eligibility and totals for the full order. |
 | `shop_listing_id` | Required | string | Shop listing ID. Example: `"shl_01KEZF7C005YZXRPWEH31ZXGKA"`. |
 | `type` | Required | string | Listing type. Values: `"product"`, `"bundle"`. |
+
+### PublicShopResponse.data.listings[].inventory_availability
+
+Field definitions: [PublicShopListingResponse.data.inventory_availability](../models/PublicShopListingResponse.md#publicshoplistingresponsedatainventory_availability).
 
 ### PublicShopResponse.data.merchant_support
 

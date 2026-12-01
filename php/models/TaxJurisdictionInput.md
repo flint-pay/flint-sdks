@@ -6,5 +6,5 @@ A taxing jurisdiction with its level, such as state or city, name, state, and co
 
 Request input.
 
-Fields, types, descriptions and enum values: [OrderTaxTaxBreakdownsItemPercentageJurisdiction](../models/OrderTaxTaxBreakdownsItemPercentageJurisdiction.md#ordertaxtaxbreakdownsitempercentagejurisdiction).
+Fields, types, descriptions and enum values: [CreditNoteTaxBreakdownsItemPercentageJurisdiction](../models/CreditNoteTaxBreakdownsItemPercentageJurisdiction.md#creditnotetaxbreakdownsitempercentagejurisdiction).
 

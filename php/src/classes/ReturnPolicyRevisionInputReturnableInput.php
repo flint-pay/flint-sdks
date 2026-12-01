@@ -29,7 +29,7 @@ final class ReturnPolicyRevisionInputReturnableInput extends Model {
      */
     public function getAllowedResolutionTypes(): array { return $this->get('allowed_resolution_types'); }
     public function hasAllowedResolutionTypes(): bool { return $this->has('allowed_resolution_types'); }
-    /** Whether Flint approves eligible lines automatically or waits for merchant review. Automatic approval still waits for the buyer to request a Return. Value enum: "automatic", "manual".
+    /** Whether Flint approves eligible lines automatically or waits for merchant review. Required for `eligible` and `review_required`. If omitted on an `ineligible` revision, Flint stores `manual`. Value enum: "automatic", "manual".
      * @return string
      * @throws SdkError When approval_mode is omitted; use hasApprovalMode() or valueOrDefault().
      */
@@ -59,7 +59,7 @@ final class ReturnPolicyRevisionInputReturnableInput extends Model {
      */
     public function getIsInspectionRequired(): bool { return $this->get('is_inspection_required'); }
     public function hasIsInspectionRequired(): bool { return $this->has('is_inspection_required'); }
-    /** Whether the buyer has to send the merchandise back. When `false`, the buyer keeps it and the Return settles the money.
+    /** Whether the buyer has to send the merchandise back. Required for `eligible` and `review_required`. On an `ineligible` revision, omit this field or set it to `false`.
      * @return bool
      * @throws SdkError When is_merchandise_return_required is omitted; use hasIsMerchandiseReturnRequired() or valueOrDefault().
      */
@@ -77,7 +77,7 @@ final class ReturnPolicyRevisionInputReturnableInput extends Model {
      */
     public function getReceiptDispositionMode(): string { return $this->get('receipt_disposition_mode'); }
     public function hasReceiptDispositionMode(): bool { return $this->has('receipt_disposition_mode'); }
-    /** Where returned merchandise is sent. Required when is_merchandise_return_required is true. Presence is checked when the revision is written; whether the Location exists, is active, and carries a postal address is checked when the policy is activated. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+    /** ID of the Location buyers send merchandise to. Required on `eligible` and `review_required` revisions when `is_merchandise_return_required` is `true`. Omit on an `ineligible` revision. A Location sent with a revision must exist. When the policy is active, that Location must also be active and have a postal address. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
      * @return string
      * @throws SdkError When receiving_location_id is omitted; use hasReceivingLocationId() or valueOrDefault().
      */

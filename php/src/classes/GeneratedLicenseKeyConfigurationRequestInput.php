@@ -35,7 +35,7 @@ final class GeneratedLicenseKeyConfigurationRequestInput extends Model {
      */
     public function getSource(): string { return $this->get('source'); }
     public function hasSource(): bool { return $this->has('source'); }
-    /** Days from issuance until expiry. Omit or send null for no expiry. Format: int32. minimum: 1. maximum: 36500.
+    /** Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Omit or send null for no expiry. Format: int32. minimum: 1. maximum: 36500.
      * @return int|null
      * @throws SdkError When validity_period_days is omitted; use hasValidityPeriodDays() or valueOrDefault().
      */

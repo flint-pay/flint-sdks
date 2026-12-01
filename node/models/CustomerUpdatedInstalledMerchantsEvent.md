@@ -44,6 +44,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `billing_address` | Optional | [AddressPreviousAttributes](../models/AddressPreviousAttributes.md#addresspreviousattributes) or null | The customer's default billing address: a copy of the address of the saved address marked is_default_billing. Read-only; change it through /v1/customers/{customer_id}/addresses. Flint taxes orders with no other tax location at this address. `null` when no saved address is the billing default. |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
 | `customer_id` | Optional | string or null | Unique identifier for this customer, prefixed `cus_`. `customer_id`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributescustomer_id). |
+| `customer_since_at` | Optional | string or null | When this person became your customer. Null when unset. Available on merchant responses. `customer_since_at`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributescustomer_since_at). |
 | `default_invoice_payment_term_id` | Optional | string or null | ID of the invoice payment term that applies to this customer's invoices created with `payment_due.type` set to `customer_default`. Absent when none is set. `default_invoice_payment_term_id`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributesdefault_invoice_payment_term_id). |
 | `default_payment_method` | Optional | [ExpandedPaymentMethodSummaryPreviousAttributes](../models/ExpandedPaymentMethodSummaryPreviousAttributes.md#expandedpaymentmethodsummarypreviousattributes) or null | Present only when `expand` includes `default_payment_method`; `null` when expanded and there is no related payment method. |
 | `default_payment_method_id` | Optional | string or null | ID of the customer's default off-session payment method. Existing subscriptions keep their own payment_method_id when the default changes. `null` when none is set. `default_payment_method_id`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributesdefault_payment_method_id). |
@@ -51,9 +52,11 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this customer in an external system. `null` when none is set. Not returned to customer sessions. `external_reference_id`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributesexternal_reference_id). |
 | `internal_note` | Optional | string or null | Internal note about this customer. `null` when none is set. Not returned to customer sessions. `internal_note`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributesinternal_note). |
 | `is_merchant_verified` | Optional | boolean or null | Flag you set on the customer, for example after checking ID in store. Promotion and delivery rules can match it. Flint does not set it; it is unrelated to customer verifications, which prove a buyer controls an email address. `is_merchant_verified`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributesis_merchant_verified). |
+| `marketing_consent` | Optional | [MarketingConsentPreviousAttributes](../models/MarketingConsentPreviousAttributes.md#marketingconsentpreviousattributes) or null | Current consent to receive the merchant’s marketing email. Absent until a grant is recorded. A withdrawal retains the grant evidence. |
 | `merchant_id` | Optional | string or null | ID of the merchant this resource belongs to. `merchant_id`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributesmerchant_id). |
 | `metadata` | Optional | [MetadataMap](../models/MetadataMap.md#metadatamap) or null | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. `metadata`: [declared alternatives](../models/CheckoutSessionClosedInstalledMerchantsEvent.md#checkoutsessionclosedinstalledmerchantseventdataprevious_attributesmetadata). |
 | `name` | Optional | string or null | Customer name. `null` when none is set. `name`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributesname). |
+| `origin` | Optional | string or null | `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Values: `"flint"`, `"provider_dashboard"`, `"imported"`. `origin`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributesorigin). |
 | `phone` | Optional | string or null | Customer phone number. `null` when none is set. `phone`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributesphone). |
 | `price_list_id` | Optional | string or null | ID of the customer's direct wholesale price list. `null` when none is set. An inactive list can be assigned but does not apply. Not returned to customer sessions. `price_list_id`: [declared alternatives](../models/CustomerUpdatedInstalledMerchantsEvent.md#customerupdatedinstalledmerchantseventdataprevious_attributesprice_list_id). |
 | `receivables` | Optional | [CustomerReceivablesPreviousAttributes](../models/CustomerReceivablesPreviousAttributes.md#customerreceivablespreviousattributes) or null | What this customer owes you on invoices: the outstanding and overdue amounts, one balance per currency. Present only when `expand` includes `receivables`. |
@@ -83,6 +86,20 @@ anyOf variant 1: Unique identifier for this customer, prefixed `cus_`..
 anyOf variant 2.
 
 - Value shape: null. Unique identifier for this customer, prefixed `cus_`. 
+
+### CustomerUpdatedInstalledMerchantsEvent.data.previous_attributes.customer_since_at
+
+### CustomerUpdatedInstalledMerchantsEvent.data.previous_attributes.customer_since_at variant 1
+
+anyOf variant 1: When this person became your customer. Null when unset. Available on merchant responses..
+
+- Value shape: string. When this person became your customer. Null when unset. Available on merchant responses. When this person became your customer. Null when unset. Available on merchant responses. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
+
+### CustomerUpdatedInstalledMerchantsEvent.data.previous_attributes.customer_since_at variant 2
+
+anyOf variant 2.
+
+- Value shape: null. When this person became your customer. Null when unset. Available on merchant responses. 
 
 ### CustomerUpdatedInstalledMerchantsEvent.data.previous_attributes.default_invoice_payment_term_id
 
@@ -189,6 +206,20 @@ anyOf variant 1: Customer name. `null` when none is set..
 anyOf variant 2.
 
 - Value shape: null. Customer name. `null` when none is set. 
+
+### CustomerUpdatedInstalledMerchantsEvent.data.previous_attributes.origin
+
+### CustomerUpdatedInstalledMerchantsEvent.data.previous_attributes.origin variant 1
+
+anyOf variant 1: `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account..
+
+- Value shape: string. `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Values: `"flint"`, `"provider_dashboard"`, `"imported"`.
+
+### CustomerUpdatedInstalledMerchantsEvent.data.previous_attributes.origin variant 2
+
+anyOf variant 2.
+
+- Value shape: null. `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. 
 
 ### CustomerUpdatedInstalledMerchantsEvent.data.previous_attributes.phone
 

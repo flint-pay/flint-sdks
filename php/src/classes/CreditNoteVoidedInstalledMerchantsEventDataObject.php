@@ -22,6 +22,7 @@ namespace Flint;
  * @property-read TaxIdentity|null $seller_tax_identity
  * @property-read string $status
  * @property-read list<string> $supported_actions
+ * @property-read list<CreditNoteVoidedInstalledMerchantsEventDataObjectTaxBreakdownsItemPercentage|CreditNoteVoidedInstalledMerchantsEventDataObjectTaxBreakdownsItemFlatAmount|\stdClass>|null $tax_breakdowns
  * @property-read list<TaxCurrencyConversion> $tax_currency_conversions
  * @property-read MoneyValue $total_money
  * @property-read string $updated_at
@@ -29,7 +30,7 @@ namespace Flint;
  * @property-read ?string $voided_at
  * Presence-aware response; omitted optional fields return null. */
 final class CreditNoteVoidedInstalledMerchantsEventDataObject extends Model {
-    /** @param array{'allocated_money': mixed, 'available_money': mixed, 'buyer_tax_identity': mixed, 'created_at': string, 'credit_note_id': string, 'credit_note_number'?: string, 'external_reference_id': string|null, 'invoice'?: mixed, 'invoice_id': string, 'issued_at'?: string, 'latest_refund_status'?: string, 'line_items': list<mixed>, 'memo': string|null, 'merchant_id': string, 'pending_refund_money': mixed, 'reason': string, 'refunded_money': mixed, 'seller_tax_identity': mixed, 'status': string, 'supported_actions': list<string>, 'tax_currency_conversions': list<mixed>, 'total_money': mixed, 'updated_at': string, 'version': int, 'voided_at'?: string, ...}|object $values */
+    /** @param array{'allocated_money': mixed, 'available_money': mixed, 'buyer_tax_identity': mixed, 'created_at': string, 'credit_note_id': string, 'credit_note_number'?: string, 'external_reference_id': string|null, 'invoice'?: mixed, 'invoice_id': string, 'issued_at'?: string, 'latest_refund_status'?: string, 'line_items': list<mixed>, 'memo': string|null, 'merchant_id': string, 'pending_refund_money': mixed, 'reason': string, 'refunded_money': mixed, 'seller_tax_identity': mixed, 'status': string, 'supported_actions': list<string>, 'tax_breakdowns'?: list<mixed>, 'tax_currency_conversions': list<mixed>, 'total_money': mixed, 'updated_at': string, 'version': int, 'voided_at'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreditNoteVoidedInstalledMerchantsEventDataObject')); }
     /** Credit applied to the invoice, net of reversed allocations. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
@@ -81,7 +82,7 @@ final class CreditNoteVoidedInstalledMerchantsEventDataObject extends Model {
      */
     public function getIssuedAt(): ?string { return $this->get('issued_at'); }
     public function hasIssuedAt(): bool { return $this->has('issued_at'); }
-    /** Status of the most recent refund linked to this credit note. Absent when no refund has been requested. Value enum: "pending", "succeeded", "partially_succeeded", "failed".
+    /** Status of the latest refund requested through this credit note. Absent when the note has no requested refund. Value enum: "pending", "succeeded", "partially_succeeded", "failed".
      * @return ?string
      */
     public function getLatestRefundStatus(): ?string { return $this->get('latest_refund_status'); }
@@ -131,6 +132,11 @@ final class CreditNoteVoidedInstalledMerchantsEventDataObject extends Model {
      */
     public function getSupportedActions(): array { return $this->get('supported_actions'); }
     public function hasSupportedActions(): bool { return $this->has('supported_actions'); }
+    /** Tax credited on the corrected lines, apportioned from the invoice's frozen tax breakdowns. Empty when no frozen tax rows match the corrections. [] (Value): {@see CreditNoteTaxBreakdown}. The credited share of a frozen invoice tax row on a credit note line.
+     * @return list<CreditNoteVoidedInstalledMerchantsEventDataObjectTaxBreakdownsItemPercentage|CreditNoteVoidedInstalledMerchantsEventDataObjectTaxBreakdownsItemFlatAmount|\stdClass>|null
+     */
+    public function getTaxBreakdowns(): ?array { return $this->get('tax_breakdowns'); }
+    public function hasTaxBreakdowns(): bool { return $this->has('tax_breakdowns'); }
     /** The credit note's VAT stated in the currency of the country that charges it, frozen at issue. Each entry reuses the invoice's currency, exchange_rate, rate_date, and rate_source from snapshot.tax_currency_conversions, with this note's credited VAT and taxable amount converted the same way. Always [] on drafts and when the invoice froze no conversion. The credit note PDF prints the same figures. [] (Value): {@see TaxCurrencyConversion}. VAT on an issued document converted into the currency of the country whose VAT is charged.
      * @return list<TaxCurrencyConversion>
      */

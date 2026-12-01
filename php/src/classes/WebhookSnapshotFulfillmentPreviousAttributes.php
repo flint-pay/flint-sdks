@@ -17,7 +17,7 @@ namespace Flint;
  * @property-read string|null $external_reference_id
  * @property-read string|null $fulfillment_id
  * @property-read string|null $idempotency_key
- * @property-read list<FulfillmentLineItemPreviousAttributes>|null $line_items
+ * @property-read list<WebhookSnapshotFulfillmentLineItemPreviousAttributes>|null $line_items
  * @property-read DeliveryFulfillmentDetailsPreviousAttributes|null $local_delivery_details
  * @property-read string|null $location_id
  * @property-read array<array-key, string>|null $metadata
@@ -119,8 +119,8 @@ final class WebhookSnapshotFulfillmentPreviousAttributes extends Model {
      */
     public function getIdempotencyKey(): string|null { return $this->get('idempotency_key'); }
     public function hasIdempotencyKey(): bool { return $this->has('idempotency_key'); }
-    /** Order lines and quantities allocated to this fulfillment. anyOf[1] (Value): Array of {@see FulfillmentLineItemPreviousAttributes}. Order lines and quantities allocated to this fulfillment. anyOf[1][] (Value): {@see FulfillmentLineItemPreviousAttributes}. anyOf[2] (Value): null.
-     * @return list<FulfillmentLineItemPreviousAttributes>|null
+    /** Order lines and quantities allocated to this fulfillment. anyOf[1] (Value): Array of {@see WebhookSnapshotFulfillmentLineItemPreviousAttributes}. Order lines and quantities allocated to this fulfillment. anyOf[1][] (Value): {@see WebhookSnapshotFulfillmentLineItemPreviousAttributes}. anyOf[2] (Value): null.
+     * @return list<WebhookSnapshotFulfillmentLineItemPreviousAttributes>|null
      */
     public function getLineItems(): array|null { return $this->get('line_items'); }
     public function hasLineItems(): bool { return $this->has('line_items'); }

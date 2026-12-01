@@ -324,7 +324,7 @@ Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.created_at](../
 
 Summary of the billed customer. Returned only with expand=customer. Present only when `expand` includes `customer`; `null` when expanded and there is no related customer.
 
-Field definitions: [shared fields](BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributescustomer).
+Field definitions: [shared fields](WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributescustomer).
 
 ### InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.customer variant 1
 
@@ -345,7 +345,7 @@ Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.p
 
 ### InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.customer variant 1.customer_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.customer variant 1.customer_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributescustomer-variant-1customer_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.customer variant 1.customer_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributescustomer-variant-1customer_id).
 
 ### InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.customer variant 1.email
 

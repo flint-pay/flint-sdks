@@ -12,7 +12,7 @@ Response model.
 | `created_at` | Optional | string or null | When this price list was created, as an RFC3339 timestamp. `created_at`: [declared alternatives](../models/PriceListArchivedMerchantEventDataPreviousAttributes.md#pricelistarchivedmerchanteventdatapreviousattributescreated_at). |
 | `currency` | Optional | string or null | Immutable currency of every price in this list. Currently USD. Uses ISO 4217 currency codes. `currency`: [declared alternatives](../models/PriceListArchivedMerchantEventDataPreviousAttributes.md#pricelistarchivedmerchanteventdatapreviousattributescurrency). |
 | `customer_segments` | Optional | Array of string or null | Customer.segment labels assigned to this list. Empty when no segments are assigned. `customer_segments`: [declared alternatives](../models/PriceListArchivedMerchantEventDataPreviousAttributes.md#pricelistarchivedmerchanteventdatapreviousattributescustomer_segments). |
-| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `null` when unset. `external_reference_id`: [declared alternatives](../models/CreditNoteIssuedMerchantEventDataPreviousAttributes.md#creditnoteissuedmerchanteventdatapreviousattributesexternal_reference_id). |
+| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `null` when unset. `external_reference_id`: [declared alternatives](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributesexternal_reference_id). |
 | `merchant_id` | Optional | string or null | Identifier of the merchant that owns this price list. `merchant_id`: [declared alternatives](../models/PriceListArchivedMerchantEventDataPreviousAttributes.md#pricelistarchivedmerchanteventdatapreviousattributesmerchant_id). |
 | `metadata` | Optional | Map of string or null | Caller-owned metadata stored on this price list. `metadata`: [declared alternatives](../models/PriceListArchivedMerchantEventDataPreviousAttributes.md#pricelistarchivedmerchanteventdatapreviousattributesmetadata). |
 | `name` | Optional | string or null | Name used to identify this price list. `name`: [declared alternatives](../models/PriceListArchivedMerchantEventDataPreviousAttributes.md#pricelistarchivedmerchanteventdatapreviousattributesname). |
@@ -80,7 +80,7 @@ anyOf variant 2.
 
 ### PriceListArchivedMerchantEventDataPreviousAttributes.external_reference_id
 
-Declared alternatives: [CreditNoteIssuedMerchantEventDataPreviousAttributes.external_reference_id](../models/CreditNoteIssuedMerchantEventDataPreviousAttributes.md#creditnoteissuedmerchanteventdatapreviousattributesexternal_reference_id).
+Declared alternatives: [CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.external_reference_id](../models/CreditNoteBalanceUpdatedMerchantEventDataPreviousAttributes.md#creditnotebalanceupdatedmerchanteventdatapreviousattributesexternal_reference_id).
 
 ### PriceListArchivedMerchantEventDataPreviousAttributes.merchant_id
 

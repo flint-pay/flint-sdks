@@ -32,7 +32,7 @@ final class SubscriptionPaymentRetrySucceededMerchantEventDataPreviousAttributes
      */
     public function getIdempotencyKey(): string|null { return $this->get('idempotency_key'); }
     public function hasIdempotencyKey(): bool { return $this->has('idempotency_key'); }
-    /** Why the payment failed. Present only when the retry's status is `failed` and a payment attempt was made. anyOf[1] (Value): {@see PaymentErrorSummaryPreviousAttributes}. anyOf[2] (Value): null.
+    /** Why the retry failed. Present for a recorded payment failure or a temporary card protection refusal before an attempt. anyOf[1] (Value): {@see PaymentErrorSummaryPreviousAttributes}. anyOf[2] (Value): null.
      * @return PaymentErrorSummaryPreviousAttributes|null
      */
     public function getLastPaymentError(): PaymentErrorSummaryPreviousAttributes|null { return $this->get('last_payment_error'); }

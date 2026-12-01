@@ -17,7 +17,7 @@ Response model.
 | `is_default` | Optional | boolean or null | Whether this is the customer's default payment method, the one Customer.default_payment_method_id names. Change the default with PATCH /v1/customers/{customer_id}; that sends customer.updated, not a payment method event. Existing subscriptions keep their payment_method_id. `is_default`: [declared alternatives](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributesis_default). |
 | `is_removing` | Optional | boolean or null | Removal is in progress. Show this card as Removing and offer retry with DELETE /v1/payment-methods/{payment_method_id}, or DELETE /v1/me/payment-methods/{payment_method_id} for buyers. Do not offer it for a new payment, subscription, or default. Flint retries abandoned removals automatically. `is_removing`: [declared alternatives](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributesis_removing). |
 | `merchant_id` | Optional | string or null | ID of the merchant this resource belongs to. `merchant_id`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributesmerchant_id). |
-| `origin` | Optional | string or null | `imported` for a saved card that Flint migrated from another processor account. Omitted for other cards. Values: `"imported"`. `origin`: [declared alternatives](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributesorigin). |
+| `origin` | Optional | string or null | `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. Values: `"imported"`. `origin`: [declared alternatives](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributesorigin). |
 | `payment_method_id` | Optional | string or null | Unique identifier for this payment method, prefixed `pm_`. `payment_method_id`: [declared alternatives](../models/ExpandedPaymentMethodSummaryPreviousAttributes.md#expandedpaymentmethodsummarypreviousattributespayment_method_id). |
 | `saved_with` | Optional | string or null | Where the buyer saved this payment method. Returned on /v1/me/payment-methods responses when Flint wallet support is enabled. Accept future values. Values: `"flint"`, `"store"`. `saved_with`: [declared alternatives](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributessaved_with). |
 | `status` | Optional | string or null | The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Values: `"pending"`, `"active"`, `"expired"`, `"archived"`, `"failed"`. `status`: [declared alternatives](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributesstatus). |
@@ -31,7 +31,7 @@ Recorded consent for the card save. Null when Flint has no recorded wording for 
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `accepted_at` | Conditional | string or null | When the buyer accepted the wording, recorded when the payment attempt or card setup started. `accepted_at`: [declared alternatives](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributesconsent-variant-1accepted_at). |
+| `accepted_at` | Conditional | string or null | When the buyer accepted the wording, recorded when the payment attempt began or the buyer submitted the card setup. `accepted_at`: [declared alternatives](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributesconsent-variant-1accepted_at). |
 | `text` | Conditional | string or null | The wording the buyer agreed to when saving the card. `text`: [declared alternatives](../models/PaymentMethodConsentPreviousAttributes.md#paymentmethodconsentpreviousattributestext). |
 
 ### PaymentMethodActivatedMerchantEventDataPreviousAttributes.consent variant 1
@@ -51,15 +51,15 @@ anyOf variant 2.
 
 ### PaymentMethodActivatedMerchantEventDataPreviousAttributes.consent variant 1.accepted_at variant 1
 
-anyOf variant 1: When the buyer accepted the wording, recorded when the payment attempt or card setup started..
+anyOf variant 1: When the buyer accepted the wording, recorded when the payment attempt began or the buyer submitted the card setup..
 
-- Value shape: string. When the buyer accepted the wording, recorded when the payment attempt or card setup started. When the buyer accepted the wording, recorded when the payment attempt or card setup started. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
+- Value shape: string. When the buyer accepted the wording, recorded when the payment attempt began or the buyer submitted the card setup. When the buyer accepted the wording, recorded when the payment attempt began or the buyer submitted the card setup. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
 
 ### PaymentMethodActivatedMerchantEventDataPreviousAttributes.consent variant 1.accepted_at variant 2
 
 anyOf variant 2.
 
-- Value shape: null. When the buyer accepted the wording, recorded when the payment attempt or card setup started. 
+- Value shape: null. When the buyer accepted the wording, recorded when the payment attempt began or the buyer submitted the card setup. 
 
 ### PaymentMethodActivatedMerchantEventDataPreviousAttributes.consent variant 1.text
 
@@ -127,15 +127,15 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.mer
 
 ### PaymentMethodActivatedMerchantEventDataPreviousAttributes.origin variant 1
 
-anyOf variant 1: `imported` for a saved card that Flint migrated from another processor account. Omitted for other cards..
+anyOf variant 1: `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards..
 
-- Value shape: string. `imported` for a saved card that Flint migrated from another processor account. Omitted for other cards. Values: `"imported"`.
+- Value shape: string. `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. Values: `"imported"`.
 
 ### PaymentMethodActivatedMerchantEventDataPreviousAttributes.origin variant 2
 
 anyOf variant 2.
 
-- Value shape: null. `imported` for a saved card that Flint migrated from another processor account. Omitted for other cards. 
+- Value shape: null. `imported` for a saved card migrated from another processor account or imported from your own payment provider account. Omitted for other cards. 
 
 ### PaymentMethodActivatedMerchantEventDataPreviousAttributes.payment_method_id
 

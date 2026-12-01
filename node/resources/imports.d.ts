@@ -1,0 +1,348 @@
+import type { WithResponseInfo, InputValue } from '../runtime.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { CreateImportEntriesResponse, CreateImportEntriesResult } from '../declarations/types-10.js';
+import type {
+    Import,
+    ImportEntry,
+    ImportEntryListResponse,
+    ImportListResponse,
+    ImportResponse,
+    ImportsCancelParams,
+    ImportsCreateEntriesParams,
+    ImportsCreateParams,
+    ImportsGetParams,
+    ImportsListEntriesParams,
+    ImportsListParams,
+    ImportsStartParams
+} from '../declarations/types-32.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
+export type {
+    Result,
+    ResponseInfo,
+    WithResponseInfo,
+    DiagnosticEvent,
+    InputValue,
+    CredentialProvider,
+    ServerSentEvent,
+    SdkErrorCode,
+    SdkErrorDetails,
+    WorkloadIdentityOptions,
+    WorkloadIdentitySource
+} from '../runtime.js';
+export type {
+    ImportsCancelParams,
+    Import,
+    ImportResponse,
+    ImportsCreateParams,
+    ImportsCreateEntriesParams,
+    ImportsGetParams,
+    ImportsListEntriesParams,
+    ImportEntryListResponse,
+    ImportEntry,
+    ImportsListParams,
+    ImportListResponse,
+    ImportsStartParams,
+    ImportEntryRejectionInput,
+    ImportProductRequestInput,
+    ImportProductVariantRequestInput,
+    ImageRequestInput,
+    ImageInputSourceURLInput,
+    ImageInputFileInput,
+    ImportOpeningStockRequestInput,
+    ImportProductInputSimpleInput,
+    ImportProductInputOptionedInput,
+    ImportGiftCardRequestInput,
+    ImportGiftCardFundingInput,
+    ImportEntryError,
+    ImportEntryRejectionDetail,
+    ImportEntryRejection,
+    ImportOpeningStockRequest
+} from '../declarations/types-32.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    CreateImportEntriesResult,
+    CreateImportEntriesResponse,
+    CreateImportRequestInput,
+    CreateImportEntriesRequestInput,
+    CreateGiftCardImportEntriesRequestInput
+} from '../declarations/types-10.js';
+export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
+export type { AuthMode } from '../declarations/types-1.js';
+export type { Credentials } from '../declarations/types-15.js';
+export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-46.js';
+export type { ResponseMeta, ResponseWarning, ReturnHandoffRequirementLineItem } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession, QuantityPriceBreakRequestInput, QuotaDetails } from '../declarations/types-62.js';
+export type {
+    CreateCustomerImportEntriesRequestInput,
+    CreateCustomerRequestInput,
+    CreateCustomerAddressRequestInput
+} from '../declarations/types-9.js';
+export type { CustomerImportEntryRequestInput } from '../declarations/types-17.js';
+export type { AddressRequestInput, Address, AddressRequest } from '../declarations/types-0.js';
+export type { MetadataRequestInput, MetadataMap } from '../declarations/types-45.js';
+export type { TaxIdentityRequestInput, TaxIdentityPatchInput } from '../declarations/types-77.js';
+export type {
+    DocumentTaxIDRequestInput,
+    ErrorDetail,
+    ErrorResourceReference,
+    ErrorDetailCode,
+    ExpandedOrderSummary,
+    ExpandedPackageSummary,
+    ExpandedShipmentSummary,
+    ErrorRemediation,
+    DisputesAcceptParams,
+    DocumentTaxID
+} from '../declarations/types-27.js';
+export type {
+    CreateProductImportEntriesRequestInput,
+    CreateProductOptionRequestInput,
+    CreateProductOptionValueRequestInput
+} from '../declarations/types-13.js';
+export type {
+    ProductImportEntryRequestInput,
+    ProductVariantSelectedOptionRequestInput,
+    PricingAmounts,
+    ProductVariantSelectedOptionRequest
+} from '../declarations/types-59.js';
+export type { GiftCardProductConfigurationRequestInput, GiftCardRestriction } from '../declarations/types-31.js';
+export type {
+    GiftCardCustomAmountBoundsRequestInput,
+    GeneratedLicenseKeyConfigurationRequestInput,
+    FulfillmentRecipient
+} from '../declarations/types-29.js';
+export type { InventoryItemCreateRequestInput } from '../declarations/types-33.js';
+export type { LicenseKeyConfigurationRequestInput } from '../declarations/types-40.js';
+export type { PoolLicenseKeyConfigurationRequestInput } from '../declarations/types-58.js';
+export type { DimensionsRequestInput, DigitalFulfillmentDetails, Dimensions } from '../declarations/types-26.js';
+export type {
+    GiftCardImportEntryRequestInput,
+    GiftCardFundingSourceRequestInput,
+    GiftCardFundingSourceExternalPaymentRequestInput,
+    GiftCardFundingSourceFlintPaymentRequestInput,
+    GiftCardFundingSourceFlintManualPaymentRequestInput,
+    GiftCardFundingSourceImportRequestInput,
+    GiftCardFundingSourceAdjustmentRequestInput,
+    GiftCardFundingSourceGiftCardRefundRequestInput,
+    GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput,
+    GiftCardFundingSourceStoreCreditRequestInput,
+    GiftCardNotificationRecipientInput
+} from '../declarations/types-30.js';
+export type { Fulfillment, FulfillmentHold, FulfillmentChargeLink, FulfillmentLineItem, FulfillmentOutcome } from '../declarations/types-28.js';
+export type { OrderLineItemModifier } from '../declarations/types-48.js';
+export type { TextModifierRequest } from '../declarations/types-78.js';
+export type { DeliveryFulfillmentDetails } from '../declarations/types-20.js';
+export type { CheckoutBuyerContact } from '../declarations/types-6.js';
+export type { DeferredPromotion } from '../declarations/types-18.js';
+export type { OrderSettlementAmounts } from '../declarations/types-49.js';
+export type {
+    SettlementAmounts,
+    ServiceFulfillmentDetails,
+    ShipmentFulfillmentDetails,
+    Shipment,
+    ScopeRequirement,
+    SelectableErrorResource,
+    SelectableOrderPaymentIntent
+} from '../declarations/types-70.js';
+export type { PickupFulfillmentDetails } from '../declarations/types-57.js';
+export type { Package } from '../declarations/types-50.js';
+export type { CustomDomain, CustomDomainDNSRecord } from '../declarations/types-16.js';
+export type {
+    DeliveryRevocation,
+    DeliveryRevocationImpact,
+    DeliveryRevocationTarget,
+    DeliveryRevocationTargetLocationGeography,
+    DeliveryRevocationTargetDeliveryRateCallbackSigningKey,
+    DeliveryRevocationTargetDeliveryRateCallbackRevision,
+    DeliveryRevocationTargetDeliveryMethodRevision
+} from '../declarations/types-24.js';
+export type { PaymentErrorSummary, PaymentCollection, PaymentCollectionStripe, PaymentCollectionStripeElements } from '../declarations/types-53.js';
+export { makeAddressRequest } from '../declarations/types-83.js';
+export {
+    makeCreateCustomerAddressRequest,
+    makeCreateCustomerImportEntriesRequest,
+    makeCreateCustomerRequest
+} from '../declarations/types-85.js';
+export { makeCreateGiftCardImportEntriesRequest, makeCreateImportEntriesRequest, makeCreateImportRequest } from '../declarations/types-86.js';
+export {
+    makeCreateProductImportEntriesRequest,
+    makeCreateProductOptionRequest,
+    makeCreateProductOptionValueRequest
+} from '../declarations/types-87.js';
+export { makeCustomerImportEntryRequest } from '../declarations/types-88.js';
+export {
+    makeDimensionsRequest,
+    makeDocumentTaxIDRequest,
+    makeGeneratedLicenseKeyConfigurationRequest,
+    makeGiftCardCustomAmountBoundsRequest,
+    makeGiftCardFundingSourceAdjustmentRequest,
+    makeGiftCardFundingSourceExternalPaymentRequest,
+    makeGiftCardFundingSourceFlintManualPaymentRequest,
+    makeGiftCardFundingSourceFlintPaymentRequest,
+    makeGiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequest,
+    makeGiftCardFundingSourceGiftCardRefundRequest,
+    makeGiftCardFundingSourceImportRequest,
+    makeGiftCardFundingSourceRequest,
+    makeGiftCardFundingSourceStoreCreditRequest,
+    makeGiftCardImportEntryRequest,
+    makeGiftCardNotificationRecipient,
+    makeGiftCardProductConfigurationRequest,
+    makeImageInputFile,
+    makeImageInputSourceURL,
+    makeImageRequest,
+    makeImportEntryRejection,
+    makeImportGiftCardFunding,
+    makeImportGiftCardRequest,
+    makeImportOpeningStockRequest,
+    makeImportProductInputOptioned,
+    makeImportProductInputSimple,
+    makeImportProductRequest,
+    makeImportProductVariantRequest
+} from '../declarations/types-90.js';
+export { makeInventoryItemCreateRequest, makeLicenseKeyConfigurationRequest } from '../declarations/types-91.js';
+export { makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
+export {
+    makePoolLicenseKeyConfigurationRequest,
+    makeProductImportEntryRequest,
+    makeProductVariantSelectedOptionRequest,
+    makeQuantityPriceBreakRequest
+} from '../declarations/types-94.js';
+export { makeTaxIdentityPatch, makeTaxIdentityRequest, makeTextModifierRequest } from '../declarations/types-97.js';
+export { makeWeightRequest } from '../declarations/types-99.js';
+export interface ImportsResource {
+    /**
+ * Stops a draft, pending, or processing import. Writes already in progress can finish before
+ * cancellation takes effect. The import can remain processing while the current entry records
+ * opening stock. Created records stay. Pending entries become canceled.
+ *
+ * `POST /v1/imports/{import_id}/cancel`
+ * @param import_id Flint import ID. Must be a valid ID with prefix imp_. Malformed IDs return 400
+ * INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404
+ * RESOURCE_NOT_FOUND.
+ * @see https://developers.withflintpay.com/docs/api/imports#cancelImport
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * // Persist this key with the action before sending; reuse it for every resubmission.
+ * const idempotencyKey = crypto.randomUUID();
+ * client.imports.cancel("imp_01KEZF7C001SNC628JC5FXZ3KT", undefined, { idempotencyKey:
+ * idempotencyKey })
+ */
+    cancel(import_id: InputValue<string>, params?: ImportsCancelParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<Import, ImportResponse>>;
+    /**
+ * Creates a draft import for the authenticated environment. Add entries to the draft, then start
+ * it. An environment can have up to five unfinished imports.
+ *
+ * `POST /v1/imports`
+ * @see https://developers.withflintpay.com/docs/api/imports#createImport
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * // Persist this key with the action before sending; reuse it for every resubmission.
+ * const idempotencyKey = crypto.randomUUID();
+ * client.imports.create({import_type: "customers", name: "customers.csv", send_webhook_events:
+ * true}, { idempotencyKey: idempotencyKey })
+ */
+    create(params: ImportsCreateParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<Import, ImportResponse>>;
+    /**
+ * Adds up to 1,000 entries to a draft, with a 2 MiB request limit and 512 KiB per entry. A key for
+ * an existing record returns existing. Gift card keys still match closed cards. Send the record to
+ * validate, or send rejection to record a client-rejected row as failed immediately. Each import
+ * can keep up to 50,000 client-rejected rows in addition to its regular entry limit. Read the
+ * returned status and error for each entry before starting.
+ *
+ * `POST /v1/imports/{import_id}/entries`
+ * @param import_id Flint import ID. Must be a valid ID with prefix imp_. Malformed IDs return 400
+ * INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404
+ * RESOURCE_NOT_FOUND.
+ * @see https://developers.withflintpay.com/docs/api/imports#createImportEntries
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * // Persist this key with the action before sending; reuse it for every resubmission.
+ * const idempotencyKey = crypto.randomUUID();
+ * client.imports.createEntries("imp_01KEZF7C001SNC628JC5FXZ3KT", {entries: [{key: "example",
+ * customer: {}}], import_type: "customers"}, { idempotencyKey: idempotencyKey })
+ */
+    createEntries(import_id: InputValue<string>, params: ImportsCreateEntriesParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<CreateImportEntriesResult, CreateImportEntriesResponse>>;
+    /**
+ * Returns the current status and counts. Queued and processing imports include Retry-After with a
+ * value of 2.
+ *
+ * `GET /v1/imports/{import_id}`
+ * @param import_id Flint import ID. Must be a valid ID with prefix imp_. Malformed IDs return 400
+ * INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404
+ * RESOURCE_NOT_FOUND.
+ * @see https://developers.withflintpay.com/docs/api/imports#getImport
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * client.imports.get("imp_01KEZF7C001SNC628JC5FXZ3KT")
+ */
+    get(import_id: InputValue<string>, params?: ImportsGetParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<Import, ImportResponse>>;
+    /**
+ * Lists an import's entries in submission order. Each entry contains its current result and omits
+ * the submitted object. Default order: position ascending, then import_entry_id ascending.
+ *
+ * `GET /v1/imports/{import_id}/entries`
+ * @param import_id Flint import ID. Must be a valid ID with prefix imp_. Malformed IDs return 400
+ * INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404
+ * RESOURCE_NOT_FOUND.
+ * @see https://developers.withflintpay.com/docs/api/imports#listImportEntries
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * client.imports.listEntries("imp_01KEZF7C001SNC628JC5FXZ3KT")
+ */
+    listEntries(import_id: InputValue<string>, params?: ImportsListEntriesParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<ImportEntryListResponse, ImportEntryListResponse>>;
+    /** Iterate pages lazily.
+     * @see https://developers.withflintpay.com/docs/api/imports#listImportEntries
+     */
+    listEntriesPages(import_id: InputValue<string>, params?: ImportsListEntriesParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<WithResponseInfo<ImportEntryListResponse, ImportEntryListResponse>>;
+    /** Iterate items lazily.
+     * @see https://developers.withflintpay.com/docs/api/imports#listImportEntries
+     */
+    listEntriesItems(import_id: InputValue<string>, params?: ImportsListEntriesParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<ImportEntry>;
+    /**
+ * Lists imports by creation time, newest first. For Dashboard sessions, an unfiltered request
+ * returns only the types the merchant role can read. API keys and OAuth credentials must have read
+ * access to every supported type for an unfiltered request. Use idempotency_key for an exact
+ * recovery read in the creating namespace. Default order: created_at descending, then import_id
+ * descending.
+ *
+ * `GET /v1/imports`
+ * @see https://developers.withflintpay.com/docs/api/imports#listImports
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * client.imports.list()
+ */
+    list(params?: ImportsListParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): Promise<WithResponseInfo<ImportListResponse, ImportListResponse>>;
+    /** Iterate pages lazily.
+     * @see https://developers.withflintpay.com/docs/api/imports#listImports
+     */
+    listPages(params?: ImportsListParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<WithResponseInfo<ImportListResponse, ImportListResponse>>;
+    /** Iterate items lazily.
+     * @see https://developers.withflintpay.com/docs/api/imports#listImports
+     */
+    listItems(params?: ImportsListParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant">>): AsyncGenerator<Import>;
+    /**
+ * Starts a draft with at least one entry. A gift card import waits for approval when its pending
+ * value exceeds the available capacity. Queued imports include Retry-After with a value of 2.
+ *
+ * `POST /v1/imports/{import_id}/start`
+ * @param import_id Flint import ID. Must be a valid ID with prefix imp_. Malformed IDs return 400
+ * INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404
+ * RESOURCE_NOT_FOUND.
+ * @see https://developers.withflintpay.com/docs/api/imports#startImport
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * // Persist this key with the action before sending; reuse it for every resubmission.
+ * const idempotencyKey = crypto.randomUUID();
+ * client.imports.start("imp_01KEZF7C001SNC628JC5FXZ3KT", undefined, { idempotencyKey:
+ * idempotencyKey })
+ */
+    start(import_id: InputValue<string>, params?: ImportsStartParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<Import, ImportResponse>>;
+}
+/** API client; see README.md and RUNTIME.md#clientoptions. */
+export declare class Client {
+    constructor(options?: ClientOptions);
+    close(): Promise<void>;
+    readonly imports: ImportsResource;
+}

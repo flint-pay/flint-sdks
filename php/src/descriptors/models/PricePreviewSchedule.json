@@ -1,0 +1,1 @@
+{"shared":"PricePreviewSchedule","phpRepresentation":{"kind":"record","fields":{"quantity_price_breaks":{"kind":"list","value":{"kind":"entity","name":"QuantityPriceBreak"}},"unit_price_money":{"kind":"entity","name":"MoneyValue"}}},"dependencies":["MoneyValue","PricePreviewSchedule","QuantityPriceBreak"]}

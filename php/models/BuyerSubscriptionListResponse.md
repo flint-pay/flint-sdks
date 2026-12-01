@@ -19,6 +19,10 @@ A customer's recurring purchase.
 
 Field definitions: [shared fields](BuyerSubscriptionResponse.md#buyersubscriptionresponsedata).
 
+### BuyerSubscriptionListResponse.data[].billing_hold
+
+Field definitions: [BuyerSubscriptionResponse.data.billing_hold](../models/BuyerSubscriptionResponse.md#buyersubscriptionresponsedatabilling_hold).
+
 ### BuyerSubscriptionListResponse.data[].buyer_actions[]
 
 Field definitions: [OrderResponse.data.buyer_actions[]](../models/OrderResponse.md#orderresponsedatabuyer_actions).

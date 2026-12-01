@@ -5,9 +5,9 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/checkoutSessions.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
+import r0 from '../descriptors/resources/checkoutSessions.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=4bd39e0afc590f9c2d1ce732a52fb628d9f934ea237d2b464d4157caa3c5129d';
+import settings from '../descriptors/settings.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
 
 const _sdkDescriptors = new DescriptorSource(settings, {["closeCheckoutSession"]:r0,["confirmCheckoutSessionCustomerVerification"]:r0,["createCheckoutSession"]:r0,["createCheckoutSessionCustomerVerification"]:r0,["getCheckoutSession"]:r0,["getCheckoutSessionCustomerVerification"]:r0,["listCheckoutSessionCustomerVerifications"]:r0,["listCheckoutSessions"]:r0,["updateCheckoutSession"]:r0});
 export class Client {
@@ -202,15 +202,16 @@ this.checkoutSessions = Object.freeze({
 close() { return this.#runtime.close(); }
 }
 export { makeAddressRequest } from '../models/AddressRequest.js';
-export { makeCheckoutBuyerContactRequest } from '../models/CheckoutBuyerContactRequest.js';
 export { makeCheckoutBuyerFieldsRequest } from '../models/CheckoutBuyerFieldsRequest.js';
 export { makeCheckoutCustomTextWriteConfig } from '../models/CheckoutCustomTextWriteConfig.js';
 export { makeCheckoutLegalConfigRequest } from '../models/CheckoutLegalConfigRequest.js';
+export { makeCheckoutMarketingOptIn } from '../models/CheckoutMarketingOptIn.js';
 export { makeCheckoutPaymentConfigRequest } from '../models/CheckoutPaymentConfigRequest.js';
 export { makeCheckoutPrefillRequest } from '../models/CheckoutPrefillRequest.js';
 export { makeCheckoutPromotionConfigRequest } from '../models/CheckoutPromotionConfigRequest.js';
 export { makeCheckoutQuickPayItemRequest } from '../models/CheckoutQuickPayItemRequest.js';
 export { makeCheckoutRedirectsRequest } from '../models/CheckoutRedirectsRequest.js';
+export { makeCheckoutSessionBuyerContactRequest } from '../models/CheckoutSessionBuyerContactRequest.js';
 export { makeCheckoutSubscriptionTermsRequest } from '../models/CheckoutSubscriptionTermsRequest.js';
 export { makeCheckoutTaxCalculationRequest } from '../models/CheckoutTaxCalculationRequest.js';
 export { makeCheckoutTaxConfigRequest } from '../models/CheckoutTaxConfigRequest.js';
@@ -221,6 +222,7 @@ export { makeCreateCheckoutSessionConfirmSavedPaymentMethodVerificationRequest }
 export { makeCreateCheckoutSessionCustomerVerificationRequest } from '../models/CreateCheckoutSessionCustomerVerificationRequest.js';
 export { makeCreateCheckoutSessionDiscount } from '../models/CreateCheckoutSessionDiscount.js';
 export { makeCreateCheckoutSessionGiftCardPurchaseVerificationRequest } from '../models/CreateCheckoutSessionGiftCardPurchaseVerificationRequest.js';
+export { makeCreateCheckoutSessionIdentifyCustomerVerificationRequest } from '../models/CreateCheckoutSessionIdentifyCustomerVerificationRequest.js';
 export { makeCreateCheckoutSessionInvoice } from '../models/CreateCheckoutSessionInvoice.js';
 export { makeCreateCheckoutSessionOrder } from '../models/CreateCheckoutSessionOrder.js';
 export { makeCreateCheckoutSessionPayToNewAddressVerificationRequest } from '../models/CreateCheckoutSessionPayToNewAddressVerificationRequest.js';
@@ -232,6 +234,7 @@ export { makeCreateCheckoutSessionSubscriptionPlan } from '../models/CreateCheck
 export { makeCreateCheckoutSessionUseSavedPaymentMethodsByEmailRequest } from '../models/CreateCheckoutSessionUseSavedPaymentMethodsByEmailRequest.js';
 export { makeCreateCheckoutSessionUseSavedPaymentMethodsByRememberedBuyerRequest } from '../models/CreateCheckoutSessionUseSavedPaymentMethodsByRememberedBuyerRequest.js';
 export { makeCreateCheckoutSessionUseSavedPaymentMethodsVerificationRequest } from '../models/CreateCheckoutSessionUseSavedPaymentMethodsVerificationRequest.js';
+export { makeCustomFieldRequest } from '../models/CustomFieldRequest.js';
 export { makeDeliveryWindowRequest } from '../models/DeliveryWindowRequest.js';
 export { makeMetadataPatchRequest } from '../models/MetadataPatchRequest.js';
 export { makeMetadataRequest } from '../models/MetadataRequest.js';

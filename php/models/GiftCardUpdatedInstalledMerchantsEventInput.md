@@ -52,7 +52,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `idempotency_key` | Optional | string or null | The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. `idempotency_key`: [declared alternatives](../models/CreditNoteAllocationReversedInstalledMerchantsEventInput.md#creditnoteallocationreversedinstalledmerchantseventinputdataprevious_attributesidempotency_key). |
 | `last_loaded_at` | Optional | string or null | RFC3339 timestamp. `null` when no value has been loaded onto the card. `last_loaded_at`: [declared alternatives](../models/GiftCardUpdatedInstalledMerchantsEventInput.md#giftcardupdatedinstalledmerchantseventinputdataprevious_attributeslast_loaded_at). |
 | `last_redeemed_at` | Optional | string or null | RFC3339 timestamp. `null` when the card has never been redeemed. `last_redeemed_at`: [declared alternatives](../models/GiftCardUpdatedInstalledMerchantsEventInput.md#giftcardupdatedinstalledmerchantseventinputdataprevious_attributeslast_redeemed_at). |
-| `last4` | Optional | string or null | Last four characters of the card's current code. `last4`: [declared alternatives](../models/GiftCardUpdatedInstalledMerchantsEventInput.md#giftcardupdatedinstalledmerchantseventinputdataprevious_attributeslast4). |
+| `last4` | Optional | string or null | Last four characters of the card's current code. Letters are uppercase. `last4`: [declared alternatives](../models/GiftCardUpdatedInstalledMerchantsEventInput.md#giftcardupdatedinstalledmerchantseventinputdataprevious_attributeslast4). |
 | `merchant_id` | Optional | string or null | ID of the merchant this resource belongs to. `merchant_id`: [declared alternatives](../models/ApiKeyRevokedEventInput.md#apikeyrevokedeventinputdataprevious_attributesmerchant_id). |
 | `reserved_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Value held for redemptions in progress. It isn't available to other payments until the redemption succeeds or is released. |
 | `restrictions` | Optional | Array of [GiftCardRestrictionPreviousAttributesInput](../models/GiftCardRestrictionPreviousAttributesInput.md#giftcardrestrictionpreviousattributesinput) or null | The restrictions that keep the card frozen. unfreeze is supported only when every restriction is merchant_freeze. A funding_dispute with dispute_status lost needs a gift card funding disposition. `restrictions`: [declared alternatives](../models/GiftCardUpdatedInstalledMerchantsEventInput.md#giftcardupdatedinstalledmerchantseventinputdataprevious_attributesrestrictions). |
@@ -171,15 +171,15 @@ anyOf variant 2.
 
 ### GiftCardUpdatedInstalledMerchantsEventInput.data.previous_attributes.last4 variant 1
 
-anyOf variant 1: Last four characters of the card's current code..
+anyOf variant 1: Last four characters of the card's current code. Letters are uppercase..
 
-- Value shape: string. Last four characters of the card's current code. Last four characters of the card's current code. minLength: `4`. maxLength: `4`. 
+- Value shape: string. Last four characters of the card's current code. Letters are uppercase. Last four characters of the card's current code. Letters are uppercase. minLength: `4`. maxLength: `4`. 
 
 ### GiftCardUpdatedInstalledMerchantsEventInput.data.previous_attributes.last4 variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Last four characters of the card's current code. 
+- Value shape: null. Last four characters of the card's current code. Letters are uppercase. 
 
 ### GiftCardUpdatedInstalledMerchantsEventInput.data.previous_attributes.merchant_id
 

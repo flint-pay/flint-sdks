@@ -131,7 +131,7 @@ const result = await client.me.cancelSubscription("sub_01KEZF7C00BVRE8YDBXQB74BB
 
 ### me.changeSubscriptionPlan
 
-Changes to a plan in the subscription's plan_change_options. Flint uses that option's billing_starts: now charges a new period with credit for unused paid item time and changes the plan only when payment succeeds; prorated_now charges the difference for the rest of the current period, keeps the period and anchor, and requires an unchanged interval; next_renewal changes the plan immediately without charging and keeps the current period and next billing date. Omit the interval pair to keep the current interval when the target plan offers it, otherwise use the target default. Requires a full buyer session and Idempotency-Key. Send expected_version to reject a concurrent change. Retry with the same key to recover the same result. Returns 200 including on decline, with the unchanged subscription, a closed unpaid order, and a failed order_payment_attempt. Inspect order_payment_attempt.last_payment_error before trying again. The order and order_payment_attempt are null when billing starts at the next renewal. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Changes to a plan in the subscription's plan_change_options. Flint uses that option's billing_starts: now charges a new period with credit for unused paid item time and changes the plan only when payment succeeds; prorated_now charges the difference for the rest of the current period, keeps the period and anchor, and requires an unchanged interval; next_renewal changes the plan immediately without charging and keeps the current period and next billing date. Omit the interval pair to keep the current interval when the target plan offers it, otherwise use the target default. Requires a full buyer session and Idempotency-Key. Send expected_version to reject a concurrent change. Retry with the same key to recover the same result. Returns 200 including on decline, with the unchanged subscription, a closed unpaid order, and a failed order_payment_attempt. Inspect order_payment_attempt.last_payment_error before trying again. The order and order_payment_attempt are null when billing starts at the next renewal. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted store or payment_account_disconnected for a disconnected payments account. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/subscriptions/{subscription_id}/change-plan`
 
@@ -207,7 +207,7 @@ const result = await client.me.changeSubscriptionPlan("sub_01KEZF7C00BVRE8YDBXQB
 
 ### me.changeSubscriptionQuantity
 
-Changes the frozen adjustable subscription line within its min_quantity and max_quantity. Requires a full buyer session and Idempotency-Key. period_end schedules quantities for the next billing boundary using scheduled_plan_change; PATCH scheduled_plan_change to null to cancel. prorated_now charges the difference now for an eligible digital line and keeps the period and billing anchor. Physical quantities require period_end. Refuses with plan_change_scheduled while another change is pending. Retry with the same key to recover the original result. Returns 200 on decline with unchanged subscription; inspect order_payment_attempt.last_payment_error. The order and order_payment_attempt are null for period_end or zero net charge. Send expected_version to reject concurrent changes. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Changes the frozen adjustable subscription line within its min_quantity and max_quantity. Requires a full buyer session and Idempotency-Key. period_end schedules quantities for the next billing boundary using scheduled_plan_change; PATCH scheduled_plan_change to null to cancel. prorated_now charges the difference now for an eligible digital line and keeps the period and billing anchor. Physical quantities require period_end. Refuses with plan_change_scheduled while another change is pending. Retry with the same key to recover the original result. Returns 200 on decline with unchanged subscription; inspect order_payment_attempt.last_payment_error. The order and order_payment_attempt are null for period_end or zero net charge. Send expected_version to reject concurrent changes. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted store or payment_account_disconnected for a disconnected payments account. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/subscriptions/{subscription_id}/change-quantity`
 
@@ -407,7 +407,7 @@ const result = await client.me.createAddress({address: {city: "Springfield", cou
 
 ### me.createCheckoutSession
 
-Accepts a customer session, which limits the request to that customer's invoices, or the access token from this invoice's public link, which limits it to this invoice. The request cannot select a customer_id. Creates or reuses a hosted or headless checkout session for something the buyer owes. With type return_resolution, it collects the buyer's balance on one of their return resolutions' replacement order. A sandbox return email link can open checkout for the balance on its own return. With type invoice, it collects what is due now on one of the buyer's invoices; an invoice access token works for its own invoice only. The response is 200 when it reuses the open session with the same surface and 201 when it creates one. Omit surface to use hosted; changing surface replaces an idle session and is refused while a payment is in progress. Use redirects to set where the buyer goes after paying or canceling. The return_url field is an alias for redirects.success_url on hosted checkout or payment_return_url on headless checkout and must be an address of the merchant's customer account. A reused session takes a new success destination only until a payment starts, then keeps its existing destination. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Accepts a customer session, which limits the request to that customer's invoices, or the access token from this invoice's public link, which limits it to this invoice. The request cannot select a customer_id. Creates or reuses a hosted or headless checkout session for something the buyer owes. With type return_resolution, it collects the buyer's balance on one of their return resolutions' replacement order. A sandbox return email link can open checkout for the balance on its own return. With type invoice, it collects what is due now on one of the buyer's invoices; an invoice access token works for its own invoice only. The response is 200 when it reuses the open session with the same surface and 201 when it creates one. Omit surface to use hosted; changing surface replaces an idle session and is refused while a payment is in progress. Use redirects to set where the buyer goes after paying or canceling. The return_url field is an alias for redirects.success_url on hosted checkout or payment_return_url on headless checkout and must be an address of the merchant's customer account. A reused session takes a new success destination only until a payment starts, then keeps its existing destination. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted store or payment_account_disconnected for a disconnected payments account. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/checkout-sessions`
 
@@ -601,7 +601,7 @@ const result = await client.me.createEmailChangeRequest({new_email: "alex.new@ex
 
 ### me.createFlintWalletStoreSetup
 
-Records the buyer's consent to save an independent store copy for off-session payments, including subscriptions. Call only after the buyer agrees. Requires a live email-code buyer login and an enabled Flint wallet at a Flint-hosted store account. Supply a flint_wallet_card_id from listMeFlintWalletCards. Confirm client_setup with Stripe.js confirmSetup, then poll GET /v1/me/payment-methods/{payment_method_id} until active before changing a subscription through PATCH /v1/me/subscriptions/{subscription_id} with payment_method_id. Setup may request authentication. Removing the platform card or revoking store consent blocks the copy immediately. An idempotency key is optional and scoped to the store, customer, card handle, and key. Responses are retained for 24 hours. After a copy is revoked, retries with any key bound to that copy are refused. Get new consent and use a new key to create another copy. Retry a lost response with the same key. Concurrent requests for the same card at this store share one copy and setup. A failed off-session charge can still require the buyer to return through the existing card-update link. Accept an empty body or {}. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Records the buyer's consent to save an independent store copy for off-session payments, including subscriptions. Call only after the buyer agrees. Requires a live email-code buyer login and an enabled Flint wallet at a Flint-hosted store account. Supply a flint_wallet_card_id from listMeFlintWalletCards. If client_setup contains a handle_next_action action, complete issuer authentication with Stripe.js. A declined card returns 201 with `status: failed`. Ask the buyer to choose another card, or retry without the original Idempotency-Key. Poll GET /v1/me/payment-methods/{payment_method_id} until active before changing a subscription through PATCH /v1/me/subscriptions/{subscription_id} with payment_method_id. Setup may request authentication. Removing the platform card or revoking store consent blocks the copy immediately. An idempotency key is optional and scoped to the store, customer, card handle, and key. Responses are retained for 24 hours. After a copy is revoked, retries with any key bound to that copy are refused. Get new consent and use a new key to create another copy. Retry a lost response with the same key. Concurrent requests for the same card at this store share one copy and setup. A failed off-session charge can still require the buyer to return through the existing card-update link. Accept an empty body or {}. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/flint-wallet/cards/{flint_wallet_card_id}/store-setups`
 
@@ -663,7 +663,7 @@ const result = await client.me.createFlintWalletStoreSetup("fwc_EKAB7CMBXELKYMJU
 
 ### me.createPaymentMethod
 
-Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Starts saving a payment method for the buyer and returns the client setup to confirm in the browser. The payment method is pending until setup succeeds. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns Stripe.js collection configuration or confirms setup for a collected stripe_payment_method. Complete the handle_next_action action if Flint returns one. A declined card returns status failed with the failure in last_payment_error. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/payment-methods`
 
@@ -679,9 +679,7 @@ Body model: [SaveMePaymentMethodRequestInput](../models/SaveMePaymentMethodReque
 
 #### me.createPaymentMethod body fields
 
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `type` | Optional | string | Kind of payment method to save. card is the only value and the default. Values: `"card"`. |
+Field definitions: [shared fields](../models/SaveMePaymentMethodRequest.md#savemepaymentmethodrequest).
 
 #### Response
 
@@ -726,6 +724,65 @@ const result = await client.me.createPaymentMethod(undefined, { idempotencyKey: 
 ```
 
 [Complete runnable example](../examples/me-createPaymentMethod.mjs)
+
+### me.createPricePreview
+
+Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Prices each variant and quantity independently for a catalog or cart page. Requires a full customer session with account.read. Prices exclude modifiers, promotions, tax, and delivery. Previewing a price does not reserve inventory or create an order.
+
+`POST /v1/me/price-previews`
+
+Signature: `createPricePreview(params: MeCreatePricePreviewParams, options?: _SdkWithoutIdempotency<RequestOptions<"customer">>)`
+
+#### Request fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `body` | Required | [CreateMePricePreviewRequestInput](../models/CreateMePricePreviewRequest.md#createmepricepreviewrequest) | Catalog lines to price for the customer named by the session. |
+
+Body model: [CreateMePricePreviewRequestInput](../models/CreateMePricePreviewRequest.md#createmepricepreviewrequest).
+
+#### me.createPricePreview body fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `line_items` | Required | Array of [PricePreviewLineRequestInput](../models/PricePreviewLineRequest.md#pricepreviewlinerequest) | Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: `1`. maxItems: `100`. |
+
+#### Response
+
+Returned payload: [BuyerPricePreview](../models/BuyerPricePreview.md#buyerpricepreview).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 409 | ConflictError |
+| 413 | ApiError |
+| 415 | ApiError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 1; retry statuses: none; transport retries: disabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Authentication modes: `customer`. [Credential setup](../RUNTIME.md#authentication).
+
+#### Example
+
+```typescript
+const result = await client.me.createPricePreview({line_items: [{quantity: 12, variant_id: "var_01KF6WM5S9T0Y2B4PV3D1X8ZQC"}]}, {  });
+```
+
+[Complete runnable example](../examples/me-createPricePreview.mjs)
 
 ### me.createReturn
 
@@ -867,7 +924,7 @@ const result = await client.me.createReturnPreview({eligibility: {order_id: "ord
 
 ### me.createSubscriptionPaymentRetry
 
-Uses the customer identity fixed by the customer session. Starts one manual collection attempt on a past-due subscription. Send no body, or an empty object. Poll the returned retry for the outcome. While cancellation is scheduled, a new buyer retry fails with `ACTION_NOT_ALLOWED` and reason `cancellation_scheduled`, with `current_status` `past_due`. First use PATCH /v1/me/subscriptions/{subscription_id} with cancel_at_period_end false to keep the subscription; retry_payment becomes available again if the other retry conditions allow it. Only one retry may be in progress at a time. Buyers can start a retry while fewer than 3 retries have been created for the current billing period, counting the store's retries too. subscription_card_update email-link sessions can start retries. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Uses the customer identity fixed by the customer session. Starts one manual collection attempt on a past-due subscription. Send no body, or an empty object. Poll the returned retry for the outcome. While cancellation is scheduled, a new buyer retry fails with `ACTION_NOT_ALLOWED` and reason `cancellation_scheduled`, with `current_status` `past_due`. First use PATCH /v1/me/subscriptions/{subscription_id} with cancel_at_period_end false to keep the subscription; retry_payment becomes available again if the other retry conditions allow it. Only one retry may be in progress at a time. Buyers can start a retry while fewer than 3 retries have been created for the current billing period, counting the store's retries too. subscription_card_update email-link sessions can start retries. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted store or payment_account_disconnected for a disconnected payments account. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/subscriptions/{subscription_id}/payment-retries`
 
@@ -1028,7 +1085,7 @@ Estimated pricing for a quantity change that keeps the billing period and anchor
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `billing_starts` | Required | string | When this quantity change is billed. Values: `"prorated_now"`. |
-| `credit_adjustment_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) or null | Credit for unused paid subscription time. Null when there is no paid period to credit. |
+| `credit_adjustment_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) or null | Credit for unused paid subscription time applied to this estimate. Null when there is no paid period to credit. |
 | `deliveries_per_period` | Required | integer | Deliveries paid for by one billing period, from 1 to 24. One when no separate delivery cadence is set. Prices of lines that ship are per delivery. Format: `int32`. minimum: `1`. maximum: `24`. |
 | `delivery_interval` | Required | string or null | Delivery cadence frozen from the plan. Null when no separate delivery cadence is set; one delivery is made per billing period. Values: `"daily"`, `"weekly"`, `"monthly"`, `"yearly"`, `null`. |
 | `delivery_interval_count` | Required | integer or null | Number of delivery intervals between deliveries. Null when no separate delivery cadence is set. Format: `int32`. minimum: `1`. |
@@ -1360,7 +1417,7 @@ getCreditNotePDF(credit_note_id: InputValue<string>,
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-19).
+Field definitions: [shared fields](#request-fields-20).
 
 #### Response
 
@@ -1657,7 +1714,7 @@ const result = await client.me.getGiftCard("gc_01KEZF7C00RT1618WYBM1Y94CG", {}, 
 
 ### me.getInvoice
 
-Accepts a customer session, which limits the request to that customer's invoices, or the access token from this invoice's public link, which limits it to this invoice. The request cannot select a customer_id. Returns one of the buyer's invoices. A draft invoice fails with `RESOURCE_NOT_FOUND`.
+Accepts a customer session, which limits the request to that customer's invoices, or the access token from this invoice's public link, which limits it to this invoice. The request cannot select a customer_id. Returns one of the buyer's invoices. Draft invoices and invoices voided before issue return `RESOURCE_NOT_FOUND`.
 
 `GET /v1/me/invoices/{invoice_id}`
 
@@ -1728,7 +1785,7 @@ getInvoicePDF(invoice_id: InputValue<string>,
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-26).
+Field definitions: [shared fields](#request-fields-27).
 
 #### Response
 
@@ -1829,7 +1886,7 @@ getOrderReceiptPDF(order_id: InputValue<string>,
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-28).
+Field definitions: [shared fields](#request-fields-29).
 
 #### Response
 
@@ -1985,7 +2042,7 @@ getPaymentMethod(payment_method_id: InputValue<string>,
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-16).
+Field definitions: [shared fields](#request-fields-17).
 
 #### Response
 
@@ -2506,7 +2563,7 @@ Signature: `listEmailChangeRequests(params?: MeListEmailChangeRequestsParams, op
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-39).
+Field definitions: [shared fields](#request-fields-40).
 
 #### Response
 
@@ -2848,7 +2905,7 @@ const result = await client.me.listGiftCardTransactions({gift_card_id: "gc_01KEZ
 
 ### me.listInvoices
 
-Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Lists the buyer's invoices. Draft invoices are never returned. Default order: created_at descending, then invoice_id descending.
+Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Lists the buyer's invoices. Draft invoices and invoices voided before issue are omitted. Default order: created_at descending, then invoice_id descending.
 
 `GET /v1/me/invoices`
 
@@ -3039,7 +3096,7 @@ listOrderActivities(order_id: InputValue<string>,
 | `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
 | `sort_direction` | Optional | string | Sort direction. Defaults to desc. Default: `"desc"`. Values: `"asc"`, `"desc"`. |
-| `activity_type` | Optional | Array of string or string | Filter by activity type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [32 declared values](../models/OrderActivity.md#orderactivity-activity_type-values). Values: [32 declared values](../models/OrderActivity.md#orderactivity-activity_type-values). |
+| `activity_type` | Optional | Array of string or string | Filter by activity type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [33 declared values](../models/OrderActivity.md#orderactivity-activity_type-values). Values: [33 declared values](../models/OrderActivity.md#orderactivity-activity_type-values). |
 
 #### Response
 
@@ -3098,7 +3155,7 @@ Signature: `listOrders(params?: MeListOrdersParams, options?: _SdkWithoutIdempot
 | `refund_status` | Optional | Array of string or string | Filter by refund progress. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"none"`, `"partially_refunded"`, `"refunded"`. Values: `"none"`, `"partially_refunded"`, `"refunded"`. |
 | `fulfillment_status` | Optional | Array of string or string | Filter by aggregate order fulfillment status. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"not_fulfilled"`, `"partially_fulfilled"`, `"fulfilled"`, `"canceled"`, `"not_applicable"`, `"closed"`. Values: `"not_fulfilled"`, `"partially_fulfilled"`, `"fulfilled"`, `"canceled"`, `"not_applicable"`, `"closed"`. |
 | `order_number` | Optional | string | Filter by merchant-visible order number. |
-| `has_invoice` | Optional | boolean | Filter by whether invoice_id is set, including a voided invoice. False includes orders with no invoice. |
+| `has_invoice` | Optional | boolean | Filter by whether invoice_id is set. True includes orders whose link points to a voided invoice. False includes orders without a current link, even if they have historical invoices. To find those invoices, filter the invoice list by order_id. |
 | `origin` | Optional | Array of string or string | Separate subscription renewal purchases (subscription) from orders placed through other channels. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"virtual_terminal"`, `"payment_link"`, `"shop"`, `"checkout"`, `"api"`, `"subscription"`, `"invoice"`. Values: `"virtual_terminal"`, `"payment_link"`, `"shop"`, `"checkout"`, `"api"`, `"subscription"`, `"invoice"`. |
 | `query` | Optional | string | Search across order_id, order number, buyer note, and line item names. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as ord_01. |
 | `subscription_id` | Optional | string | Filter by subscription ID. pattern: `^sub_[0-9A-HJKMNP-TV-Z]{26}$`. |
@@ -3723,7 +3780,7 @@ const result = await client.me.listSubscriptions({}, {  });
 
 ### me.listTickets
 
-Lists the event tickets on the buyer's orders, newest first, with each ticket's admission code for showing its QR code. Voided tickets are listed without an admission code. Admission codes go only to buyers Flint verified: a buyer session whose email Flint confirmed (hosted sign-in or the paid checkout's sign-in), on orders whose buyer_email is that email, or an order link from the paying checkout or emailed to the order's buyer_email. Merchant access links, customer sessions created with an API key, and checkout links a merchant reads or requests after payment list the tickets without admission codes; use rotate-code to deliver tickets yourself. Default order: created_at descending, then ticket_id descending.
+Lists the event tickets on the buyer's orders, newest first, with each ticket's admission code for showing its QR code. Tickets are listed without a code after a name change, a code rotation, or voiding. Admission codes go only to buyers Flint verified: a buyer session whose email Flint confirmed (hosted sign-in or the paid checkout's sign-in), on orders whose buyer_email is that email, or an order link from the paying checkout or emailed to the order's buyer_email. Merchant access links, customer sessions created with an API key, and checkout links a merchant reads or requests after payment list the tickets without admission codes; use rotate-code to deliver tickets yourself. Default order: created_at descending, then ticket_id descending.
 
 `GET /v1/me/tickets`
 
@@ -3903,7 +3960,7 @@ Signature: `removeGiftCard(gift_card_id: InputValue<string>, params?: MeRemoveGi
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-25).
+Field definitions: [shared fields](#request-fields-26).
 
 #### Response
 
@@ -3948,7 +4005,7 @@ const result = await client.me.removeGiftCard("gc_01KEZF7C00RT1618WYBM1Y94CG", {
 
 ### me.renewSubscription
 
-Starts a new billing period now and schedules the next charge one billing interval later. Ships the renewal when the subscription has delivery. For subscriptions without delivery, Flint credits unused paid item time against the charge. Available while the subscription is active on a Flint-owned billing schedule (billing_schedule_owner is flint), is not set to cancel at the end of its period, is not in a trial, and has no delivery hold or renewal in progress. The subscription's payment method must be active and allow off-session charges. Requires a full buyer session and an idempotency key. Send expected_version to reject concurrent changes. Retry with the same key to recover the same attempt. Returns the subscription, renewal order, and payment attempt, including when the payment is declined. Inspect order_payment_attempt.last_payment_error for a failed payment. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Starts a new billing period now and schedules the next charge one billing interval later. Ships the renewal when the subscription has delivery. For subscriptions without delivery, Flint credits unused paid item time against the charge. Available while the subscription is active on a Flint-owned billing schedule (billing_schedule_owner is flint), is not set to cancel at the end of its period, is not in a trial, and has no delivery hold or renewal in progress. The subscription's payment method must be active and allow off-session charges. Requires a full buyer session and an idempotency key. Send expected_version to reject concurrent changes. Retry with the same key to recover the same attempt. Returns the subscription, renewal order, and payment attempt, including when the payment is declined. Inspect order_payment_attempt.last_payment_error for a failed payment. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted store or payment_account_disconnected for a disconnected payments account. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/subscriptions/{subscription_id}/renew`
 
@@ -4070,7 +4127,7 @@ const result = await client.me.resendLicenseKey("lk_01KEZF7C000QD7VJ83G43V0NSN",
 
 ### me.resumeSubscription
 
-Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Asks Flint to resume a paused subscription. The request is accepted while the subscription is still paused, with `resume_requested_at` set. Flint then makes it active, or past_due while an overdue period is collected, and sends subscription.resumed. While prepaid deliveries remain, resuming makes no charge and shifts later deliveries and the next charge by the length of the pause. If Flint can't resume it, it stays paused, resume_requested_at clears, and Flint sends subscription.updated. Any other status fails with `ACTION_NOT_ALLOWED`. To undo a scheduled cancellation, PATCH the subscription with cancel_at_period_end set to false. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Asks Flint to resume a paused subscription. The request is accepted while the subscription is still paused, with `resume_requested_at` set. Flint then makes it active, or past_due while an overdue period is collected, and sends subscription.resumed. While prepaid deliveries remain, resuming makes no charge and shifts later deliveries and the next charge by the length of the pause. If Flint can't resume it, it stays paused, resume_requested_at clears, and Flint sends subscription.updated. Any other status fails with `ACTION_NOT_ALLOWED`. To undo a scheduled cancellation, PATCH the subscription with cancel_at_period_end set to false. When the store cannot accept payments, a new payment fails with 409 MERCHANT_NOT_READY and reason processing_restricted for a restricted store or payment_account_disconnected for a disconnected payments account. Changes billed at a future renewal remain available. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `POST /v1/me/subscriptions/{subscription_id}/resume`
 
@@ -4254,7 +4311,7 @@ Body model: [SaveMeGiftCardRequestInput](../models/SaveMeGiftCardRequest.md#save
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `code` | Optional | string | The gift card's code. Spaces and hyphens are ignored. minLength: `1`. |
+| `code` | Optional | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. |
 | `credential_type` | Required | string | The proof that the buyer can use the card: its code, or the private recipient link they received. Values: `"code"`, `"recipient_access"`. |
 | `grant_id` | Optional | string | ID of the recipient access grant, from the path of the private recipient link. minLength: `1`. |
 | `recipient_access_token` | Optional | string | Token from the fragment of the private recipient link. minLength: `1`. |
@@ -4323,7 +4380,7 @@ Signature: `sendOrderReceipt(order_id: InputValue<string>, params?: MeSendOrderR
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-28).
+Field definitions: [shared fields](#request-fields-29).
 
 #### Response
 
@@ -4431,7 +4488,7 @@ const result = await client.me.skipSubscriptionCycle("sub_01KEZF7C00BVRE8YDBXQB7
 
 ### me.update
 
-Uses the customer identity fixed by the customer session. Updates the current buyer's name or phone. Manage billing and shipping addresses through /v1/me/addresses. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+Uses the customer identity fixed by the customer session. Updates the current buyer's name or phone, or withdraws their marketing consent. Manage billing and shipping addresses through /v1/me/addresses. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
 
 `PATCH /v1/me`
 
@@ -4451,6 +4508,7 @@ Body model: [UpdateMeRequestInput](../models/UpdateMeRequest.md#updatemerequest)
 | --- | --- | --- | --- |
 | `default_payment_method_id` | Optional | string or null | The active off_session payment method to use by default. Omit to leave unchanged; null clears it. minLength: `1`. |
 | `expected_version` | Optional | integer | The customer version you read. A different version refuses the update. Format: `uint64`. minimum: `1`. |
+| `marketing_consent` | Optional | [MarketingConsentWithdrawalRequestInput](../models/MarketingConsentWithdrawalRequest.md#marketingconsentwithdrawalrequest) | Replaced as a whole: send every field you want to keep. Send status withdrawn to stop marketing email from this merchant. A withdrawal keeps the original grant evidence. Records or withdraws consent for marketing email. |
 | `name` | Optional | string or null | Send null to clear it. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. |
 | `phone` | Optional | string or null | E.164 phone number. Send null to remove it. minLength: `1`. |
 

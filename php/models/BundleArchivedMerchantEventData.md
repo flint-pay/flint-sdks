@@ -8,17 +8,19 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `actor` | Optional | [ReturnActor](../models/ReturnActor.md#returnactor) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. `actor`: [field definitions](../models/ApiKeyCreatedEvent.md#apikeycreatedeventdata-fields-1actor). |
-| `object` | Required | [BundleArchivedMerchantEventDataObject](../models/BundleArchivedMerchantEventDataObject.md#bundlearchivedmerchanteventdataobject) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`. `object`: [field definitions](../models/BundleArchivedMerchantEventData.md#bundlearchivedmerchanteventdataobject-fields-1). |
+| `actor` | Optional | [BundleArchivedMerchantEventDataActor](../models/BundleArchivedMerchantEventDataActor.md#bundlearchivedmerchanteventdataactor) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. `actor`: [field definitions](../models/BundleArchivedMerchantEventData.md#bundlearchivedmerchanteventdataactor-fields-1). |
+| `object` | Required | [BundleArchivedMerchantEventDataObject](../models/BundleArchivedMerchantEventDataObject.md#bundlearchivedmerchanteventdataobject) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`. `object`: [field definitions](../models/BundleArchivedMerchantEventData.md#bundlearchivedmerchanteventdataobject-fields-1). |
 | `previous_attributes` | Optional | [BundleArchivedMerchantEventDataPreviousAttributes](../models/BundleArchivedMerchantEventDataPreviousAttributes.md#bundlearchivedmerchanteventdatapreviousattributes) | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. |
 
-### BundleArchivedMerchantEventData.actor
+### BundleArchivedMerchantEventData.actor fields 1
 
-Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCreatedEvent.md#apikeycreatedeventdata-fields-1actor).
+Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID.
+
+Field definitions: [shared fields](ReturnActorInput.md#returnactorinput).
 
 ### BundleArchivedMerchantEventData.object fields 1
 
-The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`.
+The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |

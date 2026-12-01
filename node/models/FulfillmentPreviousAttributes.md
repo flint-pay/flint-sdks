@@ -2,9 +2,7 @@
 
 ## FulfillmentPreviousAttributes
 
-Declared schema FulfillmentPreviousAttributes: 
 
-Declared schema WebhookSnapshotFulfillmentPreviousAttributes: 
 
 
 
@@ -27,7 +25,7 @@ Declared schema WebhookSnapshotFulfillmentPreviousAttributes:
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/BundleArchivedInstalledMerchantsEvent.md#bundlearchivedinstalledmerchantseventdataprevious_attributesexternal_reference_id). |
 | `fulfillment_id` | Optional | string or null | Stable identifier of the fulfillment. `fulfillment_id`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributesfulfillment_id). |
 | `idempotency_key` | Optional | string or null | The Idempotency-Key of the request that created this resource. `null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook events, can return `null`. To find a key that a replay returns as `null`, read the resource. Buyer sessions on routes shared with merchants get `null`. `/v1/me` responses do not include this field. `idempotency_key`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributesidempotency_key). |
-| `line_items` | Optional | Array of [FulfillmentLineItemPreviousAttributes](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributes) or null | Order lines and quantities allocated to this fulfillment. `line_items`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributesline_items). |
+| `line_items` | Optional | Array of [FulfillmentLineItemPreviousAttributes](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributes) or null | Order lines and quantities allocated to this fulfillment. `line_items`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributesline_items), [declared alternatives](../models/FulfillmentPreviousAttributes.md#fulfillmentpreviousattributes-variant-2line_items). |
 | `local_delivery_details` | Optional | [DeliveryFulfillmentDetailsPreviousAttributes](../models/DeliveryFulfillmentDetailsPreviousAttributes.md#deliveryfulfillmentdetailspreviousattributes) or null | Courier, delivery window, and handoff details for a local delivery fulfillment. |
 | `location_id` | Optional | string or null | Merchant location responsible for this fulfillment. `location_id`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributeslocation_id). |
 | `metadata` | Optional | [MetadataMap](../models/MetadataMap.md#metadatamap) or null | Caller-owned key-value metadata associated with the fulfillment. `metadata`: [declared alternatives](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributesmetadata). |
@@ -85,6 +83,18 @@ Declared schema WebhookSnapshotFulfillmentPreviousAttributes:
 - `"schedule"`
 - `"start"`
 
+### FulfillmentPreviousAttributes variant 1
+
+anyOf variant 1: Declared schema FulfillmentPreviousAttributes. .
+
+No additional constraints.
+
+### FulfillmentPreviousAttributes variant 2
+
+anyOf variant 2: Declared schema WebhookSnapshotFulfillmentPreviousAttributes. .
+
+No additional constraints.
+
 ### FulfillmentPreviousAttributes.charges
 
 Declared alternatives: [FulfillmentCanceledInstalledMerchantsEvent.data.previous_attributes.charges](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributescharges).
@@ -137,7 +147,7 @@ Declared alternatives: [FulfillmentCanceledInstalledMerchantsEvent.data.previous
 
 Declared alternatives: [FulfillmentCanceledInstalledMerchantsEvent.data.previous_attributes.idempotency_key](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributesidempotency_key).
 
-### FulfillmentPreviousAttributes.line_items
+### FulfillmentPreviousAttributes variant 1.line_items
 
 Declared alternatives: [FulfillmentCanceledInstalledMerchantsEvent.data.previous_attributes.line_items](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributesline_items).
 
@@ -200,4 +210,18 @@ Declared alternatives: [FulfillmentCanceledInstalledMerchantsEvent.data.previous
 ### FulfillmentPreviousAttributes.version
 
 Declared alternatives: [FulfillmentCanceledInstalledMerchantsEvent.data.previous_attributes.version](../models/FulfillmentCanceledInstalledMerchantsEvent.md#fulfillmentcanceledinstalledmerchantseventdataprevious_attributesversion).
+
+### FulfillmentPreviousAttributes variant 2.line_items
+
+### FulfillmentPreviousAttributes variant 2.line_items variant 1
+
+anyOf variant 1: Order lines and quantities allocated to this fulfillment..
+
+- Value shape: Array of [FulfillmentLineItemPreviousAttributes](../models/FulfillmentLineItemPreviousAttributes.md#fulfillmentlineitempreviousattributes). Order lines and quantities allocated to this fulfillment. 
+
+### FulfillmentPreviousAttributes variant 2.line_items variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Order lines and quantities allocated to this fulfillment. 
 

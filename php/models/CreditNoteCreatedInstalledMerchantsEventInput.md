@@ -28,14 +28,12 @@ The resource snapshot recorded for this event and rendered at the delivery API v
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `actor` | Optional | [ReturnActorInput](../models/ReturnActorInput.md#returnactorinput) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. |
-| `object` | Required | object | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. `object`: [field definitions](../models/CreditNoteCreatedInstalledMerchantsEventInput.md#creditnotecreatedinstalledmerchantseventinputdataobject). |
+| `object` | Required | object | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields. `object`: [field definitions](../models/CreditNoteBalanceUpdatedInstalledMerchantsEventInput.md#creditnotebalanceupdatedinstalledmerchantseventinputdataobject). |
 | `previous_attributes` | Optional | object | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. |
 
 ### CreditNoteCreatedInstalledMerchantsEventInput.data.object
 
-The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields.
-
-Field definitions: [shared fields](CreditNoteInput.md#creditnoteinput).
+Field definitions: [CreditNoteBalanceUpdatedInstalledMerchantsEventInput.data.object](../models/CreditNoteBalanceUpdatedInstalledMerchantsEventInput.md#creditnotebalanceupdatedinstalledmerchantseventinputdataobject).
 
 ### CreditNoteCreatedInstalledMerchantsEventInput.source
 

@@ -29,7 +29,7 @@ final class PaymentLinksResolveParams extends Model {
      */
     public function getClientReference(): string { return $this->get('client_reference'); }
     public function hasClientReference(): bool { return $this->has('client_reference'); }
-    /** Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as strings, and a required checkbox must be true. Flint records the answers on the order and checkout session in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. * (Value): string. minLength: 1.
+    /** Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as strings, and a required checkbox must be true. Text and textarea answers containing card numbers return INVALID_REQUEST. Flint records the answers on the order and checkout session in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. * (Value): string. minLength: 1.
      * @return array<array-key, string>|\stdClass
      * @throws SdkError When custom_field_values is omitted; use hasCustomFieldValues() or valueOrDefault().
      */
@@ -77,7 +77,7 @@ final class PaymentLinksResolveParams extends Model {
      */
     public function getVariantSelections(): array|object { return $this->get('variant_selections'); }
     public function hasVariantSelections(): bool { return $this->has('variant_selections'); }
-    /** Include the buyer checkout read fields when a new hosted session is created. Replays return the launch fields.
+    /** Include the buyer checkout read fields when a new hosted session is created. `can_identify_customer` and `can_apply_customer_prices` match a read with the issued checkout credential. Replays return the launch fields.
      * @return bool
      * @throws SdkError When include_checkout is omitted; use hasIncludeCheckout() or valueOrDefault().
      */

@@ -18,7 +18,7 @@ Response model.
 | `invoice` | Optional | [ExpandedInvoiceSummary](../models/ExpandedInvoiceSummary.md#expandedinvoicesummary) | Summary of the source invoice. Returned only with expand=invoice. An invoice's summary fields, including status, due date, and paid, outstanding, and refunded amounts, returned when the invoice is expanded. `invoice`: [field definitions](../models/CreditNoteResponse.md#creditnoteresponsedatainvoice). |
 | `invoice_id` | Required | string | The invoice this credit note corrects. |
 | `issued_at` | Optional | string | When the credit note was issued. Absent on a draft. Format: `date-time`. |
-| `latest_refund_status` | Optional | string | Status of the most recent refund linked to this credit note. Absent when no refund has been requested. Values: `"pending"`, `"succeeded"`, `"partially_succeeded"`, `"failed"`. |
+| `latest_refund_status` | Optional | string | Status of the latest refund requested through this credit note. Absent when the note has no requested refund. Values: `"pending"`, `"succeeded"`, `"partially_succeeded"`, `"failed"`. |
 | `line_items` | Required | Array of [CreditNoteLineItem](../models/CreditNoteLineItem.md#creditnotelineitem) | Itemized corrections against frozen invoice lines. Amount and quantity corrections share each source line's remaining value, discount, and tax across issued credit notes that have not been voided. Drafts reserve no credit. `line_items[]`: [field definitions](../models/CreditNoteResponse.md#creditnoteresponsedataline_items). |
 | `memo` | Required | string or null | Free text shown on the credit note, up to 4096 characters. `null` when unset. |
 | `merchant_id` | Required | string | The merchant that owns the credit note. |
@@ -28,6 +28,7 @@ Response model.
 | `seller_tax_identity` | Required | [TaxIdentity](../models/TaxIdentity.md#taxidentity) or null | Identity frozen on the source invoice at issue. Later profile edits do not change this document. `null` when no seller tax identity was captured. |
 | `status` | Required | string | draft while the credit note is editable, issued once it is numbered and frozen, voided once withdrawn. Values: `"draft"`, `"issued"`, `"voided"`. |
 | `supported_actions` | Required | Array of string | Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of the caller's permissions; each action still requires its route's scope. Always [] when no action is available. Items values: `"issue"`, `"void"`. |
+| `tax_breakdowns` | Required | Array of (object and Alternative shapes (see declared variants)) | Tax credited on the corrected lines, apportioned from the invoice's frozen tax breakdowns. Empty when no frozen tax rows match the corrections. `tax_breakdowns[]`: [declared alternatives](../models/CreditNoteResponse.md#creditnoteresponsedatatax_breakdowns). |
 | `tax_currency_conversions` | Required | Array of [TaxCurrencyConversion](../models/TaxCurrencyConversion.md#taxcurrencyconversion) | The credit note's VAT stated in the currency of the country that charges it, frozen at issue. Each entry reuses the invoice's currency, exchange_rate, rate_date, and rate_source from snapshot.tax_currency_conversions, with this note's credited VAT and taxable amount converted the same way. Always [] on drafts and when the invoice froze no conversion. The credit note PDF prints the same figures. `tax_currency_conversions[]`: [field definitions](../models/CreditNoteResponse.md#creditnoteresponsedatatax_currency_conversions). |
 | `total_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The face value of the credit note, the sum of its lines. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `updated_at` | Required | string | When the credit note last changed. Format: `date-time`. |
@@ -41,6 +42,10 @@ Field definitions: [CreditNoteResponse.data.invoice](../models/CreditNoteRespons
 ### CreditNote.line_items[]
 
 Field definitions: [CreditNoteResponse.data.line_items[]](../models/CreditNoteResponse.md#creditnoteresponsedataline_items).
+
+### CreditNote.tax_breakdowns[]
+
+Declared alternatives: [CreditNoteResponse.data.tax_breakdowns[]](../models/CreditNoteResponse.md#creditnoteresponsedatatax_breakdowns).
 
 ### CreditNote.tax_currency_conversions[]
 

@@ -111,7 +111,7 @@ final class PaymentSplitPreviousAttributesInput extends Model {
      */
     public function getReversals(): mixed { return $this->get('reversals'); }
     public function hasReversals(): bool { return $this->has('reversals'); }
-    /** Reversals' total amount minus their reinstated amounts. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
+    /** Reversals' total amount minus their reinstated amounts, capped at the split amount. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When reversed_money is omitted; use hasReversedMoney() or valueOrDefault().
      */

@@ -18,7 +18,7 @@ Resource, collection, or operation result returned by this request. A hosted cat
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `buyer_fields` | Optional | [CheckoutBuyerFields](../models/CheckoutBuyerFields.md#checkoutbuyerfields) | Buyer information requested at checkout. Omitted when the shop has no override. What checkout asks the buyer for. Each field you leave out uses your checkout settings. |
+| `buyer_fields` | Optional | [CheckoutBuyerFields](../models/CheckoutBuyerFields.md#checkoutbuyerfields) | Buyer information requested at checkout. Omitted when the shop has no override. What checkout asks the buyer for. Address and contact requirements use your checkout settings when omitted. Company name collection and marketing opt-in are off unless configured here. |
 | `checkout_session_expires_in_seconds` | Required | integer or null | Checkout lifetime in seconds. Null when checkout settings apply. Format: `int64`. |
 | `created_at` | Required | string | RFC3339 timestamp. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `currency` | Required | string or null | Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. |
@@ -77,7 +77,7 @@ anyOf variant 2.
 
 Explicit inventory routing. Null when checkout settings apply.
 
-Field definitions: [shared fields](ProductResponse.md#productresponsedatadefault_variantinventory_availabilityinventory_routing_source).
+Field definitions: [shared fields](CheckoutSessionResponse.md#checkoutsessionresponsedatainventory_availabilityinventory_routing_source).
 
 ### ShopResponse.data.inventory_routing_source variant 1
 

@@ -5,6 +5,7 @@ namespace Flint;
  * @property-read ?string $bundle_id
  * @property-read bool $is_catalog_item_unavailable
  * @property-read ?string $product_id
+ * @property-read ?string $resolved_image_url
  * @property-read ?string $resolved_name
  * @property-read ?ProductPriceRange $resolved_price_range
  * @property-read string $shop_id
@@ -12,7 +13,7 @@ namespace Flint;
  * @property-read string $type
  * Presence-aware response; omitted optional fields return null. */
 final class ShopListing extends Model {
-    /** @param array{'bundle_id'?: string, 'is_catalog_item_unavailable': bool, 'product_id'?: string, 'resolved_name'?: string, 'resolved_price_range'?: mixed, 'shop_id': string, 'shop_listing_id': string, 'type': string, ...}|object $values */
+    /** @param array{'bundle_id'?: string, 'is_catalog_item_unavailable': bool, 'product_id'?: string, 'resolved_image_url'?: string, 'resolved_name'?: string, 'resolved_price_range'?: mixed, 'shop_id': string, 'shop_listing_id': string, 'type': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ShopListing')); }
     /** The listed bundle. Omitted when the listing uses a product.
      * @return ?string
@@ -29,6 +30,11 @@ final class ShopListing extends Model {
      */
     public function getProductId(): ?string { return $this->get('product_id'); }
     public function hasProductId(): bool { return $this->has('product_id'); }
+    /** First image of the listed product or bundle. Omitted when there is no image. Format: uri.
+     * @return ?string
+     */
+    public function getResolvedImageUrl(): ?string { return $this->get('resolved_image_url'); }
+    public function hasResolvedImageUrl(): bool { return $this->has('resolved_image_url'); }
     /** Current name from the catalog.
      * @return ?string
      */

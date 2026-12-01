@@ -1,4306 +1,1772 @@
+import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-46.js';
 import type {
-    DeliveryLocationSetConfiguration,
-    DeliveryLocationSetConfigurationInput,
-    DeliveryMethodConfigurationPatchRequest
-} from './types-19.js';
-import type { MetadataPatchRequest, MetadataPatchRequestInput, ModifierRequest } from './types-43.js';
-import type { DeliveryMethodConfigurationPatchRequestInput } from './types-20.js';
-import type {
-    DeliveryProfileConfigurationRequest,
-    DeliveryProfileConfigurationRequestInput,
-    DeliveryRateCallbackConfigurationPatchRequest,
-    DeliveryRateCallbackConfigurationPatchRequestInput
-} from './types-22.js';
-import type { WebhookSigningMethod, WebhookSigningMethodInput } from './types-80.js';
-import type {
-    DeliveryZoneConfigurationRequest,
-    DeliveryZoneConfigurationRequestInput,
-    Dimensions,
-    DimensionsRequestInput
-} from './types-25.js';
-import type { FulfillmentRecipientRequest, FulfillmentRecipientRequestInput } from './types-28.js';
-import type { UpdateDeliveryFulfillmentDetails, UpdateDeliveryFulfillmentDetailsInput } from './types-76.js';
-import type { UpdatePickupFulfillmentDetails, UpdatePickupFulfillmentDetailsInput } from './types-78.js';
-import type { UpdateServiceFulfillmentDetails, UpdateServiceFulfillmentDetailsInput } from './types-79.js';
-import type {
-    InventoryAllocationConfigurationValue,
-    InventoryAllocationPolicyConfigurationRequestInput,
-    ImageRequest,
-    ImageRequestInput
-} from './types-31.js';
-import type {
-    InventoryCountObservationRequest,
-    InventoryCountObservationRequestInput,
-    InventoryBackorderPolicyRequest,
-    InventoryBackorderPolicyRequestInput
-} from './types-32.js';
-import type {
-    InventorySourceSystemRequest,
-    InventorySourceSystemRequestInput,
-    InventoryRoutingSourceRequest,
-    InventoryRoutingSourceRequestInput
-} from './types-34.js';
-import type {
-    InvoiceLateFeePolicy,
-    InvoiceLateFeePolicyRequestInput,
-    InvoiceCollectionRequest,
-    InvoiceCollectionRequestInput
-} from './types-35.js';
-import type { InvoicePaymentTermCalculation, InvoicePaymentTermCalculationRequestInput } from './types-37.js';
-import type { CreateOrderDiscount, CreateOrderDiscountInput } from './types-11.js';
-import type {
-    CreateOrderLineItemInputCustom,
-    CreateOrderLineItemInputCustomInput,
-    CreateOrderTip,
-    CreateOrderTipInput
-} from './types-12.js';
-import type { OrderTaxRequest, OrderTaxRequestInput, OrderTaxUpdateRequest, OrderTaxUpdateRequestInput } from './types-48.js';
-import type { AddressRequest, AddressRequestInput } from './types-0.js';
-import type { InvoicePaymentDueRequest, InvoicePaymentDueRequestInput } from './types-36.js';
-import type { InvoiceScheduleEntryWrite, InvoiceScheduleEntryWriteInput } from './types-38.js';
-import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-56.js';
-import type { GiftCardPurchaseRecipientPatchRequest, GiftCardPurchaseRecipientPatchRequestInput } from './types-30.js';
-import type {
-    MoneyValue,
-    MoneyValueInput,
-    ModifierRequestInput,
-    ModifierSetGroupRequest,
-    ModifierSetGroupRequestInput
-} from './types-44.js';
-import type {
-    OrderCalculatedLineItemTax,
-    OrderCalculatedLineItemTaxRequestInput,
-    OrderCalculatedChargeTax,
-    OrderCalculatedChargeTaxRequestInput,
-    OrderDeliveryDestinationRequest,
-    OrderDeliveryRequest,
-    OrderDeliveryDestinationRequestInput,
-    OrderDeliveryRequestInput
-} from './types-45.js';
-import type { OrderLineItemModifierRequest, OrderLineItemModifierRequestModelInput } from './types-47.js';
-import type { SubscribedLineRequest, SubscribedLineRequestModelInput } from './types-70.js';
-import type { LocationCoordinate, LocationCoordinateRequestInput } from './types-40.js';
-import type { SubscriptionDeliveryRequest, SubscriptionDeliveryRequestInput } from './types-71.js';
-import type { TextModifierConfigPatchRequest, TextModifierConfigPatchRequestInput } from './types-75.js';
-import type { OrderHandover, OrderHandoverRequestInput } from './types-46.js';
-import type { Weight, WeightRequestInput } from './types-81.js';
-/** The request body for: Update delivery location set. minProperties: 1. */
-export type UpdateDeliveryLocationSetRequest = ({
-    /**
-     * Replaced as a whole: send every field you want to keep. location_ids replaces the set's
-     * Locations; leave configuration out to keep them. Null, an empty object, an empty list, and
-     * duplicate IDs are invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. The location IDs in a delivery location set.
-     */
-    "configuration"?: DeliveryLocationSetConfiguration;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration.
-     * A revision field publishes a new immutable revision even when its value is unchanged.
-     * Optional for other fields, which advance version and keep the current revision. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-})
-    & (({
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Replaced as a whole: send every field you want to keep. location_ids replaces the set's
-     * Locations; leave configuration out to keep them. Null, an empty object, an empty list, and
-     * duplicate IDs are invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. The location IDs in a delivery location set.
-     */
-    "configuration": DeliveryLocationSetConfiguration;
-})
-    | ({
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata": ((MetadataPatchRequest) | (null));
-})
-    | (Record<string, unknown>));
-/** The request body for: Update delivery location set. minProperties: 1. */
-export type UpdateDeliveryLocationSetRequestInput = ({
-    /**
-     * Replaced as a whole: send every field you want to keep. location_ids replaces the set's
-     * Locations; leave configuration out to keep them. Null, an empty object, an empty list, and
-     * duplicate IDs are invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. The location IDs in a delivery location set.
-     */
-    "configuration"?: DeliveryLocationSetConfigurationInput;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration.
-     * A revision field publishes a new immutable revision even when its value is unchanged.
-     * Optional for other fields, which advance version and keep the current revision. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-})
-    & (({
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Replaced as a whole: send every field you want to keep. location_ids replaces the set's
-     * Locations; leave configuration out to keep them. Null, an empty object, an empty list, and
-     * duplicate IDs are invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. The location IDs in a delivery location set.
-     */
-    "configuration": DeliveryLocationSetConfigurationInput;
-})
-    | ({
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata": ((MetadataPatchRequestInput) | (null));
-}));
-/** The request body for: Update delivery method. minProperties: 1. */
-export type UpdateDeliveryMethodRequest = ({
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Each key you send
-     * replaces that part of the configuration as a whole, so send every field you want to keep in
-     * pricing, origin, eligibility, and the other objects. Null removes an optional key, as each
-     * field describes. Arrays can't be null: send [] to clear recipient_requirements or
-     * quote_input_fields. pricing.rate_table.rates is an owned child collection: include
-     * delivery_rate_id to keep a rate, leave out the ID to create one, and leave out a rate to
-     * remove it. The result must be a configuration you could create, including pickup_mode for
-     * pickup methods. An empty configuration is invalid. Publishes a new immutable revision, even
-     * when the values are unchanged, and requires expected_version. Patch object: fields you send
-     * are applied, fields you omit are unchanged. Each key you send replaces that part of the
-     * configuration as a whole, so send every field you want to keep in pricing, origin,
-     * eligibility, and the other objects. Null removes an optional key, as each field describes.
-     * Arrays can't be null: send [] to clear recipient_requirements or quote_input_fields.
-     * pricing.rate_table.rates is an owned child collection: include delivery_rate_id to keep a
-     * rate, leave out the ID to create one, and leave out a rate to remove it. The result must be
-     * a configuration you could create, including pickup_mode for pickup methods. An empty
-     * configuration is invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. minProperties: 1.
-     */
-    "configuration"?: DeliveryMethodConfigurationPatchRequest;
-    /** Delivery method description. Send null to clear it. minLength: 1. */
-    "description"?: string | null;
-    /**
-     * Position in which this method displays among the others. Lower values display first. Format:
-     * int32.
-     */
-    "display_position"?: number;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration,
-     * name, description, display_position, recommendation_priority. A revision field publishes a
-     * new immutable revision even when its value is unchanged. Optional for other fields, which
-     * advance version and keep the current revision. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Name of the method. Buyers see it as the option name at checkout. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Marks this method as recommended. Within each choice group, the available method with the
-     * lowest value is recommended and listed first. Ties go to the lower display_position, then
-     * the method ID. Null never recommends the method. Send null to clear it. Format: int32.
-     */
-    "recommendation_priority"?: number | null;
-    /**
-     * Whether the method is in use. Send it alone, with `expected_version`; combining it with
-     * another field returns `400 INVALID_REQUEST` with the detail `NOT_ALLOWED` on `status`. Value
-     * enum: "inactive", "active".
-     */
-    "status"?: "inactive" | "active" | (string & {});
-})
-    & (({
-    /**
-     * Name of the method. Buyers see it as the option name at checkout. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Each key you send
-     * replaces that part of the configuration as a whole, so send every field you want to keep in
-     * pricing, origin, eligibility, and the other objects. Null removes an optional key, as each
-     * field describes. Arrays can't be null: send [] to clear recipient_requirements or
-     * quote_input_fields. pricing.rate_table.rates is an owned child collection: include
-     * delivery_rate_id to keep a rate, leave out the ID to create one, and leave out a rate to
-     * remove it. The result must be a configuration you could create, including pickup_mode for
-     * pickup methods. An empty configuration is invalid. Publishes a new immutable revision, even
-     * when the values are unchanged, and requires expected_version. Patch object: fields you send
-     * are applied, fields you omit are unchanged. Each key you send replaces that part of the
-     * configuration as a whole, so send every field you want to keep in pricing, origin,
-     * eligibility, and the other objects. Null removes an optional key, as each field describes.
-     * Arrays can't be null: send [] to clear recipient_requirements or quote_input_fields.
-     * pricing.rate_table.rates is an owned child collection: include delivery_rate_id to keep a
-     * rate, leave out the ID to create one, and leave out a rate to remove it. The result must be
-     * a configuration you could create, including pickup_mode for pickup methods. An empty
-     * configuration is invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. minProperties: 1.
-     */
-    "configuration": DeliveryMethodConfigurationPatchRequest;
-})
-    | ({
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata": ((MetadataPatchRequest) | (null));
-})
-    | ({
-    /** Delivery method description. Send null to clear it. minLength: 1. */
-    "description": string | null;
-})
-    | ({
-    /**
-     * Position in which this method displays among the others. Lower values display first. Format:
-     * int32.
-     */
-    "display_position": number;
-})
-    | ({
-    /**
-     * Marks this method as recommended. Within each choice group, the available method with the
-     * lowest value is recommended and listed first. Ties go to the lower display_position, then
-     * the method ID. Null never recommends the method. Send null to clear it. Format: int32.
-     */
-    "recommendation_priority": number | null;
-})
-    | ({
-    /**
-     * Whether the method is in use. Send it alone, with `expected_version`; combining it with
-     * another field returns `400 INVALID_REQUEST` with the detail `NOT_ALLOWED` on `status`. Value
-     * enum: "inactive", "active".
-     */
-    "status": "inactive" | "active" | (string & {});
-})
-    | (Record<string, unknown>));
-/** The request body for: Update delivery method. minProperties: 1. */
-export type UpdateDeliveryMethodRequestInput = ({
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Each key you send
-     * replaces that part of the configuration as a whole, so send every field you want to keep in
-     * pricing, origin, eligibility, and the other objects. Null removes an optional key, as each
-     * field describes. Arrays can't be null: send [] to clear recipient_requirements or
-     * quote_input_fields. pricing.rate_table.rates is an owned child collection: include
-     * delivery_rate_id to keep a rate, leave out the ID to create one, and leave out a rate to
-     * remove it. The result must be a configuration you could create, including pickup_mode for
-     * pickup methods. An empty configuration is invalid. Publishes a new immutable revision, even
-     * when the values are unchanged, and requires expected_version. Patch object: fields you send
-     * are applied, fields you omit are unchanged. Each key you send replaces that part of the
-     * configuration as a whole, so send every field you want to keep in pricing, origin,
-     * eligibility, and the other objects. Null removes an optional key, as each field describes.
-     * Arrays can't be null: send [] to clear recipient_requirements or quote_input_fields.
-     * pricing.rate_table.rates is an owned child collection: include delivery_rate_id to keep a
-     * rate, leave out the ID to create one, and leave out a rate to remove it. The result must be
-     * a configuration you could create, including pickup_mode for pickup methods. An empty
-     * configuration is invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. minProperties: 1.
-     */
-    "configuration"?: DeliveryMethodConfigurationPatchRequestInput;
-    /** Delivery method description. Send null to clear it. minLength: 1. */
-    "description"?: string | null;
-    /**
-     * Position in which this method displays among the others. Lower values display first. Format:
-     * int32.
-     */
-    "display_position"?: number;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration,
-     * name, description, display_position, recommendation_priority. A revision field publishes a
-     * new immutable revision even when its value is unchanged. Optional for other fields, which
-     * advance version and keep the current revision. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Name of the method. Buyers see it as the option name at checkout. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Marks this method as recommended. Within each choice group, the available method with the
-     * lowest value is recommended and listed first. Ties go to the lower display_position, then
-     * the method ID. Null never recommends the method. Send null to clear it. Format: int32.
-     */
-    "recommendation_priority"?: number | null;
-    /**
-     * Whether the method is in use. Send it alone, with `expected_version`; combining it with
-     * another field returns `400 INVALID_REQUEST` with the detail `NOT_ALLOWED` on `status`. Value
-     * enum: "inactive", "active".
-     */
-    "status"?: "inactive" | "active";
-})
-    & (({
-    /**
-     * Name of the method. Buyers see it as the option name at checkout. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Each key you send
-     * replaces that part of the configuration as a whole, so send every field you want to keep in
-     * pricing, origin, eligibility, and the other objects. Null removes an optional key, as each
-     * field describes. Arrays can't be null: send [] to clear recipient_requirements or
-     * quote_input_fields. pricing.rate_table.rates is an owned child collection: include
-     * delivery_rate_id to keep a rate, leave out the ID to create one, and leave out a rate to
-     * remove it. The result must be a configuration you could create, including pickup_mode for
-     * pickup methods. An empty configuration is invalid. Publishes a new immutable revision, even
-     * when the values are unchanged, and requires expected_version. Patch object: fields you send
-     * are applied, fields you omit are unchanged. Each key you send replaces that part of the
-     * configuration as a whole, so send every field you want to keep in pricing, origin,
-     * eligibility, and the other objects. Null removes an optional key, as each field describes.
-     * Arrays can't be null: send [] to clear recipient_requirements or quote_input_fields.
-     * pricing.rate_table.rates is an owned child collection: include delivery_rate_id to keep a
-     * rate, leave out the ID to create one, and leave out a rate to remove it. The result must be
-     * a configuration you could create, including pickup_mode for pickup methods. An empty
-     * configuration is invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. minProperties: 1.
-     */
-    "configuration": DeliveryMethodConfigurationPatchRequestInput;
-})
-    | ({
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata": ((MetadataPatchRequestInput) | (null));
-})
-    | ({
-    /** Delivery method description. Send null to clear it. minLength: 1. */
-    "description": string | null;
-})
-    | ({
-    /**
-     * Position in which this method displays among the others. Lower values display first. Format:
-     * int32.
-     */
-    "display_position": number;
-})
-    | ({
-    /**
-     * Marks this method as recommended. Within each choice group, the available method with the
-     * lowest value is recommended and listed first. Ties go to the lower display_position, then
-     * the method ID. Null never recommends the method. Send null to clear it. Format: int32.
-     */
-    "recommendation_priority": number | null;
-})
-    | ({
-    /**
-     * Whether the method is in use. Send it alone, with `expected_version`; combining it with
-     * another field returns `400 INVALID_REQUEST` with the detail `NOT_ALLOWED` on `status`. Value
-     * enum: "inactive", "active".
-     */
-    "status": "inactive" | "active";
-}));
-/** The request body for: Update delivery profile. minProperties: 1. */
-export type UpdateDeliveryProfileRequest = ({
-    /**
-     * Replaced as a whole: send every field you want to keep. Send the whole profile
-     * configuration; leave configuration out to keep it. requirement none allows no other keys,
-     * and quote profiles require origin_policy, combination_policy, and splitting_policy. Null and
-     * an empty object are invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. Delivery planning settings you supply when
-     * creating or updating a delivery profile. Which fields are allowed depends on `requirement`
-     * and `resolution_mode`.
-     */
-    "configuration"?: DeliveryProfileConfigurationRequest;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration.
-     * A revision field publishes a new immutable revision even when its value is unchanged.
-     * Optional for other fields, which advance version and keep the current revision. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Send true to make this active profile the physical catalog default. Can be combined with
-     * other mutable fields in one atomic update. Send expected_version to fence the update against
-     * this profile's current version. Sending only is_default true for the current default is a
-     * no-op: its version stays unchanged and no events are emitted. False is invalid; make another
-     * profile the default instead. Value enum: true.
-     */
-    "is_default"?: boolean;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-})
-    & (({
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Replaced as a whole: send every field you want to keep. Send the whole profile
-     * configuration; leave configuration out to keep it. requirement none allows no other keys,
-     * and quote profiles require origin_policy, combination_policy, and splitting_policy. Null and
-     * an empty object are invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. Delivery planning settings you supply when
-     * creating or updating a delivery profile. Which fields are allowed depends on `requirement`
-     * and `resolution_mode`.
-     */
-    "configuration": DeliveryProfileConfigurationRequest;
-})
-    | ({
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata": ((MetadataPatchRequest) | (null));
-})
-    | ({
-    /**
-     * Send true to make this active profile the physical catalog default. Can be combined with
-     * other mutable fields in one atomic update. Send expected_version to fence the update against
-     * this profile's current version. Sending only is_default true for the current default is a
-     * no-op: its version stays unchanged and no events are emitted. False is invalid; make another
-     * profile the default instead. Value enum: true.
-     */
-    "is_default": boolean;
-})
-    | (Record<string, unknown>));
-/** The request body for: Update delivery profile. minProperties: 1. */
-export type UpdateDeliveryProfileRequestInput = ({
-    /**
-     * Replaced as a whole: send every field you want to keep. Send the whole profile
-     * configuration; leave configuration out to keep it. requirement none allows no other keys,
-     * and quote profiles require origin_policy, combination_policy, and splitting_policy. Null and
-     * an empty object are invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. Delivery planning settings you supply when
-     * creating or updating a delivery profile. Which fields are allowed depends on `requirement`
-     * and `resolution_mode`.
-     */
-    "configuration"?: DeliveryProfileConfigurationRequestInput;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration.
-     * A revision field publishes a new immutable revision even when its value is unchanged.
-     * Optional for other fields, which advance version and keep the current revision. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Send true to make this active profile the physical catalog default. Can be combined with
-     * other mutable fields in one atomic update. Send expected_version to fence the update against
-     * this profile's current version. Sending only is_default true for the current default is a
-     * no-op: its version stays unchanged and no events are emitted. False is invalid; make another
-     * profile the default instead. Value enum: true.
-     */
-    "is_default"?: true;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-})
-    & (({
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Replaced as a whole: send every field you want to keep. Send the whole profile
-     * configuration; leave configuration out to keep it. requirement none allows no other keys,
-     * and quote profiles require origin_policy, combination_policy, and splitting_policy. Null and
-     * an empty object are invalid. Publishes a new immutable revision, even when the values are
-     * unchanged, and requires expected_version. Delivery planning settings you supply when
-     * creating or updating a delivery profile. Which fields are allowed depends on `requirement`
-     * and `resolution_mode`.
-     */
-    "configuration": DeliveryProfileConfigurationRequestInput;
-})
-    | ({
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata": ((MetadataPatchRequestInput) | (null));
-})
-    | ({
-    /**
-     * Send true to make this active profile the physical catalog default. Can be combined with
-     * other mutable fields in one atomic update. Send expected_version to fence the update against
-     * this profile's current version. Sending only is_default true for the current default is a
-     * no-op: its version stays unchanged and no events are emitted. False is invalid; make another
-     * profile the default instead. Value enum: true.
-     */
-    "is_default": true;
-}));
-/** The request body for: Update delivery rate callback. minProperties: 1. */
-export type UpdateDeliveryRateCallbackRequest = ({
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Null restores a
-     * key's default, as each field describes. The result must be a configuration you could create.
-     * An empty configuration is invalid. Publishes a new immutable revision, even when the values
-     * are unchanged, and requires expected_version. Patch object: fields you send are applied,
-     * fields you omit are unchanged. Null restores a key's default, as each field describes. The
-     * result must be a configuration you could create. An empty configuration is invalid.
-     * Publishes a new immutable revision, even when the values are unchanged, and requires
-     * expected_version. minProperties: 1.
-     */
-    "configuration"?: DeliveryRateCallbackConfigurationPatchRequest;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration,
-     * signing_methods. A revision field publishes a new immutable revision even when its value is
-     * unchanged. Optional for other fields, which advance version and keep the current revision.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Replaces the signing methods. Adding hmac when the callback has no shared secret issues one
-     * and returns it once in this response. Removing hmac deletes all shared secrets. Omit to
-     * leave unchanged. Requires expected_version. minItems: 1. uniqueItems: true. [] enum: "jwt",
-     * "hmac". [] (Value): {@link WebhookSigningMethod}. How Flint signs requests to this endpoint.
-     * Value enum: "jwt", "hmac".
-     */
-    "signing_methods"?: Array<WebhookSigningMethod>;
-    /**
-     * Whether the resource is in use. Send it alone, with `expected_version`; combining it with
-     * another field returns `400 INVALID_REQUEST` with the detail `NOT_ALLOWED` on `status`. Value
-     * enum: "inactive", "active".
-     */
-    "status"?: "inactive" | "active" | (string & {});
-})
-    & (({
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Null restores a
-     * key's default, as each field describes. The result must be a configuration you could create.
-     * An empty configuration is invalid. Publishes a new immutable revision, even when the values
-     * are unchanged, and requires expected_version. Patch object: fields you send are applied,
-     * fields you omit are unchanged. Null restores a key's default, as each field describes. The
-     * result must be a configuration you could create. An empty configuration is invalid.
-     * Publishes a new immutable revision, even when the values are unchanged, and requires
-     * expected_version. minProperties: 1.
-     */
-    "configuration": DeliveryRateCallbackConfigurationPatchRequest;
-})
-    | ({
-    /**
-     * Replaces the signing methods. Adding hmac when the callback has no shared secret issues one
-     * and returns it once in this response. Removing hmac deletes all shared secrets. Omit to
-     * leave unchanged. Requires expected_version. minItems: 1. uniqueItems: true. [] enum: "jwt",
-     * "hmac". [] (Value): {@link WebhookSigningMethod}. How Flint signs requests to this endpoint.
-     * Value enum: "jwt", "hmac".
-     */
-    "signing_methods": Array<WebhookSigningMethod>;
-})
-    | ({
-    /**
-     * Whether the resource is in use. Send it alone, with `expected_version`; combining it with
-     * another field returns `400 INVALID_REQUEST` with the detail `NOT_ALLOWED` on `status`. Value
-     * enum: "inactive", "active".
-     */
-    "status": "inactive" | "active" | (string & {});
-})
-    | (Record<string, unknown>));
-/** The request body for: Update delivery rate callback. minProperties: 1. */
-export type UpdateDeliveryRateCallbackRequestInput = ({
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Null restores a
-     * key's default, as each field describes. The result must be a configuration you could create.
-     * An empty configuration is invalid. Publishes a new immutable revision, even when the values
-     * are unchanged, and requires expected_version. Patch object: fields you send are applied,
-     * fields you omit are unchanged. Null restores a key's default, as each field describes. The
-     * result must be a configuration you could create. An empty configuration is invalid.
-     * Publishes a new immutable revision, even when the values are unchanged, and requires
-     * expected_version. minProperties: 1.
-     */
-    "configuration"?: DeliveryRateCallbackConfigurationPatchRequestInput;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration,
-     * signing_methods. A revision field publishes a new immutable revision even when its value is
-     * unchanged. Optional for other fields, which advance version and keep the current revision.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * Replaces the signing methods. Adding hmac when the callback has no shared secret issues one
-     * and returns it once in this response. Removing hmac deletes all shared secrets. Omit to
-     * leave unchanged. Requires expected_version. minItems: 1. uniqueItems: true. [] enum: "jwt",
-     * "hmac". [] (Value): {@link WebhookSigningMethodInput}. How Flint signs requests to this
-     * endpoint. Value enum: "jwt", "hmac".
-     */
-    "signing_methods"?: Array<WebhookSigningMethodInput>;
-    /**
-     * Whether the resource is in use. Send it alone, with `expected_version`; combining it with
-     * another field returns `400 INVALID_REQUEST` with the detail `NOT_ALLOWED` on `status`. Value
-     * enum: "inactive", "active".
-     */
-    "status"?: "inactive" | "active";
-})
-    & (({
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Patch object: fields you send are applied, fields you omit are unchanged. Null restores a
-     * key's default, as each field describes. The result must be a configuration you could create.
-     * An empty configuration is invalid. Publishes a new immutable revision, even when the values
-     * are unchanged, and requires expected_version. Patch object: fields you send are applied,
-     * fields you omit are unchanged. Null restores a key's default, as each field describes. The
-     * result must be a configuration you could create. An empty configuration is invalid.
-     * Publishes a new immutable revision, even when the values are unchanged, and requires
-     * expected_version. minProperties: 1.
-     */
-    "configuration": DeliveryRateCallbackConfigurationPatchRequestInput;
-})
-    | ({
-    /**
-     * Replaces the signing methods. Adding hmac when the callback has no shared secret issues one
-     * and returns it once in this response. Removing hmac deletes all shared secrets. Omit to
-     * leave unchanged. Requires expected_version. minItems: 1. uniqueItems: true. [] enum: "jwt",
-     * "hmac". [] (Value): {@link WebhookSigningMethodInput}. How Flint signs requests to this
-     * endpoint. Value enum: "jwt", "hmac".
-     */
-    "signing_methods": Array<WebhookSigningMethodInput>;
-})
-    | ({
-    /**
-     * Whether the resource is in use. Send it alone, with `expected_version`; combining it with
-     * another field returns `400 INVALID_REQUEST` with the detail `NOT_ALLOWED` on `status`. Value
-     * enum: "inactive", "active".
-     */
-    "status": "inactive" | "active";
-}));
-/** The request body for: Update delivery zone. minProperties: 1. */
-export type UpdateDeliveryZoneRequest = ({
-    /**
-     * Replaced as a whole: send every field you want to keep. Send the whole geography; leave
-     * configuration out to keep it. Null and an empty object are invalid. Publishes a new
-     * immutable revision, even when the values are unchanged, and requires expected_version. A
-     * reusable geographic predicate containing only country, state, postal_code, and radius
-     * conditions.
-     */
-    "configuration"?: DeliveryZoneConfigurationRequest;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration.
-     * A revision field publishes a new immutable revision even when its value is unchanged.
-     * Optional for other fields, which advance version and keep the current revision. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-})
-    & (({
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Replaced as a whole: send every field you want to keep. Send the whole geography; leave
-     * configuration out to keep it. Null and an empty object are invalid. Publishes a new
-     * immutable revision, even when the values are unchanged, and requires expected_version. A
-     * reusable geographic predicate containing only country, state, postal_code, and radius
-     * conditions.
-     */
-    "configuration": DeliveryZoneConfigurationRequest;
-})
-    | ({
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata": ((MetadataPatchRequest) | (null));
-})
-    | (Record<string, unknown>));
-/** The request body for: Update delivery zone. minProperties: 1. */
-export type UpdateDeliveryZoneRequestInput = ({
-    /**
-     * Replaced as a whole: send every field you want to keep. Send the whole geography; leave
-     * configuration out to keep it. Null and an empty object are invalid. Publishes a new
-     * immutable revision, even when the values are unchanged, and requires expected_version. A
-     * reusable geographic predicate containing only country, state, postal_code, and radius
-     * conditions.
-     */
-    "configuration"?: DeliveryZoneConfigurationRequestInput;
-    /**
-     * Current resource version. Required when the request carries a revision field: configuration.
-     * A revision field publishes a new immutable revision even when its value is unchanged.
-     * Optional for other fields, which advance version and keep the current revision. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-})
-    & (({
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-})
-    | ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-})
-    | ({
-    /**
-     * Replaced as a whole: send every field you want to keep. Send the whole geography; leave
-     * configuration out to keep it. Null and an empty object are invalid. Publishes a new
-     * immutable revision, even when the values are unchanged, and requires expected_version. A
-     * reusable geographic predicate containing only country, state, postal_code, and radius
-     * conditions.
-     */
-    "configuration": DeliveryZoneConfigurationRequestInput;
-})
-    | ({
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata": ((MetadataPatchRequestInput) | (null));
-}));
-/** The request body for: Update device. minProperties: 1. */
-export type UpdateDeviceRequest = {
-    /**
-     * The device version you last read. A different current version returns `409
-     * VERSION_CONFLICT`. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /** Send null to clear it. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
-     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
-    /**
-     * New name for the device. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-};
-/** The request body for: Update device. minProperties: 1. */
-export type UpdateDeviceRequestInput = {
-    /**
-     * The device version you last read. A different current version returns `409
-     * VERSION_CONFLICT`. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /** Send null to clear it. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value):
-     * string or null. minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
-    /**
-     * New name for the device. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
+    Address,
+    AddressPreviousAttributes,
+    AddressRequest,
+    AddressRequestInput,
+    AdvanceTestClockRequestInput
+} from './types-0.js';
+import type { InputValue } from '../runtime.js';
+import type { ConnectTaxConnectionRequestInput } from './types-8.js';
+import type { CreateTaxRegistrationRequestInput, CreateTestClockRequestInput } from './types-15.js';
+import type { DisconnectTaxConnectionRequestInput } from './types-26.js';
+import type { ResponseMeta } from './types-65.js';
+import type { UpdateTaxRegistrationRequestInput } from './types-81.js';
+import type { MerchantWebhookEnvelope } from './types-45.js';
+import type { DocumentTaxID, DocumentTaxIDRequestInput, DocumentTaxIDPreviousAttributes } from './types-27.js';
+import type { CustomerTaxID, CustomerTaxIDPreviousAttributes } from './types-18.js';
+export type TaxCalculationRequestPreviousAttributes = {
+    /**
+     * The tax for this line item or charge, one component per jurisdiction and tax type. Each is a
+     * `percentage` tax. anyOf[1] (Value): Array of {@link TaxComponentRequestPreviousAttributes}.
+     * The tax for this line item or charge, one component per jurisdiction and tax type. Each is a
+     * `percentage` tax. minItems: 1. anyOf[1][] (Value): {@link
+     * TaxComponentRequestPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "components"?: ((Array<TaxComponentRequestPreviousAttributes>) | (null));
+    /**
+     * Whether the price this tax applies to already includes the tax. Value enum: "additive",
+     * "inclusive". anyOf[1] (Value): string. Whether the price this tax applies to already
+     * includes the tax. Value enum: "additive", "inclusive". anyOf[2] (Value): null.
+     */
+    "price_mode"?: (("additive" | "inclusive" | (string & {})) | (null));
 };
 /**
- * Digital fulfillment fields to change when updating a fulfillment: delivery time and URL. Send
- * null to clear a field.
+ * Tax you calculated yourself for a line or charge: whether prices include tax, and the tax
+ * components.
  */
-export type UpdateDigitalFulfillmentDetails = {
+export type TaxCalculationRequestRequestInput = {
     /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
+     * The tax for this line item or charge, one component per jurisdiction and tax type. Each is a
+     * `percentage` tax. minItems: 1. [] (Value): {@link TaxComponentRequestRequestInput}. One tax
+     * component in a `TaxCalculationInput`: a jurisdiction, tax type, and percent.
      */
-    "delivered_at"?: string | null;
-    /** Send null to clear it. minLength: 1. */
-    "delivery_url"?: string | null;
+    "components": Array<TaxComponentRequestRequestInput>;
+    /**
+     * Whether the price this tax applies to already includes the tax. Value enum: "additive",
+     * "inclusive".
+     */
+    "price_mode": "additive" | "inclusive";
 };
-/**
- * Digital fulfillment fields to change when updating a fulfillment: delivery time and URL. Send
- * null to clear a field.
- */
-export type UpdateDigitalFulfillmentDetailsInput = {
+/** One tax component in a `TaxCalculationInput`: a jurisdiction, tax type, and percent. */
+export type TaxComponentRequest = ({
     /**
-     * RFC3339 timestamp. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "percentage".
      */
-    "delivered_at"?: string | globalThis.Date | null;
-    /** Send null to clear it. minLength: 1. */
-    "delivery_url"?: string | null;
-};
-/**
- * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
- * digital_details, or service_details. Shipment execution details belong to shipments and
- * packages. A supplied detail field must match the stored fulfillment type. Omit details for
- * metadata-only updates. Even null detail fields count toward exclusivity. minProperties: 1.
- */
-export type UpdateFulfillmentRequest = ({
+    "calculation_type"?: "percentage" | (string & {});
     /**
-     * Completion evidence timestamp. Use only to correct completion evidence on an already
-     * completed fulfillment; complete pending fulfillments with POST
-     * /v1/fulfillments/{fulfillment_id}/complete. Send null to clear it. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * The fixed tax amount in the order currency. Send it with a `flat_amount` component; a
+     * `percentage` component doesn't take it. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
      */
-    "completed_at"?: string | null;
-    /** Send null to clear it. minLength: 1. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". */
-    "customer_id"?: string | null;
+    "flat_money"?: MoneyValue;
     /**
-     * Device used for this fulfillment. It must be active. When location_id is also set, the
-     * device must belong to that Location. Send null to clear it. minLength: 1. Example:
-     * "dev_01KEZF7C0051ZP8MZSGHP989F6".
+     * The taxing jurisdiction this component's tax is owed to. A taxing jurisdiction with its
+     * level, such as state or city, name, state, and country.
      */
-    "device_id"?: string | null;
+    "jurisdiction": TaxJurisdiction;
     /**
-     * Details of a `digital` fulfillment, such as the download link. anyOf[1] (Value): {@link
-     * UpdateDigitalFulfillmentDetails}. Digital fulfillment fields to change when updating a
-     * fulfillment: delivery time and URL. Send null to clear a field. anyOf[2] (Value): null.
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Send it with a `percentage` component; a `flat_amount` component doesn't take it. minimum:
+     * 0. maximum: 100. multipleOf: 0.0001.
      */
-    "digital_details"?: ((UpdateDigitalFulfillmentDetails) | (null));
-    /** Optional resource version last read by the caller. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
+    "percent": number;
     /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * The kind of tax this component collects. Value enum: "sales_tax", "use_tax", "vat", "gst",
+     * "hst", "pst", "qst".
      */
-    "external_reference_id"?: string | null;
+    "tax_type": "sales_tax" | "use_tax" | "vat" | "gst" | "hst" | "pst" | "qst" | (string & {});
     /**
-     * Details of a `local_delivery` fulfillment, such as the courier's tracking link. anyOf[1]
-     * (Value): {@link UpdateDeliveryFulfillmentDetails}. Delivery fulfillment fields to change
-     * when updating a fulfillment, such as courier, tracking, and delivery times. Send null to
-     * clear a field. anyOf[2] (Value): null.
+     * Optional reverse-charge treatment. Requires percent 0 and a non-US jurisdiction. Value enum:
+     * "reverse_charge".
      */
-    "local_delivery_details"?: ((UpdateDeliveryFulfillmentDetails) | (null));
-    /** Send null to clear it. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Details of a `pickup` fulfillment. anyOf[1] (Value): {@link UpdatePickupFulfillmentDetails}.
-     * Pickup fulfillment fields to change when updating a fulfillment, such as location, pickup
-     * window, and curbside details. Send null to clear a field. anyOf[2] (Value): null.
-     */
-    "pickup_details"?: ((UpdatePickupFulfillmentDetails) | (null));
-    /**
-     * Who receives the fulfillment. anyOf[1] (Value): {@link FulfillmentRecipientRequest}.
-     * Recipient details you supply when creating or updating a fulfillment: name, email, phone,
-     * address, and handling instructions. anyOf[2] (Value): null.
-     */
-    "recipient"?: ((FulfillmentRecipientRequest) | (null));
-    /**
-     * Details of a `service` fulfillment. anyOf[1] (Value): {@link
-     * UpdateServiceFulfillmentDetails}. Service fulfillment fields to change when updating a
-     * fulfillment: scheduled times, completion time, and notes. Send null to clear a field.
-     * anyOf[2] (Value): null.
-     */
-    "service_details"?: ((UpdateServiceFulfillmentDetails) | (null));
+    "taxability_reason"?: "reverse_charge" | (string & {});
 });
-/**
- * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
- * digital_details, or service_details. Shipment execution details belong to shipments and
- * packages. A supplied detail field must match the stored fulfillment type. Omit details for
- * metadata-only updates. Even null detail fields count toward exclusivity. minProperties: 1.
- */
-export type UpdateFulfillmentRequestInput = ({
+/** One tax component in a `TaxCalculationInput`: a jurisdiction, tax type, and percent. */
+export type TaxComponentRequestModelInput = ({
     /**
-     * Completion evidence timestamp. Use only to correct completion evidence on an already
-     * completed fulfillment; complete pending fulfillments with POST
-     * /v1/fulfillments/{fulfillment_id}/complete. Send null to clear it. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Default:
+     * "percentage". Value enum: "percentage".
      */
-    "completed_at"?: string | globalThis.Date | null;
-    /** Send null to clear it. minLength: 1. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". */
-    "customer_id"?: string | null;
+    "calculation_type"?: "percentage";
     /**
-     * Device used for this fulfillment. It must be active. When location_id is also set, the
-     * device must belong to that Location. Send null to clear it. minLength: 1. Example:
-     * "dev_01KEZF7C0051ZP8MZSGHP989F6".
+     * The fixed tax amount in the order currency. Send it with a `flat_amount` component; a
+     * `percentage` component doesn't take it. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
      */
-    "device_id"?: string | null;
+    "flat_money"?: MoneyValueInput;
     /**
-     * Details of a `digital` fulfillment, such as the download link. anyOf[1] (Value): {@link
-     * UpdateDigitalFulfillmentDetailsInput}. Digital fulfillment fields to change when updating a
-     * fulfillment: delivery time and URL. Send null to clear a field. anyOf[2] (Value): null.
+     * The taxing jurisdiction this component's tax is owed to. A taxing jurisdiction with its
+     * level, such as state or city, name, state, and country.
      */
-    "digital_details"?: ((UpdateDigitalFulfillmentDetailsInput) | (null));
-    /** Optional resource version last read by the caller. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
+    "jurisdiction": TaxJurisdictionRequestModelInput;
     /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Send it with a `percentage` component; a `flat_amount` component doesn't take it. minimum:
+     * 0. maximum: 100. multipleOf: 0.0001.
      */
-    "external_reference_id"?: string | null;
+    "percent": number;
     /**
-     * Details of a `local_delivery` fulfillment, such as the courier's tracking link. anyOf[1]
-     * (Value): {@link UpdateDeliveryFulfillmentDetailsInput}. Delivery fulfillment fields to
-     * change when updating a fulfillment, such as courier, tracking, and delivery times. Send null
-     * to clear a field. anyOf[2] (Value): null.
+     * The kind of tax this component collects. Value enum: "sales_tax", "use_tax", "vat", "gst",
+     * "hst", "pst", "qst".
      */
-    "local_delivery_details"?: ((UpdateDeliveryFulfillmentDetailsInput) | (null));
-    /** Send null to clear it. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id"?: string | null;
+    "tax_type": "sales_tax" | "use_tax" | "vat" | "gst" | "hst" | "pst" | "qst";
     /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
+     * Optional reverse-charge treatment. Requires percent 0 and a non-US jurisdiction. Value enum:
+     * "reverse_charge".
      */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Details of a `pickup` fulfillment. anyOf[1] (Value): {@link
-     * UpdatePickupFulfillmentDetailsInput}. Pickup fulfillment fields to change when updating a
-     * fulfillment, such as location, pickup window, and curbside details. Send null to clear a
-     * field. anyOf[2] (Value): null.
-     */
-    "pickup_details"?: ((UpdatePickupFulfillmentDetailsInput) | (null));
-    /**
-     * Who receives the fulfillment. anyOf[1] (Value): {@link FulfillmentRecipientRequestInput}.
-     * Recipient details you supply when creating or updating a fulfillment: name, email, phone,
-     * address, and handling instructions. anyOf[2] (Value): null.
-     */
-    "recipient"?: ((FulfillmentRecipientRequestInput) | (null));
-    /**
-     * Details of a `service` fulfillment. anyOf[1] (Value): {@link
-     * UpdateServiceFulfillmentDetailsInput}. Service fulfillment fields to change when updating a
-     * fulfillment: scheduled times, completion time, and notes. Send null to clear a field.
-     * anyOf[2] (Value): null.
-     */
-    "service_details"?: ((UpdateServiceFulfillmentDetailsInput) | (null));
-})
-    & (({
-    "pickup_details"?: never;
-} | {
-    "local_delivery_details"?: never;
-}))
-    & (({
-    "pickup_details"?: never;
-} | {
-    "digital_details"?: never;
-}))
-    & (({
-    "pickup_details"?: never;
-} | {
-    "service_details"?: never;
-}))
-    & (({
-    "local_delivery_details"?: never;
-} | {
-    "digital_details"?: never;
-}))
-    & (({
-    "local_delivery_details"?: never;
-} | {
-    "service_details"?: never;
-}))
-    & (({
-    "digital_details"?: never;
-} | {
-    "service_details"?: never;
-}));
-/** The request body for: Update a gift card. minProperties: 1. */
-export type UpdateGiftCardRequest = {
-    /**
-     * Omission preserves the association; null clears it. minLength: 1. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string | null;
-    /**
-     * The gift card version last read. The command changes this card only when its current version
-     * matches. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omission preserves the
-     * association; null clears it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-};
-/** The request body for: Update a gift card. minProperties: 1. */
-export type UpdateGiftCardRequestInput = UpdateGiftCardRequest;
-/** The request body for: Update inventory allocation policy. minProperties: 1. */
-export type UpdateInventoryAllocationPolicyRequest = ({
-    /**
-     * Requires expected_version. Routing rules for an inventory allocation policy: ranked groups
-     * of Locations, whether demand can be split, and how many Locations one assignment may use.
-     */
-    "configuration"?: InventoryAllocationConfigurationValue;
-    /** Required when any of these fields is present: configuration. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * New status for the allocation policy. Omit it to leave the status unchanged. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-});
-/** The request body for: Update inventory allocation policy. minProperties: 1. */
-export type UpdateInventoryAllocationPolicyRequestInput = ({
-    /**
-     * Requires expected_version. Routing rules for an inventory allocation policy: ranked groups
-     * of Locations, whether demand can be split, and how many Locations one assignment may use.
-     */
-    "configuration"?: InventoryAllocationPolicyConfigurationRequestInput;
-    /** Required when any of these fields is present: configuration. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Merchant-facing policy name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-    /**
-     * New status for the allocation policy. Omit it to leave the status unchanged. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-});
-/** The request body for: Update inventory count. minProperties: 1. */
-export type UpdateInventoryCountRequest = ({
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version": number;
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Complete replacement containing every count item exactly once. Every physical version must
-     * match current stock or the entire save is refused. Recount affected items before submitting
-     * fresh fences. minItems: 1. maxItems: 100. [] (Value): {@link
-     * InventoryCountObservationRequest}. A counted quantity for one item in an inventory count,
-     * with the physical version it was read at.
-     */
-    "observations": Array<InventoryCountObservationRequest>;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequest;
-});
-/** The request body for: Update inventory count. minProperties: 1. */
-export type UpdateInventoryCountRequestInput = ({
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version": number;
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * Complete replacement containing every count item exactly once. Every physical version must
-     * match current stock or the entire save is refused. Recount affected items before submitting
-     * fresh fences. minItems: 1. maxItems: 100. [] (Value): {@link
-     * InventoryCountObservationRequestInput}. A counted quantity for one item in an inventory
-     * count, with the physical version it was read at.
-     */
-    "observations": Array<InventoryCountObservationRequestInput>;
-    /**
-     * When the event occurred, at most 5 minutes in the future. Required when source_system.type
-     * is pos, wms, erp, or other. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. The source system
-     * you report for an inventory event, such as manual, pos, wms, erp, or other, with your
-     * identifier when it applies.
-     */
-    "source_system"?: InventorySourceSystemRequestInput;
-});
-/** The request body for: Update inventory item. minProperties: 1. */
-export type UpdateInventoryItemRequest = {
-    /**
-     * Backorder settings to apply to this inventory item. Patch object: fields you send are
-     * applied, fields you omit are unchanged. minProperties: 1.
-     */
-    "backorder"?: InventoryBackorderPolicyRequest;
-    /** Send null to clear it. minLength: 1. */
-    "barcode"?: string | null;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name"?: string;
-    /** Send null to clear it. minLength: 1. */
-    "sku"?: string | null;
-    /**
-     * New status for the inventory item. Omit it to leave the status unchanged. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-};
-/** The request body for: Update inventory item. minProperties: 1. */
-export type UpdateInventoryItemRequestInput = {
-    /**
-     * Backorder settings to apply to this inventory item. Patch object: fields you send are
-     * applied, fields you omit are unchanged. minProperties: 1.
-     */
-    "backorder"?: InventoryBackorderPolicyRequestInput;
-    /** Send null to clear it. minLength: 1. */
-    "barcode"?: string | null;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Merchant-facing inventory item name. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1.
-     */
-    "name"?: string;
-    /** Send null to clear it. minLength: 1. */
-    "sku"?: string | null;
-    /**
-     * New status for the inventory item. Omit it to leave the status unchanged. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-};
-/** The request body for: Update inventory level. minProperties: 1. */
-export type UpdateInventoryLevelRequest = {
-    /** Format: int64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "safety_stock_quantity": number;
-};
-/** The request body for: Update inventory level. minProperties: 1. */
-export type UpdateInventoryLevelRequestInput = UpdateInventoryLevelRequest;
-/** The request body for: Update inventory reservation. minProperties: 1. */
-export type UpdateInventoryReservationRequest = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * New hold deadline: after now and at most 24 hours from now. It can be earlier or later than
-     * the current deadline. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-};
-/** The request body for: Update inventory reservation. minProperties: 1. */
-export type UpdateInventoryReservationRequestInput = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * New hold deadline: after now and at most 24 hours from now. It can be earlier or later than
-     * the current deadline. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | globalThis.Date;
-};
-/** The request body for: Update inventory transfer. minProperties: 1. */
-export type UpdateInventoryTransferRequest = ({
-    /** Required when any of these fields is present: lines. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Replace the transfer's owned lines collection atomically. Lines have no lifecycle outside
-     * this transfer. Include every line to keep, with its inventory_transfer_line_id; omit it to
-     * remove it. Lines with departed or canceled quantity must remain. Requires expected_version
-     * when present. minItems: 1. maxItems: 100. [] (Value): object. [].condition (Optional):
-     * string. Condition of the units being moved. Default: "sellable". Value enum: "sellable",
-     * "quality_control", "damaged", "quarantined". [].inventory_item_id (Required): string. ID of
-     * the inventory item to move. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     * [].inventory_transfer_line_id (Optional): string. Existing line in this transfer. Omit to
-     * add a line. minLength: 1. Example: "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-     * [].requested_quantity (Required): integer. Units to move from the origin. Format: int64.
-     * minimum: 1.
-     */
-    "lines"?: Array<{
-        /**
-         * Condition of the units being moved. Default: "sellable". Value enum: "sellable",
-         * "quality_control", "damaged", "quarantined".
-         */
-        "condition"?: "sellable" | "quality_control" | "damaged" | "quarantined" | (string & {});
-        /**
-         * ID of the inventory item to move. minLength: 1. Example:
-         * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-         */
-        "inventory_item_id": string;
-        /**
-         * Existing line in this transfer. Omit to add a line. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id"?: string;
-        /** Units to move from the origin. Format: int64. minimum: 1. */
-        "requested_quantity": number;
-    }>;
-    /** Send null to clear it. minLength: 1. */
-    "note"?: string | null;
-});
-/** The request body for: Update inventory transfer. minProperties: 1. */
-export type UpdateInventoryTransferRequestInput = ({
-    /** Required when any of these fields is present: lines. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Replace the transfer's owned lines collection atomically. Lines have no lifecycle outside
-     * this transfer. Include every line to keep, with its inventory_transfer_line_id; omit it to
-     * remove it. Lines with departed or canceled quantity must remain. Requires expected_version
-     * when present. minItems: 1. maxItems: 100. [] (Value): object. [].condition (Optional):
-     * string. Condition of the units being moved. Default: "sellable". Value enum: "sellable",
-     * "quality_control", "damaged", "quarantined". [].inventory_item_id (Required): string. ID of
-     * the inventory item to move. minLength: 1. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     * [].inventory_transfer_line_id (Optional): string. Existing line in this transfer. Omit to
-     * add a line. minLength: 1. Example: "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-     * [].requested_quantity (Required): integer. Units to move from the origin. Format: int64.
-     * minimum: 1.
-     */
-    "lines"?: Array<{
-        /**
-         * Condition of the units being moved. Default: "sellable". Value enum: "sellable",
-         * "quality_control", "damaged", "quarantined".
-         */
-        "condition"?: "sellable" | "quality_control" | "damaged" | "quarantined";
-        /**
-         * ID of the inventory item to move. minLength: 1. Example:
-         * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-         */
-        "inventory_item_id": string;
-        /**
-         * Existing line in this transfer. Omit to add a line. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id"?: string;
-        /** Units to move from the origin. Format: int64. minimum: 1. */
-        "requested_quantity": number;
-    }>;
-    /** Send null to clear it. minLength: 1. */
-    "note"?: string | null;
-});
-/** The request body for: Update invoice payment term. minProperties: 1. */
-export type UpdateInvoicePaymentTermRequest = {
-    /**
-     * Rule used to calculate the invoice's due date when it is issued. Required on create; omit it
-     * on update to preserve the current rule. How an invoice due date is calculated from payment
-     * terms, such as on receipt, net days, or a day of the month.
-     */
-    "calculation"?: InvoicePaymentTermCalculation;
-    /** Optional version last read by the caller. Format: uint32. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * One-time late fee policy for unpaid invoices using this term. Omit it to use no late fee on
-     * create or preserve the current policy on update; send null on update to remove it. anyOf[1]
-     * (Value): {@link InvoiceLateFeePolicy}. A late fee for overdue invoices: a fixed amount or a
-     * percentage, a grace period in days, and whether Flint applies it automatically. anyOf[2]
-     * (Value): null.
-     */
-    "late_fee_policy"?: ((InvoiceLateFeePolicy) | (null) | (unknown));
-    /**
-     * Name of the payment term shown on invoices. Required on create; omit it on update to
-     * preserve the current name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-};
-/** The request body for: Update invoice payment term. minProperties: 1. */
-export type UpdateInvoicePaymentTermRequestInput = {
-    /**
-     * Rule used to calculate the invoice's due date when it is issued. Required on create; omit it
-     * on update to preserve the current rule. How an invoice due date is calculated from payment
-     * terms, such as on receipt, net days, or a day of the month.
-     */
-    "calculation"?: InvoicePaymentTermCalculationRequestInput;
-    /** Optional version last read by the caller. Format: uint32. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * One-time late fee policy for unpaid invoices using this term. Omit it to use no late fee on
-     * create or preserve the current policy on update; send null on update to remove it. anyOf[1]
-     * (Value): {@link InvoiceLateFeePolicyRequestInput}. A late fee for overdue invoices: a fixed
-     * amount or a percentage, a grace period in days, and whether Flint applies it automatically.
-     * anyOf[2] (Value): null.
-     */
-    "late_fee_policy"?: ((InvoiceLateFeePolicyRequestInput) | (null));
-    /**
-     * Name of the payment term shown on invoices. Required on create; omit it on update to
-     * preserve the current name. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string;
-};
-/** Replacement pricing inputs for a Quick Pay invoice draft. */
-export type UpdateInvoiceQuickPayRequest = {
-    /**
-     * All discounts to apply. Omit or send an empty list to remove existing discounts. [] (Value):
-     * {@link CreateOrderDiscount}. A discount to apply when creating an order: either a manual
-     * discount or a reference to a promotion.
-     */
-    "discounts"?: Array<CreateOrderDiscount>;
-    /**
-     * All replacement lines. Use custom lines with fulfillment.requirement set to none and the
-     * invoice's existing currency. minItems: 1. [] (Value): {@link CreateOrderLineItemInputCustom}
-     * and object. The `custom` variant of `CreateOrderLineItemInput`. [].bundle_id (Optional):
-     * string. ID of the bundle to add. A catalog line item sends this or `variant_id`; a custom
-     * line item sends neither. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     * [].description (Optional): string. Description of the item as it appears on the order.
-     * minLength: 1. [].fulfillment (Required): {@link LineItemFulfillmentRequest} and object.
-     * Required on line items without variant_id or bundle_id, and rejected on catalog lines, which
-     * use the catalog's delivery settings. Send {"requirement": "none"} when nothing is delivered.
-     * For manual digital or service delivery, send requirement required, resolution_mode manual,
-     * and allowed_types containing digital or service. Fulfillment requirements you supply for an
-     * order line item, such as allowed fulfillment types, package size and weight, and origin.
-     * [].fulfillment.allowed_types (Optional): Array of string. Fulfillment types allowed for this
-     * item. Send a non-empty unique list when `requirement` is `required`. `quote` accepts
-     * shipment, pickup, and local_delivery. `manual` accepts digital and service.
-     * [].fulfillment.allowed_types[] (Value): string. minLength: 1.
-     * [].fulfillment.combination_policy (Optional): string. Controls which delivery obligations
-     * can share a choice group. Required for `quote` resolution; not accepted when `requirement`
-     * is `none` or `resolution_mode` is `manual`. Value enum: "combine_when_compatible",
-     * "separate_profile", "separate_line_item", "fulfill_alone". [].fulfillment.origin_policy
-     * (Optional): {@link LineItemFulfillmentOriginRequest}. Where the item ships from. Required
-     * for `quote` resolution; not accepted for `none` or `manual` resolution. Where a line item
-     * ships or is fulfilled from: a fixed location, inventory routing, or the origin of the
-     * fulfillment method. [].fulfillment.requirement (Required): string. Whether this item needs
-     * fulfillment. `none` forbids every other fulfillment field. Value enum: "none".
-     * [].fulfillment.resolution_mode (Optional): string. How Flint resolves fulfillment. Required
-     * when `requirement` is `required`. Value enum: "quote", "manual".
-     * [].fulfillment.splitting_policy (Optional): string. Controls whether a line item's quantity
-     * can be split across delivery assignments. Required for `quote` resolution; not accepted when
-     * `requirement` is `none` or `resolution_mode` is `manual`. Value enum: "whole_line_item",
-     * "quantity_split_allowed". [].gift_card_purchase (Optional): {@link GiftCardPurchaseRequest}.
-     * Buyer-selected face value and recipient for a gift_card variant. The server freezes the
-     * offer and resolves consideration per unit. Omit to purchase the reference denomination
-     * without a recipient. Gift card details you supply for an order line item: the
-     * `face_value_money` and the `recipient` who receives the card. [].image (Optional): {@link
-     * ImageReferenceRequest}. Image of the item as it appears on the order. A reference to an
-     * image by `url`, with optional `alt` text, used on an order line item. [].inventory_demands
-     * (Optional): Array of {@link OrderDraftLineItemInventoryDemandRequest}. Inventory items and
-     * quantities each unit of the line takes from stock. maxItems: 0. [].inventory_demands[]
-     * (Value): {@link OrderDraftLineItemInventoryDemandRequest}. The quantity of one inventory
-     * item that each unit of a draft order line item uses, supplied when creating the line item.
-     * [].inventory_demands[] (Value): any. [].metadata (Optional): {@link MetadataMap}.
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifiers (Optional):
-     * Array of {@link OrderLineItemModifierRequest}. Modifiers sold with the item, each chosen
-     * from the catalog or typed as text. [].modifiers[] (Value): {@link
-     * OrderLineItemModifierRequest}. A modifier selection you supply on a line item: a catalog
-     * modifier by ID or a text modifier, with a quantity. [].modifiers[].metadata (Optional):
-     * {@link MetadataMap}. Caller-owned metadata for this selection, returned on the order line
-     * item's modifier. Values can't be empty strings. Keys starting with flint_ are reserved for
-     * Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifiers[].modifier_id
-     * (Optional): string. ID of the existing modifier. Treated as an opaque resource reference;
-     * accepted spellings follow resource ID validation. Its resolved price and the resulting line
-     * subtotal must satisfy the order money ceiling. The amount and every computed order amount
-     * must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
-     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
-     * responsible input field. Lower payment option limits can apply. minLength: 1. Example:
-     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].modifiers[].order_line_item_modifier_id (Optional):
-     * string. Existing selection ID to retain during replacement. minLength: 1. pattern:
-     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z".
-     * [].modifiers[].quantity (Optional): integer. Whole-number quantity; fractional quantities
-     * are not supported. Format: int64. [].modifiers[].text (Optional): {@link
-     * TextModifierRequest}. The text to use. Send it with a `text` modifier. Text a buyer entered
-     * for a text modifier group on an order line item. [].modifiers[].type (Required): string.
-     * Selects the type branch. Value enum: "catalog", "text". [].modifiers[].oneOf[1] (Value):
-     * {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
-     * `OrderLineItemModifierInput`. [].modifiers[].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputText}. The `text` variant of `OrderLineItemModifierInput`. [].name
-     * (Required): string. Name of the item as it appears on the order. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255. [].product_type (Optional): string.
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital". [].quantity (Optional): integer. Number of units,
-     * from 1 through 9999. The extended line subtotal, including modifiers, must satisfy the order
-     * money ceiling. Format: int64. minimum: 1. maximum: 9999. Default: 1. [].subscription
-     * (Optional): {@link SubscribedLineRequest}. Selected recurring terms for this variant. Lines
-     * with the same cadence start one subscription after payment. Makes an order line a
-     * subscription purchase, with the subscription offer and billing interval. [].tax (Optional):
-     * {@link OrderCalculatedLineItemTax}. How tax applies to this line item. Tax settings you
-     * supply for a draft order line item: its tax category, whether it is taxable, and an optional
-     * tax calculation. [].type (Required): string. Selects the type branch. Value enum: "custom".
-     * [].unit_dimensions (Optional): {@link Dimensions}. Dimensions of one unit. Accepted only for
-     * custom lines without variant_id or bundle_id. Package or item dimensions as `length`,
-     * `width`, and `height` in the given `unit`. [].unit_price_money (Required): {@link
-     * MoneyValue}. Price of one unit. The amount and every computed order amount must not exceed
-     * 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this
-     * ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower
-     * payment option limits can apply. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code. [].unit_weight (Optional): {@link Weight}. Weight of one unit.
-     * Accepted only for custom lines without variant_id or bundle_id. A weight value in grams,
-     * kilograms, ounces, or pounds, used in delivery profile configuration. [].variant_id
-     * (Optional): string. ID of the product variant to add. A catalog line item sends this or
-     * `bundle_id`; a custom line item sends neither. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "line_items": Array<(Exclude<CreateOrderLineItemInputCustom & object, readonly unknown[]>)
-        & (({
-        /**  requirement (Optional): string.  Value enum: "none". */
-        "fulfillment"?: {
-            /** Value enum: "none". */
-            "requirement"?: "none" | (string & {});
-        };
-        /** maxItems: 0. [] (Value): any. */
-        "inventory_demands"?: Array<unknown>;
-    }))>;
-    /**
-     * Tax inputs for the replacement lines. Omit to use the merchant's current tax settings. Tax
-     * settings for a new order: whether tax is enabled, its calculation, location, and exemption
-     * selection.
-     */
-    "tax"?: OrderTaxRequest;
-};
-/** Replacement pricing inputs for a Quick Pay invoice draft. */
-export type UpdateInvoiceQuickPayRequestInput = {
-    /**
-     * All discounts to apply. Omit or send an empty list to remove existing discounts. [] (Value):
-     * {@link CreateOrderDiscountInput}. A discount to apply when creating an order: either a
-     * manual discount or a reference to a promotion.
-     */
-    "discounts"?: Array<CreateOrderDiscountInput>;
-    /**
-     * All replacement lines. Use custom lines with fulfillment.requirement set to none and the
-     * invoice's existing currency. minItems: 1. [] (Value): {@link
-     * CreateOrderLineItemInputCustomInput} and object. The `custom` variant of
-     * `CreateOrderLineItemInput`. [].bundle_id (Optional): string. ID of the bundle to add. A
-     * catalog line item sends this or `variant_id`; a custom line item sends neither. minLength:
-     * 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". [].description (Optional): string. Description
-     * of the item as it appears on the order. minLength: 1. [].fulfillment (Required): {@link
-     * LineItemFulfillmentRequestModelInput} and object. Required on line items without variant_id
-     * or bundle_id, and rejected on catalog lines, which use the catalog's delivery settings. Send
-     * {"requirement": "none"} when nothing is delivered. For manual digital or service delivery,
-     * send requirement required, resolution_mode manual, and allowed_types containing digital or
-     * service. Fulfillment requirements you supply for an order line item, such as allowed
-     * fulfillment types, package size and weight, and origin. [].fulfillment.allowed_types
-     * (Optional): Array of string. Fulfillment types allowed for this item. Send a non-empty
-     * unique list when `requirement` is `required`. `quote` accepts shipment, pickup, and
-     * local_delivery. `manual` accepts digital and service. [].fulfillment.allowed_types[]
-     * (Value): string. minLength: 1. [].fulfillment.combination_policy (Optional): string.
-     * Controls which delivery obligations can share a choice group. Required for `quote`
-     * resolution; not accepted when `requirement` is `none` or `resolution_mode` is `manual`.
-     * Value enum: "combine_when_compatible", "separate_profile", "separate_line_item",
-     * "fulfill_alone". [].fulfillment.origin_policy (Optional): {@link
-     * LineItemFulfillmentOriginRequestModelInput}. Where the item ships from. Required for `quote`
-     * resolution; not accepted for `none` or `manual` resolution. Where a line item ships or is
-     * fulfilled from: a fixed location, inventory routing, or the origin of the fulfillment
-     * method. [].fulfillment.requirement (Required): string. Whether this item needs fulfillment.
-     * `none` forbids every other fulfillment field. Value enum: "none".
-     * [].fulfillment.resolution_mode (Optional): string. How Flint resolves fulfillment. Required
-     * when `requirement` is `required`. Value enum: "quote", "manual".
-     * [].fulfillment.splitting_policy (Optional): string. Controls whether a line item's quantity
-     * can be split across delivery assignments. Required for `quote` resolution; not accepted when
-     * `requirement` is `none` or `resolution_mode` is `manual`. Value enum: "whole_line_item",
-     * "quantity_split_allowed". [].gift_card_purchase (Optional): {@link
-     * GiftCardPurchaseDetailsRequestInput}. Buyer-selected face value and recipient for a
-     * gift_card variant. The server freezes the offer and resolves consideration per unit. Omit to
-     * purchase the reference denomination without a recipient. Gift card details you supply for an
-     * order line item: the `face_value_money` and the `recipient` who receives the card. [].image
-     * (Optional): {@link ImageReferenceRequestInput}. Image of the item as it appears on the
-     * order. A reference to an image by `url`, with optional `alt` text, used on an order line
-     * item. [].inventory_demands (Optional): Array of {@link
-     * OrderDraftLineItemInventoryDemandRequestInput}. Inventory items and quantities each unit of
-     * the line takes from stock. maxItems: 0. [].inventory_demands[] (Value): {@link
-     * OrderDraftLineItemInventoryDemandRequestInput}. The quantity of one inventory item that each
-     * unit of a draft order line item uses, supplied when creating the line item.
-     * [].inventory_demands[] (Value): any. [].metadata (Optional): {@link MetadataRequestInput}.
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50. [].modifiers (Optional):
-     * Array of {@link OrderLineItemModifierRequestModelInput}. Modifiers sold with the item, each
-     * chosen from the catalog or typed as text. [].modifiers[] (Value): {@link
-     * OrderLineItemModifierRequestModelInput}. A modifier selection you supply on a line item: a
-     * catalog modifier by ID or a text modifier, with a quantity. [].modifiers[].metadata
-     * (Optional): {@link MetadataRequestInput}. Caller-owned metadata for this selection, returned
-     * on the order line item's modifier. Values can't be empty strings. Keys starting with flint_
-     * are reserved for Flint, are not returned, and cannot be written through the public API.
-     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. maxProperties: 50.
-     * [].modifiers[].modifier_id (Optional): string. ID of the existing modifier. Treated as an
-     * opaque resource reference; accepted spellings follow resource ID validation. Its resolved
-     * price and the resulting line subtotal must satisfy the order money ceiling. The amount and
-     * every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint
-     * rejects an input or calculation above this ceiling with INVALID_REQUEST and detail
-     * INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
-     * minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
-     * [].modifiers[].order_line_item_modifier_id (Optional): string. Existing selection ID to
-     * retain during replacement. minLength: 1. pattern: ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].modifiers[].quantity (Optional): integer. Whole-number
-     * quantity; fractional quantities are not supported. Format: int64. [].modifiers[].text
-     * (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a `text`
-     * modifier. Text a buyer entered for a text modifier group on an order line item.
-     * [].modifiers[].type (Required): string. Selects the type branch. Value enum: "catalog",
-     * "text". [].modifiers[].oneOf[1] (Value): {@link
-     * OrderLineItemModifierInputCatalogRequestInput}. The `catalog` variant of
-     * `OrderLineItemModifierInput`. [].modifiers[].oneOf[2] (Value): {@link
-     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
-     * `OrderLineItemModifierInput`. [].name (Required): string. Name of the item as it appears on
-     * the order. Surrounding whitespace is trimmed before length validation. A supplied value
-     * cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 255.
-     * [].product_type (Optional): string. Classification of a custom line for ACH debit: physical,
-     * digital, service, or fee. Omit to leave it unclassified; no default is inferred from
-     * fulfillment. Null is not accepted. Does not change tax, delivery, or inventory. On an order
-     * line PATCH, omission preserves the classification. Catalog lines use their product's type
-     * and reject this input. Value enum: "physical", "service", "fee", "digital". [].quantity
-     * (Optional): integer. Number of units, from 1 through 9999. The extended line subtotal,
-     * including modifiers, must satisfy the order money ceiling. Format: int64. minimum: 1.
-     * maximum: 9999. Default: 1. [].subscription (Optional): {@link
-     * SubscribedLineRequestModelInput}. Selected recurring terms for this variant. Lines with the
-     * same cadence start one subscription after payment. Makes an order line a subscription
-     * purchase, with the subscription offer and billing interval. [].tax (Optional): {@link
-     * OrderDraftLineItemTaxRequestModelInput}. How tax applies to this line item. Tax settings you
-     * supply for a draft order line item: its tax category, whether it is taxable, and an optional
-     * tax calculation. [].type (Required): string. Selects the type branch. Value enum: "custom".
-     * [].unit_dimensions (Optional): {@link DimensionsRequestInput}. Dimensions of one unit.
-     * Accepted only for custom lines without variant_id or bundle_id. Package or item dimensions
-     * as `length`, `width`, and `height` in the given `unit`. [].unit_price_money (Required):
-     * {@link MoneyValueInput}. Price of one unit. The amount and every computed order amount must
-     * not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation
-     * above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input
-     * field. Lower payment option limits can apply. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code. [].unit_weight (Optional): {@link WeightRequestInput}.
-     * Weight of one unit. Accepted only for custom lines without variant_id or bundle_id. A weight
-     * value in grams, kilograms, ounces, or pounds, used in delivery profile configuration.
-     * [].variant_id (Optional): string. ID of the product variant to add. A catalog line item
-     * sends this or `bundle_id`; a custom line item sends neither. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "line_items": Array<(Exclude<CreateOrderLineItemInputCustomInput & object, readonly unknown[]>)
-        & (({
-        /**  requirement (Optional): string.  Value enum: "none". */
-        "fulfillment"?: {
-            /** Value enum: "none". */
-            "requirement"?: "none";
-        };
-        /** maxItems: 0. [] (Value): any. */
-        "inventory_demands"?: Array<unknown>;
-    })
-        & (({
-        "product_id"?: never;
-    }) & ({
-        "subscription"?: never;
-    })))>;
-    /**
-     * Tax inputs for the replacement lines. Omit to use the merchant's current tax settings. Tax
-     * settings for a new order: whether tax is enabled, its calculation, location, and exemption
-     * selection.
-     */
-    "tax"?: OrderTaxRequestInput;
-};
-/** The request body for: Update invoice. minProperties: 1. */
-export type UpdateInvoiceRequest = ({
-    /**
-     * Additional addresses copied on the invoice email and every reminder. Send the complete list;
-     * [] removes every address. [] (Value): string. minLength: 1.
-     */
-    "cc_emails"?: Array<string>;
-    /**
-     * How the invoice is collected. Send the invoice's collection object back unchanged, or a new
-     * one. merchant_default resolves again from invoice settings when the draft is written. How an
-     * invoice is collected, used when creating or updating an invoice: a `mode`, an optional saved
-     * payment method, and a payment policy.
-     */
-    "collection"?: InvoiceCollectionRequest;
-    /**
-     * Optional version last read from the invoice's backing order. Send it with quick_pay to
-     * require that exact order version. Format: int64. minimum: 1.
-     */
-    "expected_order_version"?: number;
-    /**
-     * Invoice version last read. Required when schedule_entries, quick_pay, or platform_fee_rule
-     * is present. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice, and GET /v1/invoices filters on it by exact match. Send null
-     * to clear it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Fine print at the bottom of the invoice and PDF. Send null to clear it. minLength: 1.
-     * maxLength: 2048.
-     */
-    "footer"?: string | null;
-    /**
-     * Message to the customer, printed on the invoice and PDF. Send null to clear it. minLength:
-     * 1. maxLength: 2048.
-     */
-    "memo"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * When the invoice is due. Send the invoice's payment_due object back unchanged, or a new one.
-     * Sending payment_terms captures the term's current revision again. When an invoice is due,
-     * used when creating or updating an invoice: no due date, a calendar date, payment terms, or a
-     * default.
-     */
-    "payment_due"?: InvoicePaymentDueRequest;
-    /**
-     * Replace the whole rule or send null to remove it. Requires expected_version. Accepted while
-     * the invoice is draft, open, or partially paid. Only a partner app install token can set or
-     * remove a platform fee rule. anyOf[1] (Value): {@link PlatformFeeRuleRequest}. Replaced as a
-     * whole: send every field you want to keep. anyOf[2] (Value): null.
-     */
-    "platform_fee_rule"?: ((PlatformFeeRuleRequest) | (null));
-    /**
-     * The buyer's purchase order number, printed on the invoice and PDF. Send null to clear it.
-     * minLength: 1. maxLength: 255.
-     */
-    "po_number"?: string | null;
-    /**
-     * Replace pricing on a Quick Pay draft with custom lines and no delivery, collection activity,
-     * charges, or tip. Recalculates the invoice and its backing order together. Omit to keep the
-     * pricing inputs. Replacement pricing inputs for a Quick Pay invoice draft.
-     */
-    "quick_pay"?: UpdateInvoiceQuickPayRequest;
-    /**
-     * Where Flint emails the invoice and its reminders. Defaults to the linked customer's email
-     * when omitted at creation. Send null to leave it unset at creation; PATCH null clears it.
-     * Required at issue when delivery resolves to email, and when you schedule the issue. Send
-     * null to clear it. minLength: 1.
-     */
-    "recipient_email"?: string | null;
-    /**
-     * Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase
-     * order number in po_number instead. Send null to clear it. minLength: 1. maxLength: 255.
-     */
-    "reference"?: string | null;
-    /**
-     * Pauses (true) or resumes (false) the automatic reminder cadence. Accepted only on an open or
-     * partially paid invoice with a balance remaining, alone or with expected_version and
-     * platform_fee_rule. While paused, manual send-reminder calls still work, and invoice.overdue
-     * and invoice.late_fee_due still fire. On resume, reminder times that passed while paused do
-     * not fire. Sending the current value succeeds without changing the invoice.
-     */
-    "reminders_paused"?: boolean;
-    /**
-     * Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice
-     * settings remit-to address. A complete postal address. State and postal_code are required for
-     * US addresses and optional for other countries. Send null or omit line2, state, and
-     * postal_code when the address has none.
-     */
-    "remit_to_address"?: AddressRequest;
-    /**
-     * Complete draft payment schedule with at most 14 entries. Validation errors identify the
-     * entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must
-     * not contain surrounding whitespace. Omission preserves the current or default schedule; []
-     * clears the authored schedule. Null is not accepted. On PATCH, include
-     * invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent
-     * edits. maxItems: 14. [] (Value): {@link InvoiceScheduleEntryWrite}. One payment schedule
-     * entry you supply when creating or updating an invoice. Set its kind, how much it collects,
-     * and when it is due.
-     */
-    "schedule_entries"?: Array<InvoiceScheduleEntryWrite>;
-    /**
-     * When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A
-     * scheduled issue delivers by email, so the draft needs recipient_email. Clearing it cancels
-     * the scheduled issue. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "scheduled_issue_at"?: string | null;
-    /**
-     * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it
-     * as written, without timezone conversion. Send null to clear it. Format: date. minLength: 1.
-     * Example: "2026-08-02".
-     */
-    "service_date"?: string | null;
-});
-/** The request body for: Update invoice. minProperties: 1. */
-export type UpdateInvoiceRequestInput = ({
-    /**
-     * Additional addresses copied on the invoice email and every reminder. Send the complete list;
-     * [] removes every address. [] (Value): string. minLength: 1.
-     */
-    "cc_emails"?: Array<string>;
-    /**
-     * How the invoice is collected. Send the invoice's collection object back unchanged, or a new
-     * one. merchant_default resolves again from invoice settings when the draft is written. How an
-     * invoice is collected, used when creating or updating an invoice: a `mode`, an optional saved
-     * payment method, and a payment policy.
-     */
-    "collection"?: InvoiceCollectionRequestInput;
-    /**
-     * Optional version last read from the invoice's backing order. Send it with quick_pay to
-     * require that exact order version. Format: int64. minimum: 1.
-     */
-    "expected_order_version"?: number;
-    /**
-     * Invoice version last read. Required when schedule_entries, quick_pay, or platform_fee_rule
-     * is present. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice, and GET /v1/invoices filters on it by exact match. Send null
-     * to clear it. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Fine print at the bottom of the invoice and PDF. Send null to clear it. minLength: 1.
-     * maxLength: 2048.
-     */
-    "footer"?: string | null;
-    /**
-     * Message to the customer, printed on the invoice and PDF. Send null to clear it. minLength:
-     * 1. maxLength: 2048.
-     */
-    "memo"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * When the invoice is due. Send the invoice's payment_due object back unchanged, or a new one.
-     * Sending payment_terms captures the term's current revision again. When an invoice is due,
-     * used when creating or updating an invoice: no due date, a calendar date, payment terms, or a
-     * default.
-     */
-    "payment_due"?: InvoicePaymentDueRequestInput;
-    /**
-     * Replace the whole rule or send null to remove it. Requires expected_version. Accepted while
-     * the invoice is draft, open, or partially paid. Only a partner app install token can set or
-     * remove a platform fee rule. anyOf[1] (Value): {@link PlatformFeeRuleRequestInput}. Replaced
-     * as a whole: send every field you want to keep. anyOf[2] (Value): null.
-     */
-    "platform_fee_rule"?: ((PlatformFeeRuleRequestInput) | (null));
-    /**
-     * The buyer's purchase order number, printed on the invoice and PDF. Send null to clear it.
-     * minLength: 1. maxLength: 255.
-     */
-    "po_number"?: string | null;
-    /**
-     * Replace pricing on a Quick Pay draft with custom lines and no delivery, collection activity,
-     * charges, or tip. Recalculates the invoice and its backing order together. Omit to keep the
-     * pricing inputs. Replacement pricing inputs for a Quick Pay invoice draft.
-     */
-    "quick_pay"?: UpdateInvoiceQuickPayRequestInput;
-    /**
-     * Where Flint emails the invoice and its reminders. Defaults to the linked customer's email
-     * when omitted at creation. Send null to leave it unset at creation; PATCH null clears it.
-     * Required at issue when delivery resolves to email, and when you schedule the issue. Send
-     * null to clear it. minLength: 1.
-     */
-    "recipient_email"?: string | null;
-    /**
-     * Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase
-     * order number in po_number instead. Send null to clear it. minLength: 1. maxLength: 255.
-     */
-    "reference"?: string | null;
-    /**
-     * Pauses (true) or resumes (false) the automatic reminder cadence. Accepted only on an open or
-     * partially paid invoice with a balance remaining, alone or with expected_version and
-     * platform_fee_rule. While paused, manual send-reminder calls still work, and invoice.overdue
-     * and invoice.late_fee_due still fire. On resume, reminder times that passed while paused do
-     * not fire. Sending the current value succeeds without changing the invoice.
-     */
-    "reminders_paused"?: boolean;
-    /**
-     * Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice
-     * settings remit-to address. A complete postal address. State and postal_code are required for
-     * US addresses and optional for other countries. Send null or omit line2, state, and
-     * postal_code when the address has none.
-     */
-    "remit_to_address"?: AddressRequestInput;
-    /**
-     * Complete draft payment schedule with at most 14 entries. Validation errors identify the
-     * entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must
-     * not contain surrounding whitespace. Omission preserves the current or default schedule; []
-     * clears the authored schedule. Null is not accepted. On PATCH, include
-     * invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent
-     * edits. maxItems: 14. [] (Value): {@link InvoiceScheduleEntryWriteInput}. One payment
-     * schedule entry you supply when creating or updating an invoice. Set its kind, how much it
-     * collects, and when it is due.
-     */
-    "schedule_entries"?: Array<InvoiceScheduleEntryWriteInput>;
-    /**
-     * When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A
-     * scheduled issue delivers by email, so the draft needs recipient_email. Clearing it cancels
-     * the scheduled issue. Send null to clear it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "scheduled_issue_at"?: string | globalThis.Date | null;
-    /**
-     * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it
-     * as written, without timezone conversion. Send null to clear it. Format: date. minLength: 1.
-     * Example: "2026-08-02".
-     */
-    "service_date"?: string | null;
-});
-/** The request body for: Update a license key pool. */
-export type UpdateLicenseKeyPoolRequest = {
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Available quantity at or below which the pool is low on stock. Null when no threshold is
-     * set. Format: int64. minimum: 1. maximum: 9007199254740991.
-     */
-    "low_stock_threshold"?: number | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * The name of the pool. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Whether the pool permits validation without a credential. All keys that have not been
-     * removed must have at least 16 characters.
-     */
-    "public_validation_enabled"?: boolean;
-};
-/** The request body for: Update a license key pool. */
-export type UpdateLicenseKeyPoolRequestInput = {
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Available quantity at or below which the pool is low on stock. Null when no threshold is
-     * set. Format: int64. minimum: 1. maximum: 9007199254740991.
-     */
-    "low_stock_threshold"?: number | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * The name of the pool. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Whether the pool permits validation without a credential. All keys that have not been
-     * removed must have at least 16 characters.
-     */
-    "public_validation_enabled"?: boolean;
-};
-/** The request body for: Update a license key. */
-export type UpdateLicenseKeyRequest = ({
-    /**
-     * Maximum active installations. Send null to clear the limit. Format: int32. minimum: 1.
-     * maximum: 10000.
-     */
-    "activation_limit"?: number | null;
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Expiry for an assigned order key. Send null to clear it. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string | null;
-    /**
-     * Merchant-defined key-value patch. Send null to clear all merchant metadata. anyOf[1]
-     * (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-})
-    & (({
-    /**
-     * Maximum active installations. Send null to clear the limit. Format: int32. minimum: 1.
-     * maximum: 10000.
-     */
-    "activation_limit": number | null;
-})
-    | ({
-    /**
-     * Expiry for an assigned order key. Send null to clear it. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | null;
-})
-    | ({
-    /**
-     * Merchant-defined key-value patch. Send null to clear all merchant metadata. anyOf[1]
-     * (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata": ((MetadataPatchRequest) | (null));
-})
-    | (Record<string, unknown>));
-/** The request body for: Update a license key. */
-export type UpdateLicenseKeyRequestInput = ({
-    /**
-     * Maximum active installations. Send null to clear the limit. Format: int32. minimum: 1.
-     * maximum: 10000.
-     */
-    "activation_limit"?: number | null;
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Expiry for an assigned order key. Send null to clear it. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string | globalThis.Date | null;
-    /**
-     * Merchant-defined key-value patch. Send null to clear all merchant metadata. anyOf[1]
-     * (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-})
-    & (({
-    /**
-     * Maximum active installations. Send null to clear the limit. Format: int32. minimum: 1.
-     * maximum: 10000.
-     */
-    "activation_limit": number | null;
-})
-    | ({
-    /**
-     * Expiry for an assigned order key. Send null to clear it. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | globalThis.Date | null;
-})
-    | ({
-    /**
-     * Merchant-defined key-value patch. Send null to clear all merchant metadata. anyOf[1]
-     * (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata": ((MetadataPatchRequestInput) | (null));
-}));
-/** The request body for: Update line item. minProperties: 1. */
-export type UpdateLineItemRequest = ({
-    /** Send null to clear description. minLength: 1. */
-    "description"?: string | null;
-    /**
-     * Expected ship date in YYYY-MM-DD format. Send null to clear it. Omission preserves it.
-     * Accepted on paid orders as the only field apart from expected_version. Repeating the current
-     * date or clearing an already-null date leaves the order version unchanged. Format: date.
-     * minLength: 1. Example: "2026-08-02".
-     */
-    "expected_ship_date"?: string | null;
-    /**
-     * Order version from the last order read, returned in data.version. Required when any of these
-     * fields is present: modifiers, gift_card_recipient, gift_card_face_value_money, subscription.
-     * Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Selects the face value of an unpaid, unfunded gift card line within its frozen offer's
-     * custom_amount_bounds and reprices the order. Fixed-denomination offers accept only their
-     * current value. Omission preserves the value; null is not allowed. Requires expected_version
-     * from the order. Checkout credentials may send this field alone or together with
-     * gift_card_recipient. Currency must be USD. Amount must be between 1 and 200000 minor units,
-     * inclusive. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "gift_card_face_value_money"?: MoneyValue;
-    /**
-     * Replaces the recipient of an unfunded gift card purchase. Omission preserves it; null clears
-     * it. Send expected_version from the order. Send null to clear gift_card_recipient. Requires
-     * expected_version. anyOf[1] (Value): {@link GiftCardPurchaseRecipientPatchRequest}. Changes
-     * to the recipient of a gift card purchase when updating a line item. Send null for `name` or
-     * `message` to clear it. anyOf[2] (Value): null.
-     */
-    "gift_card_recipient"?: ((GiftCardPurchaseRecipientPatchRequest) | (null));
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. Send null to clear all metadata. anyOf[1] (Value): {@link MetadataPatchRequest}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * The line item's modifier selections. Sending the field replaces the current selections, so
-     * include every modifier you want to keep. Requires `expected_version`. Flint reprices the
-     * line item. Modifiers can't change once the line item has been paid for, and the request
-     * returns 409. [] (Value): {@link OrderLineItemModifierRequest}. A modifier selection you
-     * supply on a line item: a catalog modifier by ID or a text modifier, with a quantity.
-     */
-    "modifiers"?: Array<OrderLineItemModifierRequest>;
-    /**
-     * Name of the line item. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital" | (string & {});
-    /**
-     * Replacement quantity, from 1 through 9999. The extended line subtotal, including modifiers,
-     * must satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999.
-     */
-    "quantity"?: number;
-    /**
-     * Selects an active subscription offer and reprices an unpaid line. Null selects a one-time
-     * purchase. Omission preserves the selection. Requires expected_version from the order and
-     * clears the delivery selection when terms change. Send null to clear subscription. Requires
-     * expected_version. anyOf[1] (Value): {@link SubscribedLineRequest}. Makes an order line a
-     * subscription purchase, with the subscription offer and billing interval. anyOf[2] (Value):
-     * null.
-     */
-    "subscription"?: ((SubscribedLineRequest) | (null));
-    /**
-     * Tax settings for the line item. Tax settings for an order line item calculated by Flint or
-     * supplied by you, including the line item tax category and whether it is taxable.
-     */
-    "tax"?: OrderCalculatedLineItemTax;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-});
-/** The request body for: Update line item. minProperties: 1. */
-export type UpdateLineItemRequestInput = ({
-    /** Send null to clear description. minLength: 1. */
-    "description"?: string | null;
-    /**
-     * Expected ship date in YYYY-MM-DD format. Send null to clear it. Omission preserves it.
-     * Accepted on paid orders as the only field apart from expected_version. Repeating the current
-     * date or clearing an already-null date leaves the order version unchanged. Format: date.
-     * minLength: 1. Example: "2026-08-02".
-     */
-    "expected_ship_date"?: string | null;
-    /**
-     * Order version from the last order read, returned in data.version. Required when any of these
-     * fields is present: modifiers, gift_card_recipient, gift_card_face_value_money, subscription.
-     * Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Selects the face value of an unpaid, unfunded gift card line within its frozen offer's
-     * custom_amount_bounds and reprices the order. Fixed-denomination offers accept only their
-     * current value. Omission preserves the value; null is not allowed. Requires expected_version
-     * from the order. Checkout credentials may send this field alone or together with
-     * gift_card_recipient. Currency must be USD. Amount must be between 1 and 200000 minor units,
-     * inclusive. The amount and every computed order amount must not exceed 99999999 minor units
-     * ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "gift_card_face_value_money"?: MoneyValueInput;
-    /**
-     * Replaces the recipient of an unfunded gift card purchase. Omission preserves it; null clears
-     * it. Send expected_version from the order. Send null to clear gift_card_recipient. Requires
-     * expected_version. anyOf[1] (Value): {@link GiftCardPurchaseRecipientPatchRequestInput}.
-     * Changes to the recipient of a gift card purchase when updating a line item. Send null for
-     * `name` or `message` to clear it. anyOf[2] (Value): null.
-     */
-    "gift_card_recipient"?: ((GiftCardPurchaseRecipientPatchRequestInput) | (null));
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. Send null to clear all metadata. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * The line item's modifier selections. Sending the field replaces the current selections, so
-     * include every modifier you want to keep. Requires `expected_version`. Flint reprices the
-     * line item. Modifiers can't change once the line item has been paid for, and the request
-     * returns 409. [] (Value): {@link OrderLineItemModifierRequestModelInput}. A modifier
-     * selection you supply on a line item: a catalog modifier by ID or a text modifier, with a
-     * quantity.
-     */
-    "modifiers"?: Array<OrderLineItemModifierRequestModelInput>;
-    /**
-     * Name of the line item. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Classification of a custom line for ACH debit: physical, digital, service, or fee. Omit to
-     * leave it unclassified; no default is inferred from fulfillment. Null is not accepted. Does
-     * not change tax, delivery, or inventory. On an order line PATCH, omission preserves the
-     * classification. Catalog lines use their product's type and reject this input. Value enum:
-     * "physical", "service", "fee", "digital".
-     */
-    "product_type"?: "physical" | "service" | "fee" | "digital";
-    /**
-     * Replacement quantity, from 1 through 9999. The extended line subtotal, including modifiers,
-     * must satisfy the order money ceiling. Format: int64. minimum: 1. maximum: 9999.
-     */
-    "quantity"?: number;
-    /**
-     * Selects an active subscription offer and reprices an unpaid line. Null selects a one-time
-     * purchase. Omission preserves the selection. Requires expected_version from the order and
-     * clears the delivery selection when terms change. Send null to clear subscription. Requires
-     * expected_version. anyOf[1] (Value): {@link SubscribedLineRequestModelInput}. Makes an order
-     * line a subscription purchase, with the subscription offer and billing interval. anyOf[2]
-     * (Value): null.
-     */
-    "subscription"?: ((SubscribedLineRequestModelInput) | (null));
-    /**
-     * Tax settings for the line item. Tax settings for an order line item calculated by Flint or
-     * supplied by you, including the line item tax category and whether it is taxable.
-     */
-    "tax"?: OrderCalculatedLineItemTaxRequestInput;
-    /**
-     * Price of one unit. The amount and every computed order amount must not exceed 99999999 minor
-     * units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with
-     * INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment
-     * option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-});
-/**
- * Sparse Location update. Omitted fields stay unchanged. address and coordinate are atomic value
- * objects. Sending address requires coordinate. Sending coordinate_source requires coordinate. A
- * non-null coordinate requires a non-null coordinate_source. coordinate: null clears both
- * coordinate and coordinate_source; coordinate_source must then be omitted or null. timezone and
- * coordinate may each be updated without address. geography_version advances only when address,
- * timezone, coordinate, or coordinate_source changes; version advances on every Location change.
- * minProperties: 1.
- */
-export type UpdateLocationRequest = ({
-    /**
-     * Complete replacement postal address, validated as on create. Requires coordinate in the same
-     * request, including null to clear it. A complete postal address. State and postal_code are
-     * required for US addresses and optional for other countries. Send null or omit line2, state,
-     * and postal_code when the address has none.
-     */
-    "address"?: AddressRequest;
-    /**
-     * Complete replacement coordinate. Send null to clear both coordinate and coordinate_source. A
-     * non-null value requires coordinate_source in the same request. anyOf[1] (Value): {@link
-     * LocationCoordinate}. A latitude and longitude for a merchant location. anyOf[2] (Value):
-     * null.
-     */
-    "coordinate"?: ((LocationCoordinate) | (null));
-    /**
-     * Source of the coordinate sent in the same request. A non-null coordinate requires
-     * merchant_supplied or geocoded. Send null only with coordinate: null to clear both fields.
-     * Value enum: "merchant_supplied", "geocoded", null.
-     */
-    "coordinate_source"?: "merchant_supplied" | "geocoded" | null | (string & {}) | null;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Whether this Location accepts inventory allocation. Sending this field requires
-     * commerce.inventory.allocation.write in addition to the route scope.
-     */
-    "inventory_allocation_enabled"?: boolean;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Merchant-facing Location name, from 1 to 255 characters. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * New status for the Location. Omit it to leave the status unchanged. Value enum: "active",
-     * "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * IANA timezone for local schedules, validated as on create. Can be updated without address.
-     * minLength: 1.
-     */
-    "timezone"?: string;
-});
-/**
- * Sparse Location update. Omitted fields stay unchanged. address and coordinate are atomic value
- * objects. Sending address requires coordinate. Sending coordinate_source requires coordinate. A
- * non-null coordinate requires a non-null coordinate_source. coordinate: null clears both
- * coordinate and coordinate_source; coordinate_source must then be omitted or null. timezone and
- * coordinate may each be updated without address. geography_version advances only when address,
- * timezone, coordinate, or coordinate_source changes; version advances on every Location change.
- * minProperties: 1.
- */
-export type UpdateLocationRequestInput = ({
-    /**
-     * Complete replacement postal address, validated as on create. Requires coordinate in the same
-     * request, including null to clear it. A complete postal address. State and postal_code are
-     * required for US addresses and optional for other countries. Send null or omit line2, state,
-     * and postal_code when the address has none.
-     */
-    "address"?: AddressRequestInput;
-    /**
-     * Complete replacement coordinate. Send null to clear both coordinate and coordinate_source. A
-     * non-null value requires coordinate_source in the same request. anyOf[1] (Value): {@link
-     * LocationCoordinateRequestInput}. A latitude and longitude for a merchant location. anyOf[2]
-     * (Value): null.
-     */
-    "coordinate"?: ((LocationCoordinateRequestInput) | (null));
-    /**
-     * Source of the coordinate sent in the same request. A non-null coordinate requires
-     * merchant_supplied or geocoded. Send null only with coordinate: null to clear both fields.
-     * Value enum: "merchant_supplied", "geocoded", null.
-     */
-    "coordinate_source"?: "merchant_supplied" | "geocoded" | null;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Whether this Location accepts inventory allocation. Sending this field requires
-     * commerce.inventory.allocation.write in addition to the route scope.
-     */
-    "inventory_allocation_enabled"?: boolean;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Merchant-facing Location name, from 1 to 255 characters. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * New status for the Location. Omit it to leave the status unchanged. Value enum: "active",
-     * "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * IANA timezone for local schedules, validated as on create. Can be updated without address.
-     * minLength: 1.
-     */
-    "timezone"?: string;
-});
-/** The request body for: Update the current buyer profile. minProperties: 1. */
-export type UpdateMeRequest = {
-    /**
-     * The active off_session payment method to use by default. Omit to leave unchanged; null
-     * clears it. minLength: 1. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     */
-    "default_payment_method_id"?: string | null;
-    /**
-     * The customer version you read. A different version refuses the update. Format: uint64.
-     * minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Send null to clear it. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name"?: string | null;
-    /** E.164 phone number. Send null to remove it. minLength: 1. */
-    "phone"?: string | null;
-};
-/** The request body for: Update the current buyer profile. minProperties: 1. */
-export type UpdateMeRequestInput = UpdateMeRequest;
-/** The request body for: Swap subscription variant. minProperties: 1. */
-export type UpdateMeSubscriptionLineItemRequest = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * ID of the variant to swap the line to. It must be the line's own variant or one of the swap
-     * variants its plan line allows. The line keeps its quantity and is priced from the variant's
-     * catalog price for the subscription's customer. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-};
-/** The request body for: Swap subscription variant. minProperties: 1. */
-export type UpdateMeSubscriptionLineItemRequestInput = UpdateMeSubscriptionLineItemRequest;
-/** The request body for: Update subscription. minProperties: 1. */
-export type UpdateMeSubscriptionRequest = ({
-    /**
-     * New billing interval unit. Send it with `billing_interval_count`; the pair must be one the
-     * subscription's `billing_interval_options` offer. It applies from the next renewal that has
-     * not been paid, and it is refused while a plan change is scheduled. Not accepted as null.
-     * Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-    /**
-     * Number of `billing_interval` units between charges, from 1 to 365. Send it with
-     * `billing_interval`. Not accepted as null. minimum: 1. maximum: 365.
-     */
-    "billing_interval_count"?: number;
-    /**
-     * Send `false` to undo a scheduled cancellation. `true` isn't accepted: schedule a
-     * cancellation with POST /v1/me/subscriptions/{subscription_id}/cancel. Not accepted as null.
-     * Value enum: false.
-     */
-    "cancel_at_period_end"?: boolean;
-    /**
-     * Replaces the whole saved delivery preference. The delivery method must be one the
-     * subscription's plan offers. Not accepted as null. The delivery preference to set on a
-     * subscription: delivery method, type, destination, and recipient.
-     */
-    "delivery"?: SubscriptionDeliveryRequest;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * ID of the saved payment method to charge for renewals. It must belong to the subscription's
-     * customer, be active, and allow charges without the buyer present. Not accepted as null.
-     * minLength: 1. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     */
-    "payment_method_id"?: string;
-    /**
-     * Send null to cancel a scheduled plan change and keep the current plan. Omit to leave it
-     * unchanged. Schedule or replace through change-plan.
-     */
-    "scheduled_plan_change"?: null;
-});
-/** The request body for: Update subscription. minProperties: 1. */
-export type UpdateMeSubscriptionRequestInput = ({
-    /**
-     * New billing interval unit. Send it with `billing_interval_count`; the pair must be one the
-     * subscription's `billing_interval_options` offer. It applies from the next renewal that has
-     * not been paid, and it is refused while a plan change is scheduled. Not accepted as null.
-     * Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly";
-    /**
-     * Number of `billing_interval` units between charges, from 1 to 365. Send it with
-     * `billing_interval`. Not accepted as null. minimum: 1. maximum: 365.
-     */
-    "billing_interval_count"?: number;
-    /**
-     * Send `false` to undo a scheduled cancellation. `true` isn't accepted: schedule a
-     * cancellation with POST /v1/me/subscriptions/{subscription_id}/cancel. Not accepted as null.
-     * Value enum: false.
-     */
-    "cancel_at_period_end"?: false;
-    /**
-     * Replaces the whole saved delivery preference. The delivery method must be one the
-     * subscription's plan offers. Not accepted as null. The delivery preference to set on a
-     * subscription: delivery method, type, destination, and recipient.
-     */
-    "delivery"?: SubscriptionDeliveryRequestInput;
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * ID of the saved payment method to charge for renewals. It must belong to the subscription's
-     * customer, be active, and allow charges without the buyer present. Not accepted as null.
-     * minLength: 1. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
-     */
-    "payment_method_id"?: string;
-    /**
-     * Send null to cancel a scheduled plan change and keep the current plan. Omit to leave it
-     * unchanged. Schedule or replace through change-plan.
-     */
-    "scheduled_plan_change"?: null;
-});
-/** The request body for: Update merchant. minProperties: 1. */
-export type UpdateMerchantRequest = {
-    /**
-     * This field is shared across live and all sandboxes. Writing it requires a live-mode
-     * credential or a Dashboard session in any selected environment. Test credentials receive 403
-     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. A
-     * complete postal address. State and postal_code are required for US addresses and optional
-     * for other countries. Send null or omit line2, state, and postal_code when the address has
-     * none.
-     */
-    "address"?: AddressRequest;
-    /**
-     * Set the merchant default to any supported API version using a live-mode credential or a
-     * Dashboard session. Omit to leave it unchanged. Null is not accepted. The default is shared
-     * across live and test environments; requests with Flint-Version use that header instead. This
-     * field is shared across live and all sandboxes. Writing it requires a live-mode credential or
-     * a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
-     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
-     */
-    "api_version"?: string;
-    /**
-     * Business name buyers see. Limited to 120 characters (Unicode code points) before trimming
-     * surrounding whitespace. The trimmed name must not be empty. The name cannot be cleared. This
-     * field is shared across live and all sandboxes. Writing it requires a live-mode credential or
-     * a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
-     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
-     * maxLength: 120.
-     */
-    "business_name"?: string;
-    /**
-     * One bare email address with no display name or whitespace, a valid host, and at most 320
-     * characters. Send null to clear it. This field is shared across live and all sandboxes.
-     * Writing it requires a live-mode credential or a Dashboard session in any selected
-     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
-     * including for nulls and metadata changes. minLength: 1.
-     */
-    "email"?: string | null;
-    /**
-     * Requires api_version in the same request. The merchant’s current API version must match this
-     * value; otherwise returns VERSION_CONFLICT with current_api_version. It guards only
-     * api_version, which is shared across live and all sandboxes. Writing api_version requires a
-     * live-mode credential or a Dashboard session in any selected environment. Test credentials
-     * receive 403 FORBIDDEN with reason live_mode_required. minLength: 1.
-     */
-    "expected_api_version"?: string;
-    /**
-     * Merchant profile version last read. A different current version returns 409
-     * VERSION_CONFLICT. Send this value when saving a logo or icon to detect concurrent profile
-     * edits. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * A square image, at least 128 by 128 pixels, shown where the store needs a small mark:
-     * browser tabs and compact headers. This field is shared across live and all sandboxes.
-     * Writing it requires a live-mode credential or a Dashboard session in any selected
-     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
-     * including for nulls and metadata changes. anyOf[1] (Value): {@link ImageRequest}. An image
-     * you supply by `source_url`, with optional `alt` text and external reference. anyOf[2]
-     * (Value): null.
-     */
-    "icon"?: ((ImageRequest) | (null) | (unknown));
-    /**
-     * This field is shared across live and all sandboxes. Writing it requires a live-mode
-     * credential or a Dashboard session in any selected environment. Test credentials receive 403
-     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. anyOf[1]
-     * (Value): {@link ImageRequest}. An image you supply by `source_url`, with optional `alt` text
-     * and external reference. anyOf[2] (Value): null.
-     */
-    "logo"?: ((ImageRequest) | (null) | (unknown));
-    /**
-     * This field is shared across live and all sandboxes. Writing it requires a live-mode
-     * credential or a Dashboard session in any selected environment. Test credentials receive 403
-     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. anyOf[1]
-     * (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
-     * requires a live-mode credential or a Dashboard session in any selected environment. Test
-     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
-     * metadata changes. minLength: 1.
-     */
-    "phone"?: string | null;
-    /**
-     * One bare support email address with no display name or whitespace, a valid host, and at most
-     * 320 characters. Send null to clear it. This field is shared across live and all sandboxes.
-     * Writing it requires a live-mode credential or a Dashboard session in any selected
-     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
-     * including for nulls and metadata changes. minLength: 1.
-     */
-    "support_email"?: string | null;
-    /**
-     * Support phone in E.164 format, for example +12125551234. Send null to clear it. This field
-     * is shared across live and all sandboxes. Writing it requires a live-mode credential or a
-     * Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
-     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
-     * maxLength: 16. pattern: ^\+[1-9][0-9]{6,14}$.
-     */
-    "support_phone"?: string | null;
-    /**
-     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
-     * requires a live-mode credential or a Dashboard session in any selected environment. Test
-     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
-     * metadata changes. minLength: 1.
-     */
-    "support_url"?: string | null;
-    /**
-     * Business IANA time zone, such as America/New_York. Defaults for new invoice deadlines,
-     * locations, notifications, and reporting use this zone unless a request supplies one.
-     * Existing resources keep their saved time zone. Omit to leave unchanged; null and empty
-     * values are not accepted. This field is shared across live and all sandboxes. Writing it
-     * requires a live-mode credential or a Dashboard session in any selected environment. Test
-     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
-     * metadata changes. minLength: 1.
-     */
-    "timezone"?: string;
-    /**
-     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
-     * requires a live-mode credential or a Dashboard session in any selected environment. Test
-     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
-     * metadata changes. minLength: 1.
-     */
-    "website_url"?: string | null;
-};
-/** The request body for: Update merchant. minProperties: 1. */
-export type UpdateMerchantRequestInput = {
-    /**
-     * This field is shared across live and all sandboxes. Writing it requires a live-mode
-     * credential or a Dashboard session in any selected environment. Test credentials receive 403
-     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. A
-     * complete postal address. State and postal_code are required for US addresses and optional
-     * for other countries. Send null or omit line2, state, and postal_code when the address has
-     * none.
-     */
-    "address"?: AddressRequestInput;
-    /**
-     * Set the merchant default to any supported API version using a live-mode credential or a
-     * Dashboard session. Omit to leave it unchanged. Null is not accepted. The default is shared
-     * across live and test environments; requests with Flint-Version use that header instead. This
-     * field is shared across live and all sandboxes. Writing it requires a live-mode credential or
-     * a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
-     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
-     */
-    "api_version"?: string;
-    /**
-     * Business name buyers see. Limited to 120 characters (Unicode code points) before trimming
-     * surrounding whitespace. The trimmed name must not be empty. The name cannot be cleared. This
-     * field is shared across live and all sandboxes. Writing it requires a live-mode credential or
-     * a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
-     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
-     * maxLength: 120.
-     */
-    "business_name"?: string;
-    /**
-     * One bare email address with no display name or whitespace, a valid host, and at most 320
-     * characters. Send null to clear it. This field is shared across live and all sandboxes.
-     * Writing it requires a live-mode credential or a Dashboard session in any selected
-     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
-     * including for nulls and metadata changes. minLength: 1.
-     */
-    "email"?: string | null;
-    /**
-     * Requires api_version in the same request. The merchant’s current API version must match this
-     * value; otherwise returns VERSION_CONFLICT with current_api_version. It guards only
-     * api_version, which is shared across live and all sandboxes. Writing api_version requires a
-     * live-mode credential or a Dashboard session in any selected environment. Test credentials
-     * receive 403 FORBIDDEN with reason live_mode_required. minLength: 1.
-     */
-    "expected_api_version"?: string;
-    /**
-     * Merchant profile version last read. A different current version returns 409
-     * VERSION_CONFLICT. Send this value when saving a logo or icon to detect concurrent profile
-     * edits. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * A square image, at least 128 by 128 pixels, shown where the store needs a small mark:
-     * browser tabs and compact headers. This field is shared across live and all sandboxes.
-     * Writing it requires a live-mode credential or a Dashboard session in any selected
-     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
-     * including for nulls and metadata changes. anyOf[1] (Value): {@link ImageRequestInput}. An
-     * image you supply by `source_url`, with optional `alt` text and external reference. anyOf[2]
-     * (Value): null.
-     */
-    "icon"?: ((ImageRequestInput) | (null));
-    /**
-     * This field is shared across live and all sandboxes. Writing it requires a live-mode
-     * credential or a Dashboard session in any selected environment. Test credentials receive 403
-     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. anyOf[1]
-     * (Value): {@link ImageRequestInput}. An image you supply by `source_url`, with optional `alt`
-     * text and external reference. anyOf[2] (Value): null.
-     */
-    "logo"?: ((ImageRequestInput) | (null));
-    /**
-     * This field is shared across live and all sandboxes. Writing it requires a live-mode
-     * credential or a Dashboard session in any selected environment. Test credentials receive 403
-     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. anyOf[1]
-     * (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
-     * requires a live-mode credential or a Dashboard session in any selected environment. Test
-     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
-     * metadata changes. minLength: 1.
-     */
-    "phone"?: string | null;
-    /**
-     * One bare support email address with no display name or whitespace, a valid host, and at most
-     * 320 characters. Send null to clear it. This field is shared across live and all sandboxes.
-     * Writing it requires a live-mode credential or a Dashboard session in any selected
-     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
-     * including for nulls and metadata changes. minLength: 1.
-     */
-    "support_email"?: string | null;
-    /**
-     * Support phone in E.164 format, for example +12125551234. Send null to clear it. This field
-     * is shared across live and all sandboxes. Writing it requires a live-mode credential or a
-     * Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
-     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
-     * maxLength: 16. pattern: ^\+[1-9][0-9]{6,14}$.
-     */
-    "support_phone"?: string | null;
-    /**
-     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
-     * requires a live-mode credential or a Dashboard session in any selected environment. Test
-     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
-     * metadata changes. minLength: 1.
-     */
-    "support_url"?: string | null;
-    /**
-     * Business IANA time zone, such as America/New_York. Defaults for new invoice deadlines,
-     * locations, notifications, and reporting use this zone unless a request supplies one.
-     * Existing resources keep their saved time zone. Omit to leave unchanged; null and empty
-     * values are not accepted. This field is shared across live and all sandboxes. Writing it
-     * requires a live-mode credential or a Dashboard session in any selected environment. Test
-     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
-     * metadata changes. minLength: 1.
-     */
-    "timezone"?: string;
-    /**
-     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
-     * requires a live-mode credential or a Dashboard session in any selected environment. Test
-     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
-     * metadata changes. minLength: 1.
-     */
-    "website_url"?: string | null;
-};
-/** The request body for: Update modifier group. minProperties: 1. */
-export type UpdateModifierGroupRequest = ({
-    /** Whether buyers can select more than one unit of a list modifier. */
-    "allow_quantities"?: boolean;
-    /**
-     * Modifier group version last read by the caller. Required when modifiers is present. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Maximum whole-number quantity for each selected list modifier. Omit it to keep the current
-     * value; send null to clear it. Fractional quantities are not supported. Format: int64.
-     */
-    "max_quantity"?: number | null;
-    /**
-     * Maximum number of distinct list modifiers buyers can select. Omit it to keep the current
-     * value; send null to remove the limit. Format: int32.
-     */
-    "max_selected"?: number | null;
-    /**
-     * Maximum combined whole-number quantity across selected list modifiers. Omit it to keep the
-     * current value; send null to clear it. Fractional quantities are not supported. Format:
-     * int64.
-     */
-    "max_total_quantity"?: number | null;
-    /**
-     * Omitted metadata is unchanged. Objects merge by key, null values delete keys, an empty
-     * object is a no-op, and null clears all metadata. The merged map can contain at most 50 keys.
-     * This operation also limits the metadata object you send, before merging: at most 50 keys,
-     * counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8
-     * bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a
-     * caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
-    /**
-     * Minimum whole-number quantity for each selected list modifier. Omit it to keep the current
-     * value; send null to clear it. Fractional quantities are not supported. Format: int64.
-     */
-    "min_quantity"?: number | null;
-    /**
-     * Minimum number of distinct list modifiers buyers must select. Omit it to keep the current
-     * value; send null to remove the minimum. Format: int32.
-     */
-    "min_selected"?: number | null;
-    /**
-     * Replaces all modifiers atomically. Include modifier_id to retain an existing modifier, omit
-     * the ID to create one, and omit a previous modifier to archive it. Omit the array to leave
-     * modifiers unchanged. An empty array clears modifiers when the group rules permit it. Null is
-     * not accepted. [] (Value): {@link ModifierRequest}. A modifier you supply when creating or
-     * updating a modifier group, such as an add-on with a price change.
-     */
-    "modifiers"?: Array<ModifierRequest>;
-    /**
-     * Name of the modifier group shown to buyers. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Whether selections from this group appear in fulfillment details unless overridden for a
-     * modifier set.
-     */
-    "show_on_fulfillment"?: boolean;
-    /**
-     * Whether selections from this group appear on buyer receipts unless overridden for a modifier
-     * set.
-     */
-    "show_on_receipt"?: boolean;
-    /**
-     * Lifecycle status of the modifier group. Only active groups can be offered to buyers;
-     * archived groups remain readable and cannot be edited. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * Patch text entry rules by field. Omitted fields keep their current values; null clears the
-     * text configuration when the group rules permit it. An empty object is invalid. anyOf[1]
-     * (Value): {@link TextModifierConfigPatchRequest}. Send only text fields to change. Omitted
-     * fields keep their stored values. null clears min_length or max_length. An empty object is
-     * invalid. The merged configuration is validated. minProperties: 1. anyOf[2] (Value): null.
-     */
-    "text"?: ((TextModifierConfigPatchRequest) | (null));
-});
-/** The request body for: Update modifier group. minProperties: 1. */
-export type UpdateModifierGroupRequestInput = ({
-    /** Whether buyers can select more than one unit of a list modifier. */
-    "allow_quantities"?: boolean;
-    /**
-     * Modifier group version last read by the caller. Required when modifiers is present. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Maximum whole-number quantity for each selected list modifier. Omit it to keep the current
-     * value; send null to clear it. Fractional quantities are not supported. Format: int64.
-     */
-    "max_quantity"?: number | null;
-    /**
-     * Maximum number of distinct list modifiers buyers can select. Omit it to keep the current
-     * value; send null to remove the limit. Format: int32.
-     */
-    "max_selected"?: number | null;
-    /**
-     * Maximum combined whole-number quantity across selected list modifiers. Omit it to keep the
-     * current value; send null to clear it. Fractional quantities are not supported. Format:
-     * int64.
-     */
-    "max_total_quantity"?: number | null;
-    /**
-     * Omitted metadata is unchanged. Objects merge by key, null values delete keys, an empty
-     * object is a no-op, and null clears all metadata. The merged map can contain at most 50 keys.
-     * This operation also limits the metadata object you send, before merging: at most 50 keys,
-     * counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8
-     * bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a
-     * caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
-    /**
-     * Minimum whole-number quantity for each selected list modifier. Omit it to keep the current
-     * value; send null to clear it. Fractional quantities are not supported. Format: int64.
-     */
-    "min_quantity"?: number | null;
-    /**
-     * Minimum number of distinct list modifiers buyers must select. Omit it to keep the current
-     * value; send null to remove the minimum. Format: int32.
-     */
-    "min_selected"?: number | null;
-    /**
-     * Replaces all modifiers atomically. Include modifier_id to retain an existing modifier, omit
-     * the ID to create one, and omit a previous modifier to archive it. Omit the array to leave
-     * modifiers unchanged. An empty array clears modifiers when the group rules permit it. Null is
-     * not accepted. [] (Value): {@link ModifierRequestInput}. A modifier you supply when creating
-     * or updating a modifier group, such as an add-on with a price change.
-     */
-    "modifiers"?: Array<ModifierRequestInput>;
-    /**
-     * Name of the modifier group shown to buyers. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Whether selections from this group appear in fulfillment details unless overridden for a
-     * modifier set.
-     */
-    "show_on_fulfillment"?: boolean;
-    /**
-     * Whether selections from this group appear on buyer receipts unless overridden for a modifier
-     * set.
-     */
-    "show_on_receipt"?: boolean;
-    /**
-     * Lifecycle status of the modifier group. Only active groups can be offered to buyers;
-     * archived groups remain readable and cannot be edited. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * Patch text entry rules by field. Omitted fields keep their current values; null clears the
-     * text configuration when the group rules permit it. An empty object is invalid. anyOf[1]
-     * (Value): {@link TextModifierConfigPatchRequestInput}. Send only text fields to change.
-     * Omitted fields keep their stored values. null clears min_length or max_length. An empty
-     * object is invalid. The merged configuration is validated. minProperties: 1. anyOf[2]
-     * (Value): null.
-     */
-    "text"?: ((TextModifierConfigPatchRequestInput) | (null));
-});
-/** The request body for: Update modifier set. minProperties: 1. */
-export type UpdateModifierSetRequest = ({
-    /**
-     * Modifier set version last read by the caller. Required when modifier_groups is present.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Omitted metadata is unchanged. Objects merge by key, null values delete keys, an empty
-     * object is a no-op, and null clears all metadata. The merged map can contain at most 50 keys.
-     * This operation also limits the metadata object you send, before merging: at most 50 keys,
-     * counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8
-     * bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a
-     * caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
-    /**
-     * Replaces the set's group entries atomically. Include modifier_set_group_id to retain an
-     * entry or omit it to create one. Entries omitted from the array are removed. Omit the array
-     * to leave entries unchanged; send [] to clear them. [] (Value): {@link
-     * ModifierSetGroupRequest}. A modifier group you add to a modifier set, either an existing
-     * group by ID or a new inline group, with selection limits and overrides.
-     */
-    "modifier_groups"?: Array<ModifierSetGroupRequest>;
-    /**
-     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
-     * sets remain readable and cannot be edited. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-});
-/** The request body for: Update modifier set. minProperties: 1. */
-export type UpdateModifierSetRequestInput = ({
-    /**
-     * Modifier set version last read by the caller. Required when modifier_groups is present.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Omitted metadata is unchanged. Objects merge by key, null values delete keys, an empty
-     * object is a no-op, and null clears all metadata. The merged map can contain at most 50 keys.
-     * This operation also limits the metadata object you send, before merging: at most 50 keys,
-     * counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8
-     * bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a
-     * caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
-    /**
-     * Replaces the set's group entries atomically. Include modifier_set_group_id to retain an
-     * entry or omit it to create one. Entries omitted from the array are removed. Omit the array
-     * to leave entries unchanged; send [] to clear them. [] (Value): {@link
-     * ModifierSetGroupRequestInput}. A modifier group you add to a modifier set, either an
-     * existing group by ID or a new inline group, with selection limits and overrides.
-     */
-    "modifier_groups"?: Array<ModifierSetGroupRequestInput>;
-    /**
-     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
-     * sets remain readable and cannot be edited. Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-});
-/** The request body for: Update order charge. minProperties: 1. */
-export type UpdateOrderChargeRequest = ({
-    /**
-     * Replacement fixed charge amount in the order currency. The amount and every computed order
-     * amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
-     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
-     * responsible input field. Lower payment option limits can apply. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money"?: MoneyValue;
-    /**
-     * The amount a percent charge is calculated from. Value enum: "subtotal_pre_discount",
-     * "subtotal_post_discount".
-     */
-    "calculation_basis"?: "subtotal_pre_discount" | "subtotal_post_discount" | (string & {});
-    /** Send null to clear description. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Optional order version from the last order read. The mutation fails if the order changed.
-     * Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Send null to unlink the fulfillment. minLength: 1. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. Send null to clear all metadata. anyOf[1] (Value): {@link MetadataPatchRequest}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * What the buyer sees for this charge at checkout and on receipts. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Percentage points of the base `calculation_basis` names, such as `3` for 3%. Fixed charges
-     * use `amount_money` instead. multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /**
-     * How tax applies to this charge. Tax settings for an order charge calculated by Flint or
-     * supplied by you, including the charge's tax category and whether it is taxable.
-     */
-    "tax"?: OrderCalculatedChargeTax;
-    /**
-     * What the charge is for. It classifies the charge in reporting and sets its default tax
-     * category. Value enum: "service_fee", "delivery_fee", "shipping_fee", "handling_fee",
-     * "packaging_fee", "small_order_fee", "service_area_fee", "setup_fee", "installation_fee",
-     * "cleaning_fee", "booking_fee", "reservation_fee", "ticket_fee", "fulfillment_fee",
-     * "restocking_fee", "rush_fee", "other".
-     */
-    "type"?: "service_fee"
-        | "delivery_fee"
-        | "shipping_fee"
-        | "handling_fee"
-        | "packaging_fee"
-        | "small_order_fee"
-        | "service_area_fee"
-        | "setup_fee"
-        | "installation_fee"
-        | "cleaning_fee"
-        | "booking_fee"
-        | "reservation_fee"
-        | "ticket_fee"
-        | "fulfillment_fee"
-        | "restocking_fee"
-        | "rush_fee"
-        | "other"
-        | (string & {});
-});
-/** The request body for: Update order charge. minProperties: 1. */
-export type UpdateOrderChargeRequestInput = ({
-    /**
-     * Replacement fixed charge amount in the order currency. The amount and every computed order
-     * amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
-     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
-     * responsible input field. Lower payment option limits can apply. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money"?: MoneyValueInput;
-    /**
-     * The amount a percent charge is calculated from. Value enum: "subtotal_pre_discount",
-     * "subtotal_post_discount".
-     */
-    "calculation_basis"?: "subtotal_pre_discount" | "subtotal_post_discount";
-    /** Send null to clear description. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Optional order version from the last order read. The mutation fails if the order changed.
-     * Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Send null to unlink the fulfillment. minLength: 1. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. Send null to clear all metadata. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * What the buyer sees for this charge at checkout and on receipts. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Percentage points of the base `calculation_basis` names, such as `3` for 3%. Fixed charges
-     * use `amount_money` instead. multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /**
-     * How tax applies to this charge. Tax settings for an order charge calculated by Flint or
-     * supplied by you, including the charge's tax category and whether it is taxable.
-     */
-    "tax"?: OrderCalculatedChargeTaxRequestInput;
-    /**
-     * What the charge is for. It classifies the charge in reporting and sets its default tax
-     * category. Value enum: "service_fee", "delivery_fee", "shipping_fee", "handling_fee",
-     * "packaging_fee", "small_order_fee", "service_area_fee", "setup_fee", "installation_fee",
-     * "cleaning_fee", "booking_fee", "reservation_fee", "ticket_fee", "fulfillment_fee",
-     * "restocking_fee", "rush_fee", "other".
-     */
-    "type"?: "service_fee"
-        | "delivery_fee"
-        | "shipping_fee"
-        | "handling_fee"
-        | "packaging_fee"
-        | "small_order_fee"
-        | "service_area_fee"
-        | "setup_fee"
-        | "installation_fee"
-        | "cleaning_fee"
-        | "booking_fee"
-        | "reservation_fee"
-        | "ticket_fee"
-        | "fulfillment_fee"
-        | "restocking_fee"
-        | "rush_fee"
-        | "other";
+    "taxability_reason"?: "reverse_charge";
 })
     & ({
-    "amount_money"?: never;
-} | {
-    "percent"?: never;
+    "flat_money"?: never;
 });
-/** The request body for: Update order. minProperties: 1. */
-export type UpdateOrderRequest = ({
+export type TaxComponentRequestPreviousAttributes = {
     /**
-     * Buyer-provided note about this order, such as a gift message or purchase preference. Send
-     * null to clear it. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "percentage". anyOf[1] (Value): string. How the tax is figured: a percentage of the taxable
+     * amount, or a fixed amount. Value enum: "percentage". anyOf[2] (Value): null.
      */
-    "buyer_note"?: string | null;
+    "calculation_type"?: (("percentage" | (string & {})) | (null));
     /**
-     * Defaults to keep, preserving frozen prices. Send reprice with an explicit non-null
-     * customer_id to refresh every catalog variant line on an open, unpaid order. Reassigning
-     * resolves the new customer’s direct list, then segment list, then variant pricing.
-     * Subscription-owned prices remain locked. If any catalog line’s variant is no longer for
-     * sale, reprice is refused; remove that line first. Default: "keep". Value enum: "keep",
-     * "reprice".
+     * The fixed tax amount in the order currency. Send it with a `flat_amount` component; a
+     * `percentage` component doesn't take it. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      */
-    "catalog_price_behavior"?: "keep" | "reprice" | (string & {});
+    "flat_money"?: ((MoneyValuePreviousAttributes) | (null));
     /**
-     * Customer to attach. Cannot be null or cleared. Reassignment requires catalog_price_behavior:
-     * reprice, which resolves the new customer’s direct list, then segment list, then variant
-     * pricing. minLength: 1. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * The taxing jurisdiction this component's tax is owed to. anyOf[1] (Value): {@link
+     * TaxJurisdictionPreviousAttributes}. anyOf[2] (Value): null.
      */
-    "customer_id"?: string;
+    "jurisdiction"?: ((TaxJurisdictionPreviousAttributes) | (null));
     /**
-     * Complete replacement delivery preference. Omit to leave unchanged. Requires
-     * expected_version, orders-write and delivery-write. Send null to clear a provisional
-     * direct-order selection, its charge and hold. Draft invoice orders are allowed until issue;
-     * checkout-owned, subscription-owned, paid and locked orders are refused. Change delivery
-     * separately from delivery_destination, handover and shipping charge calculations. anyOf[1]
-     * (Value): {@link OrderDeliveryRequest}. Complete delivery preference to quote and select
-     * together with the order's delivery charge and inventory hold. anyOf[2] (Value): null.
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Send it with a `percentage` component; a `flat_amount` component doesn't take it. anyOf[1]
+     * (Value): number. Tax rate in percentage points, from 0 to 100 with up to four decimal
+     * places: `6.5` is 6.5%. Send it with a `percentage` component; a `flat_amount` component
+     * doesn't take it. minimum: 0. maximum: 100. multipleOf: 0.0001. anyOf[2] (Value): null.
      */
-    "delivery"?: ((OrderDeliveryRequest) | (null));
+    "percent"?: ((number) | (null));
     /**
-     * Complete replacement destination. Allowed while the order is open and unpaid and no delivery
-     * selection controls it. A merchant may also correct a paid subscription signup or renewal
-     * before shipment by sending expected_version, when the committed delivery methods remain
-     * eligible and shipping and tax totals stay the same. A paid destination cannot be cleared.
-     * Send null to clear an unpaid order's delivery destination. anyOf[1] (Value): {@link
-     * OrderDeliveryDestinationRequest}. The delivery destination you set when creating or updating
-     * an order, with an address and an optional recipient. anyOf[2] (Value): null.
+     * The kind of tax this component collects. Value enum: "sales_tax", "use_tax", "vat", "gst",
+     * "hst", "pst", "qst". anyOf[1] (Value): string. The kind of tax this component collects.
+     * Value enum: "sales_tax", "use_tax", "vat", "gst", "hst", "pst", "qst". anyOf[2] (Value):
+     * null.
      */
-    "delivery_destination"?: ((OrderDeliveryDestinationRequest) | (null));
+    "tax_type"?: (("sales_tax" | "use_tax" | "vat" | "gst" | "hst" | "pst" | "qst" | (string & {})) | (null));
     /**
-     * Order version from the last order read. Required when sending delivery or correcting a paid
-     * delivery destination. Optional for other updates; when supplied, the update fails if the
-     * order changed. Format: int64. minimum: 1.
+     * Optional reverse-charge treatment. Requires percent 0 and a non-US jurisdiction. Value enum:
+     * "reverse_charge". anyOf[1] (Value): string. Optional reverse-charge treatment. Requires
+     * percent 0 and a non-US jurisdiction. Value enum: "reverse_charge". anyOf[2] (Value): null.
      */
-    "expected_version"?: number;
+    "taxability_reason"?: (("reverse_charge" | (string & {})) | (null));
+};
+/** One tax component in a `TaxCalculationInput`: a jurisdiction, tax type, and percent. */
+export type TaxComponentRequestRequestInput = ({
     /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear
-     * external_reference_id. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * How the tax is figured: a percentage of the taxable amount, or a fixed amount. Value enum:
+     * "percentage".
      */
-    "external_reference_id"?: string | null;
+    "calculation_type"?: "percentage";
     /**
-     * Carry-out handover to set or replace. Allowed while the order is open, nothing is paid, and
-     * no checkout session or delivery selection controls its delivery. Can't be combined with
-     * delivery_destination. Send null to clear it. anyOf[1] (Value): {@link OrderHandover}. Every
-     * physical item is handed to the buyer at this location when the order is paid. Replaces a
-     * delivery selection. anyOf[2] (Value): null.
+     * The fixed tax amount in the order currency. Send it with a `flat_amount` component; a
+     * `percentage` component doesn't take it. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
      */
-    "handover"?: ((OrderHandover) | (null));
+    "flat_money"?: MoneyValueInput;
     /**
-     * Internal note about this order, visible only to the merchant. Send null to clear it.
-     * Surrounding whitespace is trimmed before length validation. A supplied value cannot be
-     * blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
+     * The taxing jurisdiction this component's tax is owed to. A taxing jurisdiction with its
+     * level, such as state or city, name, state, and country.
      */
-    "internal_note"?: string | null;
+    "jurisdiction": TaxJurisdictionRequestInput;
     /**
-     * Where tracked demand is routed. When no source is stored or sent, Flint uses
-     * settings.inventory.default_routing_source, then the active Location in the current
-     * environment that has had inventory allocation enabled the longest. If no Location is
-     * eligible, send a routing source or configure the merchant default. The order stores the
-     * resolved source. Where you want inventory routed from: a fixed Location, an inventory
-     * allocation policy, or one policy revision, selected by `type`.
+     * Tax rate in percentage points, from 0 to 100 with up to four decimal places: `6.5` is 6.5%.
+     * Send it with a `percentage` component; a `flat_amount` component doesn't take it. minimum:
+     * 0. maximum: 100. multipleOf: 0.0001.
      */
-    "inventory_routing_source"?: InventoryRoutingSourceRequest;
+    "percent": number;
     /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. Send null to clear caller-owned metadata and preserve Flint-managed keys. anyOf[1]
-     * (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
+     * The kind of tax this component collects. Value enum: "sales_tax", "use_tax", "vat", "gst",
+     * "hst", "pst", "qst".
      */
-    "metadata"?: ((MetadataPatchRequest) | (null));
+    "tax_type": "sales_tax" | "use_tax" | "vat" | "gst" | "hst" | "pst" | "qst";
     /**
-     * Requested tip to set or replace. Send null to clear the current requested tip. Refused with
-     * ACTION_NOT_ALLOWED and reason payment_collected once a payment's capture has set its own
-     * tip. anyOf[1] (Value): {@link CreateOrderTip}. Requested tip expressed as either a flat
-     * amount or a percentage. Send exactly one of amount_money or percent. anyOf[2] (Value): null.
+     * Optional reverse-charge treatment. Requires percent 0 and a non-US jurisdiction. Value enum:
+     * "reverse_charge".
      */
-    "requested_tip"?: ((CreateOrderTip) | (null) | (unknown));
-    /**
-     * Tax settings for the order. Changes to an order's tax settings: whether tax is enabled, the
-     * calculation, the location, the exemption selection, and per-line-item or per-charge
-     * calculations.
-     */
-    "tax"?: OrderTaxUpdateRequest;
+    "taxability_reason"?: "reverse_charge";
+})
+    & ({
+    "flat_money"?: never;
 });
-/** The request body for: Update order. minProperties: 1. */
-export type UpdateOrderRequestInput = ({
+/**
+ * The environment's automatic sales tax connection. Before a record exists, identity, version and
+ * timestamps are omitted. Read-time business-detail changes and provider pauses do not advance
+ * version or send webhooks. Status_reason and supported_actions can also change with the clock as
+ * registrations end, without a version change or webhook.
+ */
+export type TaxConnection = {
     /**
-     * Buyer-provided note about this order, such as a gift message or purchase preference. Send
-     * null to clear it. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
+     * Current automatic-tax coverage, independent of the seller's registrations. Sorted by
+     * country. Unsupported countries or categories require external tax. [] (Value): {@link
+     * TaxCountryCoverage}. A country and the categories automatic tax can calculate there.
      */
-    "buyer_note"?: string | null;
+    "coverage": Array<TaxCountryCoverage>;
     /**
-     * Defaults to keep, preserving frozen prices. Send reprice with an explicit non-null
-     * customer_id to refresh every catalog variant line on an open, unpaid order. Reassigning
-     * resolves the new customer’s direct list, then segment list, then variant pricing.
-     * Subscription-owned prices remain locked. If any catalog line’s variant is no longer for
-     * sale, reprice is refused; remove that line first. Default: "keep". Value enum: "keep",
-     * "reprice".
+     * When the connection record was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "catalog_price_behavior"?: "keep" | "reprice";
+    "created_at"?: string;
     /**
-     * Customer to attach. Cannot be null or cleared. Reassignment requires catalog_price_behavior:
-     * reprice, which resolves the new customer’s direct list, then segment list, then variant
-     * pricing. minLength: 1. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * Current statements the seller must agree to before connecting. Ordered seller disclosure
+     * rendered with the merchant's effective automatic tax fee.
      */
-    "customer_id"?: string;
+    "disclosure": TaxConnectionDisclosure;
     /**
-     * Complete replacement delivery preference. Omit to leave unchanged. Requires
-     * expected_version, orders-write and delivery-write. Send null to clear a provisional
-     * direct-order selection, its charge and hold. Draft invoice orders are allowed until issue;
-     * checkout-owned, subscription-owned, paid and locked orders are refused. Change delivery
-     * separately from delivery_destination, handover and shipping charge calculations. anyOf[1]
-     * (Value): {@link OrderDeliveryRequestInput}. Complete delivery preference to quote and select
-     * together with the order's delivery charge and inventory hold. anyOf[2] (Value): null.
+     * Legal business address used as the tax origin. In live mode, comes from processor-verified
+     * onboarding details before connect and the tax account snapshot once connected. In sandboxes,
+     * uses an explicit legal_address supplied at connect, otherwise verified live details or the
+     * merchant profile, and retains the attested snapshot for retries and reconnects. `null` when
+     * no legal address is available. anyOf[1] (Value): {@link Address}. A postal address. Every
+     * address has country. Addresses Flint checked as complete (customer and saved addresses,
+     * merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient
+     * and pickup addresses) always have line1 and city, and US ones always have state and
+     * postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold
+     * only what was provided, such as postal_code and country. anyOf[2] (Value): null.
      */
-    "delivery"?: ((OrderDeliveryRequestInput) | (null));
+    "legal_address": ((Address) | (null));
     /**
-     * Complete replacement destination. Allowed while the order is open and unpaid and no delivery
-     * selection controls it. A merchant may also correct a paid subscription signup or renewal
-     * before shipment by sending expected_version, when the committed delivery methods remain
-     * eligible and shipping and tax totals stay the same. A paid destination cannot be cleared.
-     * Send null to clear an unpaid order's delivery destination. anyOf[1] (Value): {@link
-     * OrderDeliveryDestinationRequestInput}. The delivery destination you set when creating or
-     * updating an order, with an address and an optional recipient. anyOf[2] (Value): null.
+     * Legal business name verified by the payment processor, which can differ from the
+     * merchant-entered Merchant.business_name. Before connect, comes from verified onboarding
+     * details; once connected, comes from the tax account snapshot. In sandboxes, uses verified
+     * live details when available, otherwise the merchant profile, and retains the connected
+     * snapshot. Omitted when no name is available.
      */
-    "delivery_destination"?: ((OrderDeliveryDestinationRequestInput) | (null));
+    "legal_business_name"?: string;
     /**
-     * Order version from the last order read. Required when sending delivery or correcting a paid
-     * delivery destination. Optional for other updates; when supplied, the update fails if the
-     * order changed. Format: int64. minimum: 1.
+     * The seller's recorded agreement to the disclosure. `null` when no connect has recorded one.
+     * anyOf[1] (Value): {@link TaxConnectionSellerAttestation}. The disclosure the seller agreed
+     * to and when Flint recorded that agreement. anyOf[2] (Value): null.
      */
-    "expected_version"?: number;
+    "seller_attestation": ((TaxConnectionSellerAttestation) | (null));
     /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear
-     * external_reference_id. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * Whether automatic tax is connected and can calculate tax. Value enum: "not_connected",
+     * "provisioning", "active", "attention_required", "disabled".
      */
-    "external_reference_id"?: string | null;
+    "status": "not_connected" | "provisioning" | "active" | "attention_required" | "disabled" | (string & {});
     /**
-     * Carry-out handover to set or replace. Allowed while the order is open, nothing is paid, and
-     * no checkout session or delivery selection controls its delivery. Can't be combined with
-     * delivery_destination. Send null to clear it. anyOf[1] (Value): {@link
-     * OrderHandoverRequestInput}. Every physical item is handed to the buyer at this location when
-     * the order is paid. Replaces a delivery selection. anyOf[2] (Value): null.
+     * Machine-readable detail for `not_connected` or `attention_required`. `null` when no reason
+     * applies. Unknown reasons normalize to `other`. Value enum: "not_offered",
+     * "business_address_required", "onboarding_required", "seller_origin_unsupported",
+     * "tax_category_required", "registration_required", "temporarily_unavailable",
+     * "setup_incomplete", "registration_rejected", "business_details_changed", "support_required",
+     * "disconnected", "other", null.
      */
-    "handover"?: ((OrderHandoverRequestInput) | (null));
+    "status_reason": "not_offered"
+        | "business_address_required"
+        | "onboarding_required"
+        | "seller_origin_unsupported"
+        | "tax_category_required"
+        | "registration_required"
+        | "temporarily_unavailable"
+        | "setup_incomplete"
+        | "registration_rejected"
+        | "business_details_changed"
+        | "support_required"
+        | "disconnected"
+        | "other"
+        | null
+        | (string & {})
+        | null;
     /**
-     * Internal note about this order, visible only to the merchant. Send null to clear it.
-     * Surrounding whitespace is trimmed before length validation. A supplied value cannot be
-     * blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
+     * Lists connect when setup can complete, including by supplying legal_address in test mode and
+     * disconnect when automatic tax can be turned off, based on the connection state for every
+     * credential. An empty array means neither action is available. Performing either action
+     * requires settings.write. [] enum: "connect", "disconnect". [] (Value): string. Value enum:
+     * "connect", "disconnect".
      */
-    "internal_note"?: string | null;
+    "supported_actions": Array<"connect" | "disconnect" | (string & {})>;
     /**
-     * Where tracked demand is routed. When no source is stored or sent, Flint uses
-     * settings.inventory.default_routing_source, then the active Location in the current
-     * environment that has had inventory allocation enabled the longest. If no Location is
-     * eligible, send a routing source or configure the merchant default. The order stores the
-     * resolved source. Where you want inventory routed from: a fixed Location, an inventory
-     * allocation policy, or one policy revision, selected by `type`.
+     * Flint tax connection ID. Present once the first registration or connection creates a record.
+     * Example: "tcn_01KEZF7C007Y42FMVNHV3P27QN".
      */
-    "inventory_routing_source"?: InventoryRoutingSourceRequestInput;
+    "tax_connection_id"?: string;
     /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. Send null to clear caller-owned metadata and preserve Flint-managed keys. anyOf[1]
-     * (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
+     * When the connection record's public state last changed. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
      */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
+    "updated_at"?: string;
     /**
-     * Requested tip to set or replace. Send null to clear the current requested tip. Refused with
-     * ACTION_NOT_ALLOWED and reason payment_collected once a payment's capture has set its own
-     * tip. anyOf[1] (Value): {@link CreateOrderTipInput}. Requested tip expressed as either a flat
-     * amount or a percentage. Send exactly one of amount_money or percent. anyOf[2] (Value): null.
+     * Current resource version. Send as expected_version to reject a write based on an older
+     * version. Format: uint64. minimum: 1.
      */
-    "requested_tip"?: ((CreateOrderTipInput) | (null));
+    "version"?: number;
+};
+export type TaxConnectionConnectParams = (InputValue<ConnectTaxConnectionRequestInput>);
+export type TaxConnectionCreateRegistrationParams = (InputValue<CreateTaxRegistrationRequestInput>);
+export type TaxConnectionDeleteRegistrationParams = {
     /**
-     * Tax settings for the order. Changes to an order's tax settings: whether tax is enabled, the
-     * calculation, the location, the exemption selection, and per-line-item or per-charge
-     * calculations.
+     * Registration version last read by the caller. Omit to delete the current registration.
+     * Format: uint64. minimum: 1. maximum: 9007199254740991.
      */
-    "tax"?: OrderTaxUpdateRequestInput;
-});
-/** The request body for: Update package item. minProperties: 1. */
-export type UpdatePackageItemRequest = {
+    "expected_version"?: InputValue<number>;
+};
+/** Ordered seller disclosure rendered with the merchant's effective automatic tax fee. */
+export type TaxConnectionDisclosure = {
     /**
-     * Bundle component to pack on this order line in the fulfillment. Every PATCH of a bundle line
-     * requires its component ID, including when the fulfillment has only one component for the
-     * line. Send null for a non-bundle line. minLength: 1. Example:
-     * "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * Statements in display order. The seller must agree to every statement. [] (Value): {@link
+     * TaxDisclosureStatement}. One statement of the seller disclosure.
      */
-    "bundle_component_id"?: string | null;
+    "statements": Array<TaxDisclosureStatement>;
+    /** Opaque version of the exact rendered statements. Do not parse it. */
+    "version": string;
+};
+export type TaxConnectionDisclosurePreviousAttributes = {
     /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
+     * Statements in display order. The seller must agree to every statement. anyOf[1] (Value):
+     * Array of {@link TaxDisclosureStatementPreviousAttributes}. Statements in display order. The
+     * seller must agree to every statement. anyOf[1][] (Value): {@link
+     * TaxDisclosureStatementPreviousAttributes}. anyOf[2] (Value): null.
      */
-    "expected_version"?: number;
+    "statements"?: ((Array<TaxDisclosureStatementPreviousAttributes>) | (null));
     /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * Opaque version of the exact rendered statements. Do not parse it. anyOf[1] (Value): string.
+     * Opaque version of the exact rendered statements. Do not parse it. anyOf[2] (Value): null.
+     */
+    "version"?: ((string) | (null));
+};
+export type TaxConnectionDisconnectParams = (InputValue<DisconnectTaxConnectionRequestInput>);
+export type TaxConnectionGetParams = {};
+export type TaxConnectionGetRegistrationParams = {};
+export type TaxConnectionListRegistrationsParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 100. minimum: 1. maximum:
+     * 100. Default: 100.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Return registrations with these statuses. Removed registrations never list. Values are
+     * trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values
+     * within this filter are ORed; separate filters are ANDed. [] enum: "pending", "scheduled",
+     * "active", "ended", "rejected", "removed". Value enum: "pending", "scheduled", "active",
+     * "ended", "rejected", "removed". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "pending", "scheduled", "active", "ended", "rejected", "removed". anyOf[1][] (Value):
+     * string. Value enum: "pending", "scheduled", "active", "ended", "rejected", "removed".
+     * anyOf[2] (Value): string. Value enum: "pending", "scheduled", "active", "ended", "rejected",
+     * "removed".
+     */
+    "status"?: InputValue<("pending" | "scheduled" | "active" | "ended" | "rejected" | "removed")
+        | readonly ("pending" | "scheduled" | "active" | "ended" | "rejected" | "removed")[]>;
+    /**
+     * Return registrations in these US states, given by two-letter ISO 3166-2 code without the
+     * `US-` prefix. Values match case-sensitively and intersect the status filter. Values are
+     * trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values
+     * within this filter are ORed; separate filters are ANDed. [] enum: "BC", "MB", "QC", "SK",
+     * "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA",
+     * "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "NE", "NV", "NJ", "NM", "NY",
+     * "NC", "ND", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV",
+     * "WI", "WY". Value enum: "BC", "MB", "QC", "SK", "AL", "AK", "AZ", "AR", "CA", "CO", "CT",
+     * "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI",
+     * "MN", "MS", "MO", "NE", "NV", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "PA", "RI", "SC",
+     * "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1] (Value): Array of
+     * string. minItems: 1. [] enum: "BC", "MB", "QC", "SK", "AL", "AK", "AZ", "AR", "CA", "CO",
+     * "CT", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA",
+     * "MI", "MN", "MS", "MO", "NE", "NV", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "PA", "RI",
+     * "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[1][] (Value):
+     * string. A US state, given by its two-letter ISO 3166-2 code without the `US-` prefix. Value
+     * enum: "BC", "MB", "QC", "SK", "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DC", "FL", "GA",
+     * "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO",
+     * "NE", "NV", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX",
+     * "UT", "VT", "VA", "WA", "WV", "WI", "WY". anyOf[2] (Value): string. A US state, given by its
+     * two-letter ISO 3166-2 code without the `US-` prefix. Value enum: "BC", "MB", "QC", "SK",
+     * "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA",
+     * "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "NE", "NV", "NJ", "NM", "NY",
+     * "NC", "ND", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV",
+     * "WI", "WY".
+     */
+    "state"?: InputValue<("BC"
+        | "MB"
+        | "QC"
+        | "SK"
+        | "AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "NE"
+        | "NV"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY")
+        | readonly ("BC"
+        | "MB"
+        | "QC"
+        | "SK"
+        | "AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "NE"
+        | "NV"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY")[]>;
+};
+/** A response containing `TaxConnection` data. */
+export type TaxConnectionResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The environment's
+     * automatic sales tax connection. Before a record exists, identity, version and timestamps are
+     * omitted. Read-time business-detail changes and provider pauses do not advance version or
+     * send webhooks. Status_reason and supported_actions can also change with the clock as
+     * registrations end, without a version change or webhook.
+     */
+    "data": TaxConnection;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The disclosure the seller agreed to and when Flint recorded that agreement. */
+export type TaxConnectionSellerAttestation = {
+    /**
+     * When Flint recorded the seller's agreement. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "attested_at": string;
+    /** Opaque version of the disclosure the seller agreed to. */
+    "disclosure_version": string;
+};
+export type TaxConnectionSellerAttestationPreviousAttributes = {
+    /**
+     * When Flint recorded the seller's agreement. anyOf[1] (Value): string. When Flint recorded
+     * the seller's agreement. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
      * (Value): null.
      */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity"?: number;
+    "attested_at"?: ((string) | (null));
+    /**
+     * Opaque version of the disclosure the seller agreed to. anyOf[1] (Value): string. Opaque
+     * version of the disclosure the seller agreed to. anyOf[2] (Value): null.
+     */
+    "disclosure_version"?: ((string) | (null));
 };
-/** The request body for: Update package item. minProperties: 1. */
-export type UpdatePackageItemRequestInput = {
+export type TaxConnectionUpdateRegistrationParams = (UpdateTaxRegistrationRequestInput);
+export type TaxConnectionUpdatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "coverage": Array<TaxCountryCoverage>;
+            "created_at"?: string;
+            "disclosure": TaxConnectionDisclosure;
+            "legal_address": ((Address) | (null));
+            "legal_business_name"?: string;
+            "seller_attestation": ((TaxConnectionSellerAttestation) | (null));
+            "status": "not_connected" | "provisioning" | "active" | "attention_required" | "disabled" | (string & {});
+            "status_reason": "not_offered"
+                | "business_address_required"
+                | "onboarding_required"
+                | "seller_origin_unsupported"
+                | "tax_category_required"
+                | "registration_required"
+                | "temporarily_unavailable"
+                | "setup_incomplete"
+                | "registration_rejected"
+                | "business_details_changed"
+                | "support_required"
+                | "disconnected"
+                | "other"
+                | null
+                | (string & {})
+                | null;
+            "supported_actions": Array<"connect" | "disconnect" | (string & {})>;
+            "tax_connection_id"?: string;
+            "updated_at"?: string;
+            "version"?: number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "coverage"?: ((Array<TaxCountryCoveragePreviousAttributes>) | (null));
+            "created_at"?: ((string) | (null));
+            "disclosure"?: ((TaxConnectionDisclosurePreviousAttributes) | (null));
+            "legal_address"?: ((AddressPreviousAttributes) | (null));
+            "legal_business_name"?: ((string) | (null));
+            "seller_attestation"?: ((TaxConnectionSellerAttestationPreviousAttributes) | (null));
+            "status"?: (("not_connected" | "provisioning" | "active" | "attention_required" | "disabled" | (string & {}))
+                | (null));
+            "status_reason"?: (("not_offered"
+                | "business_address_required"
+                | "onboarding_required"
+                | "seller_origin_unsupported"
+                | "tax_category_required"
+                | "registration_required"
+                | "temporarily_unavailable"
+                | "setup_incomplete"
+                | "registration_rejected"
+                | "business_details_changed"
+                | "support_required"
+                | "disconnected"
+                | "other"
+                | null
+                | (string & {}))
+                | (null));
+            "supported_actions"?: ((Array<"connect" | "disconnect" | (string & {})>) | (null));
+            "tax_connection_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "tax_connection.updated";
+})
+    & {
+    "event_type": "tax_connection.updated";
+});
+/** A country and the categories automatic tax can calculate there. */
+export type TaxCountryCoverage = {
     /**
-     * Bundle component to pack on this order line in the fulfillment. Every PATCH of a bundle line
-     * requires its component ID, including when the fulfillment has only one component for the
-     * line. Send null for a non-bundle line. minLength: 1. Example:
-     * "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * all covers supported line and charge categories; digital covers digital_goods, software and
+     * saas. Canada, EU member states, GB, AU and NZ use digital, so they do not cover services,
+     * professional_services or taxable charges. Value enum: "all", "digital".
      */
-    "bundle_component_id"?: string | null;
+    "category_scope": "all" | "digital" | (string & {});
     /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
+     * ISO 3166-1 alpha-2 destination country. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$.
+     * Example: "US".
      */
-    "expected_version"?: number;
+    "country": string;
+};
+export type TaxCountryCoveragePreviousAttributes = {
     /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * all covers supported line and charge categories; digital covers digital_goods, software and
+     * saas. Canada, EU member states, GB, AU and NZ use digital, so they do not cover services,
+     * professional_services or taxable charges. Value enum: "all", "digital". anyOf[1] (Value):
+     * string. all covers supported line and charge categories; digital covers digital_goods,
+     * software and saas. Canada, EU member states, GB, AU and NZ use digital, so they do not cover
+     * services, professional_services or taxable charges. Value enum: "all", "digital". anyOf[2]
      * (Value): null.
      */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity"?: number;
+    "category_scope"?: (("all" | "digital" | (string & {})) | (null));
+    /**
+     * ISO 3166-1 alpha-2 destination country. anyOf[1] (Value): string. ISO 3166-1 alpha-2
+     * destination country. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US".
+     * anyOf[2] (Value): null.
+     */
+    "country"?: ((string) | (null));
 };
-/** The request body for: Update package. minProperties: 1. */
-export type UpdatePackageRequest = {
-    /** Send null to clear it. minLength: 1. */
-    "carrier"?: string | null;
+/** VAT on an issued document converted into the currency of the country whose VAT is charged. */
+export type TaxCurrencyConversion = {
     /**
-     * Dimensions of the package. anyOf[1] (Value): {@link Dimensions}. Package or item dimensions
-     * as `length`, `width`, and `height` in the given `unit`. anyOf[2] (Value): null.
+     * ISO 4217 code of the currency the VAT is stated in: the euro or the member state's national
+     * currency in the EU, sterling in the UK. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+     * Example: "USD".
      */
-    "dimensions"?: ((Dimensions) | (null));
+    "currency": string;
     /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * Units of currency for one unit of the invoice currency, rounded half up to at most 10
+     * decimal places. tax_money and taxable_money are calculated from this value.
+     * exclusiveMinimum: 0.
      */
-    "expected_delivery_at"?: string | null;
-    /** Optional resource version last read by the caller. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
+    "exchange_rate": number;
     /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * The ECB reference day, or the first day of the month an HMRC rate covers. Format: date.
+     * Example: "2026-08-02".
      */
-    "external_reference_id"?: string | null;
+    "rate_date": string;
+    /** Who published the rate. Ignore values you don't recognize. Value enum: "ecb", "hmrc". */
+    "rate_source": "ecb" | "hmrc" | (string & {});
     /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. Send null to clear it. minLength: 1.
+     * The document's VAT for this currency: VAT summed in the invoice currency, times
+     * exchange_rate, rounded half up to the currency's minor units. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
      */
-    "external_system"?: string | null;
+    "tax_money": MoneyValue;
     /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. Send null to clear it.
+     * The amount the VAT was charged on, converted the same way. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "taxable_money": MoneyValue;
+};
+export type TaxCurrencyConversionPreviousAttributes = {
+    /**
+     * ISO 4217 code of the currency the VAT is stated in: the euro or the member state's national
+     * currency in the EU, sterling in the UK. anyOf[1] (Value): string. ISO 4217 code of the
+     * currency the VAT is stated in: the euro or the member state's national currency in the EU,
+     * sterling in the UK. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * anyOf[2] (Value): null.
+     */
+    "currency"?: ((string) | (null));
+    /**
+     * Units of currency for one unit of the invoice currency, rounded half up to at most 10
+     * decimal places. tax_money and taxable_money are calculated from this value. anyOf[1]
+     * (Value): number. Units of currency for one unit of the invoice currency, rounded half up to
+     * at most 10 decimal places. tax_money and taxable_money are calculated from this value.
+     * exclusiveMinimum: 0. anyOf[2] (Value): null.
+     */
+    "exchange_rate"?: ((number) | (null));
+    /**
+     * The ECB reference day, or the first day of the month an HMRC rate covers. anyOf[1] (Value):
+     * string. The ECB reference day, or the first day of the month an HMRC rate covers. Format:
+     * date. Example: "2026-08-02". anyOf[2] (Value): null.
+     */
+    "rate_date"?: ((string) | (null));
+    /**
+     * Who published the rate. Ignore values you don't recognize. Value enum: "ecb", "hmrc".
+     * anyOf[1] (Value): string. Who published the rate. Ignore values you don't recognize. Value
+     * enum: "ecb", "hmrc". anyOf[2] (Value): null.
+     */
+    "rate_source"?: (("ecb" | "hmrc" | (string & {})) | (null));
+    /**
+     * The document's VAT for this currency: VAT summed in the invoice currency, times
+     * exchange_rate, rounded half up to the currency's minor units. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The amount the VAT was charged on, converted the same way. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "taxable_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
+/** The calculation an order uses when its request leaves `tax.calculation` unset. */
+export type TaxDefaultCalculation = {
+    /**
+     * Where an external order's components come from: `provided` (the default) when you send them,
+     * or `callback` when Flint asks the selected tax calculation callback. Present only with mode
+     * `external`. Value enum: "provided", "callback".
+     */
+    "components_source"?: "provided" | "callback" | (string & {});
+    /**
+     * `automatic` calculates tax through the tax connection. `external` uses tax components from
+     * `components_source`. Value enum: "automatic", "external".
+     */
+    "mode": "automatic" | "external" | (string & {});
+};
+/** The calculation an order uses when its request leaves `tax.calculation` unset. */
+export type TaxDefaultCalculationRequestInput = {
+    /**
+     * Where an external order's components come from: `provided` (the default) when you send them,
+     * or `callback` when Flint asks the selected tax calculation callback. Present only with mode
+     * `external`. Value enum: "provided", "callback".
+     */
+    "components_source"?: "provided" | "callback";
+    /**
+     * `automatic` calculates tax through the tax connection. `external` uses tax components from
+     * `components_source`. Value enum: "automatic", "external".
+     */
+    "mode": "automatic" | "external";
+};
+/** One statement of the seller disclosure. */
+export type TaxDisclosureStatement = {
+    /** Text to show the seller verbatim. */
+    "text": string;
+};
+export type TaxDisclosureStatementPreviousAttributes = {
+    /**
+     * Text to show the seller verbatim. anyOf[1] (Value): string. Text to show the seller
+     * verbatim. anyOf[2] (Value): null.
+     */
+    "text"?: ((string) | (null));
+};
+/**
+ * Merchant-provided legal identity displayed on invoices and credit notes. Flint does not verify
+ * IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ destination to its
+ * tax provider, which can apply a reverse charge; other IDs do not change tax treatment. Tax IDs
+ * are an owned collection in display order; replacing the array requires the parent's
+ * expected_version. Existing entries retain their document_tax_id; omit an entry to remove it, or
+ * omit its ID to add one.
+ */
+export type TaxIdentity = {
+    /**
+     * The merchant's legal name, printed on invoices and credit notes. `null` when no legal name
+     * is set. minLength: 1. maxLength: 255.
+     */
+    "legal_name": string | null;
+    /**
+     * The merchant's registered business address, printed on invoices and credit notes. `null`
+     * when no address is set. anyOf[1] (Value): {@link Address}. A postal address. Every address
+     * has country. Addresses Flint checked as complete (customer and saved addresses, merchant,
+     * location, invoice, order delivery destination, tax identity, fulfillment recipient and
+     * pickup addresses) always have line1 and city, and US ones always have state and postal_code.
+     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
+     * was provided, such as postal_code and country. anyOf[2] (Value): null.
+     */
+    "registered_address": ((Address) | (null));
+    /**
+     * Tax IDs printed on invoices and credit notes, in display order. Empty when none are set.
+     * maxItems: 20. [] (Value): {@link DocumentTaxID}. A tax identifier printed on documents, with
+     * its country, optional region, identifier type, and value. Flint does not verify the value.
+     */
+    "tax_ids": Array<DocumentTaxID>;
+};
+/**
+ * Merchant-provided legal identity displayed on invoices and credit notes. Flint does not verify
+ * IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ destination to its
+ * tax provider, which can apply a reverse charge; other IDs do not change tax treatment. Tax IDs
+ * are an owned collection in display order; replacing the array requires the parent's
+ * expected_version. Existing entries retain their document_tax_id; omit an entry to remove it, or
+ * omit its ID to add one.
+ */
+export type TaxIdentityPatch = {
+    /**
+     * The merchant's legal name, printed on invoices and credit notes. minLength: 1. maxLength:
+     * 255.
+     */
+    "legal_name"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. The merchant's registered business
+     * address, printed on invoices and credit notes. anyOf[1] (Value): {@link AddressRequest}. A
+     * complete postal address. State and postal_code are required for US addresses and optional
+     * for other countries. Send null or omit line2, state, and postal_code when the address has
+     * none. anyOf[2] (Value): null.
+     */
+    "registered_address"?: ((AddressRequest) | (null));
+    /**
+     * Tax IDs printed on invoices and credit notes, in display order. The list you send replaces
+     * the stored one: keep an entry by sending its `document_tax_id`, add one by omitting it, and
+     * remove one by leaving the entry out. Send `[]` to remove every tax ID. maxItems: 20. []
+     * (Value): {@link DocumentTaxID}. A tax identifier printed on documents, with its country,
+     * optional region, identifier type, and value. Flint does not verify the value.
+     */
+    "tax_ids"?: Array<DocumentTaxID>;
+};
+/**
+ * Merchant-provided legal identity displayed on invoices and credit notes. Flint does not verify
+ * IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ destination to its
+ * tax provider, which can apply a reverse charge; other IDs do not change tax treatment. Tax IDs
+ * are an owned collection in display order; replacing the array requires the parent's
+ * expected_version. Existing entries retain their document_tax_id; omit an entry to remove it, or
+ * omit its ID to add one.
+ */
+export type TaxIdentityPatchInput = {
+    /**
+     * The merchant's legal name, printed on invoices and credit notes. minLength: 1. maxLength:
+     * 255.
+     */
+    "legal_name"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. The merchant's registered business
+     * address, printed on invoices and credit notes. anyOf[1] (Value): {@link
+     * AddressRequestInput}. A complete postal address. State and postal_code are required for US
+     * addresses and optional for other countries. Send null or omit line2, state, and postal_code
+     * when the address has none. anyOf[2] (Value): null.
+     */
+    "registered_address"?: ((AddressRequestInput) | (null));
+    /**
+     * Tax IDs printed on invoices and credit notes, in display order. The list you send replaces
+     * the stored one: keep an entry by sending its `document_tax_id`, add one by omitting it, and
+     * remove one by leaving the entry out. Send `[]` to remove every tax ID. maxItems: 20. []
+     * (Value): {@link DocumentTaxIDRequestInput}. A tax identifier printed on documents, with its
+     * country, optional region, identifier type, and value. Flint does not verify the value.
+     */
+    "tax_ids"?: Array<DocumentTaxIDRequestInput>;
+};
+export type TaxIdentityPreviousAttributes = {
+    /**
+     * The merchant's legal name, printed on invoices and credit notes. `null` when no legal name
+     * is set. anyOf[1] (Value): string. The merchant's legal name, printed on invoices and credit
+     * notes. `null` when no legal name is set. minLength: 1. maxLength: 255. anyOf[2] (Value):
+     * null.
+     */
+    "legal_name"?: ((string) | (null));
+    /**
+     * The merchant's registered business address, printed on invoices and credit notes. `null`
+     * when no address is set. anyOf[1] (Value): {@link AddressPreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "registered_address"?: ((AddressPreviousAttributes) | (null));
+    /**
+     * Tax IDs printed on invoices and credit notes, in display order. Empty when none are set.
+     * anyOf[1] (Value): Array of {@link DocumentTaxIDPreviousAttributes}. Tax IDs printed on
+     * invoices and credit notes, in display order. Empty when none are set. maxItems: 20.
+     * anyOf[1][] (Value): {@link DocumentTaxIDPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tax_ids"?: ((Array<DocumentTaxIDPreviousAttributes>) | (null));
+};
+/**
+ * Merchant-provided legal identity displayed on invoices and credit notes. Flint does not verify
+ * IDs. On a customer, automatic tax sends the tax ID for an EU, GB, AU or NZ destination to its
+ * tax provider, which can apply a reverse charge; other IDs do not change tax treatment. Tax IDs
+ * are an owned collection in display order; replacing the array requires the parent's
+ * expected_version. Existing entries retain their document_tax_id; omit an entry to remove it, or
+ * omit its ID to add one.
+ */
+export type TaxIdentityRequestInput = TaxIdentityPatchInput;
+/** A taxing jurisdiction with its level, such as state or city, name, state, and country. */
+export type TaxJurisdiction = {
+    /** Stable opaque Flint jurisdiction key used for equality and report grouping. minLength: 1. */
+    "code": string;
+    /** ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. */
+    "country": string;
+    /**
+     * The level of government that imposes the tax. Value enum: "state", "county", "city",
+     * "district", "country", "province".
+     */
+    "level": "state" | "county" | "city" | "district" | "country" | "province" | (string & {});
+    /**
+     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
+     * length validation. A supplied value cannot be blank; use null where clearing is supported.
      * minLength: 1.
      */
-    "label_url"?: string | null;
+    "name": string;
     /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
+     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
+     * letters or digits), required below country level and omitted at country level. minLength: 1.
      */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /** Send null to clear it. minLength: 1. */
-    "service_code"?: string | null;
-    /** Send null to clear it. minLength: 1. */
-    "status_reason"?: string | null;
-    /** Send null to clear it. minLength: 1. */
-    "tracking_number"?: string | null;
-    /**
-     * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Send null to
-     * clear it. minLength: 1.
-     */
-    "tracking_url"?: string | null;
-    /**
-     * Weight of the package. anyOf[1] (Value): {@link Weight}. A weight value in grams, kilograms,
-     * ounces, or pounds, used in delivery profile configuration. anyOf[2] (Value): null.
-     */
-    "weight"?: ((Weight) | (null));
+    "state"?: string;
 };
-/** The request body for: Update package. minProperties: 1. */
-export type UpdatePackageRequestInput = {
-    /** Send null to clear it. minLength: 1. */
-    "carrier"?: string | null;
+export type TaxJurisdictionPreviousAttributes = {
     /**
-     * Dimensions of the package. anyOf[1] (Value): {@link DimensionsRequestInput}. Package or item
-     * dimensions as `length`, `width`, and `height` in the given `unit`. anyOf[2] (Value): null.
+     * Stable opaque Flint jurisdiction key used for equality and report grouping. anyOf[1]
+     * (Value): string. Stable opaque Flint jurisdiction key used for equality and report grouping.
+     * minLength: 1. anyOf[2] (Value): null.
      */
-    "dimensions"?: ((DimensionsRequestInput) | (null));
+    "code"?: ((string) | (null));
     /**
-     * When the carrier or merchant expects this package to arrive. Past dates are allowed. Send
-     * null to clear it; omit to leave it unchanged on updates and transitions. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * ISO 3166-1 alpha-2 country code. anyOf[1] (Value): string. ISO 3166-1 alpha-2 country code.
+     * minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. anyOf[2] (Value): null.
      */
-    "expected_delivery_at"?: string | globalThis.Date | null;
-    /** Optional resource version last read by the caller. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
+    "country"?: ((string) | (null));
     /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * The level of government that imposes the tax. Value enum: "state", "county", "city",
+     * "district", "country", "province". anyOf[1] (Value): string. The level of government that
+     * imposes the tax. Value enum: "state", "county", "city", "district", "country", "province".
+     * anyOf[2] (Value): null.
      */
-    "external_reference_id"?: string | null;
+    "level"?: (("state" | "county" | "city" | "district" | "country" | "province" | (string & {})) | (null));
     /**
-     * Name of the external system that external_reference_id belongs to. External references are
-     * not unique. Use Idempotency-Key for retries. Send null to clear it. minLength: 1.
+     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
+     * length validation. A supplied value cannot be blank; use null where clearing is supported.
+     * anyOf[1] (Value): string. Name of the jurisdiction, up to 200 characters. Surrounding
+     * whitespace is trimmed before length validation. A supplied value cannot be blank; use null
+     * where clearing is supported. minLength: 1. anyOf[2] (Value): null.
      */
-    "external_system"?: string | null;
+    "name"?: ((string) | (null));
     /**
-     * HTTPS shipping-label URL supplied by your integration. Non-Flint URLs require
-     * external_system for provenance. Flint does not host the label file. Send null to clear it.
+     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
+     * letters or digits), required below country level and omitted at country level. anyOf[1]
+     * (Value): string. Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to
+     * 3 uppercase letters or digits), required below country level and omitted at country level.
+     * minLength: 1. anyOf[2] (Value): null.
+     */
+    "state"?: ((string) | (null));
+};
+/** A taxing jurisdiction with its level, such as state or city, name, state, and country. */
+export type TaxJurisdictionRequestInput = {
+    /** Stable opaque Flint jurisdiction key used for equality and report grouping. minLength: 1. */
+    "code": string;
+    /** ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. */
+    "country": string;
+    /**
+     * The level of government that imposes the tax. Value enum: "state", "county", "city",
+     * "district", "country", "province".
+     */
+    "level": "state" | "county" | "city" | "district" | "country" | "province";
+    /**
+     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
+     * length validation. A supplied value cannot be blank; use null where clearing is supported.
      * minLength: 1.
      */
-    "label_url"?: string | null;
+    "name": string;
     /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
+     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
+     * letters or digits), required below country level and omitted at country level. minLength: 1.
      */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /** Send null to clear it. minLength: 1. */
-    "service_code"?: string | null;
-    /** Send null to clear it. minLength: 1. */
-    "status_reason"?: string | null;
-    /** Send null to clear it. minLength: 1. */
-    "tracking_number"?: string | null;
+    "state"?: string;
+};
+/** A taxing jurisdiction with its level, such as state or city, name, state, and country. */
+export type TaxJurisdictionRequestModelInput = {
+    /** Stable opaque Flint jurisdiction key used for equality and report grouping. minLength: 1. */
+    "code": string;
     /**
-     * Absolute HTTPS carrier tracking URL. Embedded URL credentials are rejected. Send null to
-     * clear it. minLength: 1.
+     * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example:
+     * "US".
      */
-    "tracking_url"?: string | null;
+    "country": string;
     /**
-     * Weight of the package. anyOf[1] (Value): {@link WeightRequestInput}. A weight value in
-     * grams, kilograms, ounces, or pounds, used in delivery profile configuration. anyOf[2]
-     * (Value): null.
+     * The level of government that imposes the tax. Value enum: "state", "county", "city",
+     * "district", "country", "province".
      */
-    "weight"?: ((WeightRequestInput) | (null));
+    "level": "state" | "county" | "city" | "district" | "country" | "province";
+    /**
+     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
+     * length validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1.
+     */
+    "name": string;
+    /**
+     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
+     * letters or digits), required below country level and omitted at country level. minLength: 1.
+     */
+    "state"?: string;
+};
+/**
+ * An independent registration for a country and optional subdivision, with a non-overlapping date
+ * window. Scheduled and ended are derived from the UTC date at read time without advancing version
+ * or sending a webhook. Removed is a final DELETE snapshot and is never listed.
+ */
+export type TaxRegistration = {
+    /**
+     * Country of registration: US, CA, GB, AU or NZ, or EU for a non-Union OSS registration that
+     * covers all 27 member states. Uses ISO 3166-1 alpha-2 country codes. minLength: 2. maxLength:
+     * 2. pattern: ^[A-Z]{2}$. Example: "US". Value enum: "US", "CA", "EU", "GB", "AU", "NZ".
+     */
+    "country": "US" | "CA" | "EU" | "GB" | "AU" | "NZ" | (string & {});
+    /** When this registration was saved. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Last day the registration applies, inclusive. Flint checks it against each sale's local
+     * date. Status and validation use the UTC date. `null` when the registration has no end date.
+     * Format: date. Example: "2026-08-02".
+     */
+    "end_date": string | null;
+    /**
+     * Last four letters or digits of the registration number. The complete number is never
+     * returned.
+     */
+    "registration_number_last4": string;
+    /**
+     * First day the registration applies, inclusive. Flint checks it against each sale's local
+     * date. Status and validation use the UTC date. May be up to 365 days in the future. Format:
+     * date. Example: "2026-08-02".
+     */
+    "start_date": string;
+    /**
+     * US state code or DC, or CA province BC, MB, QC or SK. Null when the registration is a
+     * Canadian federal GST/HST registration or an EU, GB, AU or NZ registration. Date windows must
+     * not overlap for the same country and state. Uses the US postal abbreviation from ISO
+     * 3166-2:US (without the US- prefix). Value enum: "BC", "MB", "QC", "SK", "AL", "AK", "AZ",
+     * "AR", "CA", "CO", "CT", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA",
+     * "ME", "MD", "MA", "MI", "MN", "MS", "MO", "NE", "NV", "NJ", "NM", "NY", "NC", "ND", "OH",
+     * "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", null.
+     */
+    "state": "BC"
+        | "MB"
+        | "QC"
+        | "SK"
+        | "AL"
+        | "AK"
+        | "AZ"
+        | "AR"
+        | "CA"
+        | "CO"
+        | "CT"
+        | "DC"
+        | "FL"
+        | "GA"
+        | "HI"
+        | "ID"
+        | "IL"
+        | "IN"
+        | "IA"
+        | "KS"
+        | "KY"
+        | "LA"
+        | "ME"
+        | "MD"
+        | "MA"
+        | "MI"
+        | "MN"
+        | "MS"
+        | "MO"
+        | "NE"
+        | "NV"
+        | "NJ"
+        | "NM"
+        | "NY"
+        | "NC"
+        | "ND"
+        | "OH"
+        | "OK"
+        | "PA"
+        | "RI"
+        | "SC"
+        | "SD"
+        | "TN"
+        | "TX"
+        | "UT"
+        | "VT"
+        | "VA"
+        | "WA"
+        | "WV"
+        | "WI"
+        | "WY"
+        | null
+        | (string & {})
+        | null;
+    /**
+     * Pending until confirmed; then scheduled before start_date, active within the inclusive date
+     * window, and ended after end_date. Rejected when verification fails. Removed is returned only
+     * by DELETE in its final snapshot. Value enum: "pending", "scheduled", "active", "ended",
+     * "rejected", "removed".
+     */
+    "status": "pending" | "scheduled" | "active" | "ended" | "rejected" | "removed" | (string & {});
+    /** Flint tax registration ID. Example: "trg_01KEZF7C008JBM8XMQB3J1FK7J". */
+    "tax_registration_id": string;
+    /** When this registration last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Current resource version. Send as expected_version to reject a write based on an older
+     * version. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** A page of `TaxRegistration` objects. */
+export type TaxRegistrationListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * TaxRegistration}. An independent registration for a country and optional subdivision, with a
+     * non-overlapping date window. Scheduled and ended are derived from the UTC date at read time
+     * without advancing version or sending a webhook. Removed is a final DELETE snapshot and is
+     * never listed.
+     */
+    "data": Array<TaxRegistration>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `TaxRegistration` data. */
+export type TaxRegistrationResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. An independent
+     * registration for a country and optional subdivision, with a non-overlapping date window.
+     * Scheduled and ended are derived from the UTC date at read time without advancing version or
+     * sending a webhook. Removed is a final DELETE snapshot and is never listed.
+     */
+    "data": TaxRegistration;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * The buyer accounts for the tax under the reverse charge. Rows that carry it have
+ * `taxability_reason` `reverse_charge` and no tax.
+ */
+export type TaxReverseCharge = {
+    /**
+     * The customer's tax ID the reverse charge relied on. Frozen once the order is paid;
+     * recalculating tax before payment reads the customer's current tax IDs again. `null` when
+     * external tax sent a reverse charge and the customer has no tax ID for that country. anyOf[1]
+     * (Value): {@link CustomerTaxID}. A copy of one of the customer's `tax_identity.tax_ids`.
+     * Frozen once the order is paid; recalculating tax before payment reads the customer again.
+     * anyOf[2] (Value): null.
+     */
+    "customer_tax_id": ((CustomerTaxID) | (null));
+};
+export type TaxReverseChargePreviousAttributes = {
+    /**
+     * The customer's tax ID the reverse charge relied on. Frozen once the order is paid;
+     * recalculating tax before payment reads the customer's current tax IDs again. `null` when
+     * external tax sent a reverse charge and the customer has no tax ID for that country. anyOf[1]
+     * (Value): {@link CustomerTaxIDPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "customer_tax_id"?: ((CustomerTaxIDPreviousAttributes) | (null));
+};
+/**
+ * Tax settings: whether tax is calculated by default and the default tax categories for line items
+ * and delivery charges.
+ */
+export type TaxSettings = {
+    /**
+     * The active tax calculation callback selected for this merchant and environment. Switching
+     * IDs is atomic. Omitted when no callback is selected. minLength: 1. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "calculation_callback_id"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. The calculation an order uses when
+     * nothing sets its own: an order created with `POST /v1/orders` without `tax.calculation`, and
+     * the orders of checkout sessions, payment links, and subscriptions that set none. A
+     * `provided` default applies only to orders you create; the orders Flint creates use automatic
+     * tax under it. Omitted when unset, which means automatic. The calculation an order uses when
+     * its request leaves `tax.calculation` unset.
+     */
+    "default_calculation"?: TaxDefaultCalculation;
+    /**
+     * Charge category inherited by delivery methods that omit charge_tax_category. `null` when no
+     * default is set; the category then follows the method type: shipping for shipments, delivery
+     * for local delivery, and service_fee for pickup. Value enum: "service_fee", "shipping",
+     * "delivery", "handling", "surcharge", null.
+     */
+    "default_delivery_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | null | (string & {}) | null;
+    /**
+     * Taxability of delivery charges for delivery methods that don't set `taxable`. Defaults to
+     * true.
+     */
+    "default_delivery_taxable"?: boolean;
+    /**
+     * Whether new checkouts and orders calculate tax by default. This does not decide whether an
+     * individual line item or delivery charge is taxable. Turning it on, or changing the default
+     * calculation while it is on, needs what the default calculation uses: a selected tax
+     * calculation callback for an external `callback` default, and an active tax connection for
+     * any other, because the orders Flint creates use automatic tax under an automatic or
+     * `provided` default.
+     */
+    "default_enabled"?: boolean;
+    /**
+     * Flint line-item tax category. Effective settings return general when unset, matching the tax
+     * engine fallback. Value enum: "general", "physical_goods", "digital_goods", "software",
+     * "saas", "services", "professional_services", "food", "prepared_food", "clothing",
+     * "medical_goods", "admission".
+     */
+    "default_line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | (string & {});
+    /**
+     * Price mode an order takes when it starts calculating tax without its own tax.calculation:
+     * when it is created, from a checkout session or payment link, or when tax is turned on later.
+     * additive (the default) adds tax to prices, and inclusive treats every line item and charge
+     * price as including its tax. Subscription orders, including renewals, stay additive, and
+     * orders that already calculate tax keep their mode. Value enum: "additive", "inclusive".
+     */
+    "default_price_mode"?: "additive" | "inclusive" | (string & {});
+    /**
+     * Automatic tax basis for delivery-method charges. Defaults to full_charge.
+     * taxable_items_share taxes the charge in proportion to discounted gross taxable merchandise
+     * in its fulfillment group, rounded half up. Explicit taxable:false wins. Direct order charges
+     * and external tax are unchanged. Saved values take effect only when Flint enables this
+     * capability; until then the full charge is used. Open orders use the setting at their next
+     * calculation; committed tax keeps its basis. Value enum: "full_charge",
+     * "taxable_items_share".
+     */
+    "delivery_charge_tax_basis"?: "full_charge" | "taxable_items_share" | (string & {});
+};
+/** Tax settings to change when updating settings. Send null for a category to clear it. */
+export type TaxSettingsRequest = {
+    /**
+     * The active tax calculation callback selected for this merchant and environment. Switching
+     * IDs is atomic. Omit to preserve the selection; send null to clear it. minLength: 1. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "calculation_callback_id"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. The calculation an order uses when
+     * nothing sets its own: an order created with `POST /v1/orders` without `tax.calculation`, and
+     * the orders of checkout sessions, payment links, and subscriptions that set none. A
+     * `provided` default applies only to orders you create; the orders Flint creates use automatic
+     * tax under it. Send null to clear it, which means automatic. While `default_enabled` is on, a
+     * `callback` default needs a selected tax calculation callback, and clearing
+     * `calculation_callback_id` is refused; any other default needs an active tax connection.
+     * anyOf[1] (Value): {@link TaxDefaultCalculation}. The calculation an order uses when its
+     * request leaves `tax.calculation` unset. anyOf[2] (Value): null.
+     */
+    "default_calculation"?: ((TaxDefaultCalculation) | (null));
+    /**
+     * Charge category inherited by delivery methods that omit charge_tax_category. `null` when no
+     * default is set; the category then follows the method type: shipping for shipments, delivery
+     * for local delivery, and service_fee for pickup. Send null to clear it. Value enum:
+     * "service_fee", "shipping", "delivery", "handling", "surcharge", null.
+     */
+    "default_delivery_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | null | (string & {}) | null;
+    /**
+     * Taxability of delivery charges for delivery methods that don't set `taxable`. Defaults to
+     * true.
+     */
+    "default_delivery_taxable"?: boolean;
+    /**
+     * Whether new checkouts and orders calculate tax by default. This does not decide whether an
+     * individual line item or delivery charge is taxable. Turning it on, or changing the default
+     * calculation while it is on, needs what the default calculation uses: a selected tax
+     * calculation callback for an external `callback` default, and an active tax connection for
+     * any other, because the orders Flint creates use automatic tax under an automatic or
+     * `provided` default.
+     */
+    "default_enabled"?: boolean;
+    /**
+     * Flint line-item tax category. Effective settings return general when unset, matching the tax
+     * engine fallback. Send null to clear it. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission", null.
+     */
+    "default_line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | null
+        | (string & {})
+        | null;
+    /**
+     * Price mode an order takes when it starts calculating tax without its own tax.calculation:
+     * when it is created, from a checkout session or payment link, or when tax is turned on later.
+     * additive (the default) adds tax to prices, and inclusive treats every line item and charge
+     * price as including its tax. Subscription orders, including renewals, stay additive, and
+     * orders that already calculate tax keep their mode. Value enum: "additive", "inclusive".
+     */
+    "default_price_mode"?: "additive" | "inclusive" | (string & {});
+    /**
+     * Automatic tax basis for delivery-method charges. Defaults to full_charge.
+     * taxable_items_share taxes the charge in proportion to discounted gross taxable merchandise
+     * in its fulfillment group, rounded half up. Explicit taxable:false wins. Direct order charges
+     * and external tax are unchanged. Saved values take effect only when Flint enables this
+     * capability; until then the full charge is used. Open orders use the setting at their next
+     * calculation; committed tax keeps its basis. Value enum: "full_charge",
+     * "taxable_items_share".
+     */
+    "delivery_charge_tax_basis"?: "full_charge" | "taxable_items_share" | (string & {});
+};
+/** Tax settings to change when updating settings. Send null for a category to clear it. */
+export type TaxSettingsRequestInput = {
+    /**
+     * The active tax calculation callback selected for this merchant and environment. Switching
+     * IDs is atomic. Omit to preserve the selection; send null to clear it. minLength: 1. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "calculation_callback_id"?: string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. The calculation an order uses when
+     * nothing sets its own: an order created with `POST /v1/orders` without `tax.calculation`, and
+     * the orders of checkout sessions, payment links, and subscriptions that set none. A
+     * `provided` default applies only to orders you create; the orders Flint creates use automatic
+     * tax under it. Send null to clear it, which means automatic. While `default_enabled` is on, a
+     * `callback` default needs a selected tax calculation callback, and clearing
+     * `calculation_callback_id` is refused; any other default needs an active tax connection.
+     * anyOf[1] (Value): {@link TaxDefaultCalculationRequestInput}. The calculation an order uses
+     * when its request leaves `tax.calculation` unset. anyOf[2] (Value): null.
+     */
+    "default_calculation"?: ((TaxDefaultCalculationRequestInput) | (null));
+    /**
+     * Charge category inherited by delivery methods that omit charge_tax_category. `null` when no
+     * default is set; the category then follows the method type: shipping for shipments, delivery
+     * for local delivery, and service_fee for pickup. Send null to clear it. Value enum:
+     * "service_fee", "shipping", "delivery", "handling", "surcharge", null.
+     */
+    "default_delivery_tax_category"?: "service_fee" | "shipping" | "delivery" | "handling" | "surcharge" | null;
+    /**
+     * Taxability of delivery charges for delivery methods that don't set `taxable`. Defaults to
+     * true.
+     */
+    "default_delivery_taxable"?: boolean;
+    /**
+     * Whether new checkouts and orders calculate tax by default. This does not decide whether an
+     * individual line item or delivery charge is taxable. Turning it on, or changing the default
+     * calculation while it is on, needs what the default calculation uses: a selected tax
+     * calculation callback for an external `callback` default, and an active tax connection for
+     * any other, because the orders Flint creates use automatic tax under an automatic or
+     * `provided` default.
+     */
+    "default_enabled"?: boolean;
+    /**
+     * Flint line-item tax category. Effective settings return general when unset, matching the tax
+     * engine fallback. Send null to clear it. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission", null.
+     */
+    "default_line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | null;
+    /**
+     * Price mode an order takes when it starts calculating tax without its own tax.calculation:
+     * when it is created, from a checkout session or payment link, or when tax is turned on later.
+     * additive (the default) adds tax to prices, and inclusive treats every line item and charge
+     * price as including its tax. Subscription orders, including renewals, stay additive, and
+     * orders that already calculate tax keep their mode. Value enum: "additive", "inclusive".
+     */
+    "default_price_mode"?: "additive" | "inclusive";
+    /**
+     * Automatic tax basis for delivery-method charges. Defaults to full_charge.
+     * taxable_items_share taxes the charge in proportion to discounted gross taxable merchandise
+     * in its fulfillment group, rounded half up. Explicit taxable:false wins. Direct order charges
+     * and external tax are unchanged. Saved values take effect only when Flint enables this
+     * capability; until then the full charge is used. Open orders use the setting at their next
+     * calculation; committed tax keeps its basis. Value enum: "full_charge",
+     * "taxable_items_share".
+     */
+    "delivery_charge_tax_basis"?: "full_charge" | "taxable_items_share";
+};
+/**
+ * A sandbox clock that customers created on it, and their subscriptions, read as the current time.
+ */
+export type TestClock = {
+    /**
+     * When the test clock was created, in real time. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at": string;
+    /**
+     * The time the test clock shows. Customers created on the clock, and their subscriptions,
+     * treat it as the current time. After you advance the clock, `frozen_at` is the time you
+     * advanced it to, while `status` is `advancing` and after. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "frozen_at": string;
+    /**
+     * Your label for the test clock. Omitted when you didn't set one. minLength: 1. maxLength:
+     * 255.
+     */
+    "name"?: string;
+    /**
+     * Where the test clock is in its lifecycle. Read it before advancing, and after an advance
+     * until it's `ready` or `failed`. Value enum: "ready", "advancing", "failed", "archived".
+     */
+    "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+    /** Unique identifier for the test clock. Example: "tclk_01KEZF7C00J8YBNPS7XJ5FG5ZZ". */
+    "test_clock_id": string;
+    /**
+     * When the test clock last changed, in real time. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+export type TestClockAdvancingEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.advancing";
+})
+    & {
+    "event_type": "test_clock.advancing";
+});
+export type TestClockArchivedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.archived";
+})
+    & {
+    "event_type": "test_clock.archived";
+});
+export type TestClockCreatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.created";
+})
+    & {
+    "event_type": "test_clock.created";
+});
+export type TestClockFailedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.failed";
+})
+    & {
+    "event_type": "test_clock.failed";
+});
+/** A page of `TestClock` objects. */
+export type TestClockListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * TestClock}. A sandbox clock that customers created on it, and their subscriptions, read as
+     * the current time.
+     */
+    "data": Array<TestClock>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type TestClockReadyEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.ready";
+})
+    & {
+    "event_type": "test_clock.ready";
+});
+/** A response containing `TestClock` data. */
+export type TestClockResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A sandbox clock that
+     * customers created on it, and their subscriptions, read as the current time.
+     */
+    "data": TestClock;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type TestClocksAdvanceParams = (InputValue<AdvanceTestClockRequestInput>);
+export type TestClocksCreateParams = (InputValue<CreateTestClockRequestInput>);
+export type TestClocksDeleteParams = {
+    /**
+     * Optional version most recently read. A stale value fails with `VERSION_CONFLICT` and the
+     * current version. Format: int64. minimum: 1. maximum: 9007199254740991.
+     */
+    "expected_version"?: InputValue<number>;
+};
+export type TestClocksGetParams = {};
+export type TestClocksListParams = {
+    /**
+     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "ready",
+     * "advancing", "failed", "archived". Value enum: "ready", "advancing", "failed", "archived".
+     * anyOf[1] (Value): Array of string. minItems: 1. [] enum: "ready", "advancing", "failed",
+     * "archived". anyOf[1][] (Value): string. Value enum: "ready", "advancing", "failed",
+     * "archived". anyOf[2] (Value): string. Value enum: "ready", "advancing", "failed",
+     * "archived".
+     */
+    "status"?: InputValue<("ready" | "advancing" | "failed" | "archived")
+        | readonly ("ready" | "advancing" | "failed" | "archived")[]>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+};
+/**
+ * Settings for a text modifier group: whether input is required or multiline, and its length
+ * limits.
+ */
+export type TextModifierConfig = {
+    /**
+     * Maximum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
+     * Format: int32.
+     */
+    "max_length"?: number;
+    /**
+     * Minimum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
+     * Format: int32.
+     */
+    "min_length"?: number;
+    /** Whether the buyer's text can include line breaks. */
+    "multiline": boolean;
+    /**
+     * Whether buyers must enter text for this group. A modifier set's required override takes
+     * precedence.
+     */
+    "required": boolean;
+};
+/**
+ * Send only text fields to change. Omitted fields keep their stored values. null clears min_length
+ * or max_length. An empty object is invalid. The merged configuration is validated. minProperties:
+ * 1.
+ */
+export type TextModifierConfigPatchRequest = {
+    /**
+     * Maximum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
+     * Omit it to keep the current limit; send null to clear it. Format: int32. minimum: 1.
+     * maximum: 500.
+     */
+    "max_length"?: number | null;
+    /**
+     * Minimum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
+     * Omit it to keep the current minimum; send null to clear it. Format: int32. minimum: 0.
+     */
+    "min_length"?: number | null;
+    /** Whether the buyer's text can include line breaks. */
+    "multiline"?: boolean;
+    /**
+     * Whether buyers must enter text for this group. A modifier set's required override takes
+     * precedence.
+     */
+    "required"?: boolean;
+};
+/**
+ * Send only text fields to change. Omitted fields keep their stored values. null clears min_length
+ * or max_length. An empty object is invalid. The merged configuration is validated. minProperties:
+ * 1.
+ */
+export type TextModifierConfigPatchRequestInput = TextModifierConfigPatchRequest;
+export type TextModifierConfigPreviousAttributes = {
+    /**
+     * Maximum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
+     * anyOf[1] (Value): integer. Maximum length of the buyer's text in UTF-8 bytes after trimming
+     * surrounding whitespace. Format: int32. anyOf[2] (Value): null.
+     */
+    "max_length"?: ((number) | (null));
+    /**
+     * Minimum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
+     * anyOf[1] (Value): integer. Minimum length of the buyer's text in UTF-8 bytes after trimming
+     * surrounding whitespace. Format: int32. anyOf[2] (Value): null.
+     */
+    "min_length"?: ((number) | (null));
+    /**
+     * Whether the buyer's text can include line breaks. anyOf[1] (Value): boolean. Whether the
+     * buyer's text can include line breaks. anyOf[2] (Value): null.
+     */
+    "multiline"?: ((boolean) | (null));
+    /**
+     * Whether buyers must enter text for this group. A modifier set's required override takes
+     * precedence. anyOf[1] (Value): boolean. Whether buyers must enter text for this group. A
+     * modifier set's required override takes precedence. anyOf[2] (Value): null.
+     */
+    "required"?: ((boolean) | (null));
+};
+/**
+ * Settings for a text modifier group when creating or updating one: required, multiline, and
+ * length limits.
+ */
+export type TextModifierConfigRequest = {
+    /**
+     * Maximum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace,
+     * from 1 to 500. Format: int32. minimum: 1. maximum: 500.
+     */
+    "max_length"?: number;
+    /**
+     * Minimum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
+     * Must be 0 or more, and no more than `max_length`. Format: int32. minimum: 0.
+     */
+    "min_length"?: number;
+    /** Whether the buyer's text can include line breaks. Default: false. */
+    "multiline"?: boolean;
+    /**
+     * Whether buyers must enter text for this group. A modifier set's required override takes
+     * precedence. Default: false.
+     */
+    "required"?: boolean;
 };

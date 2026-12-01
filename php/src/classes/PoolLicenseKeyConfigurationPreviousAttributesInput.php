@@ -35,7 +35,7 @@ final class PoolLicenseKeyConfigurationPreviousAttributesInput extends Model {
      */
     public function getSource(): mixed { return $this->get('source'); }
     public function hasSource(): bool { return $this->has('source'); }
-    /** Days from issuance until expiry. Null when keys do not expire. anyOf[1] (Value): integer. Days from issuance until expiry. Null when keys do not expire. Format: int32. minimum: 1. maximum: 36500. anyOf[2] (Value): null.
+    /** Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Null when keys do not expire. anyOf[1] (Value): integer. Days until expiry, counted from when Flint issues a generated key or assigns a pool key. Null when keys do not expire. Format: int32. minimum: 1. maximum: 36500. anyOf[2] (Value): null.
      * @return int|null
      * @throws SdkError When validity_period_days is omitted; use hasValidityPeriodDays() or valueOrDefault().
      */

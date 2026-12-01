@@ -7,9 +7,10 @@ namespace Flint;
  * @property-read string|null $order_id
  * @property-read string|null $order_line_item_id
  * @property-read int|null $quantity
+ * @property-read int|null $refunded_quantity
  * Presence-aware input; omitted fields throw when accessed. */
 final class FulfillmentLineItemPreviousAttributesInput extends Model {
-    /** @param array{'bundle_component_id'?: string|null, 'modifiers'?: list<OrderLineItemModifierPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'order_id'?: string|null, 'order_line_item_id'?: string|null, 'quantity'?: int|null, ...}|object $values */
+    /** @param array{'bundle_component_id'?: string|null, 'modifiers'?: list<OrderLineItemModifierPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'order_id'?: string|null, 'order_line_item_id'?: string|null, 'quantity'?: int|null, 'refunded_quantity'?: int|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('FulfillmentLineItemPreviousAttributesInput')); }
     /** Bundle component this row counts, in component units. `null` when the line isn't a bundle component. Look it up in the order line's bundle_components. anyOf[1] (Value): string. Bundle component this row counts, in component units. `null` when the line isn't a bundle component. Look it up in the order line's bundle_components. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1". anyOf[2] (Value): null.
      * @return string|null
@@ -41,4 +42,10 @@ final class FulfillmentLineItemPreviousAttributesInput extends Model {
      */
     public function getQuantity(): mixed { return $this->get('quantity'); }
     public function hasQuantity(): bool { return $this->has('quantity'); }
+    /** Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. anyOf[1] (Value): integer. Units on this fulfillment line that the buyer no longer paid for after a refund or order edit. Flint assigns these units to unsent fulfillments in creation order. Zero for sent or ended fulfillments, or when no units on this line were refunded. The count uses component units for bundle components, and fractional quantities are not supported. Format: int64. minimum: 0. anyOf[2] (Value): null.
+     * @return int|null
+     * @throws SdkError When refunded_quantity is omitted; use hasRefundedQuantity() or valueOrDefault().
+     */
+    public function getRefundedQuantity(): mixed { return $this->get('refunded_quantity'); }
+    public function hasRefundedQuantity(): bool { return $this->has('refunded_quantity'); }
 }

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read list<ReturnResolutionAdjustmentRequestInput|array<array-key, mixed>|\stdClass> $adjustments
  * @property-read string $external_reference_id
  * @property-read string $gift_card_refund_destination
  * @property-read MetadataRequestInput|array<array-key, mixed>|\stdClass $metadata
@@ -11,8 +12,14 @@ namespace Flint;
  * @property-read string $resolution_type
  * Presence-aware input; omitted fields throw when accessed. */
 final class ReturnProcessResolutionRequestInput extends Model {
-    /** @param array{'external_reference_id'?: string, 'gift_card_refund_destination'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'pricing_basis'?: string, 'quantity': int, 'replacement_line_items'?: list<ReturnReplacementLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'resolution_type': string}|object $values */
+    /** @param array{'adjustments'?: list<ReturnResolutionAdjustmentRequestInput|array<array-key, mixed>|\stdClass>, 'external_reference_id'?: string, 'gift_card_refund_destination'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'pricing_basis'?: string, 'quantity': int, 'replacement_line_items'?: list<ReturnReplacementLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'resolution_type': string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ReturnProcessResolutionRequestInput')); }
+    /** Fees, credits, and waivers for the enclosing return line. Flint applies the policy restocking fee unless you send a restocking deduction or waiver for that line. maxItems: 50. [] (Value): {@see ReturnResolutionAdjustmentRequestInput}. A fee or credit to apply to a return resolution, with the assessed and applied amounts and whether it is applied or waived.
+     * @return list<ReturnResolutionAdjustmentRequestInput|array<array-key, mixed>|\stdClass>
+     * @throws SdkError When adjustments is omitted; use hasAdjustments() or valueOrDefault().
+     */
+    public function getAdjustments(): array { return $this->get('adjustments'); }
+    public function hasAdjustments(): bool { return $this->has('adjustments'); }
     /** Caller-owned identifier for this resource in an external system. minLength: 1. maxLength: 255. Example: "warehouse-1842".
      * @return string
      * @throws SdkError When external_reference_id is omitted; use hasExternalReferenceId() or valueOrDefault().

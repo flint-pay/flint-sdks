@@ -8,7 +8,7 @@ namespace Flint;
 final class PartnerTokenErrorResponseInput extends Model {
     /** @param array{'error': string, 'error_description'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PartnerTokenErrorResponseInput')); }
-    /** The OAuth error code, one of invalid_request, invalid_client, invalid_grant, invalid_scope, unauthorized_client, unsupported_grant_type, authorization_pending, slow_down, access_denied, expired_token, invalid_context, context_access_denied, temporarily_unavailable, or server_error. The operation's `x-flint-error-codes` lists the ones it can return.
+    /** The OAuth error code, one of invalid_request, invalid_client, invalid_grant, invalid_scope, invalid_target, unauthorized_client, unsupported_grant_type, authorization_pending, slow_down, access_denied, expired_token, invalid_context, context_access_denied, temporarily_unavailable, or server_error. The operation's `x-flint-error-codes` lists the ones it can return.
      * @return string
      * @throws SdkError When error is omitted; use hasError() or valueOrDefault().
      */

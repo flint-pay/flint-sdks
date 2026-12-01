@@ -35,7 +35,7 @@ final class SubscriptionPaymentRetryInput extends Model {
      */
     public function getIdempotencyKey(): string|null { return $this->get('idempotency_key'); }
     public function hasIdempotencyKey(): bool { return $this->has('idempotency_key'); }
-    /** Why the payment failed. Present only when the retry's status is `failed` and a payment attempt was made. A summary of why a payment attempt failed, with a normalized error code, a message, the failure time, and remediation.
+    /** Why the retry failed. Present for a recorded payment failure or a temporary card protection refusal before an attempt. A summary of why a payment attempt failed, with a normalized error code, a message, the failure time, and remediation.
      * @return PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When last_payment_error is omitted; use hasLastPaymentError() or valueOrDefault().
      */

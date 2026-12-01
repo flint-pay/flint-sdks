@@ -51,13 +51,17 @@ Field definitions: [shared fields](RefundFailedMerchantEventDataPreviousAttribut
 
 Declared alternatives: [RefundFailedMerchantEventDataPreviousAttributes.charge_allocations](../models/RefundFailedMerchantEventDataPreviousAttributes.md#refundfailedmerchanteventdatapreviousattributescharge_allocations).
 
+### RefundFailedMerchantEvent.data fields 1.previous_attributes.claimed_credit_note_ids
+
+Declared alternatives: [RefundFailedMerchantEventDataPreviousAttributes.claimed_credit_note_ids](../models/RefundFailedMerchantEventDataPreviousAttributes.md#refundfailedmerchanteventdatapreviousattributesclaimed_credit_note_ids).
+
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.created_at
 
 Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.created_at](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.credit_note_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.credit_note_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributescredit_note_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.credit_note_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributescredit_note_id).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.customer
 
@@ -65,7 +69,7 @@ Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.customer_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.customer_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributescustomer_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.customer_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributescustomer_id).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
@@ -85,11 +89,11 @@ Declared alternatives: [RefundFailedMerchantEventDataPreviousAttributes.initiate
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.invoice_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.invoice_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesinvoice_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.invoice_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesinvoice_id).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.line_item_allocations
 
-Declared alternatives: [BuyerRefundPreviousAttributes.line_item_allocations](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesline_item_allocations).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.line_item_allocations](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesline_item_allocations).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.merchant_id
 
@@ -105,11 +109,15 @@ Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.order_edit_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.order_edit_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesorder_edit_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.order_edit_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesorder_edit_id).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.order_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.order_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesorder_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.order_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesorder_id).
+
+### RefundFailedMerchantEvent.data fields 1.previous_attributes.origin
+
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.origin](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesorigin).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.payment_intent
 
@@ -117,7 +125,7 @@ Declared alternatives: [DisputeInquiryClosedMerchantEventDataPreviousAttributes.
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.payment_intent_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.payment_intent_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributespayment_intent_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.payment_intent_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributespayment_intent_id).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.payment_refunds
 
@@ -129,11 +137,11 @@ Declared alternatives: [RefundFailedMerchantEventDataPreviousAttributes.payment_
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.pending_reason
 
-Declared alternatives: [BuyerRefundPreviousAttributes.pending_reason](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributespending_reason).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.pending_reason](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributespending_reason).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.processed_by
 
-Declared alternatives: [BuyerRefundPreviousAttributes.processed_by](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesprocessed_by).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.processed_by](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesprocessed_by).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.reason
 
@@ -141,11 +149,11 @@ Declared alternatives: [RefundFailedMerchantEventDataPreviousAttributes.reason](
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.reason_message
 
-Declared alternatives: [BuyerRefundPreviousAttributes.reason_message](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesreason_message).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.reason_message](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesreason_message).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.refund_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.refund_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesrefund_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.refund_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesrefund_id).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.refund_platform_fee
 
@@ -153,35 +161,35 @@ Declared alternatives: [RefundFailedMerchantEventDataPreviousAttributes.refund_p
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.refund_reference
 
-Declared alternatives: [BuyerRefundPreviousAttributes.refund_reference](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesrefund_reference).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.refund_reference](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesrefund_reference).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.refunded_at
 
-Declared alternatives: [BuyerRefundPreviousAttributes.refunded_at](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesrefunded_at).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.refunded_at](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesrefunded_at).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.return_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.return_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesreturn_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.return_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesreturn_id).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.return_resolution_id
 
-Declared alternatives: [BuyerRefundPreviousAttributes.return_resolution_id](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesreturn_resolution_id).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.return_resolution_id](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesreturn_resolution_id).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.status
 
-Declared alternatives: [BuyerRefundPreviousAttributes.status](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributesstatus).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.status](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributesstatus).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.succeeded_at
 
-Declared alternatives: [BuyerRefundPreviousAttributes.succeeded_at](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributessucceeded_at).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.succeeded_at](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributessucceeded_at).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.tax_breakdown_refunds
 
-Declared alternatives: [BuyerRefundPreviousAttributes.tax_breakdown_refunds](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributestax_breakdown_refunds).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.tax_breakdown_refunds](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributestax_breakdown_refunds).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.tender_allocations
 
-Declared alternatives: [BuyerRefundPreviousAttributes.tender_allocations](../models/BuyerRefundPreviousAttributes.md#buyerrefundpreviousattributestender_allocations).
+Declared alternatives: [WebhookSnapshotBuyerRefundPreviousAttributes.tender_allocations](../models/WebhookSnapshotBuyerRefundPreviousAttributes.md#webhooksnapshotbuyerrefundpreviousattributestender_allocations).
 
 ### RefundFailedMerchantEvent.data fields 1.previous_attributes.unissued_gift_card_recoveries
 

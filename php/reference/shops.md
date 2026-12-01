@@ -93,7 +93,7 @@ $result = $client->shops->create([
 
 ### shops.delete
 
-Archives the shop and leaves it readable. Archiving closes open, unpaid checkouts. Payments already in progress can finish.
+Archives the shop and leaves it readable. Archiving closes open, unpaid checkouts and their eligible unpaid orders. Payments already in progress can finish.
 
 `DELETE /v1/shops/{shop_id}`
 
@@ -215,6 +215,7 @@ Signature: `getListingPublic(string|Model $shop_id, string|Model $shop_listing_i
 | --- | --- | --- | --- |
 | `shop_id` | Required | string | Flint shop ID. Must be a valid ID with prefix shop_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
 | `shop_listing_id` | Required | string | Flint shop listing ID. Must be a valid ID with prefix shl_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
+| `sale_price_quantity` | Optional | integer | Quantity for an additional automatic sale price preview. Defaults to the listing or link line's starting quantity. minimum: `1`. maximum: `9999`. |
 
 #### Response
 
@@ -424,6 +425,7 @@ Signature: `resolve(string|Model $shop_id, array|Model $params, ?RequestOptions 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `shop_id` | Required | string | Flint shop ID. Must be a valid ID with prefix shop_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
+| `include_checkout` | Optional | boolean | Include the buyer checkout read fields and `checkout_order` when a new hosted session is created. The fields match a read with the issued checkout credential. Replays return the launch fields. |
 | `body` | Required | [ResolveShopRequestInput](../models/ResolveShopRequestInput.md#resolveshoprequestinput) | A cart to turn into a hosted checkout. |
 
 Body model: [ResolveShopRequestInput](../models/ResolveShopRequestInput.md#resolveshoprequestinput).
@@ -483,7 +485,7 @@ $result = $client->shops->resolve('shop_01KEZF7C005VQBPV4FZHDZPAHE', [
 
 ### shops.update
 
-Updates a shop. Setting status to inactive closes open, unpaid checkouts. Payments already in progress can finish.
+Updates a shop. Setting status to inactive closes open, unpaid checkouts and their eligible unpaid orders. Payments already in progress can finish.
 
 `PATCH /v1/shops/{shop_id}`
 
@@ -505,7 +507,7 @@ Body model: [UpdateShopRequestInput](../models/UpdateShopRequestInput.md#updates
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `buyer_fields` | Optional | [CheckoutBuyerFieldsRequestInput](../models/CheckoutBuyerFieldsRequestInput.md#checkoutbuyerfieldsrequestinput) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout buyer fields. Send null to remove every value you set in this section. |
+| `buyer_fields` | Optional | [CheckoutBuyerFieldsPatchRequestInput](../models/CheckoutBuyerFieldsPatchRequestInput.md#checkoutbuyerfieldspatchrequestinput) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout buyer fields. Send null to remove every value you set in this section. |
 | `checkout_session_expires_in_seconds` | Optional | integer or null | Checkout lifetime in seconds. Send null to clear it. Format: `int64`. minimum: `60`. maximum: `86400`. |
 | `custom_text` | Optional | [CheckoutCustomTextWriteConfigInput](../models/CheckoutCustomTextWriteConfigInput.md#checkoutcustomtextwriteconfiginput) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout text. Send null to remove every value you set in this section. |
 | `delivery_method_ids` | Optional | Array of string | The complete selection. Send an empty array to follow checkout settings. maxItems: `25`. uniqueItems: `true`. Items: Delivery method ID. minLength: `1`. pattern: `^dmet_[0-9A-HJKMNP-TV-Z]{26}$`. |

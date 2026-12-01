@@ -1,18 +1,21 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { Dispute, DisputeListResponse } from '../declarations/types-25.js';
+import type { ClientOptions } from '../declarations/types-8.js';
 import type {
+    Dispute,
+    DisputeListResponse,
     DisputeResponse,
     DisputeResponseSession,
-    DisputeResponseSessionResponse,
+    DisputeResponseSessionResponse
+} from '../declarations/types-26.js';
+import type {
     DisputesAcceptParams,
     DisputesCreateResponseSessionParams,
     DisputesGetParams,
     DisputesListParams,
     DisputesSimulateParams
-} from '../declarations/types-26.js';
-import type { RequestOptions } from '../declarations/types-62.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-27.js';
+import type { RequestOptions } from '../declarations/types-64.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -29,53 +32,57 @@ export type {
 } from '../runtime.js';
 export type {
     DisputesAcceptParams,
-    DisputeResponse,
     DisputesCreateResponseSessionParams,
-    DisputeResponseSession,
-    DisputeResponseSessionResponse,
     DisputesGetParams,
     DisputesListParams,
     DisputesSimulateParams,
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
     ExpandedPaymentIntentSummary,
-    DisputeResponseSessionClientSession,
-    DisputeResponseSessionStripe,
     DisputeResponseSessionStripeAccountSession,
     DisputeResponseSessionStripeComponent
+} from '../declarations/types-27.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    Dispute,
+    DisputeResponse,
+    DisputeResponseSession,
+    DisputeResponseSessionResponse,
+    DisputeListResponse,
+    DisputeResponseSessionClientSession,
+    DisputeResponseSessionStripe
 } from '../declarations/types-26.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { Dispute, DisputeListResponse } from '../declarations/types-25.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { MoneyValue, NextAction } from '../declarations/types-44.js';
+export type { MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-18.js';
-export type { PricingAmounts } from '../declarations/types-56.js';
-export type { OrderSettlementAmounts } from '../declarations/types-47.js';
-export type { SettlementAmounts } from '../declarations/types-68.js';
+export type { PricingAmounts } from '../declarations/types-59.js';
+export type { OrderSettlementAmounts } from '../declarations/types-49.js';
+export type { SettlementAmounts } from '../declarations/types-70.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
-} from '../declarations/types-54.js';
-export type { SplitReversalReference, SimulateDisputeRequestInput } from '../declarations/types-69.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
-export { makeSimulateDisputeRequest } from '../declarations/types-93.js';
+} from '../declarations/types-56.js';
+export type { SplitReversalReference, SimulateDisputeRequestInput } from '../declarations/types-71.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
+export { makeSimulateDisputeRequest } from '../declarations/types-96.js';
 export interface DisputesResource {
     /**
- * Accepts a chargeback: you won't contest it, and the disputed amount stays with the buyer. The
- * dispute becomes `lost`, and Flint sends `dispute.lost`. You can accept while `status` is
- * `needs_response` and `is_action_required` is `true`. An inquiry can't be accepted; refund the
- * payment or respond with evidence instead. Accepting can't be undone. Requires
+ * Accepts a chargeback and leaves the disputed amount with the buyer. The dispute becomes `lost`,
+ * and Flint sends `dispute.lost`. Use this operation when `supported_actions` contains `accept`.
+ * For an inquiry, refund the payment or respond with evidence. Accepting can't be undone. Requires
  * `payments.disputes.write`. Send no body or `{}`. If you don't receive a response, retry with the
  * same idempotency key, or read the dispute. A `closed_reason` of `merchant_accepted` confirms
- * acceptance.
+ * acceptance. When payments_account.owner is merchant, this operation returns 409
+ * ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's
+ * dashboard.
  *
  * `POST /v1/disputes/{dispute_id}/accept`
  * @param dispute_id Flint dispute ID. Must be a valid ID with prefix du_. Malformed IDs return 400
@@ -93,7 +100,9 @@ export interface DisputesResource {
  * Creates a browser session for responding to or viewing a dispute with Stripe Connect. Requires
  * payments.disputes.write. Allowed for closed disputes; bank returns cannot be contested. Pass the
  * returned payment to setPayment or the React payment prop. Each completed retry creates a fresh
- * single-use client secret. Keep your API key on your server.
+ * single-use client secret. Keep your API key on your server. When payments_account.owner is
+ * merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage
+ * it in the payment provider's dashboard.
  *
  * `POST /v1/disputes/{dispute_id}/response-sessions`
  * @param dispute_id Flint dispute ID. Must be a valid ID with prefix du_. Malformed IDs return 400

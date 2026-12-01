@@ -13,8 +13,9 @@ Request input.
 | `dispute_status` | Optional | string or null | Whether the dispute is open or lost. Values: `"open"`, `"lost"`. `dispute_status`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributesInput.md#licensekeyrestrictionpreviousattributesinputdispute_status). |
 | `reason` | Optional | string or null | Reason for a merchant or subscription restriction. `reason`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributesInput.md#licensekeyrestrictionpreviousattributesinputreason). |
 | `refund_id` | Optional | string or null | The refund that restricted the key. `refund_id`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributesInput.md#licensekeyrestrictionpreviousattributesinputrefund_id). |
+| `return_resolution_id` | Optional | string or null | The exchange or replacement resolution that restricted the key. `return_resolution_id`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributesInput.md#licensekeyrestrictionpreviousattributesinputreturn_resolution_id). |
 | `subscription_id` | Optional | string or null | The subscription that restricted the key. `subscription_id`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributesInput.md#licensekeyrestrictionpreviousattributesinputsubscription_id). |
-| `type` | Optional | string or null | What caused the restriction. Values: `"merchant"`, `"refund"`, `"dispute"`, `"subscription"`, `"payment_reversal"`. `type`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributesInput.md#licensekeyrestrictionpreviousattributesinputtype). |
+| `type` | Optional | string or null | What caused the restriction. Values: `"merchant"`, `"refund"`, `"dispute"`, `"subscription"`, `"payment_reversal"`, `"return"`. `type`: [declared alternatives](../models/LicenseKeyRestrictionPreviousAttributesInput.md#licensekeyrestrictionpreviousattributesinputtype). |
 
 ### LicenseKeyRestrictionPreviousAttributesInput.created_at
 
@@ -86,6 +87,20 @@ anyOf variant 2.
 
 - Value shape: null. The refund that restricted the key. 
 
+### LicenseKeyRestrictionPreviousAttributesInput.return_resolution_id
+
+### LicenseKeyRestrictionPreviousAttributesInput.return_resolution_id variant 1
+
+anyOf variant 1: The exchange or replacement resolution that restricted the key..
+
+- Value shape: string. The exchange or replacement resolution that restricted the key. The exchange or replacement resolution that restricted the key. Example: `"retres_01KEZF7C00C7RZJN31W9SGMEQ3"`. 
+
+### LicenseKeyRestrictionPreviousAttributesInput.return_resolution_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The exchange or replacement resolution that restricted the key. 
+
 ### LicenseKeyRestrictionPreviousAttributesInput.subscription_id
 
 ### LicenseKeyRestrictionPreviousAttributesInput.subscription_id variant 1
@@ -106,7 +121,7 @@ anyOf variant 2.
 
 anyOf variant 1: What caused the restriction..
 
-- Value shape: string. What caused the restriction. Values: `"merchant"`, `"refund"`, `"dispute"`, `"subscription"`, `"payment_reversal"`.
+- Value shape: string. What caused the restriction. Values: `"merchant"`, `"refund"`, `"dispute"`, `"subscription"`, `"payment_reversal"`, `"return"`.
 
 ### LicenseKeyRestrictionPreviousAttributesInput.type variant 2
 

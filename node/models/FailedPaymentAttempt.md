@@ -19,4 +19,5 @@ Merchant-only evidence from one failed payment attempt. Fields absent from the o
 | `created_at` | Required | string | UTC time the attempt was created. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `decline_code` | Required | string | Stable decline code recorded for this attempt. |
 | `payment_attempt_id` | Required | string | Identity of the failed attempt. Example: `"pia_01KEZF7C00CGGHWWR7KPCGNJRM"`. |
+| `shop_id` | Optional | string | Shop that created the order, when present. Example: `"shop_01KEZF7C005VQBPV4FZHDZPAHE"`. |
 

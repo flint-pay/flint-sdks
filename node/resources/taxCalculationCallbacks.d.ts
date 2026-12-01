@@ -1,6 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { ClientOptions } from '../declarations/types-7.js';
-import type { RequestOptions } from '../declarations/types-62.js';
+import type { ClientOptions } from '../declarations/types-8.js';
+import type { RequestOptions } from '../declarations/types-64.js';
 import type {
     TaxCalculationCallback,
     TaxCalculationCallbackConnectionCheck,
@@ -19,8 +19,8 @@ import type {
     TaxCalculationCallbacksListParams,
     TaxCalculationCallbacksRotateSecretParams,
     TaxCalculationCallbacksUpdateParams
-} from '../declarations/types-74.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
+} from '../declarations/types-76.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -56,25 +56,25 @@ export type {
     TaxCalculationCallbackConfigurationRequestInput,
     TaxCalculationCallbackConfiguration,
     TaxCalculationCallbackConfigurationPatchRequestInput
-} from '../declarations/types-74.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-62.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-81.js';
-export type { ClientOptions } from '../declarations/types-7.js';
+} from '../declarations/types-76.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-63.js';
-export type { NextAction, MoneyValue } from '../declarations/types-44.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-60.js';
-export type { CreateTaxCalculationCallbackRequestInput } from '../declarations/types-14.js';
-export type { WebhookSigningMethodInput } from '../declarations/types-80.js';
-export type { UpdateTaxCalculationCallbackRequestInput } from '../declarations/types-79.js';
-export { makeCreateTaxCalculationCallbackRequest } from '../declarations/types-85.js';
-export { makeMoneyValue } from '../declarations/types-89.js';
+export type { Credentials, CreateTaxCalculationCallbackRequestInput } from '../declarations/types-15.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { NextAction, MoneyValue } from '../declarations/types-46.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { WebhookSigningMethodInput } from '../declarations/types-82.js';
+export type { UpdateTaxCalculationCallbackRequestInput } from '../declarations/types-81.js';
+export { makeCreateTaxCalculationCallbackRequest } from '../declarations/types-88.js';
+export { makeMoneyValue } from '../declarations/types-92.js';
 export {
     makeTaxCalculationCallbackConfigurationPatchRequest,
     makeTaxCalculationCallbackConfigurationRequest
-} from '../declarations/types-94.js';
-export { makeUpdateTaxCalculationCallbackRequest, makeWebhookSigningMethod } from '../declarations/types-96.js';
+} from '../declarations/types-97.js';
+export { makeUpdateTaxCalculationCallbackRequest } from '../declarations/types-98.js';
+export { makeWebhookSigningMethod } from '../declarations/types-99.js';
 export interface TaxCalculationCallbacksResource {
     /**
  * Tax calculation callback configuration is scoped to the selected environment. Partner

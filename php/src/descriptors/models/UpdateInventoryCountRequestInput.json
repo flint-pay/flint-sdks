@@ -1,1 +1,1 @@
-{"shared":"UpdateInventoryCountRequest","dependencies":["InventoryCountObservationRequest","InventorySourceSystemRequest","SharedCodec1421","SharedCodec1422","SharedCodec1423","SharedCodec459","SharedCodec460","SharedCodec461","SharedCodec462","UpdateInventoryCountRequest"]}
+{"shared":"UpdateInventoryCountRequest","dependencies":["InventoryCountObservationRequest","InventorySourceSystemRequest","SharedCodec1488","SharedCodec1489","SharedCodec1490","SharedCodec460","SharedCodec461","SharedCodec462","SharedCodec463","UpdateInventoryCountRequest"]}
