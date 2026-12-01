@@ -1,17 +1,33 @@
-import type { ResponseMeta, ReturnActor } from './types-65.js';
+import type { MoneyValueInput, MoneyValuePreviousAttributes, MoneyValue } from './types-46.js';
 import type {
+    OrderLineItemModifierRequestModelInput,
+    OrderLineItemTaxRequestInput,
+    OrderLineItemModifierPreviousAttributes,
+    OrderLineItemTaxPreviousAttributes,
+    OrderLineItemModifierRequest,
+    OrderLineItemTax,
+    OrderLineItemModifier
+} from './types-48.js';
+import type { BundleComponentPreviousAttributes, BundleComponent } from './types-1.js';
+import type { CategoryReferencePreviousAttributes, CategoryReference } from './types-5.js';
+import type { ImagePreviousAttributes, Image } from './types-32.js';
+import type { SelectedProductOptionPreviousAttributes, SelectedProductOption } from './types-70.js';
+import type {
+    SubscriptionPlanLineItemBundlePreviousAttributes,
+    SubscriptionPlanLineItemCustomPreviousAttributes,
+    SubscriptionPlanLineItemInputBundle,
+    SubscriptionPlanLineItemInputCustom,
+    SubscriptionPlanLineItemInputVariant,
+    SubscriptionPlanLineItemInputBundleInput,
+    SubscriptionPlanLineItemInputCustomInput,
     SubscriptionPlan,
     SubscriptionPlanChangeLineItemRequest,
     SubscriptionPlanChangeLineItemRequestInput,
     SubscriptionPlanChangePreview,
     SubscriptionPausedDeliveryHold,
-    SubscriptionPausedDeliveryHoldPreviousAttributes,
-    SubscriptionOfferTermsRequest,
-    SubscriptionOfferTermsRequestInput
+    SubscriptionPausedDeliveryHoldPreviousAttributes
 } from './types-74.js';
-import type { Image, ImagePreviousAttributes } from './types-32.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
-import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-70.js';
+import type { ResponseMeta, ReturnActor } from './types-65.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateSubscriptionPlanRequestInput, CreateSubscriptionPreviewRequestInput } from './types-15.js';
 import type {
@@ -62,8 +78,832 @@ import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { PaymentErrorSummary, PaymentErrorSummaryPreviousAttributes } from './types-53.js';
 import type { PlatformFeeRule, PlatformFeeRulePreviousAttributes } from './types-58.js';
-import type { SubscriptionUpcomingDeliveryHold, SubscriptionUpcomingDeliveryHoldPreviousAttributes } from './types-76.js';
-import type { CheckoutTaxCalculation, CheckoutTaxCalculationPreviousAttributes } from './types-7.js';
+import type {
+    SubscriptionTaxPreviousAttributes,
+    SubscriptionUpcomingDeliveryHold,
+    SubscriptionUpcomingDeliveryHoldPreviousAttributes
+} from './types-76.js';
+import type { CheckoutTaxCalculation } from './types-7.js';
+/** The `variant` variant of `SubscriptionPlanLineItemInput`. */
+export type SubscriptionPlanLineItemInputVariantInput = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers to apply to a variant or bundle line. Omit to apply the catalog item's default
+     * modifiers; send an empty array to skip the defaults. Not allowed on a custom line, and
+     * `null` is rejected. [] (Value): {@link OrderLineItemModifierRequestModelInput}. A modifier
+     * selection you supply on a line item: a catalog modifier by ID or a text modifier, with a
+     * quantity. [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata for
+     * this selection, returned on the order line item's modifier. Values can't be empty strings.
+     * Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written
+     * through the public API. Caller-owned key-value data for a new or replaced map. Omit it for
+     * no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
+     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties:
+     * 50. [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
+     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
+     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
+     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
+     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
+     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
+     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
+     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
+     * `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
+        & (({
+        "order_line_item_modifier_id"?: never;
+    }))>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. Omit for none.
+     * maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
+     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTaxRequestInput;
+    /**
+     * The kind of line to add. It must match the other fields: `variant` needs `variant_id`,
+     * `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`. Value enum:
+     * "variant".
+     */
+    "type": "variant";
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    /**
+     * The kind of line to add. It must match the other fields: `variant` needs `variant_id`,
+     * `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`. Value enum:
+     * "variant".
+     */
+    "type": ("variant") & ("variant");
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    "bundle_id"?: never;
+})
+    & ({
+    "name"?: never;
+})
+    & ({
+    "unit_price_money"?: never;
+})
+    & ({
+    "description"?: never;
+})
+    & ({
+    "tax"?: never;
+})));
+export type SubscriptionPlanLineItemPreviousAttributes = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. anyOf[1] (Value): boolean. Whether buyers may adjust this line
+     * quantity. Defaults to false. At most one line per plan may allow adjustment. Default: false.
+     * anyOf[2] (Value): null.
+     */
+    "allow_quantity_adjustment"?: ((boolean) | (null));
+    /**
+     * Components of the bundle, fixed when the line was added. Omitted on variant and custom
+     * lines. anyOf[1] (Value): Array of {@link BundleComponentPreviousAttributes}. Components of
+     * the bundle, fixed when the line was added. Omitted on variant and custom lines. anyOf[1][]
+     * (Value): {@link BundleComponentPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "bundle_components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+    /**
+     * ID of the catalog bundle the line sells. Present on a bundle line. anyOf[1] (Value): string.
+     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
+     */
+    "bundle_id"?: ((string) | (null));
+    /**
+     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
+     * custom lines. anyOf[1] (Value): Array of {@link CategoryReferencePreviousAttributes}.
+     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
+     * custom lines. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+    /**
+     * Description of the line. A variant line uses the product description and a bundle line uses
+     * the bundle description; Flint copied it when the line was added. A custom line uses the
+     * description you sent. Omitted when there is none. anyOf[1] (Value): string. Description of
+     * the line. A variant line uses the product description and a bundle line uses the bundle
+     * description; Flint copied it when the line was added. A custom line uses the description you
+     * sent. Omitted when there is none. anyOf[2] (Value): null.
+     */
+    "description"?: ((string) | (null));
+    /**
+     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
+     * Omitted on custom lines and when the item has no image. anyOf[1] (Value): {@link
+     * ImagePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "image"?: ((ImagePreviousAttributes) | (null));
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value):
+     * integer. Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from
+     * 1 to 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999. anyOf[2] (Value): null.
+     */
+    "max_quantity"?: ((number) | (null));
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1. anyOf[2] (Value): null.
+     */
+    "min_quantity"?: ((number) | (null));
+    /**
+     * Modifiers chosen for the line, with their prices, fixed when the line was added or last
+     * changed. Omitted when the line has none. anyOf[1] (Value): Array of {@link
+     * OrderLineItemModifierPreviousAttributes}. Modifiers chosen for the line, with their prices,
+     * fixed when the line was added or last changed. Omitted when the line has none. anyOf[1][]
+     * (Value): {@link OrderLineItemModifierPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "modifiers"?: ((Array<OrderLineItemModifierPreviousAttributes>) | (null));
+    /**
+     * Name of the line. A variant line uses the product name, followed by the variant name when
+     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
+     * line was added. A custom line uses the name you sent. anyOf[1] (Value): string. Name of the
+     * line. A variant line uses the product name, followed by the variant name when the variant
+     * has options, and a bundle line uses the bundle name; Flint copied it when the line was
+     * added. A custom line uses the name you sent. anyOf[2] (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
+     * and custom lines, which have no parent product. anyOf[1] (Value): string. ID of the product
+     * the line's variant belongs to. Present on a variant line; absent on bundle and custom lines,
+     * which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value):
+     * null.
+     */
+    "product_id"?: ((string) | (null));
+    /**
+     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. anyOf[2]
+     * (Value): null.
+     */
+    "quantity"?: ((number) | (null));
+    /**
+     * Option values that identify the variant, such as size and color, fixed when the line was
+     * added. Omitted on bundle and custom lines. anyOf[1] (Value): Array of {@link
+     * SelectedProductOptionPreviousAttributes}. Option values that identify the variant, such as
+     * size and color, fixed when the line was added. Omitted on bundle and custom lines.
+     * anyOf[1][] (Value): {@link SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+    /**
+     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
+     * when the item has no SKU. anyOf[1] (Value): string. SKU of the variant or bundle, fixed when
+     * the line was added. Omitted on custom lines and when the item has no SKU. anyOf[2] (Value):
+     * null.
+     */
+    "sku"?: ((string) | (null));
+    /**
+     * Unique identifier for this subscription plan line item, prefixed `spli_`. anyOf[1] (Value):
+     * string. Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
+     * "spli_01KEZF7C00H9FGC2KBRF82H87N". anyOf[2] (Value): null.
+     */
+    "subscription_plan_line_item_id"?: ((string) | (null));
+    /**
+     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
+     * none are set, and always empty on bundle and custom lines. anyOf[1] (Value): Array of
+     * string. IDs of the variants a subscriber can swap this line to, in the order you set. Empty
+     * when none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems:
+     * true. anyOf[1][] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value): null.
+     */
+    "swap_variant_ids"?: ((Array<string>) | (null));
+    /**
+     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
+     * and variants priced in a different currency. Present on variant lines, including an empty
+     * array. anyOf[1] (Value): Array of {@link SubscriptionPlanSwapVariantPreviousAttributes}.
+     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
+     * and variants priced in a different currency. Present on variant lines, including an empty
+     * array. maxItems: 25. anyOf[1][] (Value): {@link
+     * SubscriptionPlanSwapVariantPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "swap_variants"?: ((Array<SubscriptionPlanSwapVariantPreviousAttributes>) | (null));
+    /**
+     * How tax applies to the line. A variant line takes its taxable setting and tax category from
+     * the variant, and a bundle line from its components; Flint copied them when the line was
+     * added. A taxable variant or bundle line with no tax category gets your default line item tax
+     * category, or `general`. A custom line has the tax you sent. anyOf[1] (Value): {@link
+     * OrderLineItemTaxPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tax"?: ((OrderLineItemTaxPreviousAttributes) | (null));
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "variant", "bundle", "custom". anyOf[1] (Value): string. How the line is sold:
+     * from a catalog variant, from a catalog bundle, or as a custom line. Value enum: "variant",
+     * "bundle", "custom". anyOf[2] (Value): null.
+     */
+    "type"?: (("variant" | "bundle" | "custom" | (string & {})) | (null));
+    /**
+     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
+     * bundle line keeps the catalog price from when the line was added. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * ID of the catalog variant the line sells. Present on a variant line. anyOf[1] (Value):
+     * string. ID of the catalog variant the line sells. Present on a variant line. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value): null.
+     */
+    "variant_id"?: ((string) | (null));
+})
+    & (((Exclude<SubscriptionPlanLineItemVariantPreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<SubscriptionPlanLineItemBundlePreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<SubscriptionPlanLineItemCustomPreviousAttributes & object, readonly unknown[]>)
+    | (Record<string, unknown>)));
+/**
+ * A line item to put on a new subscription plan, from a variant, a bundle, or a custom name and
+ * price.
+ */
+export type SubscriptionPlanLineItemRequest = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers to apply to a variant or bundle line. Omit to apply the catalog item's default
+     * modifiers; send an empty array to skip the defaults. Not allowed on a custom line, and
+     * `null` is rejected. [] (Value): {@link OrderLineItemModifierRequest}. A modifier selection
+     * you supply on a line item: a catalog modifier by ID or a text modifier, with a quantity.
+     * [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata for this selection,
+     * returned on the order line item's modifier. Values can't be empty strings. Keys starting
+     * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+     * public API. Caller-owned key-value data for a new or replaced map. Omit it for no metadata.
+     * Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096
+     * Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be
+     * empty strings, and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     * [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
+     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
+     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
+     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
+     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
+     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequest}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalog}. The `catalog` variant of
+     * `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link OrderLineItemModifierInputText}.
+     * The `text` variant of `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequest & object, readonly unknown[]>)>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. Omit for none.
+     * maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
+     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTax;
+    /**
+     * The kind of line to add. It must match the other fields: `variant` needs `variant_id`,
+     * `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`. Value enum:
+     * "variant", "bundle", "custom".
+     */
+    "type": "variant" | "bundle" | "custom" | (string & {});
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & ((Exclude<SubscriptionPlanLineItemInputVariant & object, readonly unknown[]>)
+    | (Exclude<SubscriptionPlanLineItemInputBundle & object, readonly unknown[]>)
+    | (Exclude<SubscriptionPlanLineItemInputCustom & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * A line item to put on a new subscription plan, from a variant, a bundle, or a custom name and
+ * price.
+ */
+export type SubscriptionPlanLineItemRequestInput = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * ID of the catalog bundle to sell on this line. Send it with `type` bundle and without
+     * `variant_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from
+     * the bundle. minLength: 1. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Description of the line. Optional on a custom line, and not allowed on a variant or bundle
+     * line, which take the catalog description. minLength: 1.
+     */
+    "description"?: string;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers to apply to a variant or bundle line. Omit to apply the catalog item's default
+     * modifiers; send an empty array to skip the defaults. Not allowed on a custom line, and
+     * `null` is rejected. [] (Value): {@link OrderLineItemModifierRequestModelInput}. A modifier
+     * selection you supply on a line item: a catalog modifier by ID or a text modifier, with a
+     * quantity. [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata for
+     * this selection, returned on the order line item's modifier. Values can't be empty strings.
+     * Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written
+     * through the public API. Caller-owned key-value data for a new or replaced map. Omit it for
+     * no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
+     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. maxProperties:
+     * 50. [].modifier_id (Optional): string. ID of the existing modifier. Treated as an opaque
+     * resource reference; accepted spellings follow resource ID validation. Its resolved price and
+     * the resulting line subtotal must satisfy the order money ceiling. The amount and every
+     * computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects
+     * an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at
+     * the responsible input field. Lower payment option limits can apply. minLength: 1. Example:
+     * "mod_01KEZF7C00SAWDZBQJX5H0XW1S". [].order_line_item_modifier_id (Optional): string.
+     * Existing selection ID to retain during replacement. minLength: 1. pattern:
+     * ^olim_[0-9A-HJKMNP-TV-Z]{26}$. Example: "olim_01KEZF7C00YP0WSZGRAD25EB1Z". [].quantity
+     * (Optional): integer. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64. [].text (Optional): {@link TextModifierRequestInput}. The text to use. Send it with a
+     * `text` modifier. Text a buyer entered for a text modifier group on an order line item.
+     * [].type (Required): string. Selects the type branch. Value enum: "catalog", "text".
+     * [].oneOf[1] (Value): {@link OrderLineItemModifierInputCatalogRequestInput}. The `catalog`
+     * variant of `OrderLineItemModifierInput`. [].oneOf[2] (Value): {@link
+     * OrderLineItemModifierInputTextRequestInput}. The `text` variant of
+     * `OrderLineItemModifierInput`.
+     */
+    "modifiers"?: Array<(Exclude<OrderLineItemModifierRequestModelInput & object, readonly unknown[]>)
+        & (({
+        "order_line_item_modifier_id"?: never;
+    }))>;
+    /**
+     * Name of the line. Required for a custom line, and not allowed on a variant or bundle line,
+     * which take the catalog name. Surrounding whitespace is trimmed before length validation. A
+     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. Default: 1.
+     */
+    "quantity"?: number;
+    /**
+     * Variants a subscriber can swap this line to. Only for a variant line. At most 25, with no
+     * repeats, none equal to the line's own variant, and all from the same product. Omit for none.
+     * maxItems: 25. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
+     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids"?: Array<string>;
+    /**
+     * Whether the line is taxable and its tax category. A custom line needs `taxable` when it
+     * sends `tax`. Not allowed on a variant or bundle line, which take the catalog tax settings. A
+     * line item's tax category and whether it is taxable.
+     */
+    "tax"?: OrderLineItemTaxRequestInput;
+    /**
+     * The kind of line to add. It must match the other fields: `variant` needs `variant_id`,
+     * `bundle` needs `bundle_id`, and `custom` needs `name` and `unit_price_money`. Value enum:
+     * "variant", "bundle", "custom".
+     */
+    "type": "variant" | "bundle" | "custom";
+    /**
+     * Price of one unit, in the plan's currency. Required for a custom line, with an amount above
+     * zero, and not allowed on a variant or bundle line, which take the catalog price. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the catalog variant to sell on this line. Send it with `type` variant and without
+     * `bundle_id`, `name`, `unit_price_money`, `description`, or `tax`: Flint takes those from the
+     * variant. minLength: 1. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & ((Exclude<SubscriptionPlanLineItemInputVariantInput & object, readonly unknown[]>)
+    | (Exclude<SubscriptionPlanLineItemInputBundleInput & object, readonly unknown[]>)
+    | (Exclude<SubscriptionPlanLineItemInputCustomInput & object, readonly unknown[]>));
+/** A line item on a subscription plan. */
+export type SubscriptionPlanLineItemVariant = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. Default: false.
+     */
+    "allow_quantity_adjustment"?: boolean;
+    /**
+     * Components of the bundle, fixed when the line was added. Omitted on variant and custom
+     * lines. [] (Value): {@link BundleComponent}. An item included in a bundle.
+     */
+    "bundle_components"?: Array<BundleComponent>;
+    /**
+     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /**
+     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
+     * custom lines. [] (Value): {@link CategoryReference}. A reference to a product category by
+     * ID, handle, and name.
+     */
+    "categories"?: Array<CategoryReference>;
+    /**
+     * Description of the line. A variant line uses the product description and a bundle line uses
+     * the bundle description; Flint copied it when the line was added. A custom line uses the
+     * description you sent. Omitted when there is none.
+     */
+    "description"?: string;
+    /**
+     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
+     * Omitted on custom lines and when the item has no image. An image with its URL, size, and alt
+     * text.
+     */
+    "image"?: Image;
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999.
+     */
+    "max_quantity"?: number;
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1.
+     */
+    "min_quantity"?: number;
+    /**
+     * Modifiers chosen for the line, with their prices, fixed when the line was added or last
+     * changed. Omitted when the line has none. [] (Value): {@link OrderLineItemModifier}. A
+     * modifier selected on an order line item.
+     */
+    "modifiers"?: Array<OrderLineItemModifier>;
+    /**
+     * Name of the line. A variant line uses the product name, followed by the variant name when
+     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
+     * line was added. A custom line uses the name you sent.
+     */
+    "name"?: string;
+    /**
+     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
+     * and custom lines, which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
+    "quantity": number;
+    /**
+     * Option values that identify the variant, such as size and color, fixed when the line was
+     * added. Omitted on bundle and custom lines. [] (Value): {@link SelectedProductOption}. An
+     * option and value chosen for a product variant, such as size Large.
+     */
+    "selected_options"?: Array<SelectedProductOption>;
+    /**
+     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
+     * when the item has no SKU.
+     */
+    "sku"?: string;
+    /**
+     * Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
+     * "spli_01KEZF7C00H9FGC2KBRF82H87N".
+     */
+    "subscription_plan_line_item_id": string;
+    /**
+     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
+     * none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems: true.
+     * [] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "swap_variant_ids": Array<string>;
+    /**
+     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
+     * and variants priced in a different currency. Present on variant lines, including an empty
+     * array. maxItems: 25. [] (Value): {@link SubscriptionPlanSwapVariant}. A variant a subscriber
+     * can swap to on a plan line, with its name, options, and price.
+     */
+    "swap_variants"?: Array<SubscriptionPlanSwapVariant>;
+    /**
+     * How tax applies to the line. A variant line takes its taxable setting and tax category from
+     * the variant, and a bundle line from its components; Flint copied them when the line was
+     * added. A taxable variant or bundle line with no tax category gets your default line item tax
+     * category, or `general`. A custom line has the tax you sent. A line item's tax category and
+     * whether it is taxable.
+     */
+    "tax"?: OrderLineItemTax;
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "variant".
+     */
+    "type": "variant" | (string & {});
+    /**
+     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
+     * bundle line keeps the catalog price from when the line was added. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the catalog variant the line sells. Present on a variant line. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "variant".
+     */
+    "type": "variant" | (string & {});
+    /**
+     * ID of the catalog variant the line sells. Present on a variant line. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+}));
+export type SubscriptionPlanLineItemVariantPreviousAttributes = ({
+    /**
+     * Whether buyers may adjust this line quantity. Defaults to false. At most one line per plan
+     * may allow adjustment. anyOf[1] (Value): boolean. Whether buyers may adjust this line
+     * quantity. Defaults to false. At most one line per plan may allow adjustment. Default: false.
+     * anyOf[2] (Value): null.
+     */
+    "allow_quantity_adjustment"?: ((boolean) | (null));
+    /**
+     * Components of the bundle, fixed when the line was added. Omitted on variant and custom
+     * lines. anyOf[1] (Value): Array of {@link BundleComponentPreviousAttributes}. Components of
+     * the bundle, fixed when the line was added. Omitted on variant and custom lines. anyOf[1][]
+     * (Value): {@link BundleComponentPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "bundle_components"?: ((Array<BundleComponentPreviousAttributes>) | (null));
+    /**
+     * ID of the catalog bundle the line sells. Present on a bundle line. anyOf[1] (Value): string.
+     * ID of the catalog bundle the line sells. Present on a bundle line. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
+     */
+    "bundle_id"?: ((string) | (null));
+    /**
+     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
+     * custom lines. anyOf[1] (Value): Array of {@link CategoryReferencePreviousAttributes}.
+     * Catalog categories of the product or bundle, fixed when the line was added. Omitted on
+     * custom lines. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
+    /**
+     * Description of the line. A variant line uses the product description and a bundle line uses
+     * the bundle description; Flint copied it when the line was added. A custom line uses the
+     * description you sent. Omitted when there is none. anyOf[1] (Value): string. Description of
+     * the line. A variant line uses the product description and a bundle line uses the bundle
+     * description; Flint copied it when the line was added. A custom line uses the description you
+     * sent. Omitted when there is none. anyOf[2] (Value): null.
+     */
+    "description"?: ((string) | (null));
+    /**
+     * Primary image of the variant (or its product) or bundle, fixed when the line was added.
+     * Omitted on custom lines and when the item has no image. anyOf[1] (Value): {@link
+     * ImagePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "image"?: ((ImagePreviousAttributes) | (null));
+    /**
+     * Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from 1 to
+     * 9999. Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value):
+     * integer. Maximum buyer quantity. Defaults to 9999. Merchants may set any line quantity from
+     * 1 to 9999. Whole-number quantity; fractional quantities are not supported. Format: int32.
+     * minimum: 1. maximum: 9999. Default: 9999. anyOf[2] (Value): null.
+     */
+    "max_quantity"?: ((number) | (null));
+    /**
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
+     * Minimum buyer quantity. Defaults to 1. The bounds must enclose the plan line quantity.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. minimum: 1.
+     * maximum: 9999. Default: 1. anyOf[2] (Value): null.
+     */
+    "min_quantity"?: ((number) | (null));
+    /**
+     * Modifiers chosen for the line, with their prices, fixed when the line was added or last
+     * changed. Omitted when the line has none. anyOf[1] (Value): Array of {@link
+     * OrderLineItemModifierPreviousAttributes}. Modifiers chosen for the line, with their prices,
+     * fixed when the line was added or last changed. Omitted when the line has none. anyOf[1][]
+     * (Value): {@link OrderLineItemModifierPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "modifiers"?: ((Array<OrderLineItemModifierPreviousAttributes>) | (null));
+    /**
+     * Name of the line. A variant line uses the product name, followed by the variant name when
+     * the variant has options, and a bundle line uses the bundle name; Flint copied it when the
+     * line was added. A custom line uses the name you sent. anyOf[1] (Value): string. Name of the
+     * line. A variant line uses the product name, followed by the variant name when the variant
+     * has options, and a bundle line uses the bundle name; Flint copied it when the line was
+     * added. A custom line uses the name you sent. anyOf[2] (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * ID of the product the line's variant belongs to. Present on a variant line; absent on bundle
+     * and custom lines, which have no parent product. anyOf[1] (Value): string. ID of the product
+     * the line's variant belongs to. Present on a variant line; absent on bundle and custom lines,
+     * which have no parent product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value):
+     * null.
+     */
+    "product_id"?: ((string) | (null));
+    /**
+     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
+     * Whole-number quantity; fractional quantities are not supported. Format: int32. anyOf[2]
+     * (Value): null.
+     */
+    "quantity"?: ((number) | (null));
+    /**
+     * Option values that identify the variant, such as size and color, fixed when the line was
+     * added. Omitted on bundle and custom lines. anyOf[1] (Value): Array of {@link
+     * SelectedProductOptionPreviousAttributes}. Option values that identify the variant, such as
+     * size and color, fixed when the line was added. Omitted on bundle and custom lines.
+     * anyOf[1][] (Value): {@link SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
+    /**
+     * SKU of the variant or bundle, fixed when the line was added. Omitted on custom lines and
+     * when the item has no SKU. anyOf[1] (Value): string. SKU of the variant or bundle, fixed when
+     * the line was added. Omitted on custom lines and when the item has no SKU. anyOf[2] (Value):
+     * null.
+     */
+    "sku"?: ((string) | (null));
+    /**
+     * Unique identifier for this subscription plan line item, prefixed `spli_`. anyOf[1] (Value):
+     * string. Unique identifier for this subscription plan line item, prefixed `spli_`. Example:
+     * "spli_01KEZF7C00H9FGC2KBRF82H87N". anyOf[2] (Value): null.
+     */
+    "subscription_plan_line_item_id"?: ((string) | (null));
+    /**
+     * IDs of the variants a subscriber can swap this line to, in the order you set. Empty when
+     * none are set, and always empty on bundle and custom lines. anyOf[1] (Value): Array of
+     * string. IDs of the variants a subscriber can swap this line to, in the order you set. Empty
+     * when none are set, and always empty on bundle and custom lines. maxItems: 25. uniqueItems:
+     * true. anyOf[1][] (Value): string. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value): null.
+     */
+    "swap_variant_ids"?: ((Array<string>) | (null));
+    /**
+     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
+     * and variants priced in a different currency. Present on variant lines, including an empty
+     * array. anyOf[1] (Value): Array of {@link SubscriptionPlanSwapVariantPreviousAttributes}.
+     * Current sellable alternatives in swap_variant_ids order, excluding the line's own variant
+     * and variants priced in a different currency. Present on variant lines, including an empty
+     * array. maxItems: 25. anyOf[1][] (Value): {@link
+     * SubscriptionPlanSwapVariantPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "swap_variants"?: ((Array<SubscriptionPlanSwapVariantPreviousAttributes>) | (null));
+    /**
+     * How tax applies to the line. A variant line takes its taxable setting and tax category from
+     * the variant, and a bundle line from its components; Flint copied them when the line was
+     * added. A taxable variant or bundle line with no tax category gets your default line item tax
+     * category, or `general`. A custom line has the tax you sent. anyOf[1] (Value): {@link
+     * OrderLineItemTaxPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tax"?: ((OrderLineItemTaxPreviousAttributes) | (null));
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "variant". anyOf[1] (Value): string. How the line is sold: from a catalog
+     * variant, from a catalog bundle, or as a custom line. Value enum: "variant". anyOf[2]
+     * (Value): null.
+     */
+    "type"?: (("variant" | (string & {})) | (null));
+    /**
+     * Price of one unit in the plan's currency, before modifiers, discounts, and tax. A variant or
+     * bundle line keeps the catalog price from when the line was added. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * ID of the catalog variant the line sells. Present on a variant line. anyOf[1] (Value):
+     * string. ID of the catalog variant the line sells. Present on a variant line. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value): null.
+     */
+    "variant_id"?: ((string) | (null));
+})
+    & ({
+    /**
+     * How the line is sold: from a catalog variant, from a catalog bundle, or as a custom line.
+     * Value enum: "variant". anyOf[1] (Value): string. How the line is sold: from a catalog
+     * variant, from a catalog bundle, or as a custom line. Value enum: "variant". anyOf[2]
+     * (Value): null.
+     */
+    "type"?: (("variant" | (string & {})) | (null));
+});
 /** A page of `SubscriptionPlan` objects. */
 export type SubscriptionPlanListResponse = {
     /**
@@ -16039,275 +16879,3 @@ export type SubscriptionTaxCalculationRequestInput = {
     /** How the subscription's orders calculate tax. Value enum: "automatic", "external". */
     "mode": "automatic" | "external";
 };
-export type SubscriptionTaxPreviousAttributes = {
-    /**
-     * How the subscription's orders calculate tax. `null` when they use `tax.default_calculation`
-     * from your settings, where a `provided` default means automatic. anyOf[1] (Value): {@link
-     * CheckoutTaxCalculationPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "calculation"?: ((CheckoutTaxCalculationPreviousAttributes) | (null));
-    /**
-     * Whether the subscription's orders calculate tax. anyOf[1] (Value): boolean. Whether the
-     * subscription's orders calculate tax. anyOf[2] (Value): null.
-     */
-    "enabled"?: ((boolean) | (null));
-};
-/** Replaced as a whole: send every field you want to keep. */
-export type SubscriptionTaxRequest = {
-    /**
-     * How the subscription's orders calculate tax while `enabled` is `true`. Omit it, or send
-     * `null`, to use `tax.default_calculation` from your settings, where a `provided` default
-     * means automatic. Not allowed while `enabled` is `false`. anyOf[1] (Value): {@link
-     * CheckoutTaxCalculation}. Replaced as a whole: send every field you want to keep. `automatic`
-     * calculates tax through your tax connection. `external` takes the tax your tax calculation
-     * callback returns, and requires `components_source: callback`, because Flint creates the
-     * subscription's orders and nobody can send their components. anyOf[2] (Value): null.
-     */
-    "calculation"?: ((CheckoutTaxCalculation) | (null));
-    /** Whether the subscription's orders calculate tax. */
-    "enabled": boolean;
-};
-/** Replaced as a whole: send every field you want to keep. */
-export type SubscriptionTaxRequestInput = {
-    /**
-     * How the subscription's orders calculate tax while `enabled` is `true`. Omit it, or send
-     * `null`, to use `tax.default_calculation` from your settings, where a `provided` default
-     * means automatic. Not allowed while `enabled` is `false`. anyOf[1] (Value): {@link
-     * SubscriptionTaxCalculationRequestInput}. Replaced as a whole: send every field you want to
-     * keep. `automatic` calculates tax through your tax connection. `external` takes the tax your
-     * tax calculation callback returns, and requires `components_source: callback`, because Flint
-     * creates the subscription's orders and nobody can send their components. anyOf[2] (Value):
-     * null.
-     */
-    "calculation"?: ((SubscriptionTaxCalculationRequestInput) | (null));
-    /** Whether the subscription's orders calculate tax. */
-    "enabled": boolean;
-};
-/**
- * Subscription terms from either a subscription plan or subscription offers, selected by `type`.
- */
-export type SubscriptionTermsRequest = ((SubscriptionPlanTermsRequest) | (SubscriptionOfferTermsRequest) | (Record<string, unknown>));
-/**
- * Subscription terms from either a subscription plan or subscription offers, selected by `type`.
- */
-export type SubscriptionTermsRequestInput = ((SubscriptionPlanTermsRequestInput) | (SubscriptionOfferTermsRequestInput));
-export type SubscriptionTrialEndingEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "billing_anchor_day"?: number;
-            "billing_hold"?: SubscriptionBillingHold;
-            "billing_interval": "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-            "billing_interval_count": number;
-            "billing_interval_options"?: Array<SubscriptionIntervalOption>;
-            "billing_schedule_owner": "flint" | "external" | (string & {});
-            "billing_schedule_waiting_started_at"?: string;
-            "cancel_at_period_end": boolean;
-            "canceled_at"?: string;
-            "cancellation_details"?: SubscriptionCancellationDetails;
-            "cancellation_reason"?: "buyer"
-                | "merchant"
-                | "integration"
-                | "payment_failed"
-                | "other"
-                | "end_after_reached"
-                | "signup_order_refunded"
-                | (string & {});
-            "completed_cycles": number;
-            "contract_end_at"?: string;
-            "contract_start_at"?: string;
-            "created_at": string;
-            "current_period_end_at"?: string;
-            "current_period_start_at"?: string;
-            "customer"?: ((ExpandedCustomerSummary) | (null));
-            "customer_id": string;
-            "deliveries_per_period": number;
-            "delivery"?: SubscriptionDelivery;
-            "delivery_hold"?: SubscriptionDeliveryHold;
-            "delivery_interval": "daily" | "weekly" | "monthly" | "yearly" | null | (string & {}) | null;
-            "delivery_interval_count": number | null;
-            "early_termination_fee_money"?: MoneyValue;
-            "end_after": ((SubscriptionEndAfter) | (null) | (unknown));
-            "expires_at": string | null;
-            "external_reference_id"?: string;
-            "gift_recipient": ((SubscriptionGiftRecipient) | (null));
-            "idempotency_key"?: string | null;
-            "inventory_wait"?: SubscriptionInventoryWait;
-            "is_awaiting_billing_schedule"?: boolean;
-            "last_payment_error"?: PaymentErrorSummary;
-            "line_items": Array<SubscriptionLineItem>;
-            "merchant_id": string;
-            "metadata"?: MetadataMap;
-            "missed_billing_at"?: string;
-            "next_billing_at"?: string;
-            "next_delivery_at": string | null;
-            "next_retry_at": string | null;
-            "open_renewal_order_id"?: string;
-            "outstanding_money"?: MoneyValue;
-            "pause_reason"?: "buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {});
-            "paused_at"?: string;
-            "paused_delivery_hold": ((SubscriptionPausedDeliveryHold) | (null));
-            "payment_link_id"?: string;
-            "payment_method"?: ((ExpandedPaymentMethodSummary) | (null));
-            "payment_method_due_at": string | null;
-            "payment_method_id": string | null;
-            "platform_fee_rule"?: PlatformFeeRule;
-            "promotions": Array<SubscriptionPromotion>;
-            "prorate_first_period": boolean;
-            "recurring_subtotal_money": ((MoneyValue) | (null));
-            "remaining_cycles": number | null;
-            "remaining_prepaid_deliveries": number;
-            "resume_requested_at": string | null;
-            "scheduled_cancel_at": string | null;
-            "scheduled_plan_change": ((SubscriptionScheduledPlanChange) | (null));
-            "scheduled_promotions": Array<SubscriptionPromotion>;
-            "scheduled_resume_at": string | null;
-            "service_location"?: SubscriptionServiceLocation;
-            "starts_at"?: string;
-            "status": "trialing"
-                | "active"
-                | "paused"
-                | "past_due"
-                | "canceled"
-                | "incomplete"
-                | "scheduled"
-                | (string & {});
-            "subscription_id": string;
-            "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
-            "subscription_plan_id"?: string;
-            "supported_actions"?: Array<"cancel"
-                | "pause"
-                | "resume"
-                | "skip_cycle"
-                | "renew"
-                | "change_plan"
-                | "change_quantity"
-                | (string & {})>;
-            "tax"?: ((SubscriptionTax) | (null));
-            "terms_type": "subscription_plan" | "subscription_offer" | (string & {});
-            "test_clock_id"?: string;
-            "trial_end_at"?: string;
-            "upcoming_delivery_hold"?: SubscriptionUpcomingDeliveryHold;
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "subscription.trial_ending";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "billing_anchor_day"?: number;
-            "billing_hold"?: SubscriptionBillingHold;
-            "billing_interval": "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-            "billing_interval_count": number;
-            "billing_interval_options"?: Array<SubscriptionIntervalOption>;
-            "billing_schedule_owner": "flint" | "external" | (string & {});
-            "billing_schedule_waiting_started_at"?: string;
-            "cancel_at_period_end": boolean;
-            "canceled_at"?: string;
-            "cancellation_details"?: SubscriptionCancellationDetails;
-            "cancellation_reason"?: "buyer"
-                | "merchant"
-                | "integration"
-                | "payment_failed"
-                | "other"
-                | "end_after_reached"
-                | "signup_order_refunded"
-                | (string & {});
-            "completed_cycles": number;
-            "contract_end_at"?: string;
-            "contract_start_at"?: string;
-            "created_at": string;
-            "current_period_end_at"?: string;
-            "current_period_start_at"?: string;
-            "customer"?: ((ExpandedCustomerSummary) | (null));
-            "customer_id": string;
-            "deliveries_per_period": number;
-            "delivery"?: SubscriptionDelivery;
-            "delivery_hold"?: SubscriptionDeliveryHold;
-            "delivery_interval": "daily" | "weekly" | "monthly" | "yearly" | null | (string & {}) | null;
-            "delivery_interval_count": number | null;
-            "early_termination_fee_money"?: MoneyValue;
-            "end_after": ((SubscriptionEndAfter) | (null) | (unknown));
-            "expires_at": string | null;
-            "external_reference_id"?: string;
-            "gift_recipient": ((SubscriptionGiftRecipient) | (null));
-            "idempotency_key"?: string | null;
-            "inventory_wait"?: SubscriptionInventoryWait;
-            "is_awaiting_billing_schedule"?: boolean;
-            "last_payment_error"?: PaymentErrorSummary;
-            "line_items": Array<SubscriptionLineItem>;
-            "merchant_id": string;
-            "metadata"?: MetadataMap;
-            "missed_billing_at"?: string;
-            "next_billing_at"?: string;
-            "next_delivery_at": string | null;
-            "next_retry_at": string | null;
-            "open_renewal_order_id"?: string;
-            "outstanding_money"?: MoneyValue;
-            "pause_reason"?: "buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {});
-            "paused_at"?: string;
-            "paused_delivery_hold": ((SubscriptionPausedDeliveryHold) | (null));
-            "payment_link_id"?: string;
-            "payment_method"?: ((ExpandedPaymentMethodSummary) | (null));
-            "payment_method_due_at": string | null;
-            "payment_method_id": string | null;
-            "platform_fee_rule"?: PlatformFeeRule;
-            "promotions": Array<SubscriptionPromotion>;
-            "prorate_first_period": boolean;
-            "recurring_subtotal_money": ((MoneyValue) | (null));
-            "remaining_cycles": number | null;
-            "remaining_prepaid_deliveries": number;
-            "resume_requested_at": string | null;
-            "scheduled_cancel_at": string | null;
-            "scheduled_plan_change": ((SubscriptionScheduledPlanChange) | (null));
-            "scheduled_promotions": Array<SubscriptionPromotion>;
-            "scheduled_resume_at": string | null;
-            "service_location"?: SubscriptionServiceLocation;
-            "starts_at"?: string;
-            "status": "trialing"
-                | "active"
-                | "paused"
-                | "past_due"
-                | "canceled"
-                | "incomplete"
-                | "scheduled"
-                | (string & {});
-            "subscription_id": string;
-            "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
-            "subscription_plan_id"?: string;
-            "supported_actions"?: Array<"cancel"
-                | "pause"
-                | "resume"
-                | "skip_cycle"
-                | "renew"
-                | "change_plan"
-                | "change_quantity"
-                | (string & {})>;
-            "tax"?: ((SubscriptionTax) | (null));
-            "terms_type": "subscription_plan" | "subscription_offer" | (string & {});
-            "test_clock_id"?: string;
-            "trial_end_at"?: string;
-            "upcoming_delivery_hold"?: SubscriptionUpcomingDeliveryHold;
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "subscription.trial_ending";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "subscription.trial_ending";
-});

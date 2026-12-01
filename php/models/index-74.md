@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# GiftCardUpdatedMerchantEventRequest to GiftCardRedemptionUpdatedMerchantEventRequest
+# GiftCardUpdatedMerchantEventDataPreviousAttributes to GiftCardRedemptionUpdatedMerchantEventDataPreviousAttributes
 
+- [GiftCardUpdatedMerchantEventDataPreviousAttributes](GiftCardUpdatedMerchantEventDataPreviousAttributes.md)
+- [GiftCardUpdatedMerchantEventData](GiftCardUpdatedMerchantEventData.md)
 - [GiftCardUpdatedMerchantEventRequest](GiftCardUpdatedMerchantEventRequest.md)
 - [GiftCardUpdatedMerchantEvent](GiftCardUpdatedMerchantEvent.md)
 - [GiftCardUpdatedInstalledMerchantsEventDataObject](GiftCardUpdatedInstalledMerchantsEventDataObject.md)
@@ -100,6 +102,4 @@
 - [GiftCardRedemptionCreatedInstalledMerchantsEvent](GiftCardRedemptionCreatedInstalledMerchantsEvent.md)
 - [GiftCardRedemptionUpdatedMerchantEventDataObject](GiftCardRedemptionUpdatedMerchantEventDataObject.md)
 - [GiftCardRedemptionUpdatedMerchantEventDataPreviousAttributes](GiftCardRedemptionUpdatedMerchantEventDataPreviousAttributes.md)
-- [GiftCardRedemptionUpdatedMerchantEventData](GiftCardRedemptionUpdatedMerchantEventData.md)
-- [GiftCardRedemptionUpdatedMerchantEventRequest](GiftCardRedemptionUpdatedMerchantEventRequest.md)
 

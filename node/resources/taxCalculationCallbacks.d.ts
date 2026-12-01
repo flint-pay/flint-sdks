@@ -14,12 +14,14 @@ import type {
     TaxCalculationCallbacksCheckConnectionParams,
     TaxCalculationCallbacksCreateParams,
     TaxCalculationCallbacksCreateTestDeliveryParams,
-    TaxCalculationCallbacksDeleteParams,
+    TaxCalculationCallbacksDeleteParams
+} from '../declarations/types-76.js';
+import type {
     TaxCalculationCallbacksGetParams,
     TaxCalculationCallbacksListParams,
     TaxCalculationCallbacksRotateSecretParams,
     TaxCalculationCallbacksUpdateParams
-} from '../declarations/types-76.js';
+} from '../declarations/types-77.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
@@ -46,18 +48,20 @@ export type {
     TaxCalculationCallbackTestDelivery,
     TaxCalculationCallbackTestDeliveryResponse,
     TaxCalculationCallbacksDeleteParams,
-    TaxCalculationCallbacksGetParams,
-    TaxCalculationCallbacksListParams,
     TaxCalculationCallbackListResponse,
-    TaxCalculationCallbacksRotateSecretParams,
     TaxCalculationCallbackSigningKey,
     TaxCalculationCallbackSigningKeyRotationResponse,
-    TaxCalculationCallbacksUpdateParams,
     TaxCalculationCallbackConfigurationRequestInput,
     TaxCalculationCallbackConfiguration,
     TaxCalculationCallbackConfigurationPatchRequestInput
 } from '../declarations/types-76.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    TaxCalculationCallbacksGetParams,
+    TaxCalculationCallbacksListParams,
+    TaxCalculationCallbacksRotateSecretParams,
+    TaxCalculationCallbacksUpdateParams
+} from '../declarations/types-77.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# CollectInvoiceResponse to CreateReturnResolutionResponse
+# CheckoutSessionResponse to CreateReturnReasonResponse
 
+- [CheckoutSessionResponse](CheckoutSessionResponse.md)
+- [GiftCardResponse](GiftCardResponse.md)
 - [CollectInvoiceResponse](CollectInvoiceResponse.md)
 - [InventoryReservationResultResponse](InventoryReservationResultResponse.md)
 - [FileResponse](FileResponse.md)
@@ -100,6 +102,4 @@
 - [PublishReturnPolicyRevisionResponse](PublishReturnPolicyRevisionResponse.md)
 - [CreateReturnPreviewResponse](CreateReturnPreviewResponse.md)
 - [CreateReturnReasonResponse](CreateReturnReasonResponse.md)
-- [CreateReturnReceiptResponse](CreateReturnReceiptResponse.md)
-- [CreateReturnResolutionResponse](CreateReturnResolutionResponse.md)
 

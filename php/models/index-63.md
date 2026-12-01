@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# MerchantBillingBalanceUpdatedEventRequest to PlatformFeeUpdatedEventData
+# MerchantBillingBalanceUpdatedEventDataPreviousAttributes to PlatformFeeUpdatedEventDataObject
 
+- [MerchantBillingBalanceUpdatedEventDataPreviousAttributes](MerchantBillingBalanceUpdatedEventDataPreviousAttributes.md)
+- [MerchantBillingBalanceUpdatedEventData](MerchantBillingBalanceUpdatedEventData.md)
 - [MerchantBillingBalanceUpdatedEventRequest](MerchantBillingBalanceUpdatedEventRequest.md)
 - [MerchantBillingInvoiceIssuedEventDataObject](MerchantBillingInvoiceIssuedEventDataObject.md)
 - [MerchantBillingInvoiceLineItemPreviousAttributes](MerchantBillingInvoiceLineItemPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [PlatformFeeSucceededEventData](PlatformFeeSucceededEventData.md)
 - [PlatformFeeSucceededEventRequest](PlatformFeeSucceededEventRequest.md)
 - [PlatformFeeUpdatedEventDataObject](PlatformFeeUpdatedEventDataObject.md)
-- [PlatformFeeUpdatedEventDataPreviousAttributes](PlatformFeeUpdatedEventDataPreviousAttributes.md)
-- [PlatformFeeUpdatedEventData](PlatformFeeUpdatedEventData.md)
 

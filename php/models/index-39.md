@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# APIKeyListResponse to OrderListResponse
+# IssueCreditNoteResponse to OrderLineItemsListResponse
 
+- [IssueCreditNoteResponse](IssueCreditNoteResponse.md)
+- [GuestPurchaseLinkResponse](GuestPurchaseLinkResponse.md)
 - [APIKeyListResponse](APIKeyListResponse.md)
 - [APIRequestLogListResponse](APIRequestLogListResponse.md)
 - [BalanceListResponse](BalanceListResponse.md)
@@ -100,6 +102,4 @@
 - [OrderChargesListResponse](OrderChargesListResponse.md)
 - [OrderEditListResponse](OrderEditListResponse.md)
 - [OrderLineItemsListResponse](OrderLineItemsListResponse.md)
-- [OrderPaymentAttemptListResponse](OrderPaymentAttemptListResponse.md)
-- [OrderListResponse](OrderListResponse.md)
 

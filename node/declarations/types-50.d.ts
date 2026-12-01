@@ -1,6 +1,5 @@
 import type {
     OrderTaxLocationFullAddressRequest,
-    OrderTaxLocationFullAddressRequestInput,
     OrderTaxAttentionPreviousAttributes,
     OrderTaxCallbackEvaluationPreviousAttributes,
     OrderTaxExemptionPreviousAttributes,
@@ -76,13 +75,16 @@ import type {
     RepriceDiscountsRequestInput,
     ResolveOrderInventoryExceptionRequestInput
 } from './types-64.js';
-import type { RetryOrderEditRefundRequestInput, ReturnHandoffRequirementLineItem, ResponseMeta } from './types-65.js';
+import type { RetryOrderEditRefundRequestInput, ResponseMeta } from './types-65.js';
 import type { SendOrderReceiptRequestInput } from './types-70.js';
-import type { UpdateOrderChargeRequestInput, UpdateLineItemRequestInput } from './types-79.js';
-import type { UpdateOrderRequestInput } from './types-80.js';
+import type { UpdateOrderChargeRequestInput, UpdateOrderRequestInput } from './types-80.js';
+import type { UpdateLineItemRequestInput } from './types-79.js';
 import type { Dimensions, DimensionsRequestInput } from './types-26.js';
+import type { ReturnHandoffRequirementLineItem } from './types-66.js';
 import type { Weight, WeightRequestInput } from './types-83.js';
 import type { ReturnResolutionLineItemRequest, ReturnShipmentLineItemAllocationRequestInput } from './types-68.js';
+/** A full street address you supply as an order's tax location. */
+export type OrderTaxLocationFullAddressRequestInput = OrderTaxLocationFullAddressRequest;
 /**
  * The `billing_address` variant of `OrderTaxLocationInput`. The `shipping_address` variant of
  * `OrderTaxLocationInput`. The `tax_address` variant of `OrderTaxLocationInput`.
@@ -6552,29 +6554,6 @@ export type PackageItemResponse = {
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
     "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A page of `Package` objects. */
-export type PackageListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * Package}. A package within a shipment.
-     */
-    "data": Array<Package>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
     /**
      * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".

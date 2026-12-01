@@ -2,8 +2,13 @@ import type { InputValue } from '../runtime.js';
 import type { ResourceVersionRequestInput, ResponseMeta } from './types-65.js';
 import type { SaveMeGiftCardRequestInput } from './types-70.js';
 import type { SkipMeSubscriptionCycleRequestInput } from './types-71.js';
-import type { UpdateCustomerAddressRequestInput, UpdateCustomerEmailPreferencesRequestInput } from './types-78.js';
-import type { UpdateMeRequestInput, UpdateMeSubscriptionLineItemRequestInput, UpdateMeSubscriptionRequestInput } from './types-79.js';
+import type {
+    UpdateCustomerAddressRequestInput,
+    UpdateCustomerEmailPreferencesRequestInput,
+    UpdateMeRequestInput,
+    UpdateMeSubscriptionLineItemRequestInput,
+    UpdateMeSubscriptionRequestInput
+} from './types-79.js';
 import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-32.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';

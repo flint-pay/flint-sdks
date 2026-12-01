@@ -1,7 +1,7 @@
-import { d7835 as c0 } from '../descriptors/data/331.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
-import { d7835 as d7835 } from '../descriptors/data/331.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d7844 as c0 } from '../descriptors/data/331.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d7844 as d7844 } from '../descriptors/data/331.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d7835;
+const read = d7844;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["SubscriptionGiftRecipientRequest"]:c0()}); }
 export { codec as _validate };

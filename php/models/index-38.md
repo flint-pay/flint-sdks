@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# RiskListResourceResponse to GuestPurchaseLinkResponse
+# CreateReturnReceiptResponse to WebhookEventResponse
 
+- [CreateReturnReceiptResponse](CreateReturnReceiptResponse.md)
+- [CreateReturnResolutionResponse](CreateReturnResolutionResponse.md)
 - [RiskListResourceResponse](RiskListResourceResponse.md)
 - [AddRiskListItemsResponse](AddRiskListItemsResponse.md)
 - [RiskPreviewResponse](RiskPreviewResponse.md)
@@ -100,6 +102,4 @@
 - [PublicShopResponse](PublicShopResponse.md)
 - [SubscriptionAnalyticsResponse](SubscriptionAnalyticsResponse.md)
 - [WebhookEventResponse](WebhookEventResponse.md)
-- [IssueCreditNoteResponse](IssueCreditNoteResponse.md)
-- [GuestPurchaseLinkResponse](GuestPurchaseLinkResponse.md)
 

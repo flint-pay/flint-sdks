@@ -3628,5 +3628,81 @@
       "request_id": "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D"
     },
     "status": 201
+  },
+  {
+    "name": "Sandbox payment account reconnect",
+    "operation": "simulateMerchant",
+    "baseUrl": "https://api.example.invalid",
+    "input": {
+      "body": {
+        "outcome": "payment_account_reconnected"
+      }
+    },
+    "options": {
+      "authMode": "merchant",
+      "credentials": {
+        "BearerAuth": "merchant-test"
+      },
+      "idempotencyKey": "synthetic-fixture-action-key"
+    },
+    "expected": {
+      "method": "POST",
+      "path": "/v1/merchant/simulate",
+      "headers": {
+        "authorization": "Bearer merchant-test",
+        "flint-version": "2026-09-07",
+        "idempotency-key": "synthetic-fixture-action-key"
+      },
+      "body": "{\"outcome\":\"payment_account_reconnected\"}"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"data\":{\"address\":{\"city\":\"New York\",\"country\":\"US\",\"line1\":\"123 Main St\",\"postal_code\":\"10001\",\"state\":\"NY\"},\"business_name\":\"Flint Events LLC\",\"business_type\":\"company\",\"created_at\":\"2026-03-17T14:30:00Z\",\"email\":\"owner@example.com\",\"icon\":{\"alt\":\"Merchant icon\",\"height\":256,\"url\":\"https://images.withflintpay.com/ia_merchant_icon/original\",\"width\":256},\"logo\":{\"alt\":\"Merchant logo\",\"height\":512,\"url\":\"https://images.withflintpay.com/ia_merchant_logo/original\",\"width\":512},\"merchant_id\":\"mer_01KEZF7C00MPP0T9S0KH5BB4CC\",\"metadata\":{\"segment\":\"events\"},\"payments_account\":{\"owner\":\"flint\"},\"phone\":\"+14155552671\",\"readiness\":{\"capabilities\":[{\"capability\":\"accept_card_payments\",\"domain\":\"payments\",\"next_actions\":[],\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]},\"status\":\"ready\"},{\"capability\":\"save_payment_methods\",\"domain\":\"payments\",\"next_actions\":[],\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]},\"status\":\"ready\"},{\"capability\":\"accept_affirm_payments\",\"domain\":\"payments\",\"next_actions\":[],\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]},\"status\":\"ready\"},{\"capability\":\"accept_ach_debit_payments\",\"domain\":\"payments\",\"next_actions\":[],\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]},\"status\":\"not_requested\"},{\"capability\":\"receive_payouts\",\"domain\":\"money_movement\",\"next_actions\":[],\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]},\"status\":\"ready\"},{\"capability\":\"create_standard_payouts\",\"domain\":\"money_movement\",\"next_actions\":[],\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]},\"status\":\"ready\"},{\"capability\":\"manage_payout_destinations\",\"domain\":\"money_movement\",\"next_actions\":[],\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]},\"status\":\"ready\"},{\"capability\":\"manage_payout_settings\",\"domain\":\"money_movement\",\"next_actions\":[],\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]},\"status\":\"ready\"},{\"capability\":\"accept_apple_pay_payments\",\"domain\":\"payments\",\"next_actions\":[],\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]},\"status\":\"pending\",\"status_reason\":\"payment_option_activation_pending\"}],\"observed_at\":\"2026-06-28T00:00:00Z\",\"payments\":{\"next_actions\":[],\"status\":\"ready\"},\"payouts\":{\"next_actions\":[],\"status\":\"ready\"},\"requirements\":{\"currently_due\":[],\"errors\":[],\"eventually_due\":[],\"past_due\":[],\"pending_verification\":[],\"upcoming_due\":[]}},\"status\":\"active\",\"support_email\":\"support@example.com\",\"support_phone\":\"+14155552671\",\"support_url\":\"https://example.com/support\",\"updated_at\":\"2026-03-17T14:30:00Z\",\"version\":1,\"website_url\":\"https://withflintpay.com\"},\"meta\":{\"api_version\":\"2026-09-07\"},\"request_id\":\"req_01KWM6P4QT7J4SZ8Q1HQS87M4D\"}"
+      }
+    ],
+    "status": 200
+  },
+  {
+    "name": "Sandbox imported payment method",
+    "operation": "simulatePaymentMethod",
+    "baseUrl": "https://api.example.invalid",
+    "input": {
+      "body": {
+        "card_brand": "visa",
+        "customer_id": "cus_01KEZF7C003ACYXT6Q5EQZ78EE",
+        "outcome": "imported"
+      }
+    },
+    "options": {
+      "authMode": "merchant",
+      "credentials": {
+        "BearerAuth": "merchant-test"
+      },
+      "idempotencyKey": "synthetic-fixture-action-key"
+    },
+    "expected": {
+      "method": "POST",
+      "path": "/v1/payment-methods/simulate",
+      "headers": {
+        "authorization": "Bearer merchant-test",
+        "flint-version": "2026-09-07",
+        "idempotency-key": "synthetic-fixture-action-key"
+      },
+      "body": "{\"card_brand\":\"visa\",\"customer_id\":\"cus_01KEZF7C003ACYXT6Q5EQZ78EE\",\"outcome\":\"imported\"}"
+    },
+    "responses": [
+      {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"data\":{\"card\":{\"brand\":\"visa\",\"exp_month\":12,\"exp_year\":2030,\"last4\":\"4242\"},\"consent\":null,\"created_at\":\"2026-03-17T14:30:00Z\",\"customer_id\":\"cus_01KEZF7C003ACYXT6Q5EQZ78EE\",\"is_default\":false,\"is_removing\":false,\"merchant_id\":\"mer_01KEZF7C00MPP0T9S0KH5BB4CC\",\"origin\":\"imported\",\"payment_method_id\":\"pm_01KEZF7C00WX8CKEVFDMRMYMBM\",\"status\":\"active\",\"type\":\"card\",\"updated_at\":\"2026-03-17T14:30:00Z\",\"usage\":\"off_session\"},\"meta\":{\"api_version\":\"2026-09-07\"},\"request_id\":\"req_01KWM6RHM82TW4DPEYV0590FV1\"}"
+      }
+    ],
+    "status": 201
   }
 ]

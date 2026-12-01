@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# InvoiceUpdatedMerchantEventRequest to InvoiceManualPaymentCreatedInstalledMerchantsEvent
+# InvoiceUpdatedMerchantEventDataPreviousAttributes to InvoiceManualPaymentCreatedInstalledMerchantsEventData
 
+- [InvoiceUpdatedMerchantEventDataPreviousAttributes](InvoiceUpdatedMerchantEventDataPreviousAttributes.md)
+- [InvoiceUpdatedMerchantEventData](InvoiceUpdatedMerchantEventData.md)
 - [InvoiceUpdatedMerchantEventRequest](InvoiceUpdatedMerchantEventRequest.md)
 - [InvoiceUpdatedMerchantEvent](InvoiceUpdatedMerchantEvent.md)
 - [InvoiceUpdatedInstalledMerchantsEventDataObjectCollectionBuyerInitiatedPaymentPolicyPaymentOptionLimitsItemMaxTotalMoney](InvoiceUpdatedInstalledMerchantsEventDataObjectCollectionBuyerInitiatedPaymentPolicyPaymentOptionLimitsItemMaxTotalMoney.md)
@@ -100,6 +102,4 @@
 - [InvoiceManualPaymentCreatedMerchantEvent](InvoiceManualPaymentCreatedMerchantEvent.md)
 - [InvoiceManualPaymentCreatedInstalledMerchantsEventDataObject](InvoiceManualPaymentCreatedInstalledMerchantsEventDataObject.md)
 - [InvoiceManualPaymentCreatedInstalledMerchantsEventData](InvoiceManualPaymentCreatedInstalledMerchantsEventData.md)
-- [InvoiceManualPaymentCreatedInstalledMerchantsEventSource](InvoiceManualPaymentCreatedInstalledMerchantsEventSource.md)
-- [InvoiceManualPaymentCreatedInstalledMerchantsEvent](InvoiceManualPaymentCreatedInstalledMerchantsEvent.md)
 

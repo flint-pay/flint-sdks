@@ -1,3 +1,5 @@
+import type { InputValue } from '../runtime.js';
+import type { UpdateTaxCalculationCallbackRequestInput, UpdateTaxRegistrationRequestInput } from './types-81.js';
 import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-46.js';
 import type {
     Address,
@@ -6,15 +8,78 @@ import type {
     AddressRequestInput,
     AdvanceTestClockRequestInput
 } from './types-0.js';
-import type { InputValue } from '../runtime.js';
 import type { ConnectTaxConnectionRequestInput } from './types-8.js';
 import type { CreateTaxRegistrationRequestInput, CreateTestClockRequestInput } from './types-15.js';
 import type { DisconnectTaxConnectionRequestInput } from './types-26.js';
 import type { ResponseMeta } from './types-65.js';
-import type { UpdateTaxRegistrationRequestInput } from './types-81.js';
 import type { MerchantWebhookEnvelope } from './types-45.js';
 import type { DocumentTaxID, DocumentTaxIDRequestInput, DocumentTaxIDPreviousAttributes } from './types-27.js';
 import type { CustomerTaxID, CustomerTaxIDPreviousAttributes } from './types-18.js';
+export type TaxCalculationCallbacksGetParams = {};
+export type TaxCalculationCallbacksListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /** Search tax_calculation_callback_id, name, and external_reference_id. maxLength: 255. */
+    "query"?: InputValue<string>;
+    /** Match the external reference ID. minLength: 1. maxLength: 255. Example: "warehouse-1842". */
+    "external_reference_id"?: InputValue<string>;
+    /**
+     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
+     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
+     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
+     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
+     * "active", "inactive", "archived".
+     */
+    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
+};
+export type TaxCalculationCallbacksRotateSecretParams = {};
+export type TaxCalculationCallbacksUpdateParams = (UpdateTaxCalculationCallbackRequestInput);
+/**
+ * Tax you calculated yourself for a line or charge: whether prices include tax, and the tax
+ * components.
+ */
+export type TaxCalculationRequest = {
+    /**
+     * The tax for this line item or charge, one component per jurisdiction and tax type. Each is a
+     * `percentage` tax. minItems: 1. [] (Value): {@link TaxComponentRequest}. One tax component in
+     * a `TaxCalculationInput`: a jurisdiction, tax type, and percent.
+     */
+    "components": Array<TaxComponentRequest>;
+    /**
+     * Whether the price this tax applies to already includes the tax. Value enum: "additive",
+     * "inclusive".
+     */
+    "price_mode": "additive" | "inclusive" | (string & {});
+};
+/**
+ * Tax you calculated yourself for a line or charge: whether prices include tax, and the tax
+ * components.
+ */
+export type TaxCalculationRequestModelInput = {
+    /**
+     * The tax for this line item or charge, one component per jurisdiction and tax type. Each is a
+     * `percentage` tax. minItems: 1. [] (Value): {@link TaxComponentRequestModelInput}. One tax
+     * component in a `TaxCalculationInput`: a jurisdiction, tax type, and percent.
+     */
+    "components": Array<TaxComponentRequestModelInput>;
+    /**
+     * Whether the price this tax applies to already includes the tax. Value enum: "additive",
+     * "inclusive".
+     */
+    "price_mode": "additive" | "inclusive";
+};
 export type TaxCalculationRequestPreviousAttributes = {
     /**
      * The tax for this line item or charge, one component per jurisdiction and tax type. Each is a
@@ -1642,131 +1707,3 @@ export type TestClocksDeleteParams = {
     "expected_version"?: InputValue<number>;
 };
 export type TestClocksGetParams = {};
-export type TestClocksListParams = {
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "ready",
-     * "advancing", "failed", "archived". Value enum: "ready", "advancing", "failed", "archived".
-     * anyOf[1] (Value): Array of string. minItems: 1. [] enum: "ready", "advancing", "failed",
-     * "archived". anyOf[1][] (Value): string. Value enum: "ready", "advancing", "failed",
-     * "archived". anyOf[2] (Value): string. Value enum: "ready", "advancing", "failed",
-     * "archived".
-     */
-    "status"?: InputValue<("ready" | "advancing" | "failed" | "archived")
-        | readonly ("ready" | "advancing" | "failed" | "archived")[]>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-};
-/**
- * Settings for a text modifier group: whether input is required or multiline, and its length
- * limits.
- */
-export type TextModifierConfig = {
-    /**
-     * Maximum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
-     * Format: int32.
-     */
-    "max_length"?: number;
-    /**
-     * Minimum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
-     * Format: int32.
-     */
-    "min_length"?: number;
-    /** Whether the buyer's text can include line breaks. */
-    "multiline": boolean;
-    /**
-     * Whether buyers must enter text for this group. A modifier set's required override takes
-     * precedence.
-     */
-    "required": boolean;
-};
-/**
- * Send only text fields to change. Omitted fields keep their stored values. null clears min_length
- * or max_length. An empty object is invalid. The merged configuration is validated. minProperties:
- * 1.
- */
-export type TextModifierConfigPatchRequest = {
-    /**
-     * Maximum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
-     * Omit it to keep the current limit; send null to clear it. Format: int32. minimum: 1.
-     * maximum: 500.
-     */
-    "max_length"?: number | null;
-    /**
-     * Minimum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
-     * Omit it to keep the current minimum; send null to clear it. Format: int32. minimum: 0.
-     */
-    "min_length"?: number | null;
-    /** Whether the buyer's text can include line breaks. */
-    "multiline"?: boolean;
-    /**
-     * Whether buyers must enter text for this group. A modifier set's required override takes
-     * precedence.
-     */
-    "required"?: boolean;
-};
-/**
- * Send only text fields to change. Omitted fields keep their stored values. null clears min_length
- * or max_length. An empty object is invalid. The merged configuration is validated. minProperties:
- * 1.
- */
-export type TextModifierConfigPatchRequestInput = TextModifierConfigPatchRequest;
-export type TextModifierConfigPreviousAttributes = {
-    /**
-     * Maximum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
-     * anyOf[1] (Value): integer. Maximum length of the buyer's text in UTF-8 bytes after trimming
-     * surrounding whitespace. Format: int32. anyOf[2] (Value): null.
-     */
-    "max_length"?: ((number) | (null));
-    /**
-     * Minimum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
-     * anyOf[1] (Value): integer. Minimum length of the buyer's text in UTF-8 bytes after trimming
-     * surrounding whitespace. Format: int32. anyOf[2] (Value): null.
-     */
-    "min_length"?: ((number) | (null));
-    /**
-     * Whether the buyer's text can include line breaks. anyOf[1] (Value): boolean. Whether the
-     * buyer's text can include line breaks. anyOf[2] (Value): null.
-     */
-    "multiline"?: ((boolean) | (null));
-    /**
-     * Whether buyers must enter text for this group. A modifier set's required override takes
-     * precedence. anyOf[1] (Value): boolean. Whether buyers must enter text for this group. A
-     * modifier set's required override takes precedence. anyOf[2] (Value): null.
-     */
-    "required"?: ((boolean) | (null));
-};
-/**
- * Settings for a text modifier group when creating or updating one: required, multiline, and
- * length limits.
- */
-export type TextModifierConfigRequest = {
-    /**
-     * Maximum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace,
-     * from 1 to 500. Format: int32. minimum: 1. maximum: 500.
-     */
-    "max_length"?: number;
-    /**
-     * Minimum length of the buyer's text in UTF-8 bytes after trimming surrounding whitespace.
-     * Must be 0 or more, and no more than `max_length`. Format: int32. minimum: 0.
-     */
-    "min_length"?: number;
-    /** Whether the buyer's text can include line breaks. Default: false. */
-    "multiline"?: boolean;
-    /**
-     * Whether buyers must enter text for this group. A modifier set's required override takes
-     * precedence. Default: false.
-     */
-    "required"?: boolean;
-};

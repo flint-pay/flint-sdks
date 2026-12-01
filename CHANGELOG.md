@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.0.0-beta.15
+
+Node and PHP target API date `2026-09-07` with Flint commit `43333bc67dafbdafc2db8c62d4b3a56b90805fff` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.15` in Composer.
+
+- Use `merchant.simulate` to simulate disconnecting or reconnecting a sandbox payment account and test payment readiness and subscription billing holds.
+- Use `paymentMethods.simulate` to create an imported test card for an active customer in the sandbox.
+- Updated public error response descriptions and the verification action's instructions for finding Settings, Payments account.
+
 ## 8.0.0-beta.14
 
 Node and PHP target API date `2026-09-07` with Flint commit `a2ef622d8e923e013e277f5f2309bfe7153b8825` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.14` in Composer.

@@ -11,10 +11,10 @@ import type {
     PaymentIntentWithCollection,
     PaymentIntentWithCollectionResponse,
     PaymentIntentsBlockAttemptSignalsParams,
-    PaymentIntentsCancelParams,
-    PaymentIntentsCaptureParams
+    PaymentIntentsCancelParams
 } from '../declarations/types-53.js';
 import type {
+    PaymentIntentsCaptureParams,
     PaymentIntentsConfirmParams,
     PaymentIntentsCreateParams,
     PaymentIntentsCreateResponse,
@@ -45,7 +45,6 @@ export type {
     PaymentIntentsCancelParams,
     PaymentIntent,
     PaymentIntentResponse,
-    PaymentIntentsCaptureParams,
     PaymentIntentWithAction,
     PaymentIntentWithCollection,
     PaymentIntentWithCollectionResponse,
@@ -66,6 +65,7 @@ export type {
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { BlockFailedAttemptSignalsResult, BlockFailedAttemptSignalsResponse, AuthMode } from '../declarations/types-1.js';
 export type {
+    PaymentIntentsCaptureParams,
     PaymentIntentsConfirmParams,
     PaymentIntentsCreateParams,
     PaymentIntentsCreateResponse,
@@ -130,8 +130,11 @@ export type {
     PendingPaymentActionPaymentIntentSubject,
     PendingPaymentActionSetupPaymentSourceSubject
 } from '../declarations/types-57.js';
-export type { StripePaymentClientAction, StripeSetupIntentClientAction } from '../declarations/types-71.js';
-export type { StripeTerminalPaymentIntentClientAction } from '../declarations/types-72.js';
+export type {
+    StripePaymentClientAction,
+    StripeSetupIntentClientAction,
+    StripeTerminalPaymentIntentClientAction
+} from '../declarations/types-72.js';
 export type { CreatePaymentIntentRequestInput } from '../declarations/types-13.js';
 export type { UpdatePaymentIntentRequestInput } from '../declarations/types-80.js';
 export { makeCancelPaymentIntentRequest, makeCapturePaymentIntentRequest, makeCapturePaymentSplitRequest } from '../declarations/types-84.js';

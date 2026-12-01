@@ -1,6 +1,11 @@
 import type { InputValue } from '../runtime.js';
+import type {
+    CreateModifierSetRequestInput,
+    CreateNotificationContactRequestInput,
+    CreateOnboardingAccessLinkRequestInput
+} from './types-12.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { UpdateModifierSetRequestInput, UpdateNotificationContactRequestInput } from './types-79.js';
+import type { UpdateModifierSetRequestInput, UpdateNotificationContactRequestInput } from './types-80.js';
 import type { ResponseWarning, ResponseMeta } from './types-65.js';
 import type {
     ReadinessMerchantAccountSession,
@@ -8,10 +13,29 @@ import type {
     ReadinessAction
 } from './types-62.js';
 import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-64.js';
-import type { CreateNotificationContactRequestInput, CreateOnboardingAccessLinkRequestInput } from './types-12.js';
 import type { SendNotificationContactConfirmationRequestInput } from './types-70.js';
 import type { CLIDeviceRequestInput, CLIContextsRequestInput, CLIReauthorizeRequestInput } from './types-4.js';
-import type { OnboardingVerifyEmailResult } from './types-47.js';
+export type ModifierSetsCreateParams = (InputValue<CreateModifierSetRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type ModifierSetsDeleteParams = {
     /**
      * Optional modifier set version last read by the caller. Format: uint64. minimum: 1. maximum:
@@ -3135,22 +3159,3 @@ export type OnboardingVerifyEmailRequest = {
 };
 /** The request body for: Verify onboarding email. */
 export type OnboardingVerifyEmailRequestInput = OnboardingVerifyEmailRequest;
-/** A response containing `OnboardingVerifyEmailResult` data. */
-export type OnboardingVerifyEmailResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The merchant and user
-     * signed in by email verification, with an onboarding session token. Call GET
-     * /v1/onboarding/state for the current onboarding state and next step.
-     */
-    "data": OnboardingVerifyEmailResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};

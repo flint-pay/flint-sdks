@@ -2,7 +2,7 @@ import type { InputValue } from '../runtime.js';
 import type { DisputesAcceptParams, ErrorDetail } from './types-27.js';
 import type { LookupGiftCardRequestInput } from './types-42.js';
 import type { RotateGiftCardCodeRequestInput } from './types-69.js';
-import type { UnfreezeGiftCardRequestInput, TextModifierConfigRequestInput } from './types-78.js';
+import type { UnfreezeGiftCardRequestInput, TextModifierConfigRequest, TextModifierConfigRequestInput } from './types-78.js';
 import type { UpdateGiftCardRequestInput } from './types-79.js';
 import type { ResponseMeta } from './types-65.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
@@ -29,7 +29,6 @@ import type { ProductVariantSelectedOptionRequest, ProductVariantSelectedOptionR
 import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-62.js';
 import type { Weight, WeightRequestInput } from './types-83.js';
 import type { CreateImportEntriesRequestInput, CreateImportRequestInput } from './types-10.js';
-import type { TextModifierConfigRequest } from './types-77.js';
 import type { InventorySourceSystem } from './types-35.js';
 export type GiftCardsGetParams = DisputesAcceptParams;
 export type GiftCardsListParams = {

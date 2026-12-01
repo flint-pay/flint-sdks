@@ -8,7 +8,8 @@ import type {
     PaymentMethodsCreateParams,
     PaymentMethodsDeleteParams,
     PaymentMethodsGetParams,
-    PaymentMethodsListParams
+    PaymentMethodsListParams,
+    PaymentMethodsSimulateParams
 } from '../declarations/types-55.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { SavePaymentMethodResponse } from '../declarations/types-70.js';
@@ -36,6 +37,7 @@ export type {
     PaymentMethodsGetParams,
     PaymentMethodsListParams,
     PaymentMethodListResponse,
+    PaymentMethodsSimulateParams,
     PaymentMethodConsent
 } from '../declarations/types-55.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
@@ -44,7 +46,8 @@ export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { StripeClientSetup, StripeClientSetupStripe, StripeClientAuthority } from '../declarations/types-71.js';
+export type { StripeClientSetup, StripeClientSetupStripe } from '../declarations/types-72.js';
+export type { StripeClientAuthority, SimulatePaymentMethodRequestInput } from '../declarations/types-71.js';
 export type { PaymentErrorSummary } from '../declarations/types-53.js';
 export type { ErrorRemediation, ExpandedCustomerSummary, DisputesAcceptParams } from '../declarations/types-27.js';
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
@@ -52,7 +55,7 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-62.j
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { CardDetails } from '../declarations/types-5.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeSavePaymentMethodRequest } from '../declarations/types-96.js';
+export { makeSavePaymentMethodRequest, makeSimulatePaymentMethodRequest } from '../declarations/types-96.js';
 export interface PaymentMethodsResource {
     /**
  * Gets Stripe.js collection configuration or saves a card collected on the connected account. Send
@@ -123,6 +126,21 @@ export interface PaymentMethodsResource {
      * @see https://developers.withflintpay.com/docs/api/payment-methods#listPaymentMethods
      */
     listItems(params?: PaymentMethodsListParams, options?: _SdkWithoutIdempotency<RequestOptions<"checkout" | "merchant">>): AsyncGenerator<PaymentMethod>;
+    /**
+ * Sandbox only. Creates an imported test card for an active customer with an email address and
+ * sends `payment_method.activated`. The card can be charged with `customer_presence: absent`. At
+ * checkout, the buyer unlocks it with an email code.
+ *
+ * `POST /v1/payment-methods/simulate`
+ * @see https://developers.withflintpay.com/docs/api/payment-methods#simulatePaymentMethod
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * // Persist this key with the action before sending; reuse it for every resubmission.
+ * const idempotencyKey = crypto.randomUUID();
+ * client.paymentMethods.simulate({card_brand: "visa", customer_id:
+ * "cus_01KEZF7C003ACYXT6Q5EQZ78EE", outcome: "imported"}, { idempotencyKey: idempotencyKey })
+ */
+    simulate(params: PaymentMethodsSimulateParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<PaymentMethod, PaymentMethodResponse>>;
 }
 /** API client; see README.md and RUNTIME.md#clientoptions. */
 export declare class Client {

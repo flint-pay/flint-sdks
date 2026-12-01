@@ -47,15 +47,15 @@ export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateModifierGroupRequestInput, CreateModifierRequestInput } from '../declarations/types-12.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
-export type { TextModifierConfigRequestInput } from '../declarations/types-78.js';
-export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
 export type {
+    TextModifierConfigRequestInput,
     TextModifierConfig,
     TextModifierConfigPatchRequestInput,
     TextModifierConfigRequest,
     TextModifierConfigPatchRequest
-} from '../declarations/types-77.js';
+} from '../declarations/types-78.js';
+export type { AuthMode } from '../declarations/types-1.js';
+export type { Credentials } from '../declarations/types-15.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { UpdateModifierGroupRequestInput } from '../declarations/types-79.js';

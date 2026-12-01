@@ -1,5 +1,5 @@
-import type { StripePaymentClientAction, StripePaymentClientActionPreviousAttributes } from './types-71.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
+import type { MoneyValuePreviousAttributes, MoneyValue } from './types-46.js';
+import type { StripePaymentClientAction, StripePaymentClientActionPreviousAttributes } from './types-72.js';
 import type { SelectableOrderPaymentIntent, SelectableOrderPaymentIntentPreviousAttributes } from './types-70.js';
 import type {
     ErrorRemediation,
@@ -29,7 +29,104 @@ import type { WebhookPaymentIntent } from './types-82.js';
 import type { FailedPaymentAttemptPreviousAttributes } from './types-28.js';
 import type { PendingPaymentAction } from './types-57.js';
 import type { InputValue } from '../runtime.js';
-import type { CancelPaymentIntentRequestInput, CapturePaymentIntentRequestInput } from './types-5.js';
+import type { CancelPaymentIntentRequestInput } from './types-5.js';
+export type PaymentAttemptPaymentIntentPreviousAttributes = {
+    /**
+     * The amount requested from the buyer, including any tip_money. Capturing doesn't change it:
+     * after a partial capture it still shows the requested amount, and captured_money shows what
+     * was collected. On a standalone payment intent, PATCH can change it only before the first
+     * confirmation attempt. An amount_money or tip_money change that leaves too little for stored
+     * splits returns LIMIT_EXCEEDED at the changed field with minimum_money. anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Effective Flint capture deadline, equal to the earlier of the provider capture deadline and
+     * this attempt's sealed resource guarantee. Capture is refused at or after this time, even
+     * while status is requires_capture. Omitted until a hold is placed. anyOf[1] (Value): string.
+     * Effective Flint capture deadline, equal to the earlier of the provider capture deadline and
+     * this attempt's sealed resource guarantee. Capture is refused at or after this time, even
+     * while status is requires_capture. Omitted until a hold is placed. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "authorization_expires_at"?: ((string) | (null));
+    /**
+     * Payment intent's stored capturable amount. A positive amount does not override
+     * authorization_expires_at or the payment status. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "capturable_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Money collected through this payment, once nothing more can be collected. Positive when
+     * money was collected, including a payment Flint couldn't accept and is refunding (the payment
+     * intent's cancellation_reason is payment_returned). Zero when nothing was collected, for
+     * example after a decline or a released authorization. Absent while the outcome can still
+     * change, such as an ACH debit that hasn't settled or an open hold. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "captured_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The most recent payment error recorded on this payment, when it has a public error code.
+     * Absent when none is recorded. anyOf[1] (Value): {@link
+     * PaymentErrorSummaryPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "last_payment_error"?: ((PaymentErrorSummaryPreviousAttributes) | (null));
+    /**
+     * Flint payment intent ID. anyOf[1] (Value): string. Flint payment intent ID. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
+     */
+    "payment_intent_id"?: ((string) | (null));
+    /**
+     * The reader the payment is or was last presented on. Set when Flint presents it and kept
+     * afterward. While processing or requires_action with a reader_id and no
+     * payment_source.card.card_present, the payment is on that reader now. After a card is read,
+     * the payment can stay processing while Flint captures it. anyOf[1] (Value): string. The
+     * reader the payment is or was last presented on. Set when Flint presents it and kept
+     * afterward. While processing or requires_action with a reader_id and no
+     * payment_source.card.card_present, the payment is on that reader now. After a card is read,
+     * the payment can stay processing while Flint captures it. Example:
+     * "rdr_01KEZF7C007JA0G24M7SD6P46C". anyOf[2] (Value): null.
+     */
+    "reader_id"?: ((string) | (null));
+    /**
+     * Payment option used by this leg, using the same values as
+     * PaymentIntent.selected_payment_option. Fixed when the attempt becomes terminal. Omitted when
+     * no payment option has been selected. Value enum: "card", "apple_pay", "google_pay",
+     * "affirm", "ach_debit", "card_present". anyOf[1] (Value): string. Payment option used by this
+     * leg, using the same values as PaymentIntent.selected_payment_option. Fixed when the attempt
+     * becomes terminal. Omitted when no payment option has been selected. Value enum: "card",
+     * "apple_pay", "google_pay", "affirm", "ach_debit", "card_present". anyOf[2] (Value): null.
+     */
+    "selected_payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | "card_present" | (string & {}))
+        | (null));
+    /**
+     * Lifecycle status. requires_payment_method covers both a new payment intent and one whose
+     * last attempt failed, so read last_payment_error with it. succeeded, canceled, and expired
+     * are final. Refunds and disputes never change status. Value enum: "requires_payment_method",
+     * "requires_confirmation", "requires_action", "processing", "requires_capture", "canceled",
+     * "succeeded", "expired". anyOf[1] (Value): string. Lifecycle status. requires_payment_method
+     * covers both a new payment intent and one whose last attempt failed, so read
+     * last_payment_error with it. succeeded, canceled, and expired are final. Refunds and disputes
+     * never change status. Value enum: "requires_payment_method", "requires_confirmation",
+     * "requires_action", "processing", "requires_capture", "canceled", "succeeded", "expired".
+     * anyOf[2] (Value): null.
+     */
+    "status"?: (("requires_payment_method"
+        | "requires_confirmation"
+        | "requires_action"
+        | "processing"
+        | "requires_capture"
+        | "canceled"
+        | "succeeded"
+        | "expired"
+        | (string & {}))
+        | (null));
+    /**
+     * The part of `amount_money` that is a tip. Zero when the payment carries no tip. anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "tip_money"?: ((MoneyValuePreviousAttributes) | (null));
+};
 /**
  * How to finish a payment step. Flint's API returns a Stripe client secret only for
  * client_action_type stripe. With url, Stripe's authentication page receives what it needs to run
@@ -29585,35 +29682,6 @@ export type PaymentIntentsCancelParams = (InputValue<CancelPaymentIntentRequestI
     | {
     "cancellation_reason"?: never;
     "expected_version"?: never;
-})
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PaymentIntentsCaptureParams = (InputValue<CapturePaymentIntentRequestInput>
-    | {
-    "amount_money"?: never;
-    "expected_version"?: never;
-    "final_amount_money"?: never;
-    "platform_fee"?: never;
-    "splits"?: never;
-    "tip_money"?: never;
 })
     & {
     /**

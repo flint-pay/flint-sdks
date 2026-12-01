@@ -1,24 +1,65 @@
-import type { InputValue, EventStream } from '../runtime.js';
-import type { ResendWebhookDeliveryRequestInput, ResourceReference } from './types-64.js';
-import type { ResponseMeta } from './types-65.js';
-import type { DeliveryProfileConfiguration } from './types-22.js';
+import type { BundleComponent } from './types-1.js';
+import type { CategoryReference } from './types-5.js';
+import type { ImageAttachment } from './types-32.js';
 import type { MetadataMap } from './types-45.js';
-import type { CreateWebhookEndpointRequestInput, CreateWebhookTestEventRequestInput } from './types-15.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
 import type {
-    DisputesAcceptParams,
+    CheckoutBuyerContact,
+    CheckoutBuyerFields,
+    CheckoutCustomTextConfig,
+    CheckoutDerivedDeliveryResource,
+    CheckoutGiftCardChallenge,
+    CheckoutPaymentConfig,
+    CheckoutPrefill,
+    CheckoutProblemResource,
+    CheckoutPromotionConfig,
+    CheckoutRedirects,
+    CheckoutBillingContact
+} from './types-6.js';
+import type { CheckoutSessionTax, CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-7.js';
+import type { CustomField, CustomFieldAnswer, CreditNoteLineItem, CreditNoteTaxBreakdown } from './types-16.js';
+import type {
     ExpandedCustomerSummary,
+    ExpandedInvoiceSummary,
     ExpandedOrderSummary,
     ExpandedPaymentIntentSummary,
+    ExpandedPaymentLinkSummary,
+    DisputesAcceptParams,
     ExpandedSubscriptionPlanSummary,
     ExpandedSubscriptionSummary,
-    ExpandedInvoiceSummary,
     FailedPaymentAttempt,
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedPaymentMethodSummary,
     ExpandedPackageSummary,
     ExpandedShipmentSummary
 } from './types-27.js';
-import type { RotateWebhookSecretRequestInput } from './types-69.js';
+import type { LegalSettings, LicenseKeyInventoryAvailability, LicenseKeyConfiguration } from './types-40.js';
+import type {
+    PaymentCollection,
+    PaymentErrorSummary,
+    PaymentFulfillmentHold,
+    PaymentIntentOvercapture,
+    PaymentIntentPlatformFee
+} from './types-53.js';
+import type { PlatformFeeRule } from './types-58.js';
+import type {
+    SetupCollection,
+    RotateWebhookSecretRequestInput,
+    SelectedProductOption,
+    ServiceFulfillmentDetails,
+    ShipmentFulfillmentDetails
+} from './types-70.js';
+import type { WebhookSnapshotOrderPaymentAttempt, Weight } from './types-83.js';
+import type { InputValue, EventStream } from '../runtime.js';
+import type {
+    CreateWebhookDeliveryRequestInput,
+    CreateWebhookEndpointRequestInput,
+    CreateWebhookTestEventRequestInput
+} from './types-15.js';
+import type { CustomersListAddressesParams, DeferredPromotion } from './types-18.js';
+import type { ResendWebhookDeliveryRequestInput, ResourceReference } from './types-64.js';
+import type { ResponseMeta } from './types-65.js';
+import type { DeliveryProfileConfiguration } from './types-22.js';
 import type { SignWebhookEndpointDeliveryRequestInput, SplitReversalReference } from './types-71.js';
 import type { UpdateWebhookEndpointRequestInput } from './types-81.js';
 import type { Address } from './types-0.js';
@@ -26,23 +67,17 @@ import type { InvoiceCollection } from './types-36.js';
 import type { InvoiceLateFee } from './types-37.js';
 import type { InvoicePaymentDue, InvoicePaymentTermsSnapshot } from './types-38.js';
 import type { InvoiceScheduleEntry, InvoiceSettlementAmounts, InvoiceSnapshot } from './types-39.js';
-import type { PlatformFeeRule } from './types-58.js';
 import type { PricingAmounts, ProductOption, ProductPriceRange, ProductVariant } from './types-59.js';
-import type { ImageAttachment, InventoryActionRequired } from './types-32.js';
 import type { MerchantReadiness } from './types-44.js';
 import type { PaymentsAccount, PaymentRisk, PaymentSourceSummary, PaymentSplit } from './types-56.js';
-import type { CheckoutBillingContact, CheckoutBuyerContact } from './types-6.js';
-import type { CustomFieldAnswer, CreditNoteLineItem, CreditNoteTaxBreakdown } from './types-16.js';
-import type { DeferredPromotion } from './types-18.js';
-import type { InventoryRoutingSource, InventorySourceSystem, InventoryTransferLine } from './types-35.js';
+import type { InventoryRoutingSource, InventorySourceSystem } from './types-35.js';
 import type {
     OrderAuthorizationAmounts,
     OrderCharge,
     OrderDeliveryDestination,
     OrderDeliverySummary,
     OrderDiscount,
-    OrderEditChargeRefund,
-    OrderEditLineAddition
+    OrderEditChargeRefund
 } from './types-47.js';
 import type {
     OrderGiftCardEstimate,
@@ -50,26 +85,16 @@ import type {
     OrderGiftCardSettlement,
     OrderHandover,
     OrderLineItem,
+    OrderEditLineAddition,
     OrderEditLineRemoval,
     OrderLineItemModifier
 } from './types-48.js';
-import type {
-    OrderReturnCreditSettlement,
-    OrderSettlementAmounts,
-    OrderTax,
-    OrderPaymentAttemptPaymentMethodSave
-} from './types-49.js';
+import type { OrderReturnCreditSettlement, OrderSettlementAmounts, OrderTax } from './types-49.js';
 import type { TicketedEvent, Tip } from './types-78.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
-import type { PartnerEnvironmentGrant, PaymentAttemptGiftCardRedemption, PaymentAttemptPaymentIntent } from './types-52.js';
-import type { PaymentErrorSummary, PaymentFulfillmentHold, PaymentIntentOvercapture, PaymentIntentPlatformFee } from './types-53.js';
-import type { CategoryReference } from './types-5.js';
+import type { PartnerEnvironmentGrant } from './types-52.js';
 import type { Dimensions, DigitalFulfillmentDetails } from './types-26.js';
 import type { GiftCardProductConfiguration, GiftCardRestriction } from './types-31.js';
-import type { LicenseKeyConfiguration } from './types-40.js';
 import type { QuantityPriceBreak, ReaderConnectivity } from './types-62.js';
-import type { SelectedProductOption, ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from './types-70.js';
-import type { Weight } from './types-83.js';
 import type { PromotionApplicationMethod, PromotionCodesSummary, PromotionCombinesWith, PromotionExclusivity } from './types-60.js';
 import type { PromotionRuleGroup, PromotionSchedule } from './types-61.js';
 import type {
@@ -93,10 +118,550 @@ import type { MarketingConsent } from './types-42.js';
 import type { FraudWarningPaymentSummary, FulfillmentChargeLink, FulfillmentHold, FulfillmentOutcome } from './types-28.js';
 import type { DeliveryFulfillmentDetails } from './types-20.js';
 import type { FulfillmentRecipient } from './types-29.js';
-import type { PickupFulfillmentDetails, PendingPaymentAction } from './types-57.js';
+import type { PickupFulfillmentDetails } from './types-57.js';
 import type { InventoryCountLine, InventoryCountObservationProvenance } from './types-33.js';
-import type { InventoryReceiptLine, InventoryReservationLine, InventoryReservationOwner } from './types-34.js';
-import type { LicenseKeyRestriction } from './types-41.js';
+import type { InventoryReceiptLine } from './types-34.js';
+/**
+ * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
+ * `inventory_availability`.
+ */
+export type WebhookBundle = ({
+    /** Barcode assigned to this sellable item. */
+    "barcode"?: string;
+    /** Stable identifier of the bundle. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id": string;
+    /**
+     * Always present. Empty collections are returned as []. [] (Value): {@link CategoryReference}.
+     * A reference to a product category by ID, handle, and name.
+     */
+    "categories": Array<CategoryReference>;
+    /** Number of components in the bundle. Format: int32. */
+    "component_count": number;
+    /**
+     * The bundle's components in position order, on every bundle response including list rows. []
+     * only when the bundle has no components. [] (Value): {@link BundleComponent}. An item
+     * included in a bundle.
+     */
+    "components": Array<BundleComponent>;
+    /**
+     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at"?: string;
+    /**
+     * Delivery readiness aggregated across the bundle's components. A bundle with no components
+     * reports `not_applicable`. Value enum: "configured", "action_required", "not_applicable".
+     */
+    "delivery_configuration_status": "configured" | "action_required" | "not_applicable" | (string & {});
+    /** Description of the bundle shown to buyers. */
+    "description"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Images attached to this resource, in display order. The first image is primary. [] (Value):
+     * {@link ImageAttachment}. An image attached to a resource, with its display properties and
+     * attachment metadata.
+     */
+    "images": Array<ImageAttachment>;
+    /**
+     * Whether the bundle can be sold now: it is `active`, has at least one component, every
+     * component's variant and product are `active`, and `delivery_configuration_status` isn't
+     * `action_required`. Stock isn't considered.
+     */
+    "is_available_for_sale": boolean;
+    /**
+     * Identifier of the merchant that owns this resource. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "merchant_id"?: string;
+    /**
+     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
+     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
+     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
+     * may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * ID of the modifier set attached to the bundle. `null` when no modifier set is attached.
+     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+     */
+    "modifier_set_id": string | null;
+    /** Bundle name shown to buyers. */
+    "name": string;
+    /** Stock keeping unit assigned to this sellable item. */
+    "sku"?: string;
+    /**
+     * Bundle lifecycle status. Archived bundles remain readable and cannot be edited. Value enum:
+     * "active", "inactive", "archived".
+     */
+    "status": "active" | "inactive" | "archived" | (string & {});
+    /**
+     * Price charged for one unit, in the currency's smallest unit. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /**
+     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at"?: string;
+    /**
+     * Current resource version. Send it as expected_version to reject a write if the resource has
+     * changed. Format: uint64. minimum: 0.
+     */
+    "version": number;
+});
+/**
+ * The resource snapshot, without expansions. Webhooks omit these fields: `custom_field_values`,
+ * `url`, `recovery_payment_attempt_id`, `recovery_expires_at`, `can_identify_customer`,
+ * `can_apply_customer_prices`, `can_save_payment_method`, `save_payment_method_types`,
+ * `save_payment_method_requires_verification`, `pay_to_new_address_requires_verification`,
+ * `can_save_payment_method_with_phone`, `payment_method_save`, `customer_prefill`,
+ * `merchant_support`, `merchant_name`, `show_flint_mark`, `merchant_logo`, `merchant_icon`,
+ * `payment_link_image`, `platform_fee`, `customer_account_url`.
+ */
+export type WebhookCheckoutSession = ({
+    /**
+     * The payment attempt now collecting this checkout's order, the same attempt as the order's
+     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
+     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
+     * URL are left out; the pay response carries them. An attempt to pay an order.
+     */
+    "active_payment_attempt"?: WebhookSnapshotOrderPaymentAttempt;
+    /**
+     * Contact the buyer entered in checkout before paying, saved with the session's checkout
+     * credential. Separate from merchant-supplied prefill and customer_prefill from the customer
+     * record. Omitted until the buyer saves or clears a field. When a checkout session payment
+     * omits buyer_contact.email or buyer_contact.phone, Flint uses these values. Flint clears the
+     * contact 30 days after the session ends, and when a customer linked to the session is
+     * deleted. Buyer contact supplied with payment or saved during checkout.
+     */
+    "buyer_contact"?: CheckoutBuyerContact;
+    /**
+     * What checkout asks the buyer for. Address and contact requirements use your checkout
+     * settings when omitted. Company name collection and marketing opt-in are off unless
+     * configured here.
+     */
+    "buyer_fields"?: CheckoutBuyerFields;
+    /**
+     * Whether to offer promotion-code entry now. True only while the session is open, is not in
+     * recovery, and merchant promotion policy allows codes. An explicit
+     * promotion_config.codes_enabled wins; null offers entry only when this merchant has an active
+     * code promotion whose schedule includes now, in the session's environment. Recomputed on each
+     * read. This hint does not change code admission: checkout lifecycle, promotion_config, and
+     * merchant policy still apply.
+     */
+    "can_apply_promotion_code": boolean;
+    /**
+     * Unique identifier for this checkout session, prefixed `cs_`. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "checkout_session_id": string;
+    /**
+     * The reference the payment link URL or resolve request carried, such as your user ID. `null`
+     * when none was sent or checkout did not start from a payment link. Returned only to merchant
+     * credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a
+     * claim, not proof of identity. Always present with merchant credentials. minLength: 1.
+     * maxLength: 255.
+     */
+    "client_reference"?: string | null;
+    /** The note supplied when the checkout session was closed. */
+    "closed_reason_message"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Saved answers in question order. An unchecked checkbox appears as false when that answer was
+     * saved. For payment link sessions, these are the answers recorded on the order when the link
+     * was resolved. Empty when there are no answers or the answers were erased. Returned only to
+     * merchant credentials; omitted for buyer credentials. Always present with merchant
+     * credentials. maxItems: 20. [] (Value): {@link CustomFieldAnswer}. One answer to a checkout
+     * session or payment link question. `custom_field_type` determines the type of `value`.
+     */
+    "custom_field_answers"?: Array<CustomFieldAnswer>;
+    /**
+     * Questions defined for this session, in display order. Returns an empty list when there are
+     * no session questions. Older stored responses and webhook payloads may omit this field.
+     * maxItems: 20. [] (Value): {@link CustomField}. A question for the buyer during checkout. The
+     * key identifies the answer and the array determines display order.
+     */
+    "custom_fields"?: Array<CustomField>;
+    /**
+     * The custom text this session shows in checkout. Custom text shown in checkout: an order
+     * summary message and a shipping address label.
+     */
+    "custom_text"?: CheckoutCustomTextConfig;
+    /**
+     * Present only when `expand` includes `customer`; `null` when expanded and there is no related
+     * customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary fields,
+     * returned in place of a customer ID when the customer is expanded. anyOf[2] (Value): null.
+     */
+    "customer"?: ((ExpandedCustomerSummary) | (null));
+    /**
+     * The customer of the session's order. Omitted when the order has none. A checkout credential
+     * issued for this session acts for this customer. Add expand=customer to include the customer.
+     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Current delivery choices for Flint-owned pricing. External pricing reports
+     * requires_explicit_quote; reading this field does not request a delivery quote. Omitted when
+     * the session is not open, has no order, or Flint cannot read its delivery. The delivery
+     * options Flint derived for a checkout as a buyer sees them: choice groups, input
+     * requirements, and evaluation status.
+     */
+    "delivery"?: CheckoutDerivedDeliveryResource;
+    /**
+     * Immutable delivery method assignment captured when the checkout was created. [] (Value):
+     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids": Array<string>;
+    /**
+     * Whether the order has at least one remaining quote-resolved fulfillment choice that must be
+     * selected before payment.
+     */
+    "delivery_selection_required": boolean;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /**
+     * The lifetime the session got. expires_at is its deadline. Omitted for invoice sessions,
+     * which take their deadline from the invoice. Format: int64.
+     */
+    "expires_in_seconds"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Where the buyer completes a gift card challenge for this checkout. Returned on
+     * single-session reads, session create and update responses, checkout launch results, and
+     * customer verification confirmation results while the session is open and can show the
+     * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection results.
+     * A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`.
+     */
+    "gift_card_challenge"?: CheckoutGiftCardChallenge;
+    /**
+     * Stock for order lines that use imported license keys. Returned when reading an open or
+     * partially paid checkout session or launching an open session, while the order remains open
+     * and has not been paid in full. Keys held for the order count as available. For each pool,
+     * Flint divides available keys by the most keys any one line needs per unit, then rounds down.
+     * Components of a bundle that use the same pool count together. Flint checks each pool against
+     * the order's total demand. It reports the pool with the fewest purchase units within the
+     * highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check
+     * holds no stock. Current stock of imported license keys for a purchase. Generated keys have
+     * no pool stock limit.
+     */
+    "inventory_availability"?: LicenseKeyInventoryAvailability;
+    /**
+     * Immutable cart hold IDs authorized by the merchant at session creation. Omitted when empty
+     * and from checkout-credential responses. Buyer and merchant delivery requests that omit IDs
+     * use eligible bound holds; explicit merchant IDs replace the binding for that request. First
+     * adopter wins when sessions share a hold. Invalidated or otherwise ended sessions cannot
+     * adopt stock, and replacements never inherit the binding. Unused cart units retain their own
+     * release and expiration lifecycle. [] (Value): string. Example:
+     * "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "inventory_reservation_ids"?: Array<string>;
+    /**
+     * Present only when `expand` includes `invoice`; `null` when expanded and there is no related
+     * invoice. anyOf[1] (Value): {@link ExpandedInvoiceSummary}. An invoice's summary fields,
+     * including status, due date, and paid, outstanding, and refunded amounts, returned when the
+     * invoice is expanded. anyOf[2] (Value): null.
+     */
+    "invoice"?: ((ExpandedInvoiceSummary) | (null));
+    /**
+     * ID of the invoice a session of type `invoice` collects payment for. Absent for other types.
+     * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id"?: string;
+    /**
+     * Whether the checkout is in its payment recovery window after its deadline. The checkout
+     * credential can recover only an attempt it started. Merchant reads can also report a
+     * merchant-started attempt.
+     */
+    "is_in_recovery": boolean;
+    /**
+     * The terms and policy links this session shows the buyer, and whether the buyer must accept
+     * the terms. Legal settings for a checkout: whether buyers must accept terms, and links to the
+     * terms, refund policy, shipping policy, and contract.
+     */
+    "legal"?: LegalSettings;
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Present only when `expand` includes `order`; `null` when expanded and there is no related
+     * order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields, including
+     * status, payment and refund status, and pricing and settlement amounts, returned when the
+     * order is expanded. anyOf[2] (Value): null.
+     */
+    "order"?: ((ExpandedOrderSummary) | (null));
+    /**
+     * ID of the order the session collects payment for, fixed at creation. Absent when the session
+     * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /** Origin of the page that renders this headless checkout. Omitted when not set. */
+    "page_origin"?: string;
+    /**
+     * Guidance for collecting a payment source. Checkout-credential reads include it only while
+     * the session is open. Returned only to the checkout credential; never in webhook payloads.
+     * Client-side details for collecting payment from the buyer, such as the Stripe settings to
+     * initialize Stripe.js.
+     */
+    "payment_collection"?: PaymentCollection;
+    /**
+     * IDs of the payment intents for the session's order. Absent when the order has none. []
+     * (Value): string. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_ids"?: Array<string>;
+    /**
+     * Present only when `expand` includes `payment_intents`: summaries of the payment intents in
+     * `payment_intent_ids`. [] (Value): {@link ExpandedPaymentIntentSummary}. A payment intent's
+     * summary fields, including amount, status, and capture method, returned when the payment
+     * intent is expanded.
+     */
+    "payment_intents"?: Array<ExpandedPaymentIntentSummary>;
+    /**
+     * Present only when `expand` includes `payment_link`; `null` when expanded and there is no
+     * related payment link. anyOf[1] (Value): {@link ExpandedPaymentLinkSummary}. A payment link's
+     * summary fields, including name, type, status, and URL, returned when the payment link is
+     * expanded. anyOf[2] (Value): null.
+     */
+    "payment_link"?: ((ExpandedPaymentLinkSummary) | (null));
+    /**
+     * ID of the payment link the session was started from. Absent when it was not started from a
+     * payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     */
+    "payment_link_id"?: string;
+    /**
+     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
+     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
+     * result. Required when the session offers affirm. It can't contain credentials, a query
+     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
+     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
+     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Configured payment options for merchant credentials; currently available payment options for
+     * the checkout credential. Payment settings for a checkout: the enabled payment options and a
+     * note shown with payment.
+     */
+    "payments"?: CheckoutPaymentConfig;
+    /**
+     * The platform fee rule that the session was created with. The rule that sets the platform fee
+     * for each payment.
+     */
+    "platform_fee_rule"?: PlatformFeeRule;
+    /**
+     * Contact details and addresses to fill in for the buyer, who can change them. For a customer
+     * with saved addresses, Flint fills in any address you leave out, and reads include it. With
+     * quick_pay or subscription_plan and automatic tax on, a prefilled address sets the order's
+     * tax location. Not changed by what the buyer types; for that, read buyer_contact.
+     * customer_prefill is what the checkout credential reads from the customer record.
+     */
+    "prefill"?: CheckoutPrefill;
+    /**
+     * Named conditions that affect checkout completion. Follow each problem's remediation action
+     * instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means
+     * another payment for the order must finish before this checkout can complete. When Flint
+     * cannot read the checkout's delivery, the read still succeeds and reports
+     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
+     * its next action's reason_code names the error. [] (Value): {@link CheckoutProblemResource}.
+     * A problem with a checkout session, such as a stale delivery selection, with its `code`,
+     * whether it blocks completion, and remediation.
+     */
+    "problems": Array<CheckoutProblemResource>;
+    /**
+     * Whether automatic promotions apply to this session and whether the buyer can enter promotion
+     * codes. Promotion settings for a checkout: whether automatic promotions apply and whether the
+     * buyer can apply promotion codes.
+     */
+    "promotion_config"?: CheckoutPromotionConfig;
+    /**
+     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
+     * payment_return_url.
+     */
+    "redirects"?: CheckoutRedirects;
+    /**
+     * All buyer-visible refunds on this session’s order, including refunds made by the store. Uses
+     * the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an
+     * array, with [] when there are none, and omitted from other responses and webhooks. A failed
+     * refund with failure_reason refund_abandoned could not be completed: tell the buyer to
+     * contact the store to get their money back. [] (Value): {@link WebhookSnapshotBuyerRefund}.
+     * Money returned against a collected payment.
+     */
+    "refunds"?: Array<WebhookSnapshotBuyerRefund>;
+    /**
+     * Guidance for collecting a payment method to save. Checkout-credential reads include it only
+     * while the session is open. Returned only to the checkout credential; never in webhook
+     * payloads. Client guidance for saving a payment method on the merchant's connected account.
+     */
+    "setup_collection"?: SetupCollection;
+    /** ID of the shop that started checkout. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
+    "shop_id"?: string;
+    /**
+     * Where the session is in its lifecycle. Only an `open` session accepts payment.
+     * `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid",
+     * "partially_paid", "expired", "closed", "invalidated".
+     */
+    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | (string & {});
+    /**
+     * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
+     * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id"?: string;
+    /**
+     * Renewal terms a subscription checkout commits the buyer to. Frozen when the session's order
+     * was created, so later plan changes do not alter them. Absent when the checkout starts no
+     * subscription. Renewal terms a subscription checkout commits the buyer to. Frozen when the
+     * session's order was created, so later plan changes do not alter them.
+     */
+    "subscription_terms"?: CheckoutSubscriptionTerms;
+    /**
+     * ID of the session that replaced this one. Present when `terminal_reason` is `superseded`.
+     * Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "superseding_checkout_session_id"?: string;
+    /**
+     * Lifecycle actions Flint accepts now, computed from stored checkout state without checking
+     * the caller's permissions. Contains close while open; empty after payment, closure, or
+     * expiry. Always present with merchant credentials. [] enum: "close". [] (Value): string.
+     * Value enum: "close".
+     */
+    "supported_actions"?: Array<"close" | (string & {})>;
+    /**
+     * How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout
+     * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
+     */
+    "surface": "hosted" | "headless" | (string & {});
+    /**
+     * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
+     * session: whether it collects tax and any tax location the merchant fixed.
+     */
+    "tax"?: CheckoutSessionTax;
+    /**
+     * Why the session ended. The checkout credential can still read its own closed or expired
+     * session; every other call is refused because the session is not open. order_paid_elsewhere
+     * applies only to invalidated sessions when payment succeeds or partially succeeds outside the
+     * session. order_mutated applies when an edit closes or completes its order, or ends an
+     * invoice, return-resolution, or subscription-plan session. Other merchant edits keep hosted
+     * and headless sessions open. A session already past expires_at ends with expired before the
+     * edit is applied. Value enum: "payment_succeeded", "payment_partially_succeeded", "expired",
+     * "closed_by_merchant", "order_mutated", "superseded", "order_paid_elsewhere",
+     * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
+     * "invoice_balance_changed".
+     */
+    "terminal_reason"?: "payment_succeeded"
+        | "payment_partially_succeeded"
+        | "expired"
+        | "closed_by_merchant"
+        | "order_mutated"
+        | "superseded"
+        | "order_paid_elsewhere"
+        | "invoice_paid_elsewhere"
+        | "invoice_voided"
+        | "invoice_uncollectible"
+        | "invoice_balance_changed"
+        | (string & {});
+    /**
+     * The theme checkout renders with: your branding settings, with the session's `title`,
+     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
+     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
+     * radius, font family, and title that style a checkout, taken from the session or link theme
+     * or the merchant's branding settings.
+     */
+    "theme"?: CheckoutTheme;
+    /**
+     * The tip options this session offers the buyer. Tip settings for a checkout: whether tips are
+     * enabled, the percent or fixed amount options, the default tip, and custom tips.
+     */
+    "tip"?: CheckoutTipConfig;
+    /**
+     * What the session collects payment for, fixed at creation. Value enum: "order", "quick_pay",
+     * "subscription_plan", "invoice", "payment_link", "shop".
+     */
+    "type": "order" | "quick_pay" | "subscription_plan" | "invoice" | "payment_link" | "shop" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+});
+export type WebhookDeliveriesCreateParams = (InputValue<CreateWebhookDeliveryRequestInput>);
+export type WebhookDeliveriesGetParams = DisputesAcceptParams;
+export type WebhookDeliveriesListAttemptsParams = CustomersListAddressesParams;
+export type WebhookDeliveriesListParams = {
+    /**
+     * Filter by an exact webhook event ID. Returns an empty page when no visible deliveries match.
+     * pattern: ^whev_[0-9A-HJKMNP-TV-Z]{26}$. Example: "whev_01KEZF7C00362MS3HV970TRZGS".
+     */
+    "webhook_event_id"?: InputValue<string>;
+    /**
+     * Filter by an exact webhook endpoint ID, including deleted endpoints. Returns an empty page
+     * when no visible deliveries match. pattern: ^whep_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "whep_01KEZF7C006FXYTAJRZCGCBJTN".
+     */
+    "webhook_endpoint_id"?: InputValue<string>;
+    /**
+     * Filter by delivery status. Values are trimmed and deduplicated in first-seen order; empty or
+     * unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "pending", "delivered", "failed", "suppressed". Value enum: "pending",
+     * "delivered", "failed", "suppressed". anyOf[1] (Value): Array of string. minItems: 1. []
+     * enum: "pending", "delivered", "failed", "suppressed". anyOf[1][] (Value): string. Value
+     * enum: "pending", "delivered", "failed", "suppressed". anyOf[2] (Value): string. Value enum:
+     * "pending", "delivered", "failed", "suppressed".
+     */
+    "status"?: InputValue<("pending" | "delivered" | "failed" | "suppressed")
+        | readonly ("pending" | "delivered" | "failed" | "suppressed")[]>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type WebhookDeliveriesResendParams = (InputValue<ResendWebhookDeliveryRequestInput>);
 /** An attempt to deliver an event to a webhook endpoint. */
 export type WebhookDelivery = {
@@ -8587,602 +9152,4 @@ export type WebhookSnapshotInventoryReceipt = {
      * Flint, with your source identifier when it applies. anyOf[2] (Value): null.
      */
     "source_system": ((InventorySourceSystem) | (null));
-};
-/**
- * A claim on stock. Quantity moves from held to committed to consumed, and can be released or
- * reallocated.
- */
-export type WebhookSnapshotInventoryReservation = {
-    /**
-     * How the reservation ended. adopted when its remaining held stock moved to a delivery
-     * selection. mixed when more than one terminal outcome applied. `null` when the reservation
-     * isn't closed. Value enum: "consumed", "released", "expired", "reallocated", "adopted",
-     * "mixed", null.
-     */
-    "closed_reason"?: "consumed"
-        | "released"
-        | "expired"
-        | "reallocated"
-        | "adopted"
-        | "mixed"
-        | null
-        | (string & {})
-        | null;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Deadline for held or unconfirmed backordered quantity. While an order payment waits for a
-     * buyer action, this is the earlier of the stock hold deadline and the payment attempt
-     * deadline. Flint can keep stock held while the payment outcome is uncertain. `null` when no
-     * line holds quantity or has unconfirmed backordered quantity. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | null;
-    /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
-     */
-    "idempotency_key"?: string | null;
-    /**
-     * Present when the claim needs a merchant action before commerce can continue. Says that an
-     * inventory reservation needs action, with the `reason` and the reservation lines affected.
-     */
-    "inventory_action_required"?: InventoryActionRequired;
-    /**
-     * Unique identifier for this inventory reservation, prefixed `invr_`. Example:
-     * "invr_01KEZF7C0041ENRR0C2NF3AP12".
-     */
-    "inventory_reservation_id": string;
-    /**
-     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
-     * allocation policy, or a specific policy revision. Where an order, payment link, or
-     * reservation routes inventory from: a fixed Location, an inventory allocation policy, or one
-     * policy revision.
-     */
-    "inventory_routing_source": InventoryRoutingSource;
-    /**
-     * Allocations of the reserved stock, one for each item and Location. [] (Value): {@link
-     * InventoryReservationLine}. One item's location allocation within a reservation.
-     */
-    "lines": Array<InventoryReservationLine>;
-    /**
-     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. Who
-     * holds an inventory reservation: either a merchant claim identified by your `key`, or an
-     * order.
-     */
-    "owner": InventoryReservationOwner;
-    /**
-     * Set on a reservation whose claim Flint moved when it rerouted an order: the replacement
-     * reservation that now holds the quantity named in this reservation's reallocated_quantity.
-     * Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
-     */
-    "replacement_inventory_reservation_id"?: string;
-    /**
-     * Set on a replacement reservation: the reservation whose claim Flint moved here when it
-     * rerouted an order. This reservation holds the quantity that reservation reports as
-     * reallocated_quantity. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
-     */
-    "source_inventory_reservation_id"?: string;
-    /**
-     * active while any held, committed, or backordered quantity remains; closed once none does.
-     * Value enum: "active", "closed".
-     */
-    "status": "active" | "closed" | (string & {});
-    /**
-     * Actions that can change this reservation now. Empty for a closed reservation and for one
-     * Flint holds for an order. Resending targets already applied succeeds in any status. Computed
-     * when Flint produced this response or event, so replays and webhooks keep their original
-     * value. [] enum: "commit", "consume", "release". [] (Value): string. Value enum: "commit",
-     * "consume", "release".
-     */
-    "supported_actions": Array<"commit" | "consume" | "release" | (string & {})>;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * The reservation version. Send it as expected_version to reject a write if the reservation
-     * changed. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-/** Stock moving between locations. */
-export type WebhookSnapshotInventoryTransfer = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "closed_at"?: string;
-    /**
-     * How the transfer ended. `null` when the transfer isn't closed. Value enum: "received",
-     * "canceled", "received_with_cancellation", "returned", "lost", "mixed", null.
-     */
-    "closed_reason"?: "received"
-        | "canceled"
-        | "received_with_cancellation"
-        | "returned"
-        | "lost"
-        | "mixed"
-        | null
-        | (string & {})
-        | null;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "departed_at"?: string;
-    /** ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "destination_location_id": string;
-    /**
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
-     */
-    "idempotency_key"?: string | null;
-    /**
-     * Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
-     * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
-     */
-    "inventory_transfer_id": string;
-    /**
-     * Owned collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH
-     * replaces the full collection. [] (Value): {@link InventoryTransferLine}. One line of an
-     * inventory transfer, with its quantities.
-     */
-    "lines": Array<InventoryTransferLine>;
-    /** Free-text note about the transfer. */
-    "note"?: string;
-    /** ID of the Location the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "origin_location_id": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "received_at"?: string;
-    /**
-     * Where the transfer stands, worked out from the quantities that have left the origin and have
-     * since been received, returned, or reported lost. Value enum: "draft", "in_transit",
-     * "partially_resolved", "closed".
-     */
-    "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
-    /**
-     * Actions that can change this transfer now. `depart` and `cancel` need units that haven't
-     * left the origin. `receive`, `return_to_origin`, and `report_loss` need units in transit.
-     * Empty once the transfer is closed. [] enum: "depart", "receive", "return_to_origin",
-     * "report_loss", "cancel". [] (Value): string. Value enum: "depart", "receive",
-     * "return_to_origin", "report_loss", "cancel".
-     */
-    "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-/**
- * A recorded offline payment against an invoice. Its amount contributes to invoice paid_money
- * while recorded. Reversing it restores outstanding_money, or written_off_money if the invoice was
- * written off. A payment can cover principal and late fees. Manual payments are separate from
- * online payment attempts.
- */
-export type WebhookSnapshotInvoiceManualPayment = {
-    /**
-     * Full amount received, including any principal and late fees covered. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
-     */
-    "idempotency_key"?: string | null;
-    /** The invoice this payment was recorded against. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
-    "invoice_id": string;
-    /**
-     * Stable payment ID. IDs begin with omp_. Gift card loads funded by this payment expose this
-     * value as source.order_manual_payment_id. Example: "omp_01KEZF7C007J18203RBJKB9TYE".
-     */
-    "invoice_manual_payment_id": string;
-    /** Note about the offline payment, up to 4096 characters. minLength: 1. maxLength: 4096. */
-    "note"?: string;
-    /**
-     * Caller-owned check, wire, or bank reference, stored unmodified. minLength: 1. maxLength:
-     * 255.
-     */
-    "payment_reference"?: string;
-    /** When the payment was received. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "received_at": string;
-    /**
-     * Note supplied when reversing the payment. Present only when reversed and a note was
-     * supplied. minLength: 1. maxLength: 4096.
-     */
-    "reversal_note"?: string;
-    /**
-     * When the payment was reversed. Present only when reversed. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "reversed_at"?: string;
-    /**
-     * Whether the payment is recorded or has been reversed in full. Value enum: "recorded",
-     * "reversed".
-     */
-    "status": "recorded" | "reversed" | (string & {});
-    /**
-     * Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of
-     * the caller's permissions; each action still requires its route's scope. Always [] when no
-     * action is available. [] enum: "reverse". [] (Value): string. Value enum: "reverse".
-     */
-    "supported_actions": Array<"reverse" | (string & {})>;
-};
-/** An attempt to collect payment for an invoice. */
-export type WebhookSnapshotInvoicePaymentAttempt = {
-    /**
-     * When the attempt was canceled. An attempt canceled with its checkout session before payment
-     * started may not have it. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "canceled_at"?: string;
-    /**
-     * When cancellation of this attempt was last requested. It stays set when the payment
-     * processor refuses the cancellation or the payment settles first, so read status and
-     * canceled_at for the outcome. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "cancellation_requested_at"?: string;
-    /**
-     * The hosted or headless checkout session the buyer pays through. Absent for automatic
-     * charges. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
-     */
-    "checkout_session_id"?: string;
-    /**
-     * The amount this attempt collects: the outstanding balance, or the targeted schedule entry's
-     * outstanding amount. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "expected_amount_money": MoneyValue;
-    /**
-     * When a checkout attempt expires, matching its checkout session. Absent for automatic
-     * charges. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string;
-    /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource. Buyer sessions on routes
-     * shared with merchants get `null`. `/v1/me` responses do not include this field.
-     */
-    "idempotency_key"?: string | null;
-    /** The invoice this attempt collects. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
-    "invoice_id": string;
-    /** Flint invoice payment attempt ID. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX". */
-    "invoice_payment_attempt_id": string;
-    /**
-     * The schedule entry this attempt collects. Absent when the attempt collects the invoice
-     * balance. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * Why the payment failed. Present only when status is failed. A summary of why a payment
-     * attempt failed, with a normalized error code, a message, the failure time, and remediation.
-     */
-    "last_payment_error"?: PaymentErrorSummary;
-    /**
-     * The payment intent behind this attempt. Absent until payment starts, such as a hosted
-     * attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
-     * Value enum: "card", "ach_debit", "gift_card".
-     */
-    "rail": "card" | "ach_debit" | "gift_card" | (string & {});
-    /**
-     * When this attempt first settled successfully. Duplicate payment notifications preserve this
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "settled_at"?: string;
-    /** When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "started_at"?: string;
-    /**
-     * Current payment attempt status. succeeded means this attempt completed successfully, even if
-     * the invoice still has an outstanding balance. invoice_payment_attempt.succeeded reports that
-     * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
-     */
-    "status": "open" | "succeeded" | "failed" | "canceled" | "expired" | "processing" | (string & {});
-    /**
-     * Lifecycle actions accepted now. An open or processing attempt can be canceled; the payment
-     * processor can still refuse cancellation. [] enum: "cancel". [] (Value): string. Value enum:
-     * "cancel".
-     */
-    "supported_actions": Array<"cancel" | (string & {})>;
-    /**
-     * When this attempt last changed. Duplicate payment notifications preserve this timestamp.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "updated_at": string;
-};
-/** A license key issued to a buyer, with its display suffix. */
-export type WebhookSnapshotLicenseKey = {
-    /** Maximum active installations. Null when activations are unlimited. Format: int32. */
-    "activation_limit": number | null;
-    /** Number of currently active installations. Format: int32. */
-    "active_activation_count": number;
-    /**
-     * ID of the component in the order line's bundle_components that this key was issued for. Null
-     * when the key belongs to a non-bundle order line or a subscription line. Example:
-     * "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id"?: string | null;
-    /** When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The linked customer. Present only when `expand` includes `customer`; `null` when expanded
-     * and there is no related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A
-     * customer's summary fields, returned in place of a customer ID when the customer is expanded.
-     * anyOf[2] (Value): null.
-     */
-    "customer"?: ((ExpandedCustomerSummary) | (null));
-    /**
-     * The current customer of the owning order or subscription. Null when the order has no linked
-     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string | null;
-    /**
-     * When the key expires. Null when no expiry is set. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | null;
-    /** Last four characters of the assigned key. Null when the key is awaiting assignment. */
-    "key_last4": string | null;
-    /** Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
-    "license_key_id": string;
-    /**
-     * The source pool ID. Null when the key is generated. Example:
-     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
-     */
-    "license_key_pool_id": string | null;
-    /**
-     * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
-     * starting with flint_ are reserved for Flint and are not returned. Writes follow the limits
-     * on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-     * them.
-     */
-    "metadata": MetadataMap;
-    /**
-     * The linked order. Present only when `expand` includes `order`; `null` when expanded and
-     * there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's
-     * summary fields, including status, payment and refund status, and pricing and settlement
-     * amounts, returned when the order is expanded. anyOf[2] (Value): null.
-     */
-    "order"?: ((ExpandedOrderSummary) | (null));
-    /**
-     * The owning order or the order that started the subscription. Null when a subscription has no
-     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string | null;
-    /**
-     * The owning order line. Null when the key belongs to a subscription line. Example:
-     * "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string | null;
-    /**
-     * The product ID. For a bundle key, this identifies the component's product. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /**
-     * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One occurrence
-     * of a cause keeping the key disabled.
-     */
-    "restrictions": Array<LicenseKeyRestriction>;
-    /** How the key was supplied. Value enum: "generated", "pool". */
-    "source": "generated" | "pool" | (string & {});
-    /**
-     * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
-     * "active", "disabled", "expired".
-     */
-    "status": "pending" | "active" | "disabled" | "expired" | (string & {});
-    /**
-     * The owning subscription. Null when the key belongs to an order line. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string | null;
-    /**
-     * The owning subscription line. Null when the key belongs to an order line. Example:
-     * "sli_01KEZF7C00PPWVJ2N321V84ASA".
-     */
-    "subscription_line_item_id": string | null;
-    /**
-     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate". []
-     * (Value): string. Value enum: "disable", "reinstate".
-     */
-    "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
-    /**
-     * The key's position on the owning line, starting at 1. For a bundle line, keys are numbered
-     * in bundle_components order. Use bundle_component_id to identify the component. Format:
-     * int32.
-     */
-    "unit_ordinal": number;
-    /**
-     * When the license key version last changed. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at": string;
-    /**
-     * The product variant ID. For a bundle key, this identifies the component's variant. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-/** An attempt to pay an order. */
-export type WebhookSnapshotOrderPaymentAttempt = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "completed_at"?: string;
-    /**
-     * The outstanding balance this attempt was started to collect, fixed when it started. For an
-     * order that gift cards partly cover, it includes the gift card part. Later changes to the
-     * order's balance don't change it, and a resume request that sends
-     * `expected_outstanding_money` is compared with this amount. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "expected_outstanding_money": MoneyValue;
-    /**
-     * Gift cards this attempt holds or has redeemed, one entry per card. Each amount is reserved
-     * while the attempt is open and is taken from the card when the attempt succeeds. A failed or
-     * canceled attempt releases it. Empty when no gift card is used. [] (Value): {@link
-     * PaymentAttemptGiftCardRedemption}. A gift card redemption made as part of an order payment
-     * attempt, with the amount, tip, and gift card.
-     */
-    "gift_card_redemptions": Array<PaymentAttemptGiftCardRedemption>;
-    /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource. Buyer sessions on routes
-     * shared with merchants get `null`. `/v1/me` responses do not include this field.
-     */
-    "idempotency_key"?: string | null;
-    /**
-     * Whether the attempt can continue through PayOrder with action: resume and this
-     * order_payment_attempt_id after any pending client action is complete. If false, check status
-     * before starting another payment; the attempt may still be in progress.
-     */
-    "is_resumable": boolean;
-    /**
-     * The concluded failure of a payment leg that failed this attempt. Absent for non-payment
-     * failures. A summary of why a payment attempt failed, with a normalized error code, a
-     * message, the failure time, and remediation.
-     */
-    "last_payment_error"?: PaymentErrorSummary;
-    /**
-     * Whether the attempt collects the order's balance, saves a payment method without charging
-     * it, or settles the order without a processor payment. Value enum: "payment", "setup",
-     * "settlement".
-     */
-    "mode": "payment" | "setup" | "settlement" | (string & {});
-    /**
-     * The order this payment attempt collects money for or saves a payment method for. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Unique identifier for this order payment attempt, prefixed `opat_`. Example:
-     * "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
-     */
-    "order_payment_attempt_id": string;
-    /**
-     * The payment intents this attempt collects through, each with its amount, status, tip, and
-     * latest error. Empty for an attempt that collects no processor payment, such as a setup, or
-     * an order that gift cards or return credit settle alone. [] (Value): {@link
-     * PaymentAttemptPaymentIntent}. A payment intent used as one leg of an order payment attempt,
-     * with its amount, status, tip, and latest error.
-     */
-    "payment_intents": Array<PaymentAttemptPaymentIntent>;
-    /**
-     * Reports only a checkout buyer's skipped save when the pay request sent save_payment_method:
-     * true and the attempt paid without saving the payment method. A merchant save has no entry
-     * here; read payment_source.card.payment_method_id on the payment intent. A card typed into
-     * checkout and saved has no entry here; read payment_method_save on the checkout session for a
-     * card waiting for confirmation. What became of the buyer's save_payment_method. The payment
-     * does not depend on it.
-     */
-    "payment_method_save"?: OrderPaymentAttemptPaymentMethodSave;
-    /**
-     * Steps the buyer must finish in your client before the attempt can continue, such as
-     * authentication. Empty when none is pending. Complete them, then resume the attempt. []
-     * (Value): {@link PendingPaymentAction}. Client-side action required before continuing a
-     * payment. Resume an order through PayOrder with order_payment_attempt_id, or continue a
-     * standalone PaymentIntent through its confirm endpoint without a replacement credential.
-     */
-    "pending_actions": Array<PendingPaymentAction>;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "started_at"?: string;
-    /**
-     * Where the attempt is in collecting payment or saving a payment method.
-     * `partially_succeeded`, `succeeded`, `failed`, `canceled`, and `expired` are final. Value
-     * enum: "processing", "requires_action", "requires_capture", "partially_succeeded",
-     * "succeeded", "failed", "expired", "canceled".
-     */
-    "status": "processing"
-        | "requires_action"
-        | "requires_capture"
-        | "partially_succeeded"
-        | "succeeded"
-        | "failed"
-        | "expired"
-        | "canceled"
-        | (string & {});
-    /**
-     * Non-payment reason an attempt failed, was canceled, or expired. Failed attempts with an
-     * unmapped non-payment reason report other. Canceled and expired attempts include a reason
-     * only when it adds information beyond status. New values may be added. Value enum:
-     * "authorization_canceled", "canceled_on_reader", "reader_unavailable",
-     * "coupon_reservation_failed", "gift_card_hold_acquisition_failed", "invalid_payment_source",
-     * "inventory_unavailable", "order_changed_before_payment", "order_payment_customer_mismatch",
-     * "other", "payment_authorization_canceled", "payment_authorization_expired",
-     * "payment_confirmation_rejected", "payment_link_capacity_claim_failed",
-     * "payment_link_capacity_validation_failed", "payment_method_activation_pending",
-     * "payment_method_required", "payment_option_not_allowed", "payment_option_unavailable",
-     * "payment_returned", "payment_source_binding_failed", "payment_source_conflict",
-     * "payment_source_not_updatable", "payment_source_ownership_mismatch", "rate_limit_exceeded",
-     * "resource_guarantee_failed", "setup_action_unavailable", "setup_hold_acquisition_failed",
-     * "setup_result_incomplete", "tip_allocation_sync_failed",
-     * "zero_balance_hold_acquisition_failed".
-     */
-    "status_reason"?: "authorization_canceled"
-        | "canceled_on_reader"
-        | "reader_unavailable"
-        | "coupon_reservation_failed"
-        | "gift_card_hold_acquisition_failed"
-        | "invalid_payment_source"
-        | "inventory_unavailable"
-        | "order_changed_before_payment"
-        | "order_payment_customer_mismatch"
-        | "other"
-        | "payment_authorization_canceled"
-        | "payment_authorization_expired"
-        | "payment_confirmation_rejected"
-        | "payment_link_capacity_claim_failed"
-        | "payment_link_capacity_validation_failed"
-        | "payment_method_activation_pending"
-        | "payment_method_required"
-        | "payment_option_not_allowed"
-        | "payment_option_unavailable"
-        | "payment_returned"
-        | "payment_source_binding_failed"
-        | "payment_source_conflict"
-        | "payment_source_not_updatable"
-        | "payment_source_ownership_mismatch"
-        | "rate_limit_exceeded"
-        | "resource_guarantee_failed"
-        | "setup_action_unavailable"
-        | "setup_hold_acquisition_failed"
-        | "setup_result_incomplete"
-        | "tip_allocation_sync_failed"
-        | "zero_balance_hold_acquisition_failed"
-        | (string & {});
-    /**
-     * Lifecycle actions accepted now. Cancel is available during collection until a payment leg
-     * succeeds. Attempts applying their outcome to the order and terminal attempts list no
-     * actions. Always present with merchant credentials. [] enum: "cancel". [] (Value): string.
-     * Value enum: "cancel".
-     */
-    "supported_actions"?: Array<"cancel" | (string & {})>;
 };

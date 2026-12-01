@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# SubscriptionPlanLineItem to TaxCalculationCallbackTestDelivery
+# SubscriptionPlanChangeResult to TaxCalculationCallbackListResponse
 
+- [SubscriptionPlanChangeResult](SubscriptionPlanChangeResult.md)
+- [SubscriptionPlanChangeResultResponse](SubscriptionPlanChangeResultResponse.md)
+- [SubscriptionPlanChangeScheduledInstalledMerchantsEvent](SubscriptionPlanChangeScheduledInstalledMerchantsEvent.md)
+- [SubscriptionPlanChangeScheduledMerchantEvent](SubscriptionPlanChangeScheduledMerchantEvent.md)
 - [SubscriptionPlanLineItem](SubscriptionPlanLineItem.md)
 - [SubscriptionPlanLineItemBundle](SubscriptionPlanLineItemBundle.md)
 - [SubscriptionPlanLineItemBundlePreviousAttributes](SubscriptionPlanLineItemBundlePreviousAttributes.md)
@@ -98,8 +102,4 @@
 - [TaxCalculationCallbackCreatedEvent](TaxCalculationCallbackCreatedEvent.md)
 - [TaxCalculationCallbackDeactivatedEvent](TaxCalculationCallbackDeactivatedEvent.md)
 - [TaxCalculationCallbackListResponse](TaxCalculationCallbackListResponse.md)
-- [TaxCalculationCallbackResponse](TaxCalculationCallbackResponse.md)
-- [TaxCalculationCallbackSigningKey](TaxCalculationCallbackSigningKey.md)
-- [TaxCalculationCallbackSigningKeyRotationResponse](TaxCalculationCallbackSigningKeyRotationResponse.md)
-- [TaxCalculationCallbackTestDelivery](TaxCalculationCallbackTestDelivery.md)
 

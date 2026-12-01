@@ -59,6 +59,7 @@ import type {
     MerchantSignupsResendCodeParams,
     MerchantSignupsRotateAuthorizationCodesParams,
     MerchantSignupsVerifyParams,
+    MerchantSimulateParams,
     MerchantUpdateParams,
     MerchantUpdatedInstalledMerchantsEvent,
     MerchantUpdatedMerchantEvent,
@@ -133,6 +134,7 @@ export type {
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
+    MerchantSimulateParams,
     MerchantUpdateParams,
     MerchantSignupWithAuthorizationCodesResponse,
     MerchantUpdatedInstalledMerchantsEvent,
@@ -175,6 +177,7 @@ export type {
     ReadinessRequirementErrorPreviousAttributes,
     ReadinessAxisPreviousAttributes
 } from '../declarations/types-62.js';
+export type { SimulateMerchantRequestInput } from '../declarations/types-71.js';
 export type { UpdateMerchantRequestInput } from '../declarations/types-79.js';
 export type { DisputeResponseSessionStripeAccountSession, DisputesAcceptParams } from '../declarations/types-27.js';
 export type { CapabilityReadiness, CapabilityReadinessPreviousAttributes } from '../declarations/types-5.js';
@@ -187,8 +190,8 @@ export type { LicenseKeyVersionRequestInput } from '../declarations/types-41.js'
 export { makeAddressRequest } from '../declarations/types-83.js';
 export { makeCreateMerchantSignupRequest } from '../declarations/types-86.js';
 export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-90.js';
-export { makeLicenseKeyVersionRequest } from '../declarations/types-91.js';
 export {
+    makeLicenseKeyVersionRequest,
     makeMerchantAccountSessionCreateRequest,
     makeMerchantAccountSessionRefreshRequest,
     makeMerchantSignupOwnerRequest,
@@ -197,7 +200,9 @@ export {
     makeMetadataPatchRequest,
     makeMoneyValue
 } from '../declarations/types-92.js';
-export { makeUpdateMerchantRequest, makeVerifyMerchantSignupRequest } from '../declarations/types-98.js';
+export { makeSimulateMerchantRequest } from '../declarations/types-96.js';
+export { makeUpdateMerchantRequest } from '../declarations/types-98.js';
+export { makeVerifyMerchantSignupRequest } from '../declarations/types-99.js';
 export interface MerchantResource {
     /**
  * Returns the authenticated merchant.
@@ -209,6 +214,23 @@ export interface MerchantResource {
  * client.merchant.get()
  */
     get(params?: MerchantGetParams, options?: _SdkWithoutIdempotency<RequestOptions<"merchant" | "onboarding">>): Promise<WithResponseInfo<Merchant, MerchantResponse>>;
+    /**
+ * Sandbox only. Use `payment_account_disconnected` to test how your integration handles
+ * unavailable payments and held subscription collections. Use `payment_account_reconnected` to
+ * restore payment account readiness and resume held collections. A change sends
+ * `merchant.readiness_updated`. Repeating the current outcome returns the merchant without another
+ * transition. The sandbox payment account remains Flint-owned.
+ *
+ * `POST /v1/merchant/simulate`
+ * @see https://developers.withflintpay.com/docs/api/merchants#simulateMerchant
+ * @throws {SdkError} When the request fails; inspect `kind`, `code` and `outcome`.
+ * @example
+ * // Persist this key with the action before sending; reuse it for every resubmission.
+ * const idempotencyKey = crypto.randomUUID();
+ * client.merchant.simulate({outcome: "payment_account_reconnected"}, { idempotencyKey:
+ * idempotencyKey })
+ */
+    simulate(params: MerchantSimulateParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<Merchant, MerchantResponse>>;
     /**
  * Applies a sparse update to the authenticated merchant's profile, shared across live and all
  * sandboxes. Every mutable field requires a live-mode credential or a Dashboard session in any

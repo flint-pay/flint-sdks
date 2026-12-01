@@ -2,8 +2,8 @@ import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { PublicShopListing, PublicShopListingResponse, PublicShopResponse, PublicShopResult } from '../declarations/types-61.js';
 import type { RequestOptions, ResolveShopResponse, ResolvedShopCheckout } from '../declarations/types-64.js';
-import type { Shop } from '../declarations/types-70.js';
 import type {
+    Shop,
     ShopListResponse,
     ShopListing,
     ShopListingListResponse,
@@ -35,6 +35,7 @@ export type {
 } from '../runtime.js';
 export type {
     ShopsCreateParams,
+    Shop,
     ShopResponse,
     ShopsDeleteParams,
     ShopsGetParams,
@@ -50,8 +51,6 @@ export type {
     ShopListingRequestInput,
     ShopListingInputProductInput,
     ShopListingInputBundleInput,
-    StripePaymentClientAction,
-    StripeSetupIntentClientAction,
     ShopListingPatchRequestInput,
     ShopListingPatchInputProductInput,
     ShopListingPatchInputBundleInput
@@ -64,13 +63,6 @@ export type {
     ResolveShopRequestInput,
     ResolveShopLineItemRequestInput
 } from '../declarations/types-64.js';
-export type {
-    Shop,
-    SelectedProductOption,
-    ServiceFulfillmentDetails,
-    ShipmentFulfillmentDetails,
-    SettlementAmounts
-} from '../declarations/types-70.js';
 export type { _SdkWithoutIdempotency, Weight } from '../declarations/types-83.js';
 export type {
     PublicShopListing,
@@ -89,8 +81,7 @@ export type {
     PublicCatalogModifierRequestInput,
     PublicCatalogTextModifierRequestInput,
     PublicCatalogModifierInputCatalogInput,
-    PublicCatalogModifierInputTextInput,
-    PurchasedGiftCard
+    PublicCatalogModifierInputTextInput
 } from '../declarations/types-61.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateShopRequestInput } from '../declarations/types-14.js';
@@ -154,10 +145,17 @@ export type {
 export type { Credentials } from '../declarations/types-15.js';
 export type { LegalSettings, LicenseKeyInventoryAvailability } from '../declarations/types-40.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { ReadinessMerchantAccountSession, QuantityPriceBreak, RefundAdjustmentReason } from '../declarations/types-62.js';
-export type { TextModifierConfigRequest, TaxComponentRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-77.js';
+export type { ReadinessMerchantAccountSession, QuantityPriceBreak, PurchasedGiftCard, RefundAdjustmentReason } from '../declarations/types-62.js';
+export type {
+    TextModifierConfigRequest,
+    TextModifierRequest,
+    TicketedEvent,
+    TipPaymentIntentAllocation,
+    TipValueSettlementAllocation
+} from '../declarations/types-78.js';
 export type { InventoryAvailability } from '../declarations/types-33.js';
 export type { CatalogSalePrice, CategoryReference } from '../declarations/types-5.js';
+export type { SelectedProductOption, ServiceFulfillmentDetails, ShipmentFulfillmentDetails, SettlementAmounts } from '../declarations/types-70.js';
 export type { ProductPriceRange, PricingAmounts } from '../declarations/types-59.js';
 export type { PaymentLinkResolvePrefillRequestInput, PaymentLinksGetPublicParams } from '../declarations/types-55.js';
 export type {
@@ -208,7 +206,12 @@ export type {
     PickupFulfillmentDetails
 } from '../declarations/types-57.js';
 export type { PaymentClientAction, PaymentClientActionURL, PaymentClientActionStripe } from '../declarations/types-53.js';
-export type { StripeTerminalPaymentIntentClientAction, SubscribedLine } from '../declarations/types-72.js';
+export type {
+    StripePaymentClientAction,
+    StripeSetupIntentClientAction,
+    StripeTerminalPaymentIntentClientAction,
+    SubscribedLine
+} from '../declarations/types-72.js';
 export type {
     OrderAuthorizationAmounts,
     OrderCalculatedChargeTax,
@@ -243,12 +246,11 @@ export type {
 export type { DeliveryRecipientResource, DeliveryRecipientRequirement } from '../declarations/types-24.js';
 export type { Address } from '../declarations/types-0.js';
 export type { FulfillmentChargeLink } from '../declarations/types-28.js';
-export type { TextModifierRequest, TicketedEvent, TipPaymentIntentAllocation, TipValueSettlementAllocation } from '../declarations/types-78.js';
 export type { FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-29.js';
 export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-31.js';
 export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-41.js';
 export type { SubscriptionIntervalOption, SubscriptionEndAfterCycles, SubscriptionGiftRecipient } from '../declarations/types-73.js';
-export type { TaxCalculationRequest, TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-76.js';
+export type { TaxCalculationRequest, TaxComponentRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-77.js';
 export type { Dimensions } from '../declarations/types-26.js';
 export type { BuyerSelectableOrderPaymentIntent, BuyerSetupCollection, BuyerSetupCollectionStripe, BuyerTip } from '../declarations/types-4.js';
 export type {
@@ -261,6 +263,7 @@ export type {
     DeliveryCandidateOutcomeResourceRequiresCheckoutContext,
     DeliveryEligibilityMismatch
 } from '../declarations/types-19.js';
+export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-76.js';
 export type { CustomField } from '../declarations/types-16.js';
 export type {
     DeliveryQuoteChoiceGroupResource,
@@ -315,8 +318,8 @@ export {
     makeInventoryRoutingSourceRequest
 } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makePaymentLinkResolvePrefillRequest } from '../declarations/types-93.js';
 export {
+    makePaymentLinkResolvePrefillRequest,
     makePublicCatalogModifierInputCatalog,
     makePublicCatalogModifierInputText,
     makePublicCatalogModifierRequest,

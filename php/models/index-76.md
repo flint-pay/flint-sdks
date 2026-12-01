@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# InventoryReservationClosedMerchantEventDataPreviousAttributes to InventoryTransferClosedInstalledMerchantsEventDataObject
+# InventoryReservationClosedMerchantEventDataObjectOwnerOrder to InventoryTransferClosedMerchantEventRequest
 
+- [InventoryReservationClosedMerchantEventDataObjectOwnerOrder](InventoryReservationClosedMerchantEventDataObjectOwnerOrder.md)
+- [InventoryReservationClosedMerchantEventDataObject](InventoryReservationClosedMerchantEventDataObject.md)
 - [InventoryReservationClosedMerchantEventDataPreviousAttributes](InventoryReservationClosedMerchantEventDataPreviousAttributes.md)
 - [InventoryReservationClosedMerchantEventData](InventoryReservationClosedMerchantEventData.md)
 - [InventoryReservationClosedMerchantEventRequest](InventoryReservationClosedMerchantEventRequest.md)
@@ -100,6 +102,4 @@
 - [InventoryTransferClosedMerchantEventDataPreviousAttributes](InventoryTransferClosedMerchantEventDataPreviousAttributes.md)
 - [InventoryTransferClosedMerchantEventData](InventoryTransferClosedMerchantEventData.md)
 - [InventoryTransferClosedMerchantEventRequest](InventoryTransferClosedMerchantEventRequest.md)
-- [InventoryTransferClosedMerchantEvent](InventoryTransferClosedMerchantEvent.md)
-- [InventoryTransferClosedInstalledMerchantsEventDataObject](InventoryTransferClosedInstalledMerchantsEventDataObject.md)
 

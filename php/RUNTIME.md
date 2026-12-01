@@ -1,6 +1,6 @@
 # Flint Public API runtime guide
 
-Package 8.0.0-beta.14; API 2026-09-07.
+Package 8.0.0-beta.15; API 2026-09-07.
 
 [Back to the quickstart](README.md) · [API index](REFERENCE.md) · [Models](MODELS.md)
 
@@ -139,6 +139,7 @@ Timeout precedence is request > client > operation default > global default. Glo
 | orders.sendReceipt | 150000 | 300000 |
 | paymentIntents.sendReceipt | 150000 | 300000 |
 | disputes.simulate | 150000 | 300000 |
+| paymentMethods.simulate | 150000 | 300000 |
 | readers.simulate | 150000 | 300000 |
 | checkoutSessions.update | 150000 | 300000 |
 | orders.update | 150000 | 300000 |
@@ -312,7 +313,7 @@ if ($error instanceof SdkError && $error instanceof Errors\UnexpectedResponseErr
 
 ## Retries and idempotency
 
-Reads (GET, HEAD and OPTIONS) allow up to 3 total attempts for transport failures and HTTP 429, 500, 502, 503 and 504. 382 write operations create `Idempotency-Key` automatically when you supply none, beginning with `flint-sdk-` and allow up to 3 total attempts for transport failures and HTTP 429, 500, 502, 503 and 504. 39 write operations accept `idempotencyKey` and send once until you supply a key; with a key, they allow up to 3 total attempts for transport failures and HTTP 429, 500, 502, 503 and 504. 24 write operations declare no idempotency key and always send once. maxAttempts caps total attempts including the first. HTTP 412 never retries.
+Reads (GET, HEAD and OPTIONS) allow up to 3 total attempts for transport failures and HTTP 429, 500, 502, 503 and 504. 384 write operations create `Idempotency-Key` automatically when you supply none, beginning with `flint-sdk-` and allow up to 3 total attempts for transport failures and HTTP 429, 500, 502, 503 and 504. 39 write operations accept `idempotencyKey` and send once until you supply a key; with a key, they allow up to 3 total attempts for transport failures and HTTP 429, 500, 502, 503 and 504. 24 write operations declare no idempotency key and always send once. maxAttempts caps total attempts including the first. HTTP 412 never retries.
 
 Backoff waits uniformly between half and all of baseDelayMs * 2^(attempt - 1), capped by maxDelayMs when declared. Retry-After is a minimum wait. Nonnegative decimal seconds or canonical GMT HTTP dates are accepted; malformed values are ignored. If the next wait exceeds the deadline, the last error is returned unchanged.
 

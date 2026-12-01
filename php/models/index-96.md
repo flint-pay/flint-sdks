@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ProductArchivedMerchantEventDataObject to PromotionArchivedInstalledMerchantsEventSource
+# PriceListUpdatedInstalledMerchantsEventSource to PromotionArchivedInstalledMerchantsEventDataPreviousAttributes
 
+- [PriceListUpdatedInstalledMerchantsEventSource](PriceListUpdatedInstalledMerchantsEventSource.md)
+- [PriceListUpdatedInstalledMerchantsEvent](PriceListUpdatedInstalledMerchantsEvent.md)
 - [ProductArchivedMerchantEventDataObject](ProductArchivedMerchantEventDataObject.md)
 - [InventoryAvailabilityPreviousAttributes](InventoryAvailabilityPreviousAttributes.md)
 - [ModifierSetPreviousAttributes](ModifierSetPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [PromotionArchivedInstalledMerchantsEventDataObjectApplicationMethodBuyXGetY](PromotionArchivedInstalledMerchantsEventDataObjectApplicationMethodBuyXGetY.md)
 - [PromotionArchivedInstalledMerchantsEventDataObject](PromotionArchivedInstalledMerchantsEventDataObject.md)
 - [PromotionArchivedInstalledMerchantsEventDataPreviousAttributes](PromotionArchivedInstalledMerchantsEventDataPreviousAttributes.md)
-- [PromotionArchivedInstalledMerchantsEventData](PromotionArchivedInstalledMerchantsEventData.md)
-- [PromotionArchivedInstalledMerchantsEventSource](PromotionArchivedInstalledMerchantsEventSource.md)
 

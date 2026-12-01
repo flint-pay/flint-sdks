@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# SubscriptionPlanLineItemsItemVariantSwapVariantsItem to TaxSettings
+# SubscriptionPlanLineItemsItemVariantSwapVariantsItemSelectedOptionsItem to SubscriptionSettings
 
+- [SubscriptionPlanLineItemsItemVariantSwapVariantsItemSelectedOptionsItem](SubscriptionPlanLineItemsItemVariantSwapVariantsItemSelectedOptionsItem.md)
+- [SubscriptionPlanLineItemsItemVariantSwapVariantsItemUnitPriceMoney](SubscriptionPlanLineItemsItemVariantSwapVariantsItemUnitPriceMoney.md)
 - [SubscriptionPlanLineItemsItemVariantSwapVariantsItem](SubscriptionPlanLineItemsItemVariantSwapVariantsItem.md)
 - [SubscriptionPlanLineItemsItemVariantTax](SubscriptionPlanLineItemsItemVariantTax.md)
 - [SubscriptionPlanLineItemsItemVariantUnitPriceMoney](SubscriptionPlanLineItemsItemVariantUnitPriceMoney.md)
@@ -100,6 +102,4 @@
 - [PromotionSettings](PromotionSettings.md)
 - [ReceiptSettings](ReceiptSettings.md)
 - [SubscriptionSettings](SubscriptionSettings.md)
-- [TaxDefaultCalculation](TaxDefaultCalculation.md)
-- [TaxSettings](TaxSettings.md)
 

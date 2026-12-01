@@ -1,7 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { Package, PackageItem, PackageItemListResponse, PackageItemResponse, PackageListResponse } from '../declarations/types-50.js';
+import type { Package, PackageItem, PackageItemListResponse, PackageItemResponse } from '../declarations/types-50.js';
 import type {
+    PackageListResponse,
     PackageResponse,
     PackagesCreateItemParams,
     PackagesCreateParams,
@@ -47,6 +48,7 @@ export type {
     PackagesGetItemParams,
     PackagesListPackageItemsParams,
     PackagesListParams,
+    PackageListResponse,
     PackagesMarkDeliveredParams,
     PackagesMarkDeliveryAttemptedParams,
     PackagesMarkExceptionParams,
@@ -60,7 +62,7 @@ export type {
     PackagesVoidParams
 } from '../declarations/types-51.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { Package, PackageItem, PackageItemResponse, PackageItemListResponse, PackageListResponse } from '../declarations/types-50.js';
+export type { Package, PackageItem, PackageItemResponse, PackageItemListResponse } from '../declarations/types-50.js';
 export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
@@ -81,7 +83,8 @@ export type { PricingAmounts } from '../declarations/types-59.js';
 export type { MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { OrderSettlementAmounts } from '../declarations/types-49.js';
 export type { SettlementAmounts } from '../declarations/types-70.js';
-export type { ReturnHandoffRequirementLineItem, ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReturnHandoffRequirementLineItem } from '../declarations/types-66.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type {
     MarkPackageDeliveredRequestInput,
@@ -117,8 +120,8 @@ export {
     makeMoneyValue
 } from '../declarations/types-92.js';
 export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-95.js';
-export { makeUpdatePackageItemRequest, makeUpdatePackageRequest, makeVoidPackageRequest } from '../declarations/types-98.js';
-export { makeWeightRequest } from '../declarations/types-99.js';
+export { makeUpdatePackageItemRequest, makeUpdatePackageRequest } from '../declarations/types-98.js';
+export { makeVoidPackageRequest, makeWeightRequest } from '../declarations/types-99.js';
 export interface PackagesResource {
     /**
  * Creates a package record under a shipment. For an outbound package created with status shipped,

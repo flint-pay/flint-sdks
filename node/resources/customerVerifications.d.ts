@@ -43,8 +43,7 @@ export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js'
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { CreateCustomerVerificationRequestInput } from '../declarations/types-9.js';
-export { makeConfirmCustomerVerificationRequest } from '../declarations/types-84.js';
-export { makeCreateCustomerVerificationRequest } from '../declarations/types-85.js';
+export { makeConfirmCustomerVerificationRequest, makeCreateCustomerVerificationRequest } from '../declarations/types-85.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export interface CustomerVerificationsResource {
     /**

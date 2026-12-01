@@ -1,13 +1,18 @@
-import type { CreateOrderTipInput } from './types-12.js';
-import type { InventoryRoutingSourceRequestInput, InventoryRoutingSourceRequest } from './types-35.js';
-import type { MetadataPatchRequestInput, MetadataPatchRequest } from './types-45.js';
+import type { MetadataPatchRequestInput, ModifierSetGroupRequestInput, MetadataPatchRequest } from './types-45.js';
+import type { MoneyValue, MoneyValueInput } from './types-46.js';
 import type {
+    OrderCalculatedChargeTax,
+    OrderCalculatedChargeTaxRequestInput,
+    OrderDeliveryDestinationRequest,
+    OrderDeliveryRequest,
     OrderDeliveryDestinationRequestInput,
     OrderDeliveryRequestInput,
     OrderDraftLineItemTaxCalculationRequestModelInput
 } from './types-47.js';
-import type { OrderHandoverRequestInput } from './types-48.js';
-import type { OrderTaxUpdateRequestInput } from './types-50.js';
+import type { CreateOrderTip, CreateOrderTipInput } from './types-12.js';
+import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-35.js';
+import type { OrderHandover, OrderHandoverRequestInput } from './types-48.js';
+import type { OrderTaxUpdateRequest, OrderTaxUpdateRequestInput } from './types-50.js';
 import type { Dimensions, DimensionsRequestInput } from './types-26.js';
 import type { Weight, WeightRequestInput } from './types-83.js';
 import type {
@@ -18,7 +23,6 @@ import type {
 } from './types-51.js';
 import type { PartnerAppPlatformProfile, PartnerAppPlatformProfileRequestInput } from './types-52.js';
 import type { PlatformFeeCap, PlatformFeeCapRequestInput, PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-58.js';
-import type { MoneyValue, MoneyValueInput } from './types-46.js';
 import type {
     CheckoutBuyerFieldsPatchRequest,
     CheckoutPromotionConfig,
@@ -71,10 +75,371 @@ import type {
     PromotionRuleGroupRequestInput,
     PromotionSchedulePatchInput
 } from './types-61.js';
-import type { GetReturnResponse, GetReturnPolicyResponse, GetReturnReasonResponse, GetReturnResolutionResponse } from './types-29.js';
+import type { GetReturnResponse, GetReturnPolicyResponse, GetReturnReasonResponse } from './types-29.js';
 import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-41.js';
 import type { ReturnReplacementTaxRequest, ReturnReplacementTaxRequestInput } from './types-67.js';
-import type { TaxCalculationRequest } from './types-76.js';
+import type { TaxCalculationRequest } from './types-77.js';
+/** The request body for: Update modifier set. minProperties: 1. */
+export type UpdateModifierSetRequestInput = ({
+    /**
+     * Modifier set version last read by the caller. Required when modifier_groups is present.
+     * Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Omitted metadata is unchanged. Objects merge by key, null values delete keys, an empty
+     * object is a no-op, and null clears all metadata. The merged map can contain at most 50 keys.
+     * This operation also limits the metadata object you send, before merging: at most 50 keys,
+     * counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8
+     * bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a
+     * caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
+     * value, a null value deletes the key, and an empty object makes no change; send null for the
+     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
+     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
+     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
+     * a key that does not exist is allowed, so the number of operations is not itself the
+     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
+     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
+     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
+     * object makes no change; send null for the whole field to clear all caller-owned metadata.
+     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
+     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
+     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
+     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
+     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
+     */
+    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
+    /**
+     * Replaces the set's group entries atomically. Include modifier_set_group_id to retain an
+     * entry or omit it to create one. Entries omitted from the array are removed. Omit the array
+     * to leave entries unchanged; send [] to clear them. [] (Value): {@link
+     * ModifierSetGroupRequestInput}. A modifier group you add to a modifier set, either an
+     * existing group by ID or a new inline group, with selection limits and overrides.
+     */
+    "modifier_groups"?: Array<ModifierSetGroupRequestInput>;
+    /**
+     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
+     * sets remain readable and cannot be edited. Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+});
+/** The request body for: Update a notification contact. minProperties: 1. */
+export type UpdateNotificationContactRequest = {
+    /**
+     * How often the address gets new-order emails once confirmed. Changes apply to new-order
+     * emails Flint has yet to send, including queued emails. This setting changes only new-order
+     * emails. Flint sends account alerts (paused payments or payouts, verification deadlines,
+     * disputes, and failed payouts), orders held for payment review, and the daily subscription
+     * shipment email to every confirmed contact whatever its value. Flint never emails test-mode
+     * orders. Value enum: "each_order", "daily_summary", "off".
+     */
+    "order_emails"?: "each_order" | "daily_summary" | "off" | (string & {});
+};
+/** The request body for: Update a notification contact. minProperties: 1. */
+export type UpdateNotificationContactRequestInput = {
+    /**
+     * How often the address gets new-order emails once confirmed. Changes apply to new-order
+     * emails Flint has yet to send, including queued emails. This setting changes only new-order
+     * emails. Flint sends account alerts (paused payments or payouts, verification deadlines,
+     * disputes, and failed payouts), orders held for payment review, and the daily subscription
+     * shipment email to every confirmed contact whatever its value. Flint never emails test-mode
+     * orders. Value enum: "each_order", "daily_summary", "off".
+     */
+    "order_emails"?: "each_order" | "daily_summary" | "off";
+};
+/** The request body for: Update order charge. minProperties: 1. */
+export type UpdateOrderChargeRequest = ({
+    /**
+     * Replacement fixed charge amount in the order currency. The amount and every computed order
+     * amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
+     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
+     * responsible input field. Lower payment option limits can apply. Monetary amount represented
+     * as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money"?: MoneyValue;
+    /**
+     * The amount a percent charge is calculated from. Value enum: "subtotal_pre_discount",
+     * "subtotal_post_discount".
+     */
+    "calculation_basis"?: "subtotal_pre_discount" | "subtotal_post_discount" | (string & {});
+    /** Send null to clear description. minLength: 1. maxLength: 2048. */
+    "description"?: string | null;
+    /**
+     * Optional order version from the last order read. The mutation fails if the order changed.
+     * Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Send null to unlink the fulfillment. minLength: 1. Example:
+     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     */
+    "fulfillment_id"?: string | null;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. Send null to clear all metadata. anyOf[1] (Value): {@link MetadataPatchRequest}.
+     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
+     * sets a value, a null value deletes the key, and an empty object makes no change; send null
+     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
+     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
+     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
+     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
+     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
+     * are reserved for Flint. anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequest) | (null));
+    /**
+     * What the buyer sees for this charge at checkout and on receipts. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Percentage points of the base `calculation_basis` names, such as `3` for 3%. Fixed charges
+     * use `amount_money` instead. multipleOf: 0.0001.
+     */
+    "percent"?: number;
+    /**
+     * How tax applies to this charge. Tax settings for an order charge calculated by Flint or
+     * supplied by you, including the charge's tax category and whether it is taxable.
+     */
+    "tax"?: OrderCalculatedChargeTax;
+    /**
+     * What the charge is for. It classifies the charge in reporting and sets its default tax
+     * category. Value enum: "service_fee", "delivery_fee", "shipping_fee", "handling_fee",
+     * "packaging_fee", "small_order_fee", "service_area_fee", "setup_fee", "installation_fee",
+     * "cleaning_fee", "booking_fee", "reservation_fee", "ticket_fee", "fulfillment_fee",
+     * "restocking_fee", "rush_fee", "other".
+     */
+    "type"?: "service_fee"
+        | "delivery_fee"
+        | "shipping_fee"
+        | "handling_fee"
+        | "packaging_fee"
+        | "small_order_fee"
+        | "service_area_fee"
+        | "setup_fee"
+        | "installation_fee"
+        | "cleaning_fee"
+        | "booking_fee"
+        | "reservation_fee"
+        | "ticket_fee"
+        | "fulfillment_fee"
+        | "restocking_fee"
+        | "rush_fee"
+        | "other"
+        | (string & {});
+});
+/** The request body for: Update order charge. minProperties: 1. */
+export type UpdateOrderChargeRequestInput = ({
+    /**
+     * Replacement fixed charge amount in the order currency. The amount and every computed order
+     * amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or
+     * calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the
+     * responsible input field. Lower payment option limits can apply. Monetary amount represented
+     * as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money"?: MoneyValueInput;
+    /**
+     * The amount a percent charge is calculated from. Value enum: "subtotal_pre_discount",
+     * "subtotal_post_discount".
+     */
+    "calculation_basis"?: "subtotal_pre_discount" | "subtotal_post_discount";
+    /** Send null to clear description. minLength: 1. maxLength: 2048. */
+    "description"?: string | null;
+    /**
+     * Optional order version from the last order read. The mutation fails if the order changed.
+     * Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Send null to unlink the fulfillment. minLength: 1. Example:
+     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     */
+    "fulfillment_id"?: string | null;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. Send null to clear all metadata. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
+     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
+     * sets a value, a null value deletes the key, and an empty object makes no change; send null
+     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
+     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
+     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
+     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
+     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
+     * are reserved for Flint. anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequestInput) | (null));
+    /**
+     * What the buyer sees for this charge at checkout and on receipts. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Percentage points of the base `calculation_basis` names, such as `3` for 3%. Fixed charges
+     * use `amount_money` instead. multipleOf: 0.0001.
+     */
+    "percent"?: number;
+    /**
+     * How tax applies to this charge. Tax settings for an order charge calculated by Flint or
+     * supplied by you, including the charge's tax category and whether it is taxable.
+     */
+    "tax"?: OrderCalculatedChargeTaxRequestInput;
+    /**
+     * What the charge is for. It classifies the charge in reporting and sets its default tax
+     * category. Value enum: "service_fee", "delivery_fee", "shipping_fee", "handling_fee",
+     * "packaging_fee", "small_order_fee", "service_area_fee", "setup_fee", "installation_fee",
+     * "cleaning_fee", "booking_fee", "reservation_fee", "ticket_fee", "fulfillment_fee",
+     * "restocking_fee", "rush_fee", "other".
+     */
+    "type"?: "service_fee"
+        | "delivery_fee"
+        | "shipping_fee"
+        | "handling_fee"
+        | "packaging_fee"
+        | "small_order_fee"
+        | "service_area_fee"
+        | "setup_fee"
+        | "installation_fee"
+        | "cleaning_fee"
+        | "booking_fee"
+        | "reservation_fee"
+        | "ticket_fee"
+        | "fulfillment_fee"
+        | "restocking_fee"
+        | "rush_fee"
+        | "other";
+})
+    & ({
+    "amount_money"?: never;
+} | {
+    "percent"?: never;
+});
+/** The request body for: Update order. minProperties: 1. */
+export type UpdateOrderRequest = ({
+    /**
+     * Buyer-provided note about this order, such as a gift message or purchase preference. Send
+     * null to clear it. Surrounding whitespace is trimmed before length validation. A supplied
+     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
+     */
+    "buyer_note"?: string | null;
+    /**
+     * Defaults to keep, preserving frozen prices. Send reprice with an explicit non-null
+     * customer_id to refresh every catalog variant line on an open, unpaid order. Reassigning
+     * resolves the new customer’s direct list, then segment list, then variant pricing.
+     * Subscription-owned prices remain locked. If any catalog line’s variant is no longer for
+     * sale, reprice is refused; remove that line first. Default: "keep". Value enum: "keep",
+     * "reprice".
+     */
+    "catalog_price_behavior"?: "keep" | "reprice" | (string & {});
+    /**
+     * Customer to attach. Cannot be null or cleared. Reassignment requires catalog_price_behavior:
+     * reprice, which resolves the new customer’s direct list, then segment list, then variant
+     * pricing. minLength: 1. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Complete replacement delivery preference. Omit to leave unchanged. Requires
+     * expected_version, orders-write and delivery-write. Send null to clear a provisional
+     * direct-order selection, its charge and hold. Draft invoice orders are allowed until issue;
+     * checkout-owned, subscription-owned, paid and locked orders are refused. Change delivery
+     * separately from delivery_destination, handover and shipping charge calculations. anyOf[1]
+     * (Value): {@link OrderDeliveryRequest}. Complete delivery preference to quote and select
+     * together with the order's delivery charge and inventory hold. anyOf[2] (Value): null.
+     */
+    "delivery"?: ((OrderDeliveryRequest) | (null));
+    /**
+     * Complete replacement destination. Allowed while the order is open and unpaid and no delivery
+     * selection controls it. A merchant may also correct a paid subscription signup or renewal
+     * before shipment by sending expected_version, when the committed delivery methods remain
+     * eligible and shipping and tax totals stay the same. A paid destination cannot be cleared.
+     * Send null to clear an unpaid order's delivery destination. anyOf[1] (Value): {@link
+     * OrderDeliveryDestinationRequest}. The delivery destination you set when creating or updating
+     * an order, with an address and an optional recipient. anyOf[2] (Value): null.
+     */
+    "delivery_destination"?: ((OrderDeliveryDestinationRequest) | (null));
+    /**
+     * Order version from the last order read. Required when sending delivery or correcting a paid
+     * delivery destination. Optional for other updates; when supplied, the update fails if the
+     * order changed. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear
+     * external_reference_id. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Carry-out handover to set or replace. Allowed while the order is open, nothing is paid, and
+     * no checkout session or delivery selection controls its delivery. Can't be combined with
+     * delivery_destination. Send null to clear it. anyOf[1] (Value): {@link OrderHandover}. Every
+     * physical item is handed to the buyer at this location when the order is paid. Replaces a
+     * delivery selection. anyOf[2] (Value): null.
+     */
+    "handover"?: ((OrderHandover) | (null));
+    /**
+     * Internal note about this order, visible only to the merchant. Send null to clear it.
+     * Surrounding whitespace is trimmed before length validation. A supplied value cannot be
+     * blank; use null where clearing is supported. minLength: 1. maxLength: 1000.
+     */
+    "internal_note"?: string | null;
+    /**
+     * Where tracked demand is routed. When no source is stored or sent, Flint uses
+     * settings.inventory.default_routing_source, then the active Location in the current
+     * environment that has had inventory allocation enabled the longest. If no Location is
+     * eligible, send a routing source or configure the merchant default. The order stores the
+     * resolved source. Where you want inventory routed from: a fixed Location, an inventory
+     * allocation policy, or one policy revision, selected by `type`.
+     */
+    "inventory_routing_source"?: InventoryRoutingSourceRequest;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. Send null to clear caller-owned metadata and preserve Flint-managed keys. anyOf[1]
+     * (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map. Omit the
+     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
+     * an empty object makes no change; send null for the whole field to clear all caller-owned
+     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
+     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
+     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
+     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
+     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequest) | (null));
+    /**
+     * Requested tip to set or replace. Send null to clear the current requested tip. Refused with
+     * ACTION_NOT_ALLOWED and reason payment_collected once a payment's capture has set its own
+     * tip. anyOf[1] (Value): {@link CreateOrderTip}. Requested tip expressed as either a flat
+     * amount or a percentage. Send exactly one of amount_money or percent. anyOf[2] (Value): null.
+     */
+    "requested_tip"?: ((CreateOrderTip) | (null) | (unknown));
+    /**
+     * Tax settings for the order. Changes to an order's tax settings: whether tax is enabled, the
+     * calculation, the location, the exemption selection, and per-line-item or per-charge
+     * calculations.
+     */
+    "tax"?: OrderTaxUpdateRequest;
+});
 /** The request body for: Update order. minProperties: 1. */
 export type UpdateOrderRequestInput = ({
     /**
@@ -4008,220 +4373,3 @@ export type UpdateReturnResolutionAdjustmentRequest = {
     /** Detail about `waiver_reason`. minLength: 1. */
     "waiver_reason_message"?: string;
 };
-/**
- * A fee or credit to keep or add when updating a return resolution. Include
- * `return_resolution_adjustment_id` to update an existing one.
- */
-export type UpdateReturnResolutionAdjustmentRequestInput = {
-    /**
-     * What the fee or credit is for. Value enum: "return_shipping_fee", "restocking_fee",
-     * "other_fee", "goodwill_credit", "price_correction", "other".
-     */
-    "adjustment_type": "return_shipping_fee"
-        | "restocking_fee"
-        | "other_fee"
-        | "goodwill_credit"
-        | "price_correction"
-        | "other";
-    /**
-     * Amount that counts toward the resolution. It can't exceed `assessed_amount_money`, and is
-     * zero when the adjustment is waived. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "applied_amount_money": MoneyValueInput;
-    /**
-     * Amount the fee or credit comes to before any waiver. Same currency as
-     * `applied_amount_money`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "assessed_amount_money": MoneyValueInput;
-    /**
-     * Why the adjustment was made. Value enum: "return_policy", "inspection_result",
-     * "return_shipping_cost", "customer_service", "manual_correction", "other".
-     */
-    "reason": "return_policy"
-        | "inspection_result"
-        | "return_shipping_cost"
-        | "customer_service"
-        | "manual_correction"
-        | "other";
-    /** Optional detail about `reason`, kept with the record. minLength: 1. */
-    "reason_message"?: string;
-    /**
-     * ID of the Return line a deduction applies to. Absent when it applies to the resolution as a
-     * whole. minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id"?: string;
-    /**
-     * Keep this member ID when updating an existing adjustment. Omit it to create a new
-     * adjustment. minLength: 1. Example: "retadj_01KEZF7C00EX1XSCX7WSCDKSZZ".
-     */
-    "return_resolution_adjustment_id"?: string;
-    /**
-     * Whether the adjustment counts toward the buyer's value. A waived adjustment applies zero.
-     * Value enum: "applied", "waived".
-     */
-    "status"?: "applied" | "waived";
-    /**
-     * Whether the adjustment reduces or increases what the buyer receives. Value enum:
-     * "deduction", "credit".
-     */
-    "value_effect": "deduction" | "credit";
-    /**
-     * Why the adjustment was waived. Value enum: "policy_override", "merchant_review",
-     * "customer_service", "other".
-     */
-    "waiver_reason"?: "policy_override" | "merchant_review" | "customer_service" | "other";
-    /** Detail about `waiver_reason`. minLength: 1. */
-    "waiver_reason_message"?: string;
-};
-/** A return line and quantity to keep or add when updating a return resolution. */
-export type UpdateReturnResolutionLineItemRequest = {
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * ID of the Return line the resolution covers. minLength: 1. Example:
-     * "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id": string;
-    /**
-     * ID of an existing resolution line to keep. Leave out to add a new line. minLength: 1.
-     * Example: "retresli_01KEZF7C00CR5NCDXRBP9W14CB".
-     */
-    "return_resolution_line_item_id"?: string;
-};
-/** A return line and quantity to keep or add when updating a return resolution. */
-export type UpdateReturnResolutionLineItemRequestInput = UpdateReturnResolutionLineItemRequest;
-/** The request body for: Update return resolution. */
-export type UpdateReturnResolutionRequest = ({
-    /**
-     * Requires expected_version. [] (Value): {@link UpdateReturnResolutionAdjustmentRequest}. A
-     * fee or credit to keep or add when updating a return resolution. Include
-     * `return_resolution_adjustment_id` to update an existing one.
-     */
-    "adjustments"?: Array<UpdateReturnResolutionAdjustmentRequest>;
-    /**
-     * Required when any of these fields is present: line_items, replacement_line_items,
-     * adjustments. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Where the gift-card-paid portion is refunded. original credits the original gift card;
-     * new_gift_card issues new gift cards. Accepted for refund, exchange, and correction, except a
-     * correction of store_credit. Omit for store_credit, replacement, and no_monetary_action;
-     * sending it returns INVALID_REQUEST with a NOT_ALLOWED detail at gift_card_refund_destination
-     * and conflicting_fields naming resolution_type. Store credit and its corrections always issue
-     * new gift cards. PATCH can change it only while proposed. Retry persists the chosen
-     * destination before starting the new attempt. Default: "original". Value enum: "original",
-     * "new_gift_card".
-     */
-    "gift_card_refund_destination"?: "original" | "new_gift_card" | (string & {});
-    /**
-     * Requires expected_version. [] (Value): {@link UpdateReturnResolutionLineItemRequest}. A
-     * return line and quantity to keep or add when updating a return resolution.
-     */
-    "line_items"?: Array<UpdateReturnResolutionLineItemRequest>;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Required for merchant exchange and replacement requests. original_price preserves the
-     * selected units' net paid amounts using refund allocation; current_price uses catalog prices;
-     * merchant_agreed_price uses each supplied unit_price_money. Buyer requests must omit
-     * pricing_basis: replacements use original_price; exchanges use original_price when every
-     * replacement matches selected returned merchandise by variant, bundle, or product, otherwise
-     * current_price. Value enum: "original_price", "current_price", "merchant_agreed_price".
-     */
-    "pricing_basis"?: "original_price" | "current_price" | "merchant_agreed_price" | (string & {});
-    /**
-     * Requires expected_version. [] (Value): {@link UpdateReturnReplacementLineItemRequest}. A
-     * replacement item to keep or add when updating a return resolution. Include
-     * `return_replacement_line_item_id` to keep an existing one.
-     */
-    "replacement_line_items"?: Array<UpdateReturnReplacementLineItemRequest>;
-});
-/** The request body for: Update return resolution. */
-export type UpdateReturnResolutionRequestInput = ({
-    /**
-     * Requires expected_version. [] (Value): {@link UpdateReturnResolutionAdjustmentRequestInput}.
-     * A fee or credit to keep or add when updating a return resolution. Include
-     * `return_resolution_adjustment_id` to update an existing one.
-     */
-    "adjustments"?: Array<UpdateReturnResolutionAdjustmentRequestInput>;
-    /**
-     * Required when any of these fields is present: line_items, replacement_line_items,
-     * adjustments. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Where the gift-card-paid portion is refunded. original credits the original gift card;
-     * new_gift_card issues new gift cards. Accepted for refund, exchange, and correction, except a
-     * correction of store_credit. Omit for store_credit, replacement, and no_monetary_action;
-     * sending it returns INVALID_REQUEST with a NOT_ALLOWED detail at gift_card_refund_destination
-     * and conflicting_fields naming resolution_type. Store credit and its corrections always issue
-     * new gift cards. PATCH can change it only while proposed. Retry persists the chosen
-     * destination before starting the new attempt. Default: "original". Value enum: "original",
-     * "new_gift_card".
-     */
-    "gift_card_refund_destination"?: "original" | "new_gift_card";
-    /**
-     * Requires expected_version. [] (Value): {@link UpdateReturnResolutionLineItemRequestInput}. A
-     * return line and quantity to keep or add when updating a return resolution.
-     */
-    "line_items"?: Array<UpdateReturnResolutionLineItemRequestInput>;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Required for merchant exchange and replacement requests. original_price preserves the
-     * selected units' net paid amounts using refund allocation; current_price uses catalog prices;
-     * merchant_agreed_price uses each supplied unit_price_money. Buyer requests must omit
-     * pricing_basis: replacements use original_price; exchanges use original_price when every
-     * replacement matches selected returned merchandise by variant, bundle, or product, otherwise
-     * current_price. Value enum: "original_price", "current_price", "merchant_agreed_price".
-     */
-    "pricing_basis"?: "original_price" | "current_price" | "merchant_agreed_price";
-    /**
-     * Requires expected_version. [] (Value): {@link UpdateReturnReplacementLineItemRequestInput}.
-     * A replacement item to keep or add when updating a return resolution. Include
-     * `return_replacement_line_item_id` to keep an existing one.
-     */
-    "replacement_line_items"?: Array<UpdateReturnReplacementLineItemRequestInput>;
-});
-export type UpdateReturnResolutionResponse = GetReturnResolutionResponse;

@@ -1,3 +1,4 @@
+import type { GetReturnPolicyResponse } from './types-29.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
@@ -21,6 +22,34 @@ import type {
     RefundTenderAllocation,
     RefundUnissuedGiftCardRecovery
 } from './types-63.js';
+export type PublishReturnPolicyRevisionResponse = GetReturnPolicyResponse;
+/**
+ * A gift card issued for one unit of a purchased order line item, with its last four code
+ * characters and any card it replaced.
+ */
+export type PurchasedGiftCard = {
+    /**
+     * ID of the gift card issued for the purchased unit. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /** Last four characters of the card's current code. */
+    "last4": string;
+    /**
+     * ID of the card that this card replaces. Set when restoring reversed value needed a
+     * replacement card. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "original_gift_card_id"?: string;
+    /**
+     * What restored the reversed value onto a replacement card. Value enum: "manual_recollection",
+     * "processor_recollection".
+     */
+    "restoration_reason"?: "manual_recollection" | "processor_recollection" | (string & {});
+    /**
+     * Which unit of the line item's quantity this card was issued for, starting at 1. Format:
+     * int64. minimum: 1.
+     */
+    "unit_ordinal": number;
+};
 export type PurchasedGiftCardPreviousAttributes = {
     /**
      * ID of the gift card issued for the purchased unit. anyOf[1] (Value): string. ID of the gift
@@ -5262,49 +5291,3 @@ export type RefundCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
     /** Value enum: "refund.created". */
     "event_type"?: "refund.created";
 });
-/**
- * Default refund destinations for payment intent and gift card redemption allocations planned by
- * Flint. Each tender type defaults to original when omitted.
- */
-export type RefundDestinations = {
-    /**
-     * Where gift card redemption value is refunded. original credits the original gift card;
-     * new_gift_card issues new gift cards, including when the original is closed or cannot accept
-     * the full credit. Default: "original". Value enum: "original", "new_gift_card".
-     */
-    "gift_card_redemption"?: "original" | "new_gift_card" | (string & {});
-    /**
-     * Default destination for every payment intent allocation Flint plans for this refund.
-     * original returns value to the payment; new_gift_card issues store credit on new Flint gift
-     * cards. Payment intent store credit requires a succeeded USD card, Apple Pay, Google Pay, or
-     * Link payment that belongs to an order, with no open chargeback. Affirm, ACH debit, other
-     * payment options, non-USD payments, and payments without an order return INVALID_REQUEST with
-     * a NOT_ALLOWED detail. Payment chargebacks use the existing dispute refusal. Gift card
-     * redemption destinations are unaffected by the payment restrictions. Default: "original".
-     * Value enum: "original", "new_gift_card".
-     */
-    "payment_intent"?: "original" | "new_gift_card" | (string & {});
-};
-/**
- * Default refund destinations for payment intent and gift card redemption allocations planned by
- * Flint. Each tender type defaults to original when omitted.
- */
-export type RefundDestinationsInput = {
-    /**
-     * Where gift card redemption value is refunded. original credits the original gift card;
-     * new_gift_card issues new gift cards, including when the original is closed or cannot accept
-     * the full credit. Default: "original". Value enum: "original", "new_gift_card".
-     */
-    "gift_card_redemption"?: "original" | "new_gift_card";
-    /**
-     * Default destination for every payment intent allocation Flint plans for this refund.
-     * original returns value to the payment; new_gift_card issues store credit on new Flint gift
-     * cards. Payment intent store credit requires a succeeded USD card, Apple Pay, Google Pay, or
-     * Link payment that belongs to an order, with no open chargeback. Affirm, ACH debit, other
-     * payment options, non-USD payments, and payments without an order return INVALID_REQUEST with
-     * a NOT_ALLOWED detail. Payment chargebacks use the existing dispute refusal. Gift card
-     * redemption destinations are unaffected by the payment restrictions. Default: "original".
-     * Value enum: "original", "new_gift_card".
-     */
-    "payment_intent"?: "original" | "new_gift_card";
-};

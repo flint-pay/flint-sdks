@@ -41,7 +41,7 @@ import type { LegalSettings } from './types-40.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { PlatformFeeRule, PlatformFeeRulePreviousAttributes } from './types-58.js';
-import type { SubscriptionTaxPreviousAttributes } from './types-75.js';
+import type { SubscriptionTaxPreviousAttributes } from './types-76.js';
 import type { ThemeConfig, ThemeConfigPreviousAttributes } from './types-78.js';
 import type { InputValue } from '../runtime.js';
 import type { CreatePaymentLinkRequestInput, CreatePaymentMethodDomainRequestInput } from './types-13.js';
@@ -49,14 +49,35 @@ import type { ResolvePaymentLinkRequestInput, ResourceReference, ResourceReferen
 import type { UpdatePaymentLinkRequestInput, UpdatePaymentMethodDomainRequestInput } from './types-80.js';
 import type { CardDetails, CardDetailsPreviousAttributes } from './types-5.js';
 import type { PaymentErrorSummary } from './types-53.js';
-import type { StripeClientSetup, SplitReversalReference, SplitReversalReferencePreviousAttributes } from './types-71.js';
+import type { StripeClientSetup } from './types-72.js';
 import type { SavePaymentMethodRequestInput } from './types-70.js';
 import type {
+    SimulatePaymentMethodRequestInput,
+    SplitReversalReference,
+    SplitReversalReferencePreviousAttributes
+} from './types-71.js';
+import type {
+    PaymentReviewPaymentSummary,
     PaymentReviewResolutionFailure,
     PaymentReviewRisk,
+    PaymentReviewPaymentSummaryPreviousAttributes,
     PaymentReviewResolutionFailurePreviousAttributes,
     PaymentReviewRiskPreviousAttributes
 } from './types-56.js';
+/**
+ * Payment settings on a payment link: the enabled payment options and a note shown with payment.
+ */
+export type PaymentLinkPaymentConfigInput = {
+    /**
+     * Payment options for this payment link. Checkout offers only the options that are also
+     * enabled in settings.checkout.enabled_payment_options; omit the list to use that setting. []
+     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". [] (Value): string. Value
+     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
+     */
+    "enabled_payment_options"?: Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit">;
+    /** A note shown to the buyer with the payment options. minLength: 1. maxLength: 500. */
+    "payment_note"?: string;
+};
 /** Changes to a payment link's payment settings. Send null on the payment note to clear it. */
 export type PaymentLinkPaymentPatchRequest = {
     /**
@@ -8167,6 +8188,27 @@ export type PaymentMethodsListParams = {
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
+export type PaymentMethodsSimulateParams = (InputValue<SimulatePaymentMethodRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 /** An applied component of the processing fee. Amounts sum exactly to processing_fee_money. */
 export type PaymentProcessingFeeDetail = {
     /**
@@ -12006,80 +12048,3 @@ export type PaymentReviewOpenedMerchantEvent = (Exclude<MerchantWebhookEnvelope 
     /** Value enum: "payment_review.opened". */
     "event_type"?: "payment_review.opened";
 });
-/**
- * The payment details shown on a review: amount, capture method, authorization expiry, card brand
- * and last four digits, and buyer email.
- */
-export type PaymentReviewPaymentSummary = {
-    /**
-     * The payment's requested amount when it was confirmed. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Effective Flint capture deadline: the earlier of the provider capture deadline and any order
-     * resource guarantee. `null` when the payment has no authorization deadline. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "authorization_expires_at": string | null;
-    /**
-     * Whether the payment collects when confirmed or holds the funds for a later capture. Value
-     * enum: "automatic", "manual".
-     */
-    "capture_method": "automatic" | "manual" | (string & {});
-    /**
-     * The buyer's email address used for screening: the payment's receipt email, or else the email
-     * on the payment method, in lowercase. Empty when neither is known.
-     */
-    "email": string;
-    /** Last four digits of the card number. Empty when the payment has no card details. */
-    "last4": string;
-    /**
-     * The card network, as recorded when the payment was confirmed. Value enum: "amex",
-     * "discover", "diners", "jcb", "mastercard", "unionpay", "visa".
-     */
-    "payment_method_brand": "amex" | "discover" | "diners" | "jcb" | "mastercard" | "unionpay" | "visa" | (string & {});
-};
-export type PaymentReviewPaymentSummaryPreviousAttributes = {
-    /**
-     * The payment's requested amount when it was confirmed. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Effective Flint capture deadline: the earlier of the provider capture deadline and any order
-     * resource guarantee. `null` when the payment has no authorization deadline. anyOf[1] (Value):
-     * string. Effective Flint capture deadline: the earlier of the provider capture deadline and
-     * any order resource guarantee. `null` when the payment has no authorization deadline. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "authorization_expires_at"?: ((string) | (null));
-    /**
-     * Whether the payment collects when confirmed or holds the funds for a later capture. Value
-     * enum: "automatic", "manual". anyOf[1] (Value): string. Whether the payment collects when
-     * confirmed or holds the funds for a later capture. Value enum: "automatic", "manual".
-     * anyOf[2] (Value): null.
-     */
-    "capture_method"?: (("automatic" | "manual" | (string & {})) | (null));
-    /**
-     * The buyer's email address used for screening: the payment's receipt email, or else the email
-     * on the payment method, in lowercase. Empty when neither is known. anyOf[1] (Value): string.
-     * The buyer's email address used for screening: the payment's receipt email, or else the email
-     * on the payment method, in lowercase. Empty when neither is known. anyOf[2] (Value): null.
-     */
-    "email"?: ((string) | (null));
-    /**
-     * Last four digits of the card number. Empty when the payment has no card details. anyOf[1]
-     * (Value): string. Last four digits of the card number. Empty when the payment has no card
-     * details. anyOf[2] (Value): null.
-     */
-    "last4"?: ((string) | (null));
-    /**
-     * The card network, as recorded when the payment was confirmed. Value enum: "amex",
-     * "discover", "diners", "jcb", "mastercard", "unionpay", "visa". anyOf[1] (Value): string. The
-     * card network, as recorded when the payment was confirmed. Value enum: "amex", "discover",
-     * "diners", "jcb", "mastercard", "unionpay", "visa". anyOf[2] (Value): null.
-     */
-    "payment_method_brand"?: (("amex" | "discover" | "diners" | "jcb" | "mastercard" | "unionpay" | "visa" | (string & {}))
-        | (null));
-};

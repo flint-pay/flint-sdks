@@ -1,8 +1,8 @@
-import { d9590 as c0, d9591 as c1, d9592 as c2 } from '../descriptors/data/441.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
-import { d8001 as c3 } from '../descriptors/data/339.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
-import { d8001 as d8001 } from '../descriptors/data/339.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d9599 as c0, d9600 as c1, d9601 as c2 } from '../descriptors/data/441.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d8010 as c3 } from '../descriptors/data/340.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d8010 as d8010 } from '../descriptors/data/340.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8001;
+const read = d8010;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3223"]:c0(),["SharedCodec3224"]:c1(),["SharedCodec3225"]:c2(),["UpdateInventoryTransferRequest"]:c3()}); }
 export { codec as _validate };

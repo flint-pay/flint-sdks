@@ -1,7 +1,7 @@
 import type { MoneyValue, MoneyValueInput } from './types-46.js';
 import type { ReturnRefundTenderEstimate, ReturnReplacementLineItem } from './types-67.js';
 import type { ReturnResolutionLineItem } from './types-68.js';
-import type { ResponseMeta, ReturnHandoffRequirementLineItem } from './types-65.js';
+import type { ResponseMeta } from './types-65.js';
 import type {
     BuyerReturn,
     BuyerPaymentMethodWithSetup,
@@ -12,6 +12,7 @@ import type {
     BuyerOrder,
     BuyerOrderPaymentAttempt
 } from './types-3.js';
+import type { ReturnHandoffRequirementLineItem } from './types-66.js';
 import type { BuyerAction } from './types-1.js';
 import type { BuyerExpandedSubscriptionPlanSummary } from './types-2.js';
 import type { SubscriptionDelivery } from './types-72.js';

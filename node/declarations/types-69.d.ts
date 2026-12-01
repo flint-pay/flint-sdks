@@ -9,6 +9,36 @@ import type { MoneyValue, MoneyValueInput } from './types-46.js';
 import type { GiftCardNotificationRecipient, GiftCardNotificationRecipientInput, GiftCardNotification } from './types-30.js';
 import type { GiftCard } from './types-29.js';
 import type { PartnerAppWithRotatedSecret } from './types-52.js';
+/** The request body for: Reverse manual invoice payment. */
+export type ReverseInvoiceManualPaymentRequest = {
+    /** Expected version of the invoice. Format: int64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Why the offline payment is being reversed, up to 4096 characters. minLength: 1. maxLength:
+     * 4096.
+     */
+    "reversal_note"?: string;
+    /**
+     * When the payment was reversed. Defaults to now and must not precede received_at. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "reversed_at"?: string;
+};
+/** The request body for: Reverse manual invoice payment. */
+export type ReverseInvoiceManualPaymentRequestInput = {
+    /** Expected version of the invoice. Format: int64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * Why the offline payment is being reversed, up to 4096 characters. minLength: 1. maxLength:
+     * 4096.
+     */
+    "reversal_note"?: string;
+    /**
+     * When the payment was reversed. Defaults to now and must not precede received_at. Format:
+     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "reversed_at"?: string | globalThis.Date;
+};
 /**
  * One attribute a risk rule can test, with its value type, allowed operators, and whether it is
  * currently available.
@@ -1162,56 +1192,4 @@ export type RotateWebhookSecretRequest = {
      * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
      */
     "expire_previous_secret_at"?: string;
-};
-/** The request body for: Rotate webhook secret. */
-export type RotateWebhookSecretRequestInput = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * When the replaced secret stops signing. Omit for a 24-hour overlap; send a time at or before
-     * now to stop it immediately. Must be no later than 7 days from now. Null is not accepted.
-     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "expire_previous_secret_at"?: string | globalThis.Date;
-};
-/** An isolated environment for testing an integration. */
-export type Sandbox = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The onboarding state the sandbox starts in, and returns to when you reset it. `complete`
-     * prefills a verified test identity; `not_started` leaves requirements due so you can rehearse
-     * onboarding. Value enum: "complete", "not_started".
-     */
-    "initial_onboarding": "complete" | "not_started" | (string & {});
-    /**
-     * Whether this is the merchant's one default sandbox. It can be reset but cannot be archived.
-     */
-    "is_default": boolean;
-    /** Sandbox name. Archiving appends (Archived XXXXXXXX) to free the original name for reuse. */
-    "name": string;
-    /**
-     * When the last reset stopped after repeated failures. Before data deletion starts, the
-     * sandbox keeps its previous data and remains usable. Once deletion starts, requests are
-     * blocked until you retry the reset or archive a non-default sandbox. Null when no reset has
-     * failed or a later reset succeeded. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "reset_failed_at": string | null;
-    /**
-     * Unique identifier for this sandbox, prefixed `test_`. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "sandbox_id": string;
-    /**
-     * Sandbox availability. Active sandboxes accept test requests. Archived sandboxes are retired,
-     * with their API keys revoked; reset preserves an active sandbox and its credentials. Value
-     * enum: "active", "archived".
-     */
-    "status": "active" | "archived" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
 };

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# DeliveryZoneArchivedMerchantEventDataPreviousAttributes to FraudWarningCreatedMerchantEventRequest
+# DeliverySelectionCommittedInstalledMerchantsEvent to FraudWarningCreatedMerchantEventDataObject
 
+- [DeliverySelectionCommittedInstalledMerchantsEvent](DeliverySelectionCommittedInstalledMerchantsEvent.md)
+- [DeliveryZoneArchivedMerchantEventDataObject](DeliveryZoneArchivedMerchantEventDataObject.md)
 - [DeliveryZoneArchivedMerchantEventDataPreviousAttributes](DeliveryZoneArchivedMerchantEventDataPreviousAttributes.md)
 - [DeliveryZoneArchivedMerchantEventData](DeliveryZoneArchivedMerchantEventData.md)
 - [DeliveryZoneArchivedMerchantEventRequest](DeliveryZoneArchivedMerchantEventRequest.md)
@@ -100,6 +102,4 @@
 - [DisputeWonInstalledMerchantsEvent](DisputeWonInstalledMerchantsEvent.md)
 - [WebhookSnapshotDispute](WebhookSnapshotDispute.md)
 - [FraudWarningCreatedMerchantEventDataObject](FraudWarningCreatedMerchantEventDataObject.md)
-- [FraudWarningCreatedMerchantEventData](FraudWarningCreatedMerchantEventData.md)
-- [FraudWarningCreatedMerchantEventRequest](FraudWarningCreatedMerchantEventRequest.md)
 

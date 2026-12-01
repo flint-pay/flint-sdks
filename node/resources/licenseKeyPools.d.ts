@@ -71,7 +71,7 @@ export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateLicenseKeyPoolKeysRequest, makeCreateLicenseKeyPoolRequest } from '../declarations/types-86.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
 export { makeRemoveLicenseKeyPoolKeysRequest } from '../declarations/types-95.js';
-export { makeUpdateLicenseKeyPoolRequest } from '../declarations/types-97.js';
+export { makeUpdateLicenseKeyPoolRequest } from '../declarations/types-98.js';
 export interface LicenseKeyPoolsResource {
     /**
  * Creates an empty pool.

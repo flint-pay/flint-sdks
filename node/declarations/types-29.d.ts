@@ -61,8 +61,8 @@ import type {
 import type { ReleaseFulfillmentHoldRequestInput } from './types-63.js';
 import type { UpdateFulfillmentRequestInput } from './types-79.js';
 import type { ReturnInspection, ReturnLineItem, ReturnPolicy, ReturnPolicyRevision } from './types-66.js';
-import type { ReturnReason, ReturnReceipt, ReturnResolution } from './types-67.js';
-import type { ReturnResource } from './types-68.js';
+import type { ReturnReason, ReturnReceipt } from './types-67.js';
+import type { ReturnResolution, ReturnResource } from './types-68.js';
 import type { GiftCardRestriction } from './types-31.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type {

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# CreateGiftCardLoadResult to BuyerReturnPreviewResponseDataEligibilityResolutionBuyerPaymentAmountMoney
+# CreateGiftCardResult to BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItemAssessedAmountMoney
 
+- [CreateGiftCardResult](CreateGiftCardResult.md)
+- [GiftCardFundingDisposition](GiftCardFundingDisposition.md)
 - [CreateGiftCardLoadResult](CreateGiftCardLoadResult.md)
 - [ImportEntryError](ImportEntryError.md)
 - [ImportEntryResource](ImportEntryResource.md)
@@ -100,6 +102,4 @@
 - [BuyerReturnPreviewResponseDataEligibilityEligibility](BuyerReturnPreviewResponseDataEligibilityEligibility.md)
 - [BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItemAppliedAmountMoney](BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItemAppliedAmountMoney.md)
 - [BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItemAssessedAmountMoney](BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItemAssessedAmountMoney.md)
-- [BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItem](BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItem.md)
-- [BuyerReturnPreviewResponseDataEligibilityResolutionBuyerPaymentAmountMoney](BuyerReturnPreviewResponseDataEligibilityResolutionBuyerPaymentAmountMoney.md)
 

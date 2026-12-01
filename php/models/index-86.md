@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# InvoiceManualPaymentReversedMerchantEventDataObject to LicenseKeyActivationCreatedMerchantEventDataObject
+# InvoiceManualPaymentCreatedInstalledMerchantsEventSource to LicenseKeyUpdatedInstalledMerchantsEventSource
 
+- [InvoiceManualPaymentCreatedInstalledMerchantsEventSource](InvoiceManualPaymentCreatedInstalledMerchantsEventSource.md)
+- [InvoiceManualPaymentCreatedInstalledMerchantsEvent](InvoiceManualPaymentCreatedInstalledMerchantsEvent.md)
 - [InvoiceManualPaymentReversedMerchantEventDataObject](InvoiceManualPaymentReversedMerchantEventDataObject.md)
 - [InvoiceManualPaymentReversedMerchantEventDataPreviousAttributes](InvoiceManualPaymentReversedMerchantEventDataPreviousAttributes.md)
 - [InvoiceManualPaymentReversedMerchantEventData](InvoiceManualPaymentReversedMerchantEventData.md)
@@ -100,6 +102,4 @@
 - [LicenseKeyUpdatedInstalledMerchantsEventDataPreviousAttributes](LicenseKeyUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
 - [LicenseKeyUpdatedInstalledMerchantsEventData](LicenseKeyUpdatedInstalledMerchantsEventData.md)
 - [LicenseKeyUpdatedInstalledMerchantsEventSource](LicenseKeyUpdatedInstalledMerchantsEventSource.md)
-- [LicenseKeyUpdatedInstalledMerchantsEvent](LicenseKeyUpdatedInstalledMerchantsEvent.md)
-- [LicenseKeyActivationCreatedMerchantEventDataObject](LicenseKeyActivationCreatedMerchantEventDataObject.md)
 

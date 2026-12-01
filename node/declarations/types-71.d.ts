@@ -1,14 +1,14 @@
 import type {
     CheckoutBuyerFields,
-    CheckoutBuyerFieldsPreviousAttributes,
     CheckoutCustomTextConfig,
+    CheckoutPaymentConfig,
+    CheckoutPromotionConfig,
+    CheckoutRedirects,
+    CheckoutBuyerFieldsPreviousAttributes,
     CheckoutCustomTextConfigPreviousAttributes,
     CheckoutLegalConfigPreviousAttributes,
-    CheckoutPaymentConfig,
     CheckoutPaymentConfigPreviousAttributes,
-    CheckoutPromotionConfig,
     CheckoutPromotionConfigPreviousAttributes,
-    CheckoutRedirects,
     CheckoutRedirectsPreviousAttributes
 } from './types-6.js';
 import type { CheckoutTaxConfig, CheckoutTipConfig, CheckoutTipConfigPreviousAttributes } from './types-7.js';
@@ -18,8 +18,7 @@ import type { LegalSettings } from './types-40.js';
 import type { MetadataMap, MerchantWebhookEnvelope, MetadataRequestInput } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { ReturnActor, ResponseMeta } from './types-65.js';
-import type { SubscriptionTaxPreviousAttributes } from './types-75.js';
-import type { Shop } from './types-70.js';
+import type { SubscriptionTaxPreviousAttributes } from './types-76.js';
 import type { ProductPriceRange } from './types-59.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateShopRequestInput } from './types-14.js';
@@ -33,10 +32,269 @@ import type { Dimensions, DimensionsRequestInput } from './types-26.js';
 import type { Weight, WeightRequestInput } from './types-83.js';
 import type { ConfigurationVersionRequestInput } from './types-8.js';
 import type { AcceptFulfillmentRequestInput } from './types-0.js';
-import type {
-    StripeTerminalPaymentIntentClientAction,
-    StripeTerminalPaymentIntentClientActionPreviousAttributes
-} from './types-72.js';
+/** A hosted catalog configured by a merchant. */
+export type Shop = {
+    /**
+     * Buyer information requested at checkout. Omitted when the shop has no override. What
+     * checkout asks the buyer for. Address and contact requirements use your checkout settings
+     * when omitted. Company name collection and marketing opt-in are off unless configured here.
+     */
+    "buyer_fields"?: CheckoutBuyerFields;
+    /** Checkout lifetime in seconds. Null when checkout settings apply. Format: int64. */
+    "checkout_session_expires_in_seconds": number | null;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency": string | null;
+    /**
+     * Merchant text shown in checkout. Omitted when the shop has no override. Custom text shown in
+     * checkout: an order summary message and a shipping address label.
+     */
+    "custom_text"?: CheckoutCustomTextConfig;
+    /**
+     * An empty array follows checkout settings. [] (Value): string. Example:
+     * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_ids": Array<string>;
+    /** Shop description. Null when unset. */
+    "description": string | null;
+    /**
+     * Caller-owned identifier for this resource in an external system. Null when unset. minLength:
+     * 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string | null;
+    /** Readable address. Null when a handle has not been assigned. */
+    "handle": string | null;
+    /**
+     * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image attached
+     * to a resource, with its display properties and attachment metadata. anyOf[2] (Value): null.
+     */
+    "image": ((ImageAttachment) | (null));
+    /** Inactive message. Null when unset. */
+    "inactive_message": string | null;
+    /**
+     * Explicit inventory routing. Null when checkout settings apply. anyOf[1] (Value): {@link
+     * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory from:
+     * a fixed Location, an inventory allocation policy, or one policy revision. anyOf[2] (Value):
+     * null.
+     */
+    "inventory_routing_source": ((InventoryRoutingSource) | (null));
+    /**
+     * Legal policies shown to buyers. Omitted when the shop has no override. Legal settings for a
+     * checkout: whether buyers must accept terms, and links to the terms, refund policy, shipping
+     * policy, and contract.
+     */
+    "legal"?: LegalSettings;
+    /** The number of listings on the shop, including unavailable entries. Format: int32. */
+    "listing_count": number;
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them.
+     */
+    "metadata": MetadataMap;
+    /** The title buyers see on the shop. */
+    "name": string;
+    /**
+     * Payment options for the shop. Omitted when the shop has no override. Payment settings for a
+     * checkout: the enabled payment options and a note shown with payment.
+     */
+    "payments"?: CheckoutPaymentConfig;
+    /**
+     * Promotion settings for shop checkouts. Omitted when the shop has no override. Promotion
+     * settings for a checkout: whether automatic promotions apply and whether the buyer can apply
+     * promotion codes.
+     */
+    "promotion_config"?: CheckoutPromotionConfig;
+    /**
+     * Redirects configured for checkouts started from the shop. Where hosted checkout sends the
+     * buyer. Not allowed when surface is headless; use payment_return_url.
+     */
+    "redirects": CheckoutRedirects;
+    /**
+     * Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
+     */
+    "shop_id": string;
+    /** Availability or retirement status. Value enum: "active", "inactive", "archived". */
+    "status": "active" | "inactive" | "archived" | (string & {});
+    /**
+     * Tax settings for shop checkouts. Omitted when the shop has no override. Whether tax is
+     * collected for a checkout session or payment link.
+     */
+    "tax"?: CheckoutTaxConfig;
+    /**
+     * Tipping options for the shop. Omitted when the shop has no override. Tip settings for a
+     * checkout: whether tips are enabled, the percent or fixed amount options, the default tip,
+     * and custom tips.
+     */
+    "tip"?: CheckoutTipConfig;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when
+     * available.
+     */
+    "url": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+export type ShopArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "buyer_fields"?: CheckoutBuyerFields;
+            "checkout_session_expires_in_seconds": number | null;
+            "created_at": string;
+            "currency": string | null;
+            "custom_text"?: CheckoutCustomTextConfig;
+            "delivery_method_ids": Array<string>;
+            "description": string | null;
+            "external_reference_id": string | null;
+            "handle": string | null;
+            "image": ((ImageAttachment) | (null));
+            "inactive_message": string | null;
+            "inventory_routing_source": ((InventoryRoutingSource) | (null));
+            "legal"?: LegalSettings;
+            "listing_count": number;
+            "merchant_id": string;
+            "metadata": MetadataMap;
+            "name": string;
+            "payments"?: CheckoutPaymentConfig;
+            "promotion_config"?: CheckoutPromotionConfig;
+            "redirects": CheckoutRedirects;
+            "shop_id": string;
+            "status": "active" | "inactive" | "archived" | (string & {});
+            "tax"?: CheckoutTaxConfig;
+            "tip"?: CheckoutTipConfig;
+            "updated_at": string;
+            "url": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "buyer_fields"?: ((CheckoutBuyerFieldsPreviousAttributes) | (null));
+            "checkout_session_expires_in_seconds"?: ((number) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "custom_text"?: ((CheckoutCustomTextConfigPreviousAttributes) | (null));
+            "delivery_method_ids"?: ((Array<string>) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "handle"?: ((string) | (null));
+            "image"?: ((ImageAttachmentPreviousAttributes) | (null));
+            "inactive_message"?: ((string) | (null));
+            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
+            "legal"?: ((CheckoutLegalConfigPreviousAttributes) | (null));
+            "listing_count"?: ((number) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "payments"?: ((CheckoutPaymentConfigPreviousAttributes) | (null));
+            "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
+            "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
+            "shop_id"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            "tip"?: ((CheckoutTipConfigPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "url"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "shop.archived";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "buyer_fields"?: CheckoutBuyerFields;
+            "checkout_session_expires_in_seconds": number | null;
+            "created_at": string;
+            "currency": string | null;
+            "custom_text"?: CheckoutCustomTextConfig;
+            "delivery_method_ids": Array<string>;
+            "description": string | null;
+            "external_reference_id": string | null;
+            "handle": string | null;
+            "image": ((ImageAttachment) | (null));
+            "inactive_message": string | null;
+            "inventory_routing_source": ((InventoryRoutingSource) | (null));
+            "legal"?: LegalSettings;
+            "listing_count": number;
+            "merchant_id": string;
+            "metadata": MetadataMap;
+            "name": string;
+            "payments"?: CheckoutPaymentConfig;
+            "promotion_config"?: CheckoutPromotionConfig;
+            "redirects": CheckoutRedirects;
+            "shop_id": string;
+            "status": "active" | "inactive" | "archived" | (string & {});
+            "tax"?: CheckoutTaxConfig;
+            "tip"?: CheckoutTipConfig;
+            "updated_at": string;
+            "url": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "buyer_fields"?: ((CheckoutBuyerFieldsPreviousAttributes) | (null));
+            "checkout_session_expires_in_seconds"?: ((number) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "custom_text"?: ((CheckoutCustomTextConfigPreviousAttributes) | (null));
+            "delivery_method_ids"?: ((Array<string>) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "handle"?: ((string) | (null));
+            "image"?: ((ImageAttachmentPreviousAttributes) | (null));
+            "inactive_message"?: ((string) | (null));
+            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
+            "legal"?: ((CheckoutLegalConfigPreviousAttributes) | (null));
+            "listing_count"?: ((number) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "payments"?: ((CheckoutPaymentConfigPreviousAttributes) | (null));
+            "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
+            "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
+            "shop_id"?: ((string) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
+            "tip"?: ((CheckoutTipConfigPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+            "url"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "shop.archived";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "shop.archived";
+});
 /**
  * The `shop.archived` webhook payload for the `installed_merchants` event source. Fields shared by
  * partner webhook payloads.
@@ -3898,6 +4156,58 @@ export type SimulateDisputeRequestInput = {
      */
     "outcome": "won" | "lost" | "inquiry_closed" | "escalated";
 };
+/** The request body for: Simulate a payment account disconnect or reconnect. */
+export type SimulateMerchantRequest = {
+    /**
+     * The payment account state to simulate in this sandbox. Value enum:
+     * "payment_account_disconnected", "payment_account_reconnected".
+     */
+    "outcome": "payment_account_disconnected" | "payment_account_reconnected" | (string & {});
+};
+/** The request body for: Simulate a payment account disconnect or reconnect. */
+export type SimulateMerchantRequestInput = {
+    /**
+     * The payment account state to simulate in this sandbox. Value enum:
+     * "payment_account_disconnected", "payment_account_reconnected".
+     */
+    "outcome": "payment_account_disconnected" | "payment_account_reconnected";
+};
+/** The request body for: Simulate an imported payment method. */
+export type SimulatePaymentMethodRequest = {
+    /**
+     * Brand of the test card. Omit for Visa. Default: "visa". Value enum: "visa", "mastercard",
+     * "amex", "discover".
+     */
+    "card_brand"?: "visa" | "mastercard" | "amex" | "discover" | (string & {});
+    /**
+     * ID of an active customer with an email address in this sandbox. minLength: 1. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * Use `imported` to create a saved test card as if it had been imported. Value enum:
+     * "imported".
+     */
+    "outcome": "imported" | (string & {});
+};
+/** The request body for: Simulate an imported payment method. */
+export type SimulatePaymentMethodRequestInput = {
+    /**
+     * Brand of the test card. Omit for Visa. Default: "visa". Value enum: "visa", "mastercard",
+     * "amex", "discover".
+     */
+    "card_brand"?: "visa" | "mastercard" | "amex" | "discover";
+    /**
+     * ID of an active customer with an email address in this sandbox. minLength: 1. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * Use `imported` to create a saved test card as if it had been imported. Value enum:
+     * "imported".
+     */
+    "outcome": "imported";
+};
 /** Sandbox only. Presents a test card on a simulated reader. */
 export type SimulateReaderRequest = {
     /**
@@ -4552,142 +4862,4 @@ export type StripeClientAuthority = {
      * "handle_next_action".
      */
     "stripe_js_call": "confirm_payment" | "confirm_setup" | "handle_next_action" | (string & {});
-};
-/**
- * Stripe.js setup authority returned while saving a payment method. Follow its stripe_js_call now.
- * setup_collection is guidance instead and never carries a secret.
- */
-export type StripeClientSetup = {
-    /**
-     * Stripe.js initialization context and the SetupIntent authority for saving the payment
-     * method. Stripe.js initialization context and SetupIntent setup authority.
-     */
-    "stripe"?: StripeClientSetupStripe;
-};
-/** Stripe.js initialization context and SetupIntent setup authority. */
-export type StripeClientSetupStripe = {
-    /**
-     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. Example:
-     * "acct_1234567890".
-     */
-    "account_id"?: string;
-    /**
-     * Stripe publishable key for the active Flint payment mode; use this with account_id when
-     * loading Stripe.js.
-     */
-    "publishable_key"?: string;
-    /**
-     * One-time authority for the Stripe SetupIntent: its client secret and the Stripe.js call to
-     * make with it. Client authority for the named Stripe object. The payload names the Stripe.js
-     * call and carries its client secret.
-     */
-    "setup_intent"?: StripeClientAuthority;
-};
-/**
- * Stripe initialization context plus one flow-specific authority object. Exactly one of
- * payment_intent, setup_intent, or terminal_payment_intent is present.
- */
-export type StripePaymentClientAction = ({
-    /**
-     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. Null when
-     * the payment has splits: initialize Stripe.js with publishable_key alone and omit
-     * stripeAccount. The Terminal SDK ignores this field. Example: "acct_1234567890".
-     */
-    "account_id": string | null;
-    /**
-     * The collecting merchant's Stripe account for a payment on Flint's Stripe account. It
-     * identifies the settlement account, not the Stripe.js account. Do not pass it as
-     * stripeAccount or to handleNextAction.
-     */
-    "on_behalf_of"?: string;
-    /**
-     * PaymentIntent authority for an order payment authentication action. The client action for a
-     * Stripe payment intent: the client secret to pass to Stripe.js `handleNextAction`.
-     */
-    "payment_intent"?: StripeSetupIntentClientAction;
-    /**
-     * Stripe publishable key for the active Flint payment mode; use this with account_id when
-     * loading Stripe.js. The Terminal SDK ignores this field.
-     */
-    "publishable_key": string;
-    /**
-     * SetupIntent authority for a saved-payment-method authentication action. The client action
-     * for a Stripe setup intent: the client secret to pass to Stripe.js `handleNextAction`.
-     */
-    "setup_intent"?: StripeSetupIntentClientAction;
-    /**
-     * Card-present PaymentIntent authority for the Stripe Terminal SDK on a connected Tap to Pay
-     * reader. Authority to collect and confirm a card-present payment with the Stripe Terminal SDK
-     * on the connected Tap to Pay reader.
-     */
-    "terminal_payment_intent"?: StripeTerminalPaymentIntentClientAction;
-});
-export type StripePaymentClientActionPreviousAttributes = ({
-    /**
-     * Stripe connected account ID to pass as stripeAccount when initializing Stripe.js. Null when
-     * the payment has splits: initialize Stripe.js with publishable_key alone and omit
-     * stripeAccount. The Terminal SDK ignores this field. anyOf[1] (Value): string. Stripe
-     * connected account ID to pass as stripeAccount when initializing Stripe.js. Null when the
-     * payment has splits: initialize Stripe.js with publishable_key alone and omit stripeAccount.
-     * The Terminal SDK ignores this field. Example: "acct_1234567890". anyOf[2] (Value): null.
-     */
-    "account_id"?: ((string) | (null));
-    /**
-     * The collecting merchant's Stripe account for a payment on Flint's Stripe account. It
-     * identifies the settlement account, not the Stripe.js account. Do not pass it as
-     * stripeAccount or to handleNextAction. anyOf[1] (Value): string. The collecting merchant's
-     * Stripe account for a payment on Flint's Stripe account. It identifies the settlement
-     * account, not the Stripe.js account. Do not pass it as stripeAccount or to handleNextAction.
-     * anyOf[2] (Value): null.
-     */
-    "on_behalf_of"?: ((string) | (null));
-    /**
-     * PaymentIntent authority for an order payment authentication action. anyOf[1] (Value): {@link
-     * StripeSetupIntentClientActionPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "payment_intent"?: ((StripeSetupIntentClientActionPreviousAttributes) | (null));
-    /**
-     * Stripe publishable key for the active Flint payment mode; use this with account_id when
-     * loading Stripe.js. The Terminal SDK ignores this field. anyOf[1] (Value): string. Stripe
-     * publishable key for the active Flint payment mode; use this with account_id when loading
-     * Stripe.js. The Terminal SDK ignores this field. anyOf[2] (Value): null.
-     */
-    "publishable_key"?: ((string) | (null));
-    /**
-     * SetupIntent authority for a saved-payment-method authentication action. anyOf[1] (Value):
-     * {@link StripeSetupIntentClientActionPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "setup_intent"?: ((StripeSetupIntentClientActionPreviousAttributes) | (null));
-    /**
-     * Card-present PaymentIntent authority for the Stripe Terminal SDK on a connected Tap to Pay
-     * reader. anyOf[1] (Value): {@link StripeTerminalPaymentIntentClientActionPreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "terminal_payment_intent"?: ((StripeTerminalPaymentIntentClientActionPreviousAttributes) | (null));
-});
-/**
- * The client action for a Stripe setup intent: the client secret to pass to Stripe.js
- * `handleNextAction`.
- */
-export type StripeSetupIntentClientAction = {
-    /** SetupIntent client secret to pass to Stripe.js handleNextAction. */
-    "client_secret": string;
-    /**
-     * Stripe.js operation to perform. Today this is handle_next_action. Value enum:
-     * "handle_next_action".
-     */
-    "stripe_js_call": "handle_next_action" | (string & {});
-};
-export type StripeSetupIntentClientActionPreviousAttributes = {
-    /**
-     * SetupIntent client secret to pass to Stripe.js handleNextAction. anyOf[1] (Value): string.
-     * SetupIntent client secret to pass to Stripe.js handleNextAction. anyOf[2] (Value): null.
-     */
-    "client_secret"?: ((string) | (null));
-    /**
-     * Stripe.js operation to perform. Today this is handle_next_action. Value enum:
-     * "handle_next_action". anyOf[1] (Value): string. Stripe.js operation to perform. Today this
-     * is handle_next_action. Value enum: "handle_next_action". anyOf[2] (Value): null.
-     */
-    "stripe_js_call"?: (("handle_next_action" | (string & {})) | (null));
 };

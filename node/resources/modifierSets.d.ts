@@ -1,7 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { ModifierSet, ModifierSetListResponse, ModifierSetResponse, ModifierSetsCreateParams } from '../declarations/types-45.js';
+import type { ModifierSet, ModifierSetListResponse, ModifierSetResponse } from '../declarations/types-45.js';
 import type {
+    ModifierSetsCreateParams,
     ModifierSetsDeleteParams,
     ModifierSetsGetParams,
     ModifierSetsListParams,
@@ -25,6 +26,16 @@ export type {
 } from '../runtime.js';
 export type {
     ModifierSetsCreateParams,
+    ModifierSetsDeleteParams,
+    ModifierSetsGetParams,
+    ModifierSetsListParams,
+    ModifierSetsUpdateParams,
+    MoneyValueInput,
+    MoneyValue,
+    NextAction
+} from '../declarations/types-46.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
     ModifierSet,
     ModifierSetResponse,
     ModifierSetListResponse,
@@ -42,16 +53,6 @@ export type {
     ModifierSetGroupInputInlineInput,
     MetadataPatchRequest
 } from '../declarations/types-45.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type {
-    ModifierSetsDeleteParams,
-    ModifierSetsGetParams,
-    ModifierSetsListParams,
-    ModifierSetsUpdateParams,
-    MoneyValueInput,
-    MoneyValue,
-    NextAction
-} from '../declarations/types-46.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
@@ -62,13 +63,12 @@ export type {
     CreateModifierSetGroupInputInlineInput
 } from '../declarations/types-12.js';
 export type { CreateInlineModifierGroupRequestInput } from '../declarations/types-10.js';
-export type { TextModifierConfigRequestInput } from '../declarations/types-78.js';
+export type { TextModifierConfigRequestInput, TextModifierConfig, TextModifierConfigRequest } from '../declarations/types-78.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { TextModifierConfig, TextModifierConfigRequest } from '../declarations/types-77.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { UpdateModifierSetRequestInput } from '../declarations/types-79.js';
+export type { UpdateModifierSetRequestInput } from '../declarations/types-80.js';
 export type { InlineModifierGroupRequestInput } from '../declarations/types-32.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export {
@@ -79,7 +79,7 @@ export {
     makeCreateModifierSetGroupRequest,
     makeCreateModifierSetRequest
 } from '../declarations/types-86.js';
-export { makeInlineModifierGroupRequest } from '../declarations/types-90.js';
+export { makeInlineModifierGroupRequest } from '../declarations/types-91.js';
 export {
     makeMetadataPatchRequest,
     makeMetadataRequest,

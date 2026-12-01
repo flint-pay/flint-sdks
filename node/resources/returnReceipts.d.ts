@@ -66,10 +66,10 @@ export {
     makeReturnReceiptLineItemInputMatched,
     makeReturnReceiptLineItemInputUnverified,
     makeReturnReceiptLineItemRequest,
-    makeReturnSourceSystemRequest,
-    makeReturnUnverifiedItem
+    makeReturnSourceSystemRequest
 } from '../declarations/types-95.js';
-export { makeVerifyReturnReceiptLineItemRequest } from '../declarations/types-98.js';
+export { makeReturnUnverifiedItem } from '../declarations/types-96.js';
+export { makeVerifyReturnReceiptLineItemRequest } from '../declarations/types-99.js';
 export interface ReturnReceiptsResource {
     /**
  * Record an immutable merchandise receipt observation. Corrections supersede an earlier receipt

@@ -8,9 +8,9 @@ import type {
     TestClocksAdvanceParams,
     TestClocksCreateParams,
     TestClocksDeleteParams,
-    TestClocksGetParams,
-    TestClocksListParams
+    TestClocksGetParams
 } from '../declarations/types-77.js';
+import type { TestClocksListParams } from '../declarations/types-78.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
@@ -33,11 +33,11 @@ export type {
     TestClocksCreateParams,
     TestClocksDeleteParams,
     TestClocksGetParams,
-    TestClocksListParams,
     TestClockListResponse
 } from '../declarations/types-77.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { TestClocksListParams } from '../declarations/types-78.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AdvanceTestClockRequestInput } from '../declarations/types-0.js';
 export type { AuthMode } from '../declarations/types-1.js';

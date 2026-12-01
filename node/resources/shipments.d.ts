@@ -67,7 +67,8 @@ export type { DeferredPromotion } from '../declarations/types-18.js';
 export type { PricingAmounts } from '../declarations/types-59.js';
 export type { MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { OrderSettlementAmounts } from '../declarations/types-49.js';
-export type { ReturnHandoffRequirementLineItem, ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReturnHandoffRequirementLineItem } from '../declarations/types-66.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export { makeCreatePackageItemRequest } from '../declarations/types-87.js';
 export { makeCreateShipmentRequest, makeCreateShipmentRequestOutbound, makeCreateShipmentRequestReturn } from '../declarations/types-88.js';
@@ -75,8 +76,8 @@ export { makeDimensionsRequest } from '../declarations/types-90.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
 export { makePackageCreateInputCreated, makePackageCreateInputShipped, makePackageCreateRequest } from '../declarations/types-93.js';
 export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-95.js';
-export { makeUpdateShipmentRequest, makeVoidPackageRequest, makeVoidShipmentRequest } from '../declarations/types-98.js';
-export { makeWeightRequest } from '../declarations/types-99.js';
+export { makeUpdateShipmentRequest } from '../declarations/types-98.js';
+export { makeVoidPackageRequest, makeVoidShipmentRequest, makeWeightRequest } from '../declarations/types-99.js';
 export interface ShipmentsResource {
     /**
  * Creates an outbound shipment for fulfillment_id or a return shipment for return_id. For outbound

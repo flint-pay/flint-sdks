@@ -1,6 +1,6 @@
 import type { MerchantSignupOwner, MerchantSignupOwnerRequestInput } from './types-44.js';
 import type { MetadataMap, MetadataRequestInput, ModifierOverride, ModifierOverrideRequestInput } from './types-45.js';
-import type { TextModifierConfigRequest } from './types-77.js';
+import type { TextModifierConfigRequest } from './types-78.js';
 import type { CreateInlineModifierGroupRequestInput } from './types-10.js';
 import type { MoneyValue, MoneyValueInput } from './types-46.js';
 import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-42.js';
@@ -13,7 +13,8 @@ import type {
     OrderHandover,
     OrderHandoverRequestInput
 } from './types-48.js';
-import type { RefundCharge, RefundDestinations, RefundChargeInput, RefundDestinationsInput, Refund } from './types-62.js';
+import type { RefundCharge, RefundChargeInput, Refund } from './types-62.js';
+import type { RefundDestinations, RefundDestinationsInput } from './types-63.js';
 import type { ResponseMeta } from './types-65.js';
 import type {
     Order,

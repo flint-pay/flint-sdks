@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# OrderEditLineAddition to Ticket
+# BuyerSubscriptionServiceLocation to SubscriptionQuantityChangeResult
 
+- [BuyerSubscriptionServiceLocation](BuyerSubscriptionServiceLocation.md)
+- [BuyerSubscription](BuyerSubscription.md)
 - [OrderEditLineAddition](OrderEditLineAddition.md)
 - [OrderEditChargeRefund](OrderEditChargeRefund.md)
 - [OrderEditLineRemoval](OrderEditLineRemoval.md)
@@ -100,6 +102,4 @@
 - [BuyerSubscriptionQuantityChangeResult](BuyerSubscriptionQuantityChangeResult.md)
 - [SubscriptionPlanChangeResult](SubscriptionPlanChangeResult.md)
 - [SubscriptionQuantityChangeResult](SubscriptionQuantityChangeResult.md)
-- [DeliveryRateCallbackConnectionCheck](DeliveryRateCallbackConnectionCheck.md)
-- [Ticket](Ticket.md)
 

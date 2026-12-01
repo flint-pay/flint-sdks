@@ -29,7 +29,7 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-62.j
 export type { CreateFileRequestInput } from '../declarations/types-10.js';
 export type { ImportsCancelParams } from '../declarations/types-32.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateFileRequest } from '../declarations/types-85.js';
+export { makeCreateFileRequest } from '../declarations/types-86.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export interface FilesResource {
     /**

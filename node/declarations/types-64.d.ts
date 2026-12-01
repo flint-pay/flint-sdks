@@ -1,4 +1,5 @@
-import type { RememberedBuyerTokenRequest } from './types-63.js';
+import type { RememberedBuyer } from './types-63.js';
+import type { ResponseMeta, ResourceTimelineWebhookDeliveryAttemptEntry, ResourceTimelineWebhookEventEntry } from './types-65.js';
 import type { InputValue, RequestOptions as RuntimeRequestOptions, CredentialProvider } from '../runtime.js';
 import type { ConfigurationVersionRequestInput } from './types-8.js';
 import type { GetReturnResponse } from './types-29.js';
@@ -10,7 +11,6 @@ import type {
 } from './types-61.js';
 import type { MerchantWebhookEnvelope } from './types-45.js';
 import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-34.js';
-import type { ResponseMeta, ResourceTimelineWebhookEventEntry } from './types-65.js';
 import type { CreateReportRequestInput } from './types-13.js';
 import type { AuthMode, BuyerCheckoutProblemResource } from './types-1.js';
 import type { Credentials } from './types-15.js';
@@ -46,6 +46,37 @@ import type { CustomField } from './types-16.js';
 import type { Image } from './types-32.js';
 import type { LegalSettings, LicenseKeyInventoryAvailability } from './types-40.js';
 import type { MoneyValue } from './types-46.js';
+/** A response containing `RememberedBuyer` data. */
+export type RememberedBuyerResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. An email remembered
+     * after a checkout code. This identity never opens saved cards; the buyer must confirm another
+     * code. Ended identities are not found. Tokens work only at the business and in the live or
+     * sandbox environment that received them.
+     */
+    "data": RememberedBuyer;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * An identity token held by this checkout's backend. A token identifies the buyer and never
+ * authorizes saved cards.
+ */
+export type RememberedBuyerTokenRequest = {
+    /**
+     * Token returned by a successful confirmation with remember_buyer. Send it only in the body.
+     * minLength: 47. maxLength: 47. pattern: ^rbt_[A-Za-z0-9_-]{43}$.
+     */
+    "remembered_buyer_token": string;
+};
 /**
  * An identity token held by this checkout's backend. A token identifies the buyer and never
  * authorizes saved cards.
@@ -3009,126 +3040,4 @@ export type ResourceTimelinePoolAttestationEntry = {
     "resource_timeline_entry_id": string;
     /** Version of the authorization statement the caller confirmed. */
     "statement_version": string;
-};
-/** A response containing `ResourceTimeline` data. */
-export type ResourceTimelineResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The activity timeline
-     * for one resource, such as API requests, webhook events and deliveries, and image changes.
-     * Request entries include the resource itself and one level of directly owned resources,
-     * resolved when the timeline is read: orders include their payment intents, public refunds,
-     * fulfillments, returns, invoices, and disputes; payment intents include their public refunds
-     * and disputes. Included requests require the caller's read access to each owned resource
-     * type. Types the caller cannot read are excluded before pagination. Ownership follows the
-     * child resource's order_id or payment_intent_id. Other resource types include only directly
-     * attributed requests. Internal payment-refund children are excluded. attributed_resource
-     * always names the resource the request log is attributed to. Webhook and image entries remain
-     * scoped to the timeline resource. Page sizes and ordering are unchanged.
-     */
-    "data": ResourceTimeline;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A webhook delivery attempt recorded in this resource's timeline. */
-export type ResourceTimelineWebhookDeliveryAttemptEntry = {
-    /**
-     * ID of the API request log associated with this attempt. Omitted when no request log is
-     * associated. Example: "rlog_01KEZF7C008XJCH6BHA224X46F".
-     */
-    "api_request_log_id"?: string;
-    /** Which attempt this is for the delivery, starting at 1. Format: int32. */
-    "attempt_number": number;
-    /**
-     * The activation this entry refers to. Present for license key activation entries. A reference
-     * to another resource by `resource_type` and `resource_id`.
-     */
-    "attributed_resource"?: ResourceReference;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "completed_at"?: string;
-    /**
-     * What caused this attempt. Value enum: "automatic_delivery", "automatic_retry",
-     * "manual_resend", "manual_delivery".
-     */
-    "delivery_trigger": "automatic_delivery" | "automatic_retry" | "manual_resend" | "manual_delivery" | (string & {});
-    /** How long the attempt took, in milliseconds. Format: int64. */
-    "duration_milliseconds"?: number;
-    /**
-     * Always `webhook_delivery_attempt` for this kind of entry. Value enum:
-     * "webhook_delivery_attempt".
-     */
-    "entry_type": "webhook_delivery_attempt" | (string & {});
-    /**
-     * The kind of failure for this attempt. Present only when this attempt's `status` is `failed`.
-     * Value enum: "webhook_timeout", "webhook_dns", "webhook_tls", "webhook_connection",
-     * "webhook_blocked_target", "webhook_request", "webhook_redirect", "webhook_http_4xx",
-     * "webhook_http_5xx", "webhook_payload_render", "webhook_delivery".
-     */
-    "error_category"?: "webhook_timeout"
-        | "webhook_dns"
-        | "webhook_tls"
-        | "webhook_connection"
-        | "webhook_blocked_target"
-        | "webhook_request"
-        | "webhook_redirect"
-        | "webhook_http_4xx"
-        | "webhook_http_5xx"
-        | "webhook_payload_render"
-        | "webhook_delivery"
-        | (string & {});
-    /**
-     * A concise explanation of the failure for this attempt. Present only when this attempt's
-     * `status` is `failed`.
-     */
-    "error_summary"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "occurred_at": string;
-    /** The note supplied when this action was requested. */
-    "reason_message"?: string;
-    /**
-     * The next step to resolve this attempt's failure. Present only when this attempt's `status`
-     * is `failed`.
-     */
-    "recommended_action"?: string;
-    /**
-     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
-     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id"?: string;
-    /** ID of this timeline entry. Example: "watt_01KEZF7C00RG6XMCAFJB8HH55R". */
-    "resource_timeline_entry_id": string;
-    /**
-     * Whether sending this delivery again without changing your endpoint is likely to succeed.
-     * Present only when this attempt's `status` is `failed`. While the delivery is pending, Flint
-     * retries automatically either way.
-     */
-    "retryable"?: boolean;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "started_at"?: string;
-    /**
-     * Outcome of this individual delivery attempt. Value enum: "pending", "delivered", "failed".
-     */
-    "status": "pending" | "delivered" | "failed" | (string & {});
-    /** HTTP status code the endpoint returned. Format: int32. */
-    "status_code"?: number;
-    /** ID of the delivery attempt. Example: "watt_01KEZF7C00RG6XMCAFJB8HH55R". */
-    "webhook_delivery_attempt_id": string;
-    /** ID of the delivery the attempt belongs to. Example: "wdel_01KEZF7C001DWSNDCDZHCTBN0A". */
-    "webhook_delivery_id": string;
-    /** ID of the endpoint the delivery goes to. Example: "whep_01KEZF7C006FXYTAJRZCGCBJTN". */
-    "webhook_endpoint_id": string;
-    /** ID of the event being delivered. Example: "whev_01KEZF7C00362MS3HV970TRZGS". */
-    "webhook_event_id": string;
 };

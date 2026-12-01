@@ -5,8 +5,9 @@ import type {
 } from './types-44.js';
 import type { ResponseMeta, ReturnActor } from './types-65.js';
 import type { InputValue } from '../runtime.js';
-import type { CreateMerchantSignupRequestInput, CreateModifierGroupRequestInput, CreateModifierSetRequestInput } from './types-12.js';
+import type { CreateMerchantSignupRequestInput, CreateModifierGroupRequestInput } from './types-12.js';
 import type { VerifyMerchantSignupRequestInput } from './types-81.js';
+import type { SimulateMerchantRequestInput } from './types-71.js';
 import type { UpdateMerchantRequestInput, UpdateModifierGroupRequestInput } from './types-79.js';
 import type { AddressPreviousAttributes } from './types-0.js';
 import type { ImageAttachmentPreviousAttributes, InlineModifierGroupRequest, InlineModifierGroupRequestInput } from './types-32.js';
@@ -14,7 +15,7 @@ import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { PaymentsAccountPreviousAttributes } from './types-56.js';
 import type { WebhookMerchant } from './types-82.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
-import type { TextModifierConfig, TextModifierConfigPreviousAttributes } from './types-77.js';
+import type { TextModifierConfig, TextModifierConfigPreviousAttributes } from './types-78.js';
 import type { DisputesAcceptParams } from './types-27.js';
 /** A response containing `MerchantSignupWithAuthorizationCodes` data. */
 export type MerchantSignupWithAuthorizationCodesResponse = {
@@ -86,6 +87,27 @@ export type MerchantSignupsListParams = {
 export type MerchantSignupsResendCodeParams = MerchantSignupsCancelParams;
 export type MerchantSignupsRotateAuthorizationCodesParams = MerchantSignupsCancelParams;
 export type MerchantSignupsVerifyParams = (InputValue<VerifyMerchantSignupRequestInput>);
+export type MerchantSimulateParams = (InputValue<SimulateMerchantRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type MerchantUpdateParams = (InputValue<UpdateMerchantRequestInput>)
     & {
     /**
@@ -7942,24 +7964,3 @@ export type ModifierSetUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope &
     /** Value enum: "modifier_set.updated". */
     "event_type"?: "modifier_set.updated";
 });
-export type ModifierSetsCreateParams = (InputValue<CreateModifierSetRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};

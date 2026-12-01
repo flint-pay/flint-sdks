@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# DeliveryProfileUpdatedMerchantEventData to DeliveryZoneArchivedMerchantEventDataObject
+# DeliveryProfileUpdatedMerchantEventDataObject to DeliverySelectionCommittedInstalledMerchantsEventSource
 
+- [DeliveryProfileUpdatedMerchantEventDataObject](DeliveryProfileUpdatedMerchantEventDataObject.md)
+- [DeliveryProfileUpdatedMerchantEventDataPreviousAttributes](DeliveryProfileUpdatedMerchantEventDataPreviousAttributes.md)
 - [DeliveryProfileUpdatedMerchantEventData](DeliveryProfileUpdatedMerchantEventData.md)
 - [DeliveryProfileUpdatedMerchantEventRequest](DeliveryProfileUpdatedMerchantEventRequest.md)
 - [DeliveryProfileUpdatedMerchantEvent](DeliveryProfileUpdatedMerchantEvent.md)
@@ -100,6 +102,4 @@
 - [DeliverySelectionCommittedInstalledMerchantsEventDataPreviousAttributes](DeliverySelectionCommittedInstalledMerchantsEventDataPreviousAttributes.md)
 - [DeliverySelectionCommittedInstalledMerchantsEventData](DeliverySelectionCommittedInstalledMerchantsEventData.md)
 - [DeliverySelectionCommittedInstalledMerchantsEventSource](DeliverySelectionCommittedInstalledMerchantsEventSource.md)
-- [DeliverySelectionCommittedInstalledMerchantsEvent](DeliverySelectionCommittedInstalledMerchantsEvent.md)
-- [DeliveryZoneArchivedMerchantEventDataObject](DeliveryZoneArchivedMerchantEventDataObject.md)
 

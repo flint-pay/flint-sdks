@@ -1,7 +1,7 @@
-import { d7968 as c0 } from '../descriptors/data/337.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
-import { d7968 as d7968 } from '../descriptors/data/337.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d7977 as c0 } from '../descriptors/data/338.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d7977 as d7977 } from '../descriptors/data/338.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d7968;
+const read = d7977;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["TicketVersionRequest"]:c0()}); }
 export { codec as _validate };

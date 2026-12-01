@@ -1,3 +1,22 @@
+import type { CheckoutTaxCalculationPreviousAttributes, CheckoutTaxCalculation } from './types-7.js';
+import type {
+    SubscriptionTaxCalculationRequestInput,
+    SubscriptionPlanTermsRequest,
+    SubscriptionPlanTermsRequestInput,
+    SubscriptionPromotion,
+    SubscriptionScheduledPlanChange,
+    SubscriptionServiceLocation,
+    SubscriptionTax,
+    SubscriptionPromotionPreviousAttributes,
+    SubscriptionScheduledPlanChangePreviousAttributes,
+    SubscriptionServiceLocationPreviousAttributes
+} from './types-75.js';
+import type {
+    SubscriptionOfferTermsRequest,
+    SubscriptionOfferTermsRequestInput,
+    SubscriptionPausedDeliveryHold,
+    SubscriptionPausedDeliveryHoldPreviousAttributes
+} from './types-74.js';
 import type {
     ExpandedCustomerSummary,
     ExpandedPaymentMethodSummary,
@@ -7,7 +26,7 @@ import type {
     ExpandedSubscriptionPlanSummaryPreviousAttributes,
     DisputesAcceptParams
 } from './types-27.js';
-import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
 import type { PartnerWebhookEnvelope, PauseSubscriptionRequestInput } from './types-52.js';
 import type { PaymentErrorSummary, PaymentErrorSummaryPreviousAttributes } from './types-53.js';
@@ -35,17 +54,6 @@ import type {
     SubscriptionInventoryWaitPreviousAttributes,
     SubscriptionLineItemPreviousAttributes
 } from './types-73.js';
-import type { SubscriptionPausedDeliveryHold, SubscriptionPausedDeliveryHoldPreviousAttributes } from './types-74.js';
-import type {
-    SubscriptionPromotion,
-    SubscriptionScheduledPlanChange,
-    SubscriptionServiceLocation,
-    SubscriptionTax,
-    SubscriptionPromotionPreviousAttributes,
-    SubscriptionScheduledPlanChangePreviousAttributes,
-    SubscriptionServiceLocationPreviousAttributes,
-    SubscriptionTaxPreviousAttributes
-} from './types-75.js';
 import type { InputValue } from '../runtime.js';
 import type { ApplySubscriptionPromotionRequestInput } from './types-0.js';
 import type { CancelSubscriptionRequestInput } from './types-5.js';
@@ -62,17 +70,280 @@ import type { CreditNotesListAllocationsParams } from './types-16.js';
 import type { RemoveSubscriptionPromotionsRequestInput, RenewSubscriptionRequestInput } from './types-64.js';
 import type { InvoicesMarkUncollectibleParams } from './types-40.js';
 import type { SkipSubscriptionCycleRequestInput } from './types-71.js';
-import type {
-    UpdateSubscriptionLineItemRequestInput,
-    UpdateSubscriptionRequestInput,
-    UpdateTaxCalculationCallbackRequestInput
-} from './types-81.js';
-import type {
-    TaxJurisdiction,
-    TaxJurisdictionPreviousAttributes,
-    TaxComponentRequest,
-    TaxComponentRequestModelInput
-} from './types-77.js';
+import type { UpdateSubscriptionLineItemRequestInput, UpdateSubscriptionRequestInput } from './types-81.js';
+import type { TaxJurisdiction, TaxJurisdictionPreviousAttributes } from './types-77.js';
+export type SubscriptionTaxPreviousAttributes = {
+    /**
+     * How the subscription's orders calculate tax. `null` when they use `tax.default_calculation`
+     * from your settings, where a `provided` default means automatic. anyOf[1] (Value): {@link
+     * CheckoutTaxCalculationPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "calculation"?: ((CheckoutTaxCalculationPreviousAttributes) | (null));
+    /**
+     * Whether the subscription's orders calculate tax. anyOf[1] (Value): boolean. Whether the
+     * subscription's orders calculate tax. anyOf[2] (Value): null.
+     */
+    "enabled"?: ((boolean) | (null));
+};
+/** Replaced as a whole: send every field you want to keep. */
+export type SubscriptionTaxRequest = {
+    /**
+     * How the subscription's orders calculate tax while `enabled` is `true`. Omit it, or send
+     * `null`, to use `tax.default_calculation` from your settings, where a `provided` default
+     * means automatic. Not allowed while `enabled` is `false`. anyOf[1] (Value): {@link
+     * CheckoutTaxCalculation}. Replaced as a whole: send every field you want to keep. `automatic`
+     * calculates tax through your tax connection. `external` takes the tax your tax calculation
+     * callback returns, and requires `components_source: callback`, because Flint creates the
+     * subscription's orders and nobody can send their components. anyOf[2] (Value): null.
+     */
+    "calculation"?: ((CheckoutTaxCalculation) | (null));
+    /** Whether the subscription's orders calculate tax. */
+    "enabled": boolean;
+};
+/** Replaced as a whole: send every field you want to keep. */
+export type SubscriptionTaxRequestInput = {
+    /**
+     * How the subscription's orders calculate tax while `enabled` is `true`. Omit it, or send
+     * `null`, to use `tax.default_calculation` from your settings, where a `provided` default
+     * means automatic. Not allowed while `enabled` is `false`. anyOf[1] (Value): {@link
+     * SubscriptionTaxCalculationRequestInput}. Replaced as a whole: send every field you want to
+     * keep. `automatic` calculates tax through your tax connection. `external` takes the tax your
+     * tax calculation callback returns, and requires `components_source: callback`, because Flint
+     * creates the subscription's orders and nobody can send their components. anyOf[2] (Value):
+     * null.
+     */
+    "calculation"?: ((SubscriptionTaxCalculationRequestInput) | (null));
+    /** Whether the subscription's orders calculate tax. */
+    "enabled": boolean;
+};
+/**
+ * Subscription terms from either a subscription plan or subscription offers, selected by `type`.
+ */
+export type SubscriptionTermsRequest = ((SubscriptionPlanTermsRequest) | (SubscriptionOfferTermsRequest) | (Record<string, unknown>));
+/**
+ * Subscription terms from either a subscription plan or subscription offers, selected by `type`.
+ */
+export type SubscriptionTermsRequestInput = ((SubscriptionPlanTermsRequestInput) | (SubscriptionOfferTermsRequestInput));
+export type SubscriptionTrialEndingEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "billing_anchor_day"?: number;
+            "billing_hold"?: SubscriptionBillingHold;
+            "billing_interval": "daily" | "weekly" | "monthly" | "yearly" | (string & {});
+            "billing_interval_count": number;
+            "billing_interval_options"?: Array<SubscriptionIntervalOption>;
+            "billing_schedule_owner": "flint" | "external" | (string & {});
+            "billing_schedule_waiting_started_at"?: string;
+            "cancel_at_period_end": boolean;
+            "canceled_at"?: string;
+            "cancellation_details"?: SubscriptionCancellationDetails;
+            "cancellation_reason"?: "buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {});
+            "completed_cycles": number;
+            "contract_end_at"?: string;
+            "contract_start_at"?: string;
+            "created_at": string;
+            "current_period_end_at"?: string;
+            "current_period_start_at"?: string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id": string;
+            "deliveries_per_period": number;
+            "delivery"?: SubscriptionDelivery;
+            "delivery_hold"?: SubscriptionDeliveryHold;
+            "delivery_interval": "daily" | "weekly" | "monthly" | "yearly" | null | (string & {}) | null;
+            "delivery_interval_count": number | null;
+            "early_termination_fee_money"?: MoneyValue;
+            "end_after": ((SubscriptionEndAfter) | (null) | (unknown));
+            "expires_at": string | null;
+            "external_reference_id"?: string;
+            "gift_recipient": ((SubscriptionGiftRecipient) | (null));
+            "idempotency_key"?: string | null;
+            "inventory_wait"?: SubscriptionInventoryWait;
+            "is_awaiting_billing_schedule"?: boolean;
+            "last_payment_error"?: PaymentErrorSummary;
+            "line_items": Array<SubscriptionLineItem>;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "missed_billing_at"?: string;
+            "next_billing_at"?: string;
+            "next_delivery_at": string | null;
+            "next_retry_at": string | null;
+            "open_renewal_order_id"?: string;
+            "outstanding_money"?: MoneyValue;
+            "pause_reason"?: "buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {});
+            "paused_at"?: string;
+            "paused_delivery_hold": ((SubscriptionPausedDeliveryHold) | (null));
+            "payment_link_id"?: string;
+            "payment_method"?: ((ExpandedPaymentMethodSummary) | (null));
+            "payment_method_due_at": string | null;
+            "payment_method_id": string | null;
+            "platform_fee_rule"?: PlatformFeeRule;
+            "promotions": Array<SubscriptionPromotion>;
+            "prorate_first_period": boolean;
+            "recurring_subtotal_money": ((MoneyValue) | (null));
+            "remaining_cycles": number | null;
+            "remaining_prepaid_deliveries": number;
+            "resume_requested_at": string | null;
+            "scheduled_cancel_at": string | null;
+            "scheduled_plan_change": ((SubscriptionScheduledPlanChange) | (null));
+            "scheduled_promotions": Array<SubscriptionPromotion>;
+            "scheduled_resume_at": string | null;
+            "service_location"?: SubscriptionServiceLocation;
+            "starts_at"?: string;
+            "status": "trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {});
+            "subscription_id": string;
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
+            "subscription_plan_id"?: string;
+            "supported_actions"?: Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>;
+            "tax"?: ((SubscriptionTax) | (null));
+            "terms_type": "subscription_plan" | "subscription_offer" | (string & {});
+            "test_clock_id"?: string;
+            "trial_end_at"?: string;
+            "upcoming_delivery_hold"?: SubscriptionUpcomingDeliveryHold;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "subscription.trial_ending";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "actor"?: ReturnActor;
+        "object": {
+            "billing_anchor_day"?: number;
+            "billing_hold"?: SubscriptionBillingHold;
+            "billing_interval": "daily" | "weekly" | "monthly" | "yearly" | (string & {});
+            "billing_interval_count": number;
+            "billing_interval_options"?: Array<SubscriptionIntervalOption>;
+            "billing_schedule_owner": "flint" | "external" | (string & {});
+            "billing_schedule_waiting_started_at"?: string;
+            "cancel_at_period_end": boolean;
+            "canceled_at"?: string;
+            "cancellation_details"?: SubscriptionCancellationDetails;
+            "cancellation_reason"?: "buyer"
+                | "merchant"
+                | "integration"
+                | "payment_failed"
+                | "other"
+                | "end_after_reached"
+                | "signup_order_refunded"
+                | (string & {});
+            "completed_cycles": number;
+            "contract_end_at"?: string;
+            "contract_start_at"?: string;
+            "created_at": string;
+            "current_period_end_at"?: string;
+            "current_period_start_at"?: string;
+            "customer"?: ((ExpandedCustomerSummary) | (null));
+            "customer_id": string;
+            "deliveries_per_period": number;
+            "delivery"?: SubscriptionDelivery;
+            "delivery_hold"?: SubscriptionDeliveryHold;
+            "delivery_interval": "daily" | "weekly" | "monthly" | "yearly" | null | (string & {}) | null;
+            "delivery_interval_count": number | null;
+            "early_termination_fee_money"?: MoneyValue;
+            "end_after": ((SubscriptionEndAfter) | (null) | (unknown));
+            "expires_at": string | null;
+            "external_reference_id"?: string;
+            "gift_recipient": ((SubscriptionGiftRecipient) | (null));
+            "idempotency_key"?: string | null;
+            "inventory_wait"?: SubscriptionInventoryWait;
+            "is_awaiting_billing_schedule"?: boolean;
+            "last_payment_error"?: PaymentErrorSummary;
+            "line_items": Array<SubscriptionLineItem>;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "missed_billing_at"?: string;
+            "next_billing_at"?: string;
+            "next_delivery_at": string | null;
+            "next_retry_at": string | null;
+            "open_renewal_order_id"?: string;
+            "outstanding_money"?: MoneyValue;
+            "pause_reason"?: "buyer" | "delivery_action_required" | "merchant" | "payment_failed" | (string & {});
+            "paused_at"?: string;
+            "paused_delivery_hold": ((SubscriptionPausedDeliveryHold) | (null));
+            "payment_link_id"?: string;
+            "payment_method"?: ((ExpandedPaymentMethodSummary) | (null));
+            "payment_method_due_at": string | null;
+            "payment_method_id": string | null;
+            "platform_fee_rule"?: PlatformFeeRule;
+            "promotions": Array<SubscriptionPromotion>;
+            "prorate_first_period": boolean;
+            "recurring_subtotal_money": ((MoneyValue) | (null));
+            "remaining_cycles": number | null;
+            "remaining_prepaid_deliveries": number;
+            "resume_requested_at": string | null;
+            "scheduled_cancel_at": string | null;
+            "scheduled_plan_change": ((SubscriptionScheduledPlanChange) | (null));
+            "scheduled_promotions": Array<SubscriptionPromotion>;
+            "scheduled_resume_at": string | null;
+            "service_location"?: SubscriptionServiceLocation;
+            "starts_at"?: string;
+            "status": "trialing"
+                | "active"
+                | "paused"
+                | "past_due"
+                | "canceled"
+                | "incomplete"
+                | "scheduled"
+                | (string & {});
+            "subscription_id": string;
+            "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
+            "subscription_plan_id"?: string;
+            "supported_actions"?: Array<"cancel"
+                | "pause"
+                | "resume"
+                | "skip_cycle"
+                | "renew"
+                | "change_plan"
+                | "change_quantity"
+                | (string & {})>;
+            "tax"?: ((SubscriptionTax) | (null));
+            "terms_type": "subscription_plan" | "subscription_offer" | (string & {});
+            "test_clock_id"?: string;
+            "trial_end_at"?: string;
+            "upcoming_delivery_hold"?: SubscriptionUpcomingDeliveryHold;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "subscription.trial_ending";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "subscription.trial_ending";
+});
 /**
  * The `subscription.trial_ending` webhook payload for the `installed_merchants` event source.
  * Fields shared by partner webhook payloads.
@@ -10580,69 +10851,4 @@ export type TaxCalculationCallbacksCreateTestDeliveryParams = {};
 export type TaxCalculationCallbacksDeleteParams = {
     /** Current callback version. Format: uint64. minimum: 1. maximum: 9007199254740991. */
     "expected_version"?: InputValue<number>;
-};
-export type TaxCalculationCallbacksGetParams = {};
-export type TaxCalculationCallbacksListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /** Search tax_calculation_callback_id, name, and external_reference_id. maxLength: 255. */
-    "query"?: InputValue<string>;
-    /** Match the external reference ID. minLength: 1. maxLength: 255. Example: "warehouse-1842". */
-    "external_reference_id"?: InputValue<string>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-};
-export type TaxCalculationCallbacksRotateSecretParams = {};
-export type TaxCalculationCallbacksUpdateParams = (UpdateTaxCalculationCallbackRequestInput);
-/**
- * Tax you calculated yourself for a line or charge: whether prices include tax, and the tax
- * components.
- */
-export type TaxCalculationRequest = {
-    /**
-     * The tax for this line item or charge, one component per jurisdiction and tax type. Each is a
-     * `percentage` tax. minItems: 1. [] (Value): {@link TaxComponentRequest}. One tax component in
-     * a `TaxCalculationInput`: a jurisdiction, tax type, and percent.
-     */
-    "components": Array<TaxComponentRequest>;
-    /**
-     * Whether the price this tax applies to already includes the tax. Value enum: "additive",
-     * "inclusive".
-     */
-    "price_mode": "additive" | "inclusive" | (string & {});
-};
-/**
- * Tax you calculated yourself for a line or charge: whether prices include tax, and the tax
- * components.
- */
-export type TaxCalculationRequestModelInput = {
-    /**
-     * The tax for this line item or charge, one component per jurisdiction and tax type. Each is a
-     * `percentage` tax. minItems: 1. [] (Value): {@link TaxComponentRequestModelInput}. One tax
-     * component in a `TaxCalculationInput`: a jurisdiction, tax type, and percent.
-     */
-    "components": Array<TaxComponentRequestModelInput>;
-    /**
-     * Whether the price this tax applies to already includes the tax. Value enum: "additive",
-     * "inclusive".
-     */
-    "price_mode": "additive" | "inclusive";
 };

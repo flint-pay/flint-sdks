@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# SubscriptionCreatePreviewRequest to SubscriptionPlanChangeScheduledMerchantEvent
+# SubscriptionCountsPreviousAttributes to SubscriptionPlanChangePreview
 
+- [SubscriptionCountsPreviousAttributes](SubscriptionCountsPreviousAttributes.md)
+- [SubscriptionCreatedInstalledMerchantsEvent](SubscriptionCreatedInstalledMerchantsEvent.md)
+- [SubscriptionCreatedMerchantEvent](SubscriptionCreatedMerchantEvent.md)
+- [SubscriptionCreatePreview](SubscriptionCreatePreview.md)
 - [SubscriptionCreatePreviewRequest](SubscriptionCreatePreviewRequest.md)
 - [SubscriptionCreatePreviewRequestInput](SubscriptionCreatePreviewRequestInput.md)
 - [SubscriptionCycleSkippedInstalledMerchantsEvent](SubscriptionCycleSkippedInstalledMerchantsEvent.md)
@@ -98,8 +102,4 @@
 - [SubscriptionPlanChangeOption](SubscriptionPlanChangeOption.md)
 - [SubscriptionPlanChangeOptionRequestInput](SubscriptionPlanChangeOptionRequestInput.md)
 - [SubscriptionPlanChangePreview](SubscriptionPlanChangePreview.md)
-- [SubscriptionPlanChangeResult](SubscriptionPlanChangeResult.md)
-- [SubscriptionPlanChangeResultResponse](SubscriptionPlanChangeResultResponse.md)
-- [SubscriptionPlanChangeScheduledInstalledMerchantsEvent](SubscriptionPlanChangeScheduledInstalledMerchantsEvent.md)
-- [SubscriptionPlanChangeScheduledMerchantEvent](SubscriptionPlanChangeScheduledMerchantEvent.md)
 

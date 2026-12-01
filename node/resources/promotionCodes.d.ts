@@ -43,7 +43,6 @@ export type {
     PromotionPercentOffMethod,
     PromotionRecurrence,
     PromotionRecurrenceOnce,
-    PromotionRecurrenceRepeating,
     PromotionRecurrenceForever,
     PromotionBuyXGetYMethod,
     PromotionCombinesWith,
@@ -57,7 +56,13 @@ export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, Meta
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { Promotion, PromotionAmountOffMethod } from '../declarations/types-59.js';
-export type { PromotionRuleGroup, PromotionRule, PromotionRuleValue, PromotionSchedule } from '../declarations/types-61.js';
+export type {
+    PromotionRuleGroup,
+    PromotionRule,
+    PromotionRuleValue,
+    PromotionRecurrenceRepeating,
+    PromotionSchedule
+} from '../declarations/types-61.js';
 export type { MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';

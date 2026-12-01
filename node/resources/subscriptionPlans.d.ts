@@ -34,18 +34,18 @@ export type {
     SubscriptionPlansListParams,
     SubscriptionPlanListResponse,
     SubscriptionPlansUpdateParams,
-    SubscriptionPlanSwapVariant
+    SubscriptionPlanLineItemRequestInput,
+    SubscriptionPlanLineItemInputVariantInput,
+    SubscriptionPlanSwapVariant,
+    SubscriptionPlanLineItemVariant
 } from '../declarations/types-75.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     SubscriptionPlan,
-    SubscriptionPlanLineItemRequestInput,
-    SubscriptionPlanLineItemInputVariantInput,
     SubscriptionPlanLineItemInputBundleInput,
     SubscriptionPlanLineItemInputCustomInput,
     SubscriptionPlanChangeOptionRequestInput,
     SubscriptionPlanLineItem,
-    SubscriptionPlanLineItemVariant,
     SubscriptionPlanLineItemBundle,
     SubscriptionPlanLineItemCustom,
     SubscriptionPlanChangeOption
@@ -101,22 +101,19 @@ export {
     makeInventoryRoutingSourceInputPolicyRevision,
     makeInventoryRoutingSourceRequest
 } from '../declarations/types-91.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
 export {
-    makeMetadataPatchRequest,
-    makeMetadataRequest,
-    makeMoneyValue,
     makeOrderLineItemModifierInputCatalogRequest,
-    makeOrderLineItemModifierInputTextRequest
-} from '../declarations/types-92.js';
-export { makeOrderLineItemModifierRequestModel, makeOrderLineItemTaxRequest } from '../declarations/types-93.js';
+    makeOrderLineItemModifierInputTextRequest,
+    makeOrderLineItemModifierRequestModel,
+    makeOrderLineItemTaxRequest
+} from '../declarations/types-93.js';
+export { makeSubscriptionEndAfterCyclesRequest } from '../declarations/types-96.js';
 export {
-    makeSubscriptionEndAfterCyclesRequest,
     makeSubscriptionIntervalOptionRequest,
     makeSubscriptionPlanChangeOptionRequest,
     makeSubscriptionPlanLineItemInputBundle,
-    makeSubscriptionPlanLineItemInputCustom
-} from '../declarations/types-96.js';
-export {
+    makeSubscriptionPlanLineItemInputCustom,
     makeSubscriptionPlanLineItemInputVariant,
     makeSubscriptionPlanLineItemRequest,
     makeTextModifierRequest

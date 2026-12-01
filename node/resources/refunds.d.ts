@@ -35,6 +35,7 @@ export type {
     RefundsListParams,
     RefundListResponse,
     RefundsUpdateParams,
+    RefundDestinationsInput,
     RefundLineItemInput,
     RefundLineItemAdjustmentRefundInInput,
     RefundLineItemAdjustmentInInput,
@@ -65,7 +66,6 @@ export type {
 export type {
     Refund,
     RefundChargeInput,
-    RefundDestinationsInput,
     RefundAdjustmentReasonRequestInput,
     RefundAdjustmentAuditInput,
     RefundChargeAllocation,
@@ -109,13 +109,15 @@ export {
     makeRefundCharge,
     makeRefundDestinations,
     makeRefundLineItem,
-    makeRefundLineItemAdjustmentIn,
+    makeRefundLineItemAdjustmentIn
+} from '../declarations/types-94.js';
+export {
     makeRefundLineItemAdjustmentRefundIn,
     makeRefundTaxBreakdownRefundIn,
     makeRefundTenderAllocationInputGiftCardRedemption,
     makeRefundTenderAllocationInputPaymentIntent,
     makeRefundTenderAllocationRequest
-} from '../declarations/types-94.js';
+} from '../declarations/types-95.js';
 export { makeSplitReversalRequest } from '../declarations/types-96.js';
 export { makeUpdateRefundRequest } from '../declarations/types-98.js';
 export interface RefundsResource {

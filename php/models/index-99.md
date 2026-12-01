@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ReturnSourceSystemPreviousAttributes to ReturnInspectionAcceptanceDecidedMerchantEventData
+# ReturnDispositionPreviousAttributes to ReturnInspectionAcceptanceDecidedMerchantEventDataObject
 
+- [ReturnDispositionPreviousAttributes](ReturnDispositionPreviousAttributes.md)
+- [ReturnInspectionLineItemPreviousAttributes](ReturnInspectionLineItemPreviousAttributes.md)
 - [ReturnSourceSystemPreviousAttributes](ReturnSourceSystemPreviousAttributes.md)
 - [ReturnInspectionPreviousAttributes](ReturnInspectionPreviousAttributes.md)
 - [ReturnUnverifiedItemPreviousAttributes](ReturnUnverifiedItemPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [ReturnDispositionUpdatedInstalledMerchantsEventSource](ReturnDispositionUpdatedInstalledMerchantsEventSource.md)
 - [ReturnDispositionUpdatedInstalledMerchantsEvent](ReturnDispositionUpdatedInstalledMerchantsEvent.md)
 - [ReturnInspectionAcceptanceDecidedMerchantEventDataObject](ReturnInspectionAcceptanceDecidedMerchantEventDataObject.md)
-- [ReturnInspectionAcceptanceDecidedMerchantEventDataPreviousAttributes](ReturnInspectionAcceptanceDecidedMerchantEventDataPreviousAttributes.md)
-- [ReturnInspectionAcceptanceDecidedMerchantEventData](ReturnInspectionAcceptanceDecidedMerchantEventData.md)
 

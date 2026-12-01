@@ -9,7 +9,7 @@ import type {
 } from './types-25.js';
 import type { AddressRequest, AddressRequestInput, APIKey } from './types-0.js';
 import type { MetadataMap, MetadataRequestInput } from './types-45.js';
-import type { Sandbox } from './types-69.js';
+import type { Sandbox } from './types-70.js';
 import type {
     CreateDeliveryFulfillmentDetails,
     CreateDeliveryFulfillmentDetailsInput,

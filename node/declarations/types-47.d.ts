@@ -1,3 +1,4 @@
+import type { ResponseMeta } from './types-65.js';
 import type { Merchant } from './types-44.js';
 import type { User } from './types-81.js';
 import type { InputValue } from '../runtime.js';
@@ -35,6 +36,7 @@ import type {
     OrderGiftCardSettlementPreviousAttributes,
     OrderHandoverPreviousAttributes,
     OrderLineItemPreviousAttributes,
+    OrderEditLineAddition,
     OrderEditLineRemoval,
     OrderEditLineAdditionPreviousAttributes,
     OrderEditLineRemovalPreviousAttributes
@@ -53,16 +55,38 @@ import type { SetupCollection } from './types-70.js';
 import type { TicketedEvent, Tip, TicketedEventPreviousAttributes, TipPreviousAttributes } from './types-78.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type { PaymentActivityActor, PartnerWebhookEnvelope } from './types-52.js';
-import type { ResponseMeta } from './types-65.js';
-import type { TaxCalculationRequestPreviousAttributes, TaxCalculationRequestRequestInput } from './types-77.js';
-import type { TaxCalculationRequest, TaxCalculationRequestModelInput } from './types-76.js';
+import type {
+    TaxCalculationRequestPreviousAttributes,
+    TaxCalculationRequestRequestInput,
+    TaxCalculationRequest,
+    TaxCalculationRequestModelInput
+} from './types-77.js';
 import type { FulfillmentPreviousAttributes } from './types-29.js';
 import type { OrderTaxPreviousAttributes } from './types-50.js';
 import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
 import type { DeliverySelectionRecipientRequest, DeliverySelectionRecipientRequestInput } from './types-25.js';
 import type { SubscriptionServiceLocationRequest } from './types-75.js';
-import type { SubscriptionDeliveryDestinationRequestInput } from './types-72.js';
+import type { SubscriptionDeliveryDestinationRequestInput } from './types-73.js';
 import type { DeliveryRecipientResource, DeliveryRecipientResourcePreviousAttributes } from './types-24.js';
+/** A response containing `OnboardingVerifyEmailResult` data. */
+export type OnboardingVerifyEmailResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The merchant and user
+     * signed in by email verification, with an onboarding session token. Call GET
+     * /v1/onboarding/state for the current onboarding state and next step.
+     */
+    "data": OnboardingVerifyEmailResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 /**
  * The merchant and user signed in by email verification, with an onboarding session token. Call
  * GET /v1/onboarding/state for the current onboarding state and next step.
@@ -8181,56 +8205,3 @@ export type OrderEditCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & o
     /** Value enum: "order_edit.created". */
     "event_type"?: "order_edit.created";
 });
-/** An order line added by the enclosing edit, with its value frozen at creation. */
-export type OrderEditLineAddition = {
-    /** The catalog bundle, for a bundle line. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
-    "bundle_id"?: string;
-    /**
-     * Always zero: promotions aren't re-evaluated for added lines. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "discount_money": MoneyValue;
-    /** The line's name. */
-    "name": string;
-    /**
-     * The order line reserved by this edit. While pending, the line isn't on the order yet.
-     * Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id": string;
-    /**
-     * ID of the catalog product the item was sold from. Absent on bundle and custom lines.
-     * Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id"?: string;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Units to add. Format: int64.
-     * minimum: 1.
-     */
-    "quantity": number;
-    /** The line's SKU, when it has one. */
-    "sku"?: string;
-    /**
-     * Unit price times quantity, including modifiers. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "subtotal_money": MoneyValue;
-    /**
-     * Tax on the line, calculated through the order's tax settings. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "tax_money": MoneyValue;
-    /**
-     * What the line costs: subtotal_money minus discount_money plus additive tax. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "total_money": MoneyValue;
-    /** The kind of line, as in the request. Value enum: "variant", "bundle", "custom". */
-    "type": "variant" | "bundle" | "custom" | (string & {});
-    /**
-     * The unit price from the catalog, price list, customer pricing or request. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /** The catalog variant, for a variant line. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "variant_id"?: string;
-};

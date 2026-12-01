@@ -78,6 +78,7 @@ import type {
 } from './types-52.js';
 import type {
     PlatformFeeRulePreviousAttributes,
+    PlatformFeeCanceledEvent,
     PlatformFeeCreatedEvent,
     PlatformFeePayoutCreatedEvent,
     PlatformFeePayoutFailedEvent,
@@ -142,12 +143,7 @@ import type {
     ReturnDispositionCreatedEvent,
     ReturnDispositionUpdatedEvent
 } from './types-65.js';
-import type {
-    ReverseInvoiceManualPaymentRequestInput,
-    ReturnResolutionCreatedEvent,
-    ReturnResolutionUpdatedEvent,
-    ReturnUpdatedEvent
-} from './types-68.js';
+import type { ReverseInvoiceManualPaymentRequestInput } from './types-69.js';
 import type { UpdateInvoiceRequestInput } from './types-79.js';
 import type { WaiveInvoiceLateFeeRequestInput } from './types-81.js';
 import type {
@@ -328,10 +324,10 @@ import type {
     PaymentSplitSucceededEvent,
     PaymentSplitUpdatedEvent,
     PayoutCanceledEvent,
-    PayoutCreatedEvent,
-    PayoutDestinationArchivedEvent
+    PayoutCreatedEvent
 } from './types-56.js';
 import type {
+    PayoutDestinationArchivedEvent,
     PayoutDestinationCreatedEvent,
     PayoutDestinationDisabledEvent,
     PayoutDestinationUpdatedEvent,
@@ -339,8 +335,7 @@ import type {
     PayoutReversedEvent,
     PayoutSettingsUpdatedEvent,
     PayoutSucceededEvent,
-    PayoutUpdatedEvent,
-    PlatformFeeCanceledEvent
+    PayoutUpdatedEvent
 } from './types-57.js';
 import type {
     PromotionArchivedEvent,
@@ -369,8 +364,9 @@ import type {
     ReturnReceiptVerifiedEvent,
     ReturnReopenedEvent
 } from './types-67.js';
-import type { ShipmentCreatedEvent, ShipmentUpdatedEvent, ShopArchivedEvent } from './types-70.js';
-import type { ShopCreatedEvent, ShopUpdatedEvent } from './types-71.js';
+import type { ReturnResolutionCreatedEvent, ReturnResolutionUpdatedEvent, ReturnUpdatedEvent } from './types-68.js';
+import type { ShipmentCreatedEvent, ShipmentUpdatedEvent } from './types-70.js';
+import type { ShopArchivedEvent, ShopCreatedEvent, ShopUpdatedEvent } from './types-71.js';
 import type {
     SubscriptionActivatedEvent,
     SubscriptionCanceledEvent,
@@ -397,13 +393,9 @@ import type {
     SubscriptionPlanChangeScheduledEvent,
     SubscriptionPlanChangedEvent
 } from './types-74.js';
+import type { SubscriptionReactivatedEvent, SubscriptionRenewalUpcomingEvent, SubscriptionResumedEvent } from './types-75.js';
 import type {
-    SubscriptionReactivatedEvent,
-    SubscriptionRenewalUpcomingEvent,
-    SubscriptionResumedEvent,
-    SubscriptionTrialEndingEvent
-} from './types-75.js';
-import type {
+    SubscriptionTrialEndingEvent,
     SubscriptionUpdatedEvent,
     TaxCalculationCallbackActivatedEvent,
     TaxCalculationCallbackArchivedEvent,

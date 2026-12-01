@@ -1,6 +1,6 @@
+import type { MoneyValuePreviousAttributes, MoneyValue, MoneyValueInput } from './types-46.js';
 import type {
     OrderLineSubscriptionOfferDiscount,
-    OrderLineSubscriptionOfferDiscountPreviousAttributes,
     OrderGiftCardEstimatePreviousAttributes,
     OrderGiftCardSelectionPreviousAttributes,
     OrderGiftCardSettlementPreviousAttributes,
@@ -39,7 +39,6 @@ import type { PartnerWebhookEnvelope, PaymentAttemptGiftCardRedemption, PaymentA
 import type { PricingAmountsPreviousAttributes } from './types-59.js';
 import type { TicketedEventPreviousAttributes, TipPreviousAttributes } from './types-78.js';
 import type { WebhookOrder } from './types-82.js';
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-46.js';
 import type { PaymentErrorSummary } from './types-53.js';
 import type { PendingPaymentAction } from './types-57.js';
 import type { PaymentSourceCredential, PaymentSourceCredentialInput } from './types-56.js';
@@ -49,6 +48,22 @@ import type { DeliveryChargeTaxCalculationRequest } from './types-19.js';
 import type { TaxBreakdown } from './types-76.js';
 import type { TaxReverseCharge, TaxJurisdiction } from './types-77.js';
 import type { Address } from './types-0.js';
+export type OrderLineSubscriptionOfferDiscountPreviousAttributes = {
+    /**
+     * Fixed amount the promotion is set to take off, in the order's currency. Depending on the
+     * promotion's allocation it can apply to each eligible unit, so a charge can take off more.
+     * Present for an amount-off promotion, and absent for a percentage. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "amount_off_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Percentage the promotion takes off each charge. Present for a percent-off promotion, and
+     * absent for a fixed amount. anyOf[1] (Value): number. Percentage the promotion takes off each
+     * charge. Present for a percent-off promotion, and absent for a fixed amount. multipleOf:
+     * 0.0001. anyOf[2] (Value): null.
+     */
+    "percent_off"?: ((number) | (null));
+};
 /**
  * A subscription offer attached to an order line item, with its name, discount, and billing
  * interval options.
@@ -15386,5 +15401,3 @@ export type OrderTaxLocationFullAddressRequest = ({
      */
     "state"?: string;
 });
-/** A full street address you supply as an order's tax location. */
-export type OrderTaxLocationFullAddressRequestInput = OrderTaxLocationFullAddressRequest;

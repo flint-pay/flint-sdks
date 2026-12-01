@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PlatformFeeUpdatedEventRequest to BalanceTransactionUpdatedInstalledMerchantsEvent
+# PlatformFeeUpdatedEventDataPreviousAttributes to BalanceTransactionUpdatedInstalledMerchantsEventData
 
+- [PlatformFeeUpdatedEventDataPreviousAttributes](PlatformFeeUpdatedEventDataPreviousAttributes.md)
+- [PlatformFeeUpdatedEventData](PlatformFeeUpdatedEventData.md)
 - [PlatformFeeUpdatedEventRequest](PlatformFeeUpdatedEventRequest.md)
 - [ReportFailedEventDataObjectPendingDownload](ReportFailedEventDataObjectPendingDownload.md)
 - [ReportFailedEventDataObjectPending](ReportFailedEventDataObjectPending.md)
@@ -100,6 +102,4 @@
 - [BalanceTransactionUpdatedInstalledMerchantsEventDataObject](BalanceTransactionUpdatedInstalledMerchantsEventDataObject.md)
 - [BalanceTransactionUpdatedInstalledMerchantsEventDataPreviousAttributes](BalanceTransactionUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
 - [BalanceTransactionUpdatedInstalledMerchantsEventData](BalanceTransactionUpdatedInstalledMerchantsEventData.md)
-- [BalanceTransactionUpdatedInstalledMerchantsEventSource](BalanceTransactionUpdatedInstalledMerchantsEventSource.md)
-- [BalanceTransactionUpdatedInstalledMerchantsEvent](BalanceTransactionUpdatedInstalledMerchantsEvent.md)
 

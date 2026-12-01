@@ -73,10 +73,11 @@ export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js'
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { UpdateRiskRuleRequestInput } from '../declarations/types-81.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateRiskRuleRequest } from '../declarations/types-87.js';
+export { makeCreateRiskRuleRequest } from '../declarations/types-88.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeRiskPredicateNodeAllRequest, makeRiskPredicateNodeAnyRequest } from '../declarations/types-95.js';
 export {
+    makeRiskPredicateNodeAllRequest,
+    makeRiskPredicateNodeAnyRequest,
     makeRiskPredicateNodeComparisonRequest,
     makeRiskPredicateNodeInListRequest,
     makeRiskPredicateNodeInRequest,

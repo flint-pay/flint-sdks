@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleImage to GiftCardFundingDisposition
+# DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient to FulfillmentEvent
 
+- [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchaseRecipient.md)
+- [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchase](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleGiftCardPurchase.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleImage](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleImage.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleInventoryDemandsItem](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleInventoryDemandsItem.md)
 - [DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleModifiersItemCatalogText](DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemBundleModifiersItemCatalogText.md)
@@ -100,6 +102,4 @@
 - [DisputeResponseSessionClientSession](DisputeResponseSessionClientSession.md)
 - [DisputeResponseSession](DisputeResponseSession.md)
 - [FulfillmentEvent](FulfillmentEvent.md)
-- [CreateGiftCardResult](CreateGiftCardResult.md)
-- [GiftCardFundingDisposition](GiftCardFundingDisposition.md)
 

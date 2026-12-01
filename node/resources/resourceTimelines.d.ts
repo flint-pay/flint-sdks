@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { RequestOptions, ResourceTimeline, ResourceTimelineResponse } from '../declarations/types-64.js';
-import type { ResourceTimelinesGetParams } from '../declarations/types-65.js';
+import type { RequestOptions, ResourceTimeline } from '../declarations/types-64.js';
+import type { ResourceTimelineResponse, ResourceTimelinesGetParams } from '../declarations/types-65.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
@@ -19,8 +19,10 @@ export type {
 } from '../runtime.js';
 export type {
     ResourceTimelinesGetParams,
+    ResourceTimelineResponse,
     ResourceTimelineWebhookEventEntry,
     ReturnActor,
+    ResourceTimelineWebhookDeliveryAttemptEntry,
     ResponseMeta,
     ResponseWarning
 } from '../declarations/types-65.js';
@@ -28,12 +30,10 @@ export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type {
     RequestOptions,
     ResourceTimeline,
-    ResourceTimelineResponse,
     ResourceTimelineEntry,
     ResourceTimelineAPIRequestEntry,
     ResourceReference,
     ResourceTimelineFieldChange,
-    ResourceTimelineWebhookDeliveryAttemptEntry,
     ResourceTimelineImageMutationEntry,
     ResourceTimelinePoolAttestationEntry,
     ResourceTimelineLicenseKeyRestrictionChangeEntry

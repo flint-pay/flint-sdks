@@ -67,9 +67,9 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-62.j
 export type { UpdateDeliveryZoneRequestInput } from '../declarations/types-79.js';
 export type { DeliveryLocationSetsDeleteParams } from '../declarations/types-20.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateDeliveryZoneRequest } from '../declarations/types-85.js';
-export { makeDeliveryCountryConditionRequest } from '../declarations/types-88.js';
+export { makeCreateDeliveryZoneRequest } from '../declarations/types-86.js';
 export {
+    makeDeliveryCountryConditionRequest,
     makeDeliveryDistanceRequest,
     makeDeliveryPostalCodeConditionRequest,
     makeDeliveryPostalCodeValueRequest,

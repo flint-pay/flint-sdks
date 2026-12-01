@@ -29,6 +29,52 @@ import type { OrderGiftCardAllocation, OrderGiftCardAllocationPreviousAttributes
 import type { CreateRefundRequestInput } from './types-13.js';
 import type { UpdateRefundRequestInput } from './types-80.js';
 import type { GetReturnResolutionResponse } from './types-29.js';
+/**
+ * Default refund destinations for payment intent and gift card redemption allocations planned by
+ * Flint. Each tender type defaults to original when omitted.
+ */
+export type RefundDestinations = {
+    /**
+     * Where gift card redemption value is refunded. original credits the original gift card;
+     * new_gift_card issues new gift cards, including when the original is closed or cannot accept
+     * the full credit. Default: "original". Value enum: "original", "new_gift_card".
+     */
+    "gift_card_redemption"?: "original" | "new_gift_card" | (string & {});
+    /**
+     * Default destination for every payment intent allocation Flint plans for this refund.
+     * original returns value to the payment; new_gift_card issues store credit on new Flint gift
+     * cards. Payment intent store credit requires a succeeded USD card, Apple Pay, Google Pay, or
+     * Link payment that belongs to an order, with no open chargeback. Affirm, ACH debit, other
+     * payment options, non-USD payments, and payments without an order return INVALID_REQUEST with
+     * a NOT_ALLOWED detail. Payment chargebacks use the existing dispute refusal. Gift card
+     * redemption destinations are unaffected by the payment restrictions. Default: "original".
+     * Value enum: "original", "new_gift_card".
+     */
+    "payment_intent"?: "original" | "new_gift_card" | (string & {});
+};
+/**
+ * Default refund destinations for payment intent and gift card redemption allocations planned by
+ * Flint. Each tender type defaults to original when omitted.
+ */
+export type RefundDestinationsInput = {
+    /**
+     * Where gift card redemption value is refunded. original credits the original gift card;
+     * new_gift_card issues new gift cards, including when the original is closed or cannot accept
+     * the full credit. Default: "original". Value enum: "original", "new_gift_card".
+     */
+    "gift_card_redemption"?: "original" | "new_gift_card";
+    /**
+     * Default destination for every payment intent allocation Flint plans for this refund.
+     * original returns value to the payment; new_gift_card issues store credit on new Flint gift
+     * cards. Payment intent store credit requires a succeeded USD card, Apple Pay, Google Pay, or
+     * Link payment that belongs to an order, with no open chargeback. Affirm, ACH debit, other
+     * payment options, non-USD payments, and payments without an order return INVALID_REQUEST with
+     * a NOT_ALLOWED detail. Payment chargebacks use the existing dispute refusal. Gift card
+     * redemption destinations are unaffected by the payment restrictions. Default: "original".
+     * Value enum: "original", "new_gift_card".
+     */
+    "payment_intent"?: "original" | "new_gift_card";
+};
 export type RefundFailedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -17052,35 +17098,4 @@ export type RememberedBuyer = {
      * (Value): string. Value enum: "revoke".
      */
     "supported_actions": Array<"revoke" | (string & {})>;
-};
-/** A response containing `RememberedBuyer` data. */
-export type RememberedBuyerResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. An email remembered
-     * after a checkout code. This identity never opens saved cards; the buyer must confirm another
-     * code. Ended identities are not found. Tokens work only at the business and in the live or
-     * sandbox environment that received them.
-     */
-    "data": RememberedBuyer;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * An identity token held by this checkout's backend. A token identifies the buyer and never
- * authorizes saved cards.
- */
-export type RememberedBuyerTokenRequest = {
-    /**
-     * Token returned by a successful confirmation with remember_buyer. Send it only in the body.
-     * minLength: 47. maxLength: 47. pattern: ^rbt_[A-Za-z0-9_-]{43}$.
-     */
-    "remembered_buyer_token": string;
 };

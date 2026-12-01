@@ -1,8 +1,8 @@
 import type { LineItemInventoryDemandPreviousAttributes } from './types-41.js';
 import type { ResponseMeta, ReturnActivity, ReturnDisposition } from './types-65.js';
 import type { ReturnInspection, ReturnLineItem, ReturnPolicy, ReturnPolicyRevision } from './types-66.js';
-import type { ReturnReason, ReturnReceipt, ReturnResolution } from './types-67.js';
-import type { ReturnResource } from './types-68.js';
+import type { ReturnReason, ReturnReceipt } from './types-67.js';
+import type { ReturnResolution, ReturnResource } from './types-68.js';
 import type { Address, AcceptFulfillmentRequestInput } from './types-0.js';
 import type { MetadataMap } from './types-45.js';
 import type { InputValue } from '../runtime.js';

@@ -1,4 +1,4 @@
-<!-- Package 8.0.0-beta.14; API 2026-09-07 -->
+<!-- Package 8.0.0-beta.15; API 2026-09-07 -->
 
 # Partner app OAuth
 

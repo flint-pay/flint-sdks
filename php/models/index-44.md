@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# SubscriptionDelivery to BuyerSubscription
+# SubscriptionDeliveryMethodSummary to BuyerSubscriptionScheduledPlanChange
 
+- [SubscriptionDeliveryMethodSummary](SubscriptionDeliveryMethodSummary.md)
+- [SubscriptionDeliveryDestination](SubscriptionDeliveryDestination.md)
 - [SubscriptionDelivery](SubscriptionDelivery.md)
 - [SubscriptionDeliveryHold](SubscriptionDeliveryHold.md)
 - [SubscriptionGiftRecipient](SubscriptionGiftRecipient.md)
@@ -100,6 +102,4 @@
 - [BuyerExpandedSubscriptionPlanSummary](BuyerExpandedSubscriptionPlanSummary.md)
 - [BuyerSubscriptionPlanChangeOption](BuyerSubscriptionPlanChangeOption.md)
 - [BuyerSubscriptionScheduledPlanChange](BuyerSubscriptionScheduledPlanChange.md)
-- [BuyerSubscriptionServiceLocation](BuyerSubscriptionServiceLocation.md)
-- [BuyerSubscription](BuyerSubscription.md)
 

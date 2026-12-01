@@ -31,7 +31,7 @@ export type { Credentials } from '../declarations/types-15.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export { makeCreateDemoSessionRequest } from '../declarations/types-85.js';
+export { makeCreateDemoSessionRequest } from '../declarations/types-86.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeResetDemoSessionRequest } from '../declarations/types-95.js';
 export interface DemoSessionsResource {

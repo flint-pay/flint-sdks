@@ -168,7 +168,8 @@ export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js'
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { UpdateDeliveryMethodRequestInput } from '../declarations/types-79.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeAddRiskListItemsRequest, makeBuyerInstructionsConfigRequest } from '../declarations/types-83.js';
+export { makeAddRiskListItemsRequest } from '../declarations/types-83.js';
+export { makeBuyerInstructionsConfigRequest } from '../declarations/types-84.js';
 export {
     makeCreateDeliveryMethodRequest,
     makeCreateDeliveryMethodRequestLocalDelivery,
@@ -180,13 +181,13 @@ export {
     makeDeliveryBlackoutIntervalRequest,
     makeDeliveryBusinessDayRangeRequest,
     makeDeliveryCalculatedPricingStrategyRequest,
-    makeDeliveryCallbackPricingStrategyRequest,
+    makeDeliveryCallbackPricingStrategyRequest
+} from '../declarations/types-88.js';
+export {
     makeDeliveryCallerSuppliedPricingStrategyRequest,
     makeDeliveryCountryConditionRequest,
     makeDeliveryCustomerBooleanCondition,
-    makeDeliveryCustomerSegmentCondition
-} from '../declarations/types-88.js';
-export {
+    makeDeliveryCustomerSegmentCondition,
     makeDeliveryDistanceRequest,
     makeDeliveryDistanceUnitPriceRequest,
     makeDeliveryEligibilityExpressionRequest,
@@ -223,13 +224,13 @@ export {
     makeDeliveryPricingStrategyRequest,
     makeDeliveryPricingTierBandRequest,
     makeDeliveryRadiusConditionRequest,
-    makeDeliveryRadiusOrigin,
+    makeDeliveryRadiusOrigin
+} from '../declarations/types-89.js';
+export {
     makeDeliveryRateTablePricingStrategyCreateRequest,
     makeDeliveryRateTablePricingStrategyRequest,
     makeDeliveryRecipientRequirementRequest,
-    makeDeliveryScheduleWindowRuleRequest
-} from '../declarations/types-89.js';
-export {
+    makeDeliveryScheduleWindowRuleRequest,
     makeDeliveryStateConditionRequest,
     makeDeliveryTieredPricingStrategyInputQuantityOrMoney,
     makeDeliveryTieredPricingStrategyInputWeight,

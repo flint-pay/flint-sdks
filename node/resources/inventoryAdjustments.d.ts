@@ -68,9 +68,9 @@ export {
 export {
     makeInventoryAdjustmentConditionChangeLineRequest,
     makeInventoryAdjustmentQuantityLineRequest,
-    makeInventoryAdjustmentSetLineRequest
-} from '../declarations/types-90.js';
-export { makeInventorySourceSystemRequest } from '../declarations/types-91.js';
+    makeInventoryAdjustmentSetLineRequest,
+    makeInventorySourceSystemRequest
+} from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export interface InventoryAdjustmentsResource {
     /**

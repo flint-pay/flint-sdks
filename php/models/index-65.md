@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# BundleArchivedMerchantEventDataActor to DeliveryLocationSummaryResourcePreviousAttributes
+# BalanceTransactionUpdatedInstalledMerchantsEventSource to DeliveryPlanPreviousAttributes
 
+- [BalanceTransactionUpdatedInstalledMerchantsEventSource](BalanceTransactionUpdatedInstalledMerchantsEventSource.md)
+- [BalanceTransactionUpdatedInstalledMerchantsEvent](BalanceTransactionUpdatedInstalledMerchantsEvent.md)
 - [BundleArchivedMerchantEventDataActor](BundleArchivedMerchantEventDataActor.md)
 - [BundleArchivedMerchantEventDataObject](BundleArchivedMerchantEventDataObject.md)
 - [CategoryReferencePreviousAttributes](CategoryReferencePreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [DeliveryArrivalEstimatePreviousAttributes](DeliveryArrivalEstimatePreviousAttributes.md)
 - [BuyerInstructionsConfigPreviousAttributes](BuyerInstructionsConfigPreviousAttributes.md)
 - [DeliveryPlanPreviousAttributes](DeliveryPlanPreviousAttributes.md)
-- [DeliveryLocalDeliveryDetailsPreviousAttributes](DeliveryLocalDeliveryDetailsPreviousAttributes.md)
-- [DeliveryLocationSummaryResourcePreviousAttributes](DeliveryLocationSummaryResourcePreviousAttributes.md)
 

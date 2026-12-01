@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PaymentMethodArchivedMerchantEventDataPreviousAttributes to PayoutReversedInstalledMerchantsEventDataPreviousAttributes
+# PaymentMethodActivatedInstalledMerchantsEvent to PayoutReversedMerchantEvent
 
+- [PaymentMethodActivatedInstalledMerchantsEvent](PaymentMethodActivatedInstalledMerchantsEvent.md)
+- [PaymentMethodArchivedMerchantEventDataObject](PaymentMethodArchivedMerchantEventDataObject.md)
 - [PaymentMethodArchivedMerchantEventDataPreviousAttributes](PaymentMethodArchivedMerchantEventDataPreviousAttributes.md)
 - [PaymentMethodArchivedMerchantEventData](PaymentMethodArchivedMerchantEventData.md)
 - [PaymentMethodArchivedMerchantEventRequest](PaymentMethodArchivedMerchantEventRequest.md)
@@ -100,6 +102,4 @@
 - [PayoutReversedMerchantEventData](PayoutReversedMerchantEventData.md)
 - [PayoutReversedMerchantEventRequest](PayoutReversedMerchantEventRequest.md)
 - [PayoutReversedMerchantEvent](PayoutReversedMerchantEvent.md)
-- [PayoutReversedInstalledMerchantsEventDataObject](PayoutReversedInstalledMerchantsEventDataObject.md)
-- [PayoutReversedInstalledMerchantsEventDataPreviousAttributes](PayoutReversedInstalledMerchantsEventDataPreviousAttributes.md)
 
