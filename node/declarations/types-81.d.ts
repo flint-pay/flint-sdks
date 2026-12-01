@@ -1,10 +1,21 @@
-import type { MoneyValueInput, MoneyValue } from './types-46.js';
-import type { MetadataPatchRequest, MetadataPatchRequestInput } from './types-45.js';
+import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-42.js';
+import type { MoneyValue, MoneyValueInput } from './types-46.js';
+import type { ReturnReplacementTaxRequest, ReturnReplacementTaxRequestInput } from './types-68.js';
 import type {
-    UpdateReturnReplacementLineItemRequest,
-    UpdateReturnResolutionAdjustmentRequest,
-    UpdateReturnReplacementLineItemRequestInput
-} from './types-80.js';
+    TaxCalculationRequest,
+    TaxIdentityPatch,
+    TaxSettingsRequest,
+    TaxIdentityPatchInput,
+    TaxSettingsRequestInput
+} from './types-77.js';
+import type { OrderDraftLineItemTaxCalculationRequestModelInput } from './types-47.js';
+import type { UpdateReturnReplacementLineItemInputBundle, UpdateReturnReplacementLineItemInputBundleInput } from './types-80.js';
+import type {
+    MetadataPatchRequestInput,
+    MetadataPatchRequest,
+    MerchantSignupTermsAcceptanceRequest,
+    MerchantSignupTermsAcceptanceRequestInput
+} from './types-45.js';
 import type {
     GetReturnResolutionResponse,
     GetReturnResponse,
@@ -19,8 +30,7 @@ import type {
     CheckoutSettingsRequestInput,
     CheckoutTaxConfig,
     CheckoutTipConfig,
-    CheckoutTaxConfigRequestInput,
-    CheckoutTipConfigRequestInput
+    CheckoutTaxConfigRequestInput
 } from './types-7.js';
 import type {
     CustomerAccountSettings,
@@ -40,8 +50,14 @@ import type { PaymentLimitSettingsPatch, PaymentLimitSettingsPatchInput } from '
 import type { PaymentSettingsPatch, PaymentSettingsPatchInput } from './types-56.js';
 import type { PromotionSettings, PromotionSettingsRequestInput } from './types-61.js';
 import type { ReceiptSettingsPatch, ReceiptSettingsPatchInput } from './types-62.js';
-import type { SubscriptionSettings, SubscriptionSettingsRequestInput } from './types-75.js';
-import type { TaxIdentityPatch, TaxSettingsRequest, TaxIdentityPatchInput, TaxSettingsRequestInput } from './types-77.js';
+import type {
+    SubscriptionSettings,
+    SubscriptionSettingsRequestInput,
+    SubscriptionTaxRequest,
+    SubscriptionTaxRequestInput,
+    TaxCalculationCallbackConfigurationPatchRequest,
+    TaxCalculationCallbackConfigurationPatchRequestInput
+} from './types-76.js';
 import type { TippingSettingsPatch, TippingSettingsPatchInput } from './types-78.js';
 import type {
     CheckoutBuyerFieldsPatchRequest,
@@ -57,40 +73,573 @@ import type {
     CheckoutRedirectsRequestInput
 } from './types-6.js';
 import type { ImageRequest, ImageRequestInput } from './types-32.js';
-import type { ShopListingPatchRequest, ShopListingPatchRequestInput } from './types-71.js';
+import type {
+    ShopListingPatchRequest,
+    ShopPaymentPatchRequest,
+    ShopListingPatchRequestInput,
+    ShopPaymentPatchRequestInput
+} from './types-71.js';
+import type { CheckoutTipConfigRequestInput } from './types-8.js';
 import type {
     SubscriptionIntervalOption,
     SubscriptionIntervalOptionRequestInput,
+    SubscriptionPlanChangeOption,
+    SubscriptionPlanChangeOptionRequestInput,
+    SubscriptionGiftRecipientRequestInput
+} from './types-74.js';
+import type { OrderLineItemModifierRequest, OrderLineItemTax, OrderLineItemModifierRequestModelInput } from './types-48.js';
+import type { OrderLineItemTaxRequestInput } from './types-49.js';
+import type {
     SubscriptionEndAfterCycles,
     SubscriptionEndAfterCyclesRequestInput,
     SubscriptionDeliveryRequest,
     SubscriptionEndAfterRequest,
     SubscriptionGiftRecipientRequest,
     SubscriptionDeliveryRequestInput,
-    SubscriptionEndAfterRequestInput,
-    SubscriptionGiftRecipientRequestInput
+    SubscriptionEndAfterRequestInput
 } from './types-73.js';
-import type {
-    OrderLineItemModifierRequest,
-    OrderLineItemTax,
-    OrderLineItemModifierRequestModelInput,
-    OrderLineItemTaxRequestInput
-} from './types-48.js';
-import type { SubscriptionPlanChangeOption, SubscriptionPlanChangeOptionRequestInput } from './types-74.js';
 import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-58.js';
 import type { SubscriptionBillingScheduleUpdateRequest, SubscriptionBillingScheduleUpdateRequestInput } from './types-72.js';
-import type {
-    SubscriptionTaxRequest,
-    SubscriptionTaxRequestInput,
-    TaxCalculationCallbackConfigurationPatchRequest,
-    TaxCalculationCallbackConfigurationPatchRequestInput
-} from './types-76.js';
 import type { WebhookSigningMethod, WebhookSigningMethodInput } from './types-82.js';
 import type { WorkloadIdentityClaimConditionRequest, WorkloadIdentityClaimConditionRequestInput } from './types-83.js';
-import type { MerchantSignupTermsAcceptanceRequest, MerchantSignupTermsAcceptanceRequestInput } from './types-44.js';
-import type { ResponseMeta } from './types-65.js';
-import type { Package } from './types-50.js';
-import type { Shipment } from './types-70.js';
+/** The `custom` variant of `UpdateReturnReplacementLineItemInput`. */
+export type UpdateReturnReplacementLineItemInputCustom = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /** Description of the replacement item. minLength: 1. */
+    "description"?: string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment": LineItemFulfillmentRequest;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name": string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /**
+     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
+     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
+     */
+    "return_replacement_line_item_id"?: string;
+    /** SKU of the replacement item. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
+     * an unambiguous original calculation for matching returned merchandise at the original
+     * destination. Automatic and callback orders calculate their own tax. External tax for
+     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
+     */
+    "tax"?: ReturnReplacementTaxRequest;
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "custom".
+     */
+    "type": "custom" | (string & {});
+    /**
+     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
+     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "custom".
+     */
+    "type": unknown;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment": LineItemFulfillmentRequest;
+}));
+/** The `custom` variant of `UpdateReturnReplacementLineItemInput`. */
+export type UpdateReturnReplacementLineItemInputCustomInput = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /** Description of the replacement item. minLength: 1. */
+    "description"?: string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment": LineItemFulfillmentRequestModelInput;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name": string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /**
+     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
+     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
+     */
+    "return_replacement_line_item_id"?: string;
+    /** SKU of the replacement item. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
+     * an unambiguous original calculation for matching returned merchandise at the original
+     * destination. Automatic and callback orders calculate their own tax. External tax for
+     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
+     */
+    "tax"?: ReturnReplacementTaxRequestInput;
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "custom".
+     */
+    "type": "custom";
+    /**
+     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
+     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & (({
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "custom".
+     */
+    "type": "custom";
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment": LineItemFulfillmentRequestModelInput;
+})
+    & (({
+    "variant_id"?: never;
+}) & ({
+    "bundle_id"?: never;
+})));
+/** The `variant` variant of `UpdateReturnReplacementLineItemInput`. */
+export type UpdateReturnReplacementLineItemInputVariant = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /** Description of the replacement item. minLength: 1. */
+    "description"?: string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment"?: LineItemFulfillmentRequest;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /**
+     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
+     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
+     */
+    "return_replacement_line_item_id"?: string;
+    /** SKU of the replacement item. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
+     * an unambiguous original calculation for matching returned merchandise at the original
+     * destination. Automatic and callback orders calculate their own tax. External tax for
+     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
+     */
+    "tax"?: ReturnReplacementTaxRequest;
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant".
+     */
+    "type": "variant" | (string & {});
+    /**
+     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
+     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    /**
+     * External tax calculation for this catalog replacement. Its taxability comes from the
+     * catalog. calculation (Required): {@link TaxCalculationRequest}. A tax calculation you supply
+     * for a draft order line item, made of tax components and a price mode.
+     */
+    "tax"?: {
+        /**
+         * A tax calculation you supply for a draft order line item, made of tax components and a
+         * price mode.
+         */
+        "calculation": TaxCalculationRequest;
+    };
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant".
+     */
+    "type": unknown;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+}));
+/** The `variant` variant of `UpdateReturnReplacementLineItemInput`. */
+export type UpdateReturnReplacementLineItemInputVariantInput = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /** Description of the replacement item. minLength: 1. */
+    "description"?: string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment"?: LineItemFulfillmentRequestModelInput;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /**
+     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
+     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
+     */
+    "return_replacement_line_item_id"?: string;
+    /** SKU of the replacement item. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
+     * an unambiguous original calculation for matching returned merchandise at the original
+     * destination. Automatic and callback orders calculate their own tax. External tax for
+     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
+     */
+    "tax"?: ReturnReplacementTaxRequestInput;
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant".
+     */
+    "type": "variant";
+    /**
+     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
+     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    /**
+     * External tax calculation for this catalog replacement. Its taxability comes from the
+     * catalog. calculation (Required): {@link OrderDraftLineItemTaxCalculationRequestModelInput}.
+     * A tax calculation you supply for a draft order line item, made of tax components and a price
+     * mode.
+     */
+    "tax"?: {
+        /**
+         * A tax calculation you supply for a draft order line item, made of tax components and a
+         * price mode.
+         */
+        "calculation": OrderDraftLineItemTaxCalculationRequestModelInput;
+    };
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant".
+     */
+    "type": "variant";
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    "bundle_id"?: never;
+}) & ({
+    "name"?: never;
+}) & ({
+    "fulfillment"?: never;
+})));
+/**
+ * A replacement item to keep or add when updating a return resolution. Include
+ * `return_replacement_line_item_id` to keep an existing one.
+ */
+export type UpdateReturnReplacementLineItemRequest = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /** Description of the replacement item. minLength: 1. */
+    "description"?: string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment"?: LineItemFulfillmentRequest;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /**
+     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
+     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
+     */
+    "return_replacement_line_item_id"?: string;
+    /** SKU of the replacement item. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
+     * an unambiguous original calculation for matching returned merchandise at the original
+     * destination. Automatic and callback orders calculate their own tax. External tax for
+     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
+     */
+    "tax"?: ReturnReplacementTaxRequest;
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant", "bundle", "custom".
+     */
+    "type": "variant" | "bundle" | "custom" | (string & {});
+    /**
+     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
+     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & ((Exclude<UpdateReturnReplacementLineItemInputVariant & object, readonly unknown[]>)
+    | (Exclude<UpdateReturnReplacementLineItemInputBundle & object, readonly unknown[]>)
+    | (Exclude<UpdateReturnReplacementLineItemInputCustom & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * A replacement item to keep or add when updating a return resolution. Include
+ * `return_replacement_line_item_id` to keep an existing one.
+ */
+export type UpdateReturnReplacementLineItemRequestInput = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /** Description of the replacement item. minLength: 1. */
+    "description"?: string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment"?: LineItemFulfillmentRequestModelInput;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /**
+     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
+     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
+     */
+    "return_replacement_line_item_id"?: string;
+    /** SKU of the replacement item. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
+     * an unambiguous original calculation for matching returned merchandise at the original
+     * destination. Automatic and callback orders calculate their own tax. External tax for
+     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
+     */
+    "tax"?: ReturnReplacementTaxRequestInput;
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant", "bundle", "custom".
+     */
+    "type": "variant" | "bundle" | "custom";
+    /**
+     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
+     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & ((Exclude<UpdateReturnReplacementLineItemInputVariantInput & object, readonly unknown[]>)
+    | (Exclude<UpdateReturnReplacementLineItemInputBundleInput & object, readonly unknown[]>)
+    | (Exclude<UpdateReturnReplacementLineItemInputCustomInput & object, readonly unknown[]>));
+/** The request body for: Update return. minProperties: 1. */
+export type UpdateReturnRequestInput = {
+    /**
+     * Optional version of the Return. A stale value returns VERSION_CONFLICT with the current
+     * Return version. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
+     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
+     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
+     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
+     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
+     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
+     * the key, and an empty object makes no change; send null for the whole field to clear all
+     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
+     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
+     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
+     * (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequestInput) | (null));
+};
+/**
+ * A fee or credit to keep or add when updating a return resolution. Include
+ * `return_resolution_adjustment_id` to update an existing one.
+ */
+export type UpdateReturnResolutionAdjustmentRequest = {
+    /**
+     * What the fee or credit is for. Value enum: "return_shipping_fee", "restocking_fee",
+     * "other_fee", "goodwill_credit", "price_correction", "other".
+     */
+    "adjustment_type": "return_shipping_fee"
+        | "restocking_fee"
+        | "other_fee"
+        | "goodwill_credit"
+        | "price_correction"
+        | "other"
+        | (string & {});
+    /**
+     * Amount that counts toward the resolution. It can't exceed `assessed_amount_money`, and is
+     * zero when the adjustment is waived. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code.
+     */
+    "applied_amount_money": MoneyValue;
+    /**
+     * Amount the fee or credit comes to before any waiver. Same currency as
+     * `applied_amount_money`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "assessed_amount_money": MoneyValue;
+    /**
+     * Why the adjustment was made. Value enum: "return_policy", "inspection_result",
+     * "return_shipping_cost", "customer_service", "manual_correction", "other".
+     */
+    "reason": "return_policy"
+        | "inspection_result"
+        | "return_shipping_cost"
+        | "customer_service"
+        | "manual_correction"
+        | "other"
+        | (string & {});
+    /** Optional detail about `reason`, kept with the record. minLength: 1. */
+    "reason_message"?: string;
+    /**
+     * ID of the Return line a deduction applies to. Absent when it applies to the resolution as a
+     * whole. minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
+     */
+    "return_line_item_id"?: string;
+    /**
+     * Keep this member ID when updating an existing adjustment. Omit it to create a new
+     * adjustment. minLength: 1. Example: "retadj_01KEZF7C00EX1XSCX7WSCDKSZZ".
+     */
+    "return_resolution_adjustment_id"?: string;
+    /**
+     * Whether the adjustment counts toward the buyer's value. A waived adjustment applies zero.
+     * Value enum: "applied", "waived".
+     */
+    "status"?: "applied" | "waived" | (string & {});
+    /**
+     * Whether the adjustment reduces or increases what the buyer receives. Value enum:
+     * "deduction", "credit".
+     */
+    "value_effect": "deduction" | "credit" | (string & {});
+    /**
+     * Why the adjustment was waived. Value enum: "policy_override", "merchant_review",
+     * "customer_service", "other".
+     */
+    "waiver_reason"?: "policy_override" | "merchant_review" | "customer_service" | "other" | (string & {});
+    /** Detail about `waiver_reason`. minLength: 1. */
+    "waiver_reason_message"?: string;
+};
 /**
  * A fee or credit to keep or add when updating a return resolution. Include
  * `return_resolution_adjustment_id` to update an existing one.
@@ -564,7 +1113,9 @@ export type UpdateSettingsRequest = ({
     "payment_limits"?: ((PaymentLimitSettingsPatch) | (null));
     /**
      * Patch object: fields you send are applied, fields you omit are unchanged. Changes the
-     * statement text for new payments. Changes to the statement text for new payments.
+     * statement text for new payments. Changes to the statement text for new payments. When
+     * payments_account.owner is merchant, changing or clearing the descriptor returns 409
+     * ACTION_NOT_ALLOWED with reason managed_externally.
      */
     "payments"?: PaymentSettingsPatch;
     /**
@@ -709,7 +1260,9 @@ export type UpdateSettingsRequestInput = ({
     "payment_limits"?: ((PaymentLimitSettingsPatchInput) | (null));
     /**
      * Patch object: fields you send are applied, fields you omit are unchanged. Changes the
-     * statement text for new payments. Changes to the statement text for new payments.
+     * statement text for new payments. Changes to the statement text for new payments. When
+     * payments_account.owner is merchant, changing or clearing the descriptor returns 409
+     * ACTION_NOT_ALLOWED with reason managed_externally.
      */
     "payments"?: PaymentSettingsPatchInput;
     /**
@@ -917,9 +1470,11 @@ export type UpdateShopRequest = ({
      * Patch object: fields you send are applied, fields you omit are unchanged. Checkout payment
      * configuration. Send null to remove every value you set in this section. anyOf[1] (Value):
      * {@link CheckoutPaymentConfig}. Payment settings you supply when creating a checkout session:
-     * the enabled payment options and a note shown with payment. anyOf[2] (Value): null.
+     * the enabled payment options and a note shown with payment. anyOf[2] (Value): {@link
+     * ShopPaymentPatchRequest}. Changes to the shop’s checkout payment settings. anyOf[3] (Value):
+     * null.
      */
-    "payments"?: ((CheckoutPaymentConfig) | (null));
+    "payments"?: ((CheckoutPaymentConfig) | (ShopPaymentPatchRequest) | (null) | (unknown));
     /**
      * Patch object: fields you send are applied, fields you omit are unchanged. Checkout promotion
      * configuration. Send null to remove every value you set in this section. anyOf[1] (Value):
@@ -1048,9 +1603,10 @@ export type UpdateShopRequestInput = ({
      * configuration. Send null to remove every value you set in this section. anyOf[1] (Value):
      * {@link CheckoutPaymentConfigRequestInput}. Payment settings you supply when creating a
      * checkout session: the enabled payment options and a note shown with payment. anyOf[2]
-     * (Value): null.
+     * (Value): {@link ShopPaymentPatchRequestInput}. Changes to the shop’s checkout payment
+     * settings. anyOf[3] (Value): null.
      */
-    "payments"?: ((CheckoutPaymentConfigRequestInput) | (null));
+    "payments"?: ((CheckoutPaymentConfigRequestInput) | (ShopPaymentPatchRequestInput) | (null));
     /**
      * Patch object: fields you send are applied, fields you omit are unchanged. Checkout promotion
      * configuration. Send null to remove every value you set in this section. anyOf[1] (Value):
@@ -3950,77 +4506,3 @@ export type VoidPackageRequestInput = {
     /** Your internal note explaining this action. Not included in buyer emails. minLength: 1. */
     "reason_message"?: string;
 };
-/** The request body for: Void shipment. */
-export type VoidShipmentRequestInput = VoidPackageRequestInput;
-/** A response containing `VoidShipmentResult` data. */
-export type VoidShipmentResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The voided shipment and
-     * its affected packages. The shipment is the primary resource and expected_version target.
-     */
-    "data": VoidShipmentResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * The voided shipment and its affected packages. The shipment is the primary resource and
- * expected_version target.
- */
-export type VoidShipmentResult = {
-    /**
-     * The shipment's packages after the void, each with status `voided`. Packages that were
-     * already voided are included. [] (Value): {@link Package}. A package within a shipment.
-     */
-    "packages": Array<Package>;
-    /**
-     * The shipment after the void, with status `voided`. A shipment carrying fulfilled order
-     * items.
-     */
-    "shipment": Shipment;
-};
-/** The request body for: Waive an unpaid invoice late fee. */
-export type WaiveInvoiceLateFeeRequest = {
-    /** Your note explaining this action. minLength: 1. maxLength: 4096. */
-    "reason_message": string;
-};
-/** The request body for: Waive an unpaid invoice late fee. */
-export type WaiveInvoiceLateFeeRequestInput = WaiveInvoiceLateFeeRequest;
-/** The request body for: Waive return line inspection. */
-export type WaiveReturnLineInspectionRequest = {
-    /**
-     * Optional. The Return's current version, not the line's; a stale value returns 409
-     * VERSION_CONFLICT. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Why inspection is being waived. Value enum: "policy_override", "trusted_in_store_handoff",
-     * "merchant_review", "other".
-     */
-    "reason": "policy_override" | "trusted_in_store_handoff" | "merchant_review" | "other" | (string & {});
-    /** Optional detail about `reason`, kept with the record. minLength: 1. */
-    "reason_message"?: string;
-};
-/** The request body for: Waive return line inspection. */
-export type WaiveReturnLineInspectionRequestInput = {
-    /**
-     * Optional. The Return's current version, not the line's; a stale value returns 409
-     * VERSION_CONFLICT. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Why inspection is being waived. Value enum: "policy_override", "trusted_in_store_handoff",
-     * "merchant_review", "other".
-     */
-    "reason": "policy_override" | "trusted_in_store_handoff" | "merchant_review" | "other";
-    /** Optional detail about `reason`, kept with the record. minLength: 1. */
-    "reason_message"?: string;
-};
-export type WaiveReturnLineInspectionResponse = GetReturnResponse;

@@ -51,7 +51,7 @@ export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js'
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateReturnReasonRequest } from '../declarations/types-87.js';
+export { makeCreateReturnReasonRequest } from '../declarations/types-88.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeUpdateReturnReasonRequest } from '../declarations/types-98.js';
 export interface ReturnReasonsResource {

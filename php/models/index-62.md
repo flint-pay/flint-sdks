@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# ResolvedShopCheckout to MerchantBillingBalanceUpdatedEventDataObject
+# PartnerAuthorizePreview to ImportCanceledEventDataPreviousAttributes
 
+- [PartnerAuthorizePreview](PartnerAuthorizePreview.md)
+- [ReturnProcessResult](ReturnProcessResult.md)
+- [LicenseKeyPoolKeyRemoval](LicenseKeyPoolKeyRemoval.md)
+- [LicenseKeyPoolRemovals](LicenseKeyPoolRemovals.md)
+- [BuyerSubscriptionRenewalResult](BuyerSubscriptionRenewalResult.md)
+- [SubscriptionRenewalResult](SubscriptionRenewalResult.md)
+- [ResolvedPaymentLinkCheckout](ResolvedPaymentLinkCheckout.md)
 - [ResolvedShopCheckout](ResolvedShopCheckout.md)
 - [RetryOrderEditRefundResult](RetryOrderEditRefundResult.md)
 - [LicenseKeyWithKey](LicenseKeyWithKey.md)
@@ -95,11 +102,4 @@
 - [GiftCardImportAllowanceUsedUpEventRequest](GiftCardImportAllowanceUsedUpEventRequest.md)
 - [ImportCanceledEventDataObject](ImportCanceledEventDataObject.md)
 - [ImportCanceledEventDataPreviousAttributes](ImportCanceledEventDataPreviousAttributes.md)
-- [ImportCanceledEventData](ImportCanceledEventData.md)
-- [ImportCanceledEventRequest](ImportCanceledEventRequest.md)
-- [ImportCompletedEventDataObject](ImportCompletedEventDataObject.md)
-- [ImportCompletedEventDataPreviousAttributes](ImportCompletedEventDataPreviousAttributes.md)
-- [ImportCompletedEventData](ImportCompletedEventData.md)
-- [ImportCompletedEventRequest](ImportCompletedEventRequest.md)
-- [MerchantBillingBalanceUpdatedEventDataObject](MerchantBillingBalanceUpdatedEventDataObject.md)
 

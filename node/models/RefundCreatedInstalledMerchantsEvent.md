@@ -47,7 +47,7 @@ Field definitions: [BuyerRefund.credit_adjustment_money](../models/BuyerRefund.m
 
 ### RefundCreatedInstalledMerchantsEvent.data.object.metadata
 
-Field definitions: [CancelOrderEditResult.order.metadata](../models/CancelOrderEditResult.md#cancelordereditresultordermetadata).
+Field definitions: [CheckoutSession.metadata](../models/CheckoutSession.md#checkoutsessionmetadata).
 
 ### RefundCreatedInstalledMerchantsEvent.data.object.refunded_tip_money
 

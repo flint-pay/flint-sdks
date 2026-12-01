@@ -1,14 +1,11 @@
-import type {
-    MerchantSignupWithAuthorizationCodes,
-    MerchantSignupVersionRequestInput,
-    MerchantReadinessPreviousAttributes
-} from './types-44.js';
+import type { LicenseKeyVersionRequestInput } from './types-41.js';
+import type { MerchantSignup, MerchantReadinessPreviousAttributes } from './types-44.js';
 import type { ResponseMeta, ReturnActor } from './types-65.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateMerchantSignupRequestInput, CreateModifierGroupRequestInput } from './types-12.js';
 import type { VerifyMerchantSignupRequestInput } from './types-81.js';
 import type { SimulateMerchantRequestInput } from './types-71.js';
-import type { UpdateMerchantRequestInput, UpdateModifierGroupRequestInput } from './types-79.js';
+import type { UpdateMerchantRequestInput, UpdateModifierGroupRequestInput } from './types-80.js';
 import type { AddressPreviousAttributes } from './types-0.js';
 import type { ImageAttachmentPreviousAttributes, InlineModifierGroupRequest, InlineModifierGroupRequestInput } from './types-32.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
@@ -17,6 +14,83 @@ import type { WebhookMerchant } from './types-82.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type { TextModifierConfig, TextModifierConfigPreviousAttributes } from './types-78.js';
 import type { DisputesAcceptParams } from './types-27.js';
+/**
+ * Flint's merchant terms the owner accepts by entering the code, fixed when the signup was
+ * created.
+ */
+export type MerchantSignupTerms = {
+    /** Where the terms are published. Link to it beside the checkbox in your form. */
+    "url": string;
+    /** The terms version. Send it as `terms_acceptance.merchant_terms_version` on verify. */
+    "version": string;
+};
+/**
+ * The owner's acceptance of Flint's merchant terms, recorded at verify. Flint also stores the IP
+ * address and user agent you reported; they aren't returned.
+ */
+export type MerchantSignupTermsAcceptance = {
+    /** When the owner accepted the terms. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "accepted_at": string;
+    /** The terms version accepted. */
+    "merchant_terms_version": string;
+};
+/**
+ * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
+ * The platform terms oblige you to show it and to report real values.
+ */
+export type MerchantSignupTermsAcceptanceRequest = {
+    /**
+     * The owner's browser IP address, IPv4 or IPv6. Request logs redact it. minLength: 2.
+     * maxLength: 64.
+     */
+    "ip_address": string;
+    /** Must equal the signup's `merchant_terms.version`. minLength: 1. */
+    "merchant_terms_version": string;
+    /**
+     * The owner's browser user agent, 1 to 1,024 characters. Request logs redact it. minLength: 1.
+     * maxLength: 1024.
+     */
+    "user_agent": string;
+};
+/**
+ * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
+ * The platform terms oblige you to show it and to report real values.
+ */
+export type MerchantSignupTermsAcceptanceRequestInput = MerchantSignupTermsAcceptanceRequest;
+/**
+ * The request body for: Cancel a merchant signup; Mint new authorization codes for a merchant
+ * signup; Send a new merchant signup code.
+ */
+export type MerchantSignupVersionRequestInput = LicenseKeyVersionRequestInput;
+/**
+ * A completed merchant signup with the authorization codes to exchange for its grants' tokens. A
+ * platform's request to create a merchant for an owner, who confirms it with a code Flint emails
+ * them. Once verified, it is the record of the owner's consent, kept for as long as the merchant
+ * exists.
+ */
+export type MerchantSignupWithAuthorizationCodes = ({})
+    & (Exclude<MerchantSignup & object, readonly unknown[]>)
+    & ({
+    /**
+     * When the codes in this response expire, 5 minutes after they were minted. Present with them.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "authorization_codes_expire_at"?: string;
+    /**
+     * Exchange it at POST /v1/oauth/token for the live grant's tokens, with the code_verifier for
+     * the signup's code_challenge and without redirect_uri. Present when the signup installed in
+     * live mode and the code was minted by this request. Single use. An idempotent replay
+     * withholds it: mint new codes with rotate-authorization-codes.
+     */
+    "live_authorization_code"?: string;
+    /**
+     * Exchange it at POST /v1/oauth/token for the test grant's tokens, with the code_verifier for
+     * the signup's code_challenge and without redirect_uri. Present when the signup installed in
+     * test mode and the code was minted by this request. Single use. An idempotent replay
+     * withholds it: mint new codes with rotate-authorization-codes.
+     */
+    "test_authorization_code"?: string;
+});
 /** A response containing `MerchantSignupWithAuthorizationCodes` data. */
 export type MerchantSignupWithAuthorizationCodesResponse = {
     /**
@@ -7176,791 +7250,3 @@ export type ModifierSetGroupRequestInput = ({
 })
     & ((Exclude<ModifierSetGroupInputExistingInput & object, readonly unknown[]>)
     | (Exclude<ModifierSetGroupInputInlineInput & object, readonly unknown[]>));
-/** A page of `ModifierSet` objects. */
-export type ModifierSetListResponse = {
-    /**
-     * Modifier sets matching the request filters for this page. [] (Value): {@link ModifierSet}. A
-     * reusable collection of customization groups.
-     */
-    "data": Array<ModifierSet>;
-    /**
-     * Response metadata, including API version, trace identifier, and warnings when present.
-     * Metadata returned with a response: the `api_version`, `trace_id`, whether an idempotent
-     * request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Pass this token as page_token to read the next page with the same filters. Absent when there
-     * are no more results.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, useful when contacting Flint support. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type ModifierSetPreviousAttributes = {
-    /**
-     * When the modifier set was created, as an RFC3339 timestamp. anyOf[1] (Value): string. When
-     * the modifier set was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Caller-owned identifier for this resource in an external system. anyOf[1] (Value): string.
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842". anyOf[2] (Value): null.
-     */
-    "external_reference_id"?: ((string) | (null));
-    /**
-     * Identifier of the merchant that owns this modifier set. anyOf[1] (Value): string. Identifier
-     * of the merchant that owns this modifier set. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * anyOf[2] (Value): null.
-     */
-    "merchant_id"?: ((string) | (null));
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. anyOf[1] (Value):
-     * {@link MetadataMap}. anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataMap) | (null));
-    /**
-     * Ordered group entries in this set, including the full content of reusable groups and groups
-     * owned by the set. anyOf[1] (Value): Array of {@link ModifierSetGroupPreviousAttributes}.
-     * Ordered group entries in this set, including the full content of reusable groups and groups
-     * owned by the set. anyOf[1][] (Value): {@link ModifierSetGroupPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "modifier_groups"?: ((Array<ModifierSetGroupPreviousAttributes>) | (null));
-    /**
-     * Stable identifier of the modifier set assigned to catalog items. anyOf[1] (Value): string.
-     * Stable identifier of the modifier set assigned to catalog items. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR". anyOf[2] (Value): null.
-     */
-    "modifier_set_id"?: ((string) | (null));
-    /**
-     * Name used to identify this modifier set. anyOf[1] (Value): string. Name used to identify
-     * this modifier set. anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
-     * sets remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * anyOf[1] (Value): string. Lifecycle status of the modifier set. Only active sets can be
-     * offered to buyers; archived sets remain readable and cannot be edited. Value enum: "active",
-     * "inactive", "archived". anyOf[2] (Value): null.
-     */
-    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-    /**
-     * When the modifier set or any group it contains last changed, as an RFC3339 timestamp.
-     * anyOf[1] (Value): string. When the modifier set or any group it contains last changed, as an
-     * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
-     * null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Version of the modifier set, including the groups it contains. anyOf[1] (Value): integer.
-     * Version of the modifier set, including the groups it contains. Format: uint64. minimum: 1.
-     * anyOf[2] (Value): null.
-     */
-    "version"?: ((number) | (null));
-};
-/** A response containing `ModifierSet` data. */
-export type ModifierSetResponse = {
-    /**
-     * The modifier set returned by this operation. A reusable collection of customization groups.
-     */
-    "data": ModifierSet;
-    /**
-     * Response metadata, including API version, trace identifier, and warnings when present.
-     * Metadata returned with a response: the `api_version`, `trace_id`, whether an idempotent
-     * request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, useful when contacting Flint support. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type ModifierSetUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at"?: string;
-            "external_reference_id"?: string;
-            "merchant_id"?: string;
-            "metadata"?: MetadataMap;
-            "modifier_groups": Array<ModifierSetGroup>;
-            "modifier_set_id": string;
-            "name": string;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "updated_at"?: string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_groups"?: ((Array<ModifierSetGroupPreviousAttributes>) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "modifier_set.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at"?: string;
-            "external_reference_id"?: string;
-            "merchant_id"?: string;
-            "metadata"?: MetadataMap;
-            "modifier_groups": Array<ModifierSetGroup>;
-            "modifier_set_id": string;
-            "name": string;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "updated_at"?: string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_groups"?: ((Array<ModifierSetGroupPreviousAttributes>) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "modifier_set.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "modifier_set.updated";
-});
-/**
- * The `modifier_set.updated` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type ModifierSetUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Optional): string. When the modifier set was created,
-     * as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.merchant_id
-     * (Optional): string. Identifier of the merchant that owns this modifier set. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them. object.modifier_groups (Required): Array
-     * of {@link ModifierSetGroup}. Ordered group entries in this set, including the full content
-     * of reusable groups and groups owned by the set. object.modifier_groups[] (Value): {@link
-     * ModifierSetGroup}. A modifier group as it appears in a modifier set, with its selection
-     * limits, display options, and per-modifier overrides. object.modifier_set_id (Required):
-     * string. Stable identifier of the modifier set assigned to catalog items. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR". object.name (Required): string. Name used to identify this
-     * modifier set. object.status (Required): string. Lifecycle status of the modifier set. Only
-     * active sets can be offered to buyers; archived sets remain readable and cannot be edited.
-     * Value enum: "active", "inactive", "archived". object.updated_at (Optional): string. When the
-     * modifier set or any group it contains last changed, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Version of
-     * the modifier set, including the groups it contains. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object and {@link ModifierSetPreviousAttributes}. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.created_at (Optional): string or null. When the
-     * modifier set was created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
-     * (Value): string. When the modifier set was created, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this modifier set. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier
-     * of the merchant that owns this modifier set. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
-     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
-     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
-     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
-     * previous_attributes.modifier_groups (Optional): Array of {@link
-     * ModifierSetGroupPreviousAttributes} or null. Ordered group entries in this set, including
-     * the full content of reusable groups and groups owned by the set.
-     * previous_attributes.modifier_groups.anyOf[1] (Value): Array of {@link
-     * ModifierSetGroupPreviousAttributes}. Ordered group entries in this set, including the full
-     * content of reusable groups and groups owned by the set.
-     * previous_attributes.modifier_groups.anyOf[1][] (Value): {@link
-     * ModifierSetGroupPreviousAttributes}. previous_attributes.modifier_groups.anyOf[2] (Value):
-     * null. previous_attributes.modifier_set_id (Optional): string or null. Stable identifier of
-     * the modifier set assigned to catalog items. previous_attributes.modifier_set_id.anyOf[1]
-     * (Value): string. Stable identifier of the modifier set assigned to catalog items. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Name used to identify this modifier
-     * set. previous_attributes.name.anyOf[1] (Value): string. Name used to identify this modifier
-     * set. previous_attributes.name.anyOf[2] (Value): null. previous_attributes.status (Optional):
-     * string or null. Lifecycle status of the modifier set. Only active sets can be offered to
-     * buyers; archived sets remain readable and cannot be edited. Value enum: "active",
-     * "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string. Lifecycle
-     * status of the modifier set. Only active sets can be offered to buyers; archived sets remain
-     * readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the modifier set or any group it contains last changed, as
-     * an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When the
-     * modifier set or any group it contains last changed, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Version of the modifier set,
-     * including the groups it contains. previous_attributes.version.anyOf[1] (Value): integer.
-     * Version of the modifier set, including the groups it contains. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Optional): string. When the modifier set was created, as an RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". external_reference_id
-         * (Optional): string. Caller-owned identifier for this resource in an external system.
-         * maxLength: 255. Example: "warehouse-1842". merchant_id (Optional): string. Identifier of
-         * the merchant that owns this modifier set. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-         * metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty
-         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
-         * be written through the public API. Caller-owned key-value data stored on a resource.
-         * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the
-         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
-         * satisfy them. modifier_groups (Required): Array of {@link ModifierSetGroup}. Ordered
-         * group entries in this set, including the full content of reusable groups and groups
-         * owned by the set. modifier_groups[] (Value): {@link ModifierSetGroup}. A modifier group
-         * as it appears in a modifier set, with its selection limits, display options, and
-         * per-modifier overrides. modifier_set_id (Required): string. Stable identifier of the
-         * modifier set assigned to catalog items. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". name
-         * (Required): string. Name used to identify this modifier set. status (Required): string.
-         * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-         * archived sets remain readable and cannot be edited. Value enum: "active", "inactive",
-         * "archived". updated_at (Optional): string. When the modifier set or any group it
-         * contains last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Version of the modifier set,
-         * including the groups it contains. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * When the modifier set was created, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z".
-             */
-            "created_at"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Identifier of the merchant that owns this modifier set. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id"?: string;
-            /**
-             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
-             * reserved for Flint, are not returned, and cannot be written through the public API.
-             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
-             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
-             * and MetadataPatchInput; maps written before those limits may not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /**
-             * Ordered group entries in this set, including the full content of reusable groups and
-             * groups owned by the set. [] (Value): {@link ModifierSetGroup}. A modifier group as
-             * it appears in a modifier set, with its selection limits, display options, and
-             * per-modifier overrides.
-             */
-            "modifier_groups": Array<ModifierSetGroup>;
-            /**
-             * Stable identifier of the modifier set assigned to catalog items. Example:
-             * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             */
-            "modifier_set_id": string;
-            /** Name used to identify this modifier set. */
-            "name": string;
-            /**
-             * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-             * archived sets remain readable and cannot be edited. Value enum: "active",
-             * "inactive", "archived".
-             */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /**
-             * When the modifier set or any group it contains last changed, as an RFC3339
-             * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "updated_at"?: string;
-            /**
-             * Version of the modifier set, including the groups it contains. Format: uint64.
-             * minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. created_at (Optional): string or null. When the
-         * modifier set was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string.
-         * When the modifier set was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. external_reference_id
-         * (Optional): string or null. Caller-owned identifier for this resource in an external
-         * system. external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. merchant_id (Optional): string or null.
-         * Identifier of the merchant that owns this modifier set. merchant_id.anyOf[1] (Value):
-         * string. Identifier of the merchant that owns this modifier set. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
-         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
-         * be written through the public API. metadata.anyOf[1] (Value): {@link MetadataMap}.
-         * metadata.anyOf[2] (Value): null. modifier_groups (Optional): Array of {@link
-         * ModifierSetGroupPreviousAttributes} or null. Ordered group entries in this set,
-         * including the full content of reusable groups and groups owned by the set.
-         * modifier_groups.anyOf[1] (Value): Array of {@link ModifierSetGroupPreviousAttributes}.
-         * Ordered group entries in this set, including the full content of reusable groups and
-         * groups owned by the set. modifier_groups.anyOf[1][] (Value): {@link
-         * ModifierSetGroupPreviousAttributes}. modifier_groups.anyOf[2] (Value): null.
-         * modifier_set_id (Optional): string or null. Stable identifier of the modifier set
-         * assigned to catalog items. modifier_set_id.anyOf[1] (Value): string. Stable identifier
-         * of the modifier set assigned to catalog items. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-         * modifier_set_id.anyOf[2] (Value): null. name (Optional): string or null. Name used to
-         * identify this modifier set. name.anyOf[1] (Value): string. Name used to identify this
-         * modifier set. name.anyOf[2] (Value): null. status (Optional): string or null. Lifecycle
-         * status of the modifier set. Only active sets can be offered to buyers; archived sets
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Lifecycle status of the modifier set. Only active sets
-         * can be offered to buyers; archived sets remain readable and cannot be edited. Value
-         * enum: "active", "inactive", "archived". status.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. When the modifier set or any group it contains last changed,
-         * as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When the modifier set or
-         * any group it contains last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
-         * or null. Version of the modifier set, including the groups it contains. version.anyOf[1]
-         * (Value): integer. Version of the modifier set, including the groups it contains. Format:
-         * uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * When the modifier set was created, as an RFC3339 timestamp. anyOf[1] (Value):
-             * string. When the modifier set was created, as an RFC3339 timestamp. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Identifier of the merchant that owns this modifier set. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this modifier set. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
-             * reserved for Flint, are not returned, and cannot be written through the public API.
-             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Ordered group entries in this set, including the full content of reusable groups and
-             * groups owned by the set. anyOf[1] (Value): Array of {@link
-             * ModifierSetGroupPreviousAttributes}. Ordered group entries in this set, including
-             * the full content of reusable groups and groups owned by the set. anyOf[1][] (Value):
-             * {@link ModifierSetGroupPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "modifier_groups"?: ((Array<ModifierSetGroupPreviousAttributes>) | (null));
-            /**
-             * Stable identifier of the modifier set assigned to catalog items. anyOf[1] (Value):
-             * string. Stable identifier of the modifier set assigned to catalog items. Example:
-             * "ms_01KEZF7C007EWZVVFAWVJJM8NR". anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Name used to identify this modifier set. anyOf[1] (Value): string. Name used to
-             * identify this modifier set. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-             * archived sets remain readable and cannot be edited. Value enum: "active",
-             * "inactive", "archived". anyOf[1] (Value): string. Lifecycle status of the modifier
-             * set. Only active sets can be offered to buyers; archived sets remain readable and
-             * cannot be edited. Value enum: "active", "inactive", "archived". anyOf[2] (Value):
-             * null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * When the modifier set or any group it contains last changed, as an RFC3339
-             * timestamp. anyOf[1] (Value): string. When the modifier set or any group it contains
-             * last changed, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Version of the modifier set, including the groups it contains. anyOf[1] (Value):
-             * integer. Version of the modifier set, including the groups it contains. Format:
-             * uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "modifier_set.updated". */
-    "event_type"?: "modifier_set.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `modifier_set.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type ModifierSetUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Optional): string. When the modifier set was created,
-     * as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.merchant_id
-     * (Optional): string. Identifier of the merchant that owns this modifier set. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}.
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them. object.modifier_groups (Required): Array
-     * of {@link ModifierSetGroup}. Ordered group entries in this set, including the full content
-     * of reusable groups and groups owned by the set. object.modifier_groups[] (Value): {@link
-     * ModifierSetGroup}. A modifier group as it appears in a modifier set, with its selection
-     * limits, display options, and per-modifier overrides. object.modifier_set_id (Required):
-     * string. Stable identifier of the modifier set assigned to catalog items. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR". object.name (Required): string. Name used to identify this
-     * modifier set. object.status (Required): string. Lifecycle status of the modifier set. Only
-     * active sets can be offered to buyers; archived sets remain readable and cannot be edited.
-     * Value enum: "active", "inactive", "archived". object.updated_at (Optional): string. When the
-     * modifier set or any group it contains last changed, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Version of
-     * the modifier set, including the groups it contains. Format: uint64. minimum: 1.
-     * previous_attributes (Optional): object and {@link ModifierSetPreviousAttributes}. Previous
-     * values of changed top-level fields in data.object, at this delivery's API version. Nested
-     * changes include the whole previous top-level value. A value is null when the field was
-     * absent before the change. Omitted when Flint did not record the previous state, including
-     * synthetic test events. previous_attributes.created_at (Optional): string or null. When the
-     * modifier set was created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
-     * (Value): string. When the modifier set was created, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this modifier set. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier
-     * of the merchant that owns this modifier set. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
-     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
-     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
-     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
-     * previous_attributes.modifier_groups (Optional): Array of {@link
-     * ModifierSetGroupPreviousAttributes} or null. Ordered group entries in this set, including
-     * the full content of reusable groups and groups owned by the set.
-     * previous_attributes.modifier_groups.anyOf[1] (Value): Array of {@link
-     * ModifierSetGroupPreviousAttributes}. Ordered group entries in this set, including the full
-     * content of reusable groups and groups owned by the set.
-     * previous_attributes.modifier_groups.anyOf[1][] (Value): {@link
-     * ModifierSetGroupPreviousAttributes}. previous_attributes.modifier_groups.anyOf[2] (Value):
-     * null. previous_attributes.modifier_set_id (Optional): string or null. Stable identifier of
-     * the modifier set assigned to catalog items. previous_attributes.modifier_set_id.anyOf[1]
-     * (Value): string. Stable identifier of the modifier set assigned to catalog items. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2] (Value): null.
-     * previous_attributes.name (Optional): string or null. Name used to identify this modifier
-     * set. previous_attributes.name.anyOf[1] (Value): string. Name used to identify this modifier
-     * set. previous_attributes.name.anyOf[2] (Value): null. previous_attributes.status (Optional):
-     * string or null. Lifecycle status of the modifier set. Only active sets can be offered to
-     * buyers; archived sets remain readable and cannot be edited. Value enum: "active",
-     * "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string. Lifecycle
-     * status of the modifier set. Only active sets can be offered to buyers; archived sets remain
-     * readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When the modifier set or any group it contains last changed, as
-     * an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string. When the
-     * modifier set or any group it contains last changed, as an RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Version of the modifier set,
-     * including the groups it contains. previous_attributes.version.anyOf[1] (Value): integer.
-     * Version of the modifier set, including the groups it contains. Format: uint64. minimum: 1.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Optional): string. When the modifier set was created, as an RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". external_reference_id
-         * (Optional): string. Caller-owned identifier for this resource in an external system.
-         * maxLength: 255. Example: "warehouse-1842". merchant_id (Optional): string. Identifier of
-         * the merchant that owns this modifier set. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-         * metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty
-         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
-         * be written through the public API. Caller-owned key-value data stored on a resource.
-         * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the
-         * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
-         * satisfy them. modifier_groups (Required): Array of {@link ModifierSetGroup}. Ordered
-         * group entries in this set, including the full content of reusable groups and groups
-         * owned by the set. modifier_groups[] (Value): {@link ModifierSetGroup}. A modifier group
-         * as it appears in a modifier set, with its selection limits, display options, and
-         * per-modifier overrides. modifier_set_id (Required): string. Stable identifier of the
-         * modifier set assigned to catalog items. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". name
-         * (Required): string. Name used to identify this modifier set. status (Required): string.
-         * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-         * archived sets remain readable and cannot be edited. Value enum: "active", "inactive",
-         * "archived". updated_at (Optional): string. When the modifier set or any group it
-         * contains last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Version of the modifier set,
-         * including the groups it contains. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * When the modifier set was created, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z".
-             */
-            "created_at"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Identifier of the merchant that owns this modifier set. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id"?: string;
-            /**
-             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
-             * reserved for Flint, are not returned, and cannot be written through the public API.
-             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
-             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
-             * and MetadataPatchInput; maps written before those limits may not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /**
-             * Ordered group entries in this set, including the full content of reusable groups and
-             * groups owned by the set. [] (Value): {@link ModifierSetGroup}. A modifier group as
-             * it appears in a modifier set, with its selection limits, display options, and
-             * per-modifier overrides.
-             */
-            "modifier_groups": Array<ModifierSetGroup>;
-            /**
-             * Stable identifier of the modifier set assigned to catalog items. Example:
-             * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             */
-            "modifier_set_id": string;
-            /** Name used to identify this modifier set. */
-            "name": string;
-            /**
-             * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-             * archived sets remain readable and cannot be edited. Value enum: "active",
-             * "inactive", "archived".
-             */
-            "status": "active" | "inactive" | "archived" | (string & {});
-            /**
-             * When the modifier set or any group it contains last changed, as an RFC3339
-             * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "updated_at"?: string;
-            /**
-             * Version of the modifier set, including the groups it contains. Format: uint64.
-             * minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. created_at (Optional): string or null. When the
-         * modifier set was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string.
-         * When the modifier set was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. external_reference_id
-         * (Optional): string or null. Caller-owned identifier for this resource in an external
-         * system. external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. merchant_id (Optional): string or null.
-         * Identifier of the merchant that owns this modifier set. merchant_id.anyOf[1] (Value):
-         * string. Identifier of the merchant that owns this modifier set. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
-         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
-         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
-         * be written through the public API. metadata.anyOf[1] (Value): {@link MetadataMap}.
-         * metadata.anyOf[2] (Value): null. modifier_groups (Optional): Array of {@link
-         * ModifierSetGroupPreviousAttributes} or null. Ordered group entries in this set,
-         * including the full content of reusable groups and groups owned by the set.
-         * modifier_groups.anyOf[1] (Value): Array of {@link ModifierSetGroupPreviousAttributes}.
-         * Ordered group entries in this set, including the full content of reusable groups and
-         * groups owned by the set. modifier_groups.anyOf[1][] (Value): {@link
-         * ModifierSetGroupPreviousAttributes}. modifier_groups.anyOf[2] (Value): null.
-         * modifier_set_id (Optional): string or null. Stable identifier of the modifier set
-         * assigned to catalog items. modifier_set_id.anyOf[1] (Value): string. Stable identifier
-         * of the modifier set assigned to catalog items. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-         * modifier_set_id.anyOf[2] (Value): null. name (Optional): string or null. Name used to
-         * identify this modifier set. name.anyOf[1] (Value): string. Name used to identify this
-         * modifier set. name.anyOf[2] (Value): null. status (Optional): string or null. Lifecycle
-         * status of the modifier set. Only active sets can be offered to buyers; archived sets
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Lifecycle status of the modifier set. Only active sets
-         * can be offered to buyers; archived sets remain readable and cannot be edited. Value
-         * enum: "active", "inactive", "archived". status.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. When the modifier set or any group it contains last changed,
-         * as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When the modifier set or
-         * any group it contains last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version (Optional): integer
-         * or null. Version of the modifier set, including the groups it contains. version.anyOf[1]
-         * (Value): integer. Version of the modifier set, including the groups it contains. Format:
-         * uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * When the modifier set was created, as an RFC3339 timestamp. anyOf[1] (Value):
-             * string. When the modifier set was created, as an RFC3339 timestamp. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Identifier of the merchant that owns this modifier set. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this modifier set. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
-             * reserved for Flint, are not returned, and cannot be written through the public API.
-             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * Ordered group entries in this set, including the full content of reusable groups and
-             * groups owned by the set. anyOf[1] (Value): Array of {@link
-             * ModifierSetGroupPreviousAttributes}. Ordered group entries in this set, including
-             * the full content of reusable groups and groups owned by the set. anyOf[1][] (Value):
-             * {@link ModifierSetGroupPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "modifier_groups"?: ((Array<ModifierSetGroupPreviousAttributes>) | (null));
-            /**
-             * Stable identifier of the modifier set assigned to catalog items. anyOf[1] (Value):
-             * string. Stable identifier of the modifier set assigned to catalog items. Example:
-             * "ms_01KEZF7C007EWZVVFAWVJJM8NR". anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Name used to identify this modifier set. anyOf[1] (Value): string. Name used to
-             * identify this modifier set. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Lifecycle status of the modifier set. Only active sets can be offered to buyers;
-             * archived sets remain readable and cannot be edited. Value enum: "active",
-             * "inactive", "archived". anyOf[1] (Value): string. Lifecycle status of the modifier
-             * set. Only active sets can be offered to buyers; archived sets remain readable and
-             * cannot be edited. Value enum: "active", "inactive", "archived". anyOf[2] (Value):
-             * null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * When the modifier set or any group it contains last changed, as an RFC3339
-             * timestamp. anyOf[1] (Value): string. When the modifier set or any group it contains
-             * last changed, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Version of the modifier set, including the groups it contains. anyOf[1] (Value):
-             * integer. Version of the modifier set, including the groups it contains. Format:
-             * uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "modifier_set.updated". */
-    "event_type"?: "modifier_set.updated";
-});

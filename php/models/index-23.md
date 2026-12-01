@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# PartnerAppPaymentSplitsInput to PaymentLimitSettingsInput
+# PartnerAppMerchantReadinessInput to PaymentIntentUpdatedMerchantEventInput
 
+- [PartnerAppMerchantReadinessInput](PartnerAppMerchantReadinessInput.md)
+- [PartnerAppMerchantReadinessAxisInput](PartnerAppMerchantReadinessAxisInput.md)
+- [PartnerAppMerchantReadinessAxisPreviousAttributesInput](PartnerAppMerchantReadinessAxisPreviousAttributesInput.md)
+- [PartnerAppMerchantReadinessPreviousAttributesInput](PartnerAppMerchantReadinessPreviousAttributesInput.md)
 - [PartnerAppPaymentSplitsInput](PartnerAppPaymentSplitsInput.md)
 - [PartnerAppPaymentSplitsPreviousAttributesInput](PartnerAppPaymentSplitsPreviousAttributesInput.md)
 - [PartnerAppPaymentSplitsRequestInput](PartnerAppPaymentSplitsRequestInput.md)
@@ -98,8 +102,4 @@
 - [PaymentIntentSucceededMerchantEventInput](PaymentIntentSucceededMerchantEventInput.md)
 - [PaymentIntentUpdatedInstalledMerchantsEventInput](PaymentIntentUpdatedInstalledMerchantsEventInput.md)
 - [PaymentIntentUpdatedMerchantEventInput](PaymentIntentUpdatedMerchantEventInput.md)
-- [PaymentIntentWithActionInput](PaymentIntentWithActionInput.md)
-- [PaymentIntentWithCollectionInput](PaymentIntentWithCollectionInput.md)
-- [PaymentIntentWithCollectionResponseInput](PaymentIntentWithCollectionResponseInput.md)
-- [PaymentLimitSettingsInput](PaymentLimitSettingsInput.md)
 

@@ -1,11 +1,11 @@
-import { d8180 as c0 } from '../descriptors/data/359.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
-import { d10804 as c1, d10805 as c2, d10806 as c3, d10810 as c4, d10811 as c5, d10812 as c6, d10813 as c7, d10814 as c8 } from '../descriptors/data/513.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
-import { d10822 as c9, d10823 as c10, d10824 as c11, d10825 as c12 } from '../descriptors/data/514.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
-import { d10804 as d10804 } from '../descriptors/data/513.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d8185 as c0 } from '../descriptors/data/359.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d10813 as c1, d10814 as c2, d10815 as c3, d10819 as c4, d10820 as c5, d10821 as c6, d10822 as c7, d10823 as c8 } from '../descriptors/data/514.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d10831 as c9, d10832 as c10, d10833 as c11, d10834 as c12 } from '../descriptors/data/515.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d10813 as d10813 } from '../descriptors/data/514.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d10804;
+const read = d10813;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["PromotionRuleGroupRequest"]:c1(),["PromotionRuleRequest"]:c2(),["PromotionRuleValueRequest"]:c3(),["SharedCodec2528"]:c4(),["SharedCodec2529"]:c5(),["SharedCodec2530"]:c6(),["SharedCodec2531"]:c7(),["SharedCodec2532"]:c8(),["SharedCodec2602"]:c9(),["SharedCodec2603"]:c10(),["SharedCodec2604"]:c11(),["SharedCodec2605"]:c12()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["MoneyValue"]:c0(),["PromotionRuleGroupRequest"]:c1(),["PromotionRuleRequest"]:c2(),["PromotionRuleValueRequest"]:c3(),["SharedCodec2530"]:c4(),["SharedCodec2531"]:c5(),["SharedCodec2532"]:c6(),["SharedCodec2533"]:c7(),["SharedCodec2534"]:c8(),["SharedCodec2604"]:c9(),["SharedCodec2605"]:c10(),["SharedCodec2606"]:c11(),["SharedCodec2607"]:c12()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makePromotionRuleGroupRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

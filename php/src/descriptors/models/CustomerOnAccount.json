@@ -1,0 +1,1 @@
+{"shared":"CustomerOnAccount","phpRepresentation":{"kind":"record","fields":{"credit_limit_money":{"kind":"nullable","value":{"kind":"entity","name":"MoneyValue"}},"enabled":{"kind":"value","type":"bool"}}},"dependencies":["CustomerOnAccount","MoneyValue","SharedCodec140"]}

@@ -4,7 +4,9 @@ import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from 
 import type {
     ReturnSourceSystemRequest,
     ReturnSourceSystemRequestInput,
+    ReturnReplacementLineItemRequest,
     ReturnResolutionAdjustmentRequest,
+    ReturnReplacementLineItemRequestInput,
     ReturnResolutionAdjustmentRequestInput,
     ReturnResolution,
     ReturnResource,
@@ -13,7 +15,9 @@ import type {
     ReturnUnverifiedItemInput,
     ReturnUnverifiedItemPreviousAttributes,
     ReturnSourceSystemPreviousAttributes,
-    ReturnResolutionPreviousAttributes
+    ReturnResolutionPreviousAttributes,
+    ReturnReplacementTaxRequest,
+    ReturnReplacementTaxRequestInput
 } from './types-68.js';
 import type {
     ReturnDisposition,
@@ -21,13 +25,13 @@ import type {
     ReturnActorPreviousAttributes,
     ReturnDispositionPreviousAttributes,
     ReturnCompletionBlocker,
-    ReturnCompletionBlockerPreviousAttributes,
-    ReturnFinancialSummary,
-    ReturnFinancialSummaryPreviousAttributes,
-    ReturnHandoffRequirement
+    ReturnCompletionBlockerPreviousAttributes
 } from './types-65.js';
 import type {
     ReturnInspection,
+    ReturnFinancialSummary,
+    ReturnFinancialSummaryPreviousAttributes,
+    ReturnHandoffRequirement,
     ReturnHandoffRequirementPreviousAttributes,
     ReturnInspectionPreviousAttributes,
     ReturnLineItemPreviousAttributes,
@@ -53,10 +57,380 @@ import type {
     WebhookSnapshotReturnResolution
 } from './types-83.js';
 import type { VerifyReturnReceiptLineItemRequestInput } from './types-81.js';
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-46.js';
-import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-41.js';
+import type { MoneyValue, MoneyValueInput } from './types-46.js';
+import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-42.js';
 import type { TaxCalculationRequest } from './types-77.js';
 import type { OrderDraftLineItemTaxCalculationRequestModelInput } from './types-47.js';
+/**
+ * The products, variants, categories, channels, or locations a return policy revision applies to,
+ * or all of them.
+ */
+export type ReturnPolicyScope = ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
+     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
+     * hyphens. Values must be unique after trimming. minLength: 1.
+     */
+    "category_handles"?: Array<string>;
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
+     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
+     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
+     * "virtual_terminal", "api", "subscription".
+     */
+    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription" | (string & {})>;
+    /**
+     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
+     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
+     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "all", "include".
+     */
+    "match_type": "all" | "include" | (string & {});
+    /**
+     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids"?: Array<string>;
+    /**
+     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_ids"?: Array<string>;
+})
+    & ((Exclude<ReturnPolicyScopeAll & object, readonly unknown[]>)
+    | (Exclude<ReturnPolicyScopeInclude & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The `all` variant of `ReturnPolicyScope`. */
+export type ReturnPolicyScopeAll = ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
+     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
+     * hyphens. Values must be unique after trimming. minLength: 1.
+     */
+    "category_handles"?: Array<string>;
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
+     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
+     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
+     * "virtual_terminal", "api", "subscription".
+     */
+    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription" | (string & {})>;
+    /**
+     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
+     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
+     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "all".
+     */
+    "match_type": "all" | (string & {});
+    /**
+     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids"?: Array<string>;
+    /**
+     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_ids"?: Array<string>;
+})
+    & ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. maxItems: 0.
+     */
+    "category_handles"?: unknown;
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. maxItems: 0.
+     */
+    "channel_types"?: unknown;
+    /** IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 0. */
+    "location_ids"?: unknown;
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "all".
+     */
+    "match_type": unknown;
+    /** IDs of the products the policy covers. Up to 100 values. maxItems: 0. */
+    "product_ids"?: unknown;
+    /** IDs of the variants the policy covers. Up to 100 values. maxItems: 0. */
+    "variant_ids"?: unknown;
+});
+/** The `all` variant of `ReturnPolicyScope`. */
+export type ReturnPolicyScopeAllRequestInput = ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
+     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
+     * hyphens. Values must be unique after trimming. minLength: 1.
+     */
+    "category_handles"?: Array<string>;
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
+     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
+     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
+     * "virtual_terminal", "api", "subscription".
+     */
+    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription">;
+    /**
+     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
+     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
+     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "all".
+     */
+    "match_type": "all";
+    /**
+     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids"?: Array<string>;
+    /**
+     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_ids"?: Array<string>;
+})
+    & ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. maxItems: 0.
+     */
+    "category_handles"?: unknown;
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. maxItems: 0.
+     */
+    "channel_types"?: unknown;
+    /** IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 0. */
+    "location_ids"?: unknown;
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "all".
+     */
+    "match_type": "all";
+    /** IDs of the products the policy covers. Up to 100 values. maxItems: 0. */
+    "product_ids"?: unknown;
+    /** IDs of the variants the policy covers. Up to 100 values. maxItems: 0. */
+    "variant_ids"?: unknown;
+});
+/** The `include` variant of `ReturnPolicyScope`. */
+export type ReturnPolicyScopeInclude = ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
+     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
+     * hyphens. Values must be unique after trimming. minLength: 1.
+     */
+    "category_handles"?: Array<string>;
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
+     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
+     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
+     * "virtual_terminal", "api", "subscription".
+     */
+    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription" | (string & {})>;
+    /**
+     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
+     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
+     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "include".
+     */
+    "match_type": "include" | (string & {});
+    /**
+     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids"?: Array<string>;
+    /**
+     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_ids"?: Array<string>;
+})
+    & (({
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "include".
+     */
+    "match_type": unknown;
+})
+    & (({
+    /** IDs of the products the policy covers. Up to 100 values. minItems: 1. */
+    "product_ids": unknown;
+})
+    | ({
+    /** IDs of the variants the policy covers. Up to 100 values. minItems: 1. */
+    "variant_ids": unknown;
+})
+    | ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. minItems: 1.
+     */
+    "category_handles": unknown;
+})
+    | ({
+    /** IDs of the Locations the item was fulfilled from. Up to 100 values. minItems: 1. */
+    "location_ids": unknown;
+})
+    | ({
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. minItems: 1.
+     */
+    "channel_types": unknown;
+})
+    | (Record<string, unknown>)));
+/** The `include` variant of `ReturnPolicyScope`. */
+export type ReturnPolicyScopeIncludeRequestInput = ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
+     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
+     * hyphens. Values must be unique after trimming. minLength: 1.
+     */
+    "category_handles"?: Array<string>;
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
+     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
+     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
+     * "virtual_terminal", "api", "subscription".
+     */
+    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription">;
+    /**
+     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
+     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
+     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "include".
+     */
+    "match_type": "include";
+    /**
+     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids"?: Array<string>;
+    /**
+     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_ids"?: Array<string>;
+})
+    & (({
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "include".
+     */
+    "match_type": "include";
+})
+    & (({
+    /** IDs of the products the policy covers. Up to 100 values. minItems: 1. */
+    "product_ids": unknown;
+})
+    | ({
+    /** IDs of the variants the policy covers. Up to 100 values. minItems: 1. */
+    "variant_ids": unknown;
+})
+    | ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. minItems: 1.
+     */
+    "category_handles": unknown;
+})
+    | ({
+    /** IDs of the Locations the item was fulfilled from. Up to 100 values. minItems: 1. */
+    "location_ids": unknown;
+})
+    | ({
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. minItems: 1.
+     */
+    "channel_types": unknown;
+})));
+/**
+ * The products, variants, categories, channels, or locations a return policy revision applies to,
+ * or all of them.
+ */
+export type ReturnPolicyScopeRequestInput = ({
+    /**
+     * Handles of catalog categories. An item matches when any of its categories is listed. Up to
+     * 100 values. maxItems: 100. uniqueItems: true. [] (Value): string. After trimming surrounding
+     * whitespace, 1 through 100 ASCII characters: lowercase letters and digits separated by single
+     * hyphens. Values must be unique after trimming. minLength: 1.
+     */
+    "category_handles"?: Array<string>;
+    /**
+     * Order origins the policy covers: `checkout`, `payment_link`, `shop`, `virtual_terminal`,
+     * `api`, or `subscription`. Up to 100 values. maxItems: 100. uniqueItems: true. [] enum:
+     * "checkout", "payment_link", "shop", "virtual_terminal", "api", "subscription". [] (Value):
+     * string. minLength: 1. maxLength: 255. Value enum: "checkout", "payment_link", "shop",
+     * "virtual_terminal", "api", "subscription".
+     */
+    "channel_types"?: Array<"checkout" | "payment_link" | "shop" | "virtual_terminal" | "api" | "subscription">;
+    /**
+     * IDs of the Locations the item was fulfilled from. Up to 100 values. maxItems: 100.
+     * uniqueItems: true. [] (Value): string. A nonblank value of at most 255 bytes, counted before
+     * trimming. minLength: 1. maxLength: 255. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_ids"?: Array<string>;
+    /**
+     * all covers every item and requires every selector to be empty. include covers only what the
+     * selectors name and requires at least one nonempty selector. Value enum: "all", "include".
+     */
+    "match_type": "all" | "include";
+    /**
+     * IDs of the products the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids"?: Array<string>;
+    /**
+     * IDs of the variants the policy covers. Up to 100 values. maxItems: 100. uniqueItems: true.
+     * [] (Value): string. A nonblank value of at most 255 bytes, counted before trimming.
+     * minLength: 1. maxLength: 255. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_ids"?: Array<string>;
+})
+    & ((Exclude<ReturnPolicyScopeAllRequestInput & object, readonly unknown[]>)
+    | (Exclude<ReturnPolicyScopeIncludeRequestInput & object, readonly unknown[]>));
 export type ReturnPreviewsCreateParams = (CreateReturnPreviewRequestInput)
     & {
     /**
@@ -8730,308 +9104,3 @@ export type ReturnReplacementLineItemInputVariant = ({
      */
     "variant_id": string;
 }));
-/** The `variant` variant of `ReturnReplacementLineItemInput`. */
-export type ReturnReplacementLineItemInputVariantInput = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the replacement item. minLength: 1. */
-    "description"?: string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequestModelInput;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /** SKU of the replacement item. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Automatic and callback orders calculate their own tax. External tax for
-     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     */
-    "tax"?: ReturnReplacementTaxRequestInput;
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant".
-     */
-    "type": "variant";
-    /**
-     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
-     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /**
-     * External tax calculation for this catalog replacement. Its taxability comes from the
-     * catalog. calculation (Required): {@link OrderDraftLineItemTaxCalculationRequestModelInput}.
-     * A tax calculation you supply for a draft order line item, made of tax components and a price
-     * mode.
-     */
-    "tax"?: {
-        /**
-         * A tax calculation you supply for a draft order line item, made of tax components and a
-         * price mode.
-         */
-        "calculation": OrderDraftLineItemTaxCalculationRequestModelInput;
-    };
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant".
-     */
-    "type": "variant";
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    "bundle_id"?: never;
-}) & ({
-    "name"?: never;
-}) & ({
-    "fulfillment"?: never;
-})));
-export type ReturnReplacementLineItemPreviousAttributes = ({
-    /**
-     * ID of the bundle the replacement line is for. anyOf[1] (Value): string. ID of the bundle the
-     * replacement line is for. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
-     */
-    "bundle_id"?: ((string) | (null));
-    /**
-     * Description of the replacement item. anyOf[1] (Value): string. Description of the
-     * replacement item. anyOf[2] (Value): null.
-     */
-    "description"?: ((string) | (null));
-    /**
-     * Discount on the replacement units. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "discount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Name of the replacement item. anyOf[1] (Value): string. Name of the replacement item.
-     * anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * The product this replacement variant belongs to. Present whenever variant_id is present;
-     * omitted for bundles and custom items. anyOf[1] (Value): string. The product this replacement
-     * variant belongs to. Present whenever variant_id is present; omitted for bundles and custom
-     * items. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     * anyOf[2] (Value): null.
-     */
-    "product_id"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "quantity"?: ((number) | (null));
-    /**
-     * Unique identifier for this return replacement line item, prefixed `retrepli_`. anyOf[1]
-     * (Value): string. Unique identifier for this return replacement line item, prefixed
-     * `retrepli_`. Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2". anyOf[2] (Value): null.
-     */
-    "return_replacement_line_item_id"?: ((string) | (null));
-    /**
-     * ID of the resolution the line belongs to. anyOf[1] (Value): string. ID of the resolution the
-     * line belongs to. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3". anyOf[2] (Value): null.
-     */
-    "return_resolution_id"?: ((string) | (null));
-    /**
-     * SKU of the replacement item. anyOf[1] (Value): string. SKU of the replacement item. anyOf[2]
-     * (Value): null.
-     */
-    "sku"?: ((string) | (null));
-    /**
-     * Subtotal of the replacement units, before discount and tax. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Tax on the replacement units. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Subtotal minus discount, plus tax. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "total_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Price of one replacement unit. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * ID of the variant the replacement line is for. anyOf[1] (Value): string. ID of the variant
-     * the replacement line is for. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value):
-     * null.
-     */
-    "variant_id"?: ((string) | (null));
-});
-/**
- * A replacement item to include in a return resolution, from a variant, a bundle, or a custom name
- * and price.
- */
-export type ReturnReplacementLineItemRequest = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the replacement item. minLength: 1. */
-    "description"?: string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /** SKU of the replacement item. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Automatic and callback orders calculate their own tax. External tax for
-     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     */
-    "tax"?: ReturnReplacementTaxRequest;
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant", "bundle", "custom".
-     */
-    "type": "variant" | "bundle" | "custom" | (string & {});
-    /**
-     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
-     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<ReturnReplacementLineItemInputVariant & object, readonly unknown[]>)
-    | (Exclude<ReturnReplacementLineItemInputBundle & object, readonly unknown[]>)
-    | (Exclude<ReturnReplacementLineItemInputCustom & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * A replacement item to include in a return resolution, from a variant, a bundle, or a custom name
- * and price.
- */
-export type ReturnReplacementLineItemRequestInput = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the replacement item. minLength: 1. */
-    "description"?: string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequestModelInput;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /** SKU of the replacement item. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Automatic and callback orders calculate their own tax. External tax for
-     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     */
-    "tax"?: ReturnReplacementTaxRequestInput;
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant", "bundle", "custom".
-     */
-    "type": "variant" | "bundle" | "custom";
-    /**
-     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
-     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<ReturnReplacementLineItemInputVariantInput & object, readonly unknown[]>)
-    | (Exclude<ReturnReplacementLineItemInputBundleInput & object, readonly unknown[]>)
-    | (Exclude<ReturnReplacementLineItemInputCustomInput & object, readonly unknown[]>));
-/**
- * External tax for replacement merchandise. Allowed only on merchant requests for external-tax
- * orders.
- */
-export type ReturnReplacementTaxRequest = {
-    /**
-     * External percentage tax components and price mode for this replacement line. A tax
-     * calculation you supply for a draft order line item, made of tax components and a price mode.
-     */
-    "calculation": TaxCalculationRequest;
-    /**
-     * Whether custom replacement merchandise is taxable. Defaults to true for custom merchandise
-     * with this calculation. Omit for catalog merchandise, which uses the catalog's taxability.
-     */
-    "taxable"?: boolean;
-};
-/**
- * External tax for replacement merchandise. Allowed only on merchant requests for external-tax
- * orders.
- */
-export type ReturnReplacementTaxRequestInput = {
-    /**
-     * External percentage tax components and price mode for this replacement line. A tax
-     * calculation you supply for a draft order line item, made of tax components and a price mode.
-     */
-    "calculation": OrderDraftLineItemTaxCalculationRequestModelInput;
-    /**
-     * Whether custom replacement merchandise is taxable. Defaults to true for custom merchandise
-     * with this calculation. Omit for catalog merchandise, which uses the catalog's taxability.
-     */
-    "taxable"?: boolean;
-};

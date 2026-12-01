@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# DeliveryScheduleWindowRuleRequestInput to DisputeUpdatedInstalledMerchantsEventInput
+# DeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput to DisputeResponseSessionResponseInput
 
+- [DeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput](DeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput.md)
+- [DeliveryRevocationTargetLocationGeographyInput](DeliveryRevocationTargetLocationGeographyInput.md)
+- [DeliveryScheduleWindowRuleInput](DeliveryScheduleWindowRuleInput.md)
+- [DeliveryScheduleWindowRulePreviousAttributesInput](DeliveryScheduleWindowRulePreviousAttributesInput.md)
 - [DeliveryScheduleWindowRuleRequestInput](DeliveryScheduleWindowRuleRequestInput.md)
 - [DeliverySelectionInput](DeliverySelectionInput.md)
 - [DeliverySelectionChoiceResourceInput](DeliverySelectionChoiceResourceInput.md)
@@ -98,8 +102,4 @@
 - [DisputeResponseSessionInput](DisputeResponseSessionInput.md)
 - [DisputeResponseSessionClientSessionInput](DisputeResponseSessionClientSessionInput.md)
 - [DisputeResponseSessionResponseInput](DisputeResponseSessionResponseInput.md)
-- [DisputeResponseSessionStripeInput](DisputeResponseSessionStripeInput.md)
-- [DisputeResponseSessionStripeAccountSessionInput](DisputeResponseSessionStripeAccountSessionInput.md)
-- [DisputeResponseSessionStripeComponentInput](DisputeResponseSessionStripeComponentInput.md)
-- [DisputeUpdatedInstalledMerchantsEventInput](DisputeUpdatedInstalledMerchantsEventInput.md)
 

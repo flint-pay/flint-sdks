@@ -14,7 +14,7 @@ final class OrderCreatedInstalledMerchantsEventData extends Model {
      */
     public function getActor(): ?ReturnActor { return $this->get('actor'); }
     public function hasActor(): bool { return $this->has('actor'); }
-    /** The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`.
+    /** The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
      * @return OrderCreatedInstalledMerchantsEventDataObject
      */
     public function getObject(): OrderCreatedInstalledMerchantsEventDataObject { return $this->get('object'); }

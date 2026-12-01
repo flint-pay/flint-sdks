@@ -1,10 +1,19 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    ImageRequestInput,
+    ImportEntryRejectionInput,
+    ImportGiftCardFundingInput,
+    ImportGiftCardRequestInput,
+    ImportOpeningStockRequestInput,
+    ImportProductInputOptionedInput,
+    ImportProductInputSimpleInput,
+    ImportProductRequestInput,
+    ImportProductVariantRequestInput,
     InitialGiftCardFundingInput,
-    InlineModifierGroupRequestInput,
-    InventoryAdjustmentConditionChangeLineRequestInput
+    InlineModifierGroupRequestInput
 } from './types-32.js';
 import type {
+    InventoryAdjustmentConditionChangeLineRequestInput,
     InventoryAdjustmentQuantityLineRequestInput,
     InventoryAdjustmentSetLineRequestInput,
     InventoryAllocationPolicyConfigurationRequestInput,
@@ -68,19 +77,17 @@ import type {
     InvoiceScheduleDueWriteInput,
     InvoiceScheduleDueWriteAtIssueInput,
     InvoiceScheduleDueWriteDateInput,
-    InvoiceScheduleDueWriteInvoiceDueDateInput,
-    InvoiceScheduleEntryWriteInput,
-    InvoiceScheduleEntryWriteBalanceInput,
-    InvoiceScheduleEntryWriteDepositInput,
-    InvoiceScheduleEntryWriteInstallmentInput,
-    InvoiceSettingsPatchInput
+    InvoiceScheduleDueWriteInvoiceDueDateInput
 } from './types-39.js';
-import type {
-    IssueCreditNoteRequestInput,
-    IssueInvoiceRequestInput,
-    LegalSettingsRequestInput,
-    LicenseKeyConfigurationRequestInput
-} from './types-40.js';
+export declare function makeImageRequest(value: InputValue<ImageRequestInput>): Model<ImageRequestInput>;
+export declare function makeImportEntryRejection(value: InputValue<ImportEntryRejectionInput>): Model<ImportEntryRejectionInput>;
+export declare function makeImportGiftCardFunding(value: InputValue<ImportGiftCardFundingInput>): Model<ImportGiftCardFundingInput>;
+export declare function makeImportGiftCardRequest(value: InputValue<ImportGiftCardRequestInput>): Model<ImportGiftCardRequestInput>;
+export declare function makeImportOpeningStockRequest(value: InputValue<ImportOpeningStockRequestInput>): Model<ImportOpeningStockRequestInput>;
+export declare function makeImportProductInputOptioned(value: InputValue<ImportProductInputOptionedInput>): Model<ImportProductInputOptionedInput>;
+export declare function makeImportProductInputSimple(value: InputValue<ImportProductInputSimpleInput>): Model<ImportProductInputSimpleInput>;
+export declare function makeImportProductRequest(value: InputValue<ImportProductRequestInput>): Model<ImportProductRequestInput>;
+export declare function makeImportProductVariantRequest(value: InputValue<ImportProductVariantRequestInput>): Model<ImportProductVariantRequestInput>;
 export declare function makeInitialGiftCardFunding(value: InputValue<InitialGiftCardFundingInput>): Model<InitialGiftCardFundingInput>;
 export declare function makeInlineModifierGroupRequest(value: InputValue<InlineModifierGroupRequestInput>): Model<InlineModifierGroupRequestInput>;
 export declare function makeInventoryAdjustmentConditionChangeLineRequest(value: InputValue<InventoryAdjustmentConditionChangeLineRequestInput>): Model<InventoryAdjustmentConditionChangeLineRequestInput>;
@@ -137,12 +144,3 @@ export declare function makeInvoiceScheduleDueWrite(value: InputValue<InvoiceSch
 export declare function makeInvoiceScheduleDueWriteAtIssue(value: InputValue<InvoiceScheduleDueWriteAtIssueInput>): Model<InvoiceScheduleDueWriteAtIssueInput>;
 export declare function makeInvoiceScheduleDueWriteDate(value: InputValue<InvoiceScheduleDueWriteDateInput>): Model<InvoiceScheduleDueWriteDateInput>;
 export declare function makeInvoiceScheduleDueWriteInvoiceDueDate(value: InputValue<InvoiceScheduleDueWriteInvoiceDueDateInput>): Model<InvoiceScheduleDueWriteInvoiceDueDateInput>;
-export declare function makeInvoiceScheduleEntryWrite(value: InputValue<InvoiceScheduleEntryWriteInput>): Model<InvoiceScheduleEntryWriteInput>;
-export declare function makeInvoiceScheduleEntryWriteBalance(value: InputValue<InvoiceScheduleEntryWriteBalanceInput>): Model<InvoiceScheduleEntryWriteBalanceInput>;
-export declare function makeInvoiceScheduleEntryWriteDeposit(value: InputValue<InvoiceScheduleEntryWriteDepositInput>): Model<InvoiceScheduleEntryWriteDepositInput>;
-export declare function makeInvoiceScheduleEntryWriteInstallment(value: InputValue<InvoiceScheduleEntryWriteInstallmentInput>): Model<InvoiceScheduleEntryWriteInstallmentInput>;
-export declare function makeInvoiceSettingsPatch(value: InputValue<InvoiceSettingsPatchInput>): Model<InvoiceSettingsPatchInput>;
-export declare function makeIssueCreditNoteRequest(value: InputValue<IssueCreditNoteRequestInput>): Model<IssueCreditNoteRequestInput>;
-export declare function makeIssueInvoiceRequest(value: InputValue<IssueInvoiceRequestInput>): Model<IssueInvoiceRequestInput>;
-export declare function makeLegalSettingsRequest(value: InputValue<LegalSettingsRequestInput>): Model<LegalSettingsRequestInput>;
-export declare function makeLicenseKeyConfigurationRequest(value: InputValue<LicenseKeyConfigurationRequestInput>): Model<LicenseKeyConfigurationRequestInput>;

@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# RefundFailedMerchantEventInput to RetryReturnResolutionResponseInput
+# RefundCreatedInstalledMerchantsEventInput to RetryOrderEditRefundResultInput
 
+- [RefundCreatedInstalledMerchantsEventInput](RefundCreatedInstalledMerchantsEventInput.md)
+- [RefundCreatedMerchantEventInput](RefundCreatedMerchantEventInput.md)
+- [RefundDestinationsInput](RefundDestinationsInput.md)
+- [RefundFailedInstalledMerchantsEventInput](RefundFailedInstalledMerchantsEventInput.md)
 - [RefundFailedMerchantEventInput](RefundFailedMerchantEventInput.md)
 - [RefundGiftCardCodeInput](RefundGiftCardCodeInput.md)
 - [RefundGiftCardDestinationInput](RefundGiftCardDestinationInput.md)
@@ -98,8 +102,4 @@
 - [RetryOrderEditRefundRequestInput](RetryOrderEditRefundRequestInput.md)
 - [RetryOrderEditRefundResponseInput](RetryOrderEditRefundResponseInput.md)
 - [RetryOrderEditRefundResultInput](RetryOrderEditRefundResultInput.md)
-- [RetryReturnDispositionRequestInput](RetryReturnDispositionRequestInput.md)
-- [RetryReturnDispositionResponseInput](RetryReturnDispositionResponseInput.md)
-- [RetryReturnResolutionRequestInput](RetryReturnResolutionRequestInput.md)
-- [RetryReturnResolutionResponseInput](RetryReturnResolutionResponseInput.md)
 

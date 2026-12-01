@@ -69,17 +69,14 @@ export type { Credentials } from '../declarations/types-15.js';
 export type { CategoryReference } from '../declarations/types-5.js';
 export type { InventoryAvailability } from '../declarations/types-33.js';
 export type { InventoryRoutingSource } from '../declarations/types-35.js';
-export type {
-    TextModifierConfig,
-    UpdateBundleRequestInput,
-    UpdateBundleComponentRequestInput,
-    UpdateBundleComponentRequest
-} from '../declarations/types-78.js';
+export type { TextModifierConfig, UpdateBundleComponentRequestInput, UpdateBundleComponentRequest } from '../declarations/types-78.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { SelectedProductOption } from '../declarations/types-70.js';
+export type { UpdateBundleRequestInput } from '../declarations/types-79.js';
 export { makeCreateBundleComponentRequest, makeCreateBundleRequest } from '../declarations/types-85.js';
-export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-90.js';
+export { makeImageInputFile, makeImageInputSourceURL } from '../declarations/types-90.js';
+export { makeImageRequest } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
 export { makeUpdateBundleComponentRequest, makeUpdateBundleRequest } from '../declarations/types-97.js';
 export interface BundlesResource {

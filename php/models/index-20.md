@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# MerchantBillingBalanceUpdatedEventInput to OrderAuthorizationAmountsInput
+# MerchantAccountSessionStripeRequirementsInput to OnboardingVerifyEmailResultInput
 
+- [MerchantAccountSessionStripeRequirementsInput](MerchantAccountSessionStripeRequirementsInput.md)
+- [MerchantBillingBalanceInput](MerchantBillingBalanceInput.md)
+- [MerchantBillingBalanceListResponseInput](MerchantBillingBalanceListResponseInput.md)
+- [MerchantBillingBalanceResponseInput](MerchantBillingBalanceResponseInput.md)
 - [MerchantBillingBalanceUpdatedEventInput](MerchantBillingBalanceUpdatedEventInput.md)
 - [MerchantBillingEntryInput](MerchantBillingEntryInput.md)
 - [MerchantBillingEntryListResponseInput](MerchantBillingEntryListResponseInput.md)
@@ -98,8 +102,4 @@
 - [OnboardingVerifyEmailRequestInput](OnboardingVerifyEmailRequestInput.md)
 - [OnboardingVerifyEmailResponseInput](OnboardingVerifyEmailResponseInput.md)
 - [OnboardingVerifyEmailResultInput](OnboardingVerifyEmailResultInput.md)
-- [OrderInput](OrderInput.md)
-- [OrderActivityInput](OrderActivityInput.md)
-- [OrderActivityListResponseInput](OrderActivityListResponseInput.md)
-- [OrderAuthorizationAmountsInput](OrderAuthorizationAmountsInput.md)
 

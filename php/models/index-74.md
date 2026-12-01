@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# GiftCardUpdatedMerchantEventDataPreviousAttributes to GiftCardRedemptionUpdatedMerchantEventDataPreviousAttributes
+# GiftCardCreatedMerchantEventRequest to GiftCardRedemptionCreatedMerchantEventData
 
+- [GiftCardCreatedMerchantEventRequest](GiftCardCreatedMerchantEventRequest.md)
+- [GiftCardCreatedMerchantEvent](GiftCardCreatedMerchantEvent.md)
+- [GiftCardCreatedInstalledMerchantsEventDataObject](GiftCardCreatedInstalledMerchantsEventDataObject.md)
+- [GiftCardCreatedInstalledMerchantsEventData](GiftCardCreatedInstalledMerchantsEventData.md)
+- [GiftCardCreatedInstalledMerchantsEventSource](GiftCardCreatedInstalledMerchantsEventSource.md)
+- [GiftCardCreatedInstalledMerchantsEvent](GiftCardCreatedInstalledMerchantsEvent.md)
+- [GiftCardUpdatedMerchantEventDataObject](GiftCardUpdatedMerchantEventDataObject.md)
+- [GiftCardRestrictionPreviousAttributes](GiftCardRestrictionPreviousAttributes.md)
 - [GiftCardUpdatedMerchantEventDataPreviousAttributes](GiftCardUpdatedMerchantEventDataPreviousAttributes.md)
 - [GiftCardUpdatedMerchantEventData](GiftCardUpdatedMerchantEventData.md)
 - [GiftCardUpdatedMerchantEventRequest](GiftCardUpdatedMerchantEventRequest.md)
@@ -94,12 +102,4 @@
 - [GiftCardNotificationUpdatedInstalledMerchantsEvent](GiftCardNotificationUpdatedInstalledMerchantsEvent.md)
 - [GiftCardRedemptionCreatedMerchantEventDataObject](GiftCardRedemptionCreatedMerchantEventDataObject.md)
 - [GiftCardRedemptionCreatedMerchantEventData](GiftCardRedemptionCreatedMerchantEventData.md)
-- [GiftCardRedemptionCreatedMerchantEventRequest](GiftCardRedemptionCreatedMerchantEventRequest.md)
-- [GiftCardRedemptionCreatedMerchantEvent](GiftCardRedemptionCreatedMerchantEvent.md)
-- [GiftCardRedemptionCreatedInstalledMerchantsEventDataObject](GiftCardRedemptionCreatedInstalledMerchantsEventDataObject.md)
-- [GiftCardRedemptionCreatedInstalledMerchantsEventData](GiftCardRedemptionCreatedInstalledMerchantsEventData.md)
-- [GiftCardRedemptionCreatedInstalledMerchantsEventSource](GiftCardRedemptionCreatedInstalledMerchantsEventSource.md)
-- [GiftCardRedemptionCreatedInstalledMerchantsEvent](GiftCardRedemptionCreatedInstalledMerchantsEvent.md)
-- [GiftCardRedemptionUpdatedMerchantEventDataObject](GiftCardRedemptionUpdatedMerchantEventDataObject.md)
-- [GiftCardRedemptionUpdatedMerchantEventDataPreviousAttributes](GiftCardRedemptionUpdatedMerchantEventDataPreviousAttributes.md)
 

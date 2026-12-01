@@ -1,6 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
-import type { CheckoutSession } from '../declarations/types-6.js';
 import type {
+    CheckoutSession,
     CheckoutSessionCustomerVerification,
     CheckoutSessionCustomerVerificationConfirmationResponse,
     CheckoutSessionCustomerVerificationListResponse,
@@ -39,6 +39,7 @@ export type {
 } from '../runtime.js';
 export type {
     CheckoutSessionsCloseParams,
+    CheckoutSession,
     CheckoutSessionResponse,
     CheckoutSessionsConfirmCustomerVerificationParams,
     CheckoutSessionWithSecret,
@@ -67,44 +68,17 @@ export type {
     CheckoutSubscriptionTermsRequestInput,
     CheckoutTaxConfigRequestInput,
     CheckoutTaxCalculationRequestInput,
-    CheckoutTipConfigRequestInput,
     CheckoutSessionBuyerContactRequestInput,
     CheckoutSessionBuyerContactRequest
 } from '../declarations/types-7.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type {
-    CheckoutSession,
-    CheckoutBuyerContact,
-    CheckoutBuyerFields,
-    CheckoutMarketingOptIn,
-    CheckoutCustomTextConfig,
-    CheckoutCustomerPrefill,
-    CheckoutDerivedDeliveryResource,
-    CheckoutGiftCardChallenge,
-    CheckoutMerchantSupport,
-    CheckoutPaymentMethodSave,
-    CheckoutPaymentConfig,
-    CheckoutPrefill,
-    CheckoutProblemResource,
-    CheckoutPromotionConfig,
-    CheckoutRedirects,
-    CheckoutBuyerFieldsRequestInput,
-    CheckoutMarketingOptInInput,
-    CheckoutCustomTextWriteConfigInput,
-    CheckoutLegalConfigRequestInput,
-    CheckoutPaymentConfigRequestInput,
-    CheckoutPrefillRequestInput,
-    CheckoutPromotionConfigRequestInput,
-    CheckoutQuickPayItemRequestInput,
-    CheckoutRedirectsRequestInput
-} from '../declarations/types-6.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type {
     ClientOptions,
     CloseCheckoutSessionRequestInput,
     ConfirmCheckoutSessionCustomerVerificationRequestInput,
     CreateCheckoutSessionDiscountInput,
-    CreateCheckoutSessionInvoiceInput,
+    CheckoutTipConfigRequestInput,
     CreateCheckoutSessionCustomerVerificationRequestInput,
     CreateCheckoutSessionGiftCardPurchaseVerificationRequestInput,
     CreateCheckoutSessionIdentifyCustomerVerificationRequestInput,
@@ -114,11 +88,17 @@ export type {
 } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { OrderPaymentAttempt, OrderPaymentAttemptPaymentMethodSave, OrderSettlementAmounts } from '../declarations/types-49.js';
-export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-46.js';
-export type { PaymentAttemptGiftCardRedemption, PaymentAttemptPaymentIntent } from '../declarations/types-52.js';
 export type {
+    OrderPaymentAttempt,
+    OrderPaymentAttemptPaymentMethodSave,
+    OrderSettlementAmounts,
+    OrderLineItemTaxRequestInput
+} from '../declarations/types-49.js';
+export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-46.js';
+export type {
+    PaymentAttemptGiftCardRedemption,
     PaymentErrorSummary,
+    PaymentAttemptPaymentIntent,
     PaymentClientAction,
     PaymentClientActionURL,
     PaymentClientActionStripe,
@@ -146,6 +126,32 @@ export type {
     StripeSetupIntentClientAction,
     StripeTerminalPaymentIntentClientAction
 } from '../declarations/types-72.js';
+export type {
+    CheckoutBuyerContact,
+    CheckoutBuyerFields,
+    CheckoutMarketingOptIn,
+    CheckoutCustomTextConfig,
+    CheckoutCustomerPrefill,
+    CheckoutDerivedDeliveryResource,
+    CheckoutGiftCardChallenge,
+    CheckoutMerchantSupport,
+    CheckoutOnAccountTerms,
+    CheckoutPaymentMethodSave,
+    CheckoutPaymentConfig,
+    CheckoutPrefill,
+    CheckoutProblemResource,
+    CheckoutPromotionConfig,
+    CheckoutRedirects,
+    CheckoutBuyerFieldsRequestInput,
+    CheckoutMarketingOptInInput,
+    CheckoutCustomTextWriteConfigInput,
+    CheckoutLegalConfigRequestInput,
+    CheckoutPaymentConfigRequestInput,
+    CheckoutPrefillRequestInput,
+    CheckoutPromotionConfigRequestInput,
+    CheckoutQuickPayItemRequestInput,
+    CheckoutRedirectsRequestInput
+} from '../declarations/types-6.js';
 export type { CustomFieldAnswer, CustomFieldAnswerDropdown, CustomFieldAnswerCheckbox, CustomField } from '../declarations/types-16.js';
 export type { CustomFieldAnswerText, CustomFieldAnswerTextarea, CustomFieldRequestInput } from '../declarations/types-17.js';
 export type { Address, AddressRequestInput, AddressRequest } from '../declarations/types-0.js';
@@ -154,27 +160,28 @@ export type {
     DeliveryQuoteExecutionLegResource,
     DeliveryQuoteLineItemResource
 } from '../declarations/types-23.js';
-export type { DeliveryAddressAdvisoryResource, DeliveryArrivalEstimate, DeferredPromotion } from '../declarations/types-18.js';
+export type { DeliveryAddressAdvisoryResource, DeferredPromotion } from '../declarations/types-18.js';
 export type {
     DeliveryCandidateOutcomeResource,
+    DeliveryArrivalEstimate,
     DeliveryCandidateOutcomeResourceAvailable,
     DeliveryCandidateOutcomeResourceUnavailable,
     DeliveryCandidateOutcomeResourceInputRequired,
     DeliveryCandidateOutcomeResourceCannotCalculate,
-    DeliveryCandidateOutcomeResourceRequiresCheckoutContext,
-    DeliveryEligibilityMismatch
+    DeliveryCandidateOutcomeResourceRequiresCheckoutContext
 } from '../declarations/types-19.js';
 export type {
     DeliveryInputRequirement,
     DeliveryInputConstraint,
     DeliveryLocationSummaryResource,
-    DeliveryMerchantDiagnostic
+    DeliveryMerchantDiagnostic,
+    DeliveryEligibilityMismatch
 } from '../declarations/types-20.js';
 export type { DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-25.js';
 export type { DeliveryOptionProjection, DeliveryPlan, DeliveryPickupDetails } from '../declarations/types-21.js';
 export type { BuyerInstructionsConfig, BuyerExpandedOrderSummary, BuyerExpandedPaymentIntentSummary } from '../declarations/types-2.js';
 export type { DeliveryRecipientRequirement } from '../declarations/types-24.js';
-export type { LicenseKeyInventoryAvailability, LegalSettings } from '../declarations/types-40.js';
+export type { LicenseKeyInventoryAvailability } from '../declarations/types-41.js';
 export type { InventoryRoutingSource } from '../declarations/types-35.js';
 export type { PricingAmounts } from '../declarations/types-59.js';
 export type { InvoiceSettlementAmounts } from '../declarations/types-39.js';
@@ -185,6 +192,7 @@ export type {
     SetupCollection,
     SetupCollectionStripe
 } from '../declarations/types-70.js';
+export type { LegalSettings } from '../declarations/types-40.js';
 export type { Image } from '../declarations/types-32.js';
 export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
 export type {
@@ -205,14 +213,14 @@ export type {
     RefundTenderAllocation
 } from '../declarations/types-63.js';
 export type { CategoryReference } from '../declarations/types-5.js';
-export type { OrderGiftCardAllocation, OrderLineItemTaxRequestInput } from '../declarations/types-48.js';
+export type { OrderGiftCardAllocation } from '../declarations/types-48.js';
 export type {
     SubscriptionIntervalOption,
-    SubscriptionEndAfterCycles,
-    SubscriptionGiftRecipient,
     SubscriptionGiftRecipientRequestInput,
-    SubscriptionGiftRecipientRequest
-} from '../declarations/types-73.js';
+    SubscriptionPlanChangeLineItemRequestInput,
+    SubscriptionPlanChangeLineItemRequest
+} from '../declarations/types-74.js';
+export type { SubscriptionEndAfterCycles, SubscriptionGiftRecipient, SubscriptionGiftRecipientRequest } from '../declarations/types-73.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type {
     CreateCheckoutSessionRequestInput,
@@ -220,6 +228,7 @@ export type {
     CreateCheckoutSessionQuickPayInput,
     CreateCheckoutSessionSubscriptionPlanInput,
     CreateCheckoutSessionReturnResolutionInput,
+    CreateCheckoutSessionInvoiceInput,
     CreateCheckoutSessionSavePaymentMethodVerificationRequestInput,
     CreateCheckoutSessionUseSavedPaymentMethodsVerificationRequestInput,
     CreateCheckoutSessionUseSavedPaymentMethodsByEmailRequestInput,
@@ -227,8 +236,8 @@ export type {
     CreateCheckoutSessionPayToNewAddressVerificationRequestInput
 } from '../declarations/types-9.js';
 export type { PromotionRefRequestInput, PromotionRefInputPromotionIDInput, PromotionRefInputPromotionCodeInput } from '../declarations/types-61.js';
-export type { SubscriptionPlanChangeLineItemRequestInput, SubscriptionPlanChangeLineItemRequest } from '../declarations/types-74.js';
-export type { ThemeConfigRequestInput, UpdateCheckoutSessionRequestInput } from '../declarations/types-78.js';
+export type { ThemeConfigRequestInput } from '../declarations/types-78.js';
+export type { UpdateCheckoutSessionRequestInput } from '../declarations/types-79.js';
 export { makeAddressRequest } from '../declarations/types-83.js';
 export {
     makeCheckoutBuyerFieldsRequest,
@@ -241,13 +250,13 @@ export {
     makeCheckoutQuickPayItemRequest,
     makeCheckoutRedirectsRequest,
     makeCheckoutSessionBuyerContactRequest,
-    makeCheckoutSubscriptionTermsRequest,
+    makeCheckoutSubscriptionTermsRequest
+} from '../declarations/types-84.js';
+export {
     makeCheckoutTaxCalculationRequest,
     makeCheckoutTaxConfigRequest,
     makeCheckoutTipConfigRequest,
-    makeCloseCheckoutSessionRequest
-} from '../declarations/types-84.js';
-export {
+    makeCloseCheckoutSessionRequest,
     makeConfirmCheckoutSessionCustomerVerificationRequest,
     makeCreateCheckoutSessionConfirmSavedPaymentMethodVerificationRequest,
     makeCreateCheckoutSessionCustomerVerificationRequest,

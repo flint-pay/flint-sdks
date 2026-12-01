@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# OrderInventoryExceptionResolvedMerchantEvent to OrderTaxRequest
+# OrderHandover to OrderTaxLocationPostalAddressRequest
 
+- [OrderHandover](OrderHandover.md)
+- [OrderHandoverPreviousAttributes](OrderHandoverPreviousAttributes.md)
+- [OrderHandoverRequestInput](OrderHandoverRequestInput.md)
+- [OrderInventoryExceptionCreatedInstalledMerchantsEvent](OrderInventoryExceptionCreatedInstalledMerchantsEvent.md)
+- [OrderInventoryExceptionCreatedMerchantEvent](OrderInventoryExceptionCreatedMerchantEvent.md)
+- [OrderInventoryExceptionResolvedInstalledMerchantsEvent](OrderInventoryExceptionResolvedInstalledMerchantsEvent.md)
 - [OrderInventoryExceptionResolvedMerchantEvent](OrderInventoryExceptionResolvedMerchantEvent.md)
 - [OrderLineItem](OrderLineItem.md)
 - [OrderLineItemFulfillmentComponent](OrderLineItemFulfillmentComponent.md)
@@ -96,10 +102,4 @@
 - [OrderTaxLocationInputPostalCode](OrderTaxLocationInputPostalCode.md)
 - [OrderTaxLocationInputPostalCodeInput](OrderTaxLocationInputPostalCodeInput.md)
 - [OrderTaxLocationPostalAddressRequest](OrderTaxLocationPostalAddressRequest.md)
-- [OrderTaxLocationPostalAddressRequestInput](OrderTaxLocationPostalAddressRequestInput.md)
-- [OrderTaxLocationPreviousAttributes](OrderTaxLocationPreviousAttributes.md)
-- [OrderTaxLocationRequest](OrderTaxLocationRequest.md)
-- [OrderTaxLocationRequestInput](OrderTaxLocationRequestInput.md)
-- [OrderTaxPreviousAttributes](OrderTaxPreviousAttributes.md)
-- [OrderTaxRequest](OrderTaxRequest.md)
 

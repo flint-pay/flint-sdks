@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# InvoicePaymentTermsSnapshotPreviousAttributes to LicenseKeyPoolCreatedInstalledMerchantsEvent
+# InvoicePaymentTermCalculationOnReceiptRequestInput to LicenseKeyListResponse
 
+- [InvoicePaymentTermCalculationOnReceiptRequestInput](InvoicePaymentTermCalculationOnReceiptRequestInput.md)
+- [InvoicePaymentTermCalculationPreviousAttributes](InvoicePaymentTermCalculationPreviousAttributes.md)
+- [InvoicePaymentTermCalculationRequestInput](InvoicePaymentTermCalculationRequestInput.md)
+- [InvoicePaymentTermListResponse](InvoicePaymentTermListResponse.md)
+- [InvoicePaymentTermResponse](InvoicePaymentTermResponse.md)
+- [InvoicePaymentTermsSnapshot](InvoicePaymentTermsSnapshot.md)
 - [InvoicePaymentTermsSnapshotPreviousAttributes](InvoicePaymentTermsSnapshotPreviousAttributes.md)
 - [InvoiceRefundedInstalledMerchantsEvent](InvoiceRefundedInstalledMerchantsEvent.md)
 - [InvoiceRefundedMerchantEvent](InvoiceRefundedMerchantEvent.md)
@@ -96,10 +102,4 @@
 - [LicenseKeyInventoryAvailability](LicenseKeyInventoryAvailability.md)
 - [LicenseKeyInventoryAvailabilityPreviousAttributes](LicenseKeyInventoryAvailabilityPreviousAttributes.md)
 - [LicenseKeyListResponse](LicenseKeyListResponse.md)
-- [LicenseKeyPool](LicenseKeyPool.md)
-- [LicenseKeyPoolAdditions](LicenseKeyPoolAdditions.md)
-- [LicenseKeyPoolAdditionsResponse](LicenseKeyPoolAdditionsResponse.md)
-- [LicenseKeyPoolArchivedInstalledMerchantsEvent](LicenseKeyPoolArchivedInstalledMerchantsEvent.md)
-- [LicenseKeyPoolArchivedMerchantEvent](LicenseKeyPoolArchivedMerchantEvent.md)
-- [LicenseKeyPoolCreatedInstalledMerchantsEvent](LicenseKeyPoolCreatedInstalledMerchantsEvent.md)
 

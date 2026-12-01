@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# DeliveryBuyerLocationResourceCoordinate to DeliveryMethodOriginSelectorFixedLocation
+# DeliveryBuyerLocationRequest to DeliveryMethodDeactivatedMerchantEvent
 
+- [DeliveryBuyerLocationRequest](DeliveryBuyerLocationRequest.md)
+- [DeliveryBuyerLocationRequestInput](DeliveryBuyerLocationRequestInput.md)
+- [DeliveryBuyerLocationResource](DeliveryBuyerLocationResource.md)
+- [DeliveryBuyerLocationResourceAddress](DeliveryBuyerLocationResourceAddress.md)
+- [DeliveryBuyerLocationResourceAddressPreviousAttributes](DeliveryBuyerLocationResourceAddressPreviousAttributes.md)
 - [DeliveryBuyerLocationResourceCoordinate](DeliveryBuyerLocationResourceCoordinate.md)
 - [DeliveryBuyerLocationResourceCoordinatePreviousAttributes](DeliveryBuyerLocationResourceCoordinatePreviousAttributes.md)
 - [DeliveryBuyerLocationResourcePreviousAttributes](DeliveryBuyerLocationResourcePreviousAttributes.md)
@@ -97,9 +102,4 @@
 - [DeliveryMethodCreatedMerchantEvent](DeliveryMethodCreatedMerchantEvent.md)
 - [DeliveryMethodDeactivatedInstalledMerchantsEvent](DeliveryMethodDeactivatedInstalledMerchantsEvent.md)
 - [DeliveryMethodDeactivatedMerchantEvent](DeliveryMethodDeactivatedMerchantEvent.md)
-- [DeliveryMethodListResponse](DeliveryMethodListResponse.md)
-- [DeliveryMethodOriginSelector](DeliveryMethodOriginSelector.md)
-- [DeliveryMethodOriginSelectorAllocatedOriginGroup](DeliveryMethodOriginSelectorAllocatedOriginGroup.md)
-- [DeliveryMethodOriginSelectorAllocatedOriginGroupPreviousAttributes](DeliveryMethodOriginSelectorAllocatedOriginGroupPreviousAttributes.md)
-- [DeliveryMethodOriginSelectorFixedLocation](DeliveryMethodOriginSelectorFixedLocation.md)
 

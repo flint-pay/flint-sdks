@@ -11,6 +11,7 @@ namespace Flint;
  * @property-read bool $is_merchant_verified
  * @property-read MetadataRequestInput|array<array-key, mixed>|\stdClass $metadata
  * @property-read string $name
+ * @property-read CustomerOnAccountRequestInput|array<array-key, mixed>|\stdClass $on_account
  * @property-read string $on_email_conflict
  * @property-read string $phone
  * @property-read string|null $price_list_id
@@ -20,7 +21,7 @@ namespace Flint;
  * @property-read string $test_clock_id
  * Presence-aware input; omitted fields throw when accessed. */
 final class CreateCustomerRequestInput extends Model {
-    /** @param array{'addresses'?: list<CreateCustomerAddressRequestInput|array<array-key, mixed>|\stdClass>, 'customer_since_at'?: string|\DateTimeInterface|null, 'default_invoice_payment_term_id'?: string, 'email'?: string, 'external_reference_id'?: string, 'internal_note'?: string, 'is_merchant_verified'?: bool, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'name'?: string, 'on_email_conflict'?: string, 'phone'?: string, 'price_list_id'?: string|null, 'segment'?: string, 'tax_exempt'?: bool, 'tax_identity'?: TaxIdentityPatchInput|array<array-key, mixed>|\stdClass, 'test_clock_id'?: string}|object $values */
+    /** @param array{'addresses'?: list<CreateCustomerAddressRequestInput|array<array-key, mixed>|\stdClass>, 'customer_since_at'?: string|\DateTimeInterface|null, 'default_invoice_payment_term_id'?: string, 'email'?: string, 'external_reference_id'?: string, 'internal_note'?: string, 'is_merchant_verified'?: bool, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'name'?: string, 'on_account'?: CustomerOnAccountRequestInput|array<array-key, mixed>|\stdClass, 'on_email_conflict'?: string, 'phone'?: string, 'price_list_id'?: string|null, 'segment'?: string, 'tax_exempt'?: bool, 'tax_identity'?: TaxIdentityPatchInput|array<array-key, mixed>|\stdClass, 'test_clock_id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateCustomerRequestInput')); }
     /** Initial saved addresses, created atomically with the customer. Each entry uses the address-book create shape. At most one entry may be the billing default and one the shipping default. Defaults populate billing_address and shipping_address. Omit or send [] for none. When on_email_conflict is return_existing, an existing customer and its addresses stay unchanged. [] (Value): {@see CreateCustomerAddressRequestInput}. The request body for: Create a customer address; Create an address for the current buyer.
      * @return list<CreateCustomerAddressRequestInput|array<array-key, mixed>|\stdClass>
@@ -76,6 +77,12 @@ final class CreateCustomerRequestInput extends Model {
      */
     public function getName(): string { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
+    /** Approval and an optional credit limit for orders placed on account. Patch object. Fields you send are applied. Fields you omit are unchanged.
+     * @return CustomerOnAccountRequestInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When on_account is omitted; use hasOnAccount() or valueOrDefault().
+     */
+    public function getOnAccount(): mixed { return $this->get('on_account'); }
+    public function hasOnAccount(): bool { return $this->has('on_account'); }
     /** What to do when an active customer in this environment already has `email`. `error` returns `409 ALREADY_EXISTS` naming that customer. `return_existing` returns that customer unchanged with `200` instead of creating one; it requires `email`. Emails match case-insensitively. Default: "error". Value enum: "error", "return_existing".
      * @return string
      * @throws SdkError When on_email_conflict is omitted; use hasOnEmailConflict() or valueOrDefault().

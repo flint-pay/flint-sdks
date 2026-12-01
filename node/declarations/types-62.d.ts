@@ -1,9 +1,18 @@
-import type { GetReturnPolicyResponse } from './types-29.js';
+import type { PublicShopListing, PublicShop, PublicShopCategory } from './types-61.js';
+import type { ResponseMeta } from './types-65.js';
+import type { CatalogSalePrice } from './types-5.js';
+import type { Image } from './types-32.js';
+import type { InventoryAvailability } from './types-33.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
+import type { ProductPriceRange } from './types-59.js';
+import type { CheckoutMerchantSupport } from './types-6.js';
+import type { CheckoutTheme } from './types-7.js';
+import type { LegalSettings } from './types-40.js';
+import type { ReturnPolicyRevisionRequest, ReturnPolicyRevisionRequestInput } from './types-66.js';
+import type { GetReturnPolicyResponse } from './types-29.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { WebhookReader } from './types-82.js';
-import type { ResponseMeta } from './types-65.js';
 import type { InputValue } from '../runtime.js';
 import type {
     DisputesAcceptParams,
@@ -17,11 +26,177 @@ import type { UpdateReaderRequestInput } from './types-80.js';
 import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-34.js';
 import type { PaymentRefund } from './types-55.js';
 import type {
+    RefundChargeAllocation,
     RefundLineItemAllocation,
     RefundTaxBreakdownRefund,
     RefundTenderAllocation,
     RefundUnissuedGiftCardRecovery
 } from './types-63.js';
+/** A response containing `PublicShopListing` data. */
+export type PublicShopListingResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Public listing details.
+     */
+    "data": PublicShopListing;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** Summary of a public listing. */
+export type PublicShopListingSummary = {
+    /** Listed bundle ID. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id"?: string;
+    /** Active category handles for this listing. [] (Value): string. */
+    "category_handles": Array<string>;
+    /**
+     * Compare-at price for a single variant. Null when the listing has no single variant
+     * compare-at price. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+     */
+    "compare_at_price_money": ((MoneyValue) | (null));
+    /** First listed item image. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /**
+     * Current stock in whole bundles for a bundle listing. A product listing reports backorder
+     * here when all sellable variants are on backorder. See listing details for each variant's
+     * stock. Routed inventory and license key stock for one order line, computed at read time.
+     * Reads hold no stock.
+     */
+    "inventory_availability"?: InventoryAvailability;
+    /** Whether all sellable choices are sold out. */
+    "is_sold_out": boolean;
+    /** Listed item name. */
+    "name": string;
+    /**
+     * Current price range in the shop currency. The lowest and highest unit prices across a
+     * product's variants.
+     */
+    "price_range": ProductPriceRange;
+    /** Listed product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
+    "product_id"?: string;
+    /** Whether a variant or required modifier must be selected. */
+    "requires_selection": boolean;
+    /**
+     * Unit price range after eligible automatic line promotions. Omitted when no choice is on
+     * sale. The lowest and highest unit prices across a product's variants.
+     */
+    "sale_price_range"?: ProductPriceRange;
+    /**
+     * Automatic line promotion price previews for a bundle, before modifiers and tax. Checkout
+     * evaluates eligibility and totals for the full order. [] (Value): {@link CatalogSalePrice}.
+     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+     * evaluates eligibility and totals for the full order.
+     */
+    "sale_prices"?: Array<CatalogSalePrice>;
+    /** Shop listing ID. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA". */
+    "shop_listing_id": string;
+    /** Listing type. Value enum: "product", "bundle". */
+    "type": "product" | "bundle" | (string & {});
+};
+/** A response containing `PublicShopResult` data. */
+export type PublicShopResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Public shop and
+     * resolution context.
+     */
+    "data": PublicShopResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** Public shop and resolution context. */
+export type PublicShopResult = {
+    /**
+     * Active categories of the returned listings, sorted by name. [] (Value): {@link
+     * PublicShopCategory}. Category shown on the shop.
+     */
+    "categories": Array<PublicShopCategory>;
+    /** Deadline for starting checkout. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "checkout_start_due_at": string;
+    /**
+     * Merchant checkout theme. Colors, corner radius, font family, and title that style a
+     * checkout, taken from the session or link theme or the merchant's branding settings.
+     */
+    "checkout_theme"?: CheckoutTheme;
+    /**
+     * Checkout policy links and terms acceptance settings. Legal settings for a checkout: whether
+     * buyers must accept terms, and links to the terms, refund policy, shipping policy, and
+     * contract.
+     */
+    "legal"?: LegalSettings;
+    /**
+     * Sellable listings in display order. [] (Value): {@link PublicShopListingSummary}. Summary of
+     * a public listing.
+     */
+    "listings": Array<PublicShopListingSummary>;
+    /** Merchant icon. An image with its URL, size, and alt text. */
+    "merchant_icon"?: Image;
+    /** Merchant logo. An image with its URL, size, and alt text. */
+    "merchant_logo"?: Image;
+    /** Merchant display name. */
+    "merchant_name"?: string;
+    /**
+     * Merchant support contact information. The merchant's support contact. Each field is omitted
+     * when the merchant has not set it.
+     */
+    "merchant_support"?: CheckoutMerchantSupport;
+    /** Private context for starting checkout from this shop. */
+    "resolution_context": string;
+    /** Resolution context expiry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "resolution_context_expires_at": string;
+    /**
+     * When to reread this page for the next scheduled automatic line promotion start or end.
+     * Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "sale_prices_refresh_at"?: string;
+    /** Shop details. Buyer-facing shop. */
+    "shop": PublicShop;
+    /** Whether the hosted shop shows the Flint mark. */
+    "show_flint_mark": boolean;
+};
+/** The request body for: Publish return policy revision. */
+export type PublishReturnPolicyRevisionRequest = {
+    /**
+     * Required current version of the Return policy. A stale value returns VERSION_CONFLICT.
+     * Publishing increments the policy version. Format: int64. minimum: 1.
+     */
+    "expected_return_policy_version": number;
+    /**
+     * The revision with the complete rules. A field you leave out doesn't carry over from the
+     * previous revision. The rules for a return policy revision: scope, eligibility, return
+     * window, approval and resolution modes, shipping, and restocking fee.
+     */
+    "revision": ReturnPolicyRevisionRequest;
+};
+/** The request body for: Publish return policy revision. */
+export type PublishReturnPolicyRevisionRequestInput = {
+    /**
+     * Required current version of the Return policy. A stale value returns VERSION_CONFLICT.
+     * Publishing increments the policy version. Format: int64. minimum: 1.
+     */
+    "expected_return_policy_version": number;
+    /**
+     * The revision with the complete rules. A field you leave out doesn't carry over from the
+     * previous revision. The rules for a return policy revision: scope, eligibility, return
+     * window, approval and resolution modes, shipping, and restocking fee.
+     */
+    "revision": ReturnPolicyRevisionRequestInput;
+};
 export type PublishReturnPolicyRevisionResponse = GetReturnPolicyResponse;
 /**
  * A gift card issued for one unit of a purchased order line item, with its last four code
@@ -3777,1517 +3952,3 @@ export type RefundCharge = {
      */
     "order_charge_id": string;
 };
-/** Money returned for one order charge, including subtotal, discount, and tax. */
-export type RefundChargeAllocation = {
-    /**
-     * Total returned for this charge, including tax. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Discount allocated to the refunded part of the charge. It does not increase the money
-     * returned. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "discount_money": MoneyValue;
-    /** ID of the refunded order charge. Example: "och_01KEZF7C00XX8AKACP0GHKFWWT". */
-    "order_charge_id": string;
-    /**
-     * ID of the order containing the refunded charge. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * Charge amount returned excluding tax, after discounts. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "subtotal_money": MoneyValue;
-    /**
-     * Tax returned for this charge under automatic or external tax. Included in amount_money.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "tax_money": MoneyValue;
-};
-export type RefundChargeAllocationPreviousAttributes = {
-    /**
-     * Total returned for this charge, including tax. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Discount allocated to the refunded part of the charge. It does not increase the money
-     * returned. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "discount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * ID of the refunded order charge. anyOf[1] (Value): string. ID of the refunded order charge.
-     * Example: "och_01KEZF7C00XX8AKACP0GHKFWWT". anyOf[2] (Value): null.
-     */
-    "order_charge_id"?: ((string) | (null));
-    /**
-     * ID of the order containing the refunded charge. anyOf[1] (Value): string. ID of the order
-     * containing the refunded charge. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value):
-     * null.
-     */
-    "order_id"?: ((string) | (null));
-    /**
-     * Charge amount returned excluding tax, after discounts. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Tax returned for this charge under automatic or external tax. Included in amount_money.
-     * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/** An order charge to refund when creating a refund, with an optional amount to refund. */
-export type RefundChargeInput = {
-    /**
-     * Amount to refund from this charge. Omit it to refund the charge's full remaining amount.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money"?: MoneyValueInput;
-    /**
-     * ID of the order charge to refund. minLength: 1. Example: "och_01KEZF7C00XX8AKACP0GHKFWWT".
-     */
-    "order_charge_id": string;
-};
-export type RefundCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "amount_money": MoneyValue;
-            "charge_allocations"?: Array<RefundChargeAllocation>;
-            "claimed_credit_note_ids"?: Array<string>;
-            "created_at": string;
-            "credit_adjustment_money": MoneyValue;
-            "credit_note_id"?: string;
-            "customer"?: ((ExpandedCustomerSummary) | (null));
-            "customer_id"?: string;
-            "external_reference_id"?: string;
-            "failure_reason"?: "expired_or_canceled_card"
-                | "lost_or_stolen_card"
-                | "insufficient_funds"
-                | "insufficient_available_balance"
-                | "declined"
-                | "merchant_request"
-                | "payment_disputed"
-                | "refund_abandoned"
-                | "payment_refund_failed"
-                | "payment_refund_not_attempted"
-                | "refund_failed"
-                | (string & {});
-            "idempotency_key"?: string | null;
-            "initiated_by": "merchant" | "flint" | (string & {});
-            "invoice_id"?: string;
-            "line_item_allocations"?: Array<RefundLineItemAllocation>;
-            "merchant_id": string;
-            "metadata"?: MetadataMap;
-            "order"?: ((ExpandedOrderSummary) | (null));
-            "order_edit_id"?: string;
-            "order_id"?: string;
-            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            "payment_intent_id"?: string;
-            "payment_refunds"?: Array<PaymentRefund>;
-            "payment_review_id"?: string;
-            "pending_reason": "manual_review" | "awaiting_split_recovery" | null | (string & {}) | null;
-            "processed_by": "flint" | "merchant" | (string & {});
-            "reason": "duplicate"
-                | "fraudulent"
-                | "requested_by_customer"
-                | "defective_product"
-                | "wrong_item_shipped"
-                | "never_received"
-                | "not_as_described"
-                | "arrived_too_late"
-                | "customer_changed_mind"
-                | "better_price_found"
-                | "accidental_order"
-                | "other"
-                | "out_of_stock"
-                | "payment_returned"
-                | null
-                | (string & {})
-                | null;
-            "reason_message"?: string;
-            "refund_id": string;
-            "refund_platform_fee": boolean;
-            "refund_reference"?: string;
-            "refunded_at"?: string;
-            "refunded_tip_money": MoneyValue;
-            "return_id"?: string;
-            "return_resolution_id"?: string;
-            "status": "pending" | "succeeded" | "partially_succeeded" | "failed" | (string & {});
-            "succeeded_at"?: string;
-            "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefund>;
-            "tender_allocations"?: Array<RefundTenderAllocation>;
-            "unissued_gift_card_recoveries"?: Array<RefundUnissuedGiftCardRecovery>;
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "refund.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "amount_money": MoneyValue;
-            "charge_allocations"?: Array<RefundChargeAllocation>;
-            "claimed_credit_note_ids"?: Array<string>;
-            "created_at": string;
-            "credit_adjustment_money": MoneyValue;
-            "credit_note_id"?: string;
-            "customer"?: ((ExpandedCustomerSummary) | (null));
-            "customer_id"?: string;
-            "external_reference_id"?: string;
-            "failure_reason"?: "expired_or_canceled_card"
-                | "lost_or_stolen_card"
-                | "insufficient_funds"
-                | "insufficient_available_balance"
-                | "declined"
-                | "merchant_request"
-                | "payment_disputed"
-                | "refund_abandoned"
-                | "payment_refund_failed"
-                | "payment_refund_not_attempted"
-                | "refund_failed"
-                | (string & {});
-            "idempotency_key"?: string | null;
-            "initiated_by": "merchant" | "flint" | (string & {});
-            "invoice_id"?: string;
-            "line_item_allocations"?: Array<RefundLineItemAllocation>;
-            "merchant_id": string;
-            "metadata"?: MetadataMap;
-            "order"?: ((ExpandedOrderSummary) | (null));
-            "order_edit_id"?: string;
-            "order_id"?: string;
-            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            "payment_intent_id"?: string;
-            "payment_refunds"?: Array<PaymentRefund>;
-            "payment_review_id"?: string;
-            "pending_reason": "manual_review" | "awaiting_split_recovery" | null | (string & {}) | null;
-            "processed_by": "flint" | "merchant" | (string & {});
-            "reason": "duplicate"
-                | "fraudulent"
-                | "requested_by_customer"
-                | "defective_product"
-                | "wrong_item_shipped"
-                | "never_received"
-                | "not_as_described"
-                | "arrived_too_late"
-                | "customer_changed_mind"
-                | "better_price_found"
-                | "accidental_order"
-                | "other"
-                | "out_of_stock"
-                | "payment_returned"
-                | null
-                | (string & {})
-                | null;
-            "reason_message"?: string;
-            "refund_id": string;
-            "refund_platform_fee": boolean;
-            "refund_reference"?: string;
-            "refunded_at"?: string;
-            "refunded_tip_money": MoneyValue;
-            "return_id"?: string;
-            "return_resolution_id"?: string;
-            "status": "pending" | "succeeded" | "partially_succeeded" | "failed" | (string & {});
-            "succeeded_at"?: string;
-            "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefund>;
-            "tender_allocations"?: Array<RefundTenderAllocation>;
-            "unissued_gift_card_recoveries"?: Array<RefundUnissuedGiftCardRecovery>;
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "refund.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "refund.created";
-});
-/**
- * The `refund.created` webhook payload for the `installed_merchants` event source. Fields shared
- * by partner webhook payloads.
- */
-export type RefundCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.amount_money (Required): {@link MoneyValue}. Total refunded across
-     * all tenders, including `refunded_tip_money`. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code. object.charge_allocations (Optional): Array of {@link
-     * RefundChargeAllocation}. Money returned for each order charge, including subtotal, discount,
-     * and tax, combined across payment refunds. object.charge_allocations[] (Value): {@link
-     * RefundChargeAllocation}. Money returned for one order charge, including subtotal, discount,
-     * and tax. object.claimed_credit_note_ids (Optional): Array of string. Credit notes whose
-     * balances the direct refund claimed. Omitted when the refund was issued through a credit
-     * note. object.claimed_credit_note_ids[] (Value): string. Example:
-     * "cn_01KEZF7C00N1TRRCVDNY8S471H". object.created_at (Required): string. RFC3339 timestamp.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.credit_adjustment_money
-     * (Required): {@link MoneyValue}. Money paid for Return resolution credits, included in
-     * amount_money. It carries no merchandise, shipping, tax, or tip allocation. Zero for refunds
-     * without credits. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. object.credit_note_id (Optional): string. The credit note that requested the
-     * refund or whose balance the direct refund claimed. Omitted if a direct refund claimed more
-     * than one note. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H". object.customer (Optional): {@link
-     * ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`; `null`
-     * when expanded and there is no related customer. object.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer ID
-     * when the customer is expanded. object.customer.anyOf[2] (Value): null. object.customer_id
-     * (Optional): string. ID of the customer on the refunded order or payment. Absent when neither
-     * has one. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.external_reference_id (Optional):
-     * string. Caller-owned identifier for this resource in an external system. maxLength: 255.
-     * Example: "warehouse-1842". object.failure_reason (Optional): string. Why a refund failed or
-     * a payment refund was canceled. Failed and canceled amounts become refundable again, except a
-     * refund with reason payment_returned that failed with payment_disputed: the buyer won a
-     * dispute on the charge, so nothing is left to refund. A payment_returned refund that failed
-     * with refund_abandoned can't be retried through Flint either: the money is in your balance.
-     * Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix the cause,
-     * then create a new refund with a new idempotency key. Unknown provider values are returned as
-     * refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
-     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
-     * "payment_disputed", "refund_abandoned", "payment_refund_failed",
-     * "payment_refund_not_attempted", "refund_failed". object.idempotency_key (Optional): string
-     * or null. The Idempotency-Key of the request that created this resource. `null` when that
-     * request sent no key, Flint created the resource, the reader isn't the caller that created it
-     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
-     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
-     * find it. Recorded payloads, including replayed responses and webhook events, can return
-     * `null`. To find a key that a replay returns as `null`, read the resource.
-     * object.initiated_by (Required): string. Who decided to make this refund: `merchant` for you
-     * or your integration, `flint` for a refund Flint made on its own to return a payment it
-     * couldn't accept. Unlike a Return's `initiated_by`, it doesn't say which credential asked.
-     * Read-only. Value enum: "merchant", "flint". object.invoice_id (Optional): string. The
-     * invoice for a refund issued through a credit note or a direct refund that claimed credit
-     * from a note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". object.line_item_allocations
-     * (Optional): Array of {@link RefundLineItemAllocation}. How the refund applied to each order
-     * line item it covered, with quantity, tax, and adjustments. object.line_item_allocations[]
-     * (Value): {@link RefundLineItemAllocation}. How a refund applied to one order line item:
-     * quantity, refunded amount, tax, adjustments, and modifier allocations. object.merchant_id
-     * (Required): string. ID of the merchant this resource belongs to. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}. Stored
-     * caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them. object.order
-     * (Optional): {@link ExpandedOrderSummary} or null. Present only when `expand` includes
-     * `order`; `null` when expanded and there is no related order. object.order.anyOf[1] (Value):
-     * {@link ExpandedOrderSummary}. An order's summary fields, including status, payment and
-     * refund status, and pricing and settlement amounts, returned when the order is expanded.
-     * object.order.anyOf[2] (Value): null. object.order_edit_id (Optional): string. ID of the
-     * paid-order edit that created this refund. Present only on refunds issued through an order
-     * edit. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A". object.order_id (Optional): string. ID of
-     * the order the refund was issued against. For a refund with `reason` `payment_returned`, the
-     * order the returned payment was for; the order never received this money. Absent for a refund
-     * of a payment that has no order, and for a standalone gift card refund. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". object.origin (Optional): string. `flint` for a refund
-     * created in Flint, or `provider_dashboard` for a refund made outside Flint on a payment Flint
-     * created. Value enum: "flint", "provider_dashboard", "imported". object.payment_intent
-     * (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only when `expand`
-     * includes `payment_intent`; `null` when expanded and there is no related payment intent.
-     * object.payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
-     * intent's summary fields, including amount, status, and capture method, returned when the
-     * payment intent is expanded. object.payment_intent.anyOf[2] (Value): null.
-     * object.payment_intent_id (Optional): string. ID of the payment the refund was issued
-     * against, when it targeted one payment. `payment_refunds` lists every payment it returned
-     * money through. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_refunds (Optional):
-     * Array of {@link PaymentRefund}. The part of the refund returned through each payment, with
-     * its own status. Absent when the refund was all gift card credit or store credit.
-     * object.payment_refunds[] (Value): {@link PaymentRefund}. The part of a refund returned
-     * through one payment, with the amount, tip, status, and any failure reason.
-     * object.payment_review_id (Optional): string. ID of the payment review whose decline created
-     * this refund. Present only on refunds issued for a declined review. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". object.pending_reason (Required): string or null. Why a
-     * pending refund is waiting. `null` when the refund has no reported hold or its status is no
-     * longer `pending`. Value enum: "manual_review", "awaiting_split_recovery", null.
-     * object.processed_by (Required): string. Who moved or is moving the money for this refund.
-     * Flint processes refunds through a processor or a gift card; merchant means the merchant
-     * returned the money outside Flint and recorded it here. Existing refunds are processed by
-     * Flint. Value enum: "flint", "merchant". object.reason (Required): string or null. Why the
-     * refund was issued. It never changes how the money moves. The buyer's refund receipt shows it
-     * only for `requested_by_customer`, `duplicate`, `defective_product`, `wrong_item_shipped`,
-     * `never_received`, `not_as_described`, `arrived_too_late`, `accidental_order`, and
-     * `out_of_stock`. Only Flint sets `payment_returned`, and it can't be sent in requests. `null`
-     * when no reason was recorded. Value enum: "duplicate", "fraudulent", "requested_by_customer",
-     * "defective_product", "wrong_item_shipped", "never_received", "not_as_described",
-     * "arrived_too_late", "customer_changed_mind", "better_price_found", "accidental_order",
-     * "other", "out_of_stock", "payment_returned", null. object.reason_message (Optional): string.
-     * Note explaining the refund, up to 1,024 characters. object.refund_id (Required): string.
-     * Unique identifier for this refund, prefixed `ref_`. Example:
-     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". object.refund_platform_fee (Required): boolean. Whether
-     * the request asked to return the platform fee on the payments this refund refunds
-     * (refund_platform_fee). Each payment refund's refunded_platform_fee_money is what it returns.
-     * object.refund_reference (Optional): string. The merchant's opaque check, wire, or other
-     * reference for money returned outside Flint, preserved exactly. Present only when
-     * processed_by is merchant and a reference was supplied. external_reference_id is the
-     * merchant's own refund ID. minLength: 1. maxLength: 255. object.refunded_at (Optional):
-     * string. When the merchant reports that the money was returned outside Flint. Present only
-     * when processed_by is merchant. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.refunded_tip_money (Required): {@link MoneyValue}. Share of `amount_money` that
-     * refunds tips. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code. object.return_id (Optional): string. ID of the return this refund paid out. Present
-     * only on refunds issued by a return. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     * object.return_resolution_id (Optional): string. ID of the return resolution that issued this
-     * refund. Present only on refunds issued by a return. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3". object.status (Required): string. Summary of
-     * payment_refunds and tender_allocations. Only failed is final: succeeded and
-     * partially_succeeded can still change when a bank rejects a refund after accepting it. A
-     * refund Flint made to return a payment it couldn't accept goes from succeeded back to
-     * pending, with pending_reason manual_review, when a bank reverses it. Follow refund.created
-     * when it is accepted, refund.succeeded, refund.partially_succeeded, or refund.failed when its
-     * outcome changes, and refund.updated for other changes. Value enum: "pending", "succeeded",
-     * "partially_succeeded", "failed". object.succeeded_at (Optional): string. When `status` first
-     * became `succeeded`. For a refund with `payment_refunds` or `tender_allocations`, it's when
-     * the last of them first succeeded, so it equals the latest `succeeded_at` among them. For a
-     * refund Flint processes, it's when Flint recorded the outcome; with `processed_by`
-     * `merchant`, it equals `refunded_at`. Present only while `status` is `succeeded`; absent for
-     * every other status, including `partially_succeeded` and a refund that failed after it
-     * succeeded. A refund that succeeds again shows its first success time. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". object.tax_breakdown_refunds (Optional): Array of {@link
-     * RefundTaxBreakdownRefund}. Tax reversed on order-level charges and flat taxes, one entry per
-     * tax breakdown. Tax reversed on line items is in
-     * `line_item_allocations[].tax_breakdown_refunds`. object.tax_breakdown_refunds[] (Value):
-     * {@link RefundTaxBreakdownRefund}. The tax refunded for one tax breakdown on an order.
-     * object.tender_allocations (Optional): Array of {@link RefundTenderAllocation}. Every tender
-     * the refund drew from, payment or gift card, with its amount, tip share, status, and
-     * destination. object.tender_allocations[] (Value): {@link RefundTenderAllocation}. One
-     * tender's share of a refund, listed in the refund's tender allocations.
-     * object.unissued_gift_card_recoveries (Optional): Array of {@link
-     * RefundUnissuedGiftCardRecovery}. Cash returned after an unissued gift card purchase refund
-     * failed. Return it through a new refund against payment_intent_id and order_line_item_id. It
-     * does not issue another card. Source remaining and pending amounts describe the entire
-     * original settlement allocation; repeated entries for that source are not additive.
-     * object.unissued_gift_card_recoveries[] (Value): {@link RefundUnissuedGiftCardRecovery}.
-     * Details of a gift card purchase refunded before the card was issued, including the amounts
-     * recovered. object.updated_at (Required): string. RFC3339 timestamp. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * amount_money (Required): {@link MoneyValue}. Total refunded across all tenders,
-         * including `refunded_tip_money`. Monetary amount represented as integer minor units plus
-         * an ISO 4217 currency code. charge_allocations (Optional): Array of {@link
-         * RefundChargeAllocation}. Money returned for each order charge, including subtotal,
-         * discount, and tax, combined across payment refunds. charge_allocations[] (Value): {@link
-         * RefundChargeAllocation}. Money returned for one order charge, including subtotal,
-         * discount, and tax. claimed_credit_note_ids (Optional): Array of string. Credit notes
-         * whose balances the direct refund claimed. Omitted when the refund was issued through a
-         * credit note. claimed_credit_note_ids[] (Value): string. Example:
-         * "cn_01KEZF7C00N1TRRCVDNY8S471H". created_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". credit_adjustment_money (Required):
-         * {@link MoneyValue}. Money paid for Return resolution credits, included in amount_money.
-         * It carries no merchandise, shipping, tax, or tip allocation. Zero for refunds without
-         * credits. Monetary amount represented as integer minor units plus an ISO 4217 currency
-         * code. credit_note_id (Optional): string. The credit note that requested the refund or
-         * whose balance the direct refund claimed. Omitted if a direct refund claimed more than
-         * one note. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H". customer (Optional): {@link
-         * ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`; `null`
-         * when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
-         * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer
-         * ID when the customer is expanded. customer.anyOf[2] (Value): null. customer_id
-         * (Optional): string. ID of the customer on the refunded order or payment. Absent when
-         * neither has one. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id
-         * (Optional): string. Caller-owned identifier for this resource in an external system.
-         * maxLength: 255. Example: "warehouse-1842". failure_reason (Optional): string. Why a
-         * refund failed or a payment refund was canceled. Failed and canceled amounts become
-         * refundable again, except a refund with reason payment_returned that failed with
-         * payment_disputed: the buyer won a dispute on the charge, so nothing is left to refund. A
-         * payment_returned refund that failed with refund_abandoned can't be retried through Flint
-         * either: the money is in your balance. Flint hasn't repaid the buyer. Repay them another
-         * way if you haven't already. Fix the cause, then create a new refund with a new
-         * idempotency key. Unknown provider values are returned as refund_failed. Value enum:
-         * "expired_or_canceled_card", "lost_or_stolen_card", "insufficient_funds",
-         * "insufficient_available_balance", "declined", "merchant_request", "payment_disputed",
-         * "refund_abandoned", "payment_refund_failed", "payment_refund_not_attempted",
-         * "refund_failed". idempotency_key (Optional): string or null. The Idempotency-Key of the
-         * request that created this resource. `null` when that request sent no key, Flint created
-         * the resource, the reader isn't the caller that created it (another app install, a buyer,
-         * or the merchant reading an app's or buyer's record), or the caller that created an older
-         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. initiated_by (Required): string. Who
-         * decided to make this refund: `merchant` for you or your integration, `flint` for a
-         * refund Flint made on its own to return a payment it couldn't accept. Unlike a Return's
-         * `initiated_by`, it doesn't say which credential asked. Read-only. Value enum:
-         * "merchant", "flint". invoice_id (Optional): string. The invoice for a refund issued
-         * through a credit note or a direct refund that claimed credit from a note. Example:
-         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". line_item_allocations (Optional): Array of {@link
-         * RefundLineItemAllocation}. How the refund applied to each order line item it covered,
-         * with quantity, tax, and adjustments. line_item_allocations[] (Value): {@link
-         * RefundLineItemAllocation}. How a refund applied to one order line item: quantity,
-         * refunded amount, tax, adjustments, and modifier allocations. merchant_id (Required):
-         * string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link MetadataMap}. Stored
-         * caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-         * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved
-         * for Flint and are not returned. Writes follow the limits on MetadataInput and
-         * MetadataPatchInput; maps written before those limits may not satisfy them. order
-         * (Optional): {@link ExpandedOrderSummary} or null. Present only when `expand` includes
-         * `order`; `null` when expanded and there is no related order. order.anyOf[1] (Value):
-         * {@link ExpandedOrderSummary}. An order's summary fields, including status, payment and
-         * refund status, and pricing and settlement amounts, returned when the order is expanded.
-         * order.anyOf[2] (Value): null. order_edit_id (Optional): string. ID of the paid-order
-         * edit that created this refund. Present only on refunds issued through an order edit.
-         * Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A". order_id (Optional): string. ID of the order
-         * the refund was issued against. For a refund with `reason` `payment_returned`, the order
-         * the returned payment was for; the order never received this money. Absent for a refund
-         * of a payment that has no order, and for a standalone gift card refund. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". origin (Optional): string. `flint` for a refund
-         * created in Flint, or `provider_dashboard` for a refund made outside Flint on a payment
-         * Flint created. Value enum: "flint", "provider_dashboard", "imported". payment_intent
-         * (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only when `expand`
-         * includes `payment_intent`; `null` when expanded and there is no related payment intent.
-         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
-         * intent's summary fields, including amount, status, and capture method, returned when the
-         * payment intent is expanded. payment_intent.anyOf[2] (Value): null. payment_intent_id
-         * (Optional): string. ID of the payment the refund was issued against, when it targeted
-         * one payment. `payment_refunds` lists every payment it returned money through. Example:
-         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_refunds (Optional): Array of {@link
-         * PaymentRefund}. The part of the refund returned through each payment, with its own
-         * status. Absent when the refund was all gift card credit or store credit.
-         * payment_refunds[] (Value): {@link PaymentRefund}. The part of a refund returned through
-         * one payment, with the amount, tip, status, and any failure reason. payment_review_id
-         * (Optional): string. ID of the payment review whose decline created this refund. Present
-         * only on refunds issued for a declined review. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
-         * pending_reason (Required): string or null. Why a pending refund is waiting. `null` when
-         * the refund has no reported hold or its status is no longer `pending`. Value enum:
-         * "manual_review", "awaiting_split_recovery", null. processed_by (Required): string. Who
-         * moved or is moving the money for this refund. Flint processes refunds through a
-         * processor or a gift card; merchant means the merchant returned the money outside Flint
-         * and recorded it here. Existing refunds are processed by Flint. Value enum: "flint",
-         * "merchant". reason (Required): string or null. Why the refund was issued. It never
-         * changes how the money moves. The buyer's refund receipt shows it only for
-         * `requested_by_customer`, `duplicate`, `defective_product`, `wrong_item_shipped`,
-         * `never_received`, `not_as_described`, `arrived_too_late`, `accidental_order`, and
-         * `out_of_stock`. Only Flint sets `payment_returned`, and it can't be sent in requests.
-         * `null` when no reason was recorded. Value enum: "duplicate", "fraudulent",
-         * "requested_by_customer", "defective_product", "wrong_item_shipped", "never_received",
-         * "not_as_described", "arrived_too_late", "customer_changed_mind", "better_price_found",
-         * "accidental_order", "other", "out_of_stock", "payment_returned", null. reason_message
-         * (Optional): string. Note explaining the refund, up to 1,024 characters. refund_id
-         * (Required): string. Unique identifier for this refund, prefixed `ref_`. Example:
-         * "ref_01KEZF7C003DTD59WKYHEXYQ1K". refund_platform_fee (Required): boolean. Whether the
-         * request asked to return the platform fee on the payments this refund refunds
-         * (refund_platform_fee). Each payment refund's refunded_platform_fee_money is what it
-         * returns. refund_reference (Optional): string. The merchant's opaque check, wire, or
-         * other reference for money returned outside Flint, preserved exactly. Present only when
-         * processed_by is merchant and a reference was supplied. external_reference_id is the
-         * merchant's own refund ID. minLength: 1. maxLength: 255. refunded_at (Optional): string.
-         * When the merchant reports that the money was returned outside Flint. Present only when
-         * processed_by is merchant. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * refunded_tip_money (Required): {@link MoneyValue}. Share of `amount_money` that refunds
-         * tips. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * return_id (Optional): string. ID of the return this refund paid out. Present only on
-         * refunds issued by a return. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-         * return_resolution_id (Optional): string. ID of the return resolution that issued this
-         * refund. Present only on refunds issued by a return. Example:
-         * "retres_01KEZF7C00C7RZJN31W9SGMEQ3". status (Required): string. Summary of
-         * payment_refunds and tender_allocations. Only failed is final: succeeded and
-         * partially_succeeded can still change when a bank rejects a refund after accepting it. A
-         * refund Flint made to return a payment it couldn't accept goes from succeeded back to
-         * pending, with pending_reason manual_review, when a bank reverses it. Follow
-         * refund.created when it is accepted, refund.succeeded, refund.partially_succeeded, or
-         * refund.failed when its outcome changes, and refund.updated for other changes. Value
-         * enum: "pending", "succeeded", "partially_succeeded", "failed". succeeded_at (Optional):
-         * string. When `status` first became `succeeded`. For a refund with `payment_refunds` or
-         * `tender_allocations`, it's when the last of them first succeeded, so it equals the
-         * latest `succeeded_at` among them. For a refund Flint processes, it's when Flint recorded
-         * the outcome; with `processed_by` `merchant`, it equals `refunded_at`. Present only while
-         * `status` is `succeeded`; absent for every other status, including `partially_succeeded`
-         * and a refund that failed after it succeeded. A refund that succeeds again shows its
-         * first success time. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * tax_breakdown_refunds (Optional): Array of {@link RefundTaxBreakdownRefund}. Tax
-         * reversed on order-level charges and flat taxes, one entry per tax breakdown. Tax
-         * reversed on line items is in `line_item_allocations[].tax_breakdown_refunds`.
-         * tax_breakdown_refunds[] (Value): {@link RefundTaxBreakdownRefund}. The tax refunded for
-         * one tax breakdown on an order. tender_allocations (Optional): Array of {@link
-         * RefundTenderAllocation}. Every tender the refund drew from, payment or gift card, with
-         * its amount, tip share, status, and destination. tender_allocations[] (Value): {@link
-         * RefundTenderAllocation}. One tender's share of a refund, listed in the refund's tender
-         * allocations. unissued_gift_card_recoveries (Optional): Array of {@link
-         * RefundUnissuedGiftCardRecovery}. Cash returned after an unissued gift card purchase
-         * refund failed. Return it through a new refund against payment_intent_id and
-         * order_line_item_id. It does not issue another card. Source remaining and pending amounts
-         * describe the entire original settlement allocation; repeated entries for that source are
-         * not additive. unissued_gift_card_recoveries[] (Value): {@link
-         * RefundUnissuedGiftCardRecovery}. Details of a gift card purchase refunded before the
-         * card was issued, including the amounts recovered. updated_at (Required): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
-         * integer. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Total refunded across all tenders, including `refunded_tip_money`. Monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
-             */
-            "amount_money": MoneyValue;
-            /**
-             * Money returned for each order charge, including subtotal, discount, and tax,
-             * combined across payment refunds. [] (Value): {@link RefundChargeAllocation}. Money
-             * returned for one order charge, including subtotal, discount, and tax.
-             */
-            "charge_allocations"?: Array<RefundChargeAllocation>;
-            /**
-             * Credit notes whose balances the direct refund claimed. Omitted when the refund was
-             * issued through a credit note. [] (Value): string. Example:
-             * "cn_01KEZF7C00N1TRRCVDNY8S471H".
-             */
-            "claimed_credit_note_ids"?: Array<string>;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Money paid for Return resolution credits, included in amount_money. It carries no
-             * merchandise, shipping, tax, or tip allocation. Zero for refunds without credits.
-             * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-             */
-            "credit_adjustment_money": MoneyValue;
-            /**
-             * The credit note that requested the refund or whose balance the direct refund
-             * claimed. Omitted if a direct refund claimed more than one note. Example:
-             * "cn_01KEZF7C00N1TRRCVDNY8S471H".
-             */
-            "credit_note_id"?: string;
-            /**
-             * Present only when `expand` includes `customer`; `null` when expanded and there is no
-             * related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
-             * summary fields, returned in place of a customer ID when the customer is expanded.
-             * anyOf[2] (Value): null.
-             */
-            "customer"?: ((ExpandedCustomerSummary) | (null));
-            /**
-             * ID of the customer on the refunded order or payment. Absent when neither has one.
-             * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-             */
-            "customer_id"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Why a refund failed or a payment refund was canceled. Failed and canceled amounts
-             * become refundable again, except a refund with reason payment_returned that failed
-             * with payment_disputed: the buyer won a dispute on the charge, so nothing is left to
-             * refund. A payment_returned refund that failed with refund_abandoned can't be retried
-             * through Flint either: the money is in your balance. Flint hasn't repaid the buyer.
-             * Repay them another way if you haven't already. Fix the cause, then create a new
-             * refund with a new idempotency key. Unknown provider values are returned as
-             * refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
-             * "insufficient_funds", "insufficient_available_balance", "declined",
-             * "merchant_request", "payment_disputed", "refund_abandoned", "payment_refund_failed",
-             * "payment_refund_not_attempted", "refund_failed".
-             */
-            "failure_reason"?: "expired_or_canceled_card"
-                | "lost_or_stolen_card"
-                | "insufficient_funds"
-                | "insufficient_available_balance"
-                | "declined"
-                | "merchant_request"
-                | "payment_disputed"
-                | "refund_abandoned"
-                | "payment_refund_failed"
-                | "payment_refund_not_attempted"
-                | "refund_failed"
-                | (string & {});
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource.
-             */
-            "idempotency_key"?: string | null;
-            /**
-             * Who decided to make this refund: `merchant` for you or your integration, `flint` for
-             * a refund Flint made on its own to return a payment it couldn't accept. Unlike a
-             * Return's `initiated_by`, it doesn't say which credential asked. Read-only. Value
-             * enum: "merchant", "flint".
-             */
-            "initiated_by": "merchant" | "flint" | (string & {});
-            /**
-             * The invoice for a refund issued through a credit note or a direct refund that
-             * claimed credit from a note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-             */
-            "invoice_id"?: string;
-            /**
-             * How the refund applied to each order line item it covered, with quantity, tax, and
-             * adjustments. [] (Value): {@link RefundLineItemAllocation}. How a refund applied to
-             * one order line item: quantity, refunded amount, tax, adjustments, and modifier
-             * allocations.
-             */
-            "line_item_allocations"?: Array<RefundLineItemAllocation>;
-            /**
-             * ID of the merchant this resource belongs to. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id": string;
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. Caller-owned key-value data stored on a resource. Keys starting with flint_
-             * are reserved for Flint and are not returned. Writes follow the limits on
-             * MetadataInput and MetadataPatchInput; maps written before those limits may not
-             * satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /**
-             * Present only when `expand` includes `order`; `null` when expanded and there is no
-             * related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
-             * fields, including status, payment and refund status, and pricing and settlement
-             * amounts, returned when the order is expanded. anyOf[2] (Value): null.
-             */
-            "order"?: ((ExpandedOrderSummary) | (null));
-            /**
-             * ID of the paid-order edit that created this refund. Present only on refunds issued
-             * through an order edit. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
-             */
-            "order_edit_id"?: string;
-            /**
-             * ID of the order the refund was issued against. For a refund with `reason`
-             * `payment_returned`, the order the returned payment was for; the order never received
-             * this money. Absent for a refund of a payment that has no order, and for a standalone
-             * gift card refund. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-             */
-            "order_id"?: string;
-            /**
-             * `flint` for a refund created in Flint, or `provider_dashboard` for a refund made
-             * outside Flint on a payment Flint created. Value enum: "flint", "provider_dashboard",
-             * "imported".
-             */
-            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
-            /**
-             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
-             * is no related payment intent. anyOf[1] (Value): {@link
-             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
-             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
-             * (Value): null.
-             */
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            /**
-             * ID of the payment the refund was issued against, when it targeted one payment.
-             * `payment_refunds` lists every payment it returned money through. Example:
-             * "pi_01KEZF7C00G8H9D509YEV22P7R".
-             */
-            "payment_intent_id"?: string;
-            /**
-             * The part of the refund returned through each payment, with its own status. Absent
-             * when the refund was all gift card credit or store credit. [] (Value): {@link
-             * PaymentRefund}. The part of a refund returned through one payment, with the amount,
-             * tip, status, and any failure reason.
-             */
-            "payment_refunds"?: Array<PaymentRefund>;
-            /**
-             * ID of the payment review whose decline created this refund. Present only on refunds
-             * issued for a declined review. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
-             */
-            "payment_review_id"?: string;
-            /**
-             * Why a pending refund is waiting. `null` when the refund has no reported hold or its
-             * status is no longer `pending`. Value enum: "manual_review",
-             * "awaiting_split_recovery", null.
-             */
-            "pending_reason": "manual_review" | "awaiting_split_recovery" | null | (string & {}) | null;
-            /**
-             * Who moved or is moving the money for this refund. Flint processes refunds through a
-             * processor or a gift card; merchant means the merchant returned the money outside
-             * Flint and recorded it here. Existing refunds are processed by Flint. Value enum:
-             * "flint", "merchant".
-             */
-            "processed_by": "flint" | "merchant" | (string & {});
-            /**
-             * Why the refund was issued. It never changes how the money moves. The buyer's refund
-             * receipt shows it only for `requested_by_customer`, `duplicate`, `defective_product`,
-             * `wrong_item_shipped`, `never_received`, `not_as_described`, `arrived_too_late`,
-             * `accidental_order`, and `out_of_stock`. Only Flint sets `payment_returned`, and it
-             * can't be sent in requests. `null` when no reason was recorded. Value enum:
-             * "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-             * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-             * "customer_changed_mind", "better_price_found", "accidental_order", "other",
-             * "out_of_stock", "payment_returned", null.
-             */
-            "reason": "duplicate"
-                | "fraudulent"
-                | "requested_by_customer"
-                | "defective_product"
-                | "wrong_item_shipped"
-                | "never_received"
-                | "not_as_described"
-                | "arrived_too_late"
-                | "customer_changed_mind"
-                | "better_price_found"
-                | "accidental_order"
-                | "other"
-                | "out_of_stock"
-                | "payment_returned"
-                | null
-                | (string & {})
-                | null;
-            /** Note explaining the refund, up to 1,024 characters. */
-            "reason_message"?: string;
-            /**
-             * Unique identifier for this refund, prefixed `ref_`. Example:
-             * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-             */
-            "refund_id": string;
-            /**
-             * Whether the request asked to return the platform fee on the payments this refund
-             * refunds (refund_platform_fee). Each payment refund's refunded_platform_fee_money is
-             * what it returns.
-             */
-            "refund_platform_fee": boolean;
-            /**
-             * The merchant's opaque check, wire, or other reference for money returned outside
-             * Flint, preserved exactly. Present only when processed_by is merchant and a reference
-             * was supplied. external_reference_id is the merchant's own refund ID. minLength: 1.
-             * maxLength: 255.
-             */
-            "refund_reference"?: string;
-            /**
-             * When the merchant reports that the money was returned outside Flint. Present only
-             * when processed_by is merchant. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "refunded_at"?: string;
-            /**
-             * Share of `amount_money` that refunds tips. Monetary amount represented as integer
-             * minor units plus an ISO 4217 currency code.
-             */
-            "refunded_tip_money": MoneyValue;
-            /**
-             * ID of the return this refund paid out. Present only on refunds issued by a return.
-             * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-             */
-            "return_id"?: string;
-            /**
-             * ID of the return resolution that issued this refund. Present only on refunds issued
-             * by a return. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-             */
-            "return_resolution_id"?: string;
-            /**
-             * Summary of payment_refunds and tender_allocations. Only failed is final: succeeded
-             * and partially_succeeded can still change when a bank rejects a refund after
-             * accepting it. A refund Flint made to return a payment it couldn't accept goes from
-             * succeeded back to pending, with pending_reason manual_review, when a bank reverses
-             * it. Follow refund.created when it is accepted, refund.succeeded,
-             * refund.partially_succeeded, or refund.failed when its outcome changes, and
-             * refund.updated for other changes. Value enum: "pending", "succeeded",
-             * "partially_succeeded", "failed".
-             */
-            "status": "pending" | "succeeded" | "partially_succeeded" | "failed" | (string & {});
-            /**
-             * When `status` first became `succeeded`. For a refund with `payment_refunds` or
-             * `tender_allocations`, it's when the last of them first succeeded, so it equals the
-             * latest `succeeded_at` among them. For a refund Flint processes, it's when Flint
-             * recorded the outcome; with `processed_by` `merchant`, it equals `refunded_at`.
-             * Present only while `status` is `succeeded`; absent for every other status, including
-             * `partially_succeeded` and a refund that failed after it succeeded. A refund that
-             * succeeds again shows its first success time. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "succeeded_at"?: string;
-            /**
-             * Tax reversed on order-level charges and flat taxes, one entry per tax breakdown. Tax
-             * reversed on line items is in `line_item_allocations[].tax_breakdown_refunds`. []
-             * (Value): {@link RefundTaxBreakdownRefund}. The tax refunded for one tax breakdown on
-             * an order.
-             */
-            "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefund>;
-            /**
-             * Every tender the refund drew from, payment or gift card, with its amount, tip share,
-             * status, and destination. [] (Value): {@link RefundTenderAllocation}. One tender's
-             * share of a refund, listed in the refund's tender allocations.
-             */
-            "tender_allocations"?: Array<RefundTenderAllocation>;
-            /**
-             * Cash returned after an unissued gift card purchase refund failed. Return it through
-             * a new refund against payment_intent_id and order_line_item_id. It does not issue
-             * another card. Source remaining and pending amounts describe the entire original
-             * settlement allocation; repeated entries for that source are not additive. []
-             * (Value): {@link RefundUnissuedGiftCardRecovery}. Details of a gift card purchase
-             * refunded before the card was issued, including the amounts recovered.
-             */
-            "unissued_gift_card_recoveries"?: Array<RefundUnissuedGiftCardRecovery>;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "refund.created". */
-    "event_type"?: "refund.created";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `refund.created` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type RefundCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.amount_money (Required): {@link MoneyValue}. Total refunded across
-     * all tenders, including `refunded_tip_money`. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code. object.charge_allocations (Optional): Array of {@link
-     * RefundChargeAllocation}. Money returned for each order charge, including subtotal, discount,
-     * and tax, combined across payment refunds. object.charge_allocations[] (Value): {@link
-     * RefundChargeAllocation}. Money returned for one order charge, including subtotal, discount,
-     * and tax. object.claimed_credit_note_ids (Optional): Array of string. Credit notes whose
-     * balances the direct refund claimed. Omitted when the refund was issued through a credit
-     * note. object.claimed_credit_note_ids[] (Value): string. Example:
-     * "cn_01KEZF7C00N1TRRCVDNY8S471H". object.created_at (Required): string. RFC3339 timestamp.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". object.credit_adjustment_money
-     * (Required): {@link MoneyValue}. Money paid for Return resolution credits, included in
-     * amount_money. It carries no merchandise, shipping, tax, or tip allocation. Zero for refunds
-     * without credits. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. object.credit_note_id (Optional): string. The credit note that requested the
-     * refund or whose balance the direct refund claimed. Omitted if a direct refund claimed more
-     * than one note. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H". object.customer (Optional): {@link
-     * ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`; `null`
-     * when expanded and there is no related customer. object.customer.anyOf[1] (Value): {@link
-     * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer ID
-     * when the customer is expanded. object.customer.anyOf[2] (Value): null. object.customer_id
-     * (Optional): string. ID of the customer on the refunded order or payment. Absent when neither
-     * has one. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". object.external_reference_id (Optional):
-     * string. Caller-owned identifier for this resource in an external system. maxLength: 255.
-     * Example: "warehouse-1842". object.failure_reason (Optional): string. Why a refund failed or
-     * a payment refund was canceled. Failed and canceled amounts become refundable again, except a
-     * refund with reason payment_returned that failed with payment_disputed: the buyer won a
-     * dispute on the charge, so nothing is left to refund. A payment_returned refund that failed
-     * with refund_abandoned can't be retried through Flint either: the money is in your balance.
-     * Flint hasn't repaid the buyer. Repay them another way if you haven't already. Fix the cause,
-     * then create a new refund with a new idempotency key. Unknown provider values are returned as
-     * refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
-     * "insufficient_funds", "insufficient_available_balance", "declined", "merchant_request",
-     * "payment_disputed", "refund_abandoned", "payment_refund_failed",
-     * "payment_refund_not_attempted", "refund_failed". object.idempotency_key (Optional): string
-     * or null. The Idempotency-Key of the request that created this resource. `null` when that
-     * request sent no key, Flint created the resource, the reader isn't the caller that created it
-     * (another app install, a buyer, or the merchant reading an app's or buyer's record), or the
-     * caller that created an older record is unknown. Filter its list with `idempotency_key` to
-     * find it. Recorded payloads, including replayed responses and webhook events, can return
-     * `null`. To find a key that a replay returns as `null`, read the resource.
-     * object.initiated_by (Required): string. Who decided to make this refund: `merchant` for you
-     * or your integration, `flint` for a refund Flint made on its own to return a payment it
-     * couldn't accept. Unlike a Return's `initiated_by`, it doesn't say which credential asked.
-     * Read-only. Value enum: "merchant", "flint". object.invoice_id (Optional): string. The
-     * invoice for a refund issued through a credit note or a direct refund that claimed credit
-     * from a note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". object.line_item_allocations
-     * (Optional): Array of {@link RefundLineItemAllocation}. How the refund applied to each order
-     * line item it covered, with quantity, tax, and adjustments. object.line_item_allocations[]
-     * (Value): {@link RefundLineItemAllocation}. How a refund applied to one order line item:
-     * quantity, refunded amount, tax, adjustments, and modifier allocations. object.merchant_id
-     * (Required): string. ID of the merchant this resource belongs to. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata (Optional): {@link MetadataMap}. Stored
-     * caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them. object.order
-     * (Optional): {@link ExpandedOrderSummary} or null. Present only when `expand` includes
-     * `order`; `null` when expanded and there is no related order. object.order.anyOf[1] (Value):
-     * {@link ExpandedOrderSummary}. An order's summary fields, including status, payment and
-     * refund status, and pricing and settlement amounts, returned when the order is expanded.
-     * object.order.anyOf[2] (Value): null. object.order_edit_id (Optional): string. ID of the
-     * paid-order edit that created this refund. Present only on refunds issued through an order
-     * edit. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A". object.order_id (Optional): string. ID of
-     * the order the refund was issued against. For a refund with `reason` `payment_returned`, the
-     * order the returned payment was for; the order never received this money. Absent for a refund
-     * of a payment that has no order, and for a standalone gift card refund. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". object.origin (Optional): string. `flint` for a refund
-     * created in Flint, or `provider_dashboard` for a refund made outside Flint on a payment Flint
-     * created. Value enum: "flint", "provider_dashboard", "imported". object.payment_intent
-     * (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only when `expand`
-     * includes `payment_intent`; `null` when expanded and there is no related payment intent.
-     * object.payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
-     * intent's summary fields, including amount, status, and capture method, returned when the
-     * payment intent is expanded. object.payment_intent.anyOf[2] (Value): null.
-     * object.payment_intent_id (Optional): string. ID of the payment the refund was issued
-     * against, when it targeted one payment. `payment_refunds` lists every payment it returned
-     * money through. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". object.payment_refunds (Optional):
-     * Array of {@link PaymentRefund}. The part of the refund returned through each payment, with
-     * its own status. Absent when the refund was all gift card credit or store credit.
-     * object.payment_refunds[] (Value): {@link PaymentRefund}. The part of a refund returned
-     * through one payment, with the amount, tip, status, and any failure reason.
-     * object.payment_review_id (Optional): string. ID of the payment review whose decline created
-     * this refund. Present only on refunds issued for a declined review. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". object.pending_reason (Required): string or null. Why a
-     * pending refund is waiting. `null` when the refund has no reported hold or its status is no
-     * longer `pending`. Value enum: "manual_review", "awaiting_split_recovery", null.
-     * object.processed_by (Required): string. Who moved or is moving the money for this refund.
-     * Flint processes refunds through a processor or a gift card; merchant means the merchant
-     * returned the money outside Flint and recorded it here. Existing refunds are processed by
-     * Flint. Value enum: "flint", "merchant". object.reason (Required): string or null. Why the
-     * refund was issued. It never changes how the money moves. The buyer's refund receipt shows it
-     * only for `requested_by_customer`, `duplicate`, `defective_product`, `wrong_item_shipped`,
-     * `never_received`, `not_as_described`, `arrived_too_late`, `accidental_order`, and
-     * `out_of_stock`. Only Flint sets `payment_returned`, and it can't be sent in requests. `null`
-     * when no reason was recorded. Value enum: "duplicate", "fraudulent", "requested_by_customer",
-     * "defective_product", "wrong_item_shipped", "never_received", "not_as_described",
-     * "arrived_too_late", "customer_changed_mind", "better_price_found", "accidental_order",
-     * "other", "out_of_stock", "payment_returned", null. object.reason_message (Optional): string.
-     * Note explaining the refund, up to 1,024 characters. object.refund_id (Required): string.
-     * Unique identifier for this refund, prefixed `ref_`. Example:
-     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". object.refund_platform_fee (Required): boolean. Whether
-     * the request asked to return the platform fee on the payments this refund refunds
-     * (refund_platform_fee). Each payment refund's refunded_platform_fee_money is what it returns.
-     * object.refund_reference (Optional): string. The merchant's opaque check, wire, or other
-     * reference for money returned outside Flint, preserved exactly. Present only when
-     * processed_by is merchant and a reference was supplied. external_reference_id is the
-     * merchant's own refund ID. minLength: 1. maxLength: 255. object.refunded_at (Optional):
-     * string. When the merchant reports that the money was returned outside Flint. Present only
-     * when processed_by is merchant. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.refunded_tip_money (Required): {@link MoneyValue}. Share of `amount_money` that
-     * refunds tips. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code. object.return_id (Optional): string. ID of the return this refund paid out. Present
-     * only on refunds issued by a return. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     * object.return_resolution_id (Optional): string. ID of the return resolution that issued this
-     * refund. Present only on refunds issued by a return. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3". object.status (Required): string. Summary of
-     * payment_refunds and tender_allocations. Only failed is final: succeeded and
-     * partially_succeeded can still change when a bank rejects a refund after accepting it. A
-     * refund Flint made to return a payment it couldn't accept goes from succeeded back to
-     * pending, with pending_reason manual_review, when a bank reverses it. Follow refund.created
-     * when it is accepted, refund.succeeded, refund.partially_succeeded, or refund.failed when its
-     * outcome changes, and refund.updated for other changes. Value enum: "pending", "succeeded",
-     * "partially_succeeded", "failed". object.succeeded_at (Optional): string. When `status` first
-     * became `succeeded`. For a refund with `payment_refunds` or `tender_allocations`, it's when
-     * the last of them first succeeded, so it equals the latest `succeeded_at` among them. For a
-     * refund Flint processes, it's when Flint recorded the outcome; with `processed_by`
-     * `merchant`, it equals `refunded_at`. Present only while `status` is `succeeded`; absent for
-     * every other status, including `partially_succeeded` and a refund that failed after it
-     * succeeded. A refund that succeeds again shows its first success time. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". object.tax_breakdown_refunds (Optional): Array of {@link
-     * RefundTaxBreakdownRefund}. Tax reversed on order-level charges and flat taxes, one entry per
-     * tax breakdown. Tax reversed on line items is in
-     * `line_item_allocations[].tax_breakdown_refunds`. object.tax_breakdown_refunds[] (Value):
-     * {@link RefundTaxBreakdownRefund}. The tax refunded for one tax breakdown on an order.
-     * object.tender_allocations (Optional): Array of {@link RefundTenderAllocation}. Every tender
-     * the refund drew from, payment or gift card, with its amount, tip share, status, and
-     * destination. object.tender_allocations[] (Value): {@link RefundTenderAllocation}. One
-     * tender's share of a refund, listed in the refund's tender allocations.
-     * object.unissued_gift_card_recoveries (Optional): Array of {@link
-     * RefundUnissuedGiftCardRecovery}. Cash returned after an unissued gift card purchase refund
-     * failed. Return it through a new refund against payment_intent_id and order_line_item_id. It
-     * does not issue another card. Source remaining and pending amounts describe the entire
-     * original settlement allocation; repeated entries for that source are not additive.
-     * object.unissued_gift_card_recoveries[] (Value): {@link RefundUnissuedGiftCardRecovery}.
-     * Details of a gift card purchase refunded before the card was issued, including the amounts
-     * recovered. object.updated_at (Required): string. RFC3339 timestamp. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". object.version (Required): integer. Persisted version of
-     * this resource's owned state. Expanded resources and external observations can change
-     * independently. Format: uint64. minimum: 1.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * amount_money (Required): {@link MoneyValue}. Total refunded across all tenders,
-         * including `refunded_tip_money`. Monetary amount represented as integer minor units plus
-         * an ISO 4217 currency code. charge_allocations (Optional): Array of {@link
-         * RefundChargeAllocation}. Money returned for each order charge, including subtotal,
-         * discount, and tax, combined across payment refunds. charge_allocations[] (Value): {@link
-         * RefundChargeAllocation}. Money returned for one order charge, including subtotal,
-         * discount, and tax. claimed_credit_note_ids (Optional): Array of string. Credit notes
-         * whose balances the direct refund claimed. Omitted when the refund was issued through a
-         * credit note. claimed_credit_note_ids[] (Value): string. Example:
-         * "cn_01KEZF7C00N1TRRCVDNY8S471H". created_at (Required): string. RFC3339 timestamp.
-         * Format: date-time. Example: "2026-08-02T16:00:00Z". credit_adjustment_money (Required):
-         * {@link MoneyValue}. Money paid for Return resolution credits, included in amount_money.
-         * It carries no merchandise, shipping, tax, or tip allocation. Zero for refunds without
-         * credits. Monetary amount represented as integer minor units plus an ISO 4217 currency
-         * code. credit_note_id (Optional): string. The credit note that requested the refund or
-         * whose balance the direct refund claimed. Omitted if a direct refund claimed more than
-         * one note. Example: "cn_01KEZF7C00N1TRRCVDNY8S471H". customer (Optional): {@link
-         * ExpandedCustomerSummary} or null. Present only when `expand` includes `customer`; `null`
-         * when expanded and there is no related customer. customer.anyOf[1] (Value): {@link
-         * ExpandedCustomerSummary}. A customer's summary fields, returned in place of a customer
-         * ID when the customer is expanded. customer.anyOf[2] (Value): null. customer_id
-         * (Optional): string. ID of the customer on the refunded order or payment. Absent when
-         * neither has one. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id
-         * (Optional): string. Caller-owned identifier for this resource in an external system.
-         * maxLength: 255. Example: "warehouse-1842". failure_reason (Optional): string. Why a
-         * refund failed or a payment refund was canceled. Failed and canceled amounts become
-         * refundable again, except a refund with reason payment_returned that failed with
-         * payment_disputed: the buyer won a dispute on the charge, so nothing is left to refund. A
-         * payment_returned refund that failed with refund_abandoned can't be retried through Flint
-         * either: the money is in your balance. Flint hasn't repaid the buyer. Repay them another
-         * way if you haven't already. Fix the cause, then create a new refund with a new
-         * idempotency key. Unknown provider values are returned as refund_failed. Value enum:
-         * "expired_or_canceled_card", "lost_or_stolen_card", "insufficient_funds",
-         * "insufficient_available_balance", "declined", "merchant_request", "payment_disputed",
-         * "refund_abandoned", "payment_refund_failed", "payment_refund_not_attempted",
-         * "refund_failed". idempotency_key (Optional): string or null. The Idempotency-Key of the
-         * request that created this resource. `null` when that request sent no key, Flint created
-         * the resource, the reader isn't the caller that created it (another app install, a buyer,
-         * or the merchant reading an app's or buyer's record), or the caller that created an older
-         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. initiated_by (Required): string. Who
-         * decided to make this refund: `merchant` for you or your integration, `flint` for a
-         * refund Flint made on its own to return a payment it couldn't accept. Unlike a Return's
-         * `initiated_by`, it doesn't say which credential asked. Read-only. Value enum:
-         * "merchant", "flint". invoice_id (Optional): string. The invoice for a refund issued
-         * through a credit note or a direct refund that claimed credit from a note. Example:
-         * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". line_item_allocations (Optional): Array of {@link
-         * RefundLineItemAllocation}. How the refund applied to each order line item it covered,
-         * with quantity, tax, and adjustments. line_item_allocations[] (Value): {@link
-         * RefundLineItemAllocation}. How a refund applied to one order line item: quantity,
-         * refunded amount, tax, adjustments, and modifier allocations. merchant_id (Required):
-         * string. ID of the merchant this resource belongs to. Example:
-         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link MetadataMap}. Stored
-         * caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-         * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved
-         * for Flint and are not returned. Writes follow the limits on MetadataInput and
-         * MetadataPatchInput; maps written before those limits may not satisfy them. order
-         * (Optional): {@link ExpandedOrderSummary} or null. Present only when `expand` includes
-         * `order`; `null` when expanded and there is no related order. order.anyOf[1] (Value):
-         * {@link ExpandedOrderSummary}. An order's summary fields, including status, payment and
-         * refund status, and pricing and settlement amounts, returned when the order is expanded.
-         * order.anyOf[2] (Value): null. order_edit_id (Optional): string. ID of the paid-order
-         * edit that created this refund. Present only on refunds issued through an order edit.
-         * Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A". order_id (Optional): string. ID of the order
-         * the refund was issued against. For a refund with `reason` `payment_returned`, the order
-         * the returned payment was for; the order never received this money. Absent for a refund
-         * of a payment that has no order, and for a standalone gift card refund. Example:
-         * "ord_01KEZF7C0054GQKJ142A8X367A". origin (Optional): string. `flint` for a refund
-         * created in Flint, or `provider_dashboard` for a refund made outside Flint on a payment
-         * Flint created. Value enum: "flint", "provider_dashboard", "imported". payment_intent
-         * (Optional): {@link ExpandedPaymentIntentSummary} or null. Present only when `expand`
-         * includes `payment_intent`; `null` when expanded and there is no related payment intent.
-         * payment_intent.anyOf[1] (Value): {@link ExpandedPaymentIntentSummary}. A payment
-         * intent's summary fields, including amount, status, and capture method, returned when the
-         * payment intent is expanded. payment_intent.anyOf[2] (Value): null. payment_intent_id
-         * (Optional): string. ID of the payment the refund was issued against, when it targeted
-         * one payment. `payment_refunds` lists every payment it returned money through. Example:
-         * "pi_01KEZF7C00G8H9D509YEV22P7R". payment_refunds (Optional): Array of {@link
-         * PaymentRefund}. The part of the refund returned through each payment, with its own
-         * status. Absent when the refund was all gift card credit or store credit.
-         * payment_refunds[] (Value): {@link PaymentRefund}. The part of a refund returned through
-         * one payment, with the amount, tip, status, and any failure reason. payment_review_id
-         * (Optional): string. ID of the payment review whose decline created this refund. Present
-         * only on refunds issued for a declined review. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
-         * pending_reason (Required): string or null. Why a pending refund is waiting. `null` when
-         * the refund has no reported hold or its status is no longer `pending`. Value enum:
-         * "manual_review", "awaiting_split_recovery", null. processed_by (Required): string. Who
-         * moved or is moving the money for this refund. Flint processes refunds through a
-         * processor or a gift card; merchant means the merchant returned the money outside Flint
-         * and recorded it here. Existing refunds are processed by Flint. Value enum: "flint",
-         * "merchant". reason (Required): string or null. Why the refund was issued. It never
-         * changes how the money moves. The buyer's refund receipt shows it only for
-         * `requested_by_customer`, `duplicate`, `defective_product`, `wrong_item_shipped`,
-         * `never_received`, `not_as_described`, `arrived_too_late`, `accidental_order`, and
-         * `out_of_stock`. Only Flint sets `payment_returned`, and it can't be sent in requests.
-         * `null` when no reason was recorded. Value enum: "duplicate", "fraudulent",
-         * "requested_by_customer", "defective_product", "wrong_item_shipped", "never_received",
-         * "not_as_described", "arrived_too_late", "customer_changed_mind", "better_price_found",
-         * "accidental_order", "other", "out_of_stock", "payment_returned", null. reason_message
-         * (Optional): string. Note explaining the refund, up to 1,024 characters. refund_id
-         * (Required): string. Unique identifier for this refund, prefixed `ref_`. Example:
-         * "ref_01KEZF7C003DTD59WKYHEXYQ1K". refund_platform_fee (Required): boolean. Whether the
-         * request asked to return the platform fee on the payments this refund refunds
-         * (refund_platform_fee). Each payment refund's refunded_platform_fee_money is what it
-         * returns. refund_reference (Optional): string. The merchant's opaque check, wire, or
-         * other reference for money returned outside Flint, preserved exactly. Present only when
-         * processed_by is merchant and a reference was supplied. external_reference_id is the
-         * merchant's own refund ID. minLength: 1. maxLength: 255. refunded_at (Optional): string.
-         * When the merchant reports that the money was returned outside Flint. Present only when
-         * processed_by is merchant. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * refunded_tip_money (Required): {@link MoneyValue}. Share of `amount_money` that refunds
-         * tips. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-         * return_id (Optional): string. ID of the return this refund paid out. Present only on
-         * refunds issued by a return. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-         * return_resolution_id (Optional): string. ID of the return resolution that issued this
-         * refund. Present only on refunds issued by a return. Example:
-         * "retres_01KEZF7C00C7RZJN31W9SGMEQ3". status (Required): string. Summary of
-         * payment_refunds and tender_allocations. Only failed is final: succeeded and
-         * partially_succeeded can still change when a bank rejects a refund after accepting it. A
-         * refund Flint made to return a payment it couldn't accept goes from succeeded back to
-         * pending, with pending_reason manual_review, when a bank reverses it. Follow
-         * refund.created when it is accepted, refund.succeeded, refund.partially_succeeded, or
-         * refund.failed when its outcome changes, and refund.updated for other changes. Value
-         * enum: "pending", "succeeded", "partially_succeeded", "failed". succeeded_at (Optional):
-         * string. When `status` first became `succeeded`. For a refund with `payment_refunds` or
-         * `tender_allocations`, it's when the last of them first succeeded, so it equals the
-         * latest `succeeded_at` among them. For a refund Flint processes, it's when Flint recorded
-         * the outcome; with `processed_by` `merchant`, it equals `refunded_at`. Present only while
-         * `status` is `succeeded`; absent for every other status, including `partially_succeeded`
-         * and a refund that failed after it succeeded. A refund that succeeds again shows its
-         * first success time. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * tax_breakdown_refunds (Optional): Array of {@link RefundTaxBreakdownRefund}. Tax
-         * reversed on order-level charges and flat taxes, one entry per tax breakdown. Tax
-         * reversed on line items is in `line_item_allocations[].tax_breakdown_refunds`.
-         * tax_breakdown_refunds[] (Value): {@link RefundTaxBreakdownRefund}. The tax refunded for
-         * one tax breakdown on an order. tender_allocations (Optional): Array of {@link
-         * RefundTenderAllocation}. Every tender the refund drew from, payment or gift card, with
-         * its amount, tip share, status, and destination. tender_allocations[] (Value): {@link
-         * RefundTenderAllocation}. One tender's share of a refund, listed in the refund's tender
-         * allocations. unissued_gift_card_recoveries (Optional): Array of {@link
-         * RefundUnissuedGiftCardRecovery}. Cash returned after an unissued gift card purchase
-         * refund failed. Return it through a new refund against payment_intent_id and
-         * order_line_item_id. It does not issue another card. Source remaining and pending amounts
-         * describe the entire original settlement allocation; repeated entries for that source are
-         * not additive. unissued_gift_card_recoveries[] (Value): {@link
-         * RefundUnissuedGiftCardRecovery}. Details of a gift card purchase refunded before the
-         * card was issued, including the amounts recovered. updated_at (Required): string. RFC3339
-         * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version (Required):
-         * integer. Persisted version of this resource's owned state. Expanded resources and
-         * external observations can change independently. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Total refunded across all tenders, including `refunded_tip_money`. Monetary amount
-             * represented as integer minor units plus an ISO 4217 currency code.
-             */
-            "amount_money": MoneyValue;
-            /**
-             * Money returned for each order charge, including subtotal, discount, and tax,
-             * combined across payment refunds. [] (Value): {@link RefundChargeAllocation}. Money
-             * returned for one order charge, including subtotal, discount, and tax.
-             */
-            "charge_allocations"?: Array<RefundChargeAllocation>;
-            /**
-             * Credit notes whose balances the direct refund claimed. Omitted when the refund was
-             * issued through a credit note. [] (Value): string. Example:
-             * "cn_01KEZF7C00N1TRRCVDNY8S471H".
-             */
-            "claimed_credit_note_ids"?: Array<string>;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Money paid for Return resolution credits, included in amount_money. It carries no
-             * merchandise, shipping, tax, or tip allocation. Zero for refunds without credits.
-             * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-             */
-            "credit_adjustment_money": MoneyValue;
-            /**
-             * The credit note that requested the refund or whose balance the direct refund
-             * claimed. Omitted if a direct refund claimed more than one note. Example:
-             * "cn_01KEZF7C00N1TRRCVDNY8S471H".
-             */
-            "credit_note_id"?: string;
-            /**
-             * Present only when `expand` includes `customer`; `null` when expanded and there is no
-             * related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's
-             * summary fields, returned in place of a customer ID when the customer is expanded.
-             * anyOf[2] (Value): null.
-             */
-            "customer"?: ((ExpandedCustomerSummary) | (null));
-            /**
-             * ID of the customer on the refunded order or payment. Absent when neither has one.
-             * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-             */
-            "customer_id"?: string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Why a refund failed or a payment refund was canceled. Failed and canceled amounts
-             * become refundable again, except a refund with reason payment_returned that failed
-             * with payment_disputed: the buyer won a dispute on the charge, so nothing is left to
-             * refund. A payment_returned refund that failed with refund_abandoned can't be retried
-             * through Flint either: the money is in your balance. Flint hasn't repaid the buyer.
-             * Repay them another way if you haven't already. Fix the cause, then create a new
-             * refund with a new idempotency key. Unknown provider values are returned as
-             * refund_failed. Value enum: "expired_or_canceled_card", "lost_or_stolen_card",
-             * "insufficient_funds", "insufficient_available_balance", "declined",
-             * "merchant_request", "payment_disputed", "refund_abandoned", "payment_refund_failed",
-             * "payment_refund_not_attempted", "refund_failed".
-             */
-            "failure_reason"?: "expired_or_canceled_card"
-                | "lost_or_stolen_card"
-                | "insufficient_funds"
-                | "insufficient_available_balance"
-                | "declined"
-                | "merchant_request"
-                | "payment_disputed"
-                | "refund_abandoned"
-                | "payment_refund_failed"
-                | "payment_refund_not_attempted"
-                | "refund_failed"
-                | (string & {});
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource.
-             */
-            "idempotency_key"?: string | null;
-            /**
-             * Who decided to make this refund: `merchant` for you or your integration, `flint` for
-             * a refund Flint made on its own to return a payment it couldn't accept. Unlike a
-             * Return's `initiated_by`, it doesn't say which credential asked. Read-only. Value
-             * enum: "merchant", "flint".
-             */
-            "initiated_by": "merchant" | "flint" | (string & {});
-            /**
-             * The invoice for a refund issued through a credit note or a direct refund that
-             * claimed credit from a note. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-             */
-            "invoice_id"?: string;
-            /**
-             * How the refund applied to each order line item it covered, with quantity, tax, and
-             * adjustments. [] (Value): {@link RefundLineItemAllocation}. How a refund applied to
-             * one order line item: quantity, refunded amount, tax, adjustments, and modifier
-             * allocations.
-             */
-            "line_item_allocations"?: Array<RefundLineItemAllocation>;
-            /**
-             * ID of the merchant this resource belongs to. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-             */
-            "merchant_id": string;
-            /**
-             * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size
-             * rules. Caller-owned key-value data stored on a resource. Keys starting with flint_
-             * are reserved for Flint and are not returned. Writes follow the limits on
-             * MetadataInput and MetadataPatchInput; maps written before those limits may not
-             * satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /**
-             * Present only when `expand` includes `order`; `null` when expanded and there is no
-             * related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary
-             * fields, including status, payment and refund status, and pricing and settlement
-             * amounts, returned when the order is expanded. anyOf[2] (Value): null.
-             */
-            "order"?: ((ExpandedOrderSummary) | (null));
-            /**
-             * ID of the paid-order edit that created this refund. Present only on refunds issued
-             * through an order edit. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
-             */
-            "order_edit_id"?: string;
-            /**
-             * ID of the order the refund was issued against. For a refund with `reason`
-             * `payment_returned`, the order the returned payment was for; the order never received
-             * this money. Absent for a refund of a payment that has no order, and for a standalone
-             * gift card refund. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-             */
-            "order_id"?: string;
-            /**
-             * `flint` for a refund created in Flint, or `provider_dashboard` for a refund made
-             * outside Flint on a payment Flint created. Value enum: "flint", "provider_dashboard",
-             * "imported".
-             */
-            "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
-            /**
-             * Present only when `expand` includes `payment_intent`; `null` when expanded and there
-             * is no related payment intent. anyOf[1] (Value): {@link
-             * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount,
-             * status, and capture method, returned when the payment intent is expanded. anyOf[2]
-             * (Value): null.
-             */
-            "payment_intent"?: ((ExpandedPaymentIntentSummary) | (null));
-            /**
-             * ID of the payment the refund was issued against, when it targeted one payment.
-             * `payment_refunds` lists every payment it returned money through. Example:
-             * "pi_01KEZF7C00G8H9D509YEV22P7R".
-             */
-            "payment_intent_id"?: string;
-            /**
-             * The part of the refund returned through each payment, with its own status. Absent
-             * when the refund was all gift card credit or store credit. [] (Value): {@link
-             * PaymentRefund}. The part of a refund returned through one payment, with the amount,
-             * tip, status, and any failure reason.
-             */
-            "payment_refunds"?: Array<PaymentRefund>;
-            /**
-             * ID of the payment review whose decline created this refund. Present only on refunds
-             * issued for a declined review. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
-             */
-            "payment_review_id"?: string;
-            /**
-             * Why a pending refund is waiting. `null` when the refund has no reported hold or its
-             * status is no longer `pending`. Value enum: "manual_review",
-             * "awaiting_split_recovery", null.
-             */
-            "pending_reason": "manual_review" | "awaiting_split_recovery" | null | (string & {}) | null;
-            /**
-             * Who moved or is moving the money for this refund. Flint processes refunds through a
-             * processor or a gift card; merchant means the merchant returned the money outside
-             * Flint and recorded it here. Existing refunds are processed by Flint. Value enum:
-             * "flint", "merchant".
-             */
-            "processed_by": "flint" | "merchant" | (string & {});
-            /**
-             * Why the refund was issued. It never changes how the money moves. The buyer's refund
-             * receipt shows it only for `requested_by_customer`, `duplicate`, `defective_product`,
-             * `wrong_item_shipped`, `never_received`, `not_as_described`, `arrived_too_late`,
-             * `accidental_order`, and `out_of_stock`. Only Flint sets `payment_returned`, and it
-             * can't be sent in requests. `null` when no reason was recorded. Value enum:
-             * "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-             * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-             * "customer_changed_mind", "better_price_found", "accidental_order", "other",
-             * "out_of_stock", "payment_returned", null.
-             */
-            "reason": "duplicate"
-                | "fraudulent"
-                | "requested_by_customer"
-                | "defective_product"
-                | "wrong_item_shipped"
-                | "never_received"
-                | "not_as_described"
-                | "arrived_too_late"
-                | "customer_changed_mind"
-                | "better_price_found"
-                | "accidental_order"
-                | "other"
-                | "out_of_stock"
-                | "payment_returned"
-                | null
-                | (string & {})
-                | null;
-            /** Note explaining the refund, up to 1,024 characters. */
-            "reason_message"?: string;
-            /**
-             * Unique identifier for this refund, prefixed `ref_`. Example:
-             * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-             */
-            "refund_id": string;
-            /**
-             * Whether the request asked to return the platform fee on the payments this refund
-             * refunds (refund_platform_fee). Each payment refund's refunded_platform_fee_money is
-             * what it returns.
-             */
-            "refund_platform_fee": boolean;
-            /**
-             * The merchant's opaque check, wire, or other reference for money returned outside
-             * Flint, preserved exactly. Present only when processed_by is merchant and a reference
-             * was supplied. external_reference_id is the merchant's own refund ID. minLength: 1.
-             * maxLength: 255.
-             */
-            "refund_reference"?: string;
-            /**
-             * When the merchant reports that the money was returned outside Flint. Present only
-             * when processed_by is merchant. Format: date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "refunded_at"?: string;
-            /**
-             * Share of `amount_money` that refunds tips. Monetary amount represented as integer
-             * minor units plus an ISO 4217 currency code.
-             */
-            "refunded_tip_money": MoneyValue;
-            /**
-             * ID of the return this refund paid out. Present only on refunds issued by a return.
-             * Example: "ret_01KEZF7C00PG93650ZKVQNGF7X".
-             */
-            "return_id"?: string;
-            /**
-             * ID of the return resolution that issued this refund. Present only on refunds issued
-             * by a return. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-             */
-            "return_resolution_id"?: string;
-            /**
-             * Summary of payment_refunds and tender_allocations. Only failed is final: succeeded
-             * and partially_succeeded can still change when a bank rejects a refund after
-             * accepting it. A refund Flint made to return a payment it couldn't accept goes from
-             * succeeded back to pending, with pending_reason manual_review, when a bank reverses
-             * it. Follow refund.created when it is accepted, refund.succeeded,
-             * refund.partially_succeeded, or refund.failed when its outcome changes, and
-             * refund.updated for other changes. Value enum: "pending", "succeeded",
-             * "partially_succeeded", "failed".
-             */
-            "status": "pending" | "succeeded" | "partially_succeeded" | "failed" | (string & {});
-            /**
-             * When `status` first became `succeeded`. For a refund with `payment_refunds` or
-             * `tender_allocations`, it's when the last of them first succeeded, so it equals the
-             * latest `succeeded_at` among them. For a refund Flint processes, it's when Flint
-             * recorded the outcome; with `processed_by` `merchant`, it equals `refunded_at`.
-             * Present only while `status` is `succeeded`; absent for every other status, including
-             * `partially_succeeded` and a refund that failed after it succeeded. A refund that
-             * succeeds again shows its first success time. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z".
-             */
-            "succeeded_at"?: string;
-            /**
-             * Tax reversed on order-level charges and flat taxes, one entry per tax breakdown. Tax
-             * reversed on line items is in `line_item_allocations[].tax_breakdown_refunds`. []
-             * (Value): {@link RefundTaxBreakdownRefund}. The tax refunded for one tax breakdown on
-             * an order.
-             */
-            "tax_breakdown_refunds"?: Array<RefundTaxBreakdownRefund>;
-            /**
-             * Every tender the refund drew from, payment or gift card, with its amount, tip share,
-             * status, and destination. [] (Value): {@link RefundTenderAllocation}. One tender's
-             * share of a refund, listed in the refund's tender allocations.
-             */
-            "tender_allocations"?: Array<RefundTenderAllocation>;
-            /**
-             * Cash returned after an unissued gift card purchase refund failed. Return it through
-             * a new refund against payment_intent_id and order_line_item_id. It does not issue
-             * another card. Source remaining and pending amounts describe the entire original
-             * settlement allocation; repeated entries for that source are not additive. []
-             * (Value): {@link RefundUnissuedGiftCardRecovery}. Details of a gift card purchase
-             * refunded before the card was issued, including the amounts recovered.
-             */
-            "unissued_gift_card_recoveries"?: Array<RefundUnissuedGiftCardRecovery>;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Persisted version of this resource's owned state. Expanded resources and external
-             * observations can change independently. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "refund.created". */
-    "event_type"?: "refund.created";
-});

@@ -39,7 +39,7 @@ Field definitions: [shared fields](WebhookSnapshotCustomer.md#webhooksnapshotcus
 
 ### CustomerCreatedInstalledMerchantsEvent.data.object.metadata
 
-Field definitions: [CancelOrderEditResult.order.metadata](../models/CancelOrderEditResult.md#cancelordereditresultordermetadata).
+Field definitions: [CheckoutSession.metadata](../models/CheckoutSession.md#checkoutsessionmetadata).
 
 ### CustomerCreatedInstalledMerchantsEvent.source
 

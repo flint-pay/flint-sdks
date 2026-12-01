@@ -1,12 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { MerchantSignup, MerchantSignupListResponse, MerchantSignupResponse } from '../declarations/types-44.js';
 import type {
-    MerchantSignup,
-    MerchantSignupListResponse,
-    MerchantSignupResponse,
-    MerchantSignupWithAuthorizationCodes
-} from '../declarations/types-44.js';
-import type {
+    MerchantSignupWithAuthorizationCodes,
     MerchantSignupWithAuthorizationCodesResponse,
     MerchantSignupsCancelParams,
     MerchantSignupsCreateParams,
@@ -39,23 +35,23 @@ export type {
     MerchantSignupsListParams,
     MerchantSignupsResendCodeParams,
     MerchantSignupsRotateAuthorizationCodesParams,
+    MerchantSignupWithAuthorizationCodes,
     MerchantSignupWithAuthorizationCodesResponse,
-    MerchantSignupsVerifyParams
+    MerchantSignupsVerifyParams,
+    MerchantSignupVersionRequestInput,
+    MerchantSignupTerms,
+    MerchantSignupTermsAcceptance,
+    MerchantSignupTermsAcceptanceRequestInput,
+    MerchantSignupTermsAcceptanceRequest
 } from '../declarations/types-45.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     MerchantSignup,
     MerchantSignupResponse,
     MerchantSignupListResponse,
-    MerchantSignupWithAuthorizationCodes,
-    MerchantSignupVersionRequestInput,
-    MerchantSignupTerms,
     MerchantSignupOwner,
     MerchantSignupPermission,
-    MerchantSignupTermsAcceptance,
-    MerchantSignupOwnerRequestInput,
-    MerchantSignupTermsAcceptanceRequestInput,
-    MerchantSignupTermsAcceptanceRequest
+    MerchantSignupOwnerRequestInput
 } from '../declarations/types-44.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
@@ -68,7 +64,7 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-62.j
 export type { CreateMerchantSignupRequestInput } from '../declarations/types-12.js';
 export type { VerifyMerchantSignupRequestInput } from '../declarations/types-81.js';
 export type { LicenseKeyVersionRequestInput } from '../declarations/types-41.js';
-export { makeCreateMerchantSignupRequest } from '../declarations/types-86.js';
+export { makeCreateMerchantSignupRequest } from '../declarations/types-87.js';
 export {
     makeLicenseKeyVersionRequest,
     makeMerchantSignupOwnerRequest,

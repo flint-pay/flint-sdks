@@ -16,7 +16,7 @@ import type { InventoryAvailability } from './types-33.js';
 import type { WebhookBundle } from './types-82.js';
 import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-70.js';
 import type { CreateBundleRequestInput } from './types-8.js';
-import type { UpdateBundleRequestInput } from './types-78.js';
+import type { UpdateBundleRequestInput } from './types-79.js';
 import type {
     BuyerPauseActionOptions,
     BuyerPayBalanceActionOptions,

@@ -31,7 +31,7 @@ final class MeListPaymentMethodsParams extends Model {
      */
     public function getType(): mixed { return $this->get('type'); }
     public function hasType(): bool { return $this->has('type'); }
-    /** Filter by status. Omitted, the list leaves out archived rows; name archived to include them. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active", "pending", "expired", "archived", "failed". Value enum: "active", "pending", "expired", "archived", "failed". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "active", "pending", "expired", "archived", "failed". anyOf[1][] (Value): string.  Value enum: "active", "pending", "expired", "archived", "failed". anyOf[2] (Value): string.  Value enum: "active", "pending", "expired", "archived", "failed".
+    /** Filter by status. Omitted, the list leaves out archived rows; name archived to include them. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active", "pending", "expired", "archived", "failed", "locked". Value enum: "active", "pending", "expired", "archived", "failed", "locked". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "active", "pending", "expired", "archived", "failed", "locked". anyOf[1][] (Value): string.  Value enum: "active", "pending", "expired", "archived", "failed", "locked". anyOf[2] (Value): string.  Value enum: "active", "pending", "expired", "archived", "failed", "locked".
      * @return list<string>|string
      * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
      */

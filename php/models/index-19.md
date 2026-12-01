@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# LicenseKeyDisabledInstalledMerchantsEventInput to MerchantBillingBalanceResponseInput
+# LicenseKeyConfigurationPreviousAttributesInput to MerchantAccountSessionStripeComponentInput
 
+- [LicenseKeyConfigurationPreviousAttributesInput](LicenseKeyConfigurationPreviousAttributesInput.md)
+- [LicenseKeyConfigurationRequestInput](LicenseKeyConfigurationRequestInput.md)
+- [LicenseKeyCreatedInstalledMerchantsEventInput](LicenseKeyCreatedInstalledMerchantsEventInput.md)
+- [LicenseKeyCreatedMerchantEventInput](LicenseKeyCreatedMerchantEventInput.md)
 - [LicenseKeyDisabledInstalledMerchantsEventInput](LicenseKeyDisabledInstalledMerchantsEventInput.md)
 - [LicenseKeyDisabledMerchantEventInput](LicenseKeyDisabledMerchantEventInput.md)
 - [LicenseKeyExpiredInstalledMerchantsEventInput](LicenseKeyExpiredInstalledMerchantsEventInput.md)
@@ -98,8 +102,4 @@
 - [MerchantAccountSessionStripeAccountSessionInput](MerchantAccountSessionStripeAccountSessionInput.md)
 - [MerchantAccountSessionStripeCollectionOptionsInput](MerchantAccountSessionStripeCollectionOptionsInput.md)
 - [MerchantAccountSessionStripeComponentInput](MerchantAccountSessionStripeComponentInput.md)
-- [MerchantAccountSessionStripeRequirementsInput](MerchantAccountSessionStripeRequirementsInput.md)
-- [MerchantBillingBalanceInput](MerchantBillingBalanceInput.md)
-- [MerchantBillingBalanceListResponseInput](MerchantBillingBalanceListResponseInput.md)
-- [MerchantBillingBalanceResponseInput](MerchantBillingBalanceResponseInput.md)
 

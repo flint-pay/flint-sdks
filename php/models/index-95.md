@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# PayoutReversedInstalledMerchantsEventDataObject to PriceListUpdatedInstalledMerchantsEventData
+# PayoutFailedInstalledMerchantsEventData to PriceListCreatedInstalledMerchantsEvent
 
+- [PayoutFailedInstalledMerchantsEventData](PayoutFailedInstalledMerchantsEventData.md)
+- [PayoutFailedInstalledMerchantsEventSource](PayoutFailedInstalledMerchantsEventSource.md)
+- [PayoutFailedInstalledMerchantsEvent](PayoutFailedInstalledMerchantsEvent.md)
+- [PayoutReversedMerchantEventDataObject](PayoutReversedMerchantEventDataObject.md)
+- [PayoutReversedMerchantEventDataPreviousAttributes](PayoutReversedMerchantEventDataPreviousAttributes.md)
+- [PayoutReversedMerchantEventData](PayoutReversedMerchantEventData.md)
+- [PayoutReversedMerchantEventRequest](PayoutReversedMerchantEventRequest.md)
+- [PayoutReversedMerchantEvent](PayoutReversedMerchantEvent.md)
 - [PayoutReversedInstalledMerchantsEventDataObject](PayoutReversedInstalledMerchantsEventDataObject.md)
 - [PayoutReversedInstalledMerchantsEventDataPreviousAttributes](PayoutReversedInstalledMerchantsEventDataPreviousAttributes.md)
 - [PayoutReversedInstalledMerchantsEventData](PayoutReversedInstalledMerchantsEventData.md)
@@ -94,12 +102,4 @@
 - [PriceListCreatedInstalledMerchantsEventData](PriceListCreatedInstalledMerchantsEventData.md)
 - [PriceListCreatedInstalledMerchantsEventSource](PriceListCreatedInstalledMerchantsEventSource.md)
 - [PriceListCreatedInstalledMerchantsEvent](PriceListCreatedInstalledMerchantsEvent.md)
-- [PriceListUpdatedMerchantEventDataObject](PriceListUpdatedMerchantEventDataObject.md)
-- [PriceListUpdatedMerchantEventDataPreviousAttributes](PriceListUpdatedMerchantEventDataPreviousAttributes.md)
-- [PriceListUpdatedMerchantEventData](PriceListUpdatedMerchantEventData.md)
-- [PriceListUpdatedMerchantEventRequest](PriceListUpdatedMerchantEventRequest.md)
-- [PriceListUpdatedMerchantEvent](PriceListUpdatedMerchantEvent.md)
-- [PriceListUpdatedInstalledMerchantsEventDataObject](PriceListUpdatedInstalledMerchantsEventDataObject.md)
-- [PriceListUpdatedInstalledMerchantsEventDataPreviousAttributes](PriceListUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
-- [PriceListUpdatedInstalledMerchantsEventData](PriceListUpdatedInstalledMerchantsEventData.md)
 

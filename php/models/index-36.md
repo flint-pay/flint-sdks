@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# WebhookEventResponseInput to TaxCalculationCallbackConnectionCheckResponse
+# WebhookEndpointResponseInput to BuyerSubscriptionQuantityChangeResultResponse
 
+- [WebhookEndpointResponseInput](WebhookEndpointResponseInput.md)
+- [WebhookEndpointWithSecretInput](WebhookEndpointWithSecretInput.md)
+- [WebhookEndpointWithSecretResponseInput](WebhookEndpointWithSecretResponseInput.md)
+- [WebhookEventInput](WebhookEventInput.md)
+- [WebhookEventListResponseInput](WebhookEventListResponseInput.md)
 - [WebhookEventResponseInput](WebhookEventResponseInput.md)
 - [WebhookEventSourceInput](WebhookEventSourceInput.md)
 - [WebhookEventTypeInput](WebhookEventTypeInput.md)
@@ -97,9 +102,4 @@
 - [CashOutGiftCardResultResponse](CashOutGiftCardResultResponse.md)
 - [BuyerSubscriptionPlanChangeResultResponse](BuyerSubscriptionPlanChangeResultResponse.md)
 - [BuyerSubscriptionQuantityChangeResultResponse](BuyerSubscriptionQuantityChangeResultResponse.md)
-- [SubscriptionPlanChangeResultResponse](SubscriptionPlanChangeResultResponse.md)
-- [SubscriptionQuantityChangeResultResponse](SubscriptionQuantityChangeResultResponse.md)
-- [DeliveryRateCallbackConnectionCheckResponse](DeliveryRateCallbackConnectionCheckResponse.md)
-- [TicketResponse](TicketResponse.md)
-- [TaxCalculationCallbackConnectionCheckResponse](TaxCalculationCallbackConnectionCheckResponse.md)
 

@@ -17,6 +17,7 @@ namespace Flint;
  * @property-read string $order_number
  * @property-read bool $has_backordered_quantity
  * @property-read bool $has_unassigned_fulfillment_quantity
+ * @property-read bool $is_on_payment_terms
  * @property-read bool $has_invoice
  * @property-read bool $has_open_fulfillment
  * @property-read string $external_reference_id
@@ -40,7 +41,7 @@ namespace Flint;
  * @property-read list<string>|string $expand
  * Presence-aware input; omitted fields throw when accessed. */
 final class OrdersListParams extends Model {
-    /** @param array{'page_size'?: int, 'page_token'?: string, 'customer_id'?: string, 'product_id'?: string, 'variant_id'?: string, 'email'?: string, 'order_id'?: list<string>|string, 'closed_reason'?: list<string>|string, 'status'?: list<string>|string, 'payment_status'?: list<string>|string, 'refund_status'?: list<string>|string, 'fulfillment_status'?: list<string>|string, 'order_number'?: string, 'has_backordered_quantity'?: bool, 'has_unassigned_fulfillment_quantity'?: bool, 'has_invoice'?: bool, 'has_open_fulfillment'?: bool, 'external_reference_id'?: string, 'origin'?: list<string>|string, 'query'?: string, 'subscription_id'?: string, 'subscription_delivery_changed'?: bool, 'return_id'?: string, 'return_resolution_id'?: string, 'shop_id'?: string, 'payment_link_id'?: string, 'min_amount'?: int, 'max_amount'?: int, 'currency'?: string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'page_size'?: int, 'page_token'?: string, 'customer_id'?: string, 'product_id'?: string, 'variant_id'?: string, 'email'?: string, 'order_id'?: list<string>|string, 'closed_reason'?: list<string>|string, 'status'?: list<string>|string, 'payment_status'?: list<string>|string, 'refund_status'?: list<string>|string, 'fulfillment_status'?: list<string>|string, 'order_number'?: string, 'has_backordered_quantity'?: bool, 'has_unassigned_fulfillment_quantity'?: bool, 'is_on_payment_terms'?: bool, 'has_invoice'?: bool, 'has_open_fulfillment'?: bool, 'external_reference_id'?: string, 'origin'?: list<string>|string, 'query'?: string, 'subscription_id'?: string, 'subscription_delivery_changed'?: bool, 'return_id'?: string, 'return_resolution_id'?: string, 'shop_id'?: string, 'payment_link_id'?: string, 'min_amount'?: int, 'max_amount'?: int, 'currency'?: string, 'sort_by'?: string, 'sort_direction'?: string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'updated_after'?: string|\DateTimeInterface, 'updated_before'?: string|\DateTimeInterface, 'expand'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrdersListParams')); }
     /** Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum: 100. Default: 20.
      * @return int
@@ -132,6 +133,12 @@ final class OrdersListParams extends Model {
      */
     public function getHasUnassignedFulfillmentQuantity(): bool { return $this->get('has_unassigned_fulfillment_quantity'); }
     public function hasHasUnassignedFulfillmentQuantity(): bool { return $this->has('has_unassigned_fulfillment_quantity'); }
+    /** Filter by whether the order is on payment terms.
+     * @return bool
+     * @throws SdkError When is_on_payment_terms is omitted; use hasIsOnPaymentTerms() or valueOrDefault().
+     */
+    public function getIsOnPaymentTerms(): bool { return $this->get('is_on_payment_terms'); }
+    public function hasIsOnPaymentTerms(): bool { return $this->has('is_on_payment_terms'); }
     /** Filter by whether invoice_id is set. True includes orders whose link points to a voided invoice. False includes orders without a current link, even if they have historical invoices. To find those invoices, filter the invoice list by order_id.
      * @return bool
      * @throws SdkError When has_invoice is omitted; use hasHasInvoice() or valueOrDefault().
@@ -252,7 +259,7 @@ final class OrdersListParams extends Model {
      */
     public function getUpdatedBefore(): string|\DateTimeInterface { return $this->get('updated_before'); }
     public function hasUpdatedBefore(): bool { return $this->has('updated_before'); }
-    /** Include related objects in the response. Supported expansions: customer, subscription, subscription_plan. Include the requested related resources using scoped batch reads for this page. Each relationship requires its existing target read scopes. Expansion changes the representation without changing pagination tokens. Limits: at most 10 unique expand paths per request. [] enum: "customer", "subscription", "subscription_plan". Value enum: "customer", "subscription", "subscription_plan". anyOf[1] (Value): Array of string.  [] enum: "customer", "subscription", "subscription_plan". anyOf[1][] (Value): string.  Value enum: "customer", "subscription", "subscription_plan". anyOf[2] (Value): string.  Value enum: "customer", "subscription", "subscription_plan".
+    /** Include related objects in the response. Supported expansions: customer, invoice, subscription, subscription_plan. Include the requested related resources using scoped batch reads for this page. Each relationship requires its existing target read scopes. Expansion changes the representation without changing pagination tokens. Limits: at most 10 unique expand paths per request. [] enum: "customer", "invoice", "subscription", "subscription_plan". Value enum: "customer", "invoice", "subscription", "subscription_plan". anyOf[1] (Value): Array of string.  [] enum: "customer", "invoice", "subscription", "subscription_plan". anyOf[1][] (Value): string.  Value enum: "customer", "invoice", "subscription", "subscription_plan". anyOf[2] (Value): string.  Value enum: "customer", "invoice", "subscription", "subscription_plan".
      * @return list<string>|string
      * @throws SdkError When expand is omitted; use hasExpand() or valueOrDefault().
      */

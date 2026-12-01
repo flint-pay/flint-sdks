@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# DeliveryProfileAssignment to DeliveryRecipientRequirementPreviousAttributes
+# DeliveryPricingTierBandPreviousAttributes to DeliveryRateTablePricingStrategyCreateRequestInput
 
+- [DeliveryPricingTierBandPreviousAttributes](DeliveryPricingTierBandPreviousAttributes.md)
+- [DeliveryPricingTierBandRequestInput](DeliveryPricingTierBandRequestInput.md)
+- [DeliveryProfile](DeliveryProfile.md)
+- [DeliveryProfileArchivedInstalledMerchantsEvent](DeliveryProfileArchivedInstalledMerchantsEvent.md)
+- [DeliveryProfileArchivedMerchantEvent](DeliveryProfileArchivedMerchantEvent.md)
 - [DeliveryProfileAssignment](DeliveryProfileAssignment.md)
 - [DeliveryProfileAssignmentResponse](DeliveryProfileAssignmentResponse.md)
 - [DeliveryProfileConfiguration](DeliveryProfileConfiguration.md)
@@ -97,9 +102,4 @@
 - [DeliveryRateTablePricingStrategy](DeliveryRateTablePricingStrategy.md)
 - [DeliveryRateTablePricingStrategyCreateRequest](DeliveryRateTablePricingStrategyCreateRequest.md)
 - [DeliveryRateTablePricingStrategyCreateRequestInput](DeliveryRateTablePricingStrategyCreateRequestInput.md)
-- [DeliveryRateTablePricingStrategyPreviousAttributes](DeliveryRateTablePricingStrategyPreviousAttributes.md)
-- [DeliveryRateTablePricingStrategyRequest](DeliveryRateTablePricingStrategyRequest.md)
-- [DeliveryRateTablePricingStrategyRequestInput](DeliveryRateTablePricingStrategyRequestInput.md)
-- [DeliveryRecipientRequirement](DeliveryRecipientRequirement.md)
-- [DeliveryRecipientRequirementPreviousAttributes](DeliveryRecipientRequirementPreviousAttributes.md)
 

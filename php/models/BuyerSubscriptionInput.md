@@ -81,7 +81,7 @@ Why billing is delayed. Null when there is no current billing hold. A hold does 
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `reason` | Required | string | The reported cause of the billing hold. Values: `"payment_account_disconnected"`, `"other"`. |
+| `reason` | Required | string | The reported cause of the billing hold. Values: `"payment_account_disconnected"`, `"billing_address_required"`, `"other"`. |
 
 ### BuyerSubscriptionInput.last_payment_error
 

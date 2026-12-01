@@ -42,8 +42,7 @@ export type { Credentials } from '../declarations/types-15.js';
 export type { MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { SubscriptionSnapshotMetrics, SubscriptionStatusCounts } from '../declarations/types-75.js';
-export type { SubscriptionWindowMetrics } from '../declarations/types-76.js';
+export type { SubscriptionSnapshotMetrics, SubscriptionStatusCounts, SubscriptionWindowMetrics } from '../declarations/types-76.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export interface AnalyticsResource {
     /**

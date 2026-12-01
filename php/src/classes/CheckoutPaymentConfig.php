@@ -3,16 +3,28 @@ declare(strict_types=1);
 namespace Flint;
 /**
  * @property-read ?list<string> $enabled_payment_options
+ * @property-read ?bool $on_account_enabled
+ * @property-read ?string $on_account_po_number_collection
  * @property-read ?string $payment_note
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutPaymentConfig extends Model {
-    /** @param array{'enabled_payment_options'?: list<string>, 'payment_note'?: string, ...}|object $values */
+    /** @param array{'enabled_payment_options'?: list<string>, 'on_account_enabled'?: bool, 'on_account_po_number_collection'?: string, 'payment_note'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutPaymentConfig')); }
     /** Payment options to show at checkout. For direct checkout session creation, every option must be enabled in effective checkout settings. Omit this field to use the settings list. [] enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". [] (Value): string.  Value enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
      * @return ?list<string>
      */
     public function getEnabledPaymentOptions(): ?array { return $this->get('enabled_payment_options'); }
     public function hasEnabledPaymentOptions(): bool { return $this->has('enabled_payment_options'); }
+    /** Whether checkout offers approved customers the option to place an order on account without paying. Omit to leave the option off.
+     * @return ?bool
+     */
+    public function getOnAccountEnabled(): ?bool { return $this->get('on_account_enabled'); }
+    public function hasOnAccountEnabled(): bool { return $this->has('on_account_enabled'); }
+    /** Whether a buyer who places the order on account must give a PO number. Applies when on_account_enabled is true. Omit to make the PO number optional. Value enum: "optional", "required".
+     * @return ?string
+     */
+    public function getOnAccountPoNumberCollection(): ?string { return $this->get('on_account_po_number_collection'); }
+    public function hasOnAccountPoNumberCollection(): bool { return $this->has('on_account_po_number_collection'); }
     /** A note shown to the buyer with the payment options.
      * @return ?string
      */

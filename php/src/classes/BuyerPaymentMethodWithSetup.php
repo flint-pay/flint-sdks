@@ -8,6 +8,7 @@ namespace Flint;
  * @property-read string $customer_id
  * @property-read bool $is_default
  * @property-read bool $is_removing
+ * @property-read ?BuyerPaymentErrorSummary $last_payment_error
  * @property-read string $merchant_id
  * @property-read string $payment_method_id
  * @property-read ?string $saved_with
@@ -16,11 +17,10 @@ namespace Flint;
  * @property-read string $updated_at
  * @property-read string $usage
  * @property-read ?StripeClientSetup $client_setup
- * @property-read ?BuyerPaymentErrorSummary $last_payment_error
  * @property-read ?string $setup_consent_text
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerPaymentMethodWithSetup extends Model {
-    /** @param array{'card'?: mixed, 'consent': mixed, 'created_at': string, 'customer_id': string, 'is_default': bool, 'is_removing': bool, 'merchant_id': string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string, 'usage': string, 'client_setup'?: mixed, 'last_payment_error'?: mixed, 'setup_consent_text'?: string, ...}|object $values */
+    /** @param array{'card'?: mixed, 'consent': mixed, 'created_at': string, 'customer_id': string, 'is_default': bool, 'is_removing': bool, 'last_payment_error'?: mixed, 'merchant_id': string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string, 'usage': string, 'client_setup'?: mixed, 'setup_consent_text'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerPaymentMethodWithSetup')); }
     /** Brand, expiry and last four digits. Present when `type` is `card`. Card details on a payment method: brand, expiration month and year, last four digits, and the wallet when one was used.
      * @return ?CardDetails
@@ -52,6 +52,11 @@ final class BuyerPaymentMethodWithSetup extends Model {
      */
     public function getIsRemoving(): bool { return $this->get('is_removing'); }
     public function hasIsRemoving(): bool { return $this->has('is_removing'); }
+    /** The reason a card setup failed, when Flint has recorded it. Why a payment attempt failed: a normalized `code`, a message, when it failed, and recovery guidance.
+     * @return ?BuyerPaymentErrorSummary
+     */
+    public function getLastPaymentError(): ?BuyerPaymentErrorSummary { return $this->get('last_payment_error'); }
+    public function hasLastPaymentError(): bool { return $this->has('last_payment_error'); }
     /** ID of the merchant this resource belongs to.
      * @return string
      */
@@ -67,7 +72,7 @@ final class BuyerPaymentMethodWithSetup extends Model {
      */
     public function getSavedWith(): ?string { return $this->get('saved_with'); }
     public function hasSavedWith(): bool { return $this->has('saved_with'); }
-    /** The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed".
+    /** The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed", "locked".
      * @return string
      */
     public function getStatus(): string { return $this->get('status'); }
@@ -92,11 +97,6 @@ final class BuyerPaymentMethodWithSetup extends Model {
      */
     public function getClientSetup(): ?StripeClientSetup { return $this->get('client_setup'); }
     public function hasClientSetup(): bool { return $this->has('client_setup'); }
-    /** The reason a card confirmation failed. Present when the card was declined. Why a payment attempt failed: a normalized `code`, a message, when it failed, and recovery guidance.
-     * @return ?BuyerPaymentErrorSummary
-     */
-    public function getLastPaymentError(): ?BuyerPaymentErrorSummary { return $this->get('last_payment_error'); }
-    public function hasLastPaymentError(): bool { return $this->has('last_payment_error'); }
     /** Wording to show the buyer before they submit this card setup. Present when Flint supplies the wording. After the card becomes active, consent records the wording and when the buyer submitted it.
      * @return ?string
      */

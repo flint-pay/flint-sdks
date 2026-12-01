@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# InvoiceScheduleEntryDueDate to DeliveryTransitTimeRule
+# InvoiceScheduleEntryAmountSpecificationFixed to DeliveryLocationSetConfiguration
 
+- [InvoiceScheduleEntryAmountSpecificationFixed](InvoiceScheduleEntryAmountSpecificationFixed.md)
+- [InvoiceScheduleEntryAmountSpecificationPercentageAmountMoney](InvoiceScheduleEntryAmountSpecificationPercentageAmountMoney.md)
+- [InvoiceScheduleEntryAmountSpecificationPercentage](InvoiceScheduleEntryAmountSpecificationPercentage.md)
+- [InvoiceScheduleEntryAmountSpecificationRemainingBalanceAmountMoney](InvoiceScheduleEntryAmountSpecificationRemainingBalanceAmountMoney.md)
+- [InvoiceScheduleEntryAmountSpecificationRemainingBalance](InvoiceScheduleEntryAmountSpecificationRemainingBalance.md)
+- [InvoiceScheduleEntryDueAtIssue](InvoiceScheduleEntryDueAtIssue.md)
 - [InvoiceScheduleEntryDueDate](InvoiceScheduleEntryDueDate.md)
 - [InvoiceScheduleEntryDueInvoiceDueDate](InvoiceScheduleEntryDueInvoiceDueDate.md)
 - [InvoiceScheduleEntry](InvoiceScheduleEntry.md)
@@ -82,6 +88,7 @@
 - [CustomDomainDNSRecord](CustomDomainDNSRecord.md)
 - [CustomDomain](CustomDomain.md)
 - [MarketingConsent](MarketingConsent.md)
+- [CustomerOnAccount](CustomerOnAccount.md)
 - [CustomerReceivableBalance](CustomerReceivableBalance.md)
 - [CustomerReceivables](CustomerReceivables.md)
 - [Customer](Customer.md)
@@ -95,11 +102,4 @@
 - [CustomerTaxExemptionCoverageStates](CustomerTaxExemptionCoverageStates.md)
 - [CustomerTaxExemption](CustomerTaxExemption.md)
 - [DeliveryLocationSetConfiguration](DeliveryLocationSetConfiguration.md)
-- [DeliveryLocationSet](DeliveryLocationSet.md)
-- [DeliveryBlackoutInterval](DeliveryBlackoutInterval.md)
-- [DeliveryWeeklyInterval](DeliveryWeeklyInterval.md)
-- [DeliveryAvailability](DeliveryAvailability.md)
-- [DeliveryScheduleWindowRule](DeliveryScheduleWindowRule.md)
-- [DeliveryBusinessDayRange](DeliveryBusinessDayRange.md)
-- [DeliveryTransitTimeRule](DeliveryTransitTimeRule.md)
 

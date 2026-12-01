@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# InventoryReservationOwnerMerchant to InvoiceIssueFailedInstalledMerchantsEvent
+# InventoryReservationHoldExpiredInstalledMerchantsEvent to InvoiceDeliveryAttemptSuppressedMerchantEvent
 
+- [InventoryReservationHoldExpiredInstalledMerchantsEvent](InventoryReservationHoldExpiredInstalledMerchantsEvent.md)
+- [InventoryReservationHoldExpiredMerchantEvent](InventoryReservationHoldExpiredMerchantEvent.md)
+- [InventoryReservationLine](InventoryReservationLine.md)
+- [InventoryReservationLinePreviousAttributes](InventoryReservationLinePreviousAttributes.md)
+- [InventoryReservationListResponse](InventoryReservationListResponse.md)
+- [InventoryReservationOwner](InventoryReservationOwner.md)
 - [InventoryReservationOwnerMerchant](InventoryReservationOwnerMerchant.md)
 - [InventoryReservationOwnerMerchantPreviousAttributes](InventoryReservationOwnerMerchantPreviousAttributes.md)
 - [InventoryReservationOwnerOrder](InventoryReservationOwnerOrder.md)
@@ -96,10 +102,4 @@
 - [InvoiceDeliveryAttemptSentMerchantEvent](InvoiceDeliveryAttemptSentMerchantEvent.md)
 - [InvoiceDeliveryAttemptSuppressedInstalledMerchantsEvent](InvoiceDeliveryAttemptSuppressedInstalledMerchantsEvent.md)
 - [InvoiceDeliveryAttemptSuppressedMerchantEvent](InvoiceDeliveryAttemptSuppressedMerchantEvent.md)
-- [InvoiceDiscount](InvoiceDiscount.md)
-- [InvoiceDiscountPreviousAttributes](InvoiceDiscountPreviousAttributes.md)
-- [InvoiceDocumentRow](InvoiceDocumentRow.md)
-- [InvoiceIssuedInstalledMerchantsEvent](InvoiceIssuedInstalledMerchantsEvent.md)
-- [InvoiceIssuedMerchantEvent](InvoiceIssuedMerchantEvent.md)
-- [InvoiceIssueFailedInstalledMerchantsEvent](InvoiceIssueFailedInstalledMerchantsEvent.md)
 

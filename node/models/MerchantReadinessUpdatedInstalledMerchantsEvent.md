@@ -39,7 +39,7 @@ Field definitions: [shared fields](WebhookMerchant.md#webhookmerchant).
 
 ### MerchantReadinessUpdatedInstalledMerchantsEvent.data.object.metadata
 
-Field definitions: [CancelOrderEditResult.order.metadata](../models/CancelOrderEditResult.md#cancelordereditresultordermetadata).
+Field definitions: [CheckoutSession.metadata](../models/CheckoutSession.md#checkoutsessionmetadata).
 
 ### MerchantReadinessUpdatedInstalledMerchantsEvent.data.previous_attributes
 

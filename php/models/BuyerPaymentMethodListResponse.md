@@ -23,6 +23,10 @@ Field definitions: [shared fields](BuyerPaymentMethodResponse.md#buyerpaymentmet
 
 Declared alternatives: [BuyerSavePaymentMethodResponse.data.consent](../models/BuyerSavePaymentMethodResponse.md#buyersavepaymentmethodresponsedataconsent).
 
+### BuyerPaymentMethodListResponse.data[].last_payment_error
+
+Field definitions: [BuyerSavePaymentMethodResponse.data.last_payment_error](../models/BuyerSavePaymentMethodResponse.md#buyersavepaymentmethodresponsedatalast_payment_error).
+
 ### BuyerPaymentMethodListResponse.meta
 
 Field definitions: [DisputeResponse.meta](../models/DisputeResponse.md#disputeresponsemeta).

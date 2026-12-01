@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# ResolvePaymentLinkLineItemModifiersInput to ReturnPolicyAdjustmentProposalPreviousAttributes
+# ResolveCustomerDeletionRequest to ReturnLineItemRequest
 
+- [ResolveCustomerDeletionRequest](ResolveCustomerDeletionRequest.md)
+- [ResolveCustomerDeletionRequestInput](ResolveCustomerDeletionRequestInput.md)
+- [ResolvedPaymentLinkCheckout](ResolvedPaymentLinkCheckout.md)
+- [ResolvedShopCheckout](ResolvedShopCheckout.md)
+- [ResolveOrderInventoryExceptionRequestInput](ResolveOrderInventoryExceptionRequestInput.md)
+- [ResolvePaymentLinkLineItemModifiers](ResolvePaymentLinkLineItemModifiers.md)
 - [ResolvePaymentLinkLineItemModifiersInput](ResolvePaymentLinkLineItemModifiersInput.md)
 - [ResolvePaymentLinkRequest](ResolvePaymentLinkRequest.md)
 - [ResolvePaymentLinkRequestInput](ResolvePaymentLinkRequestInput.md)
@@ -96,10 +102,4 @@
 - [ReturnLineItemEligibilityPreviousAttributes](ReturnLineItemEligibilityPreviousAttributes.md)
 - [ReturnLineItemPreviousAttributes](ReturnLineItemPreviousAttributes.md)
 - [ReturnLineItemRequest](ReturnLineItemRequest.md)
-- [ReturnLineItemRequestInput](ReturnLineItemRequestInput.md)
-- [ReturnLineItemValue](ReturnLineItemValue.md)
-- [ReturnLineItemValuePreviousAttributes](ReturnLineItemValuePreviousAttributes.md)
-- [ReturnPolicy](ReturnPolicy.md)
-- [ReturnPolicyAdjustmentProposal](ReturnPolicyAdjustmentProposal.md)
-- [ReturnPolicyAdjustmentProposalPreviousAttributes](ReturnPolicyAdjustmentProposalPreviousAttributes.md)
 

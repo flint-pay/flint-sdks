@@ -1,7 +1,18 @@
+import type { CreateSubscriptionDeliveryMigrationRequest } from './types-14.js';
 import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-45.js';
 import type {
     SubscriptionIntervalOption,
     SubscriptionIntervalOptionRequestInput,
+    SubscriptionPlanChangeOption,
+    SubscriptionPlanChangeOptionRequestInput,
+    SubscriptionPlanChangeLineItemRequest,
+    SubscriptionPlanChangeLineItemRequestInput,
+    SubscriptionGiftRecipientRequestInput
+} from './types-74.js';
+import type { ImageRequest, ImageRequestInput } from './types-32.js';
+import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-35.js';
+import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-46.js';
+import type {
     SubscriptionEndAfterCycles,
     SubscriptionEndAfterCyclesRequestInput,
     SubscriptionDeliveryDestinationRequestInput,
@@ -9,18 +20,8 @@ import type {
     SubscriptionDeliveryRequestInput,
     SubscriptionEndAfterRequest,
     SubscriptionGiftRecipientRequest,
-    SubscriptionEndAfterRequestInput,
-    SubscriptionGiftRecipientRequestInput
+    SubscriptionEndAfterRequestInput
 } from './types-73.js';
-import type { ImageRequest, ImageRequestInput } from './types-32.js';
-import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-35.js';
-import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-46.js';
-import type {
-    SubscriptionPlanChangeOption,
-    SubscriptionPlanChangeOptionRequestInput,
-    SubscriptionPlanChangeLineItemRequest,
-    SubscriptionPlanChangeLineItemRequestInput
-} from './types-74.js';
 import type {
     SubscriptionPlanLineItemRequest,
     SubscriptionPlanLineItemRequestInput,
@@ -70,6 +71,8 @@ import type {
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { ResponseMeta } from './types-65.js';
 import type { Invoice } from './types-36.js';
+/** The request body for: Move subscribers to another delivery method. */
+export type CreateSubscriptionDeliveryMigrationRequestInput = CreateSubscriptionDeliveryMigrationRequest;
 /** The request body for: Add subscription line item. */
 export type CreateSubscriptionLineItemRequest = ({
     /**
@@ -6118,35 +6121,3 @@ export type CreditNoteCorrectionRequestAmountPreviousAttributes = ({
      */
     "type"?: (("amount" | (string & {})) | (null));
 });
-/** The `amount` variant of `CreditNoteCorrectionRequest`. */
-export type CreditNoteCorrectionRequestAmountRequestInput = ({
-    /**
-     * Positive billed value to credit in the invoice currency, no more than the frozen source
-     * line's remaining value. Consumes proportional remaining tax and discount without consuming
-     * quantity; later quantity corrections use the reduced remaining value. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValueInput;
-    /**
-     * quantity credits whole units and requires quantity. amount credits a named figure and
-     * requires amount_money. The two are mutually exclusive. Value enum: "amount".
-     */
-    "type": "amount";
-})
-    & (({
-    /**
-     * quantity credits whole units and requires quantity. amount credits a named figure and
-     * requires amount_money. The two are mutually exclusive. Value enum: "amount".
-     */
-    "type": "amount";
-    /**
-     * Positive billed value to credit in the invoice currency, no more than the frozen source
-     * line's remaining value. Consumes proportional remaining tax and discount without consuming
-     * quantity; later quantity corrections use the reduced remaining value. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValueInput;
-})
-    & ({
-    "quantity"?: never;
-}));

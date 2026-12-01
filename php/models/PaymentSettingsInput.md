@@ -2,7 +2,7 @@
 
 ## PaymentSettingsInput
 
-Settings for the statement text on new payments.
+Settings for the statement text on new payments. Omitted when payments_account.owner is merchant. Manage the descriptor in your Stripe Dashboard on your own account.
 
 Request input.
 

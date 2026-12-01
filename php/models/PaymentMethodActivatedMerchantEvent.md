@@ -41,7 +41,11 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit no additional fields.
 
-Field definitions: [shared fields](PaymentMethodActivatedMerchantEventDataObject.md#paymentmethodactivatedmerchanteventdataobject).
+Field definitions: [shared fields](PaymentMethod.md#paymentmethod).
+
+### PaymentMethodActivatedMerchantEvent.data fields 1.object.last_payment_error
+
+Field definitions: [SavePaymentMethodResponse.data.last_payment_error](../models/SavePaymentMethodResponse.md#savepaymentmethodresponsedatalast_payment_error).
 
 ### PaymentMethodActivatedMerchantEvent.data fields 1.previous_attributes
 
@@ -76,6 +80,10 @@ Declared alternatives: [PaymentMethodActivatedMerchantEventDataPreviousAttribute
 ### PaymentMethodActivatedMerchantEvent.data fields 1.previous_attributes.is_removing
 
 Declared alternatives: [PaymentMethodActivatedMerchantEventDataPreviousAttributes.is_removing](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributesis_removing).
+
+### PaymentMethodActivatedMerchantEvent.data fields 1.previous_attributes.last_payment_error
+
+Declared alternatives: [PaymentMethodActivatedMerchantEventDataPreviousAttributes.last_payment_error](../models/PaymentMethodActivatedMerchantEventDataPreviousAttributes.md#paymentmethodactivatedmerchanteventdatapreviousattributeslast_payment_error).
 
 ### PaymentMethodActivatedMerchantEvent.data fields 1.previous_attributes.merchant_id
 

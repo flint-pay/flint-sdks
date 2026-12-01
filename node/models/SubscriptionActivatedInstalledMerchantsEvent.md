@@ -47,7 +47,7 @@ Field definitions: [BuyerSubscription.early_termination_fee_money](../models/Buy
 
 ### SubscriptionActivatedInstalledMerchantsEvent.data.object.metadata
 
-Field definitions: [CancelOrderEditResult.order.metadata](../models/CancelOrderEditResult.md#cancelordereditresultordermetadata).
+Field definitions: [CheckoutSession.metadata](../models/CheckoutSession.md#checkoutsessionmetadata).
 
 ### SubscriptionActivatedInstalledMerchantsEvent.data.object.outstanding_money
 

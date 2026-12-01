@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# BuyerSubscriptionServiceLocation to SubscriptionQuantityChangeResult
+# BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItem to BuyerTip
 
+- [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItem](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItem.md)
+- [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomTax](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomTax.md)
+- [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomUnitPriceMoney](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomUnitPriceMoney.md)
+- [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustom](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustom.md)
+- [BuyerExpandedSubscriptionPlanSummary](BuyerExpandedSubscriptionPlanSummary.md)
+- [BuyerSubscriptionPlanChangeOption](BuyerSubscriptionPlanChangeOption.md)
+- [BuyerSubscriptionScheduledPlanChange](BuyerSubscriptionScheduledPlanChange.md)
 - [BuyerSubscriptionServiceLocation](BuyerSubscriptionServiceLocation.md)
 - [BuyerSubscription](BuyerSubscription.md)
 - [OrderEditLineAddition](OrderEditLineAddition.md)
@@ -13,8 +20,6 @@
 - [PaymentAddOnFee](PaymentAddOnFee.md)
 - [FailedPaymentAttempt](FailedPaymentAttempt.md)
 - [PaymentFulfillmentHold](PaymentFulfillmentHold.md)
-- [InvoiceSettlementAmounts](InvoiceSettlementAmounts.md)
-- [ExpandedInvoiceSummary](ExpandedInvoiceSummary.md)
 - [PaymentIntentOvercapture](PaymentIntentOvercapture.md)
 - [PaymentIntentPlatformFee](PaymentIntentPlatformFee.md)
 - [PaymentProcessingFeeDetail](PaymentProcessingFeeDetail.md)
@@ -97,9 +102,4 @@
 - [BuyerOrderTaxTaxBreakdownsItemFlatAmount](BuyerOrderTaxTaxBreakdownsItemFlatAmount.md)
 - [BuyerOrderTax](BuyerOrderTax.md)
 - [BuyerTip](BuyerTip.md)
-- [BuyerOrder](BuyerOrder.md)
-- [BuyerSubscriptionPlanChangeResult](BuyerSubscriptionPlanChangeResult.md)
-- [BuyerSubscriptionQuantityChangeResult](BuyerSubscriptionQuantityChangeResult.md)
-- [SubscriptionPlanChangeResult](SubscriptionPlanChangeResult.md)
-- [SubscriptionQuantityChangeResult](SubscriptionQuantityChangeResult.md)
 

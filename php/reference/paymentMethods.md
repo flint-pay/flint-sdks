@@ -95,7 +95,7 @@ Signature: `delete(string|Model $payment_method_id, array|Model|null $params = n
 
 #### Response
 
-Returned payload: [PaymentMethod](../models/PaymentMethodActivatedMerchantEventDataObject.md#paymentmethodactivatedmerchanteventdataobject).
+Returned payload: [PaymentMethod](../models/PaymentMethod.md#paymentmethod).
 
 #### Errors
 
@@ -155,7 +155,7 @@ Signature: `get(string|Model $payment_method_id, array|Model|null $params = null
 
 #### Response
 
-Returned payload: [PaymentMethod](../models/PaymentMethodActivatedMerchantEventDataObject.md#paymentmethodactivatedmerchanteventdataobject).
+Returned payload: [PaymentMethod](../models/PaymentMethod.md#paymentmethod).
 
 #### Errors
 
@@ -204,7 +204,7 @@ Signature: `list(array|Model|null $params = null, ?RequestOptions $options = nul
 | `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
 | `type` | Optional | Array of string or string | Filter by payment method type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"card"`. Values: `"card"`. |
-| `status` | Optional | Array of string or string | Filter by status. Omitted, the list leaves out archived rows; name archived to include them. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"active"`, `"pending"`, `"expired"`, `"archived"`, `"failed"`. Values: `"active"`, `"pending"`, `"expired"`, `"archived"`, `"failed"`. |
+| `status` | Optional | Array of string or string | Filter by status. Omitted, the list leaves out archived rows; name archived to include them. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"pending"`, `"active"`, `"expired"`, `"archived"`, `"failed"`, `"locked"`. Values: `"pending"`, `"active"`, `"expired"`, `"archived"`, `"failed"`, `"locked"`. |
 | `usage` | Optional | Array of string or string | Filter by usage: off_session payment methods can be charged without the buyer; on_session ones were saved by buyers for faster checkout. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"on_session"`, `"off_session"`. Values: `"on_session"`, `"off_session"`. |
 | `created_after` | Optional | string | Inclusive lower bound on created_at. Format: `date-time`. |
 | `created_before` | Optional | string | Exclusive upper bound on created_at. Format: `date-time`. |
@@ -279,7 +279,7 @@ Body model: [SimulatePaymentMethodRequestInput](../models/SimulatePaymentMethodR
 
 #### Response
 
-Returned payload: [PaymentMethod](../models/PaymentMethodActivatedMerchantEventDataObject.md#paymentmethodactivatedmerchanteventdataobject).
+Returned payload: [PaymentMethod](../models/PaymentMethod.md#paymentmethod).
 
 #### Errors
 

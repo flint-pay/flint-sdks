@@ -5,9 +5,9 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/shops.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import r0 from '../descriptors/resources/shops.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import settings from '../descriptors/settings.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
 
 const _sdkDescriptors = new DescriptorSource(settings, {["createShop"]:r0,["deleteShop"]:r0,["getShop"]:r0,["getShopListingPublic"]:r0,["getShopPublic"]:r0,["listShopListings"]:r0,["listShops"]:r0,["resolveShop"]:r0,["updateShop"]:r0});
 export class Client {
@@ -210,6 +210,7 @@ export { makeShopListingPatchInputBundle } from '../models/ShopListingPatchInput
 export { makeShopListingPatchInputProduct } from '../models/ShopListingPatchInputProduct.js';
 export { makeShopListingPatchRequest } from '../models/ShopListingPatchRequest.js';
 export { makeShopListingRequest } from '../models/ShopListingRequest.js';
+export { makeShopPaymentPatchRequest } from '../models/ShopPaymentPatchRequest.js';
 export { makeTextModifierConfigRequest } from '../models/TextModifierConfigRequest.js';
 export { makeTextModifierRequest } from '../models/TextModifierRequest.js';
 export { makeUpdateShopRequest } from '../models/UpdateShopRequest.js';

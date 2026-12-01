@@ -1,7 +1,7 @@
-import { d8078 as c0, d8079 as c1 } from '../descriptors/data/346.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
-import { d8078 as d8078 } from '../descriptors/data/346.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d8083 as c0, d8084 as c1 } from '../descriptors/data/346.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d8083 as d8083 } from '../descriptors/data/346.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8078;
+const read = d8083;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["VoidPackageRequest"]:c0(),["VoidShipmentRequest"]:c1()}); }
 export { codec as _validate };

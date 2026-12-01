@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# PaymentLinkLineItemVariantPreviousAttributes to PayOrderRequestPayInput
+# PaymentLinkLineItemPatchRequest to PaymentVolumeTimeseriesResponse
 
+- [PaymentLinkLineItemPatchRequest](PaymentLinkLineItemPatchRequest.md)
+- [PaymentLinkLineItemPatchRequestInput](PaymentLinkLineItemPatchRequestInput.md)
+- [PaymentLinkLineItemPreviousAttributes](PaymentLinkLineItemPreviousAttributes.md)
+- [PaymentLinkLineItemRequest](PaymentLinkLineItemRequest.md)
+- [PaymentLinkLineItemRequestInput](PaymentLinkLineItemRequestInput.md)
+- [PaymentLinkLineItemVariant](PaymentLinkLineItemVariant.md)
 - [PaymentLinkLineItemVariantPreviousAttributes](PaymentLinkLineItemVariantPreviousAttributes.md)
 - [PaymentLinkListResponse](PaymentLinkListResponse.md)
 - [PaymentLinkPaymentConfigInput](PaymentLinkPaymentConfigInput.md)
@@ -96,10 +102,4 @@
 - [PaymentVolumeBucket](PaymentVolumeBucket.md)
 - [PaymentVolumeTimeseries](PaymentVolumeTimeseries.md)
 - [PaymentVolumeTimeseriesResponse](PaymentVolumeTimeseriesResponse.md)
-- [PayOrderRequest](PayOrderRequest.md)
-- [PayOrderRequestInput](PayOrderRequestInput.md)
-- [PayOrderRequestConfirmPaymentIntents](PayOrderRequestConfirmPaymentIntents.md)
-- [PayOrderRequestConfirmPaymentIntentsInput](PayOrderRequestConfirmPaymentIntentsInput.md)
-- [PayOrderRequestPay](PayOrderRequestPay.md)
-- [PayOrderRequestPayInput](PayOrderRequestPayInput.md)
 

@@ -1,9 +1,15 @@
+import type { SubscriptionQuantityChangeLineItemRequestInput } from './types-75.js';
 import type { MerchantSignupOwner, MerchantSignupOwnerRequestInput } from './types-44.js';
 import type { MetadataMap, MetadataRequestInput, ModifierOverride, ModifierOverrideRequestInput } from './types-45.js';
 import type { TextModifierConfigRequest } from './types-78.js';
-import type { CreateInlineModifierGroupRequestInput } from './types-10.js';
+import type { CreateInlineModifierGroupRequestInput } from './types-11.js';
 import type { MoneyValue, MoneyValueInput } from './types-46.js';
-import type { ManualDiscountRequest, ManualDiscountRequestInput } from './types-42.js';
+import type {
+    ManualDiscountRequest,
+    ManualDiscountRequestInput,
+    LineItemFulfillmentRequest,
+    LineItemFulfillmentRequestModelInput
+} from './types-42.js';
 import type { PromotionRefRequest, PromotionRefRequestInput } from './types-61.js';
 import type {
     OrderEditRemovalRequest,
@@ -13,8 +19,8 @@ import type {
     OrderHandover,
     OrderHandoverRequestInput
 } from './types-48.js';
-import type { RefundCharge, RefundChargeInput, Refund } from './types-62.js';
-import type { RefundDestinations, RefundDestinationsInput } from './types-63.js';
+import type { RefundCharge, Refund } from './types-62.js';
+import type { RefundDestinations, RefundChargeInput, RefundDestinationsInput } from './types-63.js';
 import type { ResponseMeta } from './types-65.js';
 import type {
     Order,
@@ -31,7 +37,6 @@ import type {
 import type { Dimensions, DimensionsRequestInput } from './types-26.js';
 import type { GiftCardPurchaseRequest, GiftCardPurchaseDetailsRequestInput } from './types-31.js';
 import type { ImageReferenceRequest, ImageReferenceRequestInput } from './types-32.js';
-import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-41.js';
 import type { SubscribedLineRequest, SubscribedLineRequestModelInput } from './types-72.js';
 import type { Weight, WeightRequestInput } from './types-83.js';
 import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-35.js';
@@ -42,9 +47,36 @@ import type {
     PartnerAppCredentialJWKSURLRequestInput,
     PartnerAppCredentialPublicKeyRequest,
     PartnerAppCredentialPublicKeyRequestInput,
-    PartnerAppCredentialWorkloadIdentityRequest,
-    PartnerAppCredentialWorkloadIdentityRequestInput
+    PartnerAppCredentialWorkloadIdentityRequest
 } from './types-51.js';
+import type { CreatePartnerAppCredentialWorkloadIdentityRequestInput } from './types-13.js';
+/** The `quantity_change` variant of `CreateMeSubscriptionPreviewRequest`. */
+export type CreateMeSubscriptionPreviewRequestQuantityChangeInput = {
+    /**
+     * When the quantity change is billed. Previews price only prorated_now; period_end changes are
+     * billed at the next renewal. Value enum: "prorated_now".
+     */
+    "billing_starts": "prorated_now";
+    /**
+     * Reject the preview if the subscription version has changed. Send the same value to
+     * change-quantity. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * The frozen adjustable subscription line and its quantity, within min_quantity and
+     * max_quantity. Omitted lines keep their quantities. minItems: 1. maxItems: 50. [] (Value):
+     * {@link SubscriptionQuantityChangeLineItemRequestInput}. Quantity for an existing
+     * subscription line.
+     */
+    "line_items": Array<SubscriptionQuantityChangeLineItemRequestInput>;
+    /** The subscription change to preview. Value enum: "quantity_change". */
+    "mode": "quantity_change";
+    /**
+     * The buyer's subscription to preview a quantity change for. minLength: 1. pattern:
+     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+};
 /** The request body for: Create a merchant signup. */
 export type CreateMerchantSignupRequest = {
     /**
@@ -4420,29 +4452,4 @@ export type CreatePartnerAppCredentialWorkloadIdentityRequest = {
      * exactly the registered policy.
      */
     "workload_identity": PartnerAppCredentialWorkloadIdentityRequest;
-};
-/** The `workload_identity` variant of `CreatePartnerAppCredentialRequest`. */
-export type CreatePartnerAppCredentialWorkloadIdentityRequestInput = {
-    /**
-     * Modes this credential can mint partner app tokens for, with grant_type=client_credentials or
-     * an authorization code exchange. Defaults to ["live", "test"]. Send ["test"] for a staging or
-     * CI deployment so its key can't mint live tokens. A mint for another mode returns 400
-     * unauthorized_client. Can't be changed after creation. minItems: 1. maxItems: 2. uniqueItems:
-     * true. [] enum: "live", "test". [] (Value): string. Value enum: "live", "test".
-     */
-    "modes"?: Array<"live" | "test">;
-    /**
-     * Optional name to identify this credential. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 100.
-     */
-    "name"?: string;
-    /** Credential type. Value enum: "workload_identity". */
-    "type": "workload_identity";
-    /**
-     * The external OIDC identity to register. Required when type is workload_identity and not
-     * accepted otherwise. An external OIDC identity whose subject and claim conditions must match
-     * exactly the registered policy.
-     */
-    "workload_identity": PartnerAppCredentialWorkloadIdentityRequestInput;
 };

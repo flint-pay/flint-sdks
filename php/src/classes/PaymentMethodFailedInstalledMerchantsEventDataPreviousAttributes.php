@@ -10,6 +10,7 @@ namespace Flint;
  * @property-read string|null $fingerprint
  * @property-read bool|null $is_default
  * @property-read bool|null $is_removing
+ * @property-read PaymentErrorSummaryPreviousAttributes|null $last_payment_error
  * @property-read string|null $merchant_id
  * @property-read string|null $origin
  * @property-read string|null $payment_method_id
@@ -20,7 +21,7 @@ namespace Flint;
  * @property-read string|null $usage
  * Presence-aware response; omitted optional fields return null. */
 final class PaymentMethodFailedInstalledMerchantsEventDataPreviousAttributes extends Model {
-    /** @param array{'card'?: mixed, 'consent'?: mixed, 'created_at'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'fingerprint'?: mixed, 'is_default'?: mixed, 'is_removing'?: mixed, 'merchant_id'?: mixed, 'origin'?: mixed, 'payment_method_id'?: mixed, 'saved_with'?: mixed, 'status'?: mixed, 'type'?: mixed, 'updated_at'?: mixed, 'usage'?: mixed, ...}|object $values */
+    /** @param array{'card'?: mixed, 'consent'?: mixed, 'created_at'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'fingerprint'?: mixed, 'is_default'?: mixed, 'is_removing'?: mixed, 'last_payment_error'?: mixed, 'merchant_id'?: mixed, 'origin'?: mixed, 'payment_method_id'?: mixed, 'saved_with'?: mixed, 'status'?: mixed, 'type'?: mixed, 'updated_at'?: mixed, 'usage'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentMethodFailedInstalledMerchantsEventDataPreviousAttributes')); }
     /** Brand, expiry and last four digits. Present when `type` is `card`. anyOf[1] (Value): {@see CardDetailsPreviousAttributes}. anyOf[2] (Value): null.
      * @return CardDetailsPreviousAttributes|null
@@ -62,6 +63,11 @@ final class PaymentMethodFailedInstalledMerchantsEventDataPreviousAttributes ext
      */
     public function getIsRemoving(): bool|null { return $this->get('is_removing'); }
     public function hasIsRemoving(): bool { return $this->has('is_removing'); }
+    /** The reason a card setup failed, when Flint has recorded it. anyOf[1] (Value): {@see PaymentErrorSummaryPreviousAttributes}. anyOf[2] (Value): null.
+     * @return PaymentErrorSummaryPreviousAttributes|null
+     */
+    public function getLastPaymentError(): PaymentErrorSummaryPreviousAttributes|null { return $this->get('last_payment_error'); }
+    public function hasLastPaymentError(): bool { return $this->has('last_payment_error'); }
     /** ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the merchant this resource belongs to. anyOf[2] (Value): null.
      * @return string|null
      */
@@ -82,7 +88,7 @@ final class PaymentMethodFailedInstalledMerchantsEventDataPreviousAttributes ext
      */
     public function getSavedWith(): string|null { return $this->get('saved_with'); }
     public function hasSavedWith(): bool { return $this->has('saved_with'); }
-    /** The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed". anyOf[1] (Value): string. The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed". anyOf[2] (Value): null.
+    /** The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed", "locked". anyOf[1] (Value): string. The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed", "locked". anyOf[2] (Value): null.
      * @return string|null
      */
     public function getStatus(): string|null { return $this->get('status'); }

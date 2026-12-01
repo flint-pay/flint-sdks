@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# PaymentLimitSettingsPatchInput to PaymentSourceCredentialReaderInput
+# PaymentIntentWithActionInput to PaymentSourceCardSummaryInput
 
+- [PaymentIntentWithActionInput](PaymentIntentWithActionInput.md)
+- [PaymentIntentWithCollectionInput](PaymentIntentWithCollectionInput.md)
+- [PaymentIntentWithCollectionResponseInput](PaymentIntentWithCollectionResponseInput.md)
+- [PaymentLimitSettingsInput](PaymentLimitSettingsInput.md)
 - [PaymentLimitSettingsPatchInput](PaymentLimitSettingsPatchInput.md)
 - [PaymentLinkInput](PaymentLinkInput.md)
 - [PaymentLinkCreatedInstalledMerchantsEventInput](PaymentLinkCreatedInstalledMerchantsEventInput.md)
@@ -98,8 +102,4 @@
 - [PaymentSourceCardPresentDetailsInput](PaymentSourceCardPresentDetailsInput.md)
 - [PaymentSourceCardPresentDetailsPreviousAttributesInput](PaymentSourceCardPresentDetailsPreviousAttributesInput.md)
 - [PaymentSourceCardSummaryInput](PaymentSourceCardSummaryInput.md)
-- [PaymentSourceCardSummaryPreviousAttributesInput](PaymentSourceCardSummaryPreviousAttributesInput.md)
-- [PaymentSourceCredentialInput](PaymentSourceCredentialInput.md)
-- [PaymentSourceCredentialPaymentMethodInput](PaymentSourceCredentialPaymentMethodInput.md)
-- [PaymentSourceCredentialReaderInput](PaymentSourceCredentialReaderInput.md)
 

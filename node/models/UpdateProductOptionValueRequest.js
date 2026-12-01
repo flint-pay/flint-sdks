@@ -1,10 +1,10 @@
-import { d10753 as c0 } from '../descriptors/data/510.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
-import { d10770 as c1 } from '../descriptors/data/511.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
-import { d10770 as d10770 } from '../descriptors/data/511.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d10762 as c0 } from '../descriptors/data/511.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d10779 as c1 } from '../descriptors/data/512.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d10779 as d10779 } from '../descriptors/data/512.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d10770;
+const read = d10779;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3291"]:c0(),["UpdateProductOptionValueRequest"]:c1()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3293"]:c0(),["UpdateProductOptionValueRequest"]:c1()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeUpdateProductOptionValueRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

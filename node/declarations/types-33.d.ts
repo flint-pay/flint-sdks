@@ -1,26 +1,195 @@
-import type { InventoryAdjustment } from './types-32.js';
+import type {
+    InventorySourceSystem,
+    InventoryRoutingSource,
+    InventoryRoutingSourcePreviousAttributes,
+    InventorySourceSystemPreviousAttributes
+} from './types-35.js';
 import type { ResponseMeta } from './types-65.js';
 import type { InventoryLevel } from './types-34.js';
 import type { InputValue } from '../runtime.js';
 import type {
     CreateInventoryAdjustmentRequestInput,
     CreateInventoryAllocationPolicyRequestInput,
-    CreateInventoryCountRequestInput,
-    CreateInventoryItemRequestInput
+    CreateInventoryCountRequestInput
 } from './types-11.js';
 import type { DisputesAcceptParams } from './types-27.js';
 import type { UpdateInventoryAllocationPolicyRequestInput, UpdateInventoryCountRequestInput } from './types-79.js';
 import type { MetadataMap, MerchantWebhookEnvelope, MetadataRequestInput } from './types-45.js';
-import type {
-    InventoryRoutingSource,
-    InventoryRoutingSourcePreviousAttributes,
-    InventorySourceSystem,
-    InventorySourceSystemPreviousAttributes
-} from './types-35.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { ApplyInventoryCountRequestInput } from './types-0.js';
 import type { CancelInventoryCountRequestInput } from './types-5.js';
-import type { BackorderPolicy, BackorderPolicyPreviousAttributes } from './types-1.js';
+import type { BackorderPolicy } from './types-1.js';
+/**
+ * Says that an inventory reservation needs action, with the `reason` and the reservation lines
+ * affected.
+ */
+export type InventoryActionRequired = {
+    /**
+     * IDs of the reservation lines that need action. [] (Value): string. Example:
+     * "invrln_01KEZF7C002JCDA729XDSNWGY5".
+     */
+    "inventory_reservation_line_ids": Array<string>;
+    /**
+     * Why the reservation needs action. Value enum: "inventory_shortage", "hold_expired",
+     * "payment_pending", "other".
+     */
+    "reason": "inventory_shortage" | "hold_expired" | "payment_pending" | "other" | (string & {});
+};
+export type InventoryActionRequiredPreviousAttributes = {
+    /**
+     * IDs of the reservation lines that need action. anyOf[1] (Value): Array of string. IDs of the
+     * reservation lines that need action. anyOf[1][] (Value): string. Example:
+     * "invrln_01KEZF7C002JCDA729XDSNWGY5". anyOf[2] (Value): null.
+     */
+    "inventory_reservation_line_ids"?: ((Array<string>) | (null));
+    /**
+     * Why the reservation needs action. Value enum: "inventory_shortage", "hold_expired",
+     * "payment_pending", "other". anyOf[1] (Value): string. Why the reservation needs action.
+     * Value enum: "inventory_shortage", "hold_expired", "payment_pending", "other". anyOf[2]
+     * (Value): null.
+     */
+    "reason"?: (("inventory_shortage" | "hold_expired" | "payment_pending" | "other" | (string & {})) | (null));
+};
+/** A recorded stock change with its reason and the quantity changes Flint computed. */
+export type InventoryAdjustment = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     */
+    "idempotency_key": string | null;
+    /**
+     * Unique identifier for this inventory adjustment, prefixed `invadj_`. Example:
+     * "invadj_01KEZF7C00HFCAS32T4NVHX75M".
+     */
+    "inventory_adjustment_id": string;
+    /**
+     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
+     * {@link InventoryAdjustmentLine}. One line of an inventory adjustment, with the item,
+     * Location, movement written, and the change in on-hand and each non-sellable quantity.
+     */
+    "lines": Array<InventoryAdjustmentLine>;
+    /** Free-text note explaining the change. Required when `reason` is `correction`. */
+    "note"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * Why the stock changed. It decides which fields each line takes. Value enum: "received",
+     * "returned", "sold", "theft", "loss", "condition_changed", "counted", "correction".
+     */
+    "reason": "received"
+        | "returned"
+        | "sold"
+        | "theft"
+        | "loss"
+        | "condition_changed"
+        | "counted"
+        | "correction"
+        | (string & {});
+    /**
+     * System the change came from, such as a point-of-sale or warehouse system. `null` when the
+     * request named no source system. anyOf[1] (Value): {@link InventorySourceSystem}. The system
+     * an inventory event came from, such as manual entry, a point of sale, a warehouse system, or
+     * Flint, with your source identifier when it applies. anyOf[2] (Value): null.
+     */
+    "source_system": ((InventorySourceSystem) | (null));
+};
+/**
+ * One line of an inventory condition change: moves a `quantity` of an item at a Location from one
+ * condition to another.
+ */
+export type InventoryAdjustmentConditionChangeLineRequest = ({
+    /**
+     * Condition the units leave. Defaults to `sellable`. Default: "sellable". Value enum:
+     * "sellable", "quality_control", "damaged", "quarantined".
+     */
+    "from_condition"?: "sellable" | "quality_control" | "damaged" | "quarantined" | (string & {});
+    /**
+     * ID of the inventory item the stock is for. minLength: 1. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id": string;
+    /**
+     * ID of the Location that holds the stock. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id": string;
+    /**
+     * Units this line records. Must be at least 1. Whole-number quantity; fractional quantities
+     * are not supported. Format: int64. minimum: 1.
+     */
+    "quantity": number;
+    /**
+     * Condition the units move to. Must differ from `from_condition`. Value enum: "sellable",
+     * "quality_control", "damaged", "quarantined".
+     */
+    "to_condition": "sellable" | "quality_control" | "damaged" | "quarantined" | (string & {});
+});
+/**
+ * One line of an inventory condition change: moves a `quantity` of an item at a Location from one
+ * condition to another.
+ */
+export type InventoryAdjustmentConditionChangeLineRequestInput = ({
+    /**
+     * Condition the units leave. Defaults to `sellable`. Default: "sellable". Value enum:
+     * "sellable", "quality_control", "damaged", "quarantined".
+     */
+    "from_condition"?: "sellable" | "quality_control" | "damaged" | "quarantined";
+    /**
+     * ID of the inventory item the stock is for. minLength: 1. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id": string;
+    /**
+     * ID of the Location that holds the stock. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id": string;
+    /**
+     * Units this line records. Must be at least 1. Whole-number quantity; fractional quantities
+     * are not supported. Format: int64. minimum: 1.
+     */
+    "quantity": number;
+    /**
+     * Condition the units move to. Must differ from `from_condition`. Value enum: "sellable",
+     * "quality_control", "damaged", "quarantined".
+     */
+    "to_condition": "sellable" | "quality_control" | "damaged" | "quarantined";
+})
+    & ((unknown) & (unknown) & (unknown) & (unknown));
+/**
+ * One line of an inventory adjustment, with the item, Location, movement written, and the change
+ * in on-hand and each non-sellable quantity.
+ */
+export type InventoryAdjustmentLine = {
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "damaged_quantity_delta": number;
+    /** ID of the inventory item the stock is for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". */
+    "inventory_item_id": string;
+    /**
+     * Movement this line wrote. `null` when the line changed nothing. Example:
+     * "invm_01KEZF7C00DYPFT9PS0NZY805Z".
+     */
+    "inventory_movement_id": string | null;
+    /** ID of the Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+    "location_id": string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "on_hand_quantity_delta": number;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quality_control_quantity_delta": number;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quarantined_quantity_delta": number;
+};
 /** A page of `InventoryAdjustment` objects. */
 export type InventoryAdjustmentListResponse = {
     /**
@@ -3214,126 +3383,3 @@ export type InventoryItemCreateRequestInput = {
     /** Stock keeping unit assigned to the new inventory item. minLength: 1. maxLength: 255. */
     "sku"?: string;
 };
-/** A page of `InventoryItem` objects. */
-export type InventoryItemListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * InventoryItem}. A stock-keeping unit that inventory quantities are tracked against. Catalog
-     * variants reference an inventory item rather than carrying their own counter.
-     */
-    "data": Array<InventoryItem>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type InventoryItemPreviousAttributes = {
-    /**
-     * Backorder settings shared by every variant using this inventory item. anyOf[1] (Value):
-     * {@link BackorderPolicyPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "backorder"?: ((BackorderPolicyPreviousAttributes) | (null));
-    /**
-     * Optional searchable barcode. anyOf[1] (Value): string. Optional searchable barcode. anyOf[2]
-     * (Value): null.
-     */
-    "barcode"?: ((string) | (null));
-    /**
-     * Time the inventory item was created. anyOf[1] (Value): string. Time the inventory item was
-     * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Caller-owned identifier for this resource in an external system. anyOf[1] (Value): string.
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842". anyOf[2] (Value): null.
-     */
-    "external_reference_id"?: ((string) | (null));
-    /**
-     * Stable inventory item ID. anyOf[1] (Value): string. Stable inventory item ID. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
-     */
-    "inventory_item_id"?: ((string) | (null));
-    /** Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null. */
-    "metadata"?: ((MetadataMap) | (null));
-    /**
-     * Merchant-facing inventory item name. anyOf[1] (Value): string. Merchant-facing inventory
-     * item name. anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Optional searchable stock-keeping unit. anyOf[1] (Value): string. Optional searchable
-     * stock-keeping unit. anyOf[2] (Value): null.
-     */
-    "sku"?: ((string) | (null));
-    /**
-     * Current inventory item lifecycle status. Value enum: "active", "inactive", "archived".
-     * anyOf[1] (Value): string. Current inventory item lifecycle status. Value enum: "active",
-     * "inactive", "archived". anyOf[2] (Value): null.
-     */
-    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-    /**
-     * Time the inventory item last changed. anyOf[1] (Value): string. Time the inventory item last
-     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Optimistic-concurrency version for item writes. anyOf[1] (Value): integer.
-     * Optimistic-concurrency version for item writes. Format: uint64. minimum: 1. anyOf[2]
-     * (Value): null.
-     */
-    "version"?: ((number) | (null));
-};
-/** A response containing `InventoryItem` data. */
-export type InventoryItemResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A stock-keeping unit
-     * that inventory quantities are tracked against. Catalog variants reference an inventory item
-     * rather than carrying their own counter.
-     */
-    "data": InventoryItem;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type InventoryItemsCreateParams = (InputValue<CreateInventoryItemRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type InventoryItemsDeleteParams = InventoryAllocationPoliciesDeleteParams;
-export type InventoryItemsGetParams = DisputesAcceptParams;

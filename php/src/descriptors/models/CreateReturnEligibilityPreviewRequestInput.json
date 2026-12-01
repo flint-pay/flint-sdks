@@ -1,1 +1,1 @@
-{"shared":"CreateReturnEligibilityPreviewRequest","dependencies":["CreateReturnEligibilityPreviewRequest","ReturnEligibilityLineItemRequestModel","ReturnEligibilitySelectionRequest","SharedCodec2780","SharedCodec2782","SharedCodec2783","SharedCodec2784"]}
+{"shared":"CreateReturnEligibilityPreviewRequest","dependencies":["CreateReturnEligibilityPreviewRequest","ReturnEligibilityLineItemRequestModel","ReturnEligibilitySelectionRequest","SharedCodec2782","SharedCodec2784","SharedCodec2785","SharedCodec2786"]}

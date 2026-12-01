@@ -1,22 +1,152 @@
-import type { InputValue } from '../runtime.js';
-import type { UpdateInventoryItemRequestInput, UpdateInventoryLevelRequestInput } from './types-79.js';
-import type { InventoryItem, InventoryItemPreviousAttributes } from './types-33.js';
+import type {
+    InventoryItem,
+    InventoryAllocationPoliciesDeleteParams,
+    InventoryActionRequired,
+    InventoryActionRequiredPreviousAttributes
+} from './types-33.js';
 import type { ResponseMeta } from './types-65.js';
-import type { MerchantWebhookEnvelope } from './types-45.js';
+import type { BackorderPolicyPreviousAttributes } from './types-1.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
+import type { InputValue } from '../runtime.js';
+import type { CreateInventoryItemRequestInput, CreateInventoryReceiptRequestInput } from './types-11.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { UpdateInventoryItemRequestInput, UpdateInventoryLevelRequestInput } from './types-79.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type {
     InventorySourceSystem,
     InventorySourceSystemRequest,
     InventorySourceSystemRequestInput,
+    InventoryReservationLine,
+    InventoryReservationOwner,
     InventoryRoutingSource,
+    InventoryReservationLinePreviousAttributes,
     InventoryReservationOwnerPreviousAttributes,
-    InventoryRoutingSourcePreviousAttributes,
-    InventoryReservationOwnerOrder
+    InventoryRoutingSourcePreviousAttributes
 } from './types-35.js';
 import type { ResourceReference } from './types-64.js';
-import type { CreateInventoryReceiptRequestInput } from './types-11.js';
-import type { DisputesAcceptParams } from './types-27.js';
-import type { InventoryActionRequired, InventoryActionRequiredPreviousAttributes } from './types-32.js';
+/** A page of `InventoryItem` objects. */
+export type InventoryItemListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * InventoryItem}. A stock-keeping unit that inventory quantities are tracked against. Catalog
+     * variants reference an inventory item rather than carrying their own counter.
+     */
+    "data": Array<InventoryItem>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type InventoryItemPreviousAttributes = {
+    /**
+     * Backorder settings shared by every variant using this inventory item. anyOf[1] (Value):
+     * {@link BackorderPolicyPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "backorder"?: ((BackorderPolicyPreviousAttributes) | (null));
+    /**
+     * Optional searchable barcode. anyOf[1] (Value): string. Optional searchable barcode. anyOf[2]
+     * (Value): null.
+     */
+    "barcode"?: ((string) | (null));
+    /**
+     * Time the inventory item was created. anyOf[1] (Value): string. Time the inventory item was
+     * created. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * Caller-owned identifier for this resource in an external system. anyOf[1] (Value): string.
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842". anyOf[2] (Value): null.
+     */
+    "external_reference_id"?: ((string) | (null));
+    /**
+     * Stable inventory item ID. anyOf[1] (Value): string. Stable inventory item ID. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
+     */
+    "inventory_item_id"?: ((string) | (null));
+    /** Caller-owned metadata. anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null. */
+    "metadata"?: ((MetadataMap) | (null));
+    /**
+     * Merchant-facing inventory item name. anyOf[1] (Value): string. Merchant-facing inventory
+     * item name. anyOf[2] (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * Optional searchable stock-keeping unit. anyOf[1] (Value): string. Optional searchable
+     * stock-keeping unit. anyOf[2] (Value): null.
+     */
+    "sku"?: ((string) | (null));
+    /**
+     * Current inventory item lifecycle status. Value enum: "active", "inactive", "archived".
+     * anyOf[1] (Value): string. Current inventory item lifecycle status. Value enum: "active",
+     * "inactive", "archived". anyOf[2] (Value): null.
+     */
+    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+    /**
+     * Time the inventory item last changed. anyOf[1] (Value): string. Time the inventory item last
+     * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+    /**
+     * Optimistic-concurrency version for item writes. anyOf[1] (Value): integer.
+     * Optimistic-concurrency version for item writes. Format: uint64. minimum: 1. anyOf[2]
+     * (Value): null.
+     */
+    "version"?: ((number) | (null));
+};
+/** A response containing `InventoryItem` data. */
+export type InventoryItemResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A stock-keeping unit
+     * that inventory quantities are tracked against. Catalog variants reference an inventory item
+     * rather than carrying their own counter.
+     */
+    "data": InventoryItem;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type InventoryItemsCreateParams = (InputValue<CreateInventoryItemRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type InventoryItemsDeleteParams = InventoryAllocationPoliciesDeleteParams;
+export type InventoryItemsGetParams = DisputesAcceptParams;
 export type InventoryItemsListParams = {
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
@@ -11735,760 +11865,3 @@ export type InventoryReservationHoldExpiredInstalledMerchantsEvent = (Exclude<Pa
         "sandbox_id"?: string;
     });
 });
-/**
- * The `inventory_reservation.hold_expired` webhook payload for the `merchant` event source. Fields
- * shared by merchant webhook payloads.
- */
-export type InventoryReservationHoldExpiredMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.closed_reason (Optional): string or null. How the reservation
-     * ended. adopted when its remaining held stock moved to a delivery selection. mixed when more
-     * than one terminal outcome applied. `null` when the reservation isn't closed. Value enum:
-     * "consumed", "released", "expired", "reallocated", "adopted", "mixed", null.
-     * object.created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.expires_at (Required): string or null. Deadline for held or
-     * unconfirmed backordered quantity. While an order payment waits for a buyer action, this is
-     * the earlier of the stock hold deadline and the payment attempt deadline. Flint can keep
-     * stock held while the payment outcome is uncertain. `null` when no line holds quantity or has
-     * unconfirmed backordered quantity. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-     * created this resource. `null` when that request sent no key, Flint created the resource, the
-     * reader isn't the caller that created it (another app install, a buyer, or the merchant
-     * reading an app's or buyer's record), or the caller that created an older record is unknown.
-     * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
-     * responses and webhook events, can return `null`. To find a key that a replay returns as
-     * `null`, read the resource. object.inventory_action_required (Optional): {@link
-     * InventoryActionRequired}. Present when the claim needs a merchant action before commerce can
-     * continue. Says that an inventory reservation needs action, with the `reason` and the
-     * reservation lines affected. object.inventory_reservation_id (Required): string. Unique
-     * identifier for this inventory reservation, prefixed `invr_`. Example:
-     * "invr_01KEZF7C0041ENRR0C2NF3AP12". object.inventory_routing_source (Required): {@link
-     * InventoryRoutingSource}. How Flint chooses the Locations that serve the reservation: one
-     * fixed Location, an allocation policy, or a specific policy revision. Where an order, payment
-     * link, or reservation routes inventory from: a fixed Location, an inventory allocation
-     * policy, or one policy revision. object.lines (Required): Array of {@link
-     * InventoryReservationLine}. Allocations of the reserved stock, one for each item and
-     * Location. object.lines[] (Value): {@link InventoryReservationLine}. One item's location
-     * allocation within a reservation. object.owner (Required): {@link InventoryReservationOwner}.
-     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. Who
-     * holds an inventory reservation: either a merchant claim identified by your `key`, or an
-     * order. object.replacement_inventory_reservation_id (Optional): string. Set on a reservation
-     * whose claim Flint moved when it rerouted an order: the replacement reservation that now
-     * holds the quantity named in this reservation's reallocated_quantity. Example:
-     * "invr_01KEZF7C0041ENRR0C2NF3AP12". object.source_inventory_reservation_id (Optional):
-     * string. Set on a replacement reservation: the reservation whose claim Flint moved here when
-     * it rerouted an order. This reservation holds the quantity that reservation reports as
-     * reallocated_quantity. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12". object.status (Required):
-     * string. active while any held, committed, or backordered quantity remains; closed once none
-     * does. Value enum: "active", "closed". object.supported_actions (Required): Array of string.
-     * Actions that can change this reservation now. Empty for a closed reservation and for one
-     * Flint holds for an order. Resending targets already applied succeeds in any status. Computed
-     * when Flint produced this response or event, so replays and webhooks keep their original
-     * value. [] enum: "commit", "consume", "release". object.supported_actions[] (Value): string.
-     * Value enum: "commit", "consume", "release". object.updated_at (Required): string. RFC3339
-     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version (Required):
-     * integer. The reservation version. Send it as expected_version to reject a write if the
-     * reservation changed. Format: uint64. minimum: 1. previous_attributes (Optional): object.
-     * Previous values of changed top-level fields in data.object, at this delivery's API version.
-     * Nested changes include the whole previous top-level value. A value is null when the field
-     * was absent before the change. Omitted when Flint did not record the previous state,
-     * including synthetic test events. previous_attributes.closed_reason (Optional): string or
-     * null. How the reservation ended. adopted when its remaining held stock moved to a delivery
-     * selection. mixed when more than one terminal outcome applied. `null` when the reservation
-     * isn't closed. Value enum: "consumed", "released", "expired", "reallocated", "adopted",
-     * "mixed", null. previous_attributes.closed_reason.anyOf[1] (Value): string. How the
-     * reservation ended. adopted when its remaining held stock moved to a delivery selection.
-     * mixed when more than one terminal outcome applied. `null` when the reservation isn't closed.
-     * Value enum: "consumed", "released", "expired", "reallocated", "adopted", "mixed", null.
-     * previous_attributes.closed_reason.anyOf[2] (Value): null. previous_attributes.created_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.created_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.created_at.anyOf[2] (Value): null. previous_attributes.expires_at
-     * (Optional): string or null. Deadline for held or unconfirmed backordered quantity. While an
-     * order payment waits for a buyer action, this is the earlier of the stock hold deadline and
-     * the payment attempt deadline. Flint can keep stock held while the payment outcome is
-     * uncertain. `null` when no line holds quantity or has unconfirmed backordered quantity.
-     * previous_attributes.expires_at.anyOf[1] (Value): string. Deadline for held or unconfirmed
-     * backordered quantity. While an order payment waits for a buyer action, this is the earlier
-     * of the stock hold deadline and the payment attempt deadline. Flint can keep stock held while
-     * the payment outcome is uncertain. `null` when no line holds quantity or has unconfirmed
-     * backordered quantity. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.expires_at.anyOf[2] (Value): null. previous_attributes.idempotency_key
-     * (Optional): string or null. The Idempotency-Key of the request that created this resource.
-     * `null` when that request sent no key, Flint created the resource, the reader isn't the
-     * caller that created it (another app install, a buyer, or the merchant reading an app's or
-     * buyer's record), or the caller that created an older record is unknown. Filter its list with
-     * `idempotency_key` to find it. Recorded payloads, including replayed responses and webhook
-     * events, can return `null`. To find a key that a replay returns as `null`, read the resource.
-     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-     * request that created this resource. `null` when that request sent no key, Flint created the
-     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
-     * merchant reading an app's or buyer's record), or the caller that created an older record is
-     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
-     * replayed responses and webhook events, can return `null`. To find a key that a replay
-     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
-     * null. previous_attributes.inventory_action_required (Optional): {@link
-     * InventoryActionRequiredPreviousAttributes} or null. Present when the claim needs a merchant
-     * action before commerce can continue. previous_attributes.inventory_action_required.anyOf[1]
-     * (Value): {@link InventoryActionRequiredPreviousAttributes}.
-     * previous_attributes.inventory_action_required.anyOf[2] (Value): null.
-     * previous_attributes.inventory_reservation_id (Optional): string or null. Unique identifier
-     * for this inventory reservation, prefixed `invr_`.
-     * previous_attributes.inventory_reservation_id.anyOf[1] (Value): string. Unique identifier for
-     * this inventory reservation, prefixed `invr_`. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
-     * previous_attributes.inventory_reservation_id.anyOf[2] (Value): null.
-     * previous_attributes.inventory_routing_source (Optional): {@link
-     * InventoryRoutingSourcePreviousAttributes} or null. How Flint chooses the Locations that
-     * serve the reservation: one fixed Location, an allocation policy, or a specific policy
-     * revision. previous_attributes.inventory_routing_source.anyOf[1] (Value): {@link
-     * InventoryRoutingSourcePreviousAttributes}.
-     * previous_attributes.inventory_routing_source.anyOf[2] (Value): null.
-     * previous_attributes.lines (Optional): Array of {@link
-     * InventoryReservationLinePreviousAttributes} or null. Allocations of the reserved stock, one
-     * for each item and Location. previous_attributes.lines.anyOf[1] (Value): Array of {@link
-     * InventoryReservationLinePreviousAttributes}. Allocations of the reserved stock, one for each
-     * item and Location. previous_attributes.lines.anyOf[1][] (Value): {@link
-     * InventoryReservationLinePreviousAttributes}. previous_attributes.lines.anyOf[2] (Value):
-     * null. previous_attributes.owner (Optional): {@link
-     * InventoryReservationOwnerPreviousAttributes} or null. Who holds the reservation: a `key` you
-     * choose, or an order Flint holds the stock for. previous_attributes.owner.anyOf[1] (Value):
-     * {@link InventoryReservationOwnerPreviousAttributes}. Who holds an inventory reservation:
-     * either a merchant claim identified by your `key`, or an order.
-     * previous_attributes.owner.anyOf[2] (Value): null.
-     * previous_attributes.replacement_inventory_reservation_id (Optional): string or null. Set on
-     * a reservation whose claim Flint moved when it rerouted an order: the replacement reservation
-     * that now holds the quantity named in this reservation's reallocated_quantity.
-     * previous_attributes.replacement_inventory_reservation_id.anyOf[1] (Value): string. Set on a
-     * reservation whose claim Flint moved when it rerouted an order: the replacement reservation
-     * that now holds the quantity named in this reservation's reallocated_quantity. Example:
-     * "invr_01KEZF7C0041ENRR0C2NF3AP12".
-     * previous_attributes.replacement_inventory_reservation_id.anyOf[2] (Value): null.
-     * previous_attributes.source_inventory_reservation_id (Optional): string or null. Set on a
-     * replacement reservation: the reservation whose claim Flint moved here when it rerouted an
-     * order. This reservation holds the quantity that reservation reports as reallocated_quantity.
-     * previous_attributes.source_inventory_reservation_id.anyOf[1] (Value): string. Set on a
-     * replacement reservation: the reservation whose claim Flint moved here when it rerouted an
-     * order. This reservation holds the quantity that reservation reports as reallocated_quantity.
-     * Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
-     * previous_attributes.source_inventory_reservation_id.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. active while any held, committed, or
-     * backordered quantity remains; closed once none does. Value enum: "active", "closed".
-     * previous_attributes.status.anyOf[1] (Value): string. active while any held, committed, or
-     * backordered quantity remains; closed once none does. Value enum: "active", "closed".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
-     * (Optional): Array of string or null. Actions that can change this reservation now. Empty for
-     * a closed reservation and for one Flint holds for an order. Resending targets already applied
-     * succeeds in any status. Computed when Flint produced this response or event, so replays and
-     * webhooks keep their original value. [] enum: "commit", "consume", "release".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Actions that can
-     * change this reservation now. Empty for a closed reservation and for one Flint holds for an
-     * order. Resending targets already applied succeeds in any status. Computed when Flint
-     * produced this response or event, so replays and webhooks keep their original value. [] enum:
-     * "commit", "consume", "release". previous_attributes.supported_actions.anyOf[1][] (Value):
-     * string. Value enum: "commit", "consume", "release".
-     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. The reservation version. Send it as expected_version to reject
-     * a write if the reservation changed. previous_attributes.version.anyOf[1] (Value): integer.
-     * The reservation version. Send it as expected_version to reject a write if the reservation
-     * changed. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * closed_reason (Optional): string or null. How the reservation ended. adopted when its
-         * remaining held stock moved to a delivery selection. mixed when more than one terminal
-         * outcome applied. `null` when the reservation isn't closed. Value enum: "consumed",
-         * "released", "expired", "reallocated", "adopted", "mixed", null. created_at (Required):
-         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * expires_at (Required): string or null. Deadline for held or unconfirmed backordered
-         * quantity. While an order payment waits for a buyer action, this is the earlier of the
-         * stock hold deadline and the payment attempt deadline. Flint can keep stock held while
-         * the payment outcome is uncertain. `null` when no line holds quantity or has unconfirmed
-         * backordered quantity. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
-         * created this resource. `null` when that request sent no key, Flint created the resource,
-         * the reader isn't the caller that created it (another app install, a buyer, or the
-         * merchant reading an app's or buyer's record), or the caller that created an older record
-         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. inventory_action_required (Optional):
-         * {@link InventoryActionRequired}. Present when the claim needs a merchant action before
-         * commerce can continue. Says that an inventory reservation needs action, with the
-         * `reason` and the reservation lines affected. inventory_reservation_id (Required):
-         * string. Unique identifier for this inventory reservation, prefixed `invr_`. Example:
-         * "invr_01KEZF7C0041ENRR0C2NF3AP12". inventory_routing_source (Required): {@link
-         * InventoryRoutingSource}. How Flint chooses the Locations that serve the reservation: one
-         * fixed Location, an allocation policy, or a specific policy revision. Where an order,
-         * payment link, or reservation routes inventory from: a fixed Location, an inventory
-         * allocation policy, or one policy revision. lines (Required): Array of {@link
-         * InventoryReservationLine}. Allocations of the reserved stock, one for each item and
-         * Location. lines[] (Value): {@link InventoryReservationLine}. One item's location
-         * allocation within a reservation. owner (Required): {@link InventoryReservationOwner}.
-         * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for.
-         * Who holds an inventory reservation: either a merchant claim identified by your `key`, or
-         * an order. replacement_inventory_reservation_id (Optional): string. Set on a reservation
-         * whose claim Flint moved when it rerouted an order: the replacement reservation that now
-         * holds the quantity named in this reservation's reallocated_quantity. Example:
-         * "invr_01KEZF7C0041ENRR0C2NF3AP12". source_inventory_reservation_id (Optional): string.
-         * Set on a replacement reservation: the reservation whose claim Flint moved here when it
-         * rerouted an order. This reservation holds the quantity that reservation reports as
-         * reallocated_quantity. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12". status (Required):
-         * string. active while any held, committed, or backordered quantity remains; closed once
-         * none does. Value enum: "active", "closed". supported_actions (Required): Array of
-         * string. Actions that can change this reservation now. Empty for a closed reservation and
-         * for one Flint holds for an order. Resending targets already applied succeeds in any
-         * status. Computed when Flint produced this response or event, so replays and webhooks
-         * keep their original value. [] enum: "commit", "consume", "release". supported_actions[]
-         * (Value): string. Value enum: "commit", "consume", "release". updated_at (Required):
-         * string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". version
-         * (Required): integer. The reservation version. Send it as expected_version to reject a
-         * write if the reservation changed. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * How the reservation ended. adopted when its remaining held stock moved to a delivery
-             * selection. mixed when more than one terminal outcome applied. `null` when the
-             * reservation isn't closed. Value enum: "consumed", "released", "expired",
-             * "reallocated", "adopted", "mixed", null.
-             */
-            "closed_reason"?: "consumed"
-                | "released"
-                | "expired"
-                | "reallocated"
-                | "adopted"
-                | "mixed"
-                | null
-                | (string & {})
-                | null;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Deadline for held or unconfirmed backordered quantity. While an order payment waits
-             * for a buyer action, this is the earlier of the stock hold deadline and the payment
-             * attempt deadline. Flint can keep stock held while the payment outcome is uncertain.
-             * `null` when no line holds quantity or has unconfirmed backordered quantity. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z".
-             */
-            "expires_at": string | null;
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource.
-             */
-            "idempotency_key"?: string | null;
-            /**
-             * Present when the claim needs a merchant action before commerce can continue. Says
-             * that an inventory reservation needs action, with the `reason` and the reservation
-             * lines affected.
-             */
-            "inventory_action_required"?: InventoryActionRequired;
-            /**
-             * Unique identifier for this inventory reservation, prefixed `invr_`. Example:
-             * "invr_01KEZF7C0041ENRR0C2NF3AP12".
-             */
-            "inventory_reservation_id": string;
-            /**
-             * How Flint chooses the Locations that serve the reservation: one fixed Location, an
-             * allocation policy, or a specific policy revision. Where an order, payment link, or
-             * reservation routes inventory from: a fixed Location, an inventory allocation policy,
-             * or one policy revision.
-             */
-            "inventory_routing_source": InventoryRoutingSource;
-            /**
-             * Allocations of the reserved stock, one for each item and Location. [] (Value):
-             * {@link InventoryReservationLine}. One item's location allocation within a
-             * reservation.
-             */
-            "lines": Array<InventoryReservationLine>;
-            /**
-             * Who holds the reservation: a `key` you choose, or an order Flint holds the stock
-             * for. Who holds an inventory reservation: either a merchant claim identified by your
-             * `key`, or an order.
-             */
-            "owner": InventoryReservationOwner;
-            /**
-             * Set on a reservation whose claim Flint moved when it rerouted an order: the
-             * replacement reservation that now holds the quantity named in this reservation's
-             * reallocated_quantity. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
-             */
-            "replacement_inventory_reservation_id"?: string;
-            /**
-             * Set on a replacement reservation: the reservation whose claim Flint moved here when
-             * it rerouted an order. This reservation holds the quantity that reservation reports
-             * as reallocated_quantity. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
-             */
-            "source_inventory_reservation_id"?: string;
-            /**
-             * active while any held, committed, or backordered quantity remains; closed once none
-             * does. Value enum: "active", "closed".
-             */
-            "status": "active" | "closed" | (string & {});
-            /**
-             * Actions that can change this reservation now. Empty for a closed reservation and for
-             * one Flint holds for an order. Resending targets already applied succeeds in any
-             * status. Computed when Flint produced this response or event, so replays and webhooks
-             * keep their original value. [] enum: "commit", "consume", "release". [] (Value):
-             * string. Value enum: "commit", "consume", "release".
-             */
-            "supported_actions": Array<"commit" | "consume" | "release" | (string & {})>;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * The reservation version. Send it as expected_version to reject a write if the
-             * reservation changed. Format: uint64. minimum: 1.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. closed_reason (Optional): string or null. How
-         * the reservation ended. adopted when its remaining held stock moved to a delivery
-         * selection. mixed when more than one terminal outcome applied. `null` when the
-         * reservation isn't closed. Value enum: "consumed", "released", "expired", "reallocated",
-         * "adopted", "mixed", null. closed_reason.anyOf[1] (Value): string. How the reservation
-         * ended. adopted when its remaining held stock moved to a delivery selection. mixed when
-         * more than one terminal outcome applied. `null` when the reservation isn't closed. Value
-         * enum: "consumed", "released", "expired", "reallocated", "adopted", "mixed", null.
-         * closed_reason.anyOf[2] (Value): null. created_at (Optional): string or null. RFC3339
-         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. expires_at
-         * (Optional): string or null. Deadline for held or unconfirmed backordered quantity. While
-         * an order payment waits for a buyer action, this is the earlier of the stock hold
-         * deadline and the payment attempt deadline. Flint can keep stock held while the payment
-         * outcome is uncertain. `null` when no line holds quantity or has unconfirmed backordered
-         * quantity. expires_at.anyOf[1] (Value): string. Deadline for held or unconfirmed
-         * backordered quantity. While an order payment waits for a buyer action, this is the
-         * earlier of the stock hold deadline and the payment attempt deadline. Flint can keep
-         * stock held while the payment outcome is uncertain. `null` when no line holds quantity or
-         * has unconfirmed backordered quantity. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". expires_at.anyOf[2] (Value): null. idempotency_key (Optional):
-         * string or null. The Idempotency-Key of the request that created this resource. `null`
-         * when that request sent no key, Flint created the resource, the reader isn't the caller
-         * that created it (another app install, a buyer, or the merchant reading an app's or
-         * buyer's record), or the caller that created an older record is unknown. Filter its list
-         * with `idempotency_key` to find it. Recorded payloads, including replayed responses and
-         * webhook events, can return `null`. To find a key that a replay returns as `null`, read
-         * the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
-         * request that created this resource. `null` when that request sent no key, Flint created
-         * the resource, the reader isn't the caller that created it (another app install, a buyer,
-         * or the merchant reading an app's or buyer's record), or the caller that created an older
-         * record is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
-         * including replayed responses and webhook events, can return `null`. To find a key that a
-         * replay returns as `null`, read the resource. idempotency_key.anyOf[2] (Value): null.
-         * inventory_action_required (Optional): {@link InventoryActionRequiredPreviousAttributes}
-         * or null. Present when the claim needs a merchant action before commerce can continue.
-         * inventory_action_required.anyOf[1] (Value): {@link
-         * InventoryActionRequiredPreviousAttributes}. inventory_action_required.anyOf[2] (Value):
-         * null. inventory_reservation_id (Optional): string or null. Unique identifier for this
-         * inventory reservation, prefixed `invr_`. inventory_reservation_id.anyOf[1] (Value):
-         * string. Unique identifier for this inventory reservation, prefixed `invr_`. Example:
-         * "invr_01KEZF7C0041ENRR0C2NF3AP12". inventory_reservation_id.anyOf[2] (Value): null.
-         * inventory_routing_source (Optional): {@link InventoryRoutingSourcePreviousAttributes} or
-         * null. How Flint chooses the Locations that serve the reservation: one fixed Location, an
-         * allocation policy, or a specific policy revision. inventory_routing_source.anyOf[1]
-         * (Value): {@link InventoryRoutingSourcePreviousAttributes}.
-         * inventory_routing_source.anyOf[2] (Value): null. lines (Optional): Array of {@link
-         * InventoryReservationLinePreviousAttributes} or null. Allocations of the reserved stock,
-         * one for each item and Location. lines.anyOf[1] (Value): Array of {@link
-         * InventoryReservationLinePreviousAttributes}. Allocations of the reserved stock, one for
-         * each item and Location. lines.anyOf[1][] (Value): {@link
-         * InventoryReservationLinePreviousAttributes}. lines.anyOf[2] (Value): null. owner
-         * (Optional): {@link InventoryReservationOwnerPreviousAttributes} or null. Who holds the
-         * reservation: a `key` you choose, or an order Flint holds the stock for. owner.anyOf[1]
-         * (Value): {@link InventoryReservationOwnerPreviousAttributes}. Who holds an inventory
-         * reservation: either a merchant claim identified by your `key`, or an order.
-         * owner.anyOf[2] (Value): null. replacement_inventory_reservation_id (Optional): string or
-         * null. Set on a reservation whose claim Flint moved when it rerouted an order: the
-         * replacement reservation that now holds the quantity named in this reservation's
-         * reallocated_quantity. replacement_inventory_reservation_id.anyOf[1] (Value): string. Set
-         * on a reservation whose claim Flint moved when it rerouted an order: the replacement
-         * reservation that now holds the quantity named in this reservation's
-         * reallocated_quantity. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
-         * replacement_inventory_reservation_id.anyOf[2] (Value): null.
-         * source_inventory_reservation_id (Optional): string or null. Set on a replacement
-         * reservation: the reservation whose claim Flint moved here when it rerouted an order.
-         * This reservation holds the quantity that reservation reports as reallocated_quantity.
-         * source_inventory_reservation_id.anyOf[1] (Value): string. Set on a replacement
-         * reservation: the reservation whose claim Flint moved here when it rerouted an order.
-         * This reservation holds the quantity that reservation reports as reallocated_quantity.
-         * Example: "invr_01KEZF7C0041ENRR0C2NF3AP12". source_inventory_reservation_id.anyOf[2]
-         * (Value): null. status (Optional): string or null. active while any held, committed, or
-         * backordered quantity remains; closed once none does. Value enum: "active", "closed".
-         * status.anyOf[1] (Value): string. active while any held, committed, or backordered
-         * quantity remains; closed once none does. Value enum: "active", "closed". status.anyOf[2]
-         * (Value): null. supported_actions (Optional): Array of string or null. Actions that can
-         * change this reservation now. Empty for a closed reservation and for one Flint holds for
-         * an order. Resending targets already applied succeeds in any status. Computed when Flint
-         * produced this response or event, so replays and webhooks keep their original value. []
-         * enum: "commit", "consume", "release". supported_actions.anyOf[1] (Value): Array of
-         * string. Actions that can change this reservation now. Empty for a closed reservation and
-         * for one Flint holds for an order. Resending targets already applied succeeds in any
-         * status. Computed when Flint produced this response or event, so replays and webhooks
-         * keep their original value. [] enum: "commit", "consume", "release".
-         * supported_actions.anyOf[1][] (Value): string. Value enum: "commit", "consume",
-         * "release". supported_actions.anyOf[2] (Value): null. updated_at (Optional): string or
-         * null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
-         * (Optional): integer or null. The reservation version. Send it as expected_version to
-         * reject a write if the reservation changed. version.anyOf[1] (Value): integer. The
-         * reservation version. Send it as expected_version to reject a write if the reservation
-         * changed. Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * How the reservation ended. adopted when its remaining held stock moved to a delivery
-             * selection. mixed when more than one terminal outcome applied. `null` when the
-             * reservation isn't closed. Value enum: "consumed", "released", "expired",
-             * "reallocated", "adopted", "mixed", null. anyOf[1] (Value): string. How the
-             * reservation ended. adopted when its remaining held stock moved to a delivery
-             * selection. mixed when more than one terminal outcome applied. `null` when the
-             * reservation isn't closed. Value enum: "consumed", "released", "expired",
-             * "reallocated", "adopted", "mixed", null. anyOf[2] (Value): null.
-             */
-            "closed_reason"?: (("consumed" | "released" | "expired" | "reallocated" | "adopted" | "mixed" | null | (string & {}))
-                | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Deadline for held or unconfirmed backordered quantity. While an order payment waits
-             * for a buyer action, this is the earlier of the stock hold deadline and the payment
-             * attempt deadline. Flint can keep stock held while the payment outcome is uncertain.
-             * `null` when no line holds quantity or has unconfirmed backordered quantity. anyOf[1]
-             * (Value): string. Deadline for held or unconfirmed backordered quantity. While an
-             * order payment waits for a buyer action, this is the earlier of the stock hold
-             * deadline and the payment attempt deadline. Flint can keep stock held while the
-             * payment outcome is uncertain. `null` when no line holds quantity or has unconfirmed
-             * backordered quantity. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-             * (Value): null.
-             */
-            "expires_at"?: ((string) | (null));
-            /**
-             * The Idempotency-Key of the request that created this resource. `null` when that
-             * request sent no key, Flint created the resource, the reader isn't the caller that
-             * created it (another app install, a buyer, or the merchant reading an app's or
-             * buyer's record), or the caller that created an older record is unknown. Filter its
-             * list with `idempotency_key` to find it. Recorded payloads, including replayed
-             * responses and webhook events, can return `null`. To find a key that a replay returns
-             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
-             * request that created this resource. `null` when that request sent no key, Flint
-             * created the resource, the reader isn't the caller that created it (another app
-             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
-             * that created an older record is unknown. Filter its list with `idempotency_key` to
-             * find it. Recorded payloads, including replayed responses and webhook events, can
-             * return `null`. To find a key that a replay returns as `null`, read the resource.
-             * anyOf[2] (Value): null.
-             */
-            "idempotency_key"?: ((string) | (null));
-            /**
-             * Present when the claim needs a merchant action before commerce can continue.
-             * anyOf[1] (Value): {@link InventoryActionRequiredPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "inventory_action_required"?: ((InventoryActionRequiredPreviousAttributes) | (null));
-            /**
-             * Unique identifier for this inventory reservation, prefixed `invr_`. anyOf[1]
-             * (Value): string. Unique identifier for this inventory reservation, prefixed `invr_`.
-             * Example: "invr_01KEZF7C0041ENRR0C2NF3AP12". anyOf[2] (Value): null.
-             */
-            "inventory_reservation_id"?: ((string) | (null));
-            /**
-             * How Flint chooses the Locations that serve the reservation: one fixed Location, an
-             * allocation policy, or a specific policy revision. anyOf[1] (Value): {@link
-             * InventoryRoutingSourcePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
-            /**
-             * Allocations of the reserved stock, one for each item and Location. anyOf[1] (Value):
-             * Array of {@link InventoryReservationLinePreviousAttributes}. Allocations of the
-             * reserved stock, one for each item and Location. anyOf[1][] (Value): {@link
-             * InventoryReservationLinePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "lines"?: ((Array<InventoryReservationLinePreviousAttributes>) | (null));
-            /**
-             * Who holds the reservation: a `key` you choose, or an order Flint holds the stock
-             * for. anyOf[1] (Value): {@link InventoryReservationOwnerPreviousAttributes}. Who
-             * holds an inventory reservation: either a merchant claim identified by your `key`, or
-             * an order. anyOf[2] (Value): null.
-             */
-            "owner"?: ((InventoryReservationOwnerPreviousAttributes) | (null) | (unknown));
-            /**
-             * Set on a reservation whose claim Flint moved when it rerouted an order: the
-             * replacement reservation that now holds the quantity named in this reservation's
-             * reallocated_quantity. anyOf[1] (Value): string. Set on a reservation whose claim
-             * Flint moved when it rerouted an order: the replacement reservation that now holds
-             * the quantity named in this reservation's reallocated_quantity. Example:
-             * "invr_01KEZF7C0041ENRR0C2NF3AP12". anyOf[2] (Value): null.
-             */
-            "replacement_inventory_reservation_id"?: ((string) | (null));
-            /**
-             * Set on a replacement reservation: the reservation whose claim Flint moved here when
-             * it rerouted an order. This reservation holds the quantity that reservation reports
-             * as reallocated_quantity. anyOf[1] (Value): string. Set on a replacement reservation:
-             * the reservation whose claim Flint moved here when it rerouted an order. This
-             * reservation holds the quantity that reservation reports as reallocated_quantity.
-             * Example: "invr_01KEZF7C0041ENRR0C2NF3AP12". anyOf[2] (Value): null.
-             */
-            "source_inventory_reservation_id"?: ((string) | (null));
-            /**
-             * active while any held, committed, or backordered quantity remains; closed once none
-             * does. Value enum: "active", "closed". anyOf[1] (Value): string. active while any
-             * held, committed, or backordered quantity remains; closed once none does. Value enum:
-             * "active", "closed". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "closed" | (string & {})) | (null));
-            /**
-             * Actions that can change this reservation now. Empty for a closed reservation and for
-             * one Flint holds for an order. Resending targets already applied succeeds in any
-             * status. Computed when Flint produced this response or event, so replays and webhooks
-             * keep their original value. [] enum: "commit", "consume", "release". anyOf[1]
-             * (Value): Array of string. Actions that can change this reservation now. Empty for a
-             * closed reservation and for one Flint holds for an order. Resending targets already
-             * applied succeeds in any status. Computed when Flint produced this response or event,
-             * so replays and webhooks keep their original value. [] enum: "commit", "consume",
-             * "release". anyOf[1][] (Value): string. Value enum: "commit", "consume", "release".
-             * anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"commit" | "consume" | "release" | (string & {})>) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * The reservation version. Send it as expected_version to reject a write if the
-             * reservation changed. anyOf[1] (Value): integer. The reservation version. Send it as
-             * expected_version to reject a write if the reservation changed. Format: uint64.
-             * minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "inventory_reservation.hold_expired". */
-    "event_type"?: "inventory_reservation.hold_expired";
-});
-/** One item's location allocation within a reservation. */
-export type InventoryReservationLine = {
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "allocated_quantity": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "at_risk_committed_quantity": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "at_risk_held_quantity": number;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "backordered_quantity": number;
-    /**
-     * ID of the bundle component this line covers. Absent when the line isn't for a bundle
-     * component. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     */
-    "bundle_component_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "committed_quantity": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "consumed_quantity": number;
-    /**
-     * Key of the demand this line serves. Matches the `demand_key` you sent, or the inventory item
-     * ID when you sent none.
-     */
-    "demand_key": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "held_quantity": number;
-    /** ID of the inventory item to reserve. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". */
-    "inventory_item_id": string;
-    /**
-     * Unique identifier for this inventory reservation line, prefixed `invrln_`. Example:
-     * "invrln_01KEZF7C002JCDA729XDSNWGY5".
-     */
-    "inventory_reservation_line_id": string;
-    /**
-     * ID of the Location the stock is allocated from. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /**
-     * Order that owns this record or its referenced line item and charge. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: string;
-    /**
-     * ID of the order line item this line covers. Absent unless an order holds the reservation.
-     * Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
-     */
-    "order_line_item_id"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "reallocated_quantity": number;
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "released_from_backordered_quantity": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "released_from_committed_quantity": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "released_from_held_quantity": number;
-};
-export type InventoryReservationLinePreviousAttributes = {
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "allocated_quantity"?: ((number) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "at_risk_committed_quantity"?: ((number) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "at_risk_held_quantity"?: ((number) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     * anyOf[2] (Value): null.
-     */
-    "backordered_quantity"?: ((number) | (null));
-    /**
-     * ID of the bundle component this line covers. Absent when the line isn't for a bundle
-     * component. anyOf[1] (Value): string. ID of the bundle component this line covers. Absent
-     * when the line isn't for a bundle component. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
-     * anyOf[2] (Value): null.
-     */
-    "bundle_component_id"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "committed_quantity"?: ((number) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "consumed_quantity"?: ((number) | (null));
-    /**
-     * Key of the demand this line serves. Matches the `demand_key` you sent, or the inventory item
-     * ID when you sent none. anyOf[1] (Value): string. Key of the demand this line serves. Matches
-     * the `demand_key` you sent, or the inventory item ID when you sent none. anyOf[2] (Value):
-     * null.
-     */
-    "demand_key"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "held_quantity"?: ((number) | (null));
-    /**
-     * ID of the inventory item to reserve. anyOf[1] (Value): string. ID of the inventory item to
-     * reserve. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
-     */
-    "inventory_item_id"?: ((string) | (null));
-    /**
-     * Unique identifier for this inventory reservation line, prefixed `invrln_`. anyOf[1] (Value):
-     * string. Unique identifier for this inventory reservation line, prefixed `invrln_`. Example:
-     * "invrln_01KEZF7C002JCDA729XDSNWGY5". anyOf[2] (Value): null.
-     */
-    "inventory_reservation_line_id"?: ((string) | (null));
-    /**
-     * ID of the Location the stock is allocated from. anyOf[1] (Value): string. ID of the Location
-     * the stock is allocated from. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2] (Value):
-     * null.
-     */
-    "location_id"?: ((string) | (null));
-    /**
-     * Order that owns this record or its referenced line item and charge. anyOf[1] (Value):
-     * string. Order that owns this record or its referenced line item and charge. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-     */
-    "order_id"?: ((string) | (null));
-    /**
-     * ID of the order line item this line covers. Absent unless an order holds the reservation.
-     * anyOf[1] (Value): string. ID of the order line item this line covers. Absent unless an order
-     * holds the reservation. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". anyOf[2] (Value): null.
-     */
-    "order_line_item_id"?: ((string) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "reallocated_quantity"?: ((number) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 0.
-     * anyOf[2] (Value): null.
-     */
-    "released_from_backordered_quantity"?: ((number) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "released_from_committed_quantity"?: ((number) | (null));
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "released_from_held_quantity"?: ((number) | (null));
-};
-/** A page of `InventoryReservation` objects. */
-export type InventoryReservationListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * InventoryReservation}. A claim on stock. Quantity moves from held to committed to consumed,
-     * and can be released or reallocated.
-     */
-    "data": Array<InventoryReservation>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * Who holds an inventory reservation: either a merchant claim identified by your `key`, or an
- * order.
- */
-export type InventoryReservationOwner = ((InventoryReservationOwnerMerchant) | (InventoryReservationOwnerOrder) | (Record<string, unknown>));
-/** The `merchant` variant of `InventoryReservationOwner`. */
-export type InventoryReservationOwnerMerchant = {
-    /** Your identifier for the claim that holds the stock. */
-    "key": string;
-    /** Who holds the reservation. Value enum: "merchant". */
-    "type": "merchant" | (string & {});
-};

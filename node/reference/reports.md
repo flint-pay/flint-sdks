@@ -4,7 +4,7 @@
 
 ### reports.create
 
-Creates an idempotent asynchronous CSV report. receivables_aging_v1 takes as_of_date instead of interval timestamps, with a cutoff at the earlier of the end of that local day and report creation. For interval reports, interval_end_at may be at most the same local time 366 calendar days after interval_start_at in timezone, and must not be in the future. Poll the returned report until it succeeds or fails.
+Creates an idempotent asynchronous CSV report. receivables_aging_v1 takes as_of_date instead of interval timestamps, with a cutoff at the earlier of the end of that local day and report creation. For interval reports, interval_end_at may be at most the same local time 366 calendar days after interval_start_at in timezone, and must not be in the future. Poll the returned report until it succeeds or fails. On a merchant-owned payments account, balance activity covers transactions Flint records and payout contents returns 409 ACTION_NOT_ALLOWED with reason managed_externally.
 
 `POST /v1/reports`
 

@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# DiscountPreviewResponse to FulfillmentEventCreatedInstalledMerchantsEvent
+# DisconnectTaxConnectionRequestInput to FulfillmentChargeLinkPreviousAttributes
 
+- [DisconnectTaxConnectionRequestInput](DisconnectTaxConnectionRequestInput.md)
+- [DisconnectTaxConnectionResponse](DisconnectTaxConnectionResponse.md)
+- [DisconnectTaxConnectionResult](DisconnectTaxConnectionResult.md)
+- [DiscountPreview](DiscountPreview.md)
+- [DiscountPreviewRequest](DiscountPreviewRequest.md)
+- [DiscountPreviewRequestInput](DiscountPreviewRequestInput.md)
 - [DiscountPreviewResponse](DiscountPreviewResponse.md)
 - [DispatchFulfillmentRequestInput](DispatchFulfillmentRequestInput.md)
 - [Dispute](Dispute.md)
@@ -96,10 +102,4 @@
 - [FulfillmentCanceledMerchantEvent](FulfillmentCanceledMerchantEvent.md)
 - [FulfillmentChargeLink](FulfillmentChargeLink.md)
 - [FulfillmentChargeLinkPreviousAttributes](FulfillmentChargeLinkPreviousAttributes.md)
-- [FulfillmentCompletedInstalledMerchantsEvent](FulfillmentCompletedInstalledMerchantsEvent.md)
-- [FulfillmentCompletedMerchantEvent](FulfillmentCompletedMerchantEvent.md)
-- [FulfillmentCreatedInstalledMerchantsEvent](FulfillmentCreatedInstalledMerchantsEvent.md)
-- [FulfillmentCreatedMerchantEvent](FulfillmentCreatedMerchantEvent.md)
-- [FulfillmentEvent](FulfillmentEvent.md)
-- [FulfillmentEventCreatedInstalledMerchantsEvent](FulfillmentEventCreatedInstalledMerchantsEvent.md)
 

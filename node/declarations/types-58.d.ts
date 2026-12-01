@@ -1,15 +1,219 @@
+import type { PlatformFeeBalance, PlatformFee } from './types-57.js';
+import type { ResponseMeta } from './types-65.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
+import type { ResourceReference } from './types-64.js';
 import type { InputValue } from '../runtime.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
-import type { PlatformFee } from './types-57.js';
-import type { ResponseMeta } from './types-65.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-62.js';
 import type { CreatePriceListRequestInput, CreatePriceListPricesRequestInput } from './types-13.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { UpdatePriceListRequestInput, UpdatePriceListPriceRequestInput } from './types-80.js';
-import type { CatalogPricing } from './types-5.js';
-import type { PricePreviewSchedule } from './types-59.js';
+import type { UpdatePriceListRequestInput } from './types-80.js';
+/** A page of `PlatformFeeBalance` objects. */
+export type PlatformFeeBalanceListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * PlatformFeeBalance}. One partner app's platform fee balance in one currency.
+     */
+    "data": Array<PlatformFeeBalance>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * One entry of a partner app's platform fee ledger. Entries keep their amounts; status,
+ * available_at and the payout link can be filled later.
+ */
+export type PlatformFeeBalanceTransaction = {
+    /**
+     * The signed effect on available_money plus pending_money: positive for money in, negative for
+     * money out. Signed monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * When the entry becomes, or became, available. Absent while Flint hasn't verified the
+     * application fee that carries it. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "available_at"?: string;
+    /** When Flint recorded the entry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Display text, not for matching. */
+    "description"?: string;
+    /** When the movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /** The partner app the entry belongs to. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV". */
+    "partner_app_id": string;
+    /**
+     * Unique identifier for the balance transaction. Example: "pfbt_01KEZF7C0079KPKMAHC7C60G1T".
+     */
+    "platform_fee_balance_transaction_id": string;
+    /**
+     * The fee the entry concerns, when it concerns one. Example:
+     * "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
+     */
+    "platform_fee_id"?: string;
+    /**
+     * The payout that carried the entry. Set once when a payout is prepared, and never changed.
+     * Example: "pfpo_01KEZF7C00H58B147FK286D4A4".
+     */
+    "platform_fee_payout_id"?: string;
+    /**
+     * Earlier entries this one is linked to. Empty when none. [] (Value): string. Example:
+     * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ".
+     */
+    "related_balance_transaction_ids": Array<string>;
+    /**
+     * The Flint resource behind the entry, when it has one other than the fee. A reference to
+     * another resource by `resource_type` and `resource_id`.
+     */
+    "related_resource"?: ResourceReference;
+    /** Whether the amount counts toward available_money yet. Value enum: "pending", "available". */
+    "status": "pending" | "available" | (string & {});
+    /**
+     * What the entry records. Can gain values; treat an unknown value as other. Value enum:
+     * "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal", "other".
+     */
+    "type": "platform_fee"
+        | "reserve_hold"
+        | "reserve_release"
+        | "loss_coverage"
+        | "loss_coverage_reversal"
+        | "platform_fee_refund"
+        | "platform_fee_refund_reversal"
+        | "platform_fee_payout"
+        | "platform_fee_payout_reversal"
+        | "other"
+        | (string & {});
+};
+/** A page of `PlatformFeeBalanceTransaction` objects. */
+export type PlatformFeeBalanceTransactionListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * PlatformFeeBalanceTransaction}. One entry of a partner app's platform fee ledger. Entries
+     * keep their amounts; status, available_at and the payout link can be filled later.
+     */
+    "data": Array<PlatformFeeBalanceTransaction>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A response containing `PlatformFeeBalanceTransaction` data. */
+export type PlatformFeeBalanceTransactionResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. One entry of a partner
+     * app's platform fee ledger. Entries keep their amounts; status, available_at and the payout
+     * link can be filled later.
+     */
+    "data": PlatformFeeBalanceTransaction;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type PlatformFeeBalanceTransactionsGetParams = {};
+export type PlatformFeeBalanceTransactionsListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact match on the partner app. minLength: 1. pattern: ^papp_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
+     */
+    "partner_app_id"?: InputValue<string>;
+    /**
+     * Exact match on the fee the entry concerns. minLength: 1. pattern:
+     * ^pfee_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
+     */
+    "platform_fee_id"?: InputValue<string>;
+    /**
+     * Exact match on the payout that carried the entry. minLength: 1. pattern:
+     * ^pfpo_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pfpo_01KEZF7C00H58B147FK286D4A4".
+     */
+    "platform_fee_payout_id"?: InputValue<string>;
+    /**
+     * Types to include. Omit it to list every type. Values are trimmed and deduplicated in
+     * first-seen order; empty or unknown entries are rejected. Values within this filter are ORed;
+     * separate filters are ANDed. [] enum: "platform_fee", "reserve_hold", "reserve_release",
+     * "loss_coverage", "loss_coverage_reversal", "platform_fee_refund",
+     * "platform_fee_refund_reversal", "platform_fee_payout", "platform_fee_payout_reversal". Value
+     * enum: "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal". anyOf[1][] (Value): string. Value
+     * enum: "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal". anyOf[2] (Value): string. Value enum:
+     * "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
+     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
+     * "platform_fee_payout", "platform_fee_payout_reversal".
+     */
+    "type"?: InputValue<("platform_fee"
+        | "reserve_hold"
+        | "reserve_release"
+        | "loss_coverage"
+        | "loss_coverage_reversal"
+        | "platform_fee_refund"
+        | "platform_fee_refund_reversal"
+        | "platform_fee_payout"
+        | "platform_fee_payout_reversal")
+        | readonly ("platform_fee"
+        | "reserve_hold"
+        | "reserve_release"
+        | "loss_coverage"
+        | "loss_coverage_reversal"
+        | "platform_fee_refund"
+        | "platform_fee_refund_reversal"
+        | "platform_fee_payout"
+        | "platform_fee_payout_reversal")[]>;
+    /** Inclusive lower bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "occurred_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "occurred_before"?: InputValue<string | globalThis.Date>;
+};
 export type PlatformFeeBalancesListParams = {
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
@@ -3453,93 +3657,4 @@ export type PriceListsUpdateParams = (InputValue<UpdatePriceListRequestInput>)
      * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type PriceListsUpdatePriceParams = (InputValue<UpdatePriceListPriceRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** The requested catalog lines and their prices. */
-export type PricePreview = {
-    /**
-     * The requested customer ID. Null when the request omits it. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string | null;
-    /**
-     * The priced lines in request order. [] (Value): {@link PricePreviewLine}. The price and
-     * source for one catalog line.
-     */
-    "line_items": Array<PricePreviewLine>;
-};
-/** The price and source for one catalog line. */
-export type PricePreviewLine = {
-    /**
-     * The source of the selected schedule and the applied quantity break. The source of a catalog
-     * variant line's selected net unit price.
-     */
-    "catalog_pricing": CatalogPricing;
-    /**
-     * Base price and quantity breaks used to select this unit price. The schedule used to select
-     * the line's net unit price.
-     */
-    "price_schedule": PricePreviewSchedule;
-    /**
-     * The requested whole-number quantity, since fractional quantities are not supported. Format:
-     * int64.
-     */
-    "quantity": number;
-    /**
-     * Net unit price for the requested quantity, before modifiers, promotions, tax, and delivery.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /** The requested variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "variant_id": string;
-};
-/** One variant and quantity to price. */
-export type PricePreviewLineRequest = {
-    /**
-     * The quantity to price on this line must be a whole number because fractional quantities are
-     * not supported. Format: int64. minimum: 1. maximum: 9999.
-     */
-    "quantity": number;
-    /**
-     * Flint catalog variant ID. Gift card variants are refused. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-};
-/** One variant and quantity to price. */
-export type PricePreviewLineRequestInput = PricePreviewLineRequest;
-/** The result of a catalog price preview. */
-export type PricePreviewResponse = {
-    /** The previewed prices. The requested catalog lines and their prices. */
-    "data": PricePreview;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
 };

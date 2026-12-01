@@ -1,46 +1,318 @@
+import type { InputValue } from '../runtime.js';
+import type {
+    DeliveryAvailability,
+    DeliveryAvailabilityPreviousAttributes,
+    DeliveryAvailabilityRequestInput,
+    DeliveryBuyerLocationResource,
+    DeliveryBuyerLocationResourcePreviousAttributes,
+    DeliveryBusinessDayRange,
+    DeliveryBusinessDayRangePreviousAttributes,
+    DeliveryBusinessDayRangeRequestInput
+} from './types-19.js';
+import type { Address, AddressPreviousAttributes } from './types-0.js';
+import type {
+    DeliveryInputRequirement,
+    DeliveryInputRequirementPreviousAttributes,
+    DeliveryInventoryReservationSummary
+} from './types-20.js';
+import type { DeliveryRecipientResource, DeliveryRecipientResourcePreviousAttributes } from './types-24.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type {
     DeliveryPickupDetails,
     DeliveryPlan,
     DeliveryPickupDetailsPreviousAttributes,
     DeliveryPlanPreviousAttributes,
     DeliveryPostalCodeCondition,
-    DeliveryPostalCodeConditionPreviousAttributes,
-    DeliveryPostalCodeConditionRequestInput
+    DeliveryPostalCodeConditionPreviousAttributes
 } from './types-21.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
-import type { Address, AddressPreviousAttributes } from './types-0.js';
-import type {
-    DeliveryBuyerLocationResource,
-    DeliveryBuyerLocationResourcePreviousAttributes,
-    DeliveryBusinessDayRange,
-    DeliveryBusinessDayRangePreviousAttributes,
-    DeliveryBusinessDayRangeRequestInput,
-    DeliveryCountryConditionRequestInput
-} from './types-19.js';
-import type {
-    DeliveryInputRequirement,
-    DeliveryInputRequirementPreviousAttributes,
-    DeliveryInventoryReservationSummary
-} from './types-20.js';
-import type { DeliveryRecipientResource, DeliveryRecipientResourcePreviousAttributes, DeliverySelection } from './types-24.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { ResponseMeta } from './types-65.js';
-import type { CheckoutSession } from './types-6.js';
-import type { Order } from './types-47.js';
-import type { InputValue } from '../runtime.js';
+import type { BuyerAction } from './types-1.js';
+import type { CheckoutBillingContact, CheckoutBuyerContact } from './types-6.js';
+import type { CustomFieldAnswer } from './types-16.js';
+import type { DeferredPromotion } from './types-18.js';
+import type {
+    ExpandedCustomerSummary,
+    ExpandedPaymentIntentSummary,
+    ExpandedSubscriptionPlanSummary,
+    DisputesAcceptParams
+} from './types-27.js';
+import type { ExpandedSubscriptionSummary, Fulfillment } from './types-28.js';
+import type { InventoryRoutingSource } from './types-35.js';
+import type {
+    OrderAuthorizationAmounts,
+    OrderCharge,
+    OrderDeliveryDestination,
+    OrderDeliverySummary,
+    OrderDiscount
+} from './types-47.js';
+import type {
+    OrderGiftCardEstimate,
+    OrderGiftCardSelection,
+    OrderGiftCardSettlement,
+    OrderHandover,
+    OrderLineItem
+} from './types-48.js';
+import type { OrderPaymentAttempt, OrderReturnCreditSettlement, OrderSettlementAmounts, OrderTax } from './types-49.js';
+import type { PaymentCollection } from './types-53.js';
+import type { PricingAmounts } from './types-59.js';
+import type { SetupCollection } from './types-70.js';
+import type { TicketedEvent, Tip } from './types-78.js';
+import type { CheckoutSession } from './types-7.js';
 import type { CreateDeliverySelectionRequestInput } from './types-10.js';
-import type { DisputesAcceptParams } from './types-27.js';
 import type {
     DeliveryPricingTierBand,
     DeliveryPricingTierBandRequestInput,
     DeliveryPricingTierBandPreviousAttributes
 } from './types-22.js';
-import type {
-    DeliveryRadiusCondition,
-    DeliveryRadiusConditionPreviousAttributes,
-    DeliveryRadiusConditionRequestInput
-} from './types-23.js';
+import type { DeliveryRadiusCondition, DeliveryRadiusConditionPreviousAttributes } from './types-23.js';
+export type DeliveryRevocationsListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by revocation target type. Values are trimmed and deduplicated in first-seen order;
+     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
+     * are ANDed. [] enum: "location_geography", "delivery_rate_callback_signing_key",
+     * "delivery_rate_callback_revision", "delivery_method_revision". Value enum:
+     * "location_geography", "delivery_rate_callback_signing_key",
+     * "delivery_rate_callback_revision", "delivery_method_revision". anyOf[1] (Value): Array of
+     * string. minItems: 1. [] enum: "location_geography", "delivery_rate_callback_signing_key",
+     * "delivery_rate_callback_revision", "delivery_method_revision". anyOf[1][] (Value): string.
+     * Value enum: "location_geography", "delivery_rate_callback_signing_key",
+     * "delivery_rate_callback_revision", "delivery_method_revision". anyOf[2] (Value): string.
+     * Value enum: "location_geography", "delivery_rate_callback_signing_key",
+     * "delivery_rate_callback_revision", "delivery_method_revision".
+     */
+    "target_type"?: InputValue<("location_geography"
+        | "delivery_rate_callback_signing_key"
+        | "delivery_rate_callback_revision"
+        | "delivery_method_revision")
+        | readonly ("location_geography"
+        | "delivery_rate_callback_signing_key"
+        | "delivery_rate_callback_revision"
+        | "delivery_method_revision")[]>;
+    /**
+     * Filter by revocation reason. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "unsafe_configuration", "location_unavailable", "credential_compromise",
+     * "legal_requirement", "other". Value enum: "unsafe_configuration", "location_unavailable",
+     * "credential_compromise", "legal_requirement", "other". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "unsafe_configuration", "location_unavailable",
+     * "credential_compromise", "legal_requirement", "other". anyOf[1][] (Value): string. Value
+     * enum: "unsafe_configuration", "location_unavailable", "credential_compromise",
+     * "legal_requirement", "other". anyOf[2] (Value): string. Value enum: "unsafe_configuration",
+     * "location_unavailable", "credential_compromise", "legal_requirement", "other".
+     */
+    "reason"?: InputValue<("unsafe_configuration"
+        | "location_unavailable"
+        | "credential_compromise"
+        | "legal_requirement"
+        | "other")
+        | readonly ("unsafe_configuration"
+        | "location_unavailable"
+        | "credential_compromise"
+        | "legal_requirement"
+        | "other")[]>;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** Estimate rule for a scheduled-window delivery method, defined by its `availability` schedule. */
+export type DeliveryScheduleWindowRule = {
+    /**
+     * When windows can be offered. When a delivery method can be scheduled: weekly intervals,
+     * blackout intervals, lead time, and how far ahead a buyer can book.
+     */
+    "availability": DeliveryAvailability;
+};
+export type DeliveryScheduleWindowRulePreviousAttributes = {
+    /**
+     * When windows can be offered. anyOf[1] (Value): {@link
+     * DeliveryAvailabilityPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "availability"?: ((DeliveryAvailabilityPreviousAttributes) | (null));
+};
+/**
+ * Scheduled-window estimate rule you supply for a delivery method, defined by its `availability`
+ * schedule.
+ */
+export type DeliveryScheduleWindowRuleRequestInput = {
+    /**
+     * When windows can be offered. When a delivery method can be scheduled: weekly intervals,
+     * blackout intervals, lead time, and how far ahead a buyer can book.
+     */
+    "availability": DeliveryAvailabilityRequestInput;
+};
+/**
+ * The delivery choice selected for a checkout or order. Poll GET
+ * /v1/delivery-selections/{delivery_selection_id} or list delivery selections to read its current
+ * status.
+ */
+export type DeliverySelection = {
+    /**
+     * Delivery charge committed by this selection. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Buyer location snapshot used to evaluate pickup proximity. Returned with an API key or
+     * dashboard credential. The normalized buyer address or coordinate used for this quote.
+     */
+    "buyer_location"?: DeliveryBuyerLocationResource;
+    /**
+     * Deadline after which calculated pricing evidence is no longer valid. Always present with an
+     * API key or dashboard credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "calculation_expires_at"?: string;
+    /**
+     * Checkout session that owns the selection. Always present with an API key or dashboard
+     * credential. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "checkout_session_id"?: string;
+    /**
+     * One chosen option for each required choice group. [] (Value): {@link
+     * DeliverySelectionChoiceResource}. A delivery option chosen for one choice group in a
+     * delivery selection, with its method, amounts, type-specific details, timezone, and any
+     * chosen delivery window.
+     */
+    "choices": Array<DeliverySelectionChoiceResource>;
+    /**
+     * Time the selection was created. Always present with an API key or dashboard credential.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "created_at"?: string;
+    /** Quote from which this selection was made. Example: "dqt_01KEZF7C009EB1AVCDJBN4BBVV". */
+    "delivery_quote_id": string;
+    /** Stable delivery selection ID. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D". */
+    "delivery_selection_id": string;
+    /**
+     * Destination address snapshot used for delivery evaluation. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified. A postal address. Every
+     * address has country. Addresses Flint checked as complete (customer and saved addresses,
+     * merchant, location, invoice, order delivery destination, tax identity, fulfillment recipient
+     * and pickup addresses) always have line1 and city, and US ones always have state and
+     * postal_code. Delivery quote destinations, buyer locations and postal-code tax locations hold
+     * only what was provided, such as postal_code and country.
+     */
+    "destination_address"?: Address;
+    /**
+     * Deadline after which this provisional selection can no longer be committed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string;
+    /**
+     * Inputs this selection still needs before payment: each destination_address member a chosen
+     * shipment or local delivery needs that the stored address lacks (line1, city, and country,
+     * plus state and postal_code in the US), and each recipient field a chosen option requires
+     * that the selection does not include. Each entry repeats the quote's requirement for that
+     * option, with the same delivery_input_requirement_id. Payment fails with ACTION_NOT_ALLOWED,
+     * reason configuration_required, and the delivery_selection reference until a new delivery
+     * selection includes them. Empty when nothing is missing, and always empty unless status is
+     * selected. [] (Value): {@link DeliveryInputRequirement}. An input a delivery method needs,
+     * such as an address field or time window, with its `field_path`, purpose, and constraint.
+     */
+    "input_requirements": Array<DeliveryInputRequirement>;
+    /** Buyer-provided delivery instructions. Returned with an API key or dashboard credential. */
+    "instructions"?: string;
+    /**
+     * Ordered lifecycle events recorded for this selection. [] (Value): {@link
+     * DeliverySelectionLifecycleEventResource}. A status change in a delivery selection's history,
+     * with the new `status`, the `reason`, and when it happened.
+     */
+    "lifecycle_events"?: Array<DeliverySelectionLifecycleEventResource>;
+    /**
+     * Time the selection lifecycle last changed. Always present with an API key or dashboard
+     * credential. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "lifecycle_updated_at"?: string;
+    /**
+     * The deadline that set expires_at: the earliest of the chosen options' guarantee, the
+     * calculation expiry, and the maximum selection lifetime. A tie between the calculation and
+     * the guarantee reports calculation_expiry. Always present with an API key or dashboard
+     * credential. - `selection_guarantee_expiry`: The earliest guarantee among the chosen options
+     * and delivery windows comes first. When the selection holds stock, the hold ends at this
+     * deadline too. - `calculation_expiry`: The calculation the selection was priced against
+     * expires first. It ends no later than the checkout session's expires_at, and earlier when an
+     * applied promotion ends first. - `selection_maximum_lifetime`: The selection reaches the
+     * longest a provisional selection can last, 24 hours after it was created. Value enum:
+     * "selection_guarantee_expiry", "calculation_expiry", "selection_maximum_lifetime".
+     */
+    "limiting_deadline_reason"?: "selection_guarantee_expiry" | "calculation_expiry" | "selection_maximum_lifetime" | (string & {});
+    /**
+     * Order affected by the selection. Always present with an API key or dashboard credential.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * Availability state of merchant-private selection evidence. Value enum: "available",
+     * "redacted".
+     */
+    "private_data_status"?: "available" | "redacted" | (string & {});
+    /**
+     * Recipient details captured with the selection. Omitted for a checkout session credential
+     * that doesn't act for the customer the buyer verified. The person receiving a delivery
+     * selection, with optional `name`, `email`, and `phone`.
+     */
+    "recipient"?: DeliveryRecipientResource;
+    /**
+     * Time merchant-private selection evidence was redacted. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "redacted_at"?: string;
+    /**
+     * Current selection lifecycle status. - `selected`: These choices are provisional and can be
+     * replaced before payment. - `locked_for_payment`: A payment attempt owns these choices. They
+     * are frozen until payment finishes. - `committed`: Payment fixed these choices on the order.
+     * - `superseded`: A newer selection replaced these choices. - `expired`: The selection is no
+     * longer usable because its deadline passed. - `released`: These choices were withdrawn.
+     * Create a new selection before paying for delivery. Value enum: "selected",
+     * "locked_for_payment", "committed", "superseded", "expired", "released".
+     */
+    "status": "selected"
+        | "locked_for_payment"
+        | "committed"
+        | "superseded"
+        | "expired"
+        | "released"
+        | (string & {});
+    /**
+     * Contains release while status is selected and the selection belongs to a checkout session:
+     * POST /v1/delivery-selections/{delivery_selection_id}/release clears it from the checkout.
+     * Empty in every other status. Independent of caller permissions. [] enum: "release". []
+     * (Value): string. Value enum: "release".
+     */
+    "supported_actions": Array<"release" | (string & {})>;
+};
 /**
  * A delivery option chosen for one choice group in a delivery selection, with its method, amounts,
  * type-specific details, timezone, and any chosen delivery window.
@@ -2299,6 +2571,502 @@ export type DeliverySelectionListResponse = {
     "request_id": string;
 };
 /**
+ * The complete order returned with a delivery selection. Credential-specific fields are omitted as
+ * annotated.
+ */
+export type DeliverySelectionOrder = {
+    /**
+     * The payment attempt currently collecting this order. Omitted when no attempt is active or
+     * its collection surface belongs to another caller. An attempt to pay an order.
+     */
+    "active_payment_attempt"?: OrderPaymentAttempt;
+    /**
+     * The earliest open or resolving payment review on this order's counted payments. `null` when
+     * no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     */
+    "active_payment_review_id"?: string | null;
+    /**
+     * The amounts authorized and still capturable on the order's payments. The amounts authorized
+     * and still capturable on an order's payments, with the authorization expiry.
+     */
+    "authorization_amounts"?: OrderAuthorizationAmounts;
+    /**
+     * Spendable cards directly linked to the buyer whose email this checkout credential confirmed.
+     * Omitted when no credit is available. [] (Value): {@link OrderGiftCardSelection}. A gift card
+     * available to pay an order, with its available balance and the last four characters of its
+     * code.
+     */
+    "available_store_credit"?: Array<OrderGiftCardSelection>;
+    /**
+     * What the buyer can do with the order, in this order: start_return, then resend_receipt. A
+     * buyer's read through a customer session on /v1/me, a checkout credential on GET
+     * /v1/orders/{order_id}, or Flint's buyer account lists both every time. Merchant order
+     * responses omit this field. A list of orders leaves start_return out, since only a read of
+     * one order checks return eligibility. start_return is due when the last open return window
+     * ends. Example: []. [] (Value): {@link BuyerAction}. One thing a buyer can do with an order,
+     * subscription, invoice or return they read through /v1/me. Show the actions with is_required
+     * as what needs the buyer's attention, and the first available action as the primary action on
+     * the resource's page in your account.
+     */
+    "buyer_actions"?: Array<BuyerAction>;
+    /**
+     * Email and phone saved when payment started, from the pay request's buyer_contact or the
+     * paying checkout session's saved contact. It does not change the linked customer. Buyer
+     * contact supplied with payment or saved during checkout.
+     */
+    "buyer_contact"?: CheckoutBuyerContact;
+    /** A note to the buyer. */
+    "buyer_note"?: string;
+    /**
+     * Charges added to the order, such as delivery or service fees, each with its applied amount,
+     * tax, and refunded amount. [] (Value): {@link OrderCharge}. An additional charge applied to
+     * an order.
+     */
+    "charges": Array<OrderCharge>;
+    /**
+     * Billing name and address collected in Checkout for a successful payment. Omitted for buyer
+     * credentials and when Checkout did not collect the details. Billing details collected in
+     * Checkout for a successful payment.
+     */
+    "checkout_billing_contact"?: CheckoutBillingContact;
+    /**
+     * IDs of the checkout sessions opened for this order. [] (Value): string. Example:
+     * "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "checkout_session_ids": Array<string>;
+    /**
+     * The reference the payment link URL or resolve request carried, such as your user ID. `null`
+     * when none was sent or checkout did not start from a payment link. Returned only to merchant
+     * credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a
+     * claim, not proof of identity. Always present with merchant credentials. minLength: 1.
+     * maxLength: 255.
+     */
+    "client_reference"?: string | null;
+    /**
+     * When the order last closed. Present exactly when status is closed. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "closed_at"?: string;
+    /**
+     * Why the order closed. Present exactly when status is closed. Flint returns other for an
+     * unrecognized reason and may add new values. Value enum: "invoice_voided", "paid",
+     * "closed_by_merchant", "checkout_expired", "written_off", "superseded",
+     * "return_resolution_canceled", "other".
+     */
+    "closed_reason"?: "invoice_voided"
+        | "paid"
+        | "closed_by_merchant"
+        | "checkout_expired"
+        | "written_off"
+        | "superseded"
+        | "return_resolution_canceled"
+        | "other"
+        | (string & {});
+    /**
+     * The caller note supplied when closing the order. System closures leave it absent. It is not
+     * shown to the buyer.
+     */
+    "closed_reason_message"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The buyer’s answers in question order. Flint records payment link answers when the link is
+     * resolved and session-defined answers when payment starts. Each answer keeps the field’s key,
+     * label, and type from that moment. Session-defined checkboxes appear even when unchecked.
+     * Older payment link orders can instead have answers in metadata as custom_field_<key>.
+     * Deleting the customer removes the answers. Returned only to merchant credentials; omitted
+     * for buyer credentials. Always present with merchant credentials. maxItems: 20. [] (Value):
+     * {@link CustomFieldAnswer}. One answer to a checkout session or payment link question.
+     * `custom_field_type` determines the type of `value`.
+     */
+    "custom_field_answers"?: Array<CustomFieldAnswer>;
+    /**
+     * Customer summary included when `expand` names `customer`; `null` when expanded and no
+     * customer is linked. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A customer's summary
+     * fields, returned in place of a customer ID when the customer is expanded. anyOf[2] (Value):
+     * null.
+     */
+    "customer"?: ((ExpandedCustomerSummary) | (null));
+    /** ID of the customer this order belongs to. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". */
+    "customer_id"?: string;
+    /**
+     * Promotions accepted at subscription signup. They attach when the subscription is provisioned
+     * and first discount its first charged cycle. They do not discount this order and are separate
+     * from discounts and order totals. Always present; empty when no promotions are deferred. []
+     * (Value): {@link DeferredPromotion}. A promotion accepted at subscription signup for the
+     * subscription's first charged cycle. It does not discount the signup order.
+     */
+    "deferred_promotions": Array<DeferredPromotion>;
+    /**
+     * Method, type and recipient of governing_delivery_selection_id. The address remains in
+     * delivery_destination. Omitted when no shipment or local-delivery selection governs the
+     * order. Method, type and recipient of governing_delivery_selection_id. delivery_destination
+     * contains the resolved address. These values describe the same selection.
+     */
+    "delivery"?: OrderDeliverySummary;
+    /**
+     * The shipment or local-delivery destination committed for this order. Payment freezes this
+     * value; fulfillment recipient changes do not replace it. Omitted for a checkout session
+     * credential that doesn't act for the customer the buyer verified. Where an order is
+     * delivered: the address, the recipient, and where the destination came from.
+     */
+    "delivery_destination"?: OrderDeliveryDestination;
+    /**
+     * Discounts applied to the order, each with its amount, status, and the line items and charges
+     * it covers. [] (Value): {@link OrderDiscount}. A discount applied to an order, with its
+     * amount, status, and the line items and charges it covers. It comes from a manual discount or
+     * a promotion.
+     */
+    "discounts": Array<OrderDiscount>;
+    /**
+     * Aggregate dispute state across the order's counted payment intents, excluding
+     * payment_returned. Always returned to merchant credentials and omitted from buyer reads. Open
+     * states take precedence in this order: needs_response, under_review, inquiry_needs_response,
+     * inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won,
+     * prevented, inquiry_closed; none when no disputes count. List individual cases with GET
+     * /v1/disputes?order_id={order_id}. Always present with merchant credentials. Value enum:
+     * "none", "inquiry_needs_response", "inquiry_under_review", "inquiry_closed",
+     * "needs_response", "under_review", "won", "lost", "prevented", "other".
+     */
+    "dispute_status"?: "none"
+        | "inquiry_needs_response"
+        | "inquiry_under_review"
+        | "inquiry_closed"
+        | "needs_response"
+        | "under_review"
+        | "won"
+        | "lost"
+        | "prevented"
+        | "other"
+        | (string & {});
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Aggregate progress across the order's fulfillment quantities. Units refunded before handoff
+     * are no longer required. Value enum: "not_fulfilled", "partially_fulfilled", "fulfilled",
+     * "canceled", "not_applicable", "closed".
+     */
+    "fulfillment_status"?: "not_fulfilled"
+        | "partially_fulfilled"
+        | "fulfilled"
+        | "canceled"
+        | "not_applicable"
+        | "closed"
+        | (string & {});
+    /**
+     * Fulfillments created for the order, each covering a set of its line items. [] (Value):
+     * {@link Fulfillment}. Work required to deliver an order's items.
+     */
+    "fulfillments": Array<Fulfillment>;
+    /**
+     * An estimate of how the order balance splits between gift cards and the payment processor. An
+     * estimate of how an order total splits between gift cards and the payment processor, and
+     * whether gift cards can pay it.
+     */
+    "gift_card_estimate"?: OrderGiftCardEstimate;
+    /**
+     * The gift card redemptions applied to the order's payments. [] (Value): {@link
+     * OrderGiftCardSettlement}. A gift card redemption applied to an order payment, with the
+     * amount, tip, and gift card.
+     */
+    "gift_card_settlements": Array<OrderGiftCardSettlement>;
+    /**
+     * Whether gift cards can pay for this order now. Gift cards pay only USD orders that still
+     * accept changes, are not subscription purchases, and whose merchant has at least one gift
+     * card that is not closed in this environment. Gift cards cannot fund gift card purchases;
+     * this is false when those purchases leave no amount eligible for gift card tender. Recomputed
+     * on each read; a spent but open card still counts.
+     */
+    "gift_card_tender_enabled": boolean;
+    /**
+     * Gift cards available to pay the order, with each card's available balance. [] (Value):
+     * {@link OrderGiftCardSelection}. A gift card available to pay an order, with its available
+     * balance and the last four characters of its code.
+     */
+    "gift_cards": Array<OrderGiftCardSelection>;
+    /**
+     * ID of the delivery selection that governs this order, including pickup choices without a
+     * delivery destination: the checkout's provisional selection before payment, and the selection
+     * a payment committed after. Read it with GET /v1/delivery-selections/{delivery_selection_id}.
+     * Null when no selection governs the order. While set, change the destination through the
+     * delivery selection. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D".
+     */
+    "governing_delivery_selection_id": string | null;
+    /**
+     * Carry-out handover: every physical item is handed to the buyer at this location when the
+     * order is paid, in place of a delivery selection. Payment then creates one completed
+     * `handover` fulfillment. Absent without a handover. Every physical item is handed to the
+     * buyer at this location when the order is paid. Replaces a delivery selection.
+     */
+    "handover"?: OrderHandover;
+    /** A note for your team. Buyer reads leave it out. */
+    "internal_note"?: string;
+    /**
+     * Why inventory could not be committed after payment. The cause remains after resolution.
+     * Omitted when no reason was recorded. Unrecognized reasons are returned as other; new values
+     * may be added. Value enum: "inventory_deduction_failed", "inventory_handoff_failed",
+     * "auto_refund_required", "auto_refund_failed", "policy_resolution_failed", "other".
+     */
+    "inventory_exception_reason"?: "inventory_deduction_failed"
+        | "inventory_handoff_failed"
+        | "auto_refund_required"
+        | "auto_refund_failed"
+        | "policy_resolution_failed"
+        | "other"
+        | (string & {});
+    /**
+     * The merchant note supplied when resolving the inventory exception. It is not shown to the
+     * buyer.
+     */
+    "inventory_exception_resolution_message"?: string;
+    /**
+     * Whether an inventory problem after payment needs attention. Value enum:
+     * "paid_inventory_failed", "resolved".
+     */
+    "inventory_exception_status"?: "paid_inventory_failed" | "resolved" | (string & {});
+    /**
+     * The reservation holding stock for this order, when one exists. Example:
+     * "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "inventory_reservation_id"?: string;
+    /**
+     * Where this order's tracked demand is routed. Required before an order containing tracked
+     * variants can hold stock. Where an order, payment link, or reservation routes inventory from:
+     * a fixed Location, an inventory allocation policy, or one policy revision.
+     */
+    "inventory_routing_source"?: InventoryRoutingSource;
+    /**
+     * The invoice associated with this order. Null when the order has no linked invoice. A
+     * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
+     * subscription renewal resumes payment on its order after stock becomes available. Example:
+     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string | null;
+    /**
+     * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
+     * after the day it was issued. It follows the invoice, so it changes without advancing the
+     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
+     * invoice due on receipt, and an invoice that is paid, credited or written off.
+     */
+    "is_on_payment_terms": boolean;
+    /**
+     * Items the order sells, each with its pricing, tax, and fulfillment quantities. [] (Value):
+     * {@link OrderLineItem}. An item purchased in an order.
+     */
+    "line_items": Array<OrderLineItem>;
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
+     * Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Unique identifier for this order, prefixed `ord_`. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /** Human-readable order number for receipts and merchant reference. */
+    "order_number"?: string;
+    /**
+     * How the order was created. invoice means a Quick Pay invoice created the order; attaching an
+     * invoice to an existing order preserves its origin. Value enum: "virtual_terminal",
+     * "payment_link", "shop", "checkout", "api", "subscription", "invoice".
+     */
+    "origin"?: "virtual_terminal"
+        | "payment_link"
+        | "shop"
+        | "checkout"
+        | "api"
+        | "subscription"
+        | "invoice"
+        | (string & {});
+    /**
+     * When the current paid state began, including a final capture that releases the remaining
+     * balance. A reversal that reopens the order clears this timestamp. `null` when
+     * `payment_status` isn't `paid`, including an order whose balance was written off without
+     * being paid. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "paid_at": string | null;
+    /**
+     * Payment options and collection instructions for the order's outstanding balance. Omitted
+     * when collection is unavailable to this caller. Client-side details for collecting payment
+     * from the buyer, such as the Stripe settings to initialize Stripe.js.
+     */
+    "payment_collection"?: PaymentCollection;
+    /**
+     * IDs of the payment intents created to collect this order. [] (Value): string. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_ids": Array<string>;
+    /**
+     * Payment intents included when `expand` names `payment_intents`. [] (Value): {@link
+     * ExpandedPaymentIntentSummary}. A payment intent's summary fields, including amount, status,
+     * and capture method, returned when the payment intent is expanded.
+     */
+    "payment_intents"?: Array<ExpandedPaymentIntentSummary>;
+    /**
+     * Payment link that created this order or started the subscription it renews. Absent for other
+     * orders. Filter GET /v1/orders by payment_link_id to list a link's orders. Example:
+     * "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
+     */
+    "payment_link_id"?: string;
+    /**
+     * Collection progress. Reversing a recorded invoice payment can move this back to unpaid or
+     * partially_paid. An invoice write-off also completes collection without receiving the
+     * written-off amount. Value enum: "unpaid", "partially_paid", "paid".
+     */
+    "payment_status": "unpaid" | "partially_paid" | "paid" | (string & {});
+    /**
+     * The order edit waiting for its balance payment. While it is set, the units that edit removes
+     * can't join a fulfillment and the order refuses another edit. `null` when there is none.
+     * Omitted for buyer credentials. Always present with merchant credentials. Example:
+     * "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
+     */
+    "pending_order_edit_id"?: string | null;
+    /**
+     * Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order.
+     * Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "prepayment_order_id": string | null;
+    /**
+     * The order's money totals: subtotal, discounts, charges, tax, requested tip, and total. The
+     * money totals for an order or invoice: subtotal, discounts, charges, tax, requested tip, and
+     * total.
+     */
+    "pricing_amounts": PricingAmounts;
+    /**
+     * IDs of the refunds that name this order. This includes refunds Flint makes to return a
+     * payment it couldn't accept (`reason` `payment_returned`), which never count toward
+     * `refund_status` or the order's refunded amounts. [] (Value): string. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_ids": Array<string>;
+    /**
+     * Refund progress for collected money. Refunds with `reason` `payment_returned` return money
+     * the order never received and don't count. Value enum: "none", "partially_refunded",
+     * "refunded".
+     */
+    "refund_status": "none" | "partially_refunded" | "refunded" | (string & {});
+    /**
+     * Value applied to this order from items the buyer returned, such as an exchange's replacement
+     * order. Included in settlement_amounts.paid_money. [] (Value): {@link
+     * OrderReturnCreditSettlement}. A return credit applied to an order payment, with the amount
+     * and the return and resolution it came from.
+     */
+    "return_credit_settlements": Array<OrderReturnCreditSettlement>;
+    /**
+     * ID of the return resolution that created this order as a replacement. Omitted for orders a
+     * return did not create. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * How much of the order has been paid, refunded, credited, written off, and settled as tips,
+     * and what is still outstanding. The bill settlement amounts plus order overpayments, settled
+     * tips, debt discharged by final capture, and value order edits removed. Money collected,
+     * returned, waived, and still owed on a bill.
+     */
+    "settlement_amounts": OrderSettlementAmounts;
+    /**
+     * Instructions for saving a payment method for a subscription order. Omitted when setup is
+     * unavailable. Client guidance for saving a payment method on the merchant's connected
+     * account.
+     */
+    "setup_collection"?: SetupCollection;
+    /** ID of the shop that started checkout. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
+    "shop_id"?: string;
+    /**
+     * Whether the order still accepts changes and new payments. An order closed as paid reopens if
+     * reversing a recorded invoice payment leaves an outstanding order balance. Refunds,
+     * fulfillment, disputes, returns, and metadata or note edits continue on a closed order. Value
+     * enum: "open", "closed".
+     */
+    "status": "open" | "closed" | (string & {});
+    /**
+     * Subscription summary included when `expand` names `subscription`; `null` when expanded and
+     * this order does not bill a subscription. anyOf[1] (Value): {@link
+     * ExpandedSubscriptionSummary}. A subscription's summary fields, including status, billing
+     * period, and next billing time, returned when the subscription is expanded. anyOf[2] (Value):
+     * null.
+     */
+    "subscription"?: ((ExpandedSubscriptionSummary) | (null));
+    /**
+     * Charged subscription cycle associated with this order. Signup is cycle 1; unpaid retries and
+     * skipped renewals do not advance the cycle. Format: uint64. minimum: 0.
+     */
+    "subscription_cycle"?: number;
+    /**
+     * Time the subscriber changed delivery after this paid renewal was prepared. The order keeps
+     * its committed destination until you correct it or refund and replace it. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "subscription_delivery_changed_at"?: string;
+    /**
+     * Position of this delivery among the deliveries one charge paid for, starting at 2. Null when
+     * this is not a prepaid delivery order. Format: uint32. minimum: 2. maximum: 24.
+     */
+    "subscription_delivery_number": number | null;
+    /**
+     * ID of the subscription this order bills. Absent on an order that isn't from a subscription.
+     * Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id"?: string;
+    /**
+     * Plan summary included when `expand` names `subscription_plan`; `null` when expanded and this
+     * order does not bill a subscription plan. anyOf[1] (Value): {@link
+     * ExpandedSubscriptionPlanSummary}. A subscription plan's summary fields, including name,
+     * billing interval, currency, and status, returned when the plan is expanded. anyOf[2]
+     * (Value): null.
+     */
+    "subscription_plan"?: ((ExpandedSubscriptionPlanSummary) | (null));
+    /**
+     * ID of the subscription plan this order bills. Absent on an order that isn't from a
+     * subscription. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id"?: string;
+    /**
+     * Lifecycle actions Flint accepts now, independent of permissions. Includes close when closure
+     * is allowed, and pay while open without an active attempt and with an outstanding balance or
+     * payment-method setup available. Always present with merchant credentials. [] enum: "close",
+     * "pay", "resolve_inventory_exception". [] (Value): string. Value enum: "close", "pay",
+     * "resolve_inventory_exception".
+     */
+    "supported_actions"?: Array<"close" | "pay" | "resolve_inventory_exception" | (string & {})>;
+    /**
+     * The order's tax state: whether tax is enabled, its status, location, exemption, and
+     * per-jurisdiction rows. An order's tax state, including its mode, price mode, status,
+     * location, exemption, and tax breakdowns.
+     */
+    "tax": OrderTax;
+    /**
+     * Event and tickets this order sold through an event payment link. Absent on other orders.
+     * Event details for a ticketed order: name, location, start time, time zone, and the tickets
+     * issued.
+     */
+    "ticketed_event"?: TicketedEvent;
+    /**
+     * Tips on the order, each with its requested, settled, and refunded amounts. A tip cleared
+     * before payment stays listed as canceled. [] (Value): {@link Tip}. A tip on an order, with
+     * its requested, settled, and refunded amounts, status, and how it was paid.
+     */
+    "tips": Array<Tip>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Order version for optimistic concurrency. Send this value as the expected version when
+     * changing the order. Increases with every change to the order. Ignore an order webhook
+     * snapshot whose version is lower than one you have already applied. Format: int64.
+     */
+    "version": number;
+};
+/**
  * Recipient details you supply with a delivery selection or subscription delivery: optional
  * `name`, `email`, and `phone`.
  */
@@ -2381,7 +3149,7 @@ export type DeliverySelectionResult = {
      * order.tax.status says so. The complete order returned with a delivery selection.
      * Credential-specific fields are omitted as annotated.
      */
-    "order": Order;
+    "order": DeliverySelectionOrder;
 };
 /** A response containing `DeliverySelectionResult` data. */
 export type DeliverySelectionResultResponse = {
@@ -4083,676 +4851,3 @@ export type DeliveryZoneConfigurationPreviousAttributes = ({
     | (unknown)
     | (unknown)
     | (Record<string, unknown>)));
-/**
- * A reusable geographic predicate containing only country, state, postal_code, and radius
- * conditions.
- */
-export type DeliveryZoneConfigurationRequest = ({
-    /**
-     * Matches when every nested expression matches. minItems: 1. maxItems: 100. [] (Value): {@link
-     * DeliveryZoneConfigurationRequest}. A reusable geographic predicate containing only country,
-     * state, postal_code, and radius conditions.
-     */
-    "all"?: Array<DeliveryZoneConfigurationRequest>;
-    /**
-     * Matches when at least one nested expression matches. minItems: 1. maxItems: 100. [] (Value):
-     * {@link DeliveryZoneConfigurationRequest}. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions.
-     */
-    "any"?: Array<DeliveryZoneConfigurationRequest>;
-    /**
-     * Matches when the address is in one of the listed countries. A delivery eligibility condition
-     * that matches when the address country is one of `values`.
-     */
-    "country"?: DeliveryStateCondition;
-    /**
-     * Matches when the nested expression does not match. A reusable geographic predicate
-     * containing only country, state, postal_code, and radius conditions.
-     */
-    "not"?: DeliveryZoneConfigurationRequest;
-    /**
-     * Matches when the address postal code matches one of the listed codes. A delivery eligibility
-     * condition that matches the address postal code against exact or prefix `values`.
-     */
-    "postal_code"?: DeliveryPostalCodeCondition;
-    /**
-     * Matches when the address is within a set distance of an origin. Eligibility condition that
-     * matches when the destination or buyer location is within `maximum_distance` of an origin,
-     * measured in a straight line.
-     */
-    "radius"?: DeliveryRadiusCondition;
-    /**
-     * Matches when the address is in one of the listed states or provinces. Eligibility condition
-     * that matches when the destination or buyer location is in one of the listed states or
-     * provinces, given as ISO 3166-2 codes.
-     */
-    "state"?: DeliveryStateCondition;
-})
-    & (({
-    /**
-     * Matches when every nested expression matches. minItems: 1. maxItems: 100. [] (Value): {@link
-     * DeliveryZoneConfigurationRequest}. A reusable geographic predicate containing only country,
-     * state, postal_code, and radius conditions.
-     */
-    "all": Array<DeliveryZoneConfigurationRequest>;
-})
-    | ({
-    /**
-     * Matches when at least one nested expression matches. minItems: 1. maxItems: 100. [] (Value):
-     * {@link DeliveryZoneConfigurationRequest}. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions.
-     */
-    "any": Array<DeliveryZoneConfigurationRequest>;
-})
-    | ({
-    /**
-     * Matches when the nested expression does not match. A reusable geographic predicate
-     * containing only country, state, postal_code, and radius conditions.
-     */
-    "not": DeliveryZoneConfigurationRequest;
-})
-    | ({
-    /**
-     * Matches when the address is in one of the listed countries. A delivery eligibility condition
-     * that matches when the address country is one of `values`.
-     */
-    "country": DeliveryStateCondition;
-})
-    | ({
-    /**
-     * Matches when the address is in one of the listed states or provinces. Eligibility condition
-     * that matches when the destination or buyer location is in one of the listed states or
-     * provinces, given as ISO 3166-2 codes.
-     */
-    "state": DeliveryStateCondition;
-})
-    | ({
-    /**
-     * Matches when the address postal code matches one of the listed codes. A delivery eligibility
-     * condition that matches the address postal code against exact or prefix `values`.
-     */
-    "postal_code": DeliveryPostalCodeCondition;
-})
-    | ({
-    /**
-     * Matches when the address is within a set distance of an origin. Eligibility condition that
-     * matches when the destination or buyer location is within `maximum_distance` of an origin,
-     * measured in a straight line.
-     */
-    "radius": DeliveryRadiusCondition;
-})
-    | (Record<string, unknown>));
-/**
- * A reusable geographic predicate containing only country, state, postal_code, and radius
- * conditions.
- */
-export type DeliveryZoneConfigurationRequestInput = {
-    /**
-     * Matches when every nested expression matches. minItems: 1. maxItems: 100. [] (Value): {@link
-     * DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions.
-     */
-    "all": Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when at least one nested expression matches. minItems: 1. maxItems: 100. [] (Value):
-     * {@link DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing
-     * only country, state, postal_code, and radius conditions.
-     */
-    "any"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when the address is in one of the listed countries. A delivery eligibility condition
-     * that matches when the address country is one of `values`.
-     */
-    "country"?: DeliveryCountryConditionRequestInput;
-    /**
-     * Matches when the nested expression does not match. A reusable geographic predicate
-     * containing only country, state, postal_code, and radius conditions.
-     */
-    "not"?: DeliveryZoneConfigurationRequestInput;
-    /**
-     * Matches when the address postal code matches one of the listed codes. A delivery eligibility
-     * condition that matches the address postal code against exact or prefix `values`.
-     */
-    "postal_code"?: DeliveryPostalCodeConditionRequestInput;
-    /**
-     * Matches when the address is within a set distance of an origin. Eligibility condition that
-     * matches when the destination or buyer location is within `maximum_distance` of an origin,
-     * measured in a straight line.
-     */
-    "radius"?: DeliveryRadiusConditionRequestInput;
-    /**
-     * Matches when the address is in one of the listed states or provinces. Eligibility condition
-     * that matches when the destination or buyer location is in one of the listed states or
-     * provinces, given as ISO 3166-2 codes.
-     */
-    "state"?: DeliveryStateConditionRequestInput;
-}
-    | {
-    /**
-     * Matches when every nested expression matches. minItems: 1. maxItems: 100. [] (Value): {@link
-     * DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions.
-     */
-    "all"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when at least one nested expression matches. minItems: 1. maxItems: 100. [] (Value):
-     * {@link DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing
-     * only country, state, postal_code, and radius conditions.
-     */
-    "any": Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when the address is in one of the listed countries. A delivery eligibility condition
-     * that matches when the address country is one of `values`.
-     */
-    "country"?: DeliveryCountryConditionRequestInput;
-    /**
-     * Matches when the nested expression does not match. A reusable geographic predicate
-     * containing only country, state, postal_code, and radius conditions.
-     */
-    "not"?: DeliveryZoneConfigurationRequestInput;
-    /**
-     * Matches when the address postal code matches one of the listed codes. A delivery eligibility
-     * condition that matches the address postal code against exact or prefix `values`.
-     */
-    "postal_code"?: DeliveryPostalCodeConditionRequestInput;
-    /**
-     * Matches when the address is within a set distance of an origin. Eligibility condition that
-     * matches when the destination or buyer location is within `maximum_distance` of an origin,
-     * measured in a straight line.
-     */
-    "radius"?: DeliveryRadiusConditionRequestInput;
-    /**
-     * Matches when the address is in one of the listed states or provinces. Eligibility condition
-     * that matches when the destination or buyer location is in one of the listed states or
-     * provinces, given as ISO 3166-2 codes.
-     */
-    "state"?: DeliveryStateConditionRequestInput;
-}
-    | {
-    /**
-     * Matches when every nested expression matches. minItems: 1. maxItems: 100. [] (Value): {@link
-     * DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions.
-     */
-    "all"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when at least one nested expression matches. minItems: 1. maxItems: 100. [] (Value):
-     * {@link DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing
-     * only country, state, postal_code, and radius conditions.
-     */
-    "any"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when the address is in one of the listed countries. A delivery eligibility condition
-     * that matches when the address country is one of `values`.
-     */
-    "country"?: DeliveryCountryConditionRequestInput;
-    /**
-     * Matches when the nested expression does not match. A reusable geographic predicate
-     * containing only country, state, postal_code, and radius conditions.
-     */
-    "not": DeliveryZoneConfigurationRequestInput;
-    /**
-     * Matches when the address postal code matches one of the listed codes. A delivery eligibility
-     * condition that matches the address postal code against exact or prefix `values`.
-     */
-    "postal_code"?: DeliveryPostalCodeConditionRequestInput;
-    /**
-     * Matches when the address is within a set distance of an origin. Eligibility condition that
-     * matches when the destination or buyer location is within `maximum_distance` of an origin,
-     * measured in a straight line.
-     */
-    "radius"?: DeliveryRadiusConditionRequestInput;
-    /**
-     * Matches when the address is in one of the listed states or provinces. Eligibility condition
-     * that matches when the destination or buyer location is in one of the listed states or
-     * provinces, given as ISO 3166-2 codes.
-     */
-    "state"?: DeliveryStateConditionRequestInput;
-}
-    | {
-    /**
-     * Matches when every nested expression matches. minItems: 1. maxItems: 100. [] (Value): {@link
-     * DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions.
-     */
-    "all"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when at least one nested expression matches. minItems: 1. maxItems: 100. [] (Value):
-     * {@link DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing
-     * only country, state, postal_code, and radius conditions.
-     */
-    "any"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when the address is in one of the listed countries. A delivery eligibility condition
-     * that matches when the address country is one of `values`.
-     */
-    "country": DeliveryCountryConditionRequestInput;
-    /**
-     * Matches when the nested expression does not match. A reusable geographic predicate
-     * containing only country, state, postal_code, and radius conditions.
-     */
-    "not"?: DeliveryZoneConfigurationRequestInput;
-    /**
-     * Matches when the address postal code matches one of the listed codes. A delivery eligibility
-     * condition that matches the address postal code against exact or prefix `values`.
-     */
-    "postal_code"?: DeliveryPostalCodeConditionRequestInput;
-    /**
-     * Matches when the address is within a set distance of an origin. Eligibility condition that
-     * matches when the destination or buyer location is within `maximum_distance` of an origin,
-     * measured in a straight line.
-     */
-    "radius"?: DeliveryRadiusConditionRequestInput;
-    /**
-     * Matches when the address is in one of the listed states or provinces. Eligibility condition
-     * that matches when the destination or buyer location is in one of the listed states or
-     * provinces, given as ISO 3166-2 codes.
-     */
-    "state"?: DeliveryStateConditionRequestInput;
-}
-    | {
-    /**
-     * Matches when every nested expression matches. minItems: 1. maxItems: 100. [] (Value): {@link
-     * DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions.
-     */
-    "all"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when at least one nested expression matches. minItems: 1. maxItems: 100. [] (Value):
-     * {@link DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing
-     * only country, state, postal_code, and radius conditions.
-     */
-    "any"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when the address is in one of the listed countries. A delivery eligibility condition
-     * that matches when the address country is one of `values`.
-     */
-    "country"?: DeliveryCountryConditionRequestInput;
-    /**
-     * Matches when the nested expression does not match. A reusable geographic predicate
-     * containing only country, state, postal_code, and radius conditions.
-     */
-    "not"?: DeliveryZoneConfigurationRequestInput;
-    /**
-     * Matches when the address postal code matches one of the listed codes. A delivery eligibility
-     * condition that matches the address postal code against exact or prefix `values`.
-     */
-    "postal_code"?: DeliveryPostalCodeConditionRequestInput;
-    /**
-     * Matches when the address is within a set distance of an origin. Eligibility condition that
-     * matches when the destination or buyer location is within `maximum_distance` of an origin,
-     * measured in a straight line.
-     */
-    "radius"?: DeliveryRadiusConditionRequestInput;
-    /**
-     * Matches when the address is in one of the listed states or provinces. Eligibility condition
-     * that matches when the destination or buyer location is in one of the listed states or
-     * provinces, given as ISO 3166-2 codes.
-     */
-    "state": DeliveryStateConditionRequestInput;
-}
-    | {
-    /**
-     * Matches when every nested expression matches. minItems: 1. maxItems: 100. [] (Value): {@link
-     * DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions.
-     */
-    "all"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when at least one nested expression matches. minItems: 1. maxItems: 100. [] (Value):
-     * {@link DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing
-     * only country, state, postal_code, and radius conditions.
-     */
-    "any"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when the address is in one of the listed countries. A delivery eligibility condition
-     * that matches when the address country is one of `values`.
-     */
-    "country"?: DeliveryCountryConditionRequestInput;
-    /**
-     * Matches when the nested expression does not match. A reusable geographic predicate
-     * containing only country, state, postal_code, and radius conditions.
-     */
-    "not"?: DeliveryZoneConfigurationRequestInput;
-    /**
-     * Matches when the address postal code matches one of the listed codes. A delivery eligibility
-     * condition that matches the address postal code against exact or prefix `values`.
-     */
-    "postal_code": DeliveryPostalCodeConditionRequestInput;
-    /**
-     * Matches when the address is within a set distance of an origin. Eligibility condition that
-     * matches when the destination or buyer location is within `maximum_distance` of an origin,
-     * measured in a straight line.
-     */
-    "radius"?: DeliveryRadiusConditionRequestInput;
-    /**
-     * Matches when the address is in one of the listed states or provinces. Eligibility condition
-     * that matches when the destination or buyer location is in one of the listed states or
-     * provinces, given as ISO 3166-2 codes.
-     */
-    "state"?: DeliveryStateConditionRequestInput;
-}
-    | {
-    /**
-     * Matches when every nested expression matches. minItems: 1. maxItems: 100. [] (Value): {@link
-     * DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions.
-     */
-    "all"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when at least one nested expression matches. minItems: 1. maxItems: 100. [] (Value):
-     * {@link DeliveryZoneConfigurationRequestInput}. A reusable geographic predicate containing
-     * only country, state, postal_code, and radius conditions.
-     */
-    "any"?: Array<DeliveryZoneConfigurationRequestInput>;
-    /**
-     * Matches when the address is in one of the listed countries. A delivery eligibility condition
-     * that matches when the address country is one of `values`.
-     */
-    "country"?: DeliveryCountryConditionRequestInput;
-    /**
-     * Matches when the nested expression does not match. A reusable geographic predicate
-     * containing only country, state, postal_code, and radius conditions.
-     */
-    "not"?: DeliveryZoneConfigurationRequestInput;
-    /**
-     * Matches when the address postal code matches one of the listed codes. A delivery eligibility
-     * condition that matches the address postal code against exact or prefix `values`.
-     */
-    "postal_code"?: DeliveryPostalCodeConditionRequestInput;
-    /**
-     * Matches when the address is within a set distance of an origin. Eligibility condition that
-     * matches when the destination or buyer location is within `maximum_distance` of an origin,
-     * measured in a straight line.
-     */
-    "radius": DeliveryRadiusConditionRequestInput;
-    /**
-     * Matches when the address is in one of the listed states or provinces. Eligibility condition
-     * that matches when the destination or buyer location is in one of the listed states or
-     * provinces, given as ISO 3166-2 codes.
-     */
-    "state"?: DeliveryStateConditionRequestInput;
-};
-export type DeliveryZoneCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "configuration": DeliveryZoneConfiguration;
-            "created_at": string;
-            "current_delivery_zone_revision_id": string;
-            "delivery_zone_id": string;
-            "external_reference_id"?: string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "delivery_zone.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "configuration": DeliveryZoneConfiguration;
-            "created_at": string;
-            "current_delivery_zone_revision_id": string;
-            "delivery_zone_id": string;
-            "external_reference_id"?: string;
-            "metadata"?: MetadataMap;
-            "name": string;
-            "status": "active" | "archived" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "delivery_zone.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "delivery_zone.created";
-});
-/**
- * The `delivery_zone.created` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type DeliveryZoneCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.configuration (Required): {@link DeliveryZoneConfiguration}.
-     * Current geographic eligibility conditions. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions. object.created_at (Required): string.
-     * Time the zone was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.current_delivery_zone_revision_id (Required): string. Immutable revision used for new
-     * quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". object.delivery_zone_id (Required):
-     * string. Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.metadata
-     * (Optional): {@link MetadataMap}. Caller-owned metadata. Caller-owned key-value data stored
-     * on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. Merchant-facing zone name.
-     * object.status (Required): string. Current zone lifecycle status. Value enum: "active",
-     * "archived". object.updated_at (Required): string. Time the zone last changed. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
-     * Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * configuration (Required): {@link DeliveryZoneConfiguration}. Current geographic
-         * eligibility conditions. A reusable geographic predicate containing only country, state,
-         * postal_code, and radius conditions. created_at (Required): string. Time the zone was
-         * created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * current_delivery_zone_revision_id (Required): string. Immutable revision used for new
-         * quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". delivery_zone_id (Required):
-         * string. Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-         * external_reference_id (Optional): string. Caller-owned identifier for this resource in
-         * an external system. maxLength: 255. Example: "warehouse-1842". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Caller-owned key-value data stored on a
-         * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-         * follow the limits on MetadataInput and MetadataPatchInput; maps written before those
-         * limits may not satisfy them. name (Required): string. Merchant-facing zone name. status
-         * (Required): string. Current zone lifecycle status. Value enum: "active", "archived".
-         * updated_at (Required): string. Time the zone last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
-         * zone writes. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Current geographic eligibility conditions. A reusable geographic predicate
-             * containing only country, state, postal_code, and radius conditions.
-             */
-            "configuration": DeliveryZoneConfiguration;
-            /** Time the zone was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Immutable revision used for new quotes. Example:
-             * "dzoner_01KEZF7C00DF2H9VW29JN861K6".
-             */
-            "current_delivery_zone_revision_id": string;
-            /** Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP". */
-            "delivery_zone_id": string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Caller-owned metadata. Caller-owned key-value data stored on a resource. Keys
-             * starting with flint_ are reserved for Flint and are not returned. Writes follow the
-             * limits on MetadataInput and MetadataPatchInput; maps written before those limits may
-             * not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /** Merchant-facing zone name. */
-            "name": string;
-            /** Current zone lifecycle status. Value enum: "active", "archived". */
-            "status": "active" | "archived" | (string & {});
-            /** Time the zone last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /** Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1. */
-            "version": number;
-        };
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "delivery_zone.created". */
-    "event_type"?: "delivery_zone.created";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `delivery_zone.created` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type DeliveryZoneCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.configuration (Required): {@link DeliveryZoneConfiguration}.
-     * Current geographic eligibility conditions. A reusable geographic predicate containing only
-     * country, state, postal_code, and radius conditions. object.created_at (Required): string.
-     * Time the zone was created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.current_delivery_zone_revision_id (Required): string. Immutable revision used for new
-     * quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". object.delivery_zone_id (Required):
-     * string. Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-     * object.external_reference_id (Optional): string. Caller-owned identifier for this resource
-     * in an external system. maxLength: 255. Example: "warehouse-1842". object.metadata
-     * (Optional): {@link MetadataMap}. Caller-owned metadata. Caller-owned key-value data stored
-     * on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them. object.name (Required): string. Merchant-facing zone name.
-     * object.status (Required): string. Current zone lifecycle status. Value enum: "active",
-     * "archived". object.updated_at (Required): string. Time the zone last changed. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.version (Required): integer.
-     * Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * configuration (Required): {@link DeliveryZoneConfiguration}. Current geographic
-         * eligibility conditions. A reusable geographic predicate containing only country, state,
-         * postal_code, and radius conditions. created_at (Required): string. Time the zone was
-         * created. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * current_delivery_zone_revision_id (Required): string. Immutable revision used for new
-         * quotes. Example: "dzoner_01KEZF7C00DF2H9VW29JN861K6". delivery_zone_id (Required):
-         * string. Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP".
-         * external_reference_id (Optional): string. Caller-owned identifier for this resource in
-         * an external system. maxLength: 255. Example: "warehouse-1842". metadata (Optional):
-         * {@link MetadataMap}. Caller-owned metadata. Caller-owned key-value data stored on a
-         * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-         * follow the limits on MetadataInput and MetadataPatchInput; maps written before those
-         * limits may not satisfy them. name (Required): string. Merchant-facing zone name. status
-         * (Required): string. Current zone lifecycle status. Value enum: "active", "archived".
-         * updated_at (Required): string. Time the zone last changed. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Optimistic-concurrency version for
-         * zone writes. Format: uint64. minimum: 1.
-         */
-        "object": {
-            /**
-             * Current geographic eligibility conditions. A reusable geographic predicate
-             * containing only country, state, postal_code, and radius conditions.
-             */
-            "configuration": DeliveryZoneConfiguration;
-            /** Time the zone was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Immutable revision used for new quotes. Example:
-             * "dzoner_01KEZF7C00DF2H9VW29JN861K6".
-             */
-            "current_delivery_zone_revision_id": string;
-            /** Stable delivery zone ID. Example: "dzone_01KEZF7C005RY7KGCN4M2CH5WP". */
-            "delivery_zone_id": string;
-            /**
-             * Caller-owned identifier for this resource in an external system. maxLength: 255.
-             * Example: "warehouse-1842".
-             */
-            "external_reference_id"?: string;
-            /**
-             * Caller-owned metadata. Caller-owned key-value data stored on a resource. Keys
-             * starting with flint_ are reserved for Flint and are not returned. Writes follow the
-             * limits on MetadataInput and MetadataPatchInput; maps written before those limits may
-             * not satisfy them.
-             */
-            "metadata"?: MetadataMap;
-            /** Merchant-facing zone name. */
-            "name": string;
-            /** Current zone lifecycle status. Value enum: "active", "archived". */
-            "status": "active" | "archived" | (string & {});
-            /** Time the zone last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /** Optimistic-concurrency version for zone writes. Format: uint64. minimum: 1. */
-            "version": number;
-        };
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "delivery_zone.created". */
-    "event_type"?: "delivery_zone.created";
-});
-/** A page of `DeliveryZone` objects. */
-export type DeliveryZoneListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * DeliveryZone}. A geographic area served by a delivery method.
-     */
-    "data": Array<DeliveryZone>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};

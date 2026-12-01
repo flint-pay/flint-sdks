@@ -1,13 +1,15 @@
-import type { MoneyValuePreviousAttributes, MoneyValue, MoneyValueInput } from './types-46.js';
+import type { TaxCalculationRequest, TaxCalculationRequestModelInput, TaxReverseCharge, TaxJurisdiction } from './types-77.js';
 import type {
-    OrderLineSubscriptionOfferDiscount,
+    OrderLineItem,
     OrderGiftCardEstimatePreviousAttributes,
     OrderGiftCardSelectionPreviousAttributes,
     OrderGiftCardSettlementPreviousAttributes,
     OrderHandoverPreviousAttributes,
     OrderLineItemPreviousAttributes
 } from './types-48.js';
-import type { SubscriptionIntervalOption, SubscriptionIntervalOptionPreviousAttributes } from './types-73.js';
+import type { ResponseMeta } from './types-65.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
+import type { SubscriptionIntervalOption, SubscriptionIntervalOptionPreviousAttributes } from './types-74.js';
 import type {
     Order,
     OrderAuthorizationAmountsPreviousAttributes,
@@ -16,38 +18,158 @@ import type {
     OrderDeliverySummaryPreviousAttributes,
     OrderDiscountPreviousAttributes
 } from './types-47.js';
-import type { ResponseMeta } from './types-65.js';
 import type { CheckoutBillingContactPreviousAttributes, CheckoutBuyerContactPreviousAttributes } from './types-6.js';
-import type { CustomFieldAnswerPreviousAttributes } from './types-16.js';
+import type { CustomFieldAnswerPreviousAttributes } from './types-17.js';
 import type {
     DeferredPromotionPreviousAttributes,
     CustomerTaxExemptionCoverage,
-    CustomerTaxExemptionCoverageRequestInput,
-    CustomerTaxExemptionCoveragePreviousAttributes
+    CustomerTaxExemptionCoverageRequestInput
 } from './types-18.js';
-import type {
-    ExpandedCustomerSummaryPreviousAttributes,
-    ExpandedPaymentIntentSummaryPreviousAttributes,
-    ExpandedSubscriptionPlanSummaryPreviousAttributes,
-    ExpandedSubscriptionSummaryPreviousAttributes
-} from './types-27.js';
+import type { ExpandedCustomerSummaryPreviousAttributes, ExpandedPaymentIntentSummaryPreviousAttributes } from './types-27.js';
+import type { ExpandedSubscriptionPlanSummaryPreviousAttributes, ExpandedSubscriptionSummaryPreviousAttributes } from './types-28.js';
 import type { FulfillmentPreviousAttributes } from './types-29.js';
 import type { InventoryRoutingSourcePreviousAttributes } from './types-35.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
-import type { OrderTaxPreviousAttributes } from './types-50.js';
-import type { PartnerWebhookEnvelope, PaymentAttemptGiftCardRedemption, PaymentAttemptPaymentIntent } from './types-52.js';
+import type { OrderTaxPreviousAttributes, OrderTaxLocation, OrderTaxJurisdictionRequestInput } from './types-50.js';
+import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { PricingAmountsPreviousAttributes } from './types-59.js';
 import type { TicketedEventPreviousAttributes, TipPreviousAttributes } from './types-78.js';
 import type { WebhookOrder } from './types-82.js';
-import type { PaymentErrorSummary } from './types-53.js';
+import type { PaymentAttemptGiftCardRedemption, PaymentAttemptPaymentIntent, PaymentErrorSummary } from './types-53.js';
 import type { PendingPaymentAction } from './types-57.js';
 import type { PaymentSourceCredential, PaymentSourceCredentialInput } from './types-56.js';
-import type { RefundCharge, RefundChargeInput } from './types-62.js';
+import type { RefundCharge } from './types-62.js';
+import type { RefundChargeInput } from './types-63.js';
 import type { SettlementAmounts, SettlementAmountsPreviousAttributes } from './types-70.js';
 import type { DeliveryChargeTaxCalculationRequest } from './types-19.js';
 import type { TaxBreakdown } from './types-76.js';
-import type { TaxReverseCharge, TaxJurisdiction } from './types-77.js';
-import type { Address } from './types-0.js';
+/** An externally calculated tax you assign to one order line item. */
+export type OrderLineItemTaxAssignment = {
+    /**
+     * The tax you supply for this line item. Tax you calculated yourself for a line or charge:
+     * whether prices include tax, and the tax components.
+     */
+    "calculation": TaxCalculationRequest;
+    /**
+     * ID of the order line item this tax applies to. minLength: 1. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string;
+};
+/** An externally calculated tax you assign to one order line item. */
+export type OrderLineItemTaxAssignmentInput = {
+    /**
+     * The tax you supply for this line item. Tax you calculated yourself for a line or charge:
+     * whether prices include tax, and the tax components.
+     */
+    "calculation": TaxCalculationRequestModelInput;
+    /**
+     * ID of the order line item this tax applies to. minLength: 1. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string;
+};
+export type OrderLineItemTaxPreviousAttributes = {
+    /**
+     * Flint line-item tax category. A bundle line takes the stored category shared by all
+     * component variants when added; all must also share taxability. Unset uses the merchant
+     * default and equals only another unset category. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Flint
+     * line-item tax category. A bundle line takes the stored category shared by all component
+     * variants when added; all must also share taxability. Unset uses the merchant default and
+     * equals only another unset category. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission". anyOf[2] (Value): null.
+     */
+    "line_item_tax_category"?: (("general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
+        | (string & {}))
+        | (null));
+    /**
+     * Whether the line is subject to tax. A bundle line takes the taxability shared by all
+     * component variants when added; they must also share their stored tax category. anyOf[1]
+     * (Value): boolean. Whether the line is subject to tax. A bundle line takes the taxability
+     * shared by all component variants when added; they must also share their stored tax category.
+     * anyOf[2] (Value): null.
+     */
+    "taxable"?: ((boolean) | (null));
+};
+/** A line item's tax category and whether it is taxable. */
+export type OrderLineItemTaxRequestInput = {
+    /**
+     * Flint line-item tax category. A bundle line takes the stored category shared by all
+     * component variants when added; all must also share taxability. Unset uses the merchant
+     * default and equals only another unset category. Value enum: "general", "physical_goods",
+     * "digital_goods", "software", "saas", "services", "professional_services", "food",
+     * "prepared_food", "clothing", "medical_goods", "admission".
+     */
+    "line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission";
+    /**
+     * Whether the line is subject to tax. A bundle line takes the taxability shared by all
+     * component variants when added; they must also share their stored tax category.
+     */
+    "taxable"?: boolean;
+};
+/** A page of `OrderLineItem` objects. */
+export type OrderLineItemsListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * OrderLineItem}. An item purchased in an order.
+     */
+    "data": Array<OrderLineItem>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The discount a subscription offer gives, as a fixed amount or a percentage. */
+export type OrderLineSubscriptionOfferDiscount = {
+    /**
+     * Fixed amount the promotion is set to take off, in the order's currency. Depending on the
+     * promotion's allocation it can apply to each eligible unit, so a charge can take off more.
+     * Present for an amount-off promotion, and absent for a percentage. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_off_money"?: MoneyValue;
+    /**
+     * Percentage the promotion takes off each charge. Present for a percent-off promotion, and
+     * absent for a fixed amount. multipleOf: 0.0001.
+     */
+    "percent_off"?: number;
+};
 export type OrderLineSubscriptionOfferDiscountPreviousAttributes = {
     /**
      * Fixed amount the promotion is set to take off, in the order's currency. Depending on the
@@ -230,6 +352,7 @@ export type OrderPaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, reado
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -356,6 +479,7 @@ export type OrderPaidEvent = ((((Exclude<MerchantWebhookEnvelope & object, reado
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -422,20 +546,21 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -690,6 +815,17 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -904,7 +1040,7 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -1147,11 +1283,21 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -1686,6 +1832,18 @@ export type OrderPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope &
              * anyOf[2] (Value): null.
              */
             "invoice_id"?: ((string) | (null));
+            /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
@@ -2012,20 +2170,21 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -2280,6 +2439,17 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -2494,7 +2664,7 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -2737,11 +2907,21 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -3276,6 +3456,18 @@ export type OrderPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, 
              * anyOf[2] (Value): null.
              */
             "invoice_id"?: ((string) | (null));
+            /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
@@ -3638,6 +3830,7 @@ export type OrderPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -3764,6 +3957,7 @@ export type OrderPartiallyPaidEvent = ((((Exclude<MerchantWebhookEnvelope & obje
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -3830,20 +4024,21 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -4098,6 +4293,17 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -4312,7 +4518,7 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -4555,11 +4761,21 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -5094,6 +5310,18 @@ export type OrderPartiallyPaidInstalledMerchantsEvent = (Exclude<PartnerWebhookE
              * anyOf[2] (Value): null.
              */
             "invoice_id"?: ((string) | (null));
+            /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
@@ -5420,20 +5648,21 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -5688,6 +5917,17 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -5902,7 +6142,7 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -6145,11 +6385,21 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -6684,6 +6934,18 @@ export type OrderPartiallyPaidMerchantEvent = (Exclude<MerchantWebhookEnvelope &
              * anyOf[2] (Value): null.
              */
             "invoice_id"?: ((string) | (null));
+            /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
@@ -7046,6 +7308,7 @@ export type OrderPartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -7172,6 +7435,7 @@ export type OrderPartiallyRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & 
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -7238,20 +7502,21 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -7506,6 +7771,17 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -7720,7 +7996,7 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -7963,11 +8239,21 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -8502,6 +8788,18 @@ export type OrderPartiallyRefundedInstalledMerchantsEvent = (Exclude<PartnerWebh
              * anyOf[2] (Value): null.
              */
             "invoice_id"?: ((string) | (null));
+            /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
@@ -8828,20 +9126,21 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -9096,6 +9395,17 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -9310,7 +9620,7 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -9553,11 +9863,21 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -10092,6 +10412,18 @@ export type OrderPartiallyRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelo
              * anyOf[2] (Value): null.
              */
             "invoice_id"?: ((string) | (null));
+            /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
@@ -10853,6 +11185,7 @@ export type OrderRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -10979,6 +11312,7 @@ export type OrderRefundedEvent = ((((Exclude<MerchantWebhookEnvelope & object, r
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -11045,20 +11379,21 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -11313,6 +11648,17 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -11527,7 +11873,7 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -11770,11 +12116,21 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -12309,6 +12665,18 @@ export type OrderRefundedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelo
              * anyOf[2] (Value): null.
              */
             "invoice_id"?: ((string) | (null));
+            /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
@@ -12635,20 +13003,21 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -12903,6 +13272,17 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -13117,7 +13497,7 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -13360,11 +13740,21 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -13899,6 +14289,18 @@ export type OrderRefundedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
              * anyOf[2] (Value): null.
              */
             "invoice_id"?: ((string) | (null));
+            /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
@@ -15097,307 +15499,4 @@ export type OrderTaxExemptionInputOrderInput = ({
      * want to keep. Covers all US states or an explicit list of US states and DC.
      */
     "coverage": CustomerTaxExemptionCoverageRequestInput;
-});
-export type OrderTaxExemptionPreviousAttributes = {
-    /**
-     * Certificate number recorded at assessment. Omitted when none was recorded. anyOf[1] (Value):
-     * string. Certificate number recorded at assessment. Omitted when none was recorded. anyOf[2]
-     * (Value): null.
-     */
-    "certificate_number"?: ((string) | (null));
-    /**
-     * Jurisdictions covered by the exemption at assessment. Omitted when no coverage was recorded.
-     * anyOf[1] (Value): {@link CustomerTaxExemptionCoveragePreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "coverage"?: ((CustomerTaxExemptionCoveragePreviousAttributes) | (null));
-    /**
-     * ID of the customer the exemption was assessed from, when one was linked. anyOf[1] (Value):
-     * string. ID of the customer the exemption was assessed from, when one was linked. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-     */
-    "customer_id"?: ((string) | (null));
-    /**
-     * Customer exemption record used for this assessment. Omitted for blanket flags, order
-     * declarations, and older snapshots. anyOf[1] (Value): string. Customer exemption record used
-     * for this assessment. Omitted for blanket flags, order declarations, and older snapshots.
-     * Example: "ctex_01KEZF7C009N0YTK0NMWP1XZPW". anyOf[2] (Value): null.
-     */
-    "customer_tax_exemption_id"?: ((string) | (null));
-    /**
-     * Last day of the selected record's exemption, inclusive. Omitted when no end date was
-     * recorded. anyOf[1] (Value): string. Last day of the selected record's exemption, inclusive.
-     * Omitted when no end date was recorded. Format: date. Example: "2026-08-02". anyOf[2]
-     * (Value): null.
-     */
-    "end_date"?: ((string) | (null));
-    /**
-     * Merchant-only reference to supporting evidence recorded at assessment. Buyer views omit it.
-     * Never printed on buyer documents. anyOf[1] (Value): string. Merchant-only reference to
-     * supporting evidence recorded at assessment. Buyer views omit it. Never printed on buyer
-     * documents. anyOf[2] (Value): null.
-     */
-    "evidence_reference"?: ((string) | (null));
-    /**
-     * Exemption reason recorded at assessment. Omitted when no reason was recorded. Value enum:
-     * "federal_government", "state_or_local_government", "tribal_government", "foreign_diplomat",
-     * "charitable_organization", "religious_organization", "educational_organization", "resale",
-     * "agricultural_production", "industrial_production", "direct_pay_permit", "direct_mail",
-     * "other". anyOf[1] (Value): string. Exemption reason recorded at assessment. Omitted when no
-     * reason was recorded. Value enum: "federal_government", "state_or_local_government",
-     * "tribal_government", "foreign_diplomat", "charitable_organization",
-     * "religious_organization", "educational_organization", "resale", "agricultural_production",
-     * "industrial_production", "direct_pay_permit", "direct_mail", "other". anyOf[2] (Value):
-     * null.
-     */
-    "reason"?: (("federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other"
-        | (string & {}))
-        | (null));
-    /**
-     * The source of the tax exemption assessment. Omitted when the source has not been
-     * established. Value enum: "none", "customer", "order". anyOf[1] (Value): string. The source
-     * of the tax exemption assessment. Omitted when the source has not been established. Value
-     * enum: "none", "customer", "order". anyOf[2] (Value): null.
-     */
-    "source"?: (("none" | "customer" | "order" | (string & {})) | (null));
-    /**
-     * First day of the selected record's exemption, inclusive. Omitted when no date was recorded.
-     * anyOf[1] (Value): string. First day of the selected record's exemption, inclusive. Omitted
-     * when no date was recorded. Format: date. Example: "2026-08-02". anyOf[2] (Value): null.
-     */
-    "start_date"?: ((string) | (null));
-    /**
-     * Whether an exemption applied to this sale. An exempt sale has zero tax and taxability_reason
-     * customer_exempt. anyOf[1] (Value): boolean. Whether an exemption applied to this sale. An
-     * exempt sale has zero tax and taxability_reason customer_exempt. anyOf[2] (Value): null.
-     */
-    "tax_exempt"?: ((boolean) | (null));
-};
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionRequest = ({
-    /**
-     * Merchant's exemption certificate number. Optional for type order. minLength: 1. maxLength:
-     * 255.
-     */
-    "certificate_number"?: string;
-    /**
-     * Replaced as a whole: send every field you want to keep. Required for type order. Covers all
-     * US states or an explicit list of states and DC. Replaced as a whole: send every field you
-     * want to keep. Covers all US states or an explicit list of US states and DC.
-     */
-    "coverage"?: CustomerTaxExemptionCoverage;
-    /**
-     * Explanation of the exemption. Required when reason is other; optional for every other
-     * reason. Up to 500 characters. minLength: 1. maxLength: 500.
-     */
-    "description"?: string;
-    /**
-     * Merchant-only reference to the supporting document. Never shown to buyers or printed on
-     * buyer documents. minLength: 1. maxLength: 1024.
-     */
-    "evidence_reference"?: string;
-    /**
-     * Required for type order. other requires description; description is optional for every other
-     * reason. Value enum: "federal_government", "state_or_local_government", "tribal_government",
-     * "foreign_diplomat", "charitable_organization", "religious_organization",
-     * "educational_organization", "resale", "agricultural_production", "industrial_production",
-     * "direct_pay_permit", "direct_mail", "other".
-     */
-    "reason"?: "federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other"
-        | (string & {});
-})
-    & ((Exclude<OrderTaxExemptionInputCustomer & object, readonly unknown[]>)
-    | (Exclude<OrderTaxExemptionInputNone & object, readonly unknown[]>)
-    | (Exclude<OrderTaxExemptionInputOrder & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * Replaced as a whole: send every field you want to keep. Choose customer assessment, no
- * exemption, or a one-off order declaration. Write-only: responses return the exemption that
- * applied in tax.exemption, not this selection. Cannot change after tax commits; a change returns
- * 409 ACTION_NOT_ALLOWED with reason payment_collected.
- */
-export type OrderTaxExemptionRequestInput = ({
-    /**
-     * Merchant's exemption certificate number. Optional for type order. minLength: 1. maxLength:
-     * 255.
-     */
-    "certificate_number"?: string;
-    /**
-     * Replaced as a whole: send every field you want to keep. Required for type order. Covers all
-     * US states or an explicit list of states and DC. Replaced as a whole: send every field you
-     * want to keep. Covers all US states or an explicit list of US states and DC.
-     */
-    "coverage"?: CustomerTaxExemptionCoverageRequestInput;
-    /**
-     * Explanation of the exemption. Required when reason is other; optional for every other
-     * reason. Up to 500 characters. minLength: 1. maxLength: 500.
-     */
-    "description"?: string;
-    /**
-     * Merchant-only reference to the supporting document. Never shown to buyers or printed on
-     * buyer documents. minLength: 1. maxLength: 1024.
-     */
-    "evidence_reference"?: string;
-    /**
-     * Required for type order. other requires description; description is optional for every other
-     * reason. Value enum: "federal_government", "state_or_local_government", "tribal_government",
-     * "foreign_diplomat", "charitable_organization", "religious_organization",
-     * "educational_organization", "resale", "agricultural_production", "industrial_production",
-     * "direct_pay_permit", "direct_mail", "other".
-     */
-    "reason"?: "federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other";
-    /**
-     * Required selector. customer uses the linked customer; none ignores customer exemptions;
-     * order supplies a declaration. Value enum: "customer", "none", "order".
-     */
-    "type": "customer" | "none" | "order";
-})
-    & ((Exclude<OrderTaxExemptionInputCustomerInput & object, readonly unknown[]>)
-    | (Exclude<OrderTaxExemptionInputNoneInput & object, readonly unknown[]>)
-    | (Exclude<OrderTaxExemptionInputOrderInput & object, readonly unknown[]>));
-/**
- * The taxing jurisdiction of an externally supplied tax component, identified by code, level,
- * name, state, and country.
- */
-export type OrderTaxJurisdictionRequestInput = {
-    /**
-     * Your stable key for the jurisdiction: 1 to 128 letters, digits, `.`, `_`, `:`, or `-`,
-     * starting with a letter or digit. Reports group tax by this code. minLength: 1. maxLength:
-     * 128. pattern: ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$.
-     */
-    "code": string;
-    /**
-     * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example:
-     * "US".
-     */
-    "country": string;
-    /**
-     * The level of government that imposes the tax. Value enum: "state", "county", "city",
-     * "district", "country", "province".
-     */
-    "level": "state" | "county" | "city" | "district" | "country" | "province";
-    /**
-     * Name of the jurisdiction, up to 200 characters. Surrounding whitespace is trimmed before
-     * length validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 200. pattern: ^[^\s\x00](?:[^\r\n\x00]*[^\s\x00])?$.
-     */
-    "name": string;
-    /**
-     * Two-letter US state at every level. Elsewhere, the ISO 3166-2 suffix (1 to 3 uppercase
-     * letters or digits), required below country level and omitted at country level. minLength: 1.
-     * maxLength: 3. pattern: ^[A-Z0-9]{1,3}$.
-     */
-    "state"?: string;
-};
-/**
- * The location Flint uses to calculate tax on an order, with its address, address type, and where
- * the address came from.
- */
-export type OrderTaxLocation = {
-    /**
-     * Omitted for a checkout session credential that doesn't act for the customer the buyer
-     * verified. A postal address. Every address has country. Addresses Flint checked as complete
-     * (customer and saved addresses, merchant, location, invoice, order delivery destination, tax
-     * identity, fulfillment recipient and pickup addresses) always have line1 and city, and US
-     * ones always have state and postal_code. Delivery quote destinations, buyer locations and
-     * postal-code tax locations hold only what was provided, such as postal_code and country.
-     */
-    "address"?: Address;
-    /**
-     * Where the tax address came from. Value enum: "provided", "fulfillment", "customer",
-     * "location", "merchant".
-     */
-    "address_source": "provided" | "fulfillment" | "customer" | "location" | "merchant" | (string & {});
-    /**
-     * The kind of address Flint used to calculate tax. Value enum: "postal_code", "tax_address",
-     * "billing_address", "shipping_address", "business_address".
-     */
-    "address_type": "postal_code"
-        | "tax_address"
-        | "billing_address"
-        | "shipping_address"
-        | "business_address"
-        | (string & {});
-    /**
-     * ID of the customer whose saved address Flint used, when `address_source` is `customer`.
-     * Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * ID of the fulfillment whose shipping address Flint used. Absent when the address is the
-     * order's `delivery_destination`. Example: "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id"?: string;
-    /**
-     * ID of the pickup store whose address Flint used, when `address_source` is `location`.
-     * Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-};
-/** A full street address you supply as an order's tax location. */
-export type OrderTaxLocationFullAddressRequest = ({
-    /** City. minLength: 1. pattern: \S. */
-    "city": string;
-    /**
-     * ISO 3166-1 alpha-2 country code. External tax accepts any ISO country; automatic tax
-     * supports only AT, AU, BE, BG, CA, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IT,
-     * LT, LU, LV, MT, NL, NZ, PL, PT, RO, SE, SI, SK, US. minLength: 2. maxLength: 2. pattern:
-     * ^[A-Z]{2}$. Example: "US".
-     */
-    "country": string;
-    /** First line of the street address. minLength: 1. pattern: \S. */
-    "line1": string;
-    /** Second line of the street address, such as an apartment or suite. minLength: 1. */
-    "line2"?: string;
-    /**
-     * Postal code. A full address in Ireland may omit it; every other address needs one.
-     * minLength: 1. pattern: \S.
-     */
-    "postal_code"?: string;
-    /**
-     * State or province code, such as `WA` or `ON`. Required for US and Canadian full addresses;
-     * omit it elsewhere when the address has none. minLength: 1. pattern: \S.
-     */
-    "state"?: string;
 });

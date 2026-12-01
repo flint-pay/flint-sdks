@@ -58,8 +58,10 @@ export type {
     FulfillmentsScheduleParams,
     FulfillmentsStartParams,
     FulfillmentsUpdateParams,
+    FulfillmentOutcome,
     FulfillmentRecipient,
     FulfillmentRecipientRequestInput,
+    FulfillmentPackagingRequestInput,
     FulfillmentSinglePackageRequestInput
 } from '../declarations/types-29.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
@@ -69,10 +71,9 @@ export type {
     FulfillmentHold,
     FulfillmentChargeLink,
     FulfillmentLineItem,
-    FulfillmentOutcome,
     FulfillmentLineItemRequestInput,
-    FulfillmentPackagingRequestInput,
     FulfillmentItemizedPackagesRequestInput,
+    FailFulfillmentRequestInput,
     FulfillmentLineItemRequest
 } from '../declarations/types-28.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency, WeightRequestInput } from '../declarations/types-83.js';
@@ -86,12 +87,7 @@ export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, Meta
 export type { TextModifierRequest } from '../declarations/types-78.js';
 export type { MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { DeliveryFulfillmentDetails } from '../declarations/types-20.js';
-export type {
-    ExpandedOrderSummary,
-    ExpandedPackageSummary,
-    ExpandedShipmentSummary,
-    FailFulfillmentRequestInput
-} from '../declarations/types-27.js';
+export type { ExpandedOrderSummary, ExpandedPackageSummary, ExpandedShipmentSummary } from '../declarations/types-27.js';
 export type { CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { DeferredPromotion } from '../declarations/types-18.js';
 export type { PricingAmounts } from '../declarations/types-59.js';
@@ -122,8 +118,7 @@ export type { CreateServiceFulfillmentDetailsInput } from '../declarations/types
 export type {
     SinglePackageCreateRequestInput,
     SinglePackageCreateInputCreatedInput,
-    SinglePackageCreateInputShippedInput,
-    StartFulfillmentRequestInput
+    SinglePackageCreateInputShippedInput
 } from '../declarations/types-71.js';
 export type { CreatePackageItemRequestInput } from '../declarations/types-12.js';
 export type { PackageCreateRequestInput, PackageCreateInputCreatedInput, PackageCreateInputShippedInput } from '../declarations/types-50.js';
@@ -137,6 +132,7 @@ export type {
     MarkFulfillmentReadyRequestInput
 } from '../declarations/types-42.js';
 export type { ReleaseFulfillmentHoldRequestInput } from '../declarations/types-63.js';
+export type { StartFulfillmentRequestInput } from '../declarations/types-72.js';
 export type {
     UpdateFulfillmentRequestInput,
     UpdateDigitalFulfillmentDetailsInput,
@@ -180,21 +176,22 @@ export {
     makeMoneyValue
 } from '../declarations/types-92.js';
 export { makePackageCreateInputCreated, makePackageCreateInputShipped, makePackageCreateRequest } from '../declarations/types-93.js';
-export { makeReleaseFulfillmentHoldRequest, makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-95.js';
+export { makeReleaseFulfillmentHoldRequest } from '../declarations/types-95.js';
 export {
+    makeReturnShipmentLineItemAllocationRequest,
     makeScheduleFulfillmentRequest,
     makeSinglePackageCreateInputCreated,
     makeSinglePackageCreateInputShipped,
     makeSinglePackageCreateRequest,
     makeStartFulfillmentRequest
 } from '../declarations/types-96.js';
+export { makeTextModifierRequest, makeUpdateDeliveryFulfillmentDetails } from '../declarations/types-97.js';
 export {
-    makeTextModifierRequest,
-    makeUpdateDeliveryFulfillmentDetails,
     makeUpdateDigitalFulfillmentDetails,
-    makeUpdateFulfillmentRequest
-} from '../declarations/types-97.js';
-export { makeUpdatePickupFulfillmentDetails, makeUpdateServiceFulfillmentDetails } from '../declarations/types-98.js';
+    makeUpdateFulfillmentRequest,
+    makeUpdatePickupFulfillmentDetails,
+    makeUpdateServiceFulfillmentDetails
+} from '../declarations/types-98.js';
 export { makeWeightRequest } from '../declarations/types-99.js';
 export interface FulfillmentsResource {
     /**

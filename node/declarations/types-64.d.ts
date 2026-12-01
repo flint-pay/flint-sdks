@@ -1,8 +1,12 @@
-import type { RememberedBuyer } from './types-63.js';
-import type { ResponseMeta, ResourceTimelineWebhookDeliveryAttemptEntry, ResourceTimelineWebhookEventEntry } from './types-65.js';
+import type { GetReturnResolutionResponse, GetReturnResponse } from './types-29.js';
+import type {
+    ResponseMeta,
+    ResourceTimelineEntry,
+    ResourceTimelineLicenseKeyRestrictionChangeEntry,
+    ResourceTimelinePoolAttestationEntry
+} from './types-65.js';
 import type { InputValue, RequestOptions as RuntimeRequestOptions, CredentialProvider } from '../runtime.js';
 import type { ConfigurationVersionRequestInput } from './types-8.js';
-import type { GetReturnResponse } from './types-29.js';
 import type {
     PublicDownload,
     PublicDownloadPreviousAttributes,
@@ -36,6 +40,7 @@ import type {
     CheckoutDerivedDeliveryResource,
     CheckoutGiftCardChallenge,
     CheckoutMerchantSupport,
+    CheckoutOnAccountTerms,
     CheckoutPaymentConfig,
     CheckoutPaymentMethodSave,
     CheckoutPrefill,
@@ -44,8 +49,98 @@ import type {
 } from './types-6.js';
 import type { CustomField } from './types-16.js';
 import type { Image } from './types-32.js';
-import type { LegalSettings, LicenseKeyInventoryAvailability } from './types-40.js';
-import type { MoneyValue } from './types-46.js';
+import type { LegalSettings } from './types-40.js';
+import type { LicenseKeyInventoryAvailability } from './types-41.js';
+/** The request body for: Release a license key activation. */
+export type ReleaseLicenseKeyActivationRequest = {
+    /**
+     * The activation's full license key. Without a merchant credential, send it with product_ids.
+     * minLength: 1.
+     */
+    "key"?: string;
+    /**
+     * The products this app accepts. Without a merchant credential, send this array with key to
+     * prove you hold the license. minItems: 1. maxItems: 20. uniqueItems: true. [] (Value):
+     * string. minLength: 1. pattern: ^prod_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_ids"?: Array<string>;
+};
+/** The request body for: Release a license key activation. */
+export type ReleaseLicenseKeyActivationRequestInput = ReleaseLicenseKeyActivationRequest;
+/** The request body for: Release return resolution. */
+export type ReleaseReturnResolutionRequest = {
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Why the resolution is being released. Value enum: "merchant_approved", "exception_resolved",
+     * "other".
+     */
+    "reason": "merchant_approved" | "exception_resolved" | "other" | (string & {});
+    /** Optional detail about `reason`, kept with the record. minLength: 1. */
+    "reason_message"?: string;
+};
+/** The request body for: Release return resolution. */
+export type ReleaseReturnResolutionRequestInput = {
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Why the resolution is being released. Value enum: "merchant_approved", "exception_resolved",
+     * "other".
+     */
+    "reason": "merchant_approved" | "exception_resolved" | "other";
+    /** Optional detail about `reason`, kept with the record. minLength: 1. */
+    "reason_message"?: string;
+};
+export type ReleaseReturnResolutionResponse = GetReturnResolutionResponse;
+/**
+ * An email remembered after a checkout code. This identity never opens saved cards; the buyer must
+ * confirm another code. Ended identities are not found. Tokens work only at the business and in
+ * the live or sandbox environment that received them.
+ */
+export type RememberedBuyer = {
+    /**
+     * Lookup only: how recognition would send a code at this checkout, without considering caps.
+     * Null when the checkout cannot request a code or has nothing saved to open. Value enum:
+     * "email", "sms", null.
+     */
+    "code_channel": "email" | "sms" | null | (string & {}) | null;
+    /**
+     * When the buyer was first remembered on this device. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at": string;
+    /** Always masked to the first character and domain, such as m•••@gmail.com. */
+    "email": string;
+    /**
+     * 90 days after the last confirmed code. Lookups and code requests do not renew it. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string;
+    /**
+     * When a code was last confirmed on the device or requested from it. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "last_used_at": string;
+    /**
+     * ID of the remembered identity. Token replacement keeps this ID. Example:
+     * "rbuy_01KEZF7C006G3NNTKE2C2ZTVM0".
+     */
+    "remembered_buyer_id": string;
+    /**
+     * Contains revoke while the identity works; empty in a revoke response. [] enum: "revoke". []
+     * (Value): string. Value enum: "revoke".
+     */
+    "supported_actions": Array<"revoke" | (string & {})>;
+};
 /** A response containing `RememberedBuyer` data. */
 export type RememberedBuyerResponse = {
     /**
@@ -1729,6 +1824,12 @@ export type ResolvedShopCheckout = {
      */
     "can_identify_customer"?: boolean;
     /**
+     * Whether this credential can place the order on account now. Present when
+     * payments.on_account_enabled is true. Returned only to the checkout credential; never in
+     * webhook payloads.
+     */
+    "can_place_on_account"?: boolean;
+    /**
      * Whether checkout offers the buyer the option to save the card they type for faster checkout
      * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
      * collected card. False when the merchant turned checkout.saved_payment_details off, customer
@@ -1882,6 +1983,31 @@ export type ResolvedShopCheckout = {
      * set it.
      */
     "merchant_support"?: CheckoutMerchantSupport;
+    /**
+     * The invoice terms shown to the buyer. Present when can_place_on_account is true. Returned
+     * only to the checkout credential; never in webhook payloads. Invoice terms for an eligible
+     * on-account order.
+     */
+    "on_account_terms"?: CheckoutOnAccountTerms;
+    /**
+     * The first reason this credential cannot place the order on account. Null when
+     * can_place_on_account is true. Present when payments.on_account_enabled is true. Returned
+     * only to the checkout credential; never in webhook payloads. Value enum:
+     * "verification_required", "customer_not_approved", "payment_terms_missing",
+     * "order_not_eligible", "gift_card_applied", "currency_not_supported",
+     * "credit_limit_exceeded", "payment_in_progress", null.
+     */
+    "on_account_unavailable_reason"?: "verification_required"
+        | "customer_not_approved"
+        | "payment_terms_missing"
+        | "order_not_eligible"
+        | "gift_card_applied"
+        | "currency_not_supported"
+        | "credit_limit_exceeded"
+        | "payment_in_progress"
+        | null
+        | (string & {})
+        | null;
     /** ID of the order created from the cart. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
     "order_id": string;
     /**
@@ -2837,207 +2963,4 @@ export type ResourceTimeline = {
         | (string & {});
     /** `true` when the timeline is for test mode data and `false` for live data. */
     "test": boolean;
-};
-/** An API request recorded in this resource's timeline. */
-export type ResourceTimelineAPIRequestEntry = {
-    /** Stable identifier of this log entry. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
-    "api_request_log_id": string;
-    /**
-     * The resource this request log is attributed to. Always present: the timeline resource for a
-     * direct request, or its directly owned resource for an included request. A reference to
-     * another resource by `resource_type` and `resource_id`.
-     */
-    "attributed_resource": ResourceReference;
-    /**
-     * Who made this request. An API key, workload token, or partner app token records that API
-     * key, workload identity, or partner app installation. A Dashboard write, CLI login, or
-     * onboarding session records the user. A buyer checkout request records the checkout session.
-     * A buyer account request records the customer session. A request made with invoice access
-     * records the invoice. Absent when Flint cannot attribute the request. A reference to another
-     * resource by `resource_type` and `resource_id`.
-     */
-    "caller"?: ResourceReference;
-    /**
-     * The caller's X-Request-Id, matched exactly and case-sensitively. Absent when the caller sent
-     * none. minLength: 1. maxLength: 128. pattern: ^[\x21-\x7E]+$. Example: "checkout-1842".
-     */
-    "client_request_id"?: string;
-    /**
-     * The trace ID from a valid W3C traceparent, for correlation with the caller's tracing. Flint
-     * starts its own trace. Absent when no valid traceparent was sent. pattern: ^[0-9a-f]{32}$.
-     * Example: "0123456789abcdef0123456789abcdef".
-     */
-    "client_trace_id"?: string;
-    /** Always `api_request` for this kind of entry. Value enum: "api_request". */
-    "entry_type": "api_request" | (string & {});
-    /** The response's top-level error `code`. Absent for successful requests. */
-    "error_code"?: string;
-    /** A short explanation of why the request failed. Absent for successful requests. */
-    "error_summary"?: string;
-    /**
-     * The error envelope's `type` for this response. Value enum: "authentication_error",
-     * "authorization_error", "validation_error", "not_found_error", "conflict_error",
-     * "rate_limit_error", "external_service_error", "timeout_error", "unavailable_error",
-     * "internal_error", "protocol_error".
-     */
-    "error_type"?: "authentication_error"
-        | "authorization_error"
-        | "validation_error"
-        | "not_found_error"
-        | "conflict_error"
-        | "rate_limit_error"
-        | "external_service_error"
-        | "timeout_error"
-        | "unavailable_error"
-        | "internal_error"
-        | "protocol_error"
-        | (string & {});
-    /** HTTP method of the request. */
-    "http_method": string;
-    /** Time Flint spent handling the request, in milliseconds. Format: int64. */
-    "latency_milliseconds": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "occurred_at": string;
-    /** Request path as sent, with real IDs, such as /v1/orders/ord_123. */
-    "path": string;
-    /** The next action to resolve the failure. Absent when no action applies. */
-    "recommended_action"?: string;
-    /**
-     * Full URL of the Flint guide that explains this failure. Absent when no guide applies.
-     * Format: uri. Example: "https://example.com/receipt".
-     */
-    "reference_url"?: string;
-    /**
-     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
-     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-    /** ID of this timeline entry. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
-    "resource_timeline_entry_id": string;
-    /**
-     * Whether sending this request again can succeed, and how. It depends only on code and
-     * details[0].reason; the errors reference lists the value for each. Value enum:
-     * "same_request", "after_refresh", "none".
-     */
-    "retry"?: "same_request" | "after_refresh" | "none" | (string & {});
-    /** The matched route as a method and path template, such as `POST /v1/orders`. */
-    "route_pattern": string;
-    /** HTTP status Flint returned. Format: int32. */
-    "status_code": number;
-};
-/**
- * One entry in a resource timeline. The `entry_type` selects which of the request, webhook, or
- * image fields are present.
- */
-export type ResourceTimelineEntry = ((ResourceTimelineAPIRequestEntry)
-    | (ResourceTimelineWebhookEventEntry)
-    | (ResourceTimelineWebhookDeliveryAttemptEntry)
-    | (ResourceTimelineImageMutationEntry)
-    | (Record<string, unknown>));
-/** The recorded before and after values of one field. */
-export type ResourceTimelineFieldChange = {
-    /**
-     * Value after the change. Null when the field was unset. oneOf[1] (Value): null. oneOf[2]
-     * (Value): string. oneOf[3] (Value): {@link MoneyValue}. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "after": ((null) | (string) | (MoneyValue) | (unknown));
-    /**
-     * Value before the change. Null when the field was unset. oneOf[1] (Value): null. oneOf[2]
-     * (Value): string. oneOf[3] (Value): {@link MoneyValue}. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "before": ((null) | (string) | (MoneyValue) | (unknown));
-    /** Dot-separated field path on the resource described by this event. */
-    "field": string;
-};
-/** A change to this resource's image attachments recorded in its timeline. */
-export type ResourceTimelineImageMutationEntry = {
-    /** Always `image_mutation` for this kind of entry. Value enum: "image_mutation". */
-    "entry_type": "image_mutation" | (string & {});
-    /** Version of the resource's image attachments after this change. Format: int64. */
-    "image_version": number;
-    /** The change made to the resource's images. Value enum: "replaced". */
-    "mutation_kind": "replaced" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "occurred_at": string;
-    /**
-     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
-     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id"?: string;
-    /** ID of this timeline entry. Example: "iomevt_01KEZF7C00D4JSSDP6AB68EFF2". */
-    "resource_timeline_entry_id": string;
-};
-/** One restriction taking effect or being lifted on a license key. */
-export type ResourceTimelineLicenseKeyRestrictionChangeEntry = {
-    /** How this restriction changed. Value enum: "added", "lifted". */
-    "action": "added" | "lifted" | (string & {});
-    /**
-     * The dispute that caused this restriction, when applicable. Example:
-     * "du_01KEZF7C00DEJSF1KTXRT4BBQD".
-     */
-    "dispute_id"?: string;
-    /**
-     * Always license_key_restriction_change for this kind of entry. Value enum:
-     * "license_key_restriction_change".
-     */
-    "entry_type": "license_key_restriction_change" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "occurred_at": string;
-    /**
-     * The refund that caused this restriction, when applicable. Example:
-     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-     */
-    "refund_id"?: string;
-    /** Stable ID of this restriction change. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
-    "resource_timeline_entry_id": string;
-    /**
-     * The exchange or replacement resolution that restricted the key. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id"?: string;
-    /**
-     * The subscription that caused this restriction, when applicable. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id"?: string;
-    /**
-     * What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription",
-     * "payment_reversal", "return".
-     */
-    "type": "merchant" | "refund" | "dispute" | "subscription" | "payment_reversal" | "return" | (string & {});
-};
-/**
- * A recorded confirmation of the seller's authorization to sell an uploaded batch of license keys.
- */
-export type ResourceTimelinePoolAttestationEntry = {
-    /**
-     * ID of the credential or user that confirmed authorization. Example:
-     * "usr_01KEZF7C00YC8757ZYP9727JM0".
-     */
-    "actor_id": string;
-    /** Type of credential or user that confirmed authorization. Example: "user". */
-    "actor_type": string;
-    /**
-     * Always license_key_pool_attestation for this kind of entry. Value enum:
-     * "license_key_pool_attestation".
-     */
-    "entry_type": "license_key_pool_attestation" | (string & {});
-    /**
-     * Number of submitted keys in the batch, including keys already present. As with all key
-     * counts, fractional quantities are not supported. Format: int32.
-     */
-    "key_quantity": number;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "occurred_at": string;
-    /**
-     * ID of the upload request. Records created before server-minted request IDs keep their
-     * original ID. maxLength: 128. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-    /** ID of the seller authorization entry. Example: "lkpa_01KEZF7C00GD0ZHTK6ZA4BHC0M". */
-    "resource_timeline_entry_id": string;
-    /** Version of the authorization statement the caller confirmed. */
-    "statement_version": string;
 };

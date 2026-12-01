@@ -114,19 +114,21 @@ Patch object: fields you send are applied, fields you omit are unchanged. Checko
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `enabled_payment_options` | Conditional | Array of string | Payment options to show at checkout. For direct checkout session creation, every option must be enabled in effective checkout settings. Omit this field to use the settings list. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`. |
+| `on_account_enabled` | Conditional | boolean | Whether checkout offers approved customers the option to place an order on account without paying. Omit to leave the option off. |
+| `on_account_po_number_collection` | Conditional | string | Whether a buyer who places the order on account must give a PO number. Applies when on_account_enabled is true. Omit to make the PO number optional. Values: `"optional"`, `"required"`. |
 | `payment_note` | Conditional | string | A note shown to the buyer with the payment options. minLength: `1`. |
 
 ### CreateShopRequest.payments variant 1
 
 anyOf CheckoutPaymentConfigRequest: Payment settings you supply when creating a checkout session: the enabled payment options and a note shown with payment..
 
-- Optional: `enabled_payment_options`, `payment_note`.
+- Optional: `enabled_payment_options`, `on_account_enabled`, `on_account_po_number_collection`, `payment_note`.
 
 ### CreateShopRequest.payments variant 2
 
 anyOf variant 2.
 
-- Undeclared: `enabled_payment_options`, `payment_note`.
+- Undeclared: `enabled_payment_options`, `on_account_enabled`, `on_account_po_number_collection`, `payment_note`.
 - Value shape: null. Patch object: fields you send are applied, fields you omit are unchanged. Checkout payment configuration. Send null to remove every value you set in this section. 
 
 ### CreateShopRequest.promotion_config

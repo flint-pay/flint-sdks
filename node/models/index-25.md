@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# OnboardingProfileRequest to OrderInventoryExceptionResolvedInstalledMerchantsEvent
+# OAuthTokenRequestTokenExchange to OrderGiftCardSettlementPreviousAttributes
 
+- [OAuthTokenRequestTokenExchange](OAuthTokenRequestTokenExchange.md)
+- [OAuthTokenRequestTokenExchangeInput](OAuthTokenRequestTokenExchangeInput.md)
+- [OAuthTokenResponse](OAuthTokenResponse.md)
+- [OnboardingAdvanceRequest](OnboardingAdvanceRequest.md)
+- [OnboardingAdvanceRequestInput](OnboardingAdvanceRequestInput.md)
+- [OnboardingProfile](OnboardingProfile.md)
 - [OnboardingProfileRequest](OnboardingProfileRequest.md)
 - [OnboardingProfileRequestInput](OnboardingProfileRequestInput.md)
 - [OnboardingSessionAuthContext](OnboardingSessionAuthContext.md)
@@ -96,10 +102,4 @@
 - [OrderGiftCardSelectionPreviousAttributes](OrderGiftCardSelectionPreviousAttributes.md)
 - [OrderGiftCardSettlement](OrderGiftCardSettlement.md)
 - [OrderGiftCardSettlementPreviousAttributes](OrderGiftCardSettlementPreviousAttributes.md)
-- [OrderHandover](OrderHandover.md)
-- [OrderHandoverPreviousAttributes](OrderHandoverPreviousAttributes.md)
-- [OrderHandoverRequestInput](OrderHandoverRequestInput.md)
-- [OrderInventoryExceptionCreatedInstalledMerchantsEvent](OrderInventoryExceptionCreatedInstalledMerchantsEvent.md)
-- [OrderInventoryExceptionCreatedMerchantEvent](OrderInventoryExceptionCreatedMerchantEvent.md)
-- [OrderInventoryExceptionResolvedInstalledMerchantsEvent](OrderInventoryExceptionResolvedInstalledMerchantsEvent.md)
 

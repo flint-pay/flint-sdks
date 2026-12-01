@@ -1,7 +1,9 @@
+import type { OnboardingProfile, MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
+import type { ReadinessAction } from './types-62.js';
 import type { ResponseMeta } from './types-65.js';
+import type { InputValue } from '../runtime.js';
 import type { Merchant } from './types-44.js';
 import type { User } from './types-81.js';
-import type { InputValue } from '../runtime.js';
 import type { WebhookPreviousAttributes, WebhookOrder, WebhookOrderEdit } from './types-82.js';
 import type { BuyerAction } from './types-1.js';
 import type {
@@ -10,19 +12,22 @@ import type {
     CheckoutBillingContactPreviousAttributes,
     CheckoutBuyerContactPreviousAttributes
 } from './types-6.js';
-import type { CustomFieldAnswer, CustomFieldAnswerPreviousAttributes } from './types-16.js';
+import type { CustomFieldAnswer } from './types-16.js';
 import type { DeferredPromotion, DeferredPromotionPreviousAttributes } from './types-18.js';
 import type {
     ExpandedCustomerSummary,
+    ExpandedInvoiceSummary,
     ExpandedPaymentIntentSummary,
     ExpandedSubscriptionPlanSummary,
-    ExpandedSubscriptionSummary,
     ExpandedCustomerSummaryPreviousAttributes,
-    ExpandedPaymentIntentSummaryPreviousAttributes,
+    ExpandedPaymentIntentSummaryPreviousAttributes
+} from './types-27.js';
+import type {
+    ExpandedSubscriptionSummary,
+    Fulfillment,
     ExpandedSubscriptionPlanSummaryPreviousAttributes,
     ExpandedSubscriptionSummaryPreviousAttributes
-} from './types-27.js';
-import type { Fulfillment } from './types-28.js';
+} from './types-28.js';
 import type { InventoryRoutingSource, InventoryRoutingSourcePreviousAttributes } from './types-35.js';
 import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-45.js';
 import type {
@@ -49,25 +54,123 @@ import type {
     OrderReturnCreditSettlementPreviousAttributes,
     OrderSettlementAmountsPreviousAttributes
 } from './types-49.js';
-import type { PaymentCollection } from './types-53.js';
+import type { PaymentCollection, PaymentActivityActor } from './types-53.js';
 import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-59.js';
 import type { SetupCollection } from './types-70.js';
 import type { TicketedEvent, Tip, TicketedEventPreviousAttributes, TipPreviousAttributes } from './types-78.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
-import type { PaymentActivityActor, PartnerWebhookEnvelope } from './types-52.js';
 import type {
     TaxCalculationRequestPreviousAttributes,
     TaxCalculationRequestRequestInput,
     TaxCalculationRequest,
     TaxCalculationRequestModelInput
 } from './types-77.js';
+import type { CustomFieldAnswerPreviousAttributes } from './types-17.js';
 import type { FulfillmentPreviousAttributes } from './types-29.js';
 import type { OrderTaxPreviousAttributes } from './types-50.js';
+import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
 import type { DeliverySelectionRecipientRequest, DeliverySelectionRecipientRequestInput } from './types-25.js';
 import type { SubscriptionServiceLocationRequest } from './types-75.js';
 import type { SubscriptionDeliveryDestinationRequestInput } from './types-73.js';
 import type { DeliveryRecipientResource, DeliveryRecipientResourcePreviousAttributes } from './types-24.js';
+/**
+ * The verification token and expiry returned after the verification email is accepted for
+ * asynchronous delivery. Success does not confirm email delivery.
+ */
+export type OnboardingStartResult = {
+    /**
+     * Time the email verification expires. Start onboarding again to request a new code after this
+     * time. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string;
+    /**
+     * Token identifying the email verification. Send it with the emailed code to POST
+     * /v1/onboarding/verify-email.
+     */
+    "verification_token": string;
+};
+/**
+ * A merchant's onboarding status, profile, next step, requested capabilities, and whether an API
+ * key can be issued.
+ */
+export type OnboardingState = {
+    /**
+     * Business country Flint uses in the selected environment. Before account setup, this is the
+     * selected country or the country Flint would use if advance omits it. Omitted when Flint
+     * cannot determine a country. Once account setup selects a country, it cannot change. Uses ISO
+     * 3166-1 alpha-2 country codes. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example:
+     * "US". Value enum: "US".
+     */
+    "country"?: "US" | (string & {});
+    /**
+     * ID of the merchant's default sandbox. Omitted when the merchant has no default sandbox.
+     * Example: "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "default_sandbox_id"?: string;
+    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * The step to take next. Omitted when no step is pending, such as while Flint prepares the
+     * sandbox. A step that moves a merchant capability or readiness axis forward, with the party
+     * that must do it (`owner`) and any required fields.
+     */
+    "next_step"?: ReadinessAction;
+    /**
+     * Contact and website details recorded for onboarding. Contact and website details recorded
+     * for a merchant during onboarding.
+     */
+    "profile": OnboardingProfile;
+    /**
+     * Canonical Flint capability intent persisted on the selected stable provider-account target.
+     * The initial merchant-account configuration always includes accept_card_payments and
+     * receive_payouts and may also include accept_ach_debit_payments. minItems: 2. maxItems: 3.
+     * uniqueItems: true. [] enum: "accept_card_payments", "receive_payouts",
+     * "accept_ach_debit_payments". [] (Value): string. Value enum: "accept_card_payments",
+     * "receive_payouts", "accept_ach_debit_payments".
+     */
+    "requested_capabilities"?: (Array<"accept_card_payments" | "receive_payouts" | "accept_ach_debit_payments" | (string & {})>);
+    /**
+     * Onboarding workflow status for activation and remediation, not a durable account-readiness
+     * boolean. Value enum: "complete", "waiting_for_review", "needs_external_action",
+     * "needs_input".
+     */
+    "status": "complete" | "waiting_for_review" | "needs_external_action" | "needs_input" | (string & {});
+};
+/** A response containing `OnboardingState` data. */
+export type OnboardingStateResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A merchant's onboarding
+     * status, profile, next step, requested capabilities, and whether an API key can be issued.
+     */
+    "data": OnboardingState;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type OnboardingVerifyEmailParams = (InputValue<OnboardingVerifyEmailRequestInput>);
+/** The request body for: Verify onboarding email. */
+export type OnboardingVerifyEmailRequest = {
+    /**
+     * ID of the merchant this resource belongs to. minLength: 1. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "merchant_id"?: string;
+    /**
+     * The code Flint emailed to the address you sent to `POST /v1/onboarding/start`. minLength: 1.
+     */
+    "verification_code": string;
+    /** The `verification_token` that `POST /v1/onboarding/start` returned. minLength: 1. */
+    "verification_token": string;
+};
+/** The request body for: Verify onboarding email. */
+export type OnboardingVerifyEmailRequestInput = OnboardingVerifyEmailRequest;
 /** A response containing `OnboardingVerifyEmailResult` data. */
 export type OnboardingVerifyEmailResponse = {
     /**
@@ -404,12 +507,26 @@ export type Order = {
      */
     "inventory_routing_source"?: InventoryRoutingSource;
     /**
+     * Present only when `expand` includes `invoice`; `null` when expanded and there is no related
+     * invoice. anyOf[1] (Value): {@link ExpandedInvoiceSummary}. An invoice's summary fields,
+     * including status, due date, and paid, outstanding, and refunded amounts, returned when the
+     * invoice is expanded. anyOf[2] (Value): null.
+     */
+    "invoice"?: ((ExpandedInvoiceSummary) | (null));
+    /**
      * The invoice associated with this order. Null when the order has no linked invoice. A
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
      */
     "invoice_id": string | null;
+    /**
+     * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
+     * after the day it was issued. It follows the invoice, so it changes without advancing the
+     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
+     * invoice due on receipt, and an invoice that is paid, credited or written off.
+     */
+    "is_on_payment_terms": boolean;
     /**
      * Items the order sells, each with its pricing, tax, and fulfillment quantities. [] (Value):
      * {@link OrderLineItem}. An item purchased in an order.
@@ -1875,6 +1992,7 @@ export type OrderClosedEvent = ((((Exclude<MerchantWebhookEnvelope & object, rea
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -2001,6 +2119,7 @@ export type OrderClosedEvent = ((((Exclude<MerchantWebhookEnvelope & object, rea
             "inventory_reservation_id"?: ((string) | (null));
             "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
             "invoice_id"?: ((string) | (null));
+            "is_on_payment_terms"?: ((boolean) | (null));
             "line_items"?: ((Array<OrderLineItemPreviousAttributes>) | (null));
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
@@ -2067,20 +2186,21 @@ export type OrderClosedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -2335,6 +2455,17 @@ export type OrderClosedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -2549,7 +2680,7 @@ export type OrderClosedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -2792,11 +2923,21 @@ export type OrderClosedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -3331,6 +3472,18 @@ export type OrderClosedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope
              * anyOf[2] (Value): null.
              */
             "invoice_id"?: ((string) | (null));
+            /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
             /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
@@ -3657,20 +3810,21 @@ export type OrderClosedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`. previous_attributes (Optional): object. Previous values of changed
-     * top-level fields in data.object, at this delivery's API version. Nested changes include the
-     * whole previous top-level value. A value is null when the field was absent before the change.
-     * Omitted when Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_payment_review_id (Optional): string or null. The earliest open
-     * or resolving payment review on this order's counted payments. `null` when no review is open
-     * or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials.
-     * previous_attributes.active_payment_review_id.anyOf[1] (Value): string. The earliest open or
-     * resolving payment review on this order's counted payments. `null` when no review is open or
-     * resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for
-     * buyer credentials. Always present with merchant credentials. Example:
-     * "rev_01KEZF7C00BVBQ00XDFNKB1EF6". previous_attributes.active_payment_review_id.anyOf[2]
-     * (Value): null. previous_attributes.authorization_amounts (Optional): {@link
+     * `setup_collection`, `invoice`. previous_attributes (Optional): object. Previous values of
+     * changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.active_payment_review_id (Optional): string or null. The
+     * earliest open or resolving payment review on this order's counted payments. `null` when no
+     * review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. previous_attributes.active_payment_review_id.anyOf[1] (Value):
+     * string. The earliest open or resolving payment review on this order's counted payments.
+     * `null` when no review is open or resolving. List reviews with GET
+     * /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present
+     * with merchant credentials. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     * previous_attributes.active_payment_review_id.anyOf[2] (Value): null.
+     * previous_attributes.authorization_amounts (Optional): {@link
      * OrderAuthorizationAmountsPreviousAttributes} or null. The amounts authorized and still
      * capturable on the order's payments. previous_attributes.authorization_amounts.anyOf[1]
      * (Value): {@link OrderAuthorizationAmountsPreviousAttributes}.
@@ -3925,6 +4079,17 @@ export type OrderClosedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
      * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
      * subscription renewal resumes payment on its order after stock becomes available. Example:
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4". previous_attributes.invoice_id.anyOf[2] (Value): null.
+     * previous_attributes.is_on_payment_terms (Optional): boolean or null. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[1] (Value): boolean. Whether the order is on
+     * payment terms: its invoice is issued, has a balance, and was due after the day it was
+     * issued. It follows the invoice, so it changes without advancing the order's `version`.
+     * `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+     * and an invoice that is paid, credited or written off.
+     * previous_attributes.is_on_payment_terms.anyOf[2] (Value): null.
      * previous_attributes.line_items (Optional): Array of {@link OrderLineItemPreviousAttributes}
      * or null. Items the order sells, each with its pricing, tax, and fulfillment quantities.
      * previous_attributes.line_items.anyOf[1] (Value): Array of {@link
@@ -4139,7 +4304,7 @@ export type OrderClosedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
         /**
@@ -4382,11 +4547,21 @@ export type OrderClosedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
          * invoice associated with this order. Null when the order has no linked invoice. A
          * replacement invoice updates this ID. Voiding an invoice preserves the link except when a
          * subscription renewal resumes payment on its order after stock becomes available.
-         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null. line_items
-         * (Optional): Array of {@link OrderLineItemPreviousAttributes} or null. Items the order
-         * sells, each with its pricing, tax, and fulfillment quantities. line_items.anyOf[1]
-         * (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order sells, each
-         * with its pricing, tax, and fulfillment quantities. line_items.anyOf[1][] (Value): {@link
+         * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". invoice_id.anyOf[2] (Value): null.
+         * is_on_payment_terms (Optional): boolean or null. Whether the order is on payment terms:
+         * its invoice is issued, has a balance, and was due after the day it was issued. It
+         * follows the invoice, so it changes without advancing the order's `version`. `false` for
+         * an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an
+         * invoice that is paid, credited or written off. is_on_payment_terms.anyOf[1] (Value):
+         * boolean. Whether the order is on payment terms: its invoice is issued, has a balance,
+         * and was due after the day it was issued. It follows the invoice, so it changes without
+         * advancing the order's `version`. `false` for an order with no invoice, a draft or voided
+         * invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+         * off. is_on_payment_terms.anyOf[2] (Value): null. line_items (Optional): Array of {@link
+         * OrderLineItemPreviousAttributes} or null. Items the order sells, each with its pricing,
+         * tax, and fulfillment quantities. line_items.anyOf[1] (Value): Array of {@link
+         * OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and
+         * fulfillment quantities. line_items.anyOf[1][] (Value): {@link
          * OrderLineItemPreviousAttributes}. line_items.anyOf[2] (Value): null. merchant_id
          * (Optional): string or null. ID of the merchant this resource belongs to.
          * merchant_id.anyOf[1] (Value): string. ID of the merchant this resource belongs to.
@@ -4922,6 +5097,18 @@ export type OrderClosedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object
              */
             "invoice_id"?: ((string) | (null));
             /**
+             * Whether the order is on payment terms: its invoice is issued, has a balance, and was
+             * due after the day it was issued. It follows the invoice, so it changes without
+             * advancing the order's `version`. `false` for an order with no invoice, a draft or
+             * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or
+             * written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its
+             * invoice is issued, has a balance, and was due after the day it was issued. It
+             * follows the invoice, so it changes without advancing the order's `version`. `false`
+             * for an order with no invoice, a draft or voided invoice, an invoice due on receipt,
+             * and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+             */
+            "is_on_payment_terms"?: ((boolean) | (null));
+            /**
              * Items the order sells, each with its pricing, tax, and fulfillment quantities.
              * anyOf[1] (Value): Array of {@link OrderLineItemPreviousAttributes}. Items the order
              * sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value):
@@ -5239,12 +5426,12 @@ export type OrderCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelop
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`.
+     * `setup_collection`, `invoice`.
      */
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
     };
@@ -5296,12 +5483,12 @@ export type OrderCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & objec
     /**
      *  object (Required): {@link WebhookOrder}. The resource snapshot, without expansions.
      * Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`,
-     * `setup_collection`.
+     * `setup_collection`, `invoice`.
      */
     "data"?: {
         /**
          * The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`,
-         * `active_payment_attempt`, `payment_collection`, `setup_collection`.
+         * `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
          */
         "object": WebhookOrder;
     };
@@ -7061,1147 +7248,3 @@ export type OrderEditChargeRefundPreviousAttributes = {
      */
     "refund_money"?: ((MoneyValuePreviousAttributes) | (null));
 };
-export type OrderEditCompletedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookOrderEdit;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "add_line_items"?: ((Array<OrderEditLineAdditionPreviousAttributes>) | (null));
-            "added_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "amount_due_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "canceled_at"?: ((string) | (null));
-            "cancellation_reason"?: (("merchant_request" | "expired" | "payment_disputed" | "payment_returned" | null | (string & {}))
-                | (null));
-            "charge_refunds"?: ((Array<OrderEditChargeRefundPreviousAttributes>) | (null));
-            "completed_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "expires_at"?: ((string) | (null));
-            "order_edit_id"?: ((string) | (null));
-            "order_id"?: ((string) | (null));
-            "payment_intent_id"?: ((string) | (null));
-            "reason"?: (("duplicate"
-                | "fraudulent"
-                | "requested_by_customer"
-                | "defective_product"
-                | "wrong_item_shipped"
-                | "never_received"
-                | "not_as_described"
-                | "arrived_too_late"
-                | "customer_changed_mind"
-                | "better_price_found"
-                | "accidental_order"
-                | "other"
-                | "out_of_stock"
-                | (string & {}))
-                | (null));
-            "refund_ids"?: ((Array<string>) | (null));
-            "refund_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "remove_line_items"?: ((Array<OrderEditLineRemovalPreviousAttributes>) | (null));
-            "removed_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "small_balance_adjustment_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "status"?: (("pending" | "completed" | "canceled" | (string & {})) | (null));
-            "supported_actions"?: ((Array<"cancel" | "retry" | (string & {})>) | (null));
-            "unrefunded_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "order_edit.completed";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookOrderEdit;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "add_line_items"?: ((Array<OrderEditLineAdditionPreviousAttributes>) | (null));
-            "added_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "amount_due_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "canceled_at"?: ((string) | (null));
-            "cancellation_reason"?: (("merchant_request" | "expired" | "payment_disputed" | "payment_returned" | null | (string & {}))
-                | (null));
-            "charge_refunds"?: ((Array<OrderEditChargeRefundPreviousAttributes>) | (null));
-            "completed_at"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "expires_at"?: ((string) | (null));
-            "order_edit_id"?: ((string) | (null));
-            "order_id"?: ((string) | (null));
-            "payment_intent_id"?: ((string) | (null));
-            "reason"?: (("duplicate"
-                | "fraudulent"
-                | "requested_by_customer"
-                | "defective_product"
-                | "wrong_item_shipped"
-                | "never_received"
-                | "not_as_described"
-                | "arrived_too_late"
-                | "customer_changed_mind"
-                | "better_price_found"
-                | "accidental_order"
-                | "other"
-                | "out_of_stock"
-                | (string & {}))
-                | (null));
-            "refund_ids"?: ((Array<string>) | (null));
-            "refund_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "remove_line_items"?: ((Array<OrderEditLineRemovalPreviousAttributes>) | (null));
-            "removed_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "small_balance_adjustment_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "status"?: (("pending" | "completed" | "canceled" | (string & {})) | (null));
-            "supported_actions"?: ((Array<"cancel" | "retry" | (string & {})>) | (null));
-            "unrefunded_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "order_edit.completed";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "order_edit.completed";
-});
-/**
- * The `order_edit.completed` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type OrderEditCompletedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookOrderEdit}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `note`. previous_attributes (Optional): object. Previous values
-     * of changed top-level fields in data.object, at this delivery's API version. Nested changes
-     * include the whole previous top-level value. A value is null when the field was absent before
-     * the change. Omitted when Flint did not record the previous state, including synthetic test
-     * events. previous_attributes.add_line_items (Optional): Array of {@link
-     * OrderEditLineAdditionPreviousAttributes} or null. Added order lines, in request order, with
-     * their quantities and values frozen at creation. Empty when the edit added nothing.
-     * previous_attributes.add_line_items.anyOf[1] (Value): Array of {@link
-     * OrderEditLineAdditionPreviousAttributes}. Added order lines, in request order, with their
-     * quantities and values frozen at creation. Empty when the edit added nothing.
-     * previous_attributes.add_line_items.anyOf[1][] (Value): {@link
-     * OrderEditLineAdditionPreviousAttributes}. previous_attributes.add_line_items.anyOf[2]
-     * (Value): null. previous_attributes.added_total_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. The cost of the added lines: the sum of
-     * add_line_items[].total_money. Zero when the edit added nothing.
-     * previous_attributes.added_total_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.added_total_money.anyOf[2] (Value): null.
-     * previous_attributes.amount_due_money (Optional): {@link MoneyValuePreviousAttributes} or
-     * null. What the added lines cost beyond the removed value and released charges, tax included,
-     * frozen when the edit was created. Zero when the edit had no balance.
-     * previous_attributes.amount_due_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.amount_due_money.anyOf[2] (Value): null. previous_attributes.canceled_at
-     * (Optional): string or null. When the edit was canceled. `null` when the edit is not
-     * canceled. previous_attributes.canceled_at.anyOf[1] (Value): string. When the edit was
-     * canceled. `null` when the edit is not canceled. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.canceled_at.anyOf[2] (Value): null.
-     * previous_attributes.cancellation_reason (Optional): string or null. Why the edit was
-     * canceled. `null` when the edit is not canceled. Value enum: "merchant_request", "expired",
-     * "payment_disputed", "payment_returned", null.
-     * previous_attributes.cancellation_reason.anyOf[1] (Value): string. Why the edit was canceled.
-     * `null` when the edit is not canceled. Value enum: "merchant_request", "expired",
-     * "payment_disputed", "payment_returned", null.
-     * previous_attributes.cancellation_reason.anyOf[2] (Value): null.
-     * previous_attributes.charge_refunds (Optional): Array of {@link
-     * OrderEditChargeRefundPreviousAttributes} or null. Charges released by this edit, frozen at
-     * creation. Empty when no charges were released. previous_attributes.charge_refunds.anyOf[1]
-     * (Value): Array of {@link OrderEditChargeRefundPreviousAttributes}. Charges released by this
-     * edit, frozen at creation. Empty when no charges were released.
-     * previous_attributes.charge_refunds.anyOf[1][] (Value): {@link
-     * OrderEditChargeRefundPreviousAttributes}. previous_attributes.charge_refunds.anyOf[2]
-     * (Value): null. previous_attributes.completed_at (Optional): string or null. When the item
-     * changes were applied to the order. `null` when the edit is pending or canceled.
-     * previous_attributes.completed_at.anyOf[1] (Value): string. When the item changes were
-     * applied to the order. `null` when the edit is pending or canceled. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". previous_attributes.completed_at.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the edit was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the edit was created. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.expires_at (Optional): string or null. When Flint cancels the edit
-     * if the balance isn't paid. `null` when the edit never had a balance.
-     * previous_attributes.expires_at.anyOf[1] (Value): string. When Flint cancels the edit if the
-     * balance isn't paid. `null` when the edit never had a balance. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2] (Value): null.
-     * previous_attributes.order_edit_id (Optional): string or null. Stable ID of this order edit.
-     * previous_attributes.order_edit_id.anyOf[1] (Value): string. Stable ID of this order edit.
-     * pattern: ^oed_[0-9A-HJKMNP-TV-Z]{26}$. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
-     * previous_attributes.order_edit_id.anyOf[2] (Value): null. previous_attributes.order_id
-     * (Optional): string or null. The order this edit belongs to.
-     * previous_attributes.order_id.anyOf[1] (Value): string. The order this edit belongs to.
-     * Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value):
-     * null. previous_attributes.payment_intent_id (Optional): string or null. The payment intent
-     * that collects amount_due_money. Confirm it to pay the balance. `null` when the edit has no
-     * balance, and for a moment while Flint is still creating it.
-     * previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment intent that
-     * collects amount_due_money. Confirm it to pay the balance. `null` when the edit has no
-     * balance, and for a moment while Flint is still creating it. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R". previous_attributes.payment_intent_id.anyOf[2] (Value):
-     * null. previous_attributes.reason (Optional): string or null. Reason for the edit and its
-     * refund. Value enum: "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-     * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-     * "customer_changed_mind", "better_price_found", "accidental_order", "other", "out_of_stock".
-     * previous_attributes.reason.anyOf[1] (Value): string. Reason for the edit and its refund.
-     * Value enum: "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-     * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-     * "customer_changed_mind", "better_price_found", "accidental_order", "other", "out_of_stock".
-     * previous_attributes.reason.anyOf[2] (Value): null. previous_attributes.refund_ids
-     * (Optional): Array of string or null. Refunds created for this edit. Empty when no refund is
-     * needed or processing has not created it yet. previous_attributes.refund_ids.anyOf[1]
-     * (Value): Array of string. Refunds created for this edit. Empty when no refund is needed or
-     * processing has not created it yet. previous_attributes.refund_ids.anyOf[1][] (Value):
-     * string. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". previous_attributes.refund_ids.anyOf[2]
-     * (Value): null. previous_attributes.refund_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Money to refund after the removed value and released
-     * charges pay for added lines. May be zero; an edit with no refund money creates no refund.
-     * previous_attributes.refund_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.refund_money.anyOf[2] (Value): null.
-     * previous_attributes.remove_line_items (Optional): Array of {@link
-     * OrderEditLineRemovalPreviousAttributes} or null. Removed units and their refund amounts
-     * frozen at creation. previous_attributes.remove_line_items.anyOf[1] (Value): Array of {@link
-     * OrderEditLineRemovalPreviousAttributes}. Removed units and their refund amounts frozen at
-     * creation. previous_attributes.remove_line_items.anyOf[1][] (Value): {@link
-     * OrderEditLineRemovalPreviousAttributes}. previous_attributes.remove_line_items.anyOf[2]
-     * (Value): null. previous_attributes.removed_total_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. The value of the removed units: the sum of
-     * remove_line_items[].total_money. previous_attributes.removed_total_money.anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. previous_attributes.removed_total_money.anyOf[2]
-     * (Value): null. previous_attributes.small_balance_adjustment_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Signed noncash adjustment: positive for an edit
-     * balance below the payment minimum, negative when removing previously absorbed value.
-     * Included in settlement_amounts.written_off_money, never paid or refundable.
-     * previous_attributes.small_balance_adjustment_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.small_balance_adjustment_money.anyOf[2]
-     * (Value): null. previous_attributes.status (Optional): string or null. Pending while waiting
-     * for a balance payment, completed once the item changes are applied, or canceled when it ends
-     * without changing the order. Refund processing has its own status on each refund. Value enum:
-     * "pending", "completed", "canceled". previous_attributes.status.anyOf[1] (Value): string.
-     * Pending while waiting for a balance payment, completed once the item changes are applied, or
-     * canceled when it ends without changing the order. Refund processing has its own status on
-     * each refund. Value enum: "pending", "completed", "canceled".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
-     * (Optional): Array of string or null. Contains cancel while pending and the payment is
-     * neither processing nor succeeded. Contains retry when unrefunded_money is positive and no
-     * linked refund is pending. Empty while Flint is still processing the original refund before
-     * any linked refund exists; retry becomes available if that processing ends without a refund.
-     * Independent of caller permissions. [] enum: "cancel", "retry".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Contains cancel
-     * while pending and the payment is neither processing nor succeeded. Contains retry when
-     * unrefunded_money is positive and no linked refund is pending. Empty while Flint is still
-     * processing the original refund before any linked refund exists; retry becomes available if
-     * that processing ends without a refund. Independent of caller permissions. [] enum: "cancel",
-     * "retry". previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
-     * "cancel", "retry". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.unrefunded_money (Optional): {@link MoneyValuePreviousAttributes} or
-     * null. Frozen refund money not covered by pending or succeeded allocations from refunds
-     * linked to this edit. Failed allocations do not reduce it.
-     * previous_attributes.unrefunded_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.unrefunded_money.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. The counter advances when status, payment_intent_id,
-     * completed_at, canceled_at or cancellation_reason change.
-     * previous_attributes.version.anyOf[1] (Value): integer. The counter advances when status,
-     * payment_intent_id, completed_at, canceled_at or cancellation_reason change. Format: uint64.
-     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `note`. */
-        "object": WebhookOrderEdit;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. add_line_items (Optional): Array of {@link
-         * OrderEditLineAdditionPreviousAttributes} or null. Added order lines, in request order,
-         * with their quantities and values frozen at creation. Empty when the edit added nothing.
-         * add_line_items.anyOf[1] (Value): Array of {@link
-         * OrderEditLineAdditionPreviousAttributes}. Added order lines, in request order, with
-         * their quantities and values frozen at creation. Empty when the edit added nothing.
-         * add_line_items.anyOf[1][] (Value): {@link OrderEditLineAdditionPreviousAttributes}.
-         * add_line_items.anyOf[2] (Value): null. added_total_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. The cost of the added lines: the sum of
-         * add_line_items[].total_money. Zero when the edit added nothing.
-         * added_total_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * added_total_money.anyOf[2] (Value): null. amount_due_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. What the added lines cost beyond the removed
-         * value and released charges, tax included, frozen when the edit was created. Zero when
-         * the edit had no balance. amount_due_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. amount_due_money.anyOf[2] (Value): null. canceled_at
-         * (Optional): string or null. When the edit was canceled. `null` when the edit is not
-         * canceled. canceled_at.anyOf[1] (Value): string. When the edit was canceled. `null` when
-         * the edit is not canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * canceled_at.anyOf[2] (Value): null. cancellation_reason (Optional): string or null. Why
-         * the edit was canceled. `null` when the edit is not canceled. Value enum:
-         * "merchant_request", "expired", "payment_disputed", "payment_returned", null.
-         * cancellation_reason.anyOf[1] (Value): string. Why the edit was canceled. `null` when the
-         * edit is not canceled. Value enum: "merchant_request", "expired", "payment_disputed",
-         * "payment_returned", null. cancellation_reason.anyOf[2] (Value): null. charge_refunds
-         * (Optional): Array of {@link OrderEditChargeRefundPreviousAttributes} or null. Charges
-         * released by this edit, frozen at creation. Empty when no charges were released.
-         * charge_refunds.anyOf[1] (Value): Array of {@link
-         * OrderEditChargeRefundPreviousAttributes}. Charges released by this edit, frozen at
-         * creation. Empty when no charges were released. charge_refunds.anyOf[1][] (Value): {@link
-         * OrderEditChargeRefundPreviousAttributes}. charge_refunds.anyOf[2] (Value): null.
-         * completed_at (Optional): string or null. When the item changes were applied to the
-         * order. `null` when the edit is pending or canceled. completed_at.anyOf[1] (Value):
-         * string. When the item changes were applied to the order. `null` when the edit is pending
-         * or canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". completed_at.anyOf[2]
-         * (Value): null. created_at (Optional): string or null. When the edit was created.
-         * created_at.anyOf[1] (Value): string. When the edit was created. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. expires_at
-         * (Optional): string or null. When Flint cancels the edit if the balance isn't paid.
-         * `null` when the edit never had a balance. expires_at.anyOf[1] (Value): string. When
-         * Flint cancels the edit if the balance isn't paid. `null` when the edit never had a
-         * balance. Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at.anyOf[2]
-         * (Value): null. order_edit_id (Optional): string or null. Stable ID of this order edit.
-         * order_edit_id.anyOf[1] (Value): string. Stable ID of this order edit. pattern:
-         * ^oed_[0-9A-HJKMNP-TV-Z]{26}$. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
-         * order_edit_id.anyOf[2] (Value): null. order_id (Optional): string or null. The order
-         * this edit belongs to. order_id.anyOf[1] (Value): string. The order this edit belongs to.
-         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
-         * payment_intent_id (Optional): string or null. The payment intent that collects
-         * amount_due_money. Confirm it to pay the balance. `null` when the edit has no balance,
-         * and for a moment while Flint is still creating it. payment_intent_id.anyOf[1] (Value):
-         * string. The payment intent that collects amount_due_money. Confirm it to pay the
-         * balance. `null` when the edit has no balance, and for a moment while Flint is still
-         * creating it. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2]
-         * (Value): null. reason (Optional): string or null. Reason for the edit and its refund.
-         * Value enum: "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-         * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-         * "customer_changed_mind", "better_price_found", "accidental_order", "other",
-         * "out_of_stock". reason.anyOf[1] (Value): string. Reason for the edit and its refund.
-         * Value enum: "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-         * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-         * "customer_changed_mind", "better_price_found", "accidental_order", "other",
-         * "out_of_stock". reason.anyOf[2] (Value): null. refund_ids (Optional): Array of string or
-         * null. Refunds created for this edit. Empty when no refund is needed or processing has
-         * not created it yet. refund_ids.anyOf[1] (Value): Array of string. Refunds created for
-         * this edit. Empty when no refund is needed or processing has not created it yet.
-         * refund_ids.anyOf[1][] (Value): string. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-         * refund_ids.anyOf[2] (Value): null. refund_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Money to refund after the removed value and
-         * released charges pay for added lines. May be zero; an edit with no refund money creates
-         * no refund. refund_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * refund_money.anyOf[2] (Value): null. remove_line_items (Optional): Array of {@link
-         * OrderEditLineRemovalPreviousAttributes} or null. Removed units and their refund amounts
-         * frozen at creation. remove_line_items.anyOf[1] (Value): Array of {@link
-         * OrderEditLineRemovalPreviousAttributes}. Removed units and their refund amounts frozen
-         * at creation. remove_line_items.anyOf[1][] (Value): {@link
-         * OrderEditLineRemovalPreviousAttributes}. remove_line_items.anyOf[2] (Value): null.
-         * removed_total_money (Optional): {@link MoneyValuePreviousAttributes} or null. The value
-         * of the removed units: the sum of remove_line_items[].total_money.
-         * removed_total_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * removed_total_money.anyOf[2] (Value): null. small_balance_adjustment_money (Optional):
-         * {@link MoneyValuePreviousAttributes} or null. Signed noncash adjustment: positive for an
-         * edit balance below the payment minimum, negative when removing previously absorbed
-         * value. Included in settlement_amounts.written_off_money, never paid or refundable.
-         * small_balance_adjustment_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * small_balance_adjustment_money.anyOf[2] (Value): null. status (Optional): string or
-         * null. Pending while waiting for a balance payment, completed once the item changes are
-         * applied, or canceled when it ends without changing the order. Refund processing has its
-         * own status on each refund. Value enum: "pending", "completed", "canceled".
-         * status.anyOf[1] (Value): string. Pending while waiting for a balance payment, completed
-         * once the item changes are applied, or canceled when it ends without changing the order.
-         * Refund processing has its own status on each refund. Value enum: "pending", "completed",
-         * "canceled". status.anyOf[2] (Value): null. supported_actions (Optional): Array of string
-         * or null. Contains cancel while pending and the payment is neither processing nor
-         * succeeded. Contains retry when unrefunded_money is positive and no linked refund is
-         * pending. Empty while Flint is still processing the original refund before any linked
-         * refund exists; retry becomes available if that processing ends without a refund.
-         * Independent of caller permissions. [] enum: "cancel", "retry".
-         * supported_actions.anyOf[1] (Value): Array of string. Contains cancel while pending and
-         * the payment is neither processing nor succeeded. Contains retry when unrefunded_money is
-         * positive and no linked refund is pending. Empty while Flint is still processing the
-         * original refund before any linked refund exists; retry becomes available if that
-         * processing ends without a refund. Independent of caller permissions. [] enum: "cancel",
-         * "retry". supported_actions.anyOf[1][] (Value): string. Value enum: "cancel", "retry".
-         * supported_actions.anyOf[2] (Value): null. unrefunded_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Frozen refund money not covered by pending or
-         * succeeded allocations from refunds linked to this edit. Failed allocations do not reduce
-         * it. unrefunded_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * unrefunded_money.anyOf[2] (Value): null. version (Optional): integer or null. The
-         * counter advances when status, payment_intent_id, completed_at, canceled_at or
-         * cancellation_reason change. version.anyOf[1] (Value): integer. The counter advances when
-         * status, payment_intent_id, completed_at, canceled_at or cancellation_reason change.
-         * Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Added order lines, in request order, with their quantities and values frozen at
-             * creation. Empty when the edit added nothing. anyOf[1] (Value): Array of {@link
-             * OrderEditLineAdditionPreviousAttributes}. Added order lines, in request order, with
-             * their quantities and values frozen at creation. Empty when the edit added nothing.
-             * anyOf[1][] (Value): {@link OrderEditLineAdditionPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "add_line_items"?: ((Array<OrderEditLineAdditionPreviousAttributes>) | (null));
-            /**
-             * The cost of the added lines: the sum of add_line_items[].total_money. Zero when the
-             * edit added nothing. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "added_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * What the added lines cost beyond the removed value and released charges, tax
-             * included, frozen when the edit was created. Zero when the edit had no balance.
-             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "amount_due_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * When the edit was canceled. `null` when the edit is not canceled. anyOf[1] (Value):
-             * string. When the edit was canceled. `null` when the edit is not canceled. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "canceled_at"?: ((string) | (null));
-            /**
-             * Why the edit was canceled. `null` when the edit is not canceled. Value enum:
-             * "merchant_request", "expired", "payment_disputed", "payment_returned", null.
-             * anyOf[1] (Value): string. Why the edit was canceled. `null` when the edit is not
-             * canceled. Value enum: "merchant_request", "expired", "payment_disputed",
-             * "payment_returned", null. anyOf[2] (Value): null.
-             */
-            "cancellation_reason"?: (("merchant_request" | "expired" | "payment_disputed" | "payment_returned" | null | (string & {}))
-                | (null));
-            /**
-             * Charges released by this edit, frozen at creation. Empty when no charges were
-             * released. anyOf[1] (Value): Array of {@link
-             * OrderEditChargeRefundPreviousAttributes}. Charges released by this edit, frozen at
-             * creation. Empty when no charges were released. anyOf[1][] (Value): {@link
-             * OrderEditChargeRefundPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "charge_refunds"?: ((Array<OrderEditChargeRefundPreviousAttributes>) | (null));
-            /**
-             * When the item changes were applied to the order. `null` when the edit is pending or
-             * canceled. anyOf[1] (Value): string. When the item changes were applied to the order.
-             * `null` when the edit is pending or canceled. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "completed_at"?: ((string) | (null));
-            /**
-             * When the edit was created. anyOf[1] (Value): string. When the edit was created.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * When Flint cancels the edit if the balance isn't paid. `null` when the edit never
-             * had a balance. anyOf[1] (Value): string. When Flint cancels the edit if the balance
-             * isn't paid. `null` when the edit never had a balance. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "expires_at"?: ((string) | (null));
-            /**
-             * Stable ID of this order edit. anyOf[1] (Value): string. Stable ID of this order
-             * edit. pattern: ^oed_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-             * "oed_01KEZF7C00A6BQ4TBGWFDJ944A". anyOf[2] (Value): null.
-             */
-            "order_edit_id"?: ((string) | (null));
-            /**
-             * The order this edit belongs to. anyOf[1] (Value): string. The order this edit
-             * belongs to. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * The payment intent that collects amount_due_money. Confirm it to pay the balance.
-             * `null` when the edit has no balance, and for a moment while Flint is still creating
-             * it. anyOf[1] (Value): string. The payment intent that collects amount_due_money.
-             * Confirm it to pay the balance. `null` when the edit has no balance, and for a moment
-             * while Flint is still creating it. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2]
-             * (Value): null.
-             */
-            "payment_intent_id"?: ((string) | (null));
-            /**
-             * Reason for the edit and its refund. Value enum: "duplicate", "fraudulent",
-             * "requested_by_customer", "defective_product", "wrong_item_shipped",
-             * "never_received", "not_as_described", "arrived_too_late", "customer_changed_mind",
-             * "better_price_found", "accidental_order", "other", "out_of_stock". anyOf[1] (Value):
-             * string. Reason for the edit and its refund. Value enum: "duplicate", "fraudulent",
-             * "requested_by_customer", "defective_product", "wrong_item_shipped",
-             * "never_received", "not_as_described", "arrived_too_late", "customer_changed_mind",
-             * "better_price_found", "accidental_order", "other", "out_of_stock". anyOf[2] (Value):
-             * null.
-             */
-            "reason"?: (("duplicate"
-                | "fraudulent"
-                | "requested_by_customer"
-                | "defective_product"
-                | "wrong_item_shipped"
-                | "never_received"
-                | "not_as_described"
-                | "arrived_too_late"
-                | "customer_changed_mind"
-                | "better_price_found"
-                | "accidental_order"
-                | "other"
-                | "out_of_stock"
-                | (string & {}))
-                | (null));
-            /**
-             * Refunds created for this edit. Empty when no refund is needed or processing has not
-             * created it yet. anyOf[1] (Value): Array of string. Refunds created for this edit.
-             * Empty when no refund is needed or processing has not created it yet. anyOf[1][]
-             * (Value): string. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
-             */
-            "refund_ids"?: ((Array<string>) | (null));
-            /**
-             * Money to refund after the removed value and released charges pay for added lines.
-             * May be zero; an edit with no refund money creates no refund. anyOf[1] (Value):
-             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "refund_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Removed units and their refund amounts frozen at creation. anyOf[1] (Value): Array
-             * of {@link OrderEditLineRemovalPreviousAttributes}. Removed units and their refund
-             * amounts frozen at creation. anyOf[1][] (Value): {@link
-             * OrderEditLineRemovalPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "remove_line_items"?: ((Array<OrderEditLineRemovalPreviousAttributes>) | (null));
-            /**
-             * The value of the removed units: the sum of remove_line_items[].total_money. anyOf[1]
-             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "removed_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Signed noncash adjustment: positive for an edit balance below the payment minimum,
-             * negative when removing previously absorbed value. Included in
-             * settlement_amounts.written_off_money, never paid or refundable. anyOf[1] (Value):
-             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "small_balance_adjustment_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Pending while waiting for a balance payment, completed once the item changes are
-             * applied, or canceled when it ends without changing the order. Refund processing has
-             * its own status on each refund. Value enum: "pending", "completed", "canceled".
-             * anyOf[1] (Value): string. Pending while waiting for a balance payment, completed
-             * once the item changes are applied, or canceled when it ends without changing the
-             * order. Refund processing has its own status on each refund. Value enum: "pending",
-             * "completed", "canceled". anyOf[2] (Value): null.
-             */
-            "status"?: (("pending" | "completed" | "canceled" | (string & {})) | (null));
-            /**
-             * Contains cancel while pending and the payment is neither processing nor succeeded.
-             * Contains retry when unrefunded_money is positive and no linked refund is pending.
-             * Empty while Flint is still processing the original refund before any linked refund
-             * exists; retry becomes available if that processing ends without a refund.
-             * Independent of caller permissions. [] enum: "cancel", "retry". anyOf[1] (Value):
-             * Array of string. Contains cancel while pending and the payment is neither processing
-             * nor succeeded. Contains retry when unrefunded_money is positive and no linked refund
-             * is pending. Empty while Flint is still processing the original refund before any
-             * linked refund exists; retry becomes available if that processing ends without a
-             * refund. Independent of caller permissions. [] enum: "cancel", "retry". anyOf[1][]
-             * (Value): string. Value enum: "cancel", "retry". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"cancel" | "retry" | (string & {})>) | (null));
-            /**
-             * Frozen refund money not covered by pending or succeeded allocations from refunds
-             * linked to this edit. Failed allocations do not reduce it. anyOf[1] (Value): {@link
-             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unrefunded_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * The counter advances when status, payment_intent_id, completed_at, canceled_at or
-             * cancellation_reason change. anyOf[1] (Value): integer. The counter advances when
-             * status, payment_intent_id, completed_at, canceled_at or cancellation_reason change.
-             * Format: uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "order_edit.completed". */
-    "event_type"?: "order_edit.completed";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `order_edit.completed` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type OrderEditCompletedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookOrderEdit}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `note`. previous_attributes (Optional): object. Previous values
-     * of changed top-level fields in data.object, at this delivery's API version. Nested changes
-     * include the whole previous top-level value. A value is null when the field was absent before
-     * the change. Omitted when Flint did not record the previous state, including synthetic test
-     * events. previous_attributes.add_line_items (Optional): Array of {@link
-     * OrderEditLineAdditionPreviousAttributes} or null. Added order lines, in request order, with
-     * their quantities and values frozen at creation. Empty when the edit added nothing.
-     * previous_attributes.add_line_items.anyOf[1] (Value): Array of {@link
-     * OrderEditLineAdditionPreviousAttributes}. Added order lines, in request order, with their
-     * quantities and values frozen at creation. Empty when the edit added nothing.
-     * previous_attributes.add_line_items.anyOf[1][] (Value): {@link
-     * OrderEditLineAdditionPreviousAttributes}. previous_attributes.add_line_items.anyOf[2]
-     * (Value): null. previous_attributes.added_total_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. The cost of the added lines: the sum of
-     * add_line_items[].total_money. Zero when the edit added nothing.
-     * previous_attributes.added_total_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.added_total_money.anyOf[2] (Value): null.
-     * previous_attributes.amount_due_money (Optional): {@link MoneyValuePreviousAttributes} or
-     * null. What the added lines cost beyond the removed value and released charges, tax included,
-     * frozen when the edit was created. Zero when the edit had no balance.
-     * previous_attributes.amount_due_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.amount_due_money.anyOf[2] (Value): null. previous_attributes.canceled_at
-     * (Optional): string or null. When the edit was canceled. `null` when the edit is not
-     * canceled. previous_attributes.canceled_at.anyOf[1] (Value): string. When the edit was
-     * canceled. `null` when the edit is not canceled. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.canceled_at.anyOf[2] (Value): null.
-     * previous_attributes.cancellation_reason (Optional): string or null. Why the edit was
-     * canceled. `null` when the edit is not canceled. Value enum: "merchant_request", "expired",
-     * "payment_disputed", "payment_returned", null.
-     * previous_attributes.cancellation_reason.anyOf[1] (Value): string. Why the edit was canceled.
-     * `null` when the edit is not canceled. Value enum: "merchant_request", "expired",
-     * "payment_disputed", "payment_returned", null.
-     * previous_attributes.cancellation_reason.anyOf[2] (Value): null.
-     * previous_attributes.charge_refunds (Optional): Array of {@link
-     * OrderEditChargeRefundPreviousAttributes} or null. Charges released by this edit, frozen at
-     * creation. Empty when no charges were released. previous_attributes.charge_refunds.anyOf[1]
-     * (Value): Array of {@link OrderEditChargeRefundPreviousAttributes}. Charges released by this
-     * edit, frozen at creation. Empty when no charges were released.
-     * previous_attributes.charge_refunds.anyOf[1][] (Value): {@link
-     * OrderEditChargeRefundPreviousAttributes}. previous_attributes.charge_refunds.anyOf[2]
-     * (Value): null. previous_attributes.completed_at (Optional): string or null. When the item
-     * changes were applied to the order. `null` when the edit is pending or canceled.
-     * previous_attributes.completed_at.anyOf[1] (Value): string. When the item changes were
-     * applied to the order. `null` when the edit is pending or canceled. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". previous_attributes.completed_at.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When the edit was created.
-     * previous_attributes.created_at.anyOf[1] (Value): string. When the edit was created. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.expires_at (Optional): string or null. When Flint cancels the edit
-     * if the balance isn't paid. `null` when the edit never had a balance.
-     * previous_attributes.expires_at.anyOf[1] (Value): string. When Flint cancels the edit if the
-     * balance isn't paid. `null` when the edit never had a balance. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.expires_at.anyOf[2] (Value): null.
-     * previous_attributes.order_edit_id (Optional): string or null. Stable ID of this order edit.
-     * previous_attributes.order_edit_id.anyOf[1] (Value): string. Stable ID of this order edit.
-     * pattern: ^oed_[0-9A-HJKMNP-TV-Z]{26}$. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
-     * previous_attributes.order_edit_id.anyOf[2] (Value): null. previous_attributes.order_id
-     * (Optional): string or null. The order this edit belongs to.
-     * previous_attributes.order_id.anyOf[1] (Value): string. The order this edit belongs to.
-     * Example: "ord_01KEZF7C0054GQKJ142A8X367A". previous_attributes.order_id.anyOf[2] (Value):
-     * null. previous_attributes.payment_intent_id (Optional): string or null. The payment intent
-     * that collects amount_due_money. Confirm it to pay the balance. `null` when the edit has no
-     * balance, and for a moment while Flint is still creating it.
-     * previous_attributes.payment_intent_id.anyOf[1] (Value): string. The payment intent that
-     * collects amount_due_money. Confirm it to pay the balance. `null` when the edit has no
-     * balance, and for a moment while Flint is still creating it. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R". previous_attributes.payment_intent_id.anyOf[2] (Value):
-     * null. previous_attributes.reason (Optional): string or null. Reason for the edit and its
-     * refund. Value enum: "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-     * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-     * "customer_changed_mind", "better_price_found", "accidental_order", "other", "out_of_stock".
-     * previous_attributes.reason.anyOf[1] (Value): string. Reason for the edit and its refund.
-     * Value enum: "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-     * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-     * "customer_changed_mind", "better_price_found", "accidental_order", "other", "out_of_stock".
-     * previous_attributes.reason.anyOf[2] (Value): null. previous_attributes.refund_ids
-     * (Optional): Array of string or null. Refunds created for this edit. Empty when no refund is
-     * needed or processing has not created it yet. previous_attributes.refund_ids.anyOf[1]
-     * (Value): Array of string. Refunds created for this edit. Empty when no refund is needed or
-     * processing has not created it yet. previous_attributes.refund_ids.anyOf[1][] (Value):
-     * string. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". previous_attributes.refund_ids.anyOf[2]
-     * (Value): null. previous_attributes.refund_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Money to refund after the removed value and released
-     * charges pay for added lines. May be zero; an edit with no refund money creates no refund.
-     * previous_attributes.refund_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.refund_money.anyOf[2] (Value): null.
-     * previous_attributes.remove_line_items (Optional): Array of {@link
-     * OrderEditLineRemovalPreviousAttributes} or null. Removed units and their refund amounts
-     * frozen at creation. previous_attributes.remove_line_items.anyOf[1] (Value): Array of {@link
-     * OrderEditLineRemovalPreviousAttributes}. Removed units and their refund amounts frozen at
-     * creation. previous_attributes.remove_line_items.anyOf[1][] (Value): {@link
-     * OrderEditLineRemovalPreviousAttributes}. previous_attributes.remove_line_items.anyOf[2]
-     * (Value): null. previous_attributes.removed_total_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. The value of the removed units: the sum of
-     * remove_line_items[].total_money. previous_attributes.removed_total_money.anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. previous_attributes.removed_total_money.anyOf[2]
-     * (Value): null. previous_attributes.small_balance_adjustment_money (Optional): {@link
-     * MoneyValuePreviousAttributes} or null. Signed noncash adjustment: positive for an edit
-     * balance below the payment minimum, negative when removing previously absorbed value.
-     * Included in settlement_amounts.written_off_money, never paid or refundable.
-     * previous_attributes.small_balance_adjustment_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.small_balance_adjustment_money.anyOf[2]
-     * (Value): null. previous_attributes.status (Optional): string or null. Pending while waiting
-     * for a balance payment, completed once the item changes are applied, or canceled when it ends
-     * without changing the order. Refund processing has its own status on each refund. Value enum:
-     * "pending", "completed", "canceled". previous_attributes.status.anyOf[1] (Value): string.
-     * Pending while waiting for a balance payment, completed once the item changes are applied, or
-     * canceled when it ends without changing the order. Refund processing has its own status on
-     * each refund. Value enum: "pending", "completed", "canceled".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.supported_actions
-     * (Optional): Array of string or null. Contains cancel while pending and the payment is
-     * neither processing nor succeeded. Contains retry when unrefunded_money is positive and no
-     * linked refund is pending. Empty while Flint is still processing the original refund before
-     * any linked refund exists; retry becomes available if that processing ends without a refund.
-     * Independent of caller permissions. [] enum: "cancel", "retry".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Contains cancel
-     * while pending and the payment is neither processing nor succeeded. Contains retry when
-     * unrefunded_money is positive and no linked refund is pending. Empty while Flint is still
-     * processing the original refund before any linked refund exists; retry becomes available if
-     * that processing ends without a refund. Independent of caller permissions. [] enum: "cancel",
-     * "retry". previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum:
-     * "cancel", "retry". previous_attributes.supported_actions.anyOf[2] (Value): null.
-     * previous_attributes.unrefunded_money (Optional): {@link MoneyValuePreviousAttributes} or
-     * null. Frozen refund money not covered by pending or succeeded allocations from refunds
-     * linked to this edit. Failed allocations do not reduce it.
-     * previous_attributes.unrefunded_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.unrefunded_money.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. The counter advances when status, payment_intent_id,
-     * completed_at, canceled_at or cancellation_reason change.
-     * previous_attributes.version.anyOf[1] (Value): integer. The counter advances when status,
-     * payment_intent_id, completed_at, canceled_at or cancellation_reason change. Format: uint64.
-     * minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `note`. */
-        "object": WebhookOrderEdit;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. add_line_items (Optional): Array of {@link
-         * OrderEditLineAdditionPreviousAttributes} or null. Added order lines, in request order,
-         * with their quantities and values frozen at creation. Empty when the edit added nothing.
-         * add_line_items.anyOf[1] (Value): Array of {@link
-         * OrderEditLineAdditionPreviousAttributes}. Added order lines, in request order, with
-         * their quantities and values frozen at creation. Empty when the edit added nothing.
-         * add_line_items.anyOf[1][] (Value): {@link OrderEditLineAdditionPreviousAttributes}.
-         * add_line_items.anyOf[2] (Value): null. added_total_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. The cost of the added lines: the sum of
-         * add_line_items[].total_money. Zero when the edit added nothing.
-         * added_total_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * added_total_money.anyOf[2] (Value): null. amount_due_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. What the added lines cost beyond the removed
-         * value and released charges, tax included, frozen when the edit was created. Zero when
-         * the edit had no balance. amount_due_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. amount_due_money.anyOf[2] (Value): null. canceled_at
-         * (Optional): string or null. When the edit was canceled. `null` when the edit is not
-         * canceled. canceled_at.anyOf[1] (Value): string. When the edit was canceled. `null` when
-         * the edit is not canceled. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * canceled_at.anyOf[2] (Value): null. cancellation_reason (Optional): string or null. Why
-         * the edit was canceled. `null` when the edit is not canceled. Value enum:
-         * "merchant_request", "expired", "payment_disputed", "payment_returned", null.
-         * cancellation_reason.anyOf[1] (Value): string. Why the edit was canceled. `null` when the
-         * edit is not canceled. Value enum: "merchant_request", "expired", "payment_disputed",
-         * "payment_returned", null. cancellation_reason.anyOf[2] (Value): null. charge_refunds
-         * (Optional): Array of {@link OrderEditChargeRefundPreviousAttributes} or null. Charges
-         * released by this edit, frozen at creation. Empty when no charges were released.
-         * charge_refunds.anyOf[1] (Value): Array of {@link
-         * OrderEditChargeRefundPreviousAttributes}. Charges released by this edit, frozen at
-         * creation. Empty when no charges were released. charge_refunds.anyOf[1][] (Value): {@link
-         * OrderEditChargeRefundPreviousAttributes}. charge_refunds.anyOf[2] (Value): null.
-         * completed_at (Optional): string or null. When the item changes were applied to the
-         * order. `null` when the edit is pending or canceled. completed_at.anyOf[1] (Value):
-         * string. When the item changes were applied to the order. `null` when the edit is pending
-         * or canceled. Format: date-time. Example: "2026-08-02T16:00:00Z". completed_at.anyOf[2]
-         * (Value): null. created_at (Optional): string or null. When the edit was created.
-         * created_at.anyOf[1] (Value): string. When the edit was created. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. expires_at
-         * (Optional): string or null. When Flint cancels the edit if the balance isn't paid.
-         * `null` when the edit never had a balance. expires_at.anyOf[1] (Value): string. When
-         * Flint cancels the edit if the balance isn't paid. `null` when the edit never had a
-         * balance. Format: date-time. Example: "2026-08-02T16:00:00Z". expires_at.anyOf[2]
-         * (Value): null. order_edit_id (Optional): string or null. Stable ID of this order edit.
-         * order_edit_id.anyOf[1] (Value): string. Stable ID of this order edit. pattern:
-         * ^oed_[0-9A-HJKMNP-TV-Z]{26}$. Example: "oed_01KEZF7C00A6BQ4TBGWFDJ944A".
-         * order_edit_id.anyOf[2] (Value): null. order_id (Optional): string or null. The order
-         * this edit belongs to. order_id.anyOf[1] (Value): string. The order this edit belongs to.
-         * Example: "ord_01KEZF7C0054GQKJ142A8X367A". order_id.anyOf[2] (Value): null.
-         * payment_intent_id (Optional): string or null. The payment intent that collects
-         * amount_due_money. Confirm it to pay the balance. `null` when the edit has no balance,
-         * and for a moment while Flint is still creating it. payment_intent_id.anyOf[1] (Value):
-         * string. The payment intent that collects amount_due_money. Confirm it to pay the
-         * balance. `null` when the edit has no balance, and for a moment while Flint is still
-         * creating it. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". payment_intent_id.anyOf[2]
-         * (Value): null. reason (Optional): string or null. Reason for the edit and its refund.
-         * Value enum: "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-         * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-         * "customer_changed_mind", "better_price_found", "accidental_order", "other",
-         * "out_of_stock". reason.anyOf[1] (Value): string. Reason for the edit and its refund.
-         * Value enum: "duplicate", "fraudulent", "requested_by_customer", "defective_product",
-         * "wrong_item_shipped", "never_received", "not_as_described", "arrived_too_late",
-         * "customer_changed_mind", "better_price_found", "accidental_order", "other",
-         * "out_of_stock". reason.anyOf[2] (Value): null. refund_ids (Optional): Array of string or
-         * null. Refunds created for this edit. Empty when no refund is needed or processing has
-         * not created it yet. refund_ids.anyOf[1] (Value): Array of string. Refunds created for
-         * this edit. Empty when no refund is needed or processing has not created it yet.
-         * refund_ids.anyOf[1][] (Value): string. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-         * refund_ids.anyOf[2] (Value): null. refund_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Money to refund after the removed value and
-         * released charges pay for added lines. May be zero; an edit with no refund money creates
-         * no refund. refund_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * refund_money.anyOf[2] (Value): null. remove_line_items (Optional): Array of {@link
-         * OrderEditLineRemovalPreviousAttributes} or null. Removed units and their refund amounts
-         * frozen at creation. remove_line_items.anyOf[1] (Value): Array of {@link
-         * OrderEditLineRemovalPreviousAttributes}. Removed units and their refund amounts frozen
-         * at creation. remove_line_items.anyOf[1][] (Value): {@link
-         * OrderEditLineRemovalPreviousAttributes}. remove_line_items.anyOf[2] (Value): null.
-         * removed_total_money (Optional): {@link MoneyValuePreviousAttributes} or null. The value
-         * of the removed units: the sum of remove_line_items[].total_money.
-         * removed_total_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * removed_total_money.anyOf[2] (Value): null. small_balance_adjustment_money (Optional):
-         * {@link MoneyValuePreviousAttributes} or null. Signed noncash adjustment: positive for an
-         * edit balance below the payment minimum, negative when removing previously absorbed
-         * value. Included in settlement_amounts.written_off_money, never paid or refundable.
-         * small_balance_adjustment_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * small_balance_adjustment_money.anyOf[2] (Value): null. status (Optional): string or
-         * null. Pending while waiting for a balance payment, completed once the item changes are
-         * applied, or canceled when it ends without changing the order. Refund processing has its
-         * own status on each refund. Value enum: "pending", "completed", "canceled".
-         * status.anyOf[1] (Value): string. Pending while waiting for a balance payment, completed
-         * once the item changes are applied, or canceled when it ends without changing the order.
-         * Refund processing has its own status on each refund. Value enum: "pending", "completed",
-         * "canceled". status.anyOf[2] (Value): null. supported_actions (Optional): Array of string
-         * or null. Contains cancel while pending and the payment is neither processing nor
-         * succeeded. Contains retry when unrefunded_money is positive and no linked refund is
-         * pending. Empty while Flint is still processing the original refund before any linked
-         * refund exists; retry becomes available if that processing ends without a refund.
-         * Independent of caller permissions. [] enum: "cancel", "retry".
-         * supported_actions.anyOf[1] (Value): Array of string. Contains cancel while pending and
-         * the payment is neither processing nor succeeded. Contains retry when unrefunded_money is
-         * positive and no linked refund is pending. Empty while Flint is still processing the
-         * original refund before any linked refund exists; retry becomes available if that
-         * processing ends without a refund. Independent of caller permissions. [] enum: "cancel",
-         * "retry". supported_actions.anyOf[1][] (Value): string. Value enum: "cancel", "retry".
-         * supported_actions.anyOf[2] (Value): null. unrefunded_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Frozen refund money not covered by pending or
-         * succeeded allocations from refunds linked to this edit. Failed allocations do not reduce
-         * it. unrefunded_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * unrefunded_money.anyOf[2] (Value): null. version (Optional): integer or null. The
-         * counter advances when status, payment_intent_id, completed_at, canceled_at or
-         * cancellation_reason change. version.anyOf[1] (Value): integer. The counter advances when
-         * status, payment_intent_id, completed_at, canceled_at or cancellation_reason change.
-         * Format: uint64. minimum: 1. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Added order lines, in request order, with their quantities and values frozen at
-             * creation. Empty when the edit added nothing. anyOf[1] (Value): Array of {@link
-             * OrderEditLineAdditionPreviousAttributes}. Added order lines, in request order, with
-             * their quantities and values frozen at creation. Empty when the edit added nothing.
-             * anyOf[1][] (Value): {@link OrderEditLineAdditionPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "add_line_items"?: ((Array<OrderEditLineAdditionPreviousAttributes>) | (null));
-            /**
-             * The cost of the added lines: the sum of add_line_items[].total_money. Zero when the
-             * edit added nothing. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "added_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * What the added lines cost beyond the removed value and released charges, tax
-             * included, frozen when the edit was created. Zero when the edit had no balance.
-             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "amount_due_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * When the edit was canceled. `null` when the edit is not canceled. anyOf[1] (Value):
-             * string. When the edit was canceled. `null` when the edit is not canceled. Format:
-             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "canceled_at"?: ((string) | (null));
-            /**
-             * Why the edit was canceled. `null` when the edit is not canceled. Value enum:
-             * "merchant_request", "expired", "payment_disputed", "payment_returned", null.
-             * anyOf[1] (Value): string. Why the edit was canceled. `null` when the edit is not
-             * canceled. Value enum: "merchant_request", "expired", "payment_disputed",
-             * "payment_returned", null. anyOf[2] (Value): null.
-             */
-            "cancellation_reason"?: (("merchant_request" | "expired" | "payment_disputed" | "payment_returned" | null | (string & {}))
-                | (null));
-            /**
-             * Charges released by this edit, frozen at creation. Empty when no charges were
-             * released. anyOf[1] (Value): Array of {@link
-             * OrderEditChargeRefundPreviousAttributes}. Charges released by this edit, frozen at
-             * creation. Empty when no charges were released. anyOf[1][] (Value): {@link
-             * OrderEditChargeRefundPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "charge_refunds"?: ((Array<OrderEditChargeRefundPreviousAttributes>) | (null));
-            /**
-             * When the item changes were applied to the order. `null` when the edit is pending or
-             * canceled. anyOf[1] (Value): string. When the item changes were applied to the order.
-             * `null` when the edit is pending or canceled. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "completed_at"?: ((string) | (null));
-            /**
-             * When the edit was created. anyOf[1] (Value): string. When the edit was created.
-             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * When Flint cancels the edit if the balance isn't paid. `null` when the edit never
-             * had a balance. anyOf[1] (Value): string. When Flint cancels the edit if the balance
-             * isn't paid. `null` when the edit never had a balance. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "expires_at"?: ((string) | (null));
-            /**
-             * Stable ID of this order edit. anyOf[1] (Value): string. Stable ID of this order
-             * edit. pattern: ^oed_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-             * "oed_01KEZF7C00A6BQ4TBGWFDJ944A". anyOf[2] (Value): null.
-             */
-            "order_edit_id"?: ((string) | (null));
-            /**
-             * The order this edit belongs to. anyOf[1] (Value): string. The order this edit
-             * belongs to. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-             */
-            "order_id"?: ((string) | (null));
-            /**
-             * The payment intent that collects amount_due_money. Confirm it to pay the balance.
-             * `null` when the edit has no balance, and for a moment while Flint is still creating
-             * it. anyOf[1] (Value): string. The payment intent that collects amount_due_money.
-             * Confirm it to pay the balance. `null` when the edit has no balance, and for a moment
-             * while Flint is still creating it. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2]
-             * (Value): null.
-             */
-            "payment_intent_id"?: ((string) | (null));
-            /**
-             * Reason for the edit and its refund. Value enum: "duplicate", "fraudulent",
-             * "requested_by_customer", "defective_product", "wrong_item_shipped",
-             * "never_received", "not_as_described", "arrived_too_late", "customer_changed_mind",
-             * "better_price_found", "accidental_order", "other", "out_of_stock". anyOf[1] (Value):
-             * string. Reason for the edit and its refund. Value enum: "duplicate", "fraudulent",
-             * "requested_by_customer", "defective_product", "wrong_item_shipped",
-             * "never_received", "not_as_described", "arrived_too_late", "customer_changed_mind",
-             * "better_price_found", "accidental_order", "other", "out_of_stock". anyOf[2] (Value):
-             * null.
-             */
-            "reason"?: (("duplicate"
-                | "fraudulent"
-                | "requested_by_customer"
-                | "defective_product"
-                | "wrong_item_shipped"
-                | "never_received"
-                | "not_as_described"
-                | "arrived_too_late"
-                | "customer_changed_mind"
-                | "better_price_found"
-                | "accidental_order"
-                | "other"
-                | "out_of_stock"
-                | (string & {}))
-                | (null));
-            /**
-             * Refunds created for this edit. Empty when no refund is needed or processing has not
-             * created it yet. anyOf[1] (Value): Array of string. Refunds created for this edit.
-             * Empty when no refund is needed or processing has not created it yet. anyOf[1][]
-             * (Value): string. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
-             */
-            "refund_ids"?: ((Array<string>) | (null));
-            /**
-             * Money to refund after the removed value and released charges pay for added lines.
-             * May be zero; an edit with no refund money creates no refund. anyOf[1] (Value):
-             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "refund_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Removed units and their refund amounts frozen at creation. anyOf[1] (Value): Array
-             * of {@link OrderEditLineRemovalPreviousAttributes}. Removed units and their refund
-             * amounts frozen at creation. anyOf[1][] (Value): {@link
-             * OrderEditLineRemovalPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "remove_line_items"?: ((Array<OrderEditLineRemovalPreviousAttributes>) | (null));
-            /**
-             * The value of the removed units: the sum of remove_line_items[].total_money. anyOf[1]
-             * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "removed_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Signed noncash adjustment: positive for an edit balance below the payment minimum,
-             * negative when removing previously absorbed value. Included in
-             * settlement_amounts.written_off_money, never paid or refundable. anyOf[1] (Value):
-             * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "small_balance_adjustment_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Pending while waiting for a balance payment, completed once the item changes are
-             * applied, or canceled when it ends without changing the order. Refund processing has
-             * its own status on each refund. Value enum: "pending", "completed", "canceled".
-             * anyOf[1] (Value): string. Pending while waiting for a balance payment, completed
-             * once the item changes are applied, or canceled when it ends without changing the
-             * order. Refund processing has its own status on each refund. Value enum: "pending",
-             * "completed", "canceled". anyOf[2] (Value): null.
-             */
-            "status"?: (("pending" | "completed" | "canceled" | (string & {})) | (null));
-            /**
-             * Contains cancel while pending and the payment is neither processing nor succeeded.
-             * Contains retry when unrefunded_money is positive and no linked refund is pending.
-             * Empty while Flint is still processing the original refund before any linked refund
-             * exists; retry becomes available if that processing ends without a refund.
-             * Independent of caller permissions. [] enum: "cancel", "retry". anyOf[1] (Value):
-             * Array of string. Contains cancel while pending and the payment is neither processing
-             * nor succeeded. Contains retry when unrefunded_money is positive and no linked refund
-             * is pending. Empty while Flint is still processing the original refund before any
-             * linked refund exists; retry becomes available if that processing ends without a
-             * refund. Independent of caller permissions. [] enum: "cancel", "retry". anyOf[1][]
-             * (Value): string. Value enum: "cancel", "retry". anyOf[2] (Value): null.
-             */
-            "supported_actions"?: ((Array<"cancel" | "retry" | (string & {})>) | (null));
-            /**
-             * Frozen refund money not covered by pending or succeeded allocations from refunds
-             * linked to this edit. Failed allocations do not reduce it. anyOf[1] (Value): {@link
-             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unrefunded_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * The counter advances when status, payment_intent_id, completed_at, canceled_at or
-             * cancellation_reason change. anyOf[1] (Value): integer. The counter advances when
-             * status, payment_intent_id, completed_at, canceled_at or cancellation_reason change.
-             * Format: uint64. minimum: 1. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "order_edit.completed". */
-    "event_type"?: "order_edit.completed";
-});
-export type OrderEditCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookOrderEdit;
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "order_edit.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookOrderEdit;
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "order_edit.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "order_edit.created";
-});
-/**
- * The `order_edit.created` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type OrderEditCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookOrderEdit}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `note`.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `note`. */
-        "object": WebhookOrderEdit;
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "order_edit.created". */
-    "event_type"?: "order_edit.created";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `order_edit.created` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type OrderEditCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookOrderEdit}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `note`.
-     */
-    "data"?: {
-        /** The resource snapshot, without expansions. Webhooks omit these fields: `note`. */
-        "object": WebhookOrderEdit;
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "order_edit.created". */
-    "event_type"?: "order_edit.created";
-});

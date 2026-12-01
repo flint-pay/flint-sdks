@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# OrderLineItemRefundable to SubscriptionAddressVerification
+# GiftCardProductConfiguration to TicketedEvent
 
+- [GiftCardProductConfiguration](GiftCardProductConfiguration.md)
+- [GiftCardPurchaseRecipient](GiftCardPurchaseRecipient.md)
+- [GiftCardPurchaseSnapshot](GiftCardPurchaseSnapshot.md)
+- [Image](Image.md)
+- [LineItemInventoryDemand](LineItemInventoryDemand.md)
+- [LineItemInventorySnapshot](LineItemInventorySnapshot.md)
+- [PurchasedGiftCard](PurchasedGiftCard.md)
 - [OrderLineItemRefundable](OrderLineItemRefundable.md)
 - [SubscribedLine](SubscribedLine.md)
 - [SubscriptionIntervalOption](SubscriptionIntervalOption.md)
@@ -95,11 +102,4 @@
 - [OrderTaxTaxBreakdownsItemFlatAmount](OrderTaxTaxBreakdownsItemFlatAmount.md)
 - [OrderTax](OrderTax.md)
 - [TicketedEvent](TicketedEvent.md)
-- [TipPaymentIntentAllocation](TipPaymentIntentAllocation.md)
-- [TipValueSettlementAllocation](TipValueSettlementAllocation.md)
-- [Tip](Tip.md)
-- [Order](Order.md)
-- [SubscriptionBillingHold](SubscriptionBillingHold.md)
-- [SubscriptionCancellationDetails](SubscriptionCancellationDetails.md)
-- [SubscriptionAddressVerification](SubscriptionAddressVerification.md)
 

@@ -1,7 +1,26 @@
 import type {
+    CreateModifierRequestInput,
+    CreateOrderDiscount,
+    CreateOrderLineItemRequest,
+    CreateOrderTip,
+    CreateOrderDiscountInput,
+    CreateOrderLineItemRequestInput,
+    CreateOrderTipInput,
+    CreateMeSubscriptionPreviewRequestQuantityChangeInput
+} from './types-12.js';
+import type { MetadataRequestInput, MetadataMap } from './types-45.js';
+import type { TextModifierConfigRequestInput } from './types-78.js';
+import type {
     InventoryAdjustmentConditionChangeLineRequest,
-    InventoryAdjustmentConditionChangeLineRequestInput
-} from './types-32.js';
+    InventoryAdjustmentConditionChangeLineRequestInput,
+    InventoryAdjustmentSetLineRequest,
+    InventoryAdjustmentSetLineRequestInput,
+    InventoryAdjustmentQuantityLineRequest,
+    InventoryAdjustmentQuantityLineRequestInput,
+    InventoryAllocationConfigurationValue,
+    InventoryAllocationPolicyConfigurationRequestInput,
+    InventoryBackorderPolicyRequest
+} from './types-33.js';
 import type {
     InventorySourceSystemRequest,
     InventorySourceSystemRequestInput,
@@ -13,16 +32,6 @@ import type {
     InventoryTransferLineRequest,
     InventoryTransferLineRequestInput
 } from './types-35.js';
-import type {
-    InventoryAdjustmentSetLineRequest,
-    InventoryAdjustmentSetLineRequestInput,
-    InventoryAdjustmentQuantityLineRequest,
-    InventoryAdjustmentQuantityLineRequestInput,
-    InventoryAllocationConfigurationValue,
-    InventoryAllocationPolicyConfigurationRequestInput,
-    InventoryBackorderPolicyRequest
-} from './types-33.js';
-import type { MetadataMap, MetadataRequestInput } from './types-45.js';
 import type { InventoryReceiptLineRequest, InventoryReceiptLineRequestInput } from './types-34.js';
 import type { LookupLicenseKeyRequest, LocationCoordinate, LocationCoordinateRequestInput } from './types-42.js';
 import type { MoneyValue, MoneyValueInput } from './types-46.js';
@@ -33,39 +42,113 @@ import type {
     InvoicePaymentDueRequest,
     InvoicePaymentDueRequestInput
 } from './types-38.js';
-import type {
-    CreateOrderDiscount,
-    CreateOrderLineItemRequest,
-    CreateOrderTip,
-    CreateOrderDiscountInput,
-    CreateOrderLineItemRequestInput,
-    CreateOrderTipInput
-} from './types-12.js';
 import type { OrderDeliveryDestinationRequest, OrderDeliveryDestinationRequestInput } from './types-47.js';
 import type { OrderTaxRequest, OrderTaxRequestInput } from './types-50.js';
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
 import type { InvoiceCollectionRequest, InvoiceCollectionRequestInput } from './types-36.js';
 import type { InvoiceScheduleEntryWrite, InvoiceScheduleEntryWriteInput } from './types-39.js';
-import type {
-    PlatformFeeRuleRequest,
-    PlatformFeeRuleRequestInput,
-    PricePreviewLineRequest,
-    PricePreviewLineRequestInput
-} from './types-58.js';
+import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-58.js';
 import type { CheckoutRedirects, CheckoutRedirectsRequestInput } from './types-6.js';
+import type { PricePreviewLineRequest, PricePreviewLineRequestInput } from './types-59.js';
 import type { CreateSubscriptionPreviewRequestQuantityChange } from './types-15.js';
 import type {
     SubscriptionServiceLocationRequest,
     SubscriptionQuantityChangeLineItemRequest,
-    SubscriptionSwapPreviewRequest,
-    SubscriptionQuantityChangeLineItemRequestInput,
-    SubscriptionSwapPreviewRequestInput
+    SubscriptionQuantityChangeLineItemRequestInput
 } from './types-75.js';
 import type {
     SubscriptionDeliveryDestinationRequestInput,
     SubscriptionDeliveryRequest,
     SubscriptionDeliveryRequestInput
 } from './types-73.js';
+import type { SubscriptionSwapPreviewRequest, SubscriptionSwapPreviewRequestInput } from './types-76.js';
+/**
+ * A modifier group defined inline when creating a modifier set, with its selection limits,
+ * modifiers or text rules, and display flags.
+ */
+export type CreateInlineModifierGroupRequestInput = {
+    /** Whether buyers can select more than one unit of a list modifier. Default: false. */
+    "allow_quantities"?: boolean;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Maximum whole-number quantity for each selected list modifier when allow_quantities is true;
+     * fractional quantities are not supported. Format: int64.
+     */
+    "max_quantity"?: number;
+    /**
+     * Maximum number of distinct modifiers buyers can select from a list group. Omit it for no
+     * limit. A modifier set can override this value. Format: int32.
+     */
+    "max_selected"?: number;
+    /**
+     * Maximum combined whole-number quantity across selected list modifiers; fractional quantities
+     * are not supported. Format: int64.
+     */
+    "max_total_quantity"?: number;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Minimum whole-number quantity for each selected list modifier when allow_quantities is true;
+     * fractional quantities are not supported. Format: int64.
+     */
+    "min_quantity"?: number;
+    /**
+     * Minimum number of distinct modifiers buyers must select from a list group. Omit it to
+     * require no selections. A modifier set can override this value. Format: int32.
+     */
+    "min_selected"?: number;
+    /**
+     * Whether buyers choose from a list of modifiers or enter text. On create, inferred as text
+     * when text configuration is supplied, otherwise list. Value enum: "list", "text".
+     */
+    "modifier_group_type"?: "list" | "text";
+    /**
+     * Choices in a list group. Only active modifiers whose set override's available is not false
+     * are offered to buyers. Text groups do not have choices. [] (Value): {@link
+     * CreateModifierRequestInput}. A modifier to create in a modifier group, with its name, price
+     * change, tax category, and default selection.
+     */
+    "modifiers"?: Array<CreateModifierRequestInput>;
+    /**
+     * Name of the modifier group shown to buyers. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name": string;
+    /**
+     * Whether selections from this group appear in fulfillment details unless overridden for a
+     * modifier set.
+     */
+    "show_on_fulfillment"?: boolean;
+    /**
+     * Whether selections from this group appear on buyer receipts unless overridden for a modifier
+     * set.
+     */
+    "show_on_receipt"?: boolean;
+    /**
+     * Lifecycle status of the modifier group. Only active groups can be offered to buyers;
+     * archived groups remain readable and cannot be edited. Default: "active". Value enum:
+     * "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+    /**
+     * Text entry rules for a text group. Use text.required to require a value; list groups use
+     * min_selected instead. Settings for a text modifier group when creating or updating one:
+     * required, multiline, and length limits.
+     */
+    "text"?: TextModifierConfigRequestInput;
+};
 /**
  * The `balance_transactions_itemized_v1` variant of `CreateReportRequest`. The
  * `gift_card_liability_v1` variant of `CreateReportRequest`. The `invoices_itemized_v1` variant of
@@ -2865,30 +2948,3 @@ export type CreateMeSubscriptionPreviewRequestPlanChangeInput = ({
      */
     "subscription_plan_id": string;
 });
-/** The `quantity_change` variant of `CreateMeSubscriptionPreviewRequest`. */
-export type CreateMeSubscriptionPreviewRequestQuantityChangeInput = {
-    /**
-     * When the quantity change is billed. Previews price only prorated_now; period_end changes are
-     * billed at the next renewal. Value enum: "prorated_now".
-     */
-    "billing_starts": "prorated_now";
-    /**
-     * Reject the preview if the subscription version has changed. Send the same value to
-     * change-quantity. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * The frozen adjustable subscription line and its quantity, within min_quantity and
-     * max_quantity. Omitted lines keep their quantities. minItems: 1. maxItems: 50. [] (Value):
-     * {@link SubscriptionQuantityChangeLineItemRequestInput}. Quantity for an existing
-     * subscription line.
-     */
-    "line_items": Array<SubscriptionQuantityChangeLineItemRequestInput>;
-    /** The subscription change to preview. Value enum: "quantity_change". */
-    "mode": "quantity_change";
-    /**
-     * The buyer's subscription to preview a quantity change for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-};

@@ -1,11 +1,22 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    DeliveryRateCallbackConfigurationPatchRequestInput,
+    DeliveryRateCallbackConfigurationRequestInput
+} from './types-23.js';
+import type {
+    DeliveryRateEvaluationMethodOutcomeInput,
+    DeliveryRateEvaluationOutcomeInput,
+    DeliveryRateEvaluationOutcomeAvailableInput,
+    DeliveryRateEvaluationOutcomeCannotCalculateInput,
+    DeliveryRateEvaluationOutcomeUnavailableInput,
+    DeliveryRateEvaluationResponseInput,
+    DeliveryRateEvaluationWindowInput,
     DeliveryRateTablePricingStrategyCreateRequestInput,
     DeliveryRateTablePricingStrategyRequestInput,
-    DeliveryRecipientRequirementRequestInput,
-    DeliveryScheduleWindowRuleRequestInput
+    DeliveryRecipientRequirementRequestInput
 } from './types-24.js';
 import type {
+    DeliveryScheduleWindowRuleRequestInput,
     DeliverySelectionInstructionsRequestInput,
     DeliverySelectionRecipientRequestInput,
     DeliveryStateConditionRequestInput,
@@ -17,10 +28,10 @@ import type {
     DeliveryWeightUnitPriceRequestInput,
     DeliveryWindowRequestInput,
     DeliveryWindowTimeConditionInput,
-    DeliveryZoneConditionRequestInput,
-    DeliveryZoneConfigurationRequestInput
+    DeliveryZoneConditionRequestInput
 } from './types-25.js';
 import type {
+    DeliveryZoneConfigurationRequestInput,
     DepartInventoryTransferRequestInput,
     DimensionsRequestInput,
     DisableLicenseKeyRequestInput,
@@ -28,14 +39,15 @@ import type {
     DiscountPreviewRequestInput,
     DispatchFulfillmentRequestInput
 } from './types-26.js';
-import type { DocumentTaxIDRequestInput, EmailPreferenceLinkRequestInput, FailFulfillmentRequestInput } from './types-27.js';
+import type { DocumentTaxIDRequestInput, EmailPreferenceLinkRequestInput } from './types-27.js';
 import type {
+    FailFulfillmentRequestInput,
     FreezeGiftCardRequestInput,
     FulfillmentItemizedPackagesRequestInput,
-    FulfillmentLineItemRequestInput,
-    FulfillmentPackagingRequestInput
+    FulfillmentLineItemRequestInput
 } from './types-28.js';
 import type {
+    FulfillmentPackagingRequestInput,
     FulfillmentRecipientRequestInput,
     FulfillmentSettingsRequestInput,
     FulfillmentSinglePackageRequestInput,
@@ -52,31 +64,31 @@ import type {
     GiftCardFundingSourceImportRequestInput,
     GiftCardFundingSourceRequestInput,
     GiftCardFundingSourceStoreCreditRequestInput,
-    GiftCardImportEntryRequestInput,
-    GiftCardNotificationRecipientInput
+    GiftCardImportEntryRequestInput
 } from './types-30.js';
 import type {
+    GiftCardNotificationRecipientInput,
     GiftCardProductConfigurationRequestInput,
     GiftCardPurchaseDetailsRequestInput,
     GiftCardPurchaseRecipientPatchRequestInput,
-    GiftCardPurchaseRecipientRequestInput,
-    GiftCardVersionRequestInput
+    GiftCardPurchaseRecipientRequestInput
 } from './types-31.js';
 import type {
+    GiftCardVersionRequestInput,
     HoldFulfillmentRequestInput,
     ImageInputFileInput,
     ImageInputSourceURLInput,
-    ImageReferenceRequestInput,
-    ImageRequestInput,
-    ImportEntryRejectionInput,
-    ImportGiftCardFundingInput,
-    ImportGiftCardRequestInput,
-    ImportOpeningStockRequestInput,
-    ImportProductInputOptionedInput,
-    ImportProductInputSimpleInput,
-    ImportProductRequestInput,
-    ImportProductVariantRequestInput
+    ImageReferenceRequestInput
 } from './types-32.js';
+export declare function makeDeliveryRateCallbackConfigurationPatchRequest(value: InputValue<DeliveryRateCallbackConfigurationPatchRequestInput>): Model<DeliveryRateCallbackConfigurationPatchRequestInput>;
+export declare function makeDeliveryRateCallbackConfigurationRequest(value: InputValue<DeliveryRateCallbackConfigurationRequestInput>): Model<DeliveryRateCallbackConfigurationRequestInput>;
+export declare function makeDeliveryRateEvaluationMethodOutcome(value: InputValue<DeliveryRateEvaluationMethodOutcomeInput>): Model<DeliveryRateEvaluationMethodOutcomeInput>;
+export declare function makeDeliveryRateEvaluationOutcome(value: InputValue<DeliveryRateEvaluationOutcomeInput>): Model<DeliveryRateEvaluationOutcomeInput>;
+export declare function makeDeliveryRateEvaluationOutcomeAvailable(value: InputValue<DeliveryRateEvaluationOutcomeAvailableInput>): Model<DeliveryRateEvaluationOutcomeAvailableInput>;
+export declare function makeDeliveryRateEvaluationOutcomeCannotCalculate(value: InputValue<DeliveryRateEvaluationOutcomeCannotCalculateInput>): Model<DeliveryRateEvaluationOutcomeCannotCalculateInput>;
+export declare function makeDeliveryRateEvaluationOutcomeUnavailable(value: InputValue<DeliveryRateEvaluationOutcomeUnavailableInput>): Model<DeliveryRateEvaluationOutcomeUnavailableInput>;
+export declare function makeDeliveryRateEvaluationResponse(value: InputValue<DeliveryRateEvaluationResponseInput>): Model<DeliveryRateEvaluationResponseInput>;
+export declare function makeDeliveryRateEvaluationWindow(value: InputValue<DeliveryRateEvaluationWindowInput>): Model<DeliveryRateEvaluationWindowInput>;
 export declare function makeDeliveryRateTablePricingStrategyCreateRequest(value: InputValue<DeliveryRateTablePricingStrategyCreateRequestInput>): Model<DeliveryRateTablePricingStrategyCreateRequestInput>;
 export declare function makeDeliveryRateTablePricingStrategyRequest(value: InputValue<DeliveryRateTablePricingStrategyRequestInput>): Model<DeliveryRateTablePricingStrategyRequestInput>;
 export declare function makeDeliveryRecipientRequirementRequest(value: InputValue<DeliveryRecipientRequirementRequestInput>): Model<DeliveryRecipientRequirementRequestInput>;
@@ -132,12 +144,3 @@ export declare function makeHoldFulfillmentRequest(value: InputValue<HoldFulfill
 export declare function makeImageInputFile(value: InputValue<ImageInputFileInput>): Model<ImageInputFileInput>;
 export declare function makeImageInputSourceURL(value: InputValue<ImageInputSourceURLInput>): Model<ImageInputSourceURLInput>;
 export declare function makeImageReferenceRequest(value: InputValue<ImageReferenceRequestInput>): Model<ImageReferenceRequestInput>;
-export declare function makeImageRequest(value: InputValue<ImageRequestInput>): Model<ImageRequestInput>;
-export declare function makeImportEntryRejection(value: InputValue<ImportEntryRejectionInput>): Model<ImportEntryRejectionInput>;
-export declare function makeImportGiftCardFunding(value: InputValue<ImportGiftCardFundingInput>): Model<ImportGiftCardFundingInput>;
-export declare function makeImportGiftCardRequest(value: InputValue<ImportGiftCardRequestInput>): Model<ImportGiftCardRequestInput>;
-export declare function makeImportOpeningStockRequest(value: InputValue<ImportOpeningStockRequestInput>): Model<ImportOpeningStockRequestInput>;
-export declare function makeImportProductInputOptioned(value: InputValue<ImportProductInputOptionedInput>): Model<ImportProductInputOptionedInput>;
-export declare function makeImportProductInputSimple(value: InputValue<ImportProductInputSimpleInput>): Model<ImportProductInputSimpleInput>;
-export declare function makeImportProductRequest(value: InputValue<ImportProductRequestInput>): Model<ImportProductRequestInput>;
-export declare function makeImportProductVariantRequest(value: InputValue<ImportProductVariantRequestInput>): Model<ImportProductVariantRequestInput>;

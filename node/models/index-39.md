@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# SubscriptionPlanChangeResult to TaxCalculationCallbackListResponse
+# SubscriptionPlanChangeCanceledMerchantEvent to TaxCalculationCallbackConfigurationPatchRequest
 
+- [SubscriptionPlanChangeCanceledMerchantEvent](SubscriptionPlanChangeCanceledMerchantEvent.md)
+- [SubscriptionPlanChangedInstalledMerchantsEvent](SubscriptionPlanChangedInstalledMerchantsEvent.md)
+- [SubscriptionPlanChangedMerchantEvent](SubscriptionPlanChangedMerchantEvent.md)
+- [SubscriptionPlanChangeLineItemRequest](SubscriptionPlanChangeLineItemRequest.md)
+- [SubscriptionPlanChangeLineItemRequestInput](SubscriptionPlanChangeLineItemRequestInput.md)
+- [SubscriptionPlanChangeOption](SubscriptionPlanChangeOption.md)
+- [SubscriptionPlanChangeOptionRequestInput](SubscriptionPlanChangeOptionRequestInput.md)
+- [SubscriptionPlanChangePreview](SubscriptionPlanChangePreview.md)
 - [SubscriptionPlanChangeResult](SubscriptionPlanChangeResult.md)
 - [SubscriptionPlanChangeResultResponse](SubscriptionPlanChangeResultResponse.md)
 - [SubscriptionPlanChangeScheduledInstalledMerchantsEvent](SubscriptionPlanChangeScheduledInstalledMerchantsEvent.md)
@@ -94,12 +102,4 @@
 - [TaxCalculationCallbackArchivedEvent](TaxCalculationCallbackArchivedEvent.md)
 - [TaxCalculationCallbackConfiguration](TaxCalculationCallbackConfiguration.md)
 - [TaxCalculationCallbackConfigurationPatchRequest](TaxCalculationCallbackConfigurationPatchRequest.md)
-- [TaxCalculationCallbackConfigurationPatchRequestInput](TaxCalculationCallbackConfigurationPatchRequestInput.md)
-- [TaxCalculationCallbackConfigurationPreviousAttributes](TaxCalculationCallbackConfigurationPreviousAttributes.md)
-- [TaxCalculationCallbackConfigurationRequestInput](TaxCalculationCallbackConfigurationRequestInput.md)
-- [TaxCalculationCallbackConnectionCheck](TaxCalculationCallbackConnectionCheck.md)
-- [TaxCalculationCallbackConnectionCheckResponse](TaxCalculationCallbackConnectionCheckResponse.md)
-- [TaxCalculationCallbackCreatedEvent](TaxCalculationCallbackCreatedEvent.md)
-- [TaxCalculationCallbackDeactivatedEvent](TaxCalculationCallbackDeactivatedEvent.md)
-- [TaxCalculationCallbackListResponse](TaxCalculationCallbackListResponse.md)
 

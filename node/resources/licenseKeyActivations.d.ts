@@ -34,7 +34,12 @@ export type {
     LicenseKeyActivationListResponse,
     LicenseKeyActivationsReleaseParams
 } from '../declarations/types-40.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    RequestOptions,
+    ResourceReference,
+    ReleaseLicenseKeyActivationRequestInput,
+    ReleaseLicenseKeyActivationRequest
+} from '../declarations/types-64.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateLicenseKeyActivationRequestInput, CreateLicenseKeyActivationRequest } from '../declarations/types-11.js';
@@ -43,7 +48,6 @@ export type { Credentials } from '../declarations/types-15.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { ReleaseLicenseKeyActivationRequestInput, ReleaseLicenseKeyActivationRequest } from '../declarations/types-63.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateLicenseKeyActivationRequest } from '../declarations/types-86.js';
 export { makeMoneyValue } from '../declarations/types-92.js';

@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CheckoutTipConfigRequestInput to CreateGiftCardLoadRequestInput
+# CheckoutTipConfigPreviousAttributesInput to CreateGiftCardImportEntriesRequestInput
 
+- [CheckoutTipConfigPreviousAttributesInput](CheckoutTipConfigPreviousAttributesInput.md)
 - [CheckoutTipConfigRequestInput](CheckoutTipConfigRequestInput.md)
 - [CLIContextsRequestInput](CLIContextsRequestInput.md)
 - [CLIContextsResponseInput](CLIContextsResponseInput.md)
@@ -101,5 +102,4 @@
 - [CreateFulfillmentRequestShipmentInput](CreateFulfillmentRequestShipmentInput.md)
 - [CreateGiftCardFundingDispositionRequestInput](CreateGiftCardFundingDispositionRequestInput.md)
 - [CreateGiftCardImportEntriesRequestInput](CreateGiftCardImportEntriesRequestInput.md)
-- [CreateGiftCardLoadRequestInput](CreateGiftCardLoadRequestInput.md)
 

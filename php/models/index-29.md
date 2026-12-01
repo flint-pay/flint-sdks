@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# ReturnActivityInput to ReturnReceiptVerifiedMerchantEventInput
+# RetryReturnDispositionRequestInput to ReturnReceiptPreviousAttributesInput
 
+- [RetryReturnDispositionRequestInput](RetryReturnDispositionRequestInput.md)
+- [RetryReturnDispositionResponseInput](RetryReturnDispositionResponseInput.md)
+- [RetryReturnResolutionRequestInput](RetryReturnResolutionRequestInput.md)
+- [RetryReturnResolutionResponseInput](RetryReturnResolutionResponseInput.md)
 - [ReturnActivityInput](ReturnActivityInput.md)
 - [ReturnActorInput](ReturnActorInput.md)
 - [ReturnActorPreviousAttributesInput](ReturnActorPreviousAttributesInput.md)
@@ -98,8 +102,4 @@
 - [ReturnReceiptLineItemPreviousAttributesInput](ReturnReceiptLineItemPreviousAttributesInput.md)
 - [ReturnReceiptLineItemRequestInput](ReturnReceiptLineItemRequestInput.md)
 - [ReturnReceiptPreviousAttributesInput](ReturnReceiptPreviousAttributesInput.md)
-- [ReturnReceiptSupersededInstalledMerchantsEventInput](ReturnReceiptSupersededInstalledMerchantsEventInput.md)
-- [ReturnReceiptSupersededMerchantEventInput](ReturnReceiptSupersededMerchantEventInput.md)
-- [ReturnReceiptVerifiedInstalledMerchantsEventInput](ReturnReceiptVerifiedInstalledMerchantsEventInput.md)
-- [ReturnReceiptVerifiedMerchantEventInput](ReturnReceiptVerifiedMerchantEventInput.md)
 

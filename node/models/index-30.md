@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# PayOrderRequestResume to PricePreviewResponse
+# PayOrderRequest to PriceListUpdatedInstalledMerchantsEvent
 
+- [PayOrderRequest](PayOrderRequest.md)
+- [PayOrderRequestInput](PayOrderRequestInput.md)
+- [PayOrderRequestConfirmPaymentIntents](PayOrderRequestConfirmPaymentIntents.md)
+- [PayOrderRequestConfirmPaymentIntentsInput](PayOrderRequestConfirmPaymentIntentsInput.md)
+- [PayOrderRequestPay](PayOrderRequestPay.md)
+- [PayOrderRequestPayInput](PayOrderRequestPayInput.md)
 - [PayOrderRequestResume](PayOrderRequestResume.md)
 - [PayOrderRequestResumeInput](PayOrderRequestResumeInput.md)
 - [PayOrderRequestSetup](PayOrderRequestSetup.md)
@@ -96,10 +102,4 @@
 - [PriceListPriceResponse](PriceListPriceResponse.md)
 - [PriceListResourceResponse](PriceListResourceResponse.md)
 - [PriceListUpdatedInstalledMerchantsEvent](PriceListUpdatedInstalledMerchantsEvent.md)
-- [PriceListUpdatedMerchantEvent](PriceListUpdatedMerchantEvent.md)
-- [PricePreview](PricePreview.md)
-- [PricePreviewLine](PricePreviewLine.md)
-- [PricePreviewLineRequest](PricePreviewLineRequest.md)
-- [PricePreviewLineRequestInput](PricePreviewLineRequestInput.md)
-- [PricePreviewResponse](PricePreviewResponse.md)
 

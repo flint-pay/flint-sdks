@@ -18,11 +18,9 @@ import type {
     ProductsGetParams,
     ProductsGetVariantParams,
     ProductsListOptionsParams,
-    ProductsListParams,
-    ProductsListVariantsParams,
-    ProductsUpdateParams,
-    ProductsUpdateVariantParams
+    ProductsListParams
 } from '../declarations/types-59.js';
+import type { ProductsListVariantsParams, ProductsUpdateParams, ProductsUpdateVariantParams } from '../declarations/types-60.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -57,10 +55,7 @@ export type {
     ProductOptionListResponse,
     ProductsListParams,
     ProductListResponse,
-    ProductsListVariantsParams,
     ProductVariantListResponse,
-    ProductsUpdateParams,
-    ProductsUpdateVariantParams,
     ProductVariantRequestInput,
     ProductVariantSelectedOptionRequestInput,
     ProductVariantMatch,
@@ -70,6 +65,7 @@ export type {
 } from '../declarations/types-59.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-83.js';
+export type { ProductsListVariantsParams, ProductsUpdateParams, ProductsUpdateVariantParams } from '../declarations/types-60.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreateProductRequestInput,
@@ -130,11 +126,15 @@ export {
     makeGiftCardCustomAmountBoundsRequest,
     makeGiftCardProductConfigurationRequest,
     makeImageInputFile,
-    makeImageInputSourceURL,
-    makeImageRequest
+    makeImageInputSourceURL
 } from '../declarations/types-90.js';
-export { makeInventoryItemCreateRequest, makeLicenseKeyConfigurationRequest } from '../declarations/types-91.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
+export { makeImageRequest, makeInventoryItemCreateRequest } from '../declarations/types-91.js';
+export {
+    makeLicenseKeyConfigurationRequest,
+    makeMetadataPatchRequest,
+    makeMetadataRequest,
+    makeMoneyValue
+} from '../declarations/types-92.js';
 export {
     makePoolLicenseKeyConfigurationRequest,
     makeProductVariantRequest,

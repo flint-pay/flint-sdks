@@ -1,7 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { DeliveryZone, DeliveryZoneListResponse } from '../declarations/types-25.js';
+import type { DeliveryZone } from '../declarations/types-25.js';
 import type {
+    DeliveryZoneListResponse,
     DeliveryZoneResponse,
     DeliveryZonesCreateParams,
     DeliveryZonesDeleteParams,
@@ -31,13 +32,13 @@ export type {
     DeliveryZonesDeleteParams,
     DeliveryZonesGetParams,
     DeliveryZonesListParams,
-    DeliveryZonesUpdateParams
+    DeliveryZoneListResponse,
+    DeliveryZonesUpdateParams,
+    DeliveryZoneConfigurationRequestInput
 } from '../declarations/types-26.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     DeliveryZone,
-    DeliveryZoneListResponse,
-    DeliveryZoneConfigurationRequestInput,
     DeliveryStateConditionRequestInput,
     DeliveryZoneConfiguration,
     DeliveryStateCondition
@@ -78,7 +79,7 @@ export {
 } from '../declarations/types-89.js';
 export { makeDeliveryStateConditionRequest, makeDeliveryZoneConfigurationRequest } from '../declarations/types-90.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateDeliveryZoneRequest } from '../declarations/types-97.js';
+export { makeUpdateDeliveryZoneRequest } from '../declarations/types-98.js';
 export interface DeliveryZonesResource {
     /**
  * Delivery zones define versioned geographic eligibility. Creation publishes immutable revision 1.

@@ -48,6 +48,7 @@ export type {
 } from '../declarations/types-9.js';
 export type {
     DeliveryBuyerLocationRequestInput,
+    DeliveryAddressRequestInput,
     DeliveryCoordinateRequestInput,
     DeliveryBuyerLocationInputAddressInput,
     DeliveryBuyerLocationInputCoordinateInput,
@@ -55,19 +56,14 @@ export type {
     DeliveryBuyerLocationResourceAddress,
     DeliveryBuyerLocationResourceCoordinate,
     DeliveryCandidateOutcomeResource,
+    DeliveryArrivalEstimate,
     DeliveryCandidateOutcomeResourceAvailable,
     DeliveryCandidateOutcomeResourceUnavailable,
     DeliveryCandidateOutcomeResourceInputRequired,
     DeliveryCandidateOutcomeResourceCannotCalculate,
     DeliveryCandidateOutcomeResourceRequiresCheckoutContext,
-    DeliveryEligibilityMismatch
-} from '../declarations/types-19.js';
-export type {
-    DeliveryAddressRequestInput,
-    DeliveryAddressAdvisoryResource,
-    DeliveryArrivalEstimate,
     DeliveryAddressRequest
-} from '../declarations/types-18.js';
+} from '../declarations/types-19.js';
 export type {
     InventoryRoutingSourceRequestInput,
     InventoryRoutingSourceInputFixedLocationInput,
@@ -87,9 +83,9 @@ export type {
 export type {
     LineItemFulfillmentRequestModelInput,
     LineItemFulfillmentOriginRequestModelInput,
-    LineItemFulfillmentRequest,
-    LineItemFulfillmentOriginRequest
-} from '../declarations/types-41.js';
+    LocationCoordinate,
+    LineItemFulfillmentRequest
+} from '../declarations/types-42.js';
 export type {
     GiftCardPurchaseDetailsRequestInput,
     GiftCardPurchaseRecipientRequestInput,
@@ -122,17 +118,19 @@ export type { DimensionsRequestInput, Dimensions } from '../declarations/types-2
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { Address } from '../declarations/types-0.js';
-export type { LocationCoordinate } from '../declarations/types-42.js';
+export type { DeliveryAddressAdvisoryResource } from '../declarations/types-18.js';
 export type {
     DeliveryInputRequirement,
     DeliveryInputConstraint,
     DeliveryLocationSummaryResource,
-    DeliveryMerchantDiagnostic
+    DeliveryMerchantDiagnostic,
+    DeliveryEligibilityMismatch
 } from '../declarations/types-20.js';
 export type { DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarations/types-25.js';
 export type { BuyerInstructionsConfig } from '../declarations/types-2.js';
 export type { DeliveryQuoteExecutionLegResource, DeliveryQuoteLineItemResource } from '../declarations/types-23.js';
 export type { DeliveryRecipientRequirement } from '../declarations/types-24.js';
+export type { LineItemFulfillmentOriginRequest } from '../declarations/types-41.js';
 export type { TaxCalculationRequest, TaxComponentRequest, TaxJurisdiction } from '../declarations/types-77.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
@@ -151,9 +149,10 @@ export {
     makeDeliveryAddressRequest,
     makeDeliveryBuyerLocationInputAddress,
     makeDeliveryBuyerLocationInputCoordinate,
-    makeDeliveryBuyerLocationRequest
-} from '../declarations/types-88.js';
-export { makeDeliveryCoordinateRequest, makeDeliveryPickupAvailabilityMaximumDistanceRequest } from '../declarations/types-89.js';
+    makeDeliveryBuyerLocationRequest,
+    makeDeliveryCoordinateRequest,
+    makeDeliveryPickupAvailabilityMaximumDistanceRequest
+} from '../declarations/types-89.js';
 export {
     makeDeliveryWindowRequest,
     makeDimensionsRequest,
@@ -171,14 +170,14 @@ export {
     makeLineItemFulfillmentOriginRequestModel,
     makeLineItemFulfillmentRequestModel,
     makeMetadataRequest,
-    makeMoneyValue,
+    makeMoneyValue
+} from '../declarations/types-92.js';
+export {
     makeOrderDraftLineItemInventoryDemandRequest,
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftLineItemTaxRequestModel,
     makeOrderDraftTaxComponentRequestModel,
-    makeOrderDraftTaxJurisdictionRequestModel
-} from '../declarations/types-92.js';
-export {
+    makeOrderDraftTaxJurisdictionRequestModel,
     makeOrderLineItemModifierInputCatalogRequest,
     makeOrderLineItemModifierInputTextRequest,
     makeOrderLineItemModifierRequestModel

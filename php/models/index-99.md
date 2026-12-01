@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# ReturnDispositionPreviousAttributes to ReturnInspectionAcceptanceDecidedMerchantEventDataObject
+# ReturnPolicyAdjustmentProposalPreviousAttributes to ReturnDispositionUpdatedMerchantEventData
 
+- [ReturnPolicyAdjustmentProposalPreviousAttributes](ReturnPolicyAdjustmentProposalPreviousAttributes.md)
+- [ReturnLineItemEligibilityPreviousAttributes](ReturnLineItemEligibilityPreviousAttributes.md)
+- [FulfillmentPreviousAttributes](FulfillmentPreviousAttributes.md)
+- [ReturnReasonPreviousAttributes](ReturnReasonPreviousAttributes.md)
+- [ReturnLineItemValuePreviousAttributes](ReturnLineItemValuePreviousAttributes.md)
+- [ReturnLineItemPreviousAttributes](ReturnLineItemPreviousAttributes.md)
+- [ReturnPolicyEvaluationLineItemPreviousAttributes](ReturnPolicyEvaluationLineItemPreviousAttributes.md)
+- [ReturnPolicyEvaluationPreviousAttributes](ReturnPolicyEvaluationPreviousAttributes.md)
 - [ReturnDispositionPreviousAttributes](ReturnDispositionPreviousAttributes.md)
 - [ReturnInspectionLineItemPreviousAttributes](ReturnInspectionLineItemPreviousAttributes.md)
 - [ReturnSourceSystemPreviousAttributes](ReturnSourceSystemPreviousAttributes.md)
@@ -94,12 +102,4 @@
 - [ReturnDispositionUpdatedMerchantEventDataObject](ReturnDispositionUpdatedMerchantEventDataObject.md)
 - [ReturnDispositionUpdatedMerchantEventDataPreviousAttributes](ReturnDispositionUpdatedMerchantEventDataPreviousAttributes.md)
 - [ReturnDispositionUpdatedMerchantEventData](ReturnDispositionUpdatedMerchantEventData.md)
-- [ReturnDispositionUpdatedMerchantEventRequest](ReturnDispositionUpdatedMerchantEventRequest.md)
-- [ReturnDispositionUpdatedMerchantEvent](ReturnDispositionUpdatedMerchantEvent.md)
-- [ReturnDispositionUpdatedInstalledMerchantsEventDataObject](ReturnDispositionUpdatedInstalledMerchantsEventDataObject.md)
-- [ReturnDispositionUpdatedInstalledMerchantsEventDataPreviousAttributes](ReturnDispositionUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
-- [ReturnDispositionUpdatedInstalledMerchantsEventData](ReturnDispositionUpdatedInstalledMerchantsEventData.md)
-- [ReturnDispositionUpdatedInstalledMerchantsEventSource](ReturnDispositionUpdatedInstalledMerchantsEventSource.md)
-- [ReturnDispositionUpdatedInstalledMerchantsEvent](ReturnDispositionUpdatedInstalledMerchantsEvent.md)
-- [ReturnInspectionAcceptanceDecidedMerchantEventDataObject](ReturnInspectionAcceptanceDecidedMerchantEventDataObject.md)
 

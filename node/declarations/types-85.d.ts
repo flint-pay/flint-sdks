@@ -1,5 +1,12 @@
 import type { InputValue, Model } from '../runtime.js';
+import type { CheckoutTaxCalculationRequestInput, CheckoutTaxConfigRequestInput } from './types-7.js';
 import type {
+    CheckoutTipConfigRequestInput,
+    CloseCheckoutSessionRequestInput,
+    CloseGiftCardRequestInput,
+    CloseOrderRequestInput,
+    CollectInvoiceRequestInput,
+    CommitInventoryReservationRequestInput,
     CompleteFulfillmentRequestInput,
     CompleteReturnRequestInput,
     ConfigurationVersionRequestInput,
@@ -22,10 +29,10 @@ import type {
     CreateCheckoutSessionCustomerVerificationRequestInput,
     CreateCheckoutSessionDiscountInput,
     CreateCheckoutSessionGiftCardPurchaseVerificationRequestInput,
-    CreateCheckoutSessionIdentifyCustomerVerificationRequestInput,
-    CreateCheckoutSessionInvoiceInput
+    CreateCheckoutSessionIdentifyCustomerVerificationRequestInput
 } from './types-8.js';
 import type {
+    CreateCheckoutSessionInvoiceInput,
     CreateCheckoutSessionOrderInput,
     CreateCheckoutSessionPayToNewAddressVerificationRequestInput,
     CreateCheckoutSessionQuickPayInput,
@@ -56,19 +63,17 @@ import type {
     CreateDeliveryOptionsPreviewRequestInput,
     CreateDeliveryPickupLocationsPreviewRequestInput,
     CreateDeliveryPreviewRequestInput,
-    CreateDeliveryProfileRequestInput,
-    CreateDeliveryRateCallbackRequestInput
+    CreateDeliveryProfileRequestInput
 } from './types-9.js';
-import type {
-    CreateDeliveryRevocationRequestInput,
-    CreateDeliveryRevocationTargetInput,
-    CreateDeliveryRevocationTargetDeliveryMethodRevisionInput,
-    CreateDeliveryRevocationTargetDeliveryRateCallbackRevisionInput,
-    CreateDeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput,
-    CreateDeliveryRevocationTargetLocationGeographyInput,
-    CreateDeliverySelectionChoiceRequestInput,
-    CreateDeliverySelectionRequestInput
-} from './types-10.js';
+import type { CreateDeliveryRateCallbackRequestInput } from './types-10.js';
+export declare function makeCheckoutTaxCalculationRequest(value: InputValue<CheckoutTaxCalculationRequestInput>): Model<CheckoutTaxCalculationRequestInput>;
+export declare function makeCheckoutTaxConfigRequest(value: InputValue<CheckoutTaxConfigRequestInput>): Model<CheckoutTaxConfigRequestInput>;
+export declare function makeCheckoutTipConfigRequest(value: InputValue<CheckoutTipConfigRequestInput>): Model<CheckoutTipConfigRequestInput>;
+export declare function makeCloseCheckoutSessionRequest(value: InputValue<CloseCheckoutSessionRequestInput>): Model<CloseCheckoutSessionRequestInput>;
+export declare function makeCloseGiftCardRequest(value: InputValue<CloseGiftCardRequestInput>): Model<CloseGiftCardRequestInput>;
+export declare function makeCloseOrderRequest(value: InputValue<CloseOrderRequestInput>): Model<CloseOrderRequestInput>;
+export declare function makeCollectInvoiceRequest(value: InputValue<CollectInvoiceRequestInput>): Model<CollectInvoiceRequestInput>;
+export declare function makeCommitInventoryReservationRequest(value: InputValue<CommitInventoryReservationRequestInput>): Model<CommitInventoryReservationRequestInput>;
 export declare function makeCompleteFulfillmentRequest(value: InputValue<CompleteFulfillmentRequestInput>): Model<CompleteFulfillmentRequestInput>;
 export declare function makeCompleteReturnRequest(value: InputValue<CompleteReturnRequestInput>): Model<CompleteReturnRequestInput>;
 export declare function makeConfigurationVersionRequest(value: InputValue<ConfigurationVersionRequestInput>): Model<ConfigurationVersionRequestInput>;
@@ -127,11 +132,3 @@ export declare function makeCreateDeliveryPreviewRequest(value: InputValue<Exclu
 export declare function makeCreateDeliveryPreviewRequest(value: InputValue<CreateDeliveryPreviewRequestInput>): Model<CreateDeliveryPreviewRequestInput>;
 export declare function makeCreateDeliveryProfileRequest(value: InputValue<CreateDeliveryProfileRequestInput>): Model<CreateDeliveryProfileRequestInput>;
 export declare function makeCreateDeliveryRateCallbackRequest(value: InputValue<CreateDeliveryRateCallbackRequestInput>): Model<CreateDeliveryRateCallbackRequestInput>;
-export declare function makeCreateDeliveryRevocationRequest(value: InputValue<CreateDeliveryRevocationRequestInput>): Model<CreateDeliveryRevocationRequestInput>;
-export declare function makeCreateDeliveryRevocationTarget(value: InputValue<CreateDeliveryRevocationTargetInput>): Model<CreateDeliveryRevocationTargetInput>;
-export declare function makeCreateDeliveryRevocationTargetDeliveryMethodRevision(value: InputValue<CreateDeliveryRevocationTargetDeliveryMethodRevisionInput>): Model<CreateDeliveryRevocationTargetDeliveryMethodRevisionInput>;
-export declare function makeCreateDeliveryRevocationTargetDeliveryRateCallbackRevision(value: InputValue<CreateDeliveryRevocationTargetDeliveryRateCallbackRevisionInput>): Model<CreateDeliveryRevocationTargetDeliveryRateCallbackRevisionInput>;
-export declare function makeCreateDeliveryRevocationTargetDeliveryRateCallbackSigningKey(value: InputValue<CreateDeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput>): Model<CreateDeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput>;
-export declare function makeCreateDeliveryRevocationTargetLocationGeography(value: InputValue<CreateDeliveryRevocationTargetLocationGeographyInput>): Model<CreateDeliveryRevocationTargetLocationGeographyInput>;
-export declare function makeCreateDeliverySelectionChoiceRequest(value: InputValue<CreateDeliverySelectionChoiceRequestInput>): Model<CreateDeliverySelectionChoiceRequestInput>;
-export declare function makeCreateDeliverySelectionRequest(value: InputValue<CreateDeliverySelectionRequestInput>): Model<CreateDeliverySelectionRequestInput>;

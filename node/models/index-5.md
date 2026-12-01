@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CheckoutSessionClosedInstalledMerchantsEvent to CreateBundleRequestInput
+# CheckoutSessionBuyerContactRequestInput to CreateBundleRequest
 
+- [CheckoutSessionBuyerContactRequestInput](CheckoutSessionBuyerContactRequestInput.md)
 - [CheckoutSessionClosedInstalledMerchantsEvent](CheckoutSessionClosedInstalledMerchantsEvent.md)
 - [CheckoutSessionClosedMerchantEvent](CheckoutSessionClosedMerchantEvent.md)
 - [CheckoutSessionCreatedInstalledMerchantsEvent](CheckoutSessionCreatedInstalledMerchantsEvent.md)
@@ -101,5 +102,4 @@
 - [CreateBundleComponentRequest](CreateBundleComponentRequest.md)
 - [CreateBundleComponentRequestInput](CreateBundleComponentRequestInput.md)
 - [CreateBundleRequest](CreateBundleRequest.md)
-- [CreateBundleRequestInput](CreateBundleRequestInput.md)
 

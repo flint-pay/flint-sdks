@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# IssueCreditNoteResponse to OrderLineItemsListResponse
+# RiskAttributeRegistryResponse to ModifierGroupListResponse
 
+- [RiskAttributeRegistryResponse](RiskAttributeRegistryResponse.md)
+- [PublicShopListingResponse](PublicShopListingResponse.md)
+- [PublicShopResponse](PublicShopResponse.md)
+- [SubscriptionAnalyticsResponse](SubscriptionAnalyticsResponse.md)
+- [WebhookEventResponse](WebhookEventResponse.md)
 - [IssueCreditNoteResponse](IssueCreditNoteResponse.md)
 - [GuestPurchaseLinkResponse](GuestPurchaseLinkResponse.md)
 - [APIKeyListResponse](APIKeyListResponse.md)
@@ -97,9 +102,4 @@
 - [BuyerSubscriptionListResponse](BuyerSubscriptionListResponse.md)
 - [BuyerTicketListResponse](BuyerTicketListResponse.md)
 - [ModifierGroupListResponse](ModifierGroupListResponse.md)
-- [ModifierSetListResponse](ModifierSetListResponse.md)
-- [NotificationContactListResponse](NotificationContactListResponse.md)
-- [OrderChargesListResponse](OrderChargesListResponse.md)
-- [OrderEditListResponse](OrderEditListResponse.md)
-- [OrderLineItemsListResponse](OrderLineItemsListResponse.md)
 

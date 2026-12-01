@@ -1,13 +1,14 @@
+import type { DeliveryRateCallbackConfigurationRequestInput } from './types-23.js';
+import type { WebhookSigningMethodInput } from './types-82.js';
 import type { DeliveryRevocationTarget } from './types-24.js';
 import type {
     DeliverySelectionInstructionsRequest,
     DeliverySelectionInstructionsRequestInput,
     DeliverySelectionRecipientRequest,
-    DeliverySelectionRecipientRequestInput,
-    DeliveryZoneConfigurationRequest,
-    DeliveryZoneConfigurationRequestInput
+    DeliverySelectionRecipientRequestInput
 } from './types-25.js';
 import type { AddressRequest, AddressRequestInput, APIKey } from './types-0.js';
+import type { DeliveryZoneConfigurationRequest, DeliveryZoneConfigurationRequestInput } from './types-26.js';
 import type { MetadataMap, MetadataRequestInput } from './types-45.js';
 import type { Sandbox } from './types-70.js';
 import type {
@@ -23,28 +24,59 @@ import type {
     CreateProductImportEntriesRequestInput
 } from './types-13.js';
 import type { CreateServiceFulfillmentDetails, CreateServiceFulfillmentDetailsInput } from './types-14.js';
+import type { FulfillmentLineItemRequest, FulfillmentLineItemRequestInput } from './types-28.js';
 import type {
-    FulfillmentLineItemRequest,
     FulfillmentPackagingRequest,
-    FulfillmentLineItemRequestInput,
-    FulfillmentPackagingRequestInput
-} from './types-28.js';
-import type { FulfillmentRecipientRequest, FulfillmentRecipientRequestInput, GiftCardFundingSource, GiftCard } from './types-29.js';
+    FulfillmentRecipientRequest,
+    FulfillmentPackagingRequestInput,
+    FulfillmentRecipientRequestInput,
+    GiftCard
+} from './types-29.js';
 import type {
     GiftCardImportEntryRequest,
     GiftCardImportEntryRequestInput,
+    GiftCardFundingSource,
     GiftCardFundingSourceRequestInput,
     GiftCardLoad,
     GiftCardNotificationRecipient,
-    GiftCardNotificationRecipientInput,
     GiftCardNotification
 } from './types-30.js';
 import type { MoneyValue, MoneyValueInput } from './types-46.js';
-import type { GiftCardTransaction } from './types-31.js';
+import type { GiftCardTransaction, GiftCardNotificationRecipientInput } from './types-31.js';
 import type { ResponseMeta } from './types-65.js';
 import type { InitialGiftCardFunding, InitialGiftCardFundingInput, Import, ImportEntry } from './types-32.js';
-import type { CreateModifierRequestInput } from './types-12.js';
-import type { TextModifierConfigRequestInput } from './types-78.js';
+/** The request body for: Create delivery rate callback. */
+export type CreateDeliveryRateCallbackRequestInput = {
+    /**
+     * The settings that define this resource. Changing them publishes a new revision. Settings for
+     * a delivery rate callback: the endpoint `url` Flint calls, request timeout, request and
+     * response size limits, redirect policy, and whether previews can use it.
+     */
+    "configuration": DeliveryRateCallbackConfigurationRequestInput;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
+     * value cannot be blank; use null where clearing is supported. minLength: 1.
+     */
+    "name": string;
+    /**
+     * Signing methods for callback requests. Defaults to JWT verification with Flint's public
+     * JWKS. When hmac is included, the response returns the shared secret and its
+     * delivery_rate_callback_signing_key_id once. minItems: 1. uniqueItems: true. Default:
+     * ["jwt"]. [] enum: "jwt", "hmac". [] (Value): {@link WebhookSigningMethodInput}. How Flint
+     * signs requests to this endpoint. Value enum: "jwt", "hmac".
+     */
+    "signing_methods"?: Array<WebhookSigningMethodInput>;
+    /**
+     * Whether active delivery methods can price with this callback. Defaults to inactive. Default:
+     * "inactive". Value enum: "inactive", "active".
+     */
+    "status"?: "inactive" | "active";
+};
 /** Creates a permanent fence for one exact delivery dependency in this merchant and environment. */
 export type CreateDeliveryRevocationRequest = {
     /** Optional incident context retained with this revocation. minLength: 1. maxLength: 2048. */
@@ -2534,91 +2566,4 @@ export type CreateImportRequestInput = {
     "name"?: string;
     /** Send the ordinary events for records created by this import. Default: true. */
     "send_webhook_events"?: boolean;
-};
-/**
- * A modifier group defined inline when creating a modifier set, with its selection limits,
- * modifiers or text rules, and display flags.
- */
-export type CreateInlineModifierGroupRequestInput = {
-    /** Whether buyers can select more than one unit of a list modifier. Default: false. */
-    "allow_quantities"?: boolean;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Maximum whole-number quantity for each selected list modifier when allow_quantities is true;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "max_quantity"?: number;
-    /**
-     * Maximum number of distinct modifiers buyers can select from a list group. Omit it for no
-     * limit. A modifier set can override this value. Format: int32.
-     */
-    "max_selected"?: number;
-    /**
-     * Maximum combined whole-number quantity across selected list modifiers; fractional quantities
-     * are not supported. Format: int64.
-     */
-    "max_total_quantity"?: number;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Minimum whole-number quantity for each selected list modifier when allow_quantities is true;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "min_quantity"?: number;
-    /**
-     * Minimum number of distinct modifiers buyers must select from a list group. Omit it to
-     * require no selections. A modifier set can override this value. Format: int32.
-     */
-    "min_selected"?: number;
-    /**
-     * Whether buyers choose from a list of modifiers or enter text. On create, inferred as text
-     * when text configuration is supplied, otherwise list. Value enum: "list", "text".
-     */
-    "modifier_group_type"?: "list" | "text";
-    /**
-     * Choices in a list group. Only active modifiers whose set override's available is not false
-     * are offered to buyers. Text groups do not have choices. [] (Value): {@link
-     * CreateModifierRequestInput}. A modifier to create in a modifier group, with its name, price
-     * change, tax category, and default selection.
-     */
-    "modifiers"?: Array<CreateModifierRequestInput>;
-    /**
-     * Name of the modifier group shown to buyers. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Whether selections from this group appear in fulfillment details unless overridden for a
-     * modifier set.
-     */
-    "show_on_fulfillment"?: boolean;
-    /**
-     * Whether selections from this group appear on buyer receipts unless overridden for a modifier
-     * set.
-     */
-    "show_on_receipt"?: boolean;
-    /**
-     * Lifecycle status of the modifier group. Only active groups can be offered to buyers;
-     * archived groups remain readable and cannot be edited. Default: "active". Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * Text entry rules for a text group. Use text.required to require a value; list groups use
-     * min_selected instead. Settings for a text modifier group when creating or updating one:
-     * required, multiline, and length limits.
-     */
-    "text"?: TextModifierConfigRequestInput;
 };

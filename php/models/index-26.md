@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# PriceListCreatedInstalledMerchantsEventInput to PromotionRecurrencePreviousAttributesInput
+# PoolLicenseKeyConfigurationRequestInput to PromotionRecurrenceForeverRequestInput
 
+- [PoolLicenseKeyConfigurationRequestInput](PoolLicenseKeyConfigurationRequestInput.md)
+- [PriceListInput](PriceListInput.md)
+- [PriceListArchivedInstalledMerchantsEventInput](PriceListArchivedInstalledMerchantsEventInput.md)
+- [PriceListArchivedMerchantEventInput](PriceListArchivedMerchantEventInput.md)
 - [PriceListCreatedInstalledMerchantsEventInput](PriceListCreatedInstalledMerchantsEventInput.md)
 - [PriceListCreatedMerchantEventInput](PriceListCreatedMerchantEventInput.md)
 - [PriceListListResponseInput](PriceListListResponseInput.md)
@@ -98,8 +102,4 @@
 - [PromotionRecurrenceForeverInput](PromotionRecurrenceForeverInput.md)
 - [PromotionRecurrenceForeverPreviousAttributesInput](PromotionRecurrenceForeverPreviousAttributesInput.md)
 - [PromotionRecurrenceForeverRequestInput](PromotionRecurrenceForeverRequestInput.md)
-- [PromotionRecurrenceOnceInput](PromotionRecurrenceOnceInput.md)
-- [PromotionRecurrenceOncePreviousAttributesInput](PromotionRecurrenceOncePreviousAttributesInput.md)
-- [PromotionRecurrenceOnceRequestInput](PromotionRecurrenceOnceRequestInput.md)
-- [PromotionRecurrencePreviousAttributesInput](PromotionRecurrencePreviousAttributesInput.md)
 

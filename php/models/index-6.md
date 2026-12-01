@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CreateGiftCardLoadResultInput to CreateProductRequestSimpleInput
+# CreateGiftCardLoadRequestInput to CreateProductRequestOptionedInput
 
+- [CreateGiftCardLoadRequestInput](CreateGiftCardLoadRequestInput.md)
 - [CreateGiftCardLoadResultInput](CreateGiftCardLoadResultInput.md)
 - [CreateGiftCardLoadResultResponseInput](CreateGiftCardLoadResultResponseInput.md)
 - [CreateGiftCardNotificationRequestInput](CreateGiftCardNotificationRequestInput.md)
@@ -101,5 +102,4 @@
 - [CreateProductOptionValueRequestInput](CreateProductOptionValueRequestInput.md)
 - [CreateProductRequestInput](CreateProductRequestInput.md)
 - [CreateProductRequestOptionedInput](CreateProductRequestOptionedInput.md)
-- [CreateProductRequestSimpleInput](CreateProductRequestSimpleInput.md)
 

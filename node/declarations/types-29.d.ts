@@ -1,3 +1,20 @@
+import type { InputValue } from '../runtime.js';
+import type {
+    FulfillmentEventsGetParams,
+    FulfillmentItemizedPackagesRequest,
+    FulfillmentItemizedPackagesRequestInput,
+    FulfillmentChargeLinkPreviousAttributes,
+    FulfillmentHoldPreviousAttributes,
+    FulfillmentLineItemPreviousAttributes,
+    Fulfillment,
+    FulfillmentChargeLink,
+    FulfillmentHold,
+    FailFulfillmentRequestInput
+} from './types-28.js';
+import type { CreatePackageItemRequest, CreatePackageItemRequestInput } from './types-12.js';
+import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-45.js';
+import type { PackageCreateRequest, PackageCreateRequestInput } from './types-50.js';
+import type { SinglePackageCreateRequest, SinglePackageCreateRequestInput } from './types-71.js';
 import type { DeliveryFulfillmentDetailsPreviousAttributes, DeliveryFulfillmentDetails } from './types-20.js';
 import type {
     DigitalFulfillmentDetailsPreviousAttributes,
@@ -11,20 +28,8 @@ import type {
     ExpandedOrderSummary,
     ExpandedPackageSummary,
     ExpandedShipmentSummary,
-    FailFulfillmentRequestInput,
     DisputesAcceptParams
 } from './types-27.js';
-import type {
-    FulfillmentChargeLinkPreviousAttributes,
-    FulfillmentHoldPreviousAttributes,
-    FulfillmentLineItemPreviousAttributes,
-    FulfillmentOutcomePreviousAttributes,
-    Fulfillment,
-    FulfillmentChargeLink,
-    FulfillmentHold,
-    FulfillmentOutcome
-} from './types-28.js';
-import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-45.js';
 import type { PickupFulfillmentDetailsPreviousAttributes, PickupFulfillmentDetails } from './types-57.js';
 import type {
     ServiceFulfillmentDetailsPreviousAttributes,
@@ -41,12 +46,8 @@ import type {
     AcceptFulfillmentRequestInput
 } from './types-0.js';
 import type { ResponseMeta, ReturnDisposition } from './types-65.js';
-import type { CreatePackageItemRequest, CreatePackageItemRequestInput } from './types-12.js';
-import type { PackageCreateRequest, PackageCreateRequestInput } from './types-50.js';
-import type { SinglePackageCreateRequest, SinglePackageCreateRequestInput, StartFulfillmentRequestInput } from './types-71.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
-import type { WebhookSnapshotFulfillmentLineItem } from './types-82.js';
-import type { InputValue } from '../runtime.js';
+import type { WebhookSnapshotFulfillmentLineItem } from './types-83.js';
 import type { CancelFulfillmentRequestInput } from './types-5.js';
 import type { CompleteFulfillmentRequestInput } from './types-8.js';
 import type { CreateFulfillmentRequestInput, CreateGiftCardFundingDispositionRequestInput } from './types-10.js';
@@ -59,21 +60,404 @@ import type {
     MarkFulfillmentReadyRequestInput
 } from './types-42.js';
 import type { ReleaseFulfillmentHoldRequestInput } from './types-63.js';
+import type { StartFulfillmentRequestInput } from './types-72.js';
 import type { UpdateFulfillmentRequestInput } from './types-79.js';
 import type { ReturnInspection, ReturnLineItem, ReturnPolicy, ReturnPolicyRevision } from './types-66.js';
 import type { ReturnReason, ReturnReceipt } from './types-67.js';
 import type { ReturnResolution, ReturnResource } from './types-68.js';
 import type { GiftCardRestriction } from './types-31.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
-import type {
-    GiftCardFundingSourceExternalPayment,
-    GiftCardFundingSourceFlintManualPayment,
-    GiftCardFundingSourceFlintPayment,
-    GiftCardFundingSourceGiftCardPurchaseRefundRecovery,
-    GiftCardFundingSourceGiftCardRefund,
-    GiftCardFundingSourceImport,
-    GiftCardFundingSourceStoreCredit
-} from './types-30.js';
+import type { GiftCardFundingLossResolution } from './types-30.js';
+export type FulfillmentNotificationsGetParams = FulfillmentEventsGetParams;
+export type FulfillmentNotificationsListParams = {
+    /**
+     * Optional fulfillment ID filter. pattern: ^ful_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     */
+    "fulfillment_id"?: InputValue<string>;
+    /**
+     * Optional order ID filter. pattern: ^ord_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: InputValue<string>;
+    /**
+     * Optional fulfillment event ID filter. pattern: ^fev_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "fev_01KEZF7C002XK9D7X3239ERT51".
+     */
+    "fulfillment_event_id"?: InputValue<string>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by notification channel. Values are trimmed and deduplicated in first-seen order;
+     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
+     * are ANDed. [] enum: "email". Value enum: "email". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "email". anyOf[1][] (Value): string. Value enum: "email". anyOf[2]
+     * (Value): string. Value enum: "email".
+     */
+    "channel"?: InputValue<("email") | readonly ("email")[]>;
+    /**
+     * Filter by notification status. Values are trimmed and deduplicated in first-seen order;
+     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
+     * are ANDed. [] enum: "pending", "sent", "failed", "suppressed". Value enum: "pending",
+     * "sent", "failed", "suppressed". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "pending", "sent", "failed", "suppressed". anyOf[1][] (Value): string. Value enum:
+     * "pending", "sent", "failed", "suppressed". anyOf[2] (Value): string. Value enum: "pending",
+     * "sent", "failed", "suppressed".
+     */
+    "status"?: InputValue<("pending" | "sent" | "failed" | "suppressed")
+        | readonly ("pending" | "sent" | "failed" | "suppressed")[]>;
+    /**
+     * Filter by notification type. Values are trimmed and deduplicated in first-seen order; empty
+     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "fulfillment_canceled", "fulfillment_completed", "fulfillment_delivered",
+     * "fulfillment_dispatched", "fulfillment_failed", "fulfillment_no_show", "fulfillment_ready",
+     * "fulfillment_shipped", "shipment_delivered", "shipment_delivery_attempted",
+     * "shipment_exception", "shipment_out_for_delivery", "shipment_returned", "shipment_shipped".
+     * Value enum: "fulfillment_canceled", "fulfillment_completed", "fulfillment_delivered",
+     * "fulfillment_dispatched", "fulfillment_failed", "fulfillment_no_show", "fulfillment_ready",
+     * "fulfillment_shipped", "shipment_delivered", "shipment_delivery_attempted",
+     * "shipment_exception", "shipment_out_for_delivery", "shipment_returned", "shipment_shipped".
+     * anyOf[1] (Value): Array of string. minItems: 1. [] enum: "fulfillment_canceled",
+     * "fulfillment_completed", "fulfillment_delivered", "fulfillment_dispatched",
+     * "fulfillment_failed", "fulfillment_no_show", "fulfillment_ready", "fulfillment_shipped",
+     * "shipment_delivered", "shipment_delivery_attempted", "shipment_exception",
+     * "shipment_out_for_delivery", "shipment_returned", "shipment_shipped". anyOf[1][] (Value):
+     * string. Value enum: "fulfillment_canceled", "fulfillment_completed",
+     * "fulfillment_delivered", "fulfillment_dispatched", "fulfillment_failed",
+     * "fulfillment_no_show", "fulfillment_ready", "fulfillment_shipped", "shipment_delivered",
+     * "shipment_delivery_attempted", "shipment_exception", "shipment_out_for_delivery",
+     * "shipment_returned", "shipment_shipped". anyOf[2] (Value): string. Value enum:
+     * "fulfillment_canceled", "fulfillment_completed", "fulfillment_delivered",
+     * "fulfillment_dispatched", "fulfillment_failed", "fulfillment_no_show", "fulfillment_ready",
+     * "fulfillment_shipped", "shipment_delivered", "shipment_delivery_attempted",
+     * "shipment_exception", "shipment_out_for_delivery", "shipment_returned", "shipment_shipped".
+     */
+    "notification_type"?: InputValue<("fulfillment_canceled"
+        | "fulfillment_completed"
+        | "fulfillment_delivered"
+        | "fulfillment_dispatched"
+        | "fulfillment_failed"
+        | "fulfillment_no_show"
+        | "fulfillment_ready"
+        | "fulfillment_shipped"
+        | "shipment_delivered"
+        | "shipment_delivery_attempted"
+        | "shipment_exception"
+        | "shipment_out_for_delivery"
+        | "shipment_returned"
+        | "shipment_shipped")
+        | readonly ("fulfillment_canceled"
+        | "fulfillment_completed"
+        | "fulfillment_delivered"
+        | "fulfillment_dispatched"
+        | "fulfillment_failed"
+        | "fulfillment_no_show"
+        | "fulfillment_ready"
+        | "fulfillment_shipped"
+        | "shipment_delivered"
+        | "shipment_delivery_attempted"
+        | "shipment_exception"
+        | "shipment_out_for_delivery"
+        | "shipment_returned"
+        | "shipment_shipped")[]>;
+    /**
+     * Include related objects in the response. Supported expansions: order. Include the requested
+     * related resources using scoped batch reads for this page. Each relationship requires its
+     * existing target read scopes. Expansion changes the representation without changing
+     * pagination tokens. Limits: at most 10 unique expand paths per request. [] enum: "order".
+     * Value enum: "order". anyOf[1] (Value): Array of string. [] enum: "order". anyOf[1][]
+     * (Value): string. Value enum: "order". anyOf[2] (Value): string. Value enum: "order".
+     */
+    "expand"?: InputValue<("order") | readonly ("order")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * The terminal outcome recorded for a fulfillment, such as a no-show, with its reason, notes, and
+ * when it occurred.
+ */
+export type FulfillmentOutcome = {
+    /** Additional notes about the fulfillment outcome. */
+    "notes"?: string;
+    /** Time the terminal outcome occurred. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * Recorded fulfillment outcome, such as a missed service appointment. Value enum: "no_show".
+     */
+    "outcome_type": "no_show" | (string & {});
+    /**
+     * Machine-readable reason for the recorded outcome. Value enum: "customer_no_show",
+     * "provider_no_show", "location_unavailable", "scheduling_error", "other".
+     */
+    "reason": "customer_no_show"
+        | "provider_no_show"
+        | "location_unavailable"
+        | "scheduling_error"
+        | "other"
+        | (string & {});
+};
+export type FulfillmentOutcomePreviousAttributes = {
+    /**
+     * Additional notes about the fulfillment outcome. anyOf[1] (Value): string. Additional notes
+     * about the fulfillment outcome. anyOf[2] (Value): null.
+     */
+    "notes"?: ((string) | (null));
+    /**
+     * Time the terminal outcome occurred. anyOf[1] (Value): string. Time the terminal outcome
+     * occurred. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "occurred_at"?: ((string) | (null));
+    /**
+     * Recorded fulfillment outcome, such as a missed service appointment. Value enum: "no_show".
+     * anyOf[1] (Value): string. Recorded fulfillment outcome, such as a missed service
+     * appointment. Value enum: "no_show". anyOf[2] (Value): null.
+     */
+    "outcome_type"?: (("no_show" | (string & {})) | (null));
+    /**
+     * Machine-readable reason for the recorded outcome. Value enum: "customer_no_show",
+     * "provider_no_show", "location_unavailable", "scheduling_error", "other". anyOf[1] (Value):
+     * string. Machine-readable reason for the recorded outcome. Value enum: "customer_no_show",
+     * "provider_no_show", "location_unavailable", "scheduling_error", "other". anyOf[2] (Value):
+     * null.
+     */
+    "reason"?: (("customer_no_show"
+        | "provider_no_show"
+        | "location_unavailable"
+        | "scheduling_error"
+        | "other"
+        | (string & {}))
+        | (null));
+};
+/**
+ * Creates an outbound shipment with one package using `packaging: single_package`, or 1 to 20
+ * packages with explicit items using `packaging: itemized`. External reference and metadata are
+ * optional.
+ */
+export type FulfillmentPackagingRequest = ({
+    /**
+     * Caller-owned identifier for this resource in an external system. Requires external_system.
+     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
+     * maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /** Name of the external system that `external_reference_id` belongs to. minLength: 1. */
+    "external_system"?: string;
+    /**
+     * Caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * The one package that holds every submitted line quantity. The single package created with a
+     * shipment fulfillment. It receives the submitted fulfillment line quantities. Set status to
+     * created or shipped; items and return_line_items are not accepted.
+     */
+    "package"?: SinglePackageCreateRequest;
+    /**
+     * Packages for an itemized shipment, from 1 to 20, each listing the items it holds. minItems:
+     * 1. maxItems: 20. [] (Value): {@link PackageCreateRequest}. Package to create inline with its
+     * enclosing shipment or fulfillment. Set status to created before handoff, or shipped to
+     * report handoff during creation. [].buyer_notification_behavior (Optional): string. Controls
+     * buyer email handling. Omit or use send to send when recipient, template, and deduplication
+     * rules allow it. Use suppress when another system owns buyer messaging. Value enum: "send",
+     * "suppress". [].carrier (Optional): string. Carrier that handles the package. minLength: 1.
+     * [].dimensions (Optional): {@link Dimensions}. Dimensions of the package. Package or item
+     * dimensions as `length`, `width`, and `height` in the given `unit`. [].expected_delivery_at
+     * (Optional): string or null. When the carrier or merchant expects this package to arrive.
+     * Past dates are allowed. Send null to clear it; omit to leave it unchanged on updates and
+     * transitions. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     * [].external_reference_id (Optional): string. Caller-owned identifier for this resource in an
+     * external system. Requires external_system. External references are not unique. Use
+     * Idempotency-Key for retries. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     * [].external_system (Optional): string. Name of the external system that
+     * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
+     * for retries. minLength: 1. [].items (Required): Array of {@link CreatePackageItemRequest}.
+     * Independent package-item collection. Required when status is shipped unless
+     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
+     * atomically; edit items through the package item routes after creation. Each order line and
+     * bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[] (Value):
+     * {@link CreatePackageItemRequest}. The request body for: Create package item. [].label_url
+     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
+     * require external_system for provenance. Flint does not host the label file. minLength: 1.
+     * [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty
+     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
+     * written through the public API. Caller-owned key-value data for a new or replaced map. Omit
+     * it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values
+     * are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes.
+     * Values can't be empty strings, and keys starting with flint_ are reserved for Flint.
+     * maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put every item in the
+     * fulfillment into this outbound package. Use with status shipped and a single package. Omit
+     * items. Value enum: true. [].return_line_items (Optional): Array of {@link
+     * ReturnResolutionLineItemRequest}. Required for a package on a return shipment: allocates
+     * quantities from the shipment's return_line_items to this parcel. Rejected on outbound
+     * shipments. [].return_line_items[] (Value): {@link ReturnResolutionLineItemRequest}. A Return
+     * line and the quantity to place in a return shipment or package. The enclosing Return or
+     * shipment determines its parent. [].service_code (Optional): string. Carrier's code for the
+     * shipping service used. minLength: 1. [].shipped_at (Optional): string. Package handoff time.
+     * Defaults to request time. Only allowed with status shipped. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start
+     * as created or shipped. Return packages must start as created, omit items, and include
+     * return_line_items. Use mark_shipped after the buyer hands over the return package. Value
+     * enum: "created", "shipped". [].status_reason (Optional): string. Additional explanation of
+     * the package's starting status. minLength: 1. [].tracking_number (Optional): string. Carrier
+     * tracking number for the package. minLength: 1. [].tracking_url (Optional): string. Absolute
+     * HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. [].weight
+     * (Optional): {@link Weight}. Weight of the package. A weight value in grams, kilograms,
+     * ounces, or pounds, used in delivery profile configuration. [].oneOf[1] (Value): {@link
+     * PackageCreateInputCreated}. Package to create inline with its enclosing shipment or
+     * fulfillment. Set status to created before handoff, or shipped to report handoff during
+     * creation. [].oneOf[2] (Value): {@link PackageCreateInputShipped}. Package to create inline
+     * with its enclosing shipment or fulfillment. Set status to created before handoff, or shipped
+     * to report handoff during creation.
+     */
+    "packages"?: Array<({
+        /**
+         * Independent package-item collection. Required when status is shipped unless
+         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
+         * atomically; edit items through the package item routes after creation. Each order line
+         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
+         * {@link CreatePackageItemRequest}. The request body for: Create package item.
+         */
+        "items": Array<CreatePackageItemRequest>;
+    })
+        & (Exclude<PackageCreateRequest & object, readonly unknown[]>)>;
+    /** How the shipment's packages are described. Value enum: "single_package", "itemized". */
+    "packaging": "single_package" | "itemized" | (string & {});
+})
+    & ((Exclude<FulfillmentSinglePackageRequest & object, readonly unknown[]>)
+    | (Exclude<FulfillmentItemizedPackagesRequest & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * Creates an outbound shipment with one package using `packaging: single_package`, or 1 to 20
+ * packages with explicit items using `packaging: itemized`. External reference and metadata are
+ * optional.
+ */
+export type FulfillmentPackagingRequestInput = ({
+    /**
+     * Caller-owned identifier for this resource in an external system. Requires external_system.
+     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
+     * maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /** Name of the external system that `external_reference_id` belongs to. minLength: 1. */
+    "external_system"?: string;
+    /**
+     * Caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
+     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
+     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
+     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * The one package that holds every submitted line quantity. The single package created with a
+     * shipment fulfillment. It receives the submitted fulfillment line quantities. Set status to
+     * created or shipped; items and return_line_items are not accepted.
+     */
+    "package"?: SinglePackageCreateRequestInput;
+    /**
+     * Packages for an itemized shipment, from 1 to 20, each listing the items it holds. minItems:
+     * 1. maxItems: 20. [] (Value): {@link PackageCreateRequestInput}. Package to create inline
+     * with its enclosing shipment or fulfillment. Set status to created before handoff, or shipped
+     * to report handoff during creation. [].buyer_notification_behavior (Optional): string.
+     * Controls buyer email handling. Omit or use send to send when recipient, template, and
+     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
+     * enum: "send", "suppress". [].carrier (Optional): string. Carrier that handles the package.
+     * minLength: 1. [].dimensions (Optional): {@link DimensionsRequestInput}. Dimensions of the
+     * package. Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
+     * [].expected_delivery_at (Optional): string or null. When the carrier or merchant expects
+     * this package to arrive. Past dates are allowed. Send null to clear it; omit to leave it
+     * unchanged on updates and transitions. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z". [].external_reference_id (Optional): string. Caller-owned identifier
+     * for this resource in an external system. Requires external_system. External references are
+     * not unique. Use Idempotency-Key for retries. minLength: 1. maxLength: 255. Example:
+     * "warehouse-1842". [].external_system (Optional): string. Name of the external system that
+     * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
+     * for retries. minLength: 1. [].items (Required): Array of {@link
+     * CreatePackageItemRequestInput}. Independent package-item collection. Required when status is
+     * shipped unless pack_fulfillment_items is true. Inline creation uses the child-create shape
+     * and commits atomically; edit items through the package item routes after creation. Each
+     * order line and bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[]
+     * (Value): {@link CreatePackageItemRequestInput}. The request body for: Create package item.
+     * [].label_url (Optional): string. HTTPS shipping-label URL supplied by your integration.
+     * Non-Flint URLs require external_system for provenance. Flint does not host the label file.
+     * minLength: 1. [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata.
+     * Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not
+     * returned, and cannot be written through the public API. Caller-owned key-value data for a
+     * new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256
+     * Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values total at
+     * most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are
+     * reserved for Flint. maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put
+     * every item in the fulfillment into this outbound package. Use with status shipped and a
+     * single package. Omit items. Value enum: true. [].return_line_items (Optional): Array of
+     * {@link ReturnShipmentLineItemAllocationRequestInput}. Required for a package on a return
+     * shipment: allocates quantities from the shipment's return_line_items to this parcel.
+     * Rejected on outbound shipments. [].return_line_items[] (Value): {@link
+     * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
+     * return shipment or package. The enclosing Return or shipment determines its parent.
+     * [].service_code (Optional): string. Carrier's code for the shipping service used. minLength:
+     * 1. [].shipped_at (Optional): string. Package handoff time. Defaults to request time. Only
+     * allowed with status shipped. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start as created
+     * or shipped. Return packages must start as created, omit items, and include
+     * return_line_items. Use mark_shipped after the buyer hands over the return package. Value
+     * enum: "created", "shipped". [].status_reason (Optional): string. Additional explanation of
+     * the package's starting status. minLength: 1. [].tracking_number (Optional): string. Carrier
+     * tracking number for the package. minLength: 1. [].tracking_url (Optional): string. Absolute
+     * HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. [].weight
+     * (Optional): {@link WeightRequestInput}. Weight of the package. A weight value in grams,
+     * kilograms, ounces, or pounds, used in delivery profile configuration. [].oneOf[1] (Value):
+     * {@link PackageCreateInputCreatedInput}. Package to create inline with its enclosing shipment
+     * or fulfillment. Set status to created before handoff, or shipped to report handoff during
+     * creation. [].oneOf[2] (Value): {@link PackageCreateInputShippedInput}. Package to create
+     * inline with its enclosing shipment or fulfillment. Set status to created before handoff, or
+     * shipped to report handoff during creation.
+     */
+    "packages"?: Array<({
+        /**
+         * Independent package-item collection. Required when status is shipped unless
+         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
+         * atomically; edit items through the package item routes after creation. Each order line
+         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
+         * {@link CreatePackageItemRequestInput}. The request body for: Create package item.
+         */
+        "items": Array<CreatePackageItemRequestInput>;
+    })
+        & (Exclude<PackageCreateRequestInput & object, readonly unknown[]>)>;
+    /** How the shipment's packages are described. Value enum: "single_package", "itemized". */
+    "packaging": "single_package" | "itemized";
+})
+    & ((Exclude<FulfillmentSinglePackageRequestInput & object, readonly unknown[]>)
+    | (Exclude<FulfillmentItemizedPackagesRequestInput & object, readonly unknown[]>));
 export type FulfillmentPreviousAttributes = {
     /**
      * Current hold details. Present exactly when status is on_hold. anyOf[1] (Value): {@link
@@ -5633,263 +6017,3 @@ export type GiftCardFundingDispute = {
      */
     "version": number;
 };
-export type GiftCardFundingDisputePreviousAttributes = {
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * The dispute on the payment that funded this load. anyOf[1] (Value): string. The dispute on
-     * the payment that funded this load. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2]
-     * (Value): null.
-     */
-    "dispute_id"?: ((string) | (null));
-    /**
-     * true when the dispute is lost and no funding disposition exists for it yet. Create one with
-     * POST /v1/gift-card-funding-dispositions. anyOf[1] (Value): boolean. true when the dispute is
-     * lost and no funding disposition exists for it yet. Create one with POST
-     * /v1/gift-card-funding-dispositions. anyOf[2] (Value): null.
-     */
-    "requires_resolution"?: ((boolean) | (null));
-    /**
-     * The funding disposition recorded for this lost dispute. `null` when you have not created one
-     * yet. anyOf[1] (Value): {@link GiftCardFundingLossResolutionPreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "resolution"?: ((GiftCardFundingLossResolutionPreviousAttributes) | (null));
-    /**
-     * Where the dispute on the funding payment stands. Spending of the value it funded stays
-     * restricted while it is `open` or `lost`. Value enum: "open", "won", "lost". anyOf[1]
-     * (Value): string. Where the dispute on the funding payment stands. Spending of the value it
-     * funded stays restricted while it is `open` or `lost`. Value enum: "open", "won", "lost".
-     * anyOf[2] (Value): null.
-     */
-    "status"?: (("open" | "won" | "lost" | (string & {})) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. anyOf[1] (Value): integer. Current version of this
-     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
-     * stale write. Format: int64. anyOf[2] (Value): null.
-     */
-    "version"?: ((number) | (null));
-};
-/**
- * How a lost funding dispute was resolved for a gift card load, such as honoring the card's value,
- * with a reason message.
- */
-export type GiftCardFundingLossResolution = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * What the merchant decided about the card's value after the funding payment lost a dispute.
-     * Value enum: "honor_value".
-     */
-    "disposition": "honor_value" | (string & {});
-    /**
-     * ID of the funding disposition recorded for the lost dispute. Example:
-     * "gfd_01KEZF7C0077Q8RK3Q4FD2DTW8".
-     */
-    "gift_card_funding_disposition_id": string;
-    /** The note you gave when you created the disposition. */
-    "reason_message": string;
-};
-export type GiftCardFundingLossResolutionPreviousAttributes = {
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * What the merchant decided about the card's value after the funding payment lost a dispute.
-     * Value enum: "honor_value". anyOf[1] (Value): string. What the merchant decided about the
-     * card's value after the funding payment lost a dispute. Value enum: "honor_value". anyOf[2]
-     * (Value): null.
-     */
-    "disposition"?: (("honor_value" | (string & {})) | (null));
-    /**
-     * ID of the funding disposition recorded for the lost dispute. anyOf[1] (Value): string. ID of
-     * the funding disposition recorded for the lost dispute. Example:
-     * "gfd_01KEZF7C0077Q8RK3Q4FD2DTW8". anyOf[2] (Value): null.
-     */
-    "gift_card_funding_disposition_id"?: ((string) | (null));
-    /**
-     * The note you gave when you created the disposition. anyOf[1] (Value): string. The note you
-     * gave when you created the disposition. anyOf[2] (Value): null.
-     */
-    "reason_message"?: ((string) | (null));
-};
-/**
- * Where the value of a gift card load came from, such as an external payment, a Flint payment, an
- * import, or an adjustment, with your reference for it.
- */
-export type GiftCardFundingSource = ({
-    /**
-     * ID of the customer the funding is attributed to. Required for `external_payment` and
-     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Your reference for the payment or import record that funded this value, such as a POS sale
-     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string;
-    /**
-     * Where the value came from. Value enum: "external_payment", "flint_payment",
-     * "flint_manual_payment", "import", "adjustment", "gift_card_refund",
-     * "gift_card_purchase_refund_recovery", "store_credit".
-     */
-    "funding_source_type": "external_payment"
-        | "flint_payment"
-        | "flint_manual_payment"
-        | "import"
-        | "adjustment"
-        | "gift_card_refund"
-        | "gift_card_purchase_refund_recovery"
-        | "store_credit"
-        | (string & {});
-    /**
-     * ID of the order that funded the value. Required for `flint_manual_payment` and
-     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
-     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: string;
-    /**
-     * ID of the manual payment on the order that funded the value. Required for
-     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
-     * "omp_01KEZF7C007J18203RBJKB9TYE".
-     */
-    "order_manual_payment_id"?: string;
-    /**
-     * The original payment for flint_payment or store_credit value. For standalone paid funding,
-     * use a captured payment intent without an order_id. Order-linked payments fund purchased
-     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * Refund that issued this value. Present only when funding_source_type is store_credit.
-     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-     */
-    "refund_id"?: string;
-})
-    & ((Exclude<GiftCardFundingSourceExternalPayment & object, readonly unknown[]>)
-    | (Exclude<GiftCardFundingSourceFlintPayment & object, readonly unknown[]>)
-    | (Exclude<GiftCardFundingSourceFlintManualPayment & object, readonly unknown[]>)
-    | (Exclude<GiftCardFundingSourceImport & object, readonly unknown[]>)
-    | (Exclude<GiftCardFundingSourceAdjustment & object, readonly unknown[]>)
-    | (Exclude<GiftCardFundingSourceGiftCardRefund & object, readonly unknown[]>)
-    | (Exclude<GiftCardFundingSourceGiftCardPurchaseRefundRecovery & object, readonly unknown[]>)
-    | (Exclude<GiftCardFundingSourceStoreCredit & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `adjustment` variant of `GiftCardFundingSource`. */
-export type GiftCardFundingSourceAdjustment = ({
-    /**
-     * ID of the customer the funding is attributed to. Required for `external_payment` and
-     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id"?: string;
-    /**
-     * Your reference for the payment or import record that funded this value, such as a POS sale
-     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string;
-    /** Where the value came from. Value enum: "adjustment". */
-    "funding_source_type": "adjustment" | (string & {});
-    /**
-     * ID of the order that funded the value. Required for `flint_manual_payment` and
-     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
-     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: string;
-    /**
-     * ID of the manual payment on the order that funded the value. Required for
-     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
-     * "omp_01KEZF7C007J18203RBJKB9TYE".
-     */
-    "order_manual_payment_id"?: string;
-    /**
-     * The original payment for flint_payment or store_credit value. For standalone paid funding,
-     * use a captured payment intent without an order_id. Order-linked payments fund purchased
-     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_id"?: string;
-    /**
-     * Refund that issued this value. Present only when funding_source_type is store_credit.
-     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-     */
-    "refund_id"?: string;
-})
-    & ({
-    /** Where the value came from. Value enum: "adjustment". */
-    "funding_source_type"?: unknown;
-});
-export type GiftCardFundingSourceAdjustmentPreviousAttributes = ({
-    /**
-     * ID of the customer the funding is attributed to. Required for `external_payment` and
-     * `flint_manual_payment`; optional for `import`. anyOf[1] (Value): string. ID of the customer
-     * the funding is attributed to. Required for `external_payment` and `flint_manual_payment`;
-     * optional for `import`. minLength: 1. maxLength: 255. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-     */
-    "customer_id"?: ((string) | (null));
-    /**
-     * Your reference for the payment or import record that funded this value, such as a POS sale
-     * ID. Required; 1 to 255 characters. anyOf[1] (Value): string. Your reference for the payment
-     * or import record that funded this value, such as a POS sale ID. Required; 1 to 255
-     * characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-     */
-    "external_reference_id"?: ((string) | (null));
-    /**
-     * Where the value came from. Value enum: "adjustment". anyOf[1] (Value): string. Where the
-     * value came from. Value enum: "adjustment". anyOf[2] (Value): null.
-     */
-    "funding_source_type"?: (("adjustment" | (string & {})) | (null));
-    /**
-     * ID of the order that funded the value. Required for `flint_manual_payment` and
-     * `store_credit`; not accepted for `external_payment` or `import`. anyOf[1] (Value): string.
-     * ID of the order that funded the value. Required for `flint_manual_payment` and
-     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
-     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
-     */
-    "order_id"?: ((string) | (null));
-    /**
-     * ID of the manual payment on the order that funded the value. Required for
-     * `flint_manual_payment`. anyOf[1] (Value): string. ID of the manual payment on the order that
-     * funded the value. Required for `flint_manual_payment`. minLength: 1. maxLength: 255.
-     * Example: "omp_01KEZF7C007J18203RBJKB9TYE". anyOf[2] (Value): null.
-     */
-    "order_manual_payment_id"?: ((string) | (null));
-    /**
-     * The original payment for flint_payment or store_credit value. For standalone paid funding,
-     * use a captured payment intent without an order_id. Order-linked payments fund purchased
-     * cards or store credit through their order. anyOf[1] (Value): string. The original payment
-     * for flint_payment or store_credit value. For standalone paid funding, use a captured payment
-     * intent without an order_id. Order-linked payments fund purchased cards or store credit
-     * through their order. minLength: 1. maxLength: 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     * anyOf[2] (Value): null.
-     */
-    "payment_intent_id"?: ((string) | (null));
-    /**
-     * Refund that issued this value. Present only when funding_source_type is store_credit.
-     * anyOf[1] (Value): string. Refund that issued this value. Present only when
-     * funding_source_type is store_credit. minLength: 1. Example:
-     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
-     */
-    "refund_id"?: ((string) | (null));
-})
-    & ({
-    /**
-     * Where the value came from. Value enum: "adjustment". anyOf[1] (Value): any. Where the value
-     * came from. Value enum: "adjustment". anyOf[2] (Value): null.
-     */
-    "funding_source_type"?: ((unknown) | (null) | (unknown));
-});

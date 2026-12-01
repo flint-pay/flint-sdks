@@ -1,22 +1,131 @@
+import type { MerchantWebhookEnvelope, MetadataMap, MetadataPatchRequest } from './types-45.js';
+import type { ResponseMeta, ReturnActor } from './types-65.js';
+import type { TestClock } from './types-77.js';
 import type { InputValue } from '../runtime.js';
+import type { AdvanceTestClockRequestInput } from './types-0.js';
+import type { CreateTestClockRequestInput } from './types-15.js';
 import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-27.js';
-import type { MerchantWebhookEnvelope, MetadataMap, MetadataPatchRequest, MetadataPatchRequestInput } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
-import type { ReturnActor, ResponseMeta } from './types-65.js';
 import type { CheckInTicketRequestInput } from './types-6.js';
 import type { LookupTicketRequestInput } from './types-42.js';
 import type { UpdateTicketRequestInput } from './types-81.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type { CloseGiftCardRequest } from './types-8.js';
-import type { ImageRequest, ImageRequestInput } from './types-32.js';
-import type {
-    CheckoutSessionBuyerContactRequest,
-    CheckoutSubscriptionTermsRequest,
-    CheckoutSessionBuyerContactRequestInput,
-    CheckoutSubscriptionTermsRequestInput
-} from './types-7.js';
-import type { CreditNoteLineItemRequest, CreditNoteLineItemRequestInput } from './types-16.js';
-import type { AddressRequest } from './types-0.js';
+import type { ImageRequest } from './types-32.js';
+export type TestClockFailedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.failed";
+})
+    & {
+    "event_type": "test_clock.failed";
+});
+/** A page of `TestClock` objects. */
+export type TestClockListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * TestClock}. A sandbox clock that customers created on it, and their subscriptions, read as
+     * the current time.
+     */
+    "data": Array<TestClock>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type TestClockReadyEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "created_at": string;
+            "frozen_at": string;
+            "name"?: string;
+            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
+            "test_clock_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "created_at"?: ((string) | (null));
+            "frozen_at"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
+            "test_clock_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "test_clock.ready";
+})
+    & {
+    "event_type": "test_clock.ready";
+});
+/** A response containing `TestClock` data. */
+export type TestClockResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A sandbox clock that
+     * customers created on it, and their subscriptions, read as the current time.
+     */
+    "data": TestClock;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type TestClocksAdvanceParams = (InputValue<AdvanceTestClockRequestInput>);
+export type TestClocksCreateParams = (InputValue<CreateTestClockRequestInput>);
+export type TestClocksDeleteParams = {
+    /**
+     * Optional version most recently read. A stale value fails with `VERSION_CONFLICT` and the
+     * current version. Format: int64. minimum: 1. maximum: 9007199254740991.
+     */
+    "expected_version"?: InputValue<number>;
+};
+export type TestClocksGetParams = {};
 export type TestClocksListParams = {
     /**
      * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
@@ -5680,417 +5789,3 @@ export type UpdateBundleRequest = ({
      */
     "unit_price_money"?: MoneyValue;
 });
-/**
- * Send only fields to change. Omitted fields keep their stored values. null clears nullable
- * fields; null on any other field returns 400 INVALID_REQUEST with details[0].code INVALID_VALUE.
- * Metadata merges by key, with at most 50 keys after merging. minProperties: 1.
- */
-export type UpdateBundleRequestInput = ({
-    /** Send null to clear it. minLength: 1. maxLength: 100. */
-    "barcode"?: string | null;
-    /**
-     * Relationship set of category handles that must already exist. Each handle has 1 to 100
-     * characters (Unicode code points). Unknown handles return RESOURCE_NOT_FOUND. Replaces the
-     * whole set when present; send [] to clear it. On PATCH, omission leaves it unchanged. Does
-     * not require expected_version. maxItems: 100. uniqueItems: true. [] (Value): string.
-     * minLength: 1. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
-     */
-    "category_handles"?: Array<string>;
-    /**
-     * Replaces all bundle components atomically. Include an existing bundle_component_id to retain
-     * a member. Omitted members are removed. All must share taxable and line_item_tax_category; an
-     * unset category equals only another unset category. Components are compared with the first
-     * input component, with a NOT_ALLOWED detail at each differing components[index].variant_id.
-     * Null is not accepted. [] (Value): {@link UpdateBundleComponentRequestInput}. A component to
-     * keep or add when updating a bundle, with its variant, quantity, position, and delivery
-     * profile.
-     */
-    "components"?: Array<UpdateBundleComponentRequestInput>;
-    /** Send null to clear it. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Resource version last read by the caller. Required when components or images is present.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
-     * supply by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequestInput>;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value):
-     * string or null. minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Bundle name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 255.
-     */
-    "name"?: string;
-    /** Send null to clear it. minLength: 1. maxLength: 100. */
-    "sku"?: string | null;
-    /**
-     * Whether the bundle is active or inactive. An inactive bundle cannot be sold. Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * Price charged for one unit, in the currency's smallest unit. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-});
-/** The request body for: Update category. minProperties: 1. */
-export type UpdateCategoryRequest = {
-    /** Send null to clear it. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Category version last read by the caller. Optional for updates. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to
-     * a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
-     * value, a null value deletes the key, and an empty object makes no change; send null for the
-     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
-     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
-     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
-     * a key that does not exist is allowed, so the number of operations is not itself the
-     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
-     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
-     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
-     * object makes no change; send null for the whole field to clear all caller-owned metadata.
-     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
-     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
-     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
-     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
-     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
-    /**
-     * Category name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 100.
-     */
-    "name"?: string;
-};
-/** The request body for: Update category. minProperties: 1. */
-export type UpdateCategoryRequestInput = {
-    /** Send null to clear it. minLength: 1. maxLength: 2048. */
-    "description"?: string | null;
-    /**
-     * Category version last read by the caller. Optional for updates. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. This operation also limits the metadata object you send, before merging: at most 50
-     * keys, counting null deletions, each key 1 to 256 Unicode code points, and at most 32768
-     * UTF-8 bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}.
-     * Changes to a caller-owned metadata map. Omit the field to leave metadata unchanged. Each key
-     * sets a value, a null value deletes the key, and an empty object makes no change; send null
-     * for the whole field to clear all caller-owned metadata. The resulting map is limited the
-     * same way as MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points,
-     * values are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8
-     * bytes. Deleting a key that does not exist is allowed, so the number of operations is not
-     * itself the stored-map limit. Values can't be empty strings, and keys starting with flint_
-     * are reserved for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the
-     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
-     * an empty object makes no change; send null for the whole field to clear all caller-owned
-     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
-     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
-     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
-     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
-     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value):
-     * string or null. minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
-     */
-    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
-    /**
-     * Category name shown to buyers. Surrounding whitespace is trimmed before length validation. A
-     * supplied value cannot be blank; use null where clearing is supported. minLength: 1.
-     * maxLength: 100.
-     */
-    "name"?: string;
-};
-/** The request body for: Update checkout session. minProperties: 1. */
-export type UpdateCheckoutSessionRequest = {
-    /**
-     * Checkout session credentials only. Saves the buyer’s contact and marketing choice while the
-     * session is open. Omitted fields are unchanged. Send null to clear email, phone, or
-     * company_name. A merchant credential that sends buyer_contact fails with `INVALID_REQUEST`
-     * and a `NOT_ALLOWED` detail on `buyer_contact`. Contact details and marketing choice the
-     * buyer saves during checkout. Send at least one field. Omitted fields are unchanged. Send
-     * null to clear email, phone, or company_name. minProperties: 1.
-     */
-    "buyer_contact"?: CheckoutSessionBuyerContactRequest;
-    /**
-     * Merged by key. Send a non-empty string to save an answer or null to remove that key.
-     * Checkbox answers are exactly true or false as strings. An empty object leaves all answers
-     * unchanged. Text and textarea answers containing card numbers return INVALID_REQUEST. Only
-     * the session’s own checkout credential can save answers, while the session is open and no
-     * payment is in progress. * (Value): string or null. minLength: 1. maxLength: 4096.
-     */
-    "custom_field_values"?: Record<string, string | null>;
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omit to leave unchanged;
-     * send null to clear. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map.
-     * Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes the
-     * key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequest) | (null));
-    /**
-     * Subscription plan sessions only. The billing interval and line quantities the buyer chose
-     * from the frozen subscription_terms, and the gift recipient when
-     * subscription_terms.gifts_enabled is true. Send billing_interval and billing_interval_count
-     * together. Accepted from your API key or the checkout credential. Subscription choices for a
-     * checkout session: billing interval, interval count, line quantities, and gift recipient.
-     */
-    "subscription_terms"?: CheckoutSubscriptionTermsRequest;
-    /**
-     * Checkout credentials only. A valid IANA timezone, such as America/Toronto, used for
-     * Flint-sent receipts. Omission keeps the previous observation; null is invalid. minLength: 1.
-     * maxLength: 64.
-     */
-    "timezone"?: string;
-};
-/** The request body for: Update checkout session. minProperties: 1. */
-export type UpdateCheckoutSessionRequestInput = {
-    /**
-     * Checkout session credentials only. Saves the buyer’s contact and marketing choice while the
-     * session is open. Omitted fields are unchanged. Send null to clear email, phone, or
-     * company_name. A merchant credential that sends buyer_contact fails with `INVALID_REQUEST`
-     * and a `NOT_ALLOWED` detail on `buyer_contact`. Contact details and marketing choice the
-     * buyer saves during checkout. Send at least one field. Omitted fields are unchanged. Send
-     * null to clear email, phone, or company_name. minProperties: 1.
-     */
-    "buyer_contact"?: CheckoutSessionBuyerContactRequestInput;
-    /**
-     * Merged by key. Send a non-empty string to save an answer or null to remove that key.
-     * Checkbox answers are exactly true or false as strings. An empty object leaves all answers
-     * unchanged. Text and textarea answers containing card numbers return INVALID_REQUEST. Only
-     * the session’s own checkout credential can save answers, while the session is open and no
-     * payment is in progress. * (Value): string or null. minLength: 1. maxLength: 4096.
-     */
-    "custom_field_values"?: Record<string, string | null>;
-    /**
-     * Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with
-     * the current version. Retrieve the resource and rebuild the request before retrying. Format:
-     * uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Omit to leave unchanged;
-     * send null to clear. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-    /**
-     * Subscription plan sessions only. The billing interval and line quantities the buyer chose
-     * from the frozen subscription_terms, and the gift recipient when
-     * subscription_terms.gifts_enabled is true. Send billing_interval and billing_interval_count
-     * together. Accepted from your API key or the checkout credential. Subscription choices for a
-     * checkout session: billing interval, interval count, line quantities, and gift recipient.
-     */
-    "subscription_terms"?: CheckoutSubscriptionTermsRequestInput;
-    /**
-     * Checkout credentials only. A valid IANA timezone, such as America/Toronto, used for
-     * Flint-sent receipts. Omission keeps the previous observation; null is invalid. minLength: 1.
-     * maxLength: 64.
-     */
-    "timezone"?: string;
-};
-/** The request body for: Update credit note. minProperties: 1. */
-export type UpdateCreditNoteRequest = ({
-    /**
-     * Credit note version last read. Required when line_items is present. Required when any of
-     * these fields is present: line_items. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Full replacement of the draft's owned line collection; requires expected_version.
-     * Recalculates corrections from current remaining creditable pools. After VERSION_CONFLICT,
-     * replace the existing corrections using current_version as expected_version, review the new
-     * amounts, and issue again. Scalar memo or reason changes do not reprice lines. [] (Value):
-     * {@link CreditNoteLineItemRequest}. A credit note line you supply when creating or updating a
-     * credit note: the invoice line item it credits and how much, or an existing line to keep.
-     */
-    "line_items"?: Array<CreditNoteLineItemRequest>;
-    /** Send null to clear it. minLength: 1. maxLength: 4096. */
-    "memo"?: string | null;
-    /**
-     * Why the invoice is being corrected: returned_goods, order_adjustment, billing_error,
-     * goodwill, or other. Cannot be null; omit it to keep the current reason. Value enum:
-     * "returned_goods", "order_adjustment", "billing_error", "goodwill", "other".
-     */
-    "reason"?: "returned_goods" | "order_adjustment" | "billing_error" | "goodwill" | "other" | (string & {});
-});
-/** The request body for: Update credit note. minProperties: 1. */
-export type UpdateCreditNoteRequestInput = ({
-    /**
-     * Credit note version last read. Required when line_items is present. Required when any of
-     * these fields is present: line_items. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Full replacement of the draft's owned line collection; requires expected_version.
-     * Recalculates corrections from current remaining creditable pools. After VERSION_CONFLICT,
-     * replace the existing corrections using current_version as expected_version, review the new
-     * amounts, and issue again. Scalar memo or reason changes do not reprice lines. [] (Value):
-     * {@link CreditNoteLineItemRequestInput}. A credit note line you supply when creating or
-     * updating a credit note: the invoice line item it credits and how much, or an existing line
-     * to keep.
-     */
-    "line_items"?: Array<CreditNoteLineItemRequestInput>;
-    /** Send null to clear it. minLength: 1. maxLength: 4096. */
-    "memo"?: string | null;
-    /**
-     * Why the invoice is being corrected: returned_goods, order_adjustment, billing_error,
-     * goodwill, or other. Cannot be null; omit it to keep the current reason. Value enum:
-     * "returned_goods", "order_adjustment", "billing_error", "goodwill", "other".
-     */
-    "reason"?: "returned_goods" | "order_adjustment" | "billing_error" | "goodwill" | "other";
-});
-/**
- * The request body for: Update a customer address; Update one of the current buyer's addresses.
- * minProperties: 1.
- */
-export type UpdateCustomerAddressRequest = {
-    /**
-     * Replaces the whole postal address. Send every field you want to keep; omitted optional
-     * fields such as line2 are removed. A complete postal address. State and postal_code are
-     * required for US addresses and optional for other countries. Send null or omit line2, state,
-     * and postal_code when the address has none.
-     */
-    "address"?: AddressRequest;
-    /**
-     * The `version` of the saved address you last read. The update fails with a conflict if the
-     * address has changed since. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Set true to make this the default billing address and remove that default from any other
-     * saved address. Set false to clear this default if this address holds it; no other address
-     * becomes the default.
-     */
-    "is_default_billing"?: boolean;
-    /**
-     * Set true to make this the default shipping address and remove that default from any other
-     * saved address. Set false to clear this default if this address holds it; no other address
-     * becomes the default.
-     */
-    "is_default_shipping"?: boolean;
-    /**
-     * Limited to 100 characters (Unicode code points), counted before surrounding whitespace is
-     * trimmed. Send null to clear it. minLength: 1. maxLength: 100.
-     */
-    "label"?: string | null;
-    /**
-     * E.164 phone number. Limited to 30 characters (Unicode code points), counted before
-     * surrounding whitespace is trimmed. Send null to clear it. minLength: 1. maxLength: 30.
-     */
-    "phone"?: string | null;
-    /**
-     * Limited to 255 characters (Unicode code points), counted before surrounding whitespace is
-     * trimmed. minLength: 1. maxLength: 255.
-     */
-    "recipient_name"?: string;
-};

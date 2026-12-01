@@ -1,11 +1,23 @@
 import type { InputValue } from '../runtime.js';
+import type { CancelMeSubscriptionRequestInput } from './types-5.js';
+import type { ChangeMeSubscriptionPlanRequestInput, ChangeMeSubscriptionQuantityRequestInput } from './types-6.js';
+import type { ConfirmEmailChangeRequestInput } from './types-8.js';
+import type { CreateCustomerAddressRequestInput } from './types-9.js';
+import type {
+    CreateMeCheckoutSessionRequestInput,
+    CreateMePricePreviewRequestInput,
+    CreateMeSubscriptionPreviewRequestInput
+} from './types-11.js';
 import type { CreateEmailChangeRequestInput } from './types-10.js';
 import type { SaveMePaymentMethodRequestInput } from './types-70.js';
-import type { CreateMePricePreviewRequestInput, CreateMeSubscriptionPreviewRequestInput } from './types-11.js';
 import type { BuyerCreateReturnRequestInput, BuyerCreateReturnPreviewRequestInput } from './types-2.js';
 import type { CheckoutSessionsListCustomerVerificationsParams } from './types-7.js';
-import type { PauseSubscriptionRequestInput } from './types-52.js';
-import type { RenewSubscriptionRequestInput } from './types-64.js';
+export type MeCancelSubscriptionParams = (InputValue<CancelMeSubscriptionRequestInput>);
+export type MeChangeSubscriptionPlanParams = (InputValue<ChangeMeSubscriptionPlanRequestInput>);
+export type MeChangeSubscriptionQuantityParams = (InputValue<ChangeMeSubscriptionQuantityRequestInput>);
+export type MeConfirmEmailChangeRequestParams = (InputValue<ConfirmEmailChangeRequestInput>);
+export type MeCreateAddressParams = (InputValue<CreateCustomerAddressRequestInput>);
+export type MeCreateCheckoutSessionParams = (CreateMeCheckoutSessionRequestInput);
 export type MeCreateDeletionRequestParams = {};
 export type MeCreateEmailChangeRequestParams = (InputValue<CreateEmailChangeRequestInput>);
 export type MeCreateFlintWalletStoreSetupParams = {};
@@ -887,14 +899,14 @@ export type MeListPaymentMethodsParams = {
      * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
      * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
      * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "pending", "expired", "archived", "failed". Value enum: "active", "pending", "expired",
-     * "archived", "failed". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "active",
-     * "pending", "expired", "archived", "failed". anyOf[1][] (Value): string. Value enum:
-     * "active", "pending", "expired", "archived", "failed". anyOf[2] (Value): string. Value enum:
-     * "active", "pending", "expired", "archived", "failed".
+     * "pending", "expired", "archived", "failed", "locked". Value enum: "active", "pending",
+     * "expired", "archived", "failed", "locked". anyOf[1] (Value): Array of string. minItems: 1.
+     * [] enum: "active", "pending", "expired", "archived", "failed", "locked". anyOf[1][] (Value):
+     * string. Value enum: "active", "pending", "expired", "archived", "failed", "locked". anyOf[2]
+     * (Value): string. Value enum: "active", "pending", "expired", "archived", "failed", "locked".
      */
-    "status"?: InputValue<("active" | "pending" | "expired" | "archived" | "failed")
-        | readonly ("active" | "pending" | "expired" | "archived" | "failed")[]>;
+    "status"?: InputValue<("active" | "pending" | "expired" | "archived" | "failed" | "locked")
+        | readonly ("active" | "pending" | "expired" | "archived" | "failed" | "locked")[]>;
     /**
      * Filter by usage: off_session payment methods can be charged without the buyer; on_session
      * ones were saved by buyers for faster checkout. Values are trimmed and deduplicated in
@@ -1197,123 +1209,3 @@ export type MeListSubscriptionPaymentRetriesParams = {
      */
     "idempotency_key"?: InputValue<string>;
 };
-export type MeListSubscriptionsParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by subscription status. Values are trimmed and deduplicated in first-seen order;
-     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
-     * are ANDed. [] enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
-     * "scheduled". Value enum: "trialing", "active", "paused", "past_due", "canceled",
-     * "incomplete", "scheduled". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
-     * "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled".
-     * anyOf[1][] (Value): string. Value enum: "trialing", "active", "paused", "past_due",
-     * "canceled", "incomplete", "scheduled". anyOf[2] (Value): string. Value enum: "trialing",
-     * "active", "paused", "past_due", "canceled", "incomplete", "scheduled".
-     */
-    "status"?: InputValue<("trialing" | "active" | "paused" | "past_due" | "canceled" | "incomplete" | "scheduled")
-        | readonly ("trialing" | "active" | "paused" | "past_due" | "canceled" | "incomplete" | "scheduled")[]>;
-    /**
-     * Separate subscriptions scheduled by Flint (flint) from those whose billing dates the store
-     * supplies (external). Values are trimmed and deduplicated in first-seen order; empty or
-     * unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "flint", "external". Value enum: "flint", "external". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "flint", "external". anyOf[1][] (Value): string.
-     * Value enum: "flint", "external". anyOf[2] (Value): string. Value enum: "flint", "external".
-     */
-    "billing_schedule_owner"?: InputValue<("flint" | "external") | readonly ("flint" | "external")[]>;
-    /**
-     * When true, returns subscriptions scheduled to cancel at the end of the current period that
-     * are not yet canceled. When false, returns every other subscription.
-     */
-    "cancel_at_period_end"?: InputValue<boolean>;
-    /**
-     * Filter by the subscription's selected delivery method. pattern:
-     * ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "delivery_method_id"?: InputValue<string>;
-    /**
-     * Find subscriptions needing a new delivery method, address, or rate by the current
-     * delivery_hold reason. Does not match upcoming delivery issues. Values are trimmed and
-     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
-     * filter are ORed; separate filters are ANDed. [] enum: "method_unavailable",
-     * "destination_not_served", "rate_unavailable". Value enum: "method_unavailable",
-     * "destination_not_served", "rate_unavailable". anyOf[1] (Value): Array of string. minItems:
-     * 1. [] enum: "method_unavailable", "destination_not_served", "rate_unavailable". anyOf[1][]
-     * (Value): string. Value enum: "method_unavailable", "destination_not_served",
-     * "rate_unavailable". anyOf[2] (Value): string. Value enum: "method_unavailable",
-     * "destination_not_served", "rate_unavailable".
-     */
-    "hold_reason"?: InputValue<("method_unavailable" | "destination_not_served" | "rate_unavailable")
-        | readonly ("method_unavailable" | "destination_not_served" | "rate_unavailable")[]>;
-    /**
-     * Filter by Flint subscription plan ID. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id"?: InputValue<string>;
-    /**
-     * Field to sort by. Defaults to created_at; ties are broken by subscription_id. Default:
-     * "created_at". Value enum: "created_at", "updated_at", "next_billing_at".
-     */
-    "sort_by"?: InputValue<"created_at" | "updated_at" | "next_billing_at">;
-    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
-    "sort_direction"?: InputValue<"asc" | "desc">;
-    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "created_before"?: InputValue<string | globalThis.Date>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Inclusive lower bound on next_billing_at. Format: date-time. Example:
-     * "2026-03-17T14:30:00Z".
-     */
-    "next_billing_after"?: InputValue<string | globalThis.Date>;
-    /**
-     * Exclusive upper bound on next_billing_at. Format: date-time. Example:
-     * "2026-03-17T14:30:00Z".
-     */
-    "next_billing_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Load subscriptions needing your attention. True matches subscriptions with a delivery hold,
-     * an upcoming delivery hold, or a delivery-action-required pause, plus past_due subscriptions
-     * and active or incomplete subscriptions whose billing date passed more than 24 hours ago
-     * without payment. False is the exact complement. Other filters still apply.
-     */
-    "needs_attention"?: InputValue<boolean>;
-};
-export type MeListTicketsParams = {
-    /**
-     * Only tickets belonging to this order. Another buyer's order returns no tickets. pattern:
-     * ^ord_[0-9A-HJKMNP-TV-Z]{26}$. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: InputValue<string>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-};
-export type MePauseSubscriptionParams = (InputValue<PauseSubscriptionRequestInput>);
-export type MeReleaseLicenseKeyActivationParams = {};
-export type MeRemoveGiftCardParams = {};
-export type MeRenewSubscriptionParams = (InputValue<RenewSubscriptionRequestInput>);

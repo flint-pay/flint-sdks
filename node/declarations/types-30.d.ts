@@ -1,10 +1,3 @@
-import type {
-    GiftCardFundingSourceAdjustmentPreviousAttributes,
-    GiftCard,
-    GiftCardFundingDispute,
-    GiftCardFundingSource,
-    GiftCardFundingDisputePreviousAttributes
-} from './types-29.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
 import type { MerchantWebhookEnvelope } from './types-45.js';
 import type { ResponseMeta } from './types-65.js';
@@ -15,6 +8,7 @@ import type {
     ImportEntryRejectionInput,
     ImportGiftCardRequestInput
 } from './types-32.js';
+import type { GiftCard, GiftCardFundingDispute } from './types-29.js';
 import type {
     GiftCardPurchaseRefundAllocation,
     GiftCardPurchaseRefundValueHold,
@@ -28,6 +22,266 @@ import type {
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { CreateGiftCardLoadRequestInput } from './types-10.js';
 import type { DisputesAcceptParams } from './types-27.js';
+export type GiftCardFundingDisputePreviousAttributes = {
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * The dispute on the payment that funded this load. anyOf[1] (Value): string. The dispute on
+     * the payment that funded this load. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2]
+     * (Value): null.
+     */
+    "dispute_id"?: ((string) | (null));
+    /**
+     * true when the dispute is lost and no funding disposition exists for it yet. Create one with
+     * POST /v1/gift-card-funding-dispositions. anyOf[1] (Value): boolean. true when the dispute is
+     * lost and no funding disposition exists for it yet. Create one with POST
+     * /v1/gift-card-funding-dispositions. anyOf[2] (Value): null.
+     */
+    "requires_resolution"?: ((boolean) | (null));
+    /**
+     * The funding disposition recorded for this lost dispute. `null` when you have not created one
+     * yet. anyOf[1] (Value): {@link GiftCardFundingLossResolutionPreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "resolution"?: ((GiftCardFundingLossResolutionPreviousAttributes) | (null));
+    /**
+     * Where the dispute on the funding payment stands. Spending of the value it funded stays
+     * restricted while it is `open` or `lost`. Value enum: "open", "won", "lost". anyOf[1]
+     * (Value): string. Where the dispute on the funding payment stands. Spending of the value it
+     * funded stays restricted while it is `open` or `lost`. Value enum: "open", "won", "lost".
+     * anyOf[2] (Value): null.
+     */
+    "status"?: (("open" | "won" | "lost" | (string & {})) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+    /**
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. anyOf[1] (Value): integer. Current version of this
+     * resource's owned state. Send it as `expected_version` when changing the resource to reject a
+     * stale write. Format: int64. anyOf[2] (Value): null.
+     */
+    "version"?: ((number) | (null));
+};
+/**
+ * How a lost funding dispute was resolved for a gift card load, such as honoring the card's value,
+ * with a reason message.
+ */
+export type GiftCardFundingLossResolution = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * What the merchant decided about the card's value after the funding payment lost a dispute.
+     * Value enum: "honor_value".
+     */
+    "disposition": "honor_value" | (string & {});
+    /**
+     * ID of the funding disposition recorded for the lost dispute. Example:
+     * "gfd_01KEZF7C0077Q8RK3Q4FD2DTW8".
+     */
+    "gift_card_funding_disposition_id": string;
+    /** The note you gave when you created the disposition. */
+    "reason_message": string;
+};
+export type GiftCardFundingLossResolutionPreviousAttributes = {
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * What the merchant decided about the card's value after the funding payment lost a dispute.
+     * Value enum: "honor_value". anyOf[1] (Value): string. What the merchant decided about the
+     * card's value after the funding payment lost a dispute. Value enum: "honor_value". anyOf[2]
+     * (Value): null.
+     */
+    "disposition"?: (("honor_value" | (string & {})) | (null));
+    /**
+     * ID of the funding disposition recorded for the lost dispute. anyOf[1] (Value): string. ID of
+     * the funding disposition recorded for the lost dispute. Example:
+     * "gfd_01KEZF7C0077Q8RK3Q4FD2DTW8". anyOf[2] (Value): null.
+     */
+    "gift_card_funding_disposition_id"?: ((string) | (null));
+    /**
+     * The note you gave when you created the disposition. anyOf[1] (Value): string. The note you
+     * gave when you created the disposition. anyOf[2] (Value): null.
+     */
+    "reason_message"?: ((string) | (null));
+};
+/**
+ * Where the value of a gift card load came from, such as an external payment, a Flint payment, an
+ * import, or an adjustment, with your reference for it.
+ */
+export type GiftCardFundingSource = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /**
+     * Where the value came from. Value enum: "external_payment", "flint_payment",
+     * "flint_manual_payment", "import", "adjustment", "gift_card_refund",
+     * "gift_card_purchase_refund_recovery", "store_credit".
+     */
+    "funding_source_type": "external_payment"
+        | "flint_payment"
+        | "flint_manual_payment"
+        | "import"
+        | "adjustment"
+        | "gift_card_refund"
+        | "gift_card_purchase_refund_recovery"
+        | "store_credit"
+        | (string & {});
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: string;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+})
+    & ((Exclude<GiftCardFundingSourceExternalPayment & object, readonly unknown[]>)
+    | (Exclude<GiftCardFundingSourceFlintPayment & object, readonly unknown[]>)
+    | (Exclude<GiftCardFundingSourceFlintManualPayment & object, readonly unknown[]>)
+    | (Exclude<GiftCardFundingSourceImport & object, readonly unknown[]>)
+    | (Exclude<GiftCardFundingSourceAdjustment & object, readonly unknown[]>)
+    | (Exclude<GiftCardFundingSourceGiftCardRefund & object, readonly unknown[]>)
+    | (Exclude<GiftCardFundingSourceGiftCardPurchaseRefundRecovery & object, readonly unknown[]>)
+    | (Exclude<GiftCardFundingSourceStoreCredit & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The `adjustment` variant of `GiftCardFundingSource`. */
+export type GiftCardFundingSourceAdjustment = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id": string;
+    /** Where the value came from. Value enum: "adjustment". */
+    "funding_source_type": "adjustment" | (string & {});
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: string;
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. minLength: 1. maxLength: 255. Example:
+     * "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "order_manual_payment_id"?: string;
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * minLength: 1. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+})
+    & ({
+    /** Where the value came from. Value enum: "adjustment". */
+    "funding_source_type"?: unknown;
+});
+export type GiftCardFundingSourceAdjustmentPreviousAttributes = ({
+    /**
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. anyOf[1] (Value): string. ID of the customer
+     * the funding is attributed to. Required for `external_payment` and `flint_manual_payment`;
+     * optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+     */
+    "customer_id"?: ((string) | (null));
+    /**
+     * Your reference for the payment or import record that funded this value, such as a POS sale
+     * ID. Required; 1 to 255 characters. anyOf[1] (Value): string. Your reference for the payment
+     * or import record that funded this value, such as a POS sale ID. Required; 1 to 255
+     * characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+     */
+    "external_reference_id"?: ((string) | (null));
+    /**
+     * Where the value came from. Value enum: "adjustment". anyOf[1] (Value): string. Where the
+     * value came from. Value enum: "adjustment". anyOf[2] (Value): null.
+     */
+    "funding_source_type"?: (("adjustment" | (string & {})) | (null));
+    /**
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. anyOf[1] (Value): string.
+     * ID of the order that funded the value. Required for `flint_manual_payment` and
+     * `store_credit`; not accepted for `external_payment` or `import`. minLength: 1. maxLength:
+     * 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * ID of the manual payment on the order that funded the value. Required for
+     * `flint_manual_payment`. anyOf[1] (Value): string. ID of the manual payment on the order that
+     * funded the value. Required for `flint_manual_payment`. minLength: 1. maxLength: 255.
+     * Example: "omp_01KEZF7C007J18203RBJKB9TYE". anyOf[2] (Value): null.
+     */
+    "order_manual_payment_id"?: ((string) | (null));
+    /**
+     * The original payment for flint_payment or store_credit value. For standalone paid funding,
+     * use a captured payment intent without an order_id. Order-linked payments fund purchased
+     * cards or store credit through their order. anyOf[1] (Value): string. The original payment
+     * for flint_payment or store_credit value. For standalone paid funding, use a captured payment
+     * intent without an order_id. Order-linked payments fund purchased cards or store credit
+     * through their order. minLength: 1. maxLength: 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     * anyOf[2] (Value): null.
+     */
+    "payment_intent_id"?: ((string) | (null));
+    /**
+     * Refund that issued this value. Present only when funding_source_type is store_credit.
+     * anyOf[1] (Value): string. Refund that issued this value. Present only when
+     * funding_source_type is store_credit. minLength: 1. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". anyOf[2] (Value): null.
+     */
+    "refund_id"?: ((string) | (null));
+})
+    & ({
+    /**
+     * Where the value came from. Value enum: "adjustment". anyOf[1] (Value): any. Where the value
+     * came from. Value enum: "adjustment". anyOf[2] (Value): null.
+     */
+    "funding_source_type"?: ((unknown) | (null) | (unknown));
+});
 /** The `adjustment` variant of `GiftCardFundingSource`. */
 export type GiftCardFundingSourceAdjustmentRequestInput = ({
     /**
@@ -4499,864 +4753,3 @@ export type GiftCardNotificationRecipient = {
      */
     "send_at"?: string;
 };
-/**
- * Who receives a gift card notification: their `email`, optional `name` and `message`, and an
- * optional `send_at` time.
- */
-export type GiftCardNotificationRecipientInput = {
-    /**
-     * Email address the notification is sent to. The local part before @ must be at most 64 octets
-     * (UTF-8 bytes). Format: email. minLength: 1. maxLength: 254. Example: "buyer@example.com".
-     */
-    "email": string;
-    /** Message included in the notification. minLength: 1. maxLength: 200. */
-    "message"?: string;
-    /**
-     * Name of the person the notification is addressed to. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Optional whole-second send time between now and 90 days from now. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "send_at"?: string | globalThis.Date;
-};
-export type GiftCardNotificationRecipientPreviousAttributes = {
-    /**
-     * Email address the notification is sent to. The local part before @ must be at most 64 octets
-     * (UTF-8 bytes). anyOf[1] (Value): string. Email address the notification is sent to. The
-     * local part before @ must be at most 64 octets (UTF-8 bytes). Format: email. minLength: 1.
-     * maxLength: 254. Example: "buyer@example.com". anyOf[2] (Value): null.
-     */
-    "email"?: ((string) | (null));
-    /**
-     * Message included in the notification. anyOf[1] (Value): string. Message included in the
-     * notification. minLength: 1. maxLength: 200. anyOf[2] (Value): null.
-     */
-    "message"?: ((string) | (null));
-    /**
-     * Name of the person the notification is addressed to. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. anyOf[1] (Value): string. Name of the person the notification is addressed to.
-     * Surrounding whitespace is trimmed before length validation. A supplied value cannot be
-     * blank; use null where clearing is supported. minLength: 1. maxLength: 255. anyOf[2] (Value):
-     * null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Optional whole-second send time between now and 90 days from now. anyOf[1] (Value): string.
-     * Optional whole-second send time between now and 90 days from now. Format: date-time.
-     * minLength: 1. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "send_at"?: ((string) | (null));
-};
-/** A response containing `GiftCardNotification` data. */
-export type GiftCardNotificationResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A message sent to a gift
-     * card recipient.
-     */
-    "data": GiftCardNotification;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type GiftCardNotificationUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "delivery"?: GiftCardNotificationDelivery;
-            "gift_card_id": string;
-            "gift_card_notification_id": string;
-            "recipient": GiftCardNotificationRecipient;
-            "resend_of_notification_id"?: string;
-            "sent_at"?: string;
-            "status": "scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {});
-            "status_reason": "credential_rotated" | null | (string & {}) | null;
-            "supported_actions": Array<"cancel" | (string & {})>;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "delivery"?: ((GiftCardNotificationDeliveryPreviousAttributes) | (null));
-            "gift_card_id"?: ((string) | (null));
-            "gift_card_notification_id"?: ((string) | (null));
-            "recipient"?: ((GiftCardNotificationRecipientPreviousAttributes) | (null));
-            "resend_of_notification_id"?: ((string) | (null));
-            "sent_at"?: ((string) | (null));
-            "status"?: (("scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {})) | (null));
-            "status_reason"?: (("credential_rotated" | null | (string & {})) | (null));
-            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "gift_card_notification.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "delivery"?: GiftCardNotificationDelivery;
-            "gift_card_id": string;
-            "gift_card_notification_id": string;
-            "recipient": GiftCardNotificationRecipient;
-            "resend_of_notification_id"?: string;
-            "sent_at"?: string;
-            "status": "scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {});
-            "status_reason": "credential_rotated" | null | (string & {}) | null;
-            "supported_actions": Array<"cancel" | (string & {})>;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "delivery"?: ((GiftCardNotificationDeliveryPreviousAttributes) | (null));
-            "gift_card_id"?: ((string) | (null));
-            "gift_card_notification_id"?: ((string) | (null));
-            "recipient"?: ((GiftCardNotificationRecipientPreviousAttributes) | (null));
-            "resend_of_notification_id"?: ((string) | (null));
-            "sent_at"?: ((string) | (null));
-            "status"?: (("scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {})) | (null));
-            "status_reason"?: (("credential_rotated" | null | (string & {})) | (null));
-            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "gift_card_notification.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "gift_card_notification.updated";
-});
-/**
- * The `gift_card_notification.updated` webhook payload for the `installed_merchants` event source.
- * Fields shared by partner webhook payloads.
- */
-export type GiftCardNotificationUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Required): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.delivery (Optional): {@link
-     * GiftCardNotificationDelivery}. Included on notification retrieval. Contains the most recent
-     * sending attempts and delivery events, newest first. A failed attempt describes the send
-     * call; use notification.status to determine whether acceptance remains unconfirmed. Delivery
-     * history of a gift card notification email: its send attempts and delivery events, and
-     * whether more of each exist. object.gift_card_id (Required): string. ID of the gift card the
-     * notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     * object.gift_card_notification_id (Required): string. Unique identifier for this gift card
-     * notification, prefixed `gcn_`. Example: "gcn_01KEZF7C0023FN0HF9GH34RZA1". object.recipient
-     * (Required): {@link GiftCardNotificationRecipient}. Who the notification is sent to. Who
-     * receives a gift card notification: their `email`, optional `name` and `message`, and an
-     * optional `send_at` time. object.resend_of_notification_id (Optional): string. ID of the
-     * earlier notification this one sends again. Example: "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
-     * object.sent_at (Optional): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.status (Required): string. Where sending the notification
-     * stands. Read `delivery` for the attempts and email events behind it. Value enum:
-     * "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled". object.status_reason
-     * (Required): string or null. Why the notification has its current status. credential_rotated
-     * means code rotation canceled an unsent notification for the previous code. Null when no
-     * reason applies. Value enum: "credential_rotated", null. object.supported_actions (Required):
-     * Array of string. Lifecycle actions accepted for this notification's stored state,
-     * independent of the caller's credentials. Empty when none are available. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.updated_at
-     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Current version of this resource's owned state. Send it
-     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.delivery (Optional): {@link
-     * GiftCardNotificationDeliveryPreviousAttributes} or null. Included on notification retrieval.
-     * Contains the most recent sending attempts and delivery events, newest first. A failed
-     * attempt describes the send call; use notification.status to determine whether acceptance
-     * remains unconfirmed. previous_attributes.delivery.anyOf[1] (Value): {@link
-     * GiftCardNotificationDeliveryPreviousAttributes}. previous_attributes.delivery.anyOf[2]
-     * (Value): null. previous_attributes.gift_card_id (Optional): string or null. ID of the gift
-     * card the notification is about. previous_attributes.gift_card_id.anyOf[1] (Value): string.
-     * ID of the gift card the notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     * previous_attributes.gift_card_id.anyOf[2] (Value): null.
-     * previous_attributes.gift_card_notification_id (Optional): string or null. Unique identifier
-     * for this gift card notification, prefixed `gcn_`.
-     * previous_attributes.gift_card_notification_id.anyOf[1] (Value): string. Unique identifier
-     * for this gift card notification, prefixed `gcn_`. Example: "gcn_01KEZF7C0023FN0HF9GH34RZA1".
-     * previous_attributes.gift_card_notification_id.anyOf[2] (Value): null.
-     * previous_attributes.recipient (Optional): {@link
-     * GiftCardNotificationRecipientPreviousAttributes} or null. Who the notification is sent to.
-     * previous_attributes.recipient.anyOf[1] (Value): {@link
-     * GiftCardNotificationRecipientPreviousAttributes}. previous_attributes.recipient.anyOf[2]
-     * (Value): null. previous_attributes.resend_of_notification_id (Optional): string or null. ID
-     * of the earlier notification this one sends again.
-     * previous_attributes.resend_of_notification_id.anyOf[1] (Value): string. ID of the earlier
-     * notification this one sends again. Example: "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
-     * previous_attributes.resend_of_notification_id.anyOf[2] (Value): null.
-     * previous_attributes.sent_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.sent_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". previous_attributes.sent_at.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Where sending the notification
-     * stands. Read `delivery` for the attempts and email events behind it. Value enum:
-     * "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled".
-     * previous_attributes.status.anyOf[1] (Value): string. Where sending the notification stands.
-     * Read `delivery` for the attempts and email events behind it. Value enum: "scheduled",
-     * "pending", "sent", "failed", "unconfirmed", "canceled". previous_attributes.status.anyOf[2]
-     * (Value): null. previous_attributes.status_reason (Optional): string or null. Why the
-     * notification has its current status. credential_rotated means code rotation canceled an
-     * unsent notification for the previous code. Null when no reason applies. Value enum:
-     * "credential_rotated", null. previous_attributes.status_reason.anyOf[1] (Value): string. Why
-     * the notification has its current status. credential_rotated means code rotation canceled an
-     * unsent notification for the previous code. Null when no reason applies. Value enum:
-     * "credential_rotated", null. previous_attributes.status_reason.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * accepted for this notification's stored state, independent of the caller's credentials.
-     * Empty when none are available. [] enum: "cancel".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * accepted for this notification's stored state, independent of the caller's credentials.
-     * Empty when none are available. [] enum: "cancel".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Current version of this resource's owned state. Send it as
-     * `expected_version` when changing the resource to reject a stale write.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
-     * owned state. Send it as `expected_version` when changing the resource to reject a stale
-     * write. Format: int64. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". delivery (Optional): {@link GiftCardNotificationDelivery}.
-         * Included on notification retrieval. Contains the most recent sending attempts and
-         * delivery events, newest first. A failed attempt describes the send call; use
-         * notification.status to determine whether acceptance remains unconfirmed. Delivery
-         * history of a gift card notification email: its send attempts and delivery events, and
-         * whether more of each exist. gift_card_id (Required): string. ID of the gift card the
-         * notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-         * gift_card_notification_id (Required): string. Unique identifier for this gift card
-         * notification, prefixed `gcn_`. Example: "gcn_01KEZF7C0023FN0HF9GH34RZA1". recipient
-         * (Required): {@link GiftCardNotificationRecipient}. Who the notification is sent to. Who
-         * receives a gift card notification: their `email`, optional `name` and `message`, and an
-         * optional `send_at` time. resend_of_notification_id (Optional): string. ID of the earlier
-         * notification this one sends again. Example: "ntf_01KEZF7C00X0DP9KT950FYXHQ1". sent_at
-         * (Optional): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Where sending the notification
-         * stands. Read `delivery` for the attempts and email events behind it. Value enum:
-         * "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled". status_reason
-         * (Required): string or null. Why the notification has its current status.
-         * credential_rotated means code rotation canceled an unsent notification for the previous
-         * code. Null when no reason applies. Value enum: "credential_rotated", null.
-         * supported_actions (Required): Array of string. Lifecycle actions accepted for this
-         * notification's stored state, independent of the caller's credentials. Empty when none
-         * are available. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64.
-         */
-        "object": {
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Included on notification retrieval. Contains the most recent sending attempts and
-             * delivery events, newest first. A failed attempt describes the send call; use
-             * notification.status to determine whether acceptance remains unconfirmed. Delivery
-             * history of a gift card notification email: its send attempts and delivery events,
-             * and whether more of each exist.
-             */
-            "delivery"?: GiftCardNotificationDelivery;
-            /**
-             * ID of the gift card the notification is about. Example:
-             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-             */
-            "gift_card_id": string;
-            /**
-             * Unique identifier for this gift card notification, prefixed `gcn_`. Example:
-             * "gcn_01KEZF7C0023FN0HF9GH34RZA1".
-             */
-            "gift_card_notification_id": string;
-            /**
-             * Who the notification is sent to. Who receives a gift card notification: their
-             * `email`, optional `name` and `message`, and an optional `send_at` time.
-             */
-            "recipient": GiftCardNotificationRecipient;
-            /**
-             * ID of the earlier notification this one sends again. Example:
-             * "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
-             */
-            "resend_of_notification_id"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "sent_at"?: string;
-            /**
-             * Where sending the notification stands. Read `delivery` for the attempts and email
-             * events behind it. Value enum: "scheduled", "pending", "sent", "failed",
-             * "unconfirmed", "canceled".
-             */
-            "status": "scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {});
-            /**
-             * Why the notification has its current status. credential_rotated means code rotation
-             * canceled an unsent notification for the previous code. Null when no reason applies.
-             * Value enum: "credential_rotated", null.
-             */
-            "status_reason": "credential_rotated" | null | (string & {}) | null;
-            /**
-             * Lifecycle actions accepted for this notification's stored state, independent of the
-             * caller's credentials. Empty when none are available. [] enum: "cancel". [] (Value):
-             * string. Value enum: "cancel".
-             */
-            "supported_actions": Array<"cancel" | (string & {})>;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. Format: int64.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. created_at (Optional): string or null. RFC3339
-         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. delivery (Optional):
-         * {@link GiftCardNotificationDeliveryPreviousAttributes} or null. Included on notification
-         * retrieval. Contains the most recent sending attempts and delivery events, newest first.
-         * A failed attempt describes the send call; use notification.status to determine whether
-         * acceptance remains unconfirmed. delivery.anyOf[1] (Value): {@link
-         * GiftCardNotificationDeliveryPreviousAttributes}. delivery.anyOf[2] (Value): null.
-         * gift_card_id (Optional): string or null. ID of the gift card the notification is about.
-         * gift_card_id.anyOf[1] (Value): string. ID of the gift card the notification is about.
-         * Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_id.anyOf[2] (Value): null.
-         * gift_card_notification_id (Optional): string or null. Unique identifier for this gift
-         * card notification, prefixed `gcn_`. gift_card_notification_id.anyOf[1] (Value): string.
-         * Unique identifier for this gift card notification, prefixed `gcn_`. Example:
-         * "gcn_01KEZF7C0023FN0HF9GH34RZA1". gift_card_notification_id.anyOf[2] (Value): null.
-         * recipient (Optional): {@link GiftCardNotificationRecipientPreviousAttributes} or null.
-         * Who the notification is sent to. recipient.anyOf[1] (Value): {@link
-         * GiftCardNotificationRecipientPreviousAttributes}. recipient.anyOf[2] (Value): null.
-         * resend_of_notification_id (Optional): string or null. ID of the earlier notification
-         * this one sends again. resend_of_notification_id.anyOf[1] (Value): string. ID of the
-         * earlier notification this one sends again. Example: "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
-         * resend_of_notification_id.anyOf[2] (Value): null. sent_at (Optional): string or null.
-         * RFC3339 timestamp. sent_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". sent_at.anyOf[2] (Value): null. status
-         * (Optional): string or null. Where sending the notification stands. Read `delivery` for
-         * the attempts and email events behind it. Value enum: "scheduled", "pending", "sent",
-         * "failed", "unconfirmed", "canceled". status.anyOf[1] (Value): string. Where sending the
-         * notification stands. Read `delivery` for the attempts and email events behind it. Value
-         * enum: "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled".
-         * status.anyOf[2] (Value): null. status_reason (Optional): string or null. Why the
-         * notification has its current status. credential_rotated means code rotation canceled an
-         * unsent notification for the previous code. Null when no reason applies. Value enum:
-         * "credential_rotated", null. status_reason.anyOf[1] (Value): string. Why the notification
-         * has its current status. credential_rotated means code rotation canceled an unsent
-         * notification for the previous code. Null when no reason applies. Value enum:
-         * "credential_rotated", null. status_reason.anyOf[2] (Value): null. supported_actions
-         * (Optional): Array of string or null. Lifecycle actions accepted for this notification's
-         * stored state, independent of the caller's credentials. Empty when none are available. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * accepted for this notification's stored state, independent of the caller's credentials.
-         * Empty when none are available. [] enum: "cancel". supported_actions.anyOf[1][] (Value):
-         * string. Value enum: "cancel". supported_actions.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Current version
-         * of this resource's owned state. Send it as `expected_version` when changing the resource
-         * to reject a stale write. version.anyOf[1] (Value): integer. Current version of this
-         * resource's owned state. Send it as `expected_version` when changing the resource to
-         * reject a stale write. Format: int64. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Included on notification retrieval. Contains the most recent sending attempts and
-             * delivery events, newest first. A failed attempt describes the send call; use
-             * notification.status to determine whether acceptance remains unconfirmed. anyOf[1]
-             * (Value): {@link GiftCardNotificationDeliveryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "delivery"?: ((GiftCardNotificationDeliveryPreviousAttributes) | (null));
-            /**
-             * ID of the gift card the notification is about. anyOf[1] (Value): string. ID of the
-             * gift card the notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-             * anyOf[2] (Value): null.
-             */
-            "gift_card_id"?: ((string) | (null));
-            /**
-             * Unique identifier for this gift card notification, prefixed `gcn_`. anyOf[1]
-             * (Value): string. Unique identifier for this gift card notification, prefixed `gcn_`.
-             * Example: "gcn_01KEZF7C0023FN0HF9GH34RZA1". anyOf[2] (Value): null.
-             */
-            "gift_card_notification_id"?: ((string) | (null));
-            /**
-             * Who the notification is sent to. anyOf[1] (Value): {@link
-             * GiftCardNotificationRecipientPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "recipient"?: ((GiftCardNotificationRecipientPreviousAttributes) | (null));
-            /**
-             * ID of the earlier notification this one sends again. anyOf[1] (Value): string. ID of
-             * the earlier notification this one sends again. Example:
-             * "ntf_01KEZF7C00X0DP9KT950FYXHQ1". anyOf[2] (Value): null.
-             */
-            "resend_of_notification_id"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "sent_at"?: ((string) | (null));
-            /**
-             * Where sending the notification stands. Read `delivery` for the attempts and email
-             * events behind it. Value enum: "scheduled", "pending", "sent", "failed",
-             * "unconfirmed", "canceled". anyOf[1] (Value): string. Where sending the notification
-             * stands. Read `delivery` for the attempts and email events behind it. Value enum:
-             * "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled". anyOf[2]
-             * (Value): null.
-             */
-            "status"?: (("scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {})) | (null));
-            /**
-             * Why the notification has its current status. credential_rotated means code rotation
-             * canceled an unsent notification for the previous code. Null when no reason applies.
-             * Value enum: "credential_rotated", null. anyOf[1] (Value): string. Why the
-             * notification has its current status. credential_rotated means code rotation canceled
-             * an unsent notification for the previous code. Null when no reason applies. Value
-             * enum: "credential_rotated", null. anyOf[2] (Value): null.
-             */
-            "status_reason"?: (("credential_rotated" | null | (string & {})) | (null));
-            /**
-             * Lifecycle actions accepted for this notification's stored state, independent of the
-             * caller's credentials. Empty when none are available. [] enum: "cancel". anyOf[1]
-             * (Value): Array of string. Lifecycle actions accepted for this notification's stored
-             * state, independent of the caller's credentials. Empty when none are available. []
-             * enum: "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value):
-             * null.
-             */
-            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
-             * version of this resource's owned state. Send it as `expected_version` when changing
-             * the resource to reject a stale write. Format: int64. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "gift_card_notification.updated". */
-    "event_type"?: "gift_card_notification.updated";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `gift_card_notification.updated` webhook payload for the `merchant` event source. Fields
- * shared by merchant webhook payloads.
- */
-export type GiftCardNotificationUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
-     * additional fields. object.created_at (Required): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". object.delivery (Optional): {@link
-     * GiftCardNotificationDelivery}. Included on notification retrieval. Contains the most recent
-     * sending attempts and delivery events, newest first. A failed attempt describes the send
-     * call; use notification.status to determine whether acceptance remains unconfirmed. Delivery
-     * history of a gift card notification email: its send attempts and delivery events, and
-     * whether more of each exist. object.gift_card_id (Required): string. ID of the gift card the
-     * notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     * object.gift_card_notification_id (Required): string. Unique identifier for this gift card
-     * notification, prefixed `gcn_`. Example: "gcn_01KEZF7C0023FN0HF9GH34RZA1". object.recipient
-     * (Required): {@link GiftCardNotificationRecipient}. Who the notification is sent to. Who
-     * receives a gift card notification: their `email`, optional `name` and `message`, and an
-     * optional `send_at` time. object.resend_of_notification_id (Optional): string. ID of the
-     * earlier notification this one sends again. Example: "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
-     * object.sent_at (Optional): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". object.status (Required): string. Where sending the notification
-     * stands. Read `delivery` for the attempts and email events behind it. Value enum:
-     * "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled". object.status_reason
-     * (Required): string or null. Why the notification has its current status. credential_rotated
-     * means code rotation canceled an unsent notification for the previous code. Null when no
-     * reason applies. Value enum: "credential_rotated", null. object.supported_actions (Required):
-     * Array of string. Lifecycle actions accepted for this notification's stored state,
-     * independent of the caller's credentials. Empty when none are available. [] enum: "cancel".
-     * object.supported_actions[] (Value): string. Value enum: "cancel". object.updated_at
-     * (Required): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * object.version (Required): integer. Current version of this resource's owned state. Send it
-     * as `expected_version` when changing the resource to reject a stale write. Format: int64.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.created_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value):
-     * null. previous_attributes.delivery (Optional): {@link
-     * GiftCardNotificationDeliveryPreviousAttributes} or null. Included on notification retrieval.
-     * Contains the most recent sending attempts and delivery events, newest first. A failed
-     * attempt describes the send call; use notification.status to determine whether acceptance
-     * remains unconfirmed. previous_attributes.delivery.anyOf[1] (Value): {@link
-     * GiftCardNotificationDeliveryPreviousAttributes}. previous_attributes.delivery.anyOf[2]
-     * (Value): null. previous_attributes.gift_card_id (Optional): string or null. ID of the gift
-     * card the notification is about. previous_attributes.gift_card_id.anyOf[1] (Value): string.
-     * ID of the gift card the notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     * previous_attributes.gift_card_id.anyOf[2] (Value): null.
-     * previous_attributes.gift_card_notification_id (Optional): string or null. Unique identifier
-     * for this gift card notification, prefixed `gcn_`.
-     * previous_attributes.gift_card_notification_id.anyOf[1] (Value): string. Unique identifier
-     * for this gift card notification, prefixed `gcn_`. Example: "gcn_01KEZF7C0023FN0HF9GH34RZA1".
-     * previous_attributes.gift_card_notification_id.anyOf[2] (Value): null.
-     * previous_attributes.recipient (Optional): {@link
-     * GiftCardNotificationRecipientPreviousAttributes} or null. Who the notification is sent to.
-     * previous_attributes.recipient.anyOf[1] (Value): {@link
-     * GiftCardNotificationRecipientPreviousAttributes}. previous_attributes.recipient.anyOf[2]
-     * (Value): null. previous_attributes.resend_of_notification_id (Optional): string or null. ID
-     * of the earlier notification this one sends again.
-     * previous_attributes.resend_of_notification_id.anyOf[1] (Value): string. ID of the earlier
-     * notification this one sends again. Example: "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
-     * previous_attributes.resend_of_notification_id.anyOf[2] (Value): null.
-     * previous_attributes.sent_at (Optional): string or null. RFC3339 timestamp.
-     * previous_attributes.sent_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". previous_attributes.sent_at.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Where sending the notification
-     * stands. Read `delivery` for the attempts and email events behind it. Value enum:
-     * "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled".
-     * previous_attributes.status.anyOf[1] (Value): string. Where sending the notification stands.
-     * Read `delivery` for the attempts and email events behind it. Value enum: "scheduled",
-     * "pending", "sent", "failed", "unconfirmed", "canceled". previous_attributes.status.anyOf[2]
-     * (Value): null. previous_attributes.status_reason (Optional): string or null. Why the
-     * notification has its current status. credential_rotated means code rotation canceled an
-     * unsent notification for the previous code. Null when no reason applies. Value enum:
-     * "credential_rotated", null. previous_attributes.status_reason.anyOf[1] (Value): string. Why
-     * the notification has its current status. credential_rotated means code rotation canceled an
-     * unsent notification for the previous code. Null when no reason applies. Value enum:
-     * "credential_rotated", null. previous_attributes.status_reason.anyOf[2] (Value): null.
-     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
-     * accepted for this notification's stored state, independent of the caller's credentials.
-     * Empty when none are available. [] enum: "cancel".
-     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-     * accepted for this notification's stored state, independent of the caller's credentials.
-     * Empty when none are available. [] enum: "cancel".
-     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
-     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. RFC3339 timestamp. previous_attributes.updated_at.anyOf[1]
-     * (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.version
-     * (Optional): integer or null. Current version of this resource's owned state. Send it as
-     * `expected_version` when changing the resource to reject a stale write.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current version of this resource's
-     * owned state. Send it as `expected_version` when changing the resource to reject a stale
-     * write. Format: int64. previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit no additional fields.
-         * created_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". delivery (Optional): {@link GiftCardNotificationDelivery}.
-         * Included on notification retrieval. Contains the most recent sending attempts and
-         * delivery events, newest first. A failed attempt describes the send call; use
-         * notification.status to determine whether acceptance remains unconfirmed. Delivery
-         * history of a gift card notification email: its send attempts and delivery events, and
-         * whether more of each exist. gift_card_id (Required): string. ID of the gift card the
-         * notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-         * gift_card_notification_id (Required): string. Unique identifier for this gift card
-         * notification, prefixed `gcn_`. Example: "gcn_01KEZF7C0023FN0HF9GH34RZA1". recipient
-         * (Required): {@link GiftCardNotificationRecipient}. Who the notification is sent to. Who
-         * receives a gift card notification: their `email`, optional `name` and `message`, and an
-         * optional `send_at` time. resend_of_notification_id (Optional): string. ID of the earlier
-         * notification this one sends again. Example: "ntf_01KEZF7C00X0DP9KT950FYXHQ1". sent_at
-         * (Optional): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". status (Required): string. Where sending the notification
-         * stands. Read `delivery` for the attempts and email events behind it. Value enum:
-         * "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled". status_reason
-         * (Required): string or null. Why the notification has its current status.
-         * credential_rotated means code rotation canceled an unsent notification for the previous
-         * code. Null when no reason applies. Value enum: "credential_rotated", null.
-         * supported_actions (Required): Array of string. Lifecycle actions accepted for this
-         * notification's stored state, independent of the caller's credentials. Empty when none
-         * are available. [] enum: "cancel". supported_actions[] (Value): string. Value enum:
-         * "cancel". updated_at (Required): string. RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". version (Required): integer. Current version of this resource's
-         * owned state. Send it as `expected_version` when changing the resource to reject a stale
-         * write. Format: int64.
-         */
-        "object": {
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "created_at": string;
-            /**
-             * Included on notification retrieval. Contains the most recent sending attempts and
-             * delivery events, newest first. A failed attempt describes the send call; use
-             * notification.status to determine whether acceptance remains unconfirmed. Delivery
-             * history of a gift card notification email: its send attempts and delivery events,
-             * and whether more of each exist.
-             */
-            "delivery"?: GiftCardNotificationDelivery;
-            /**
-             * ID of the gift card the notification is about. Example:
-             * "gc_01KEZF7C00RT1618WYBM1Y94CG".
-             */
-            "gift_card_id": string;
-            /**
-             * Unique identifier for this gift card notification, prefixed `gcn_`. Example:
-             * "gcn_01KEZF7C0023FN0HF9GH34RZA1".
-             */
-            "gift_card_notification_id": string;
-            /**
-             * Who the notification is sent to. Who receives a gift card notification: their
-             * `email`, optional `name` and `message`, and an optional `send_at` time.
-             */
-            "recipient": GiftCardNotificationRecipient;
-            /**
-             * ID of the earlier notification this one sends again. Example:
-             * "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
-             */
-            "resend_of_notification_id"?: string;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "sent_at"?: string;
-            /**
-             * Where sending the notification stands. Read `delivery` for the attempts and email
-             * events behind it. Value enum: "scheduled", "pending", "sent", "failed",
-             * "unconfirmed", "canceled".
-             */
-            "status": "scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {});
-            /**
-             * Why the notification has its current status. credential_rotated means code rotation
-             * canceled an unsent notification for the previous code. Null when no reason applies.
-             * Value enum: "credential_rotated", null.
-             */
-            "status_reason": "credential_rotated" | null | (string & {}) | null;
-            /**
-             * Lifecycle actions accepted for this notification's stored state, independent of the
-             * caller's credentials. Empty when none are available. [] enum: "cancel". [] (Value):
-             * string. Value enum: "cancel".
-             */
-            "supported_actions": Array<"cancel" | (string & {})>;
-            /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-            "updated_at": string;
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. Format: int64.
-             */
-            "version": number;
-        };
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. created_at (Optional): string or null. RFC3339
-         * timestamp. created_at.anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. delivery (Optional):
-         * {@link GiftCardNotificationDeliveryPreviousAttributes} or null. Included on notification
-         * retrieval. Contains the most recent sending attempts and delivery events, newest first.
-         * A failed attempt describes the send call; use notification.status to determine whether
-         * acceptance remains unconfirmed. delivery.anyOf[1] (Value): {@link
-         * GiftCardNotificationDeliveryPreviousAttributes}. delivery.anyOf[2] (Value): null.
-         * gift_card_id (Optional): string or null. ID of the gift card the notification is about.
-         * gift_card_id.anyOf[1] (Value): string. ID of the gift card the notification is about.
-         * Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". gift_card_id.anyOf[2] (Value): null.
-         * gift_card_notification_id (Optional): string or null. Unique identifier for this gift
-         * card notification, prefixed `gcn_`. gift_card_notification_id.anyOf[1] (Value): string.
-         * Unique identifier for this gift card notification, prefixed `gcn_`. Example:
-         * "gcn_01KEZF7C0023FN0HF9GH34RZA1". gift_card_notification_id.anyOf[2] (Value): null.
-         * recipient (Optional): {@link GiftCardNotificationRecipientPreviousAttributes} or null.
-         * Who the notification is sent to. recipient.anyOf[1] (Value): {@link
-         * GiftCardNotificationRecipientPreviousAttributes}. recipient.anyOf[2] (Value): null.
-         * resend_of_notification_id (Optional): string or null. ID of the earlier notification
-         * this one sends again. resend_of_notification_id.anyOf[1] (Value): string. ID of the
-         * earlier notification this one sends again. Example: "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
-         * resend_of_notification_id.anyOf[2] (Value): null. sent_at (Optional): string or null.
-         * RFC3339 timestamp. sent_at.anyOf[1] (Value): string. RFC3339 timestamp. Format:
-         * date-time. Example: "2026-08-02T16:00:00Z". sent_at.anyOf[2] (Value): null. status
-         * (Optional): string or null. Where sending the notification stands. Read `delivery` for
-         * the attempts and email events behind it. Value enum: "scheduled", "pending", "sent",
-         * "failed", "unconfirmed", "canceled". status.anyOf[1] (Value): string. Where sending the
-         * notification stands. Read `delivery` for the attempts and email events behind it. Value
-         * enum: "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled".
-         * status.anyOf[2] (Value): null. status_reason (Optional): string or null. Why the
-         * notification has its current status. credential_rotated means code rotation canceled an
-         * unsent notification for the previous code. Null when no reason applies. Value enum:
-         * "credential_rotated", null. status_reason.anyOf[1] (Value): string. Why the notification
-         * has its current status. credential_rotated means code rotation canceled an unsent
-         * notification for the previous code. Null when no reason applies. Value enum:
-         * "credential_rotated", null. status_reason.anyOf[2] (Value): null. supported_actions
-         * (Optional): Array of string or null. Lifecycle actions accepted for this notification's
-         * stored state, independent of the caller's credentials. Empty when none are available. []
-         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
-         * accepted for this notification's stored state, independent of the caller's credentials.
-         * Empty when none are available. [] enum: "cancel". supported_actions.anyOf[1][] (Value):
-         * string. Value enum: "cancel". supported_actions.anyOf[2] (Value): null. updated_at
-         * (Optional): string or null. RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
-         * RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-         * updated_at.anyOf[2] (Value): null. version (Optional): integer or null. Current version
-         * of this resource's owned state. Send it as `expected_version` when changing the resource
-         * to reject a stale write. version.anyOf[1] (Value): integer. Current version of this
-         * resource's owned state. Send it as `expected_version` when changing the resource to
-         * reject a stale write. Format: int64. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Included on notification retrieval. Contains the most recent sending attempts and
-             * delivery events, newest first. A failed attempt describes the send call; use
-             * notification.status to determine whether acceptance remains unconfirmed. anyOf[1]
-             * (Value): {@link GiftCardNotificationDeliveryPreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "delivery"?: ((GiftCardNotificationDeliveryPreviousAttributes) | (null));
-            /**
-             * ID of the gift card the notification is about. anyOf[1] (Value): string. ID of the
-             * gift card the notification is about. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-             * anyOf[2] (Value): null.
-             */
-            "gift_card_id"?: ((string) | (null));
-            /**
-             * Unique identifier for this gift card notification, prefixed `gcn_`. anyOf[1]
-             * (Value): string. Unique identifier for this gift card notification, prefixed `gcn_`.
-             * Example: "gcn_01KEZF7C0023FN0HF9GH34RZA1". anyOf[2] (Value): null.
-             */
-            "gift_card_notification_id"?: ((string) | (null));
-            /**
-             * Who the notification is sent to. anyOf[1] (Value): {@link
-             * GiftCardNotificationRecipientPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "recipient"?: ((GiftCardNotificationRecipientPreviousAttributes) | (null));
-            /**
-             * ID of the earlier notification this one sends again. anyOf[1] (Value): string. ID of
-             * the earlier notification this one sends again. Example:
-             * "ntf_01KEZF7C00X0DP9KT950FYXHQ1". anyOf[2] (Value): null.
-             */
-            "resend_of_notification_id"?: ((string) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "sent_at"?: ((string) | (null));
-            /**
-             * Where sending the notification stands. Read `delivery` for the attempts and email
-             * events behind it. Value enum: "scheduled", "pending", "sent", "failed",
-             * "unconfirmed", "canceled". anyOf[1] (Value): string. Where sending the notification
-             * stands. Read `delivery` for the attempts and email events behind it. Value enum:
-             * "scheduled", "pending", "sent", "failed", "unconfirmed", "canceled". anyOf[2]
-             * (Value): null.
-             */
-            "status"?: (("scheduled" | "pending" | "sent" | "failed" | "unconfirmed" | "canceled" | (string & {})) | (null));
-            /**
-             * Why the notification has its current status. credential_rotated means code rotation
-             * canceled an unsent notification for the previous code. Null when no reason applies.
-             * Value enum: "credential_rotated", null. anyOf[1] (Value): string. Why the
-             * notification has its current status. credential_rotated means code rotation canceled
-             * an unsent notification for the previous code. Null when no reason applies. Value
-             * enum: "credential_rotated", null. anyOf[2] (Value): null.
-             */
-            "status_reason"?: (("credential_rotated" | null | (string & {})) | (null));
-            /**
-             * Lifecycle actions accepted for this notification's stored state, independent of the
-             * caller's credentials. Empty when none are available. [] enum: "cancel". anyOf[1]
-             * (Value): Array of string. Lifecycle actions accepted for this notification's stored
-             * state, independent of the caller's credentials. Empty when none are available. []
-             * enum: "cancel". anyOf[1][] (Value): string. Value enum: "cancel". anyOf[2] (Value):
-             * null.
-             */
-            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
-            /**
-             * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Current version of this resource's owned state. Send it as `expected_version` when
-             * changing the resource to reject a stale write. anyOf[1] (Value): integer. Current
-             * version of this resource's owned state. Send it as `expected_version` when changing
-             * the resource to reject a stale write. Format: int64. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "gift_card_notification.updated". */
-    "event_type"?: "gift_card_notification.updated";
-});

@@ -1,4 +1,4 @@
-import type { LineItemInventoryDemandPreviousAttributes } from './types-41.js';
+import type { LineItemFulfillmentOriginRequest } from './types-41.js';
 import type { ResponseMeta, ReturnActivity, ReturnDisposition } from './types-65.js';
 import type { ReturnInspection, ReturnLineItem, ReturnPolicy, ReturnPolicyRevision } from './types-66.js';
 import type { ReturnReason, ReturnReceipt } from './types-67.js';
@@ -6,16 +6,179 @@ import type { ReturnResolution, ReturnResource } from './types-68.js';
 import type { Address, AcceptFulfillmentRequestInput } from './types-0.js';
 import type { MetadataMap } from './types-45.js';
 import type { InputValue } from '../runtime.js';
-import type { CreateLocationRequestInput, CreateMeCheckoutSessionRequestInput } from './types-11.js';
+import type { CreateLocationRequestInput } from './types-11.js';
 import type { InventoryAllocationPoliciesDeleteParams } from './types-33.js';
 import type { DisputesAcceptParams } from './types-27.js';
 import type { UpdateLocationRequestInput } from './types-79.js';
 import type { MoneyValue, MoneyValueInput } from './types-46.js';
 import type { BuyerCancelReturnRequestInput } from './types-1.js';
-import type { CancelMeSubscriptionRequestInput } from './types-5.js';
-import type { ChangeMeSubscriptionPlanRequestInput, ChangeMeSubscriptionQuantityRequestInput } from './types-6.js';
-import type { ConfirmEmailChangeRequestInput } from './types-8.js';
-import type { CreateCustomerAddressRequestInput } from './types-9.js';
+/**
+ * Where a line item ships or is fulfilled from: a fixed location, inventory routing, or the origin
+ * of the fulfillment method.
+ */
+export type LineItemFulfillmentOriginRequestModelInput = {
+    /**
+     * ID of the location the item ships from. Required for `fixed_location`; not accepted for
+     * other policies. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * How Flint picks the location the item ships from. Value enum: "fixed_location",
+     * "inventory_routing", "method_origin".
+     */
+    "origin_policy_type": "fixed_location" | "inventory_routing" | "method_origin";
+};
+/**
+ * Fulfillment requirements you supply for an order line item, such as allowed fulfillment types,
+ * package size and weight, and origin.
+ */
+export type LineItemFulfillmentRequest = {
+    /**
+     * Fulfillment types allowed for this item. Send a non-empty unique list when `requirement` is
+     * `required`. `quote` accepts shipment, pickup, and local_delivery. `manual` accepts digital
+     * and service. [] (Value): string. minLength: 1.
+     */
+    "allowed_types"?: Array<string>;
+    /**
+     * Controls which delivery obligations can share a choice group. Required for `quote`
+     * resolution; not accepted when `requirement` is `none` or `resolution_mode` is `manual`.
+     * Value enum: "combine_when_compatible", "separate_profile", "separate_line_item",
+     * "fulfill_alone".
+     */
+    "combination_policy"?: "combine_when_compatible"
+        | "separate_profile"
+        | "separate_line_item"
+        | "fulfill_alone"
+        | (string & {});
+    /**
+     * Where the item ships from. Required for `quote` resolution; not accepted for `none` or
+     * `manual` resolution. Where a line item ships or is fulfilled from: a fixed location,
+     * inventory routing, or the origin of the fulfillment method.
+     */
+    "origin_policy"?: LineItemFulfillmentOriginRequest;
+    /**
+     * Whether this item needs fulfillment. `none` forbids every other fulfillment field. Value
+     * enum: "none", "required".
+     */
+    "requirement": "none" | "required" | (string & {});
+    /**
+     * How Flint resolves fulfillment. Required when `requirement` is `required`. Value enum:
+     * "quote", "manual".
+     */
+    "resolution_mode"?: "quote" | "manual" | (string & {});
+    /**
+     * Controls whether a line item's quantity can be split across delivery assignments. Required
+     * for `quote` resolution; not accepted when `requirement` is `none` or `resolution_mode` is
+     * `manual`. Value enum: "whole_line_item", "quantity_split_allowed".
+     */
+    "splitting_policy"?: "whole_line_item" | "quantity_split_allowed" | (string & {});
+};
+/**
+ * Fulfillment requirements you supply for an order line item, such as allowed fulfillment types,
+ * package size and weight, and origin.
+ */
+export type LineItemFulfillmentRequestModelInput = {
+    /**
+     * Fulfillment types allowed for this item. Send a non-empty unique list when `requirement` is
+     * `required`. `quote` accepts shipment, pickup, and local_delivery. `manual` accepts digital
+     * and service. [] (Value): string. minLength: 1.
+     */
+    "allowed_types"?: Array<string>;
+    /**
+     * Controls which delivery obligations can share a choice group. Required for `quote`
+     * resolution; not accepted when `requirement` is `none` or `resolution_mode` is `manual`.
+     * Value enum: "combine_when_compatible", "separate_profile", "separate_line_item",
+     * "fulfill_alone".
+     */
+    "combination_policy"?: "combine_when_compatible" | "separate_profile" | "separate_line_item" | "fulfill_alone";
+    /**
+     * Where the item ships from. Required for `quote` resolution; not accepted for `none` or
+     * `manual` resolution. Where a line item ships or is fulfilled from: a fixed location,
+     * inventory routing, or the origin of the fulfillment method.
+     */
+    "origin_policy"?: LineItemFulfillmentOriginRequestModelInput;
+    /**
+     * Whether this item needs fulfillment. `none` forbids every other fulfillment field. Value
+     * enum: "none", "required".
+     */
+    "requirement": "none" | "required";
+    /**
+     * How Flint resolves fulfillment. Required when `requirement` is `required`. Value enum:
+     * "quote", "manual".
+     */
+    "resolution_mode"?: "quote" | "manual";
+    /**
+     * Controls whether a line item's quantity can be split across delivery assignments. Required
+     * for `quote` resolution; not accepted when `requirement` is `none` or `resolution_mode` is
+     * `manual`. Value enum: "whole_line_item", "quantity_split_allowed".
+     */
+    "splitting_policy"?: "whole_line_item" | "quantity_split_allowed";
+};
+/** The quantity of one inventory item that each unit of an order line item uses. */
+export type LineItemInventoryDemand = {
+    /**
+     * ID of the bundle component this demand comes from. Present only on a line item that sells a
+     * bundle. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     */
+    "bundle_component_id"?: string;
+    /**
+     * Identifier of the bundle component as it was frozen on the line item. Present only when the
+     * bundle component has one. Inventory reservations for the demand use it in place of
+     * `bundle_component_id`. Example: "component-1842".
+     */
+    "component_snapshot_id"?: string;
+    /**
+     * ID of the inventory item each unit of the line item uses. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     */
+    "inventory_item_id": string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity_per_line_item_unit": number;
+};
+export type LineItemInventoryDemandPreviousAttributes = {
+    /**
+     * ID of the bundle component this demand comes from. Present only on a line item that sells a
+     * bundle. anyOf[1] (Value): string. ID of the bundle component this demand comes from. Present
+     * only on a line item that sells a bundle. Example: "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     * anyOf[2] (Value): null.
+     */
+    "bundle_component_id"?: ((string) | (null));
+    /**
+     * Identifier of the bundle component as it was frozen on the line item. Present only when the
+     * bundle component has one. Inventory reservations for the demand use it in place of
+     * `bundle_component_id`. anyOf[1] (Value): string. Identifier of the bundle component as it
+     * was frozen on the line item. Present only when the bundle component has one. Inventory
+     * reservations for the demand use it in place of `bundle_component_id`. Example:
+     * "component-1842". anyOf[2] (Value): null.
+     */
+    "component_snapshot_id"?: ((string) | (null));
+    /**
+     * ID of the inventory item each unit of the line item uses. anyOf[1] (Value): string. ID of
+     * the inventory item each unit of the line item uses. Example:
+     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
+     */
+    "inventory_item_id"?: ((string) | (null));
+    /**
+     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
+     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
+     * (Value): null.
+     */
+    "quantity_per_line_item_unit"?: ((number) | (null));
+};
+/**
+ * Whether an order line item tracks inventory, and the inventory item quantities each unit
+ * demands.
+ */
+export type LineItemInventorySnapshot = {
+    /**
+     * The inventory items and quantities each unit of the line item uses. [] (Value): {@link
+     * LineItemInventoryDemand}. The quantity of one inventory item that each unit of an order line
+     * item uses.
+     */
+    "demands": Array<LineItemInventoryDemand>;
+    /** Whether the line item draws on tracked stock. Value enum: "not_tracked", "tracked". */
+    "inventory_tracking": "not_tracked" | "tracked" | (string & {});
+};
 export type LineItemInventorySnapshotPreviousAttributes = {
     /**
      * The inventory items and quantities each unit of the line item uses. anyOf[1] (Value): Array
@@ -1002,9 +1165,3 @@ export type MarketingConsentWithdrawalRequestInput = {
     "status": "withdrawn";
 };
 export type MeCancelReturnParams = (InputValue<BuyerCancelReturnRequestInput>);
-export type MeCancelSubscriptionParams = (InputValue<CancelMeSubscriptionRequestInput>);
-export type MeChangeSubscriptionPlanParams = (InputValue<ChangeMeSubscriptionPlanRequestInput>);
-export type MeChangeSubscriptionQuantityParams = (InputValue<ChangeMeSubscriptionQuantityRequestInput>);
-export type MeConfirmEmailChangeRequestParams = (InputValue<ConfirmEmailChangeRequestInput>);
-export type MeCreateAddressParams = (InputValue<CreateCustomerAddressRequestInput>);
-export type MeCreateCheckoutSessionParams = (CreateMeCheckoutSessionRequestInput);

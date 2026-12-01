@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# ImportProductRequestInput to InventoryReservationOwner
+# ImportOpeningStockRequestInput to InventoryReservationCreatedMerchantEvent
 
+- [ImportOpeningStockRequestInput](ImportOpeningStockRequestInput.md)
+- [ImportProductInputOptioned](ImportProductInputOptioned.md)
+- [ImportProductInputOptionedInput](ImportProductInputOptionedInput.md)
+- [ImportProductInputSimple](ImportProductInputSimple.md)
+- [ImportProductInputSimpleInput](ImportProductInputSimpleInput.md)
+- [ImportProductRequest](ImportProductRequest.md)
 - [ImportProductRequestInput](ImportProductRequestInput.md)
 - [ImportProductVariantRequest](ImportProductVariantRequest.md)
 - [ImportProductVariantRequestInput](ImportProductVariantRequestInput.md)
@@ -96,10 +102,4 @@
 - [InventoryReservationConsumedMerchantEvent](InventoryReservationConsumedMerchantEvent.md)
 - [InventoryReservationCreatedInstalledMerchantsEvent](InventoryReservationCreatedInstalledMerchantsEvent.md)
 - [InventoryReservationCreatedMerchantEvent](InventoryReservationCreatedMerchantEvent.md)
-- [InventoryReservationHoldExpiredInstalledMerchantsEvent](InventoryReservationHoldExpiredInstalledMerchantsEvent.md)
-- [InventoryReservationHoldExpiredMerchantEvent](InventoryReservationHoldExpiredMerchantEvent.md)
-- [InventoryReservationLine](InventoryReservationLine.md)
-- [InventoryReservationLinePreviousAttributes](InventoryReservationLinePreviousAttributes.md)
-- [InventoryReservationListResponse](InventoryReservationListResponse.md)
-- [InventoryReservationOwner](InventoryReservationOwner.md)
 

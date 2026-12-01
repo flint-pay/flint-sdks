@@ -96,9 +96,9 @@ export type { LegalSettings } from '../declarations/types-40.js';
 export type { MetadataMap } from '../declarations/types-45.js';
 export type { PaymentLimitSettings } from '../declarations/types-54.js';
 export type { PaymentSettings } from '../declarations/types-56.js';
-export type { StatementDescriptorStatus } from '../declarations/types-71.js';
+export type { StatementDescriptorStatus } from '../declarations/types-72.js';
 export type { PromotionSettings } from '../declarations/types-61.js';
-export type { SubscriptionSettings } from '../declarations/types-75.js';
+export type { SubscriptionSettings } from '../declarations/types-76.js';
 export type { DocumentTaxID } from '../declarations/types-27.js';
 export type { TippingSettings } from '../declarations/types-78.js';
 export type { UpdateTaxRegistrationRequestInput } from '../declarations/types-81.js';
@@ -110,7 +110,7 @@ export { makeDisconnectTaxConnectionRequest } from '../declarations/types-90.js'
 export { makeInvoiceAutopayRetryPolicy, makeInvoiceReminderPolicy, makeInvoiceReminderRule } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeSellerTaxAttestationRequest } from '../declarations/types-96.js';
-export { makeUpdateTaxRegistrationRequest } from '../declarations/types-98.js';
+export { makeUpdateTaxRegistrationRequest } from '../declarations/types-99.js';
 export interface TaxConnectionResource {
     /**
  * Records the seller's attestation and creates or completes the tax account from business details

@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CreateSubscriptionOfferRequestInput to CustomerAccountSettingsRequestInput
+# CreateSubscriptionOfferRequest to CustomerAccountSettings
 
+- [CreateSubscriptionOfferRequest](CreateSubscriptionOfferRequest.md)
 - [CreateSubscriptionOfferRequestInput](CreateSubscriptionOfferRequestInput.md)
 - [CreateSubscriptionPlanRequest](CreateSubscriptionPlanRequest.md)
 - [CreateSubscriptionPlanRequestInput](CreateSubscriptionPlanRequestInput.md)
@@ -101,5 +102,4 @@
 - [CustomerAccountRouteTemplates](CustomerAccountRouteTemplates.md)
 - [CustomerAccountRouteTemplatesRequestInput](CustomerAccountRouteTemplatesRequestInput.md)
 - [CustomerAccountSettings](CustomerAccountSettings.md)
-- [CustomerAccountSettingsRequestInput](CustomerAccountSettingsRequestInput.md)
 

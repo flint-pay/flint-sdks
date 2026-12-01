@@ -1,8 +1,8 @@
-import type { ResourceTimeline, ResourceReference, ResourceTimelineFieldChange } from './types-64.js';
-import type { PaymentActivityActor, PartnerWebhookEnvelope } from './types-52.js';
+import type { ResourceReference, ResourceTimeline } from './types-64.js';
+import type { MoneyValue, NextAction } from './types-46.js';
+import type { PaymentActivityActor } from './types-53.js';
 import type { InputValue } from '../runtime.js';
 import type { ConfirmReturnResolutionRequestInput } from './types-8.js';
-import type { MoneyValue, NextAction, MoneyValuePreviousAttributes } from './types-46.js';
 import type { RefundDestinations, RefundDestinationsInput } from './types-63.js';
 import type { OrderEdit } from './types-47.js';
 import type { Refund } from './types-62.js';
@@ -17,14 +17,18 @@ import type {
     DisputesAcceptParams
 } from './types-27.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
+import type { PartnerWebhookEnvelope } from './types-52.js';
 import type {
+    ReturnFinancialSummary,
+    ReturnFinancialSummaryPreviousAttributes,
+    ReturnHandoffRequirement,
     ReturnHandoffRequirementPreviousAttributes,
     ReturnInspectionPreviousAttributes,
     ReturnLineItemPreviousAttributes,
     ReturnPolicyEvaluation,
     ReturnPolicyEvaluationPreviousAttributes,
-    ReturnLineItemEligibility,
-    ReturnHandoffRequirementLineItem
+    ReturnExchangeVariant,
+    ReturnLineItemEligibility
 } from './types-66.js';
 import type { ReturnReceiptPreviousAttributes, ReturnRefundEstimate, ReturnReasonSummary } from './types-67.js';
 import type { ReturnResolutionPreviousAttributes } from './types-68.js';
@@ -41,7 +45,209 @@ import type { BundleComponent } from './types-1.js';
 import type { Image } from './types-32.js';
 import type { OrderLineItemModifier } from './types-48.js';
 import type { SelectedProductOption } from './types-70.js';
-import type { Address, AddressPreviousAttributes } from './types-0.js';
+/** An API request recorded in this resource's timeline. */
+export type ResourceTimelineAPIRequestEntry = {
+    /** Stable identifier of this log entry. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
+    "api_request_log_id": string;
+    /**
+     * The resource this request log is attributed to. Always present: the timeline resource for a
+     * direct request, or its directly owned resource for an included request. A reference to
+     * another resource by `resource_type` and `resource_id`.
+     */
+    "attributed_resource": ResourceReference;
+    /**
+     * Who made this request. An API key, workload token, or partner app token records that API
+     * key, workload identity, or partner app installation. A Dashboard write, CLI login, or
+     * onboarding session records the user. A buyer checkout request records the checkout session.
+     * A buyer account request records the customer session. A request made with invoice access
+     * records the invoice. Absent when Flint cannot attribute the request. A reference to another
+     * resource by `resource_type` and `resource_id`.
+     */
+    "caller"?: ResourceReference;
+    /**
+     * The caller's X-Request-Id, matched exactly and case-sensitively. Absent when the caller sent
+     * none. minLength: 1. maxLength: 128. pattern: ^[\x21-\x7E]+$. Example: "checkout-1842".
+     */
+    "client_request_id"?: string;
+    /**
+     * The trace ID from a valid W3C traceparent, for correlation with the caller's tracing. Flint
+     * starts its own trace. Absent when no valid traceparent was sent. pattern: ^[0-9a-f]{32}$.
+     * Example: "0123456789abcdef0123456789abcdef".
+     */
+    "client_trace_id"?: string;
+    /** Always `api_request` for this kind of entry. Value enum: "api_request". */
+    "entry_type": "api_request" | (string & {});
+    /** The response's top-level error `code`. Absent for successful requests. */
+    "error_code"?: string;
+    /** A short explanation of why the request failed. Absent for successful requests. */
+    "error_summary"?: string;
+    /**
+     * The error envelope's `type` for this response. Value enum: "authentication_error",
+     * "authorization_error", "validation_error", "not_found_error", "conflict_error",
+     * "rate_limit_error", "external_service_error", "timeout_error", "unavailable_error",
+     * "internal_error", "protocol_error".
+     */
+    "error_type"?: "authentication_error"
+        | "authorization_error"
+        | "validation_error"
+        | "not_found_error"
+        | "conflict_error"
+        | "rate_limit_error"
+        | "external_service_error"
+        | "timeout_error"
+        | "unavailable_error"
+        | "internal_error"
+        | "protocol_error"
+        | (string & {});
+    /** HTTP method of the request. */
+    "http_method": string;
+    /** Time Flint spent handling the request, in milliseconds. Format: int64. */
+    "latency_milliseconds": number;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /** Request path as sent, with real IDs, such as /v1/orders/ord_123. */
+    "path": string;
+    /** The next action to resolve the failure. Absent when no action applies. */
+    "recommended_action"?: string;
+    /**
+     * Full URL of the Flint guide that explains this failure. Absent when no guide applies.
+     * Format: uri. Example: "https://example.com/receipt".
+     */
+    "reference_url"?: string;
+    /**
+     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
+     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+    /** ID of this timeline entry. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
+    "resource_timeline_entry_id": string;
+    /**
+     * Whether sending this request again can succeed, and how. It depends only on code and
+     * details[0].reason; the errors reference lists the value for each. Value enum:
+     * "same_request", "after_refresh", "none".
+     */
+    "retry"?: "same_request" | "after_refresh" | "none" | (string & {});
+    /** The matched route as a method and path template, such as `POST /v1/orders`. */
+    "route_pattern": string;
+    /** HTTP status Flint returned. Format: int32. */
+    "status_code": number;
+};
+/**
+ * One entry in a resource timeline. The `entry_type` selects which of the request, webhook, or
+ * image fields are present.
+ */
+export type ResourceTimelineEntry = ((ResourceTimelineAPIRequestEntry)
+    | (ResourceTimelineWebhookEventEntry)
+    | (ResourceTimelineWebhookDeliveryAttemptEntry)
+    | (ResourceTimelineImageMutationEntry)
+    | (Record<string, unknown>));
+/** The recorded before and after values of one field. */
+export type ResourceTimelineFieldChange = {
+    /**
+     * Value after the change. Null when the field was unset. oneOf[1] (Value): null. oneOf[2]
+     * (Value): string. oneOf[3] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "after": ((null) | (string) | (MoneyValue) | (unknown));
+    /**
+     * Value before the change. Null when the field was unset. oneOf[1] (Value): null. oneOf[2]
+     * (Value): string. oneOf[3] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "before": ((null) | (string) | (MoneyValue) | (unknown));
+    /** Dot-separated field path on the resource described by this event. */
+    "field": string;
+};
+/** A change to this resource's image attachments recorded in its timeline. */
+export type ResourceTimelineImageMutationEntry = {
+    /** Always `image_mutation` for this kind of entry. Value enum: "image_mutation". */
+    "entry_type": "image_mutation" | (string & {});
+    /** Version of the resource's image attachments after this change. Format: int64. */
+    "image_version": number;
+    /** The change made to the resource's images. Value enum: "replaced". */
+    "mutation_kind": "replaced" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
+     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id"?: string;
+    /** ID of this timeline entry. Example: "iomevt_01KEZF7C00D4JSSDP6AB68EFF2". */
+    "resource_timeline_entry_id": string;
+};
+/** One restriction taking effect or being lifted on a license key. */
+export type ResourceTimelineLicenseKeyRestrictionChangeEntry = {
+    /** How this restriction changed. Value enum: "added", "lifted". */
+    "action": "added" | "lifted" | (string & {});
+    /**
+     * The dispute that caused this restriction, when applicable. Example:
+     * "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     */
+    "dispute_id"?: string;
+    /**
+     * Always license_key_restriction_change for this kind of entry. Value enum:
+     * "license_key_restriction_change".
+     */
+    "entry_type": "license_key_restriction_change" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * The refund that caused this restriction, when applicable. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     */
+    "refund_id"?: string;
+    /** Stable ID of this restriction change. Example: "rlog_01KEZF7C008XJCH6BHA224X46F". */
+    "resource_timeline_entry_id": string;
+    /**
+     * The exchange or replacement resolution that restricted the key. Example:
+     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+    /**
+     * The subscription that caused this restriction, when applicable. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id"?: string;
+    /**
+     * What caused the restriction. Value enum: "merchant", "refund", "dispute", "subscription",
+     * "payment_reversal", "return".
+     */
+    "type": "merchant" | "refund" | "dispute" | "subscription" | "payment_reversal" | "return" | (string & {});
+};
+/**
+ * A recorded confirmation of the seller's authorization to sell an uploaded batch of license keys.
+ */
+export type ResourceTimelinePoolAttestationEntry = {
+    /**
+     * ID of the credential or user that confirmed authorization. Example:
+     * "usr_01KEZF7C00YC8757ZYP9727JM0".
+     */
+    "actor_id": string;
+    /** Type of credential or user that confirmed authorization. Example: "user". */
+    "actor_type": string;
+    /**
+     * Always license_key_pool_attestation for this kind of entry. Value enum:
+     * "license_key_pool_attestation".
+     */
+    "entry_type": "license_key_pool_attestation" | (string & {});
+    /**
+     * Number of submitted keys in the batch, including keys already present. As with all key
+     * counts, fractional quantities are not supported. Format: int32.
+     */
+    "key_quantity": number;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /**
+     * ID of the upload request. Records created before server-minted request IDs keep their
+     * original ID. maxLength: 128. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+    /** ID of the seller authorization entry. Example: "lkpa_01KEZF7C00GD0ZHTK6ZA4BHC0M". */
+    "resource_timeline_entry_id": string;
+    /** Version of the authorization statement the caller confirmed. */
+    "statement_version": string;
+};
 /** A response containing `ResourceTimeline` data. */
 export type ResourceTimelineResponse = {
     /**
@@ -1005,7 +1211,8 @@ export type ResponseWarning = {
      * "merchant_onboarding_past_due", "merchant_onboarding_deadline",
      * "merchant_capability_pending", "merchant_capability_inactive",
      * "payout_settings_reconciling", "promotion_declined", "promotion_removed",
-     * "delivery_requote_required", "automatic_tax_origin_unsupported", "risk_rule_limit_reached",
+     * "delivery_requote_required", "ach_transaction_purpose_unresolved",
+     * "automatic_tax_origin_unsupported", "risk_rule_limit_reached",
      * "rule_evaluation_stage_changed", "external_paid_orders_over_allowance",
      * "replacement_codes_unavailable".
      */
@@ -1019,6 +1226,7 @@ export type ResponseWarning = {
         | "promotion_declined"
         | "promotion_removed"
         | "delivery_requote_required"
+        | "ach_transaction_purpose_unresolved"
         | "automatic_tax_origin_unsupported"
         | "risk_rule_limit_reached"
         | "rule_evaluation_stage_changed"
@@ -1117,7 +1325,8 @@ export type ResponseWarning = {
      * `merchant_onboarding_past_due`, `merchant_onboarding_deadline`,
      * `merchant_capability_pending`, `merchant_capability_inactive`,
      * `payout_settings_reconciling`, `promotion_declined`, `promotion_removed`,
-     * `delivery_requote_required`, `automatic_tax_origin_unsupported`, `risk_rule_limit_reached`,
+     * `delivery_requote_required`, `ach_transaction_purpose_unresolved`,
+     * `automatic_tax_origin_unsupported`, `risk_rule_limit_reached`,
      * `rule_evaluation_stage_changed`, `external_paid_orders_over_allowance`,
      * `replacement_codes_unavailable` warnings. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
      */
@@ -1127,18 +1336,18 @@ export type ResponseWarning = {
      * `billing_interval_options_same_price`, `merchant_onboarding_past_due`,
      * `merchant_onboarding_deadline`, `merchant_capability_pending`,
      * `merchant_capability_inactive`, `payout_settings_reconciling`, `promotion_declined`,
-     * `promotion_removed`, `delivery_requote_required`, `automatic_tax_origin_unsupported`,
-     * `risk_rule_limit_reached`, `rule_evaluation_stage_changed`,
-     * `external_paid_orders_over_allowance`, `replacement_codes_unavailable` warnings. Example:
-     * "order". Value enum: "api_key", "api_request_log", "balance", "balance_transaction",
-     * "bundle", "bundle_component", "category", "checkout_session",
-     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
-     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
-     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
-     * "customer_verification", "delivery_choice_group", "delivery_location_set",
-     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
-     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
-     * "demo_session", "device", "discount", "dispute", "email_change_request",
+     * `promotion_removed`, `delivery_requote_required`, `ach_transaction_purpose_unresolved`,
+     * `automatic_tax_origin_unsupported`, `risk_rule_limit_reached`,
+     * `rule_evaluation_stage_changed`, `external_paid_orders_over_allowance`,
+     * `replacement_codes_unavailable` warnings. Example: "order". Value enum: "api_key",
+     * "api_request_log", "balance", "balance_transaction", "bundle", "bundle_component",
+     * "category", "checkout_session", "checkout_session_customer_verification", "credit_note",
+     * "credit_note_allocation", "custom_domain", "customer", "customer_address",
+     * "customer_deletion_request", "customer_email_preferences", "customer_session",
+     * "customer_tax_exemption", "customer_verification", "delivery_choice_group",
+     * "delivery_location_set", "delivery_method", "delivery_profile", "delivery_quote",
+     * "delivery_rate", "delivery_rate_callback", "delivery_revocation", "delivery_selection",
+     * "delivery_zone", "demo_session", "device", "discount", "dispute", "email_change_request",
      * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
      * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
      * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
@@ -16623,222 +16832,3 @@ export type ReturnEligibilitySelectionRequestInput = ({
 })
     & ((Exclude<ReturnEligibilitySelectionAllRemainingFulfilledRequestInput & object, readonly unknown[]>)
     | (Exclude<ReturnEligibilitySelectionLineItemsRequestInput & object, readonly unknown[]>));
-/**
- * One in-stock or untracked alternative variant of the returned product. Price and stock can
- * change before resolution.
- */
-export type ReturnExchangeVariant = {
-    /**
-     * Whole-number quantity; fractional quantities are not supported. Capped at the eligible
-     * return quantity. Omitted when stock is not tracked. Format: int64.
-     */
-    "available_quantity"?: number;
-    /** Name of the alternative variant. */
-    "name": string;
-    /**
-     * Current unit price from the catalog. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Catalog variant ID to send as requested_variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-};
-/**
- * The money for a return: returned value, deductions, credits, replacement total, and amounts due
- * to or from the buyer.
- */
-export type ReturnFinancialSummary = {
-    /**
-     * Balances collected from the buyer. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "collected_money": MoneyValue;
-    /**
-     * Credits added by confirmed, non-canceled resolutions. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "credit_adjustment_money": MoneyValue;
-    /**
-     * Fees withheld by confirmed, non-canceled resolutions. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "deduction_money": MoneyValue;
-    /**
-     * Balances the buyer owes on confirmed, non-canceled resolutions whose payment has not
-     * succeeded. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code.
-     */
-    "due_from_buyer_money": MoneyValue;
-    /**
-     * Refund amounts on confirmed, non-canceled resolutions whose Refund has not succeeded.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "due_to_buyer_money": MoneyValue;
-    /**
-     * Refund amounts that succeeded. Monetary amount represented as integer minor units plus an
-     * ISO 4217 currency code.
-     */
-    "refunded_money": MoneyValue;
-    /**
-     * Value of replacement merchandise on confirmed, non-canceled resolutions. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "replacement_total_money": MoneyValue;
-    /**
-     * Sum of return_value.discount_money across the Return's line items. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "returned_discount_money": MoneyValue;
-    /**
-     * Sum of return_value.subtotal_money across the Return's line items. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "returned_subtotal_money": MoneyValue;
-    /**
-     * Sum of return_value.tax_money across the Return's line items. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "returned_tax_money": MoneyValue;
-    /**
-     * Sum of return_value.total_money across the Return's line items. Monetary amount represented
-     * as integer minor units plus an ISO 4217 currency code.
-     */
-    "returned_total_money": MoneyValue;
-};
-export type ReturnFinancialSummaryPreviousAttributes = {
-    /**
-     * Balances collected from the buyer. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "collected_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Credits added by confirmed, non-canceled resolutions. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "credit_adjustment_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Fees withheld by confirmed, non-canceled resolutions. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "deduction_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Balances the buyer owes on confirmed, non-canceled resolutions whose payment has not
-     * succeeded. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "due_from_buyer_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Refund amounts on confirmed, non-canceled resolutions whose Refund has not succeeded.
-     * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "due_to_buyer_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Refund amounts that succeeded. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * anyOf[2] (Value): null.
-     */
-    "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Value of replacement merchandise on confirmed, non-canceled resolutions. anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "replacement_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Sum of return_value.discount_money across the Return's line items. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "returned_discount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Sum of return_value.subtotal_money across the Return's line items. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "returned_subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Sum of return_value.tax_money across the Return's line items. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "returned_tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Sum of return_value.total_money across the Return's line items. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "returned_total_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/**
- * Where the buyer sends returned merchandise: their own address, a merchant location, or an
- * external location.
- */
-export type ReturnHandoffDestination = {
-    /**
-     * Postal address the buyer sends the merchandise to. A postal address. Every address has
-     * country. Addresses Flint checked as complete (customer and saved addresses, merchant,
-     * location, invoice, order delivery destination, tax identity, fulfillment recipient and
-     * pickup addresses) always have line1 and city, and US ones always have state and postal_code.
-     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
-     * was provided, such as postal_code and country.
-     */
-    "address"?: Address;
-    /**
-     * What kind of place the destination is. Value enum: "buyer_address", "location",
-     * "external_location".
-     */
-    "destination_type": "buyer_address" | "location" | "external_location" | (string & {});
-    /**
-     * ID of the Location that receives the merchandise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id"?: string;
-    /** Name of the destination. */
-    "name"?: string;
-};
-export type ReturnHandoffDestinationPreviousAttributes = {
-    /**
-     * Postal address the buyer sends the merchandise to. anyOf[1] (Value): {@link
-     * AddressPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "address"?: ((AddressPreviousAttributes) | (null));
-    /**
-     * What kind of place the destination is. Value enum: "buyer_address", "location",
-     * "external_location". anyOf[1] (Value): string. What kind of place the destination is. Value
-     * enum: "buyer_address", "location", "external_location". anyOf[2] (Value): null.
-     */
-    "destination_type"?: (("buyer_address" | "location" | "external_location" | (string & {})) | (null));
-    /**
-     * ID of the Location that receives the merchandise. anyOf[1] (Value): string. ID of the
-     * Location that receives the merchandise. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". anyOf[2]
-     * (Value): null.
-     */
-    "location_id"?: ((string) | (null));
-    /**
-     * Name of the destination. anyOf[1] (Value): string. Name of the destination. anyOf[2]
-     * (Value): null.
-     */
-    "name"?: ((string) | (null));
-};
-/**
- * What the buyer must do to hand merchandise back: the destination, instructions, line items, and
- * expiry.
- */
-export type ReturnHandoffRequirement = {
-    /**
-     * Where the buyer sends the merchandise. Where the buyer sends returned merchandise: their own
-     * address, a merchant location, or an external location.
-     */
-    "destination": ReturnHandoffDestination;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at"?: string;
-    /** Instructions for the buyer on sending the merchandise. */
-    "instructions"?: string;
-    /**
-     * Return lines and the quantities still expected. [] (Value): {@link
-     * ReturnHandoffRequirementLineItem}. A return line and the quantity the buyer must hand back.
-     */
-    "line_items": Array<ReturnHandoffRequirementLineItem>;
-    /** Reserved. Flint doesn't set it today, so it's always omitted. Format: int64. */
-    "shipment_count"?: number;
-    /**
-     * Whether the buyer has started sending merchandise back. A requirement leaves
-     * handoff_requirements entirely once it is satisfied, so there is no terminal status and an
-     * empty array means nothing is waiting on the buyer. Value enum: "pending", "in_progress".
-     */
-    "status": "pending" | "in_progress" | (string & {});
-};

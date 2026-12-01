@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# InventoryItemResponseInput to InvoiceCollectionBlockedMerchantEventInput
+# InventoryItemInput to InvoiceCollectionInput
 
+- [InventoryItemInput](InventoryItemInput.md)
+- [InventoryItemCreateRequestInput](InventoryItemCreateRequestInput.md)
+- [InventoryItemListResponseInput](InventoryItemListResponseInput.md)
+- [InventoryItemPreviousAttributesInput](InventoryItemPreviousAttributesInput.md)
 - [InventoryItemResponseInput](InventoryItemResponseInput.md)
 - [InventoryLevelInput](InventoryLevelInput.md)
 - [InventoryLevelListResponseInput](InventoryLevelListResponseInput.md)
@@ -98,8 +102,4 @@
 - [InvoiceActivityListResponseInput](InvoiceActivityListResponseInput.md)
 - [InvoiceAutopayRetryPolicyInput](InvoiceAutopayRetryPolicyInput.md)
 - [InvoiceCollectionInput](InvoiceCollectionInput.md)
-- [InvoiceCollectionAutomaticInput](InvoiceCollectionAutomaticInput.md)
-- [InvoiceCollectionAutomaticPreviousAttributesInput](InvoiceCollectionAutomaticPreviousAttributesInput.md)
-- [InvoiceCollectionBlockedInstalledMerchantsEventInput](InvoiceCollectionBlockedInstalledMerchantsEventInput.md)
-- [InvoiceCollectionBlockedMerchantEventInput](InvoiceCollectionBlockedMerchantEventInput.md)
 

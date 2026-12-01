@@ -1,7 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { InventoryReservation, InventoryReservationListResponse } from '../declarations/types-34.js';
+import type { InventoryReservation } from '../declarations/types-34.js';
 import type {
+    InventoryReservationListResponse,
     InventoryReservationResponse,
     InventoryReservationResult,
     InventoryReservationResultResponse,
@@ -38,6 +39,7 @@ export type {
     InventoryReservationsGetParams,
     InventoryReservationResponse,
     InventoryReservationsListParams,
+    InventoryReservationListResponse,
     InventoryReservationsReleaseParams,
     InventoryReservationsUpdateParams,
     InventorySourceSystemRequestInput,
@@ -48,19 +50,14 @@ export type {
     InventoryRoutingSourceInputPolicyRevisionInput,
     InventoryReservationOwnerRequestInput,
     InventoryRoutingSource,
+    InventoryReservationLine,
+    InventoryReservationOwner,
+    InventoryReservationOwnerMerchant,
     InventoryReservationOwnerOrder
 } from '../declarations/types-35.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type {
-    InventoryReservation,
-    InventoryReservationListResponse,
-    InventoryLevel,
-    InventoryProvenanceRequestInput,
-    InventoryReservationLine,
-    InventoryReservationOwner,
-    InventoryReservationOwnerMerchant
-} from '../declarations/types-34.js';
+export type { InventoryReservation, InventoryLevel, InventoryProvenanceRequestInput } from '../declarations/types-34.js';
 export type {
     ClientOptions,
     CommitInventoryReservationRequestInput,
@@ -69,18 +66,16 @@ export type {
 } from '../declarations/types-8.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { InventoryItem } from '../declarations/types-33.js';
+export type { InventoryItem, InventoryActionRequired } from '../declarations/types-33.js';
 export type { MetadataMap } from '../declarations/types-45.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { CreateInventoryReservationRequestInput } from '../declarations/types-11.js';
-export type { InventoryActionRequired } from '../declarations/types-32.js';
 export type { ReleaseInventoryReservationRequestInput } from '../declarations/types-63.js';
 export type { UpdateInventoryReservationRequestInput } from '../declarations/types-79.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCommitInventoryReservationRequest } from '../declarations/types-84.js';
-export { makeConsumeInventoryReservationRequest } from '../declarations/types-85.js';
+export { makeCommitInventoryReservationRequest, makeConsumeInventoryReservationRequest } from '../declarations/types-85.js';
 export { makeCreateInventoryReservationRequest } from '../declarations/types-86.js';
 export {
     makeInventoryProvenanceRequest,

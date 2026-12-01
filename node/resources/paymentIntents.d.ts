@@ -6,14 +6,14 @@ import type {
     PaymentIntentActivity,
     PaymentIntentActivityListResponse,
     PaymentIntentListResponse,
-    PaymentIntentResponse,
+    PaymentIntentResponse
+} from '../declarations/types-53.js';
+import type {
     PaymentIntentWithAction,
     PaymentIntentWithCollection,
     PaymentIntentWithCollectionResponse,
     PaymentIntentsBlockAttemptSignalsParams,
-    PaymentIntentsCancelParams
-} from '../declarations/types-53.js';
-import type {
+    PaymentIntentsCancelParams,
     PaymentIntentsCaptureParams,
     PaymentIntentsConfirmParams,
     PaymentIntentsCreateParams,
@@ -43,14 +43,28 @@ export type {
 export type {
     PaymentIntentsBlockAttemptSignalsParams,
     PaymentIntentsCancelParams,
+    PaymentIntentsCaptureParams,
+    PaymentIntentsConfirmParams,
+    PaymentIntentWithAction,
+    PaymentIntentsCreateParams,
+    PaymentIntentWithCollection,
+    PaymentIntentsCreateResponse,
+    PaymentIntentsGetParams,
+    PaymentIntentWithCollectionResponse,
+    PaymentIntentsListActivitiesParams,
+    PaymentIntentsListParams,
+    PaymentIntentsSendReceiptParams,
+    PaymentIntentsUpdateParams
+} from '../declarations/types-54.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { BlockFailedAttemptSignalsResult, BlockFailedAttemptSignalsResponse, AuthMode } from '../declarations/types-1.js';
+export type {
     PaymentIntent,
     PaymentIntentResponse,
-    PaymentIntentWithAction,
-    PaymentIntentWithCollection,
-    PaymentIntentWithCollectionResponse,
     PaymentIntentActivityListResponse,
     PaymentIntentActivity,
     PaymentIntentListResponse,
+    PaymentAddOnFee,
     PaymentFulfillmentHold,
     PaymentErrorSummary,
     PaymentIntentOvercapture,
@@ -60,21 +74,9 @@ export type {
     PaymentClientActionStripe,
     PaymentCollection,
     PaymentCollectionStripe,
-    PaymentCollectionStripeElements
+    PaymentCollectionStripeElements,
+    PaymentActivityActor
 } from '../declarations/types-53.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { BlockFailedAttemptSignalsResult, BlockFailedAttemptSignalsResponse, AuthMode } from '../declarations/types-1.js';
-export type {
-    PaymentIntentsCaptureParams,
-    PaymentIntentsConfirmParams,
-    PaymentIntentsCreateParams,
-    PaymentIntentsCreateResponse,
-    PaymentIntentsGetParams,
-    PaymentIntentsListActivitiesParams,
-    PaymentIntentsListParams,
-    PaymentIntentsSendReceiptParams,
-    PaymentIntentsUpdateParams
-} from '../declarations/types-54.js';
 export type { ConfirmPaymentIntentResponse, ClientOptions, ConfirmPaymentIntentRequestInput } from '../declarations/types-8.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { Credentials } from '../declarations/types-15.js';
@@ -86,15 +88,14 @@ export type {
     CapturePaymentIntentRequestInput,
     CapturePaymentSplitRequestInput
 } from '../declarations/types-5.js';
-export type { PaymentAddOnFee, PaymentActivityActor } from '../declarations/types-52.js';
 export type {
     ExpandedCustomerSummary,
-    FailedPaymentAttempt,
     ExpandedInvoiceSummary,
     ErrorRemediation,
     ExpandedOrderSummary,
     DisputesAcceptParams
 } from '../declarations/types-27.js';
+export type { FailedPaymentAttempt } from '../declarations/types-28.js';
 export type { PricingAmounts } from '../declarations/types-59.js';
 export type { InvoiceSettlementAmounts } from '../declarations/types-39.js';
 export type { SettlementAmounts, SelectableOrderPaymentIntent, SendPaymentIntentReceiptRequestInput } from '../declarations/types-70.js';

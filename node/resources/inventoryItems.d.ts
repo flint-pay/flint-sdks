@@ -1,14 +1,15 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { InventoryItem } from '../declarations/types-33.js';
 import type {
-    InventoryItem,
     InventoryItemListResponse,
     InventoryItemResponse,
     InventoryItemsCreateParams,
     InventoryItemsDeleteParams,
-    InventoryItemsGetParams
-} from '../declarations/types-33.js';
-import type { InventoryItemsListParams, InventoryItemsUpdateParams } from '../declarations/types-34.js';
+    InventoryItemsGetParams,
+    InventoryItemsListParams,
+    InventoryItemsUpdateParams
+} from '../declarations/types-34.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -27,18 +28,21 @@ export type {
 } from '../runtime.js';
 export type {
     InventoryItemsCreateParams,
-    InventoryItem,
     InventoryItemResponse,
     InventoryItemsDeleteParams,
     InventoryItemsGetParams,
+    InventoryItemsListParams,
     InventoryItemListResponse,
+    InventoryItemsUpdateParams
+} from '../declarations/types-34.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    InventoryItem,
     InventoryBackorderPolicyRequestInput,
     InventoryAllocationPoliciesDeleteParams,
     InventoryBackorderPolicyRequest
 } from '../declarations/types-33.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { InventoryItemsListParams, InventoryItemsUpdateParams } from '../declarations/types-34.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateInventoryItemRequestInput, CreateInventoryBackorderPolicyRequestInput } from '../declarations/types-11.js';
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
@@ -52,7 +56,7 @@ export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateInventoryBackorderPolicyRequest, makeCreateInventoryItemRequest } from '../declarations/types-86.js';
 export { makeInventoryBackorderPolicyRequest } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateInventoryItemRequest } from '../declarations/types-97.js';
+export { makeUpdateInventoryItemRequest } from '../declarations/types-98.js';
 export interface InventoryItemsResource {
     /**
  * Create an inventory item. SKU and barcode are searchable attributes, not identity: they are not

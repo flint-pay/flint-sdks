@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# CreateReturnReceiptResponse to WebhookEventResponse
+# AddReturnLineItemResponse to GetReturnResolutionResponse
 
+- [AddReturnLineItemResponse](AddReturnLineItemResponse.md)
+- [CreateReturnPolicyResponse](CreateReturnPolicyResponse.md)
+- [PublishReturnPolicyRevisionResponse](PublishReturnPolicyRevisionResponse.md)
+- [CreateReturnPreviewResponse](CreateReturnPreviewResponse.md)
+- [CreateReturnReasonResponse](CreateReturnReasonResponse.md)
 - [CreateReturnReceiptResponse](CreateReturnReceiptResponse.md)
 - [CreateReturnResolutionResponse](CreateReturnResolutionResponse.md)
 - [RiskListResourceResponse](RiskListResourceResponse.md)
@@ -97,9 +102,4 @@
 - [GetReturnReasonResponse](GetReturnReasonResponse.md)
 - [GetReturnReceiptResponse](GetReturnReceiptResponse.md)
 - [GetReturnResolutionResponse](GetReturnResolutionResponse.md)
-- [RiskAttributeRegistryResponse](RiskAttributeRegistryResponse.md)
-- [PublicShopListingResponse](PublicShopListingResponse.md)
-- [PublicShopResponse](PublicShopResponse.md)
-- [SubscriptionAnalyticsResponse](SubscriptionAnalyticsResponse.md)
-- [WebhookEventResponse](WebhookEventResponse.md)
 

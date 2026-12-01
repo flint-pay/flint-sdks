@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# DeliveryRecipientRequirementRequestInput to DiscountPreviewRequestInput
+# DeliveryRateTablePricingStrategyPreviousAttributes to DisconnectTaxConnectionRequest
 
+- [DeliveryRateTablePricingStrategyPreviousAttributes](DeliveryRateTablePricingStrategyPreviousAttributes.md)
+- [DeliveryRateTablePricingStrategyRequest](DeliveryRateTablePricingStrategyRequest.md)
+- [DeliveryRateTablePricingStrategyRequestInput](DeliveryRateTablePricingStrategyRequestInput.md)
+- [DeliveryRecipientRequirement](DeliveryRecipientRequirement.md)
+- [DeliveryRecipientRequirementPreviousAttributes](DeliveryRecipientRequirementPreviousAttributes.md)
 - [DeliveryRecipientRequirementRequestInput](DeliveryRecipientRequirementRequestInput.md)
 - [DeliveryRecipientResource](DeliveryRecipientResource.md)
 - [DeliveryRecipientResourcePreviousAttributes](DeliveryRecipientResourcePreviousAttributes.md)
@@ -30,6 +35,7 @@
 - [DeliverySelectionLifecycleEventResource](DeliverySelectionLifecycleEventResource.md)
 - [DeliverySelectionLifecycleEventResourcePreviousAttributes](DeliverySelectionLifecycleEventResourcePreviousAttributes.md)
 - [DeliverySelectionListResponse](DeliverySelectionListResponse.md)
+- [DeliverySelectionOrder](DeliverySelectionOrder.md)
 - [DeliverySelectionRecipientRequest](DeliverySelectionRecipientRequest.md)
 - [DeliverySelectionRecipientRequestInput](DeliverySelectionRecipientRequestInput.md)
 - [DeliverySelectionResponse](DeliverySelectionResponse.md)
@@ -96,10 +102,4 @@
 - [DisableLicenseKeyRequest](DisableLicenseKeyRequest.md)
 - [DisableLicenseKeyRequestInput](DisableLicenseKeyRequestInput.md)
 - [DisconnectTaxConnectionRequest](DisconnectTaxConnectionRequest.md)
-- [DisconnectTaxConnectionRequestInput](DisconnectTaxConnectionRequestInput.md)
-- [DisconnectTaxConnectionResponse](DisconnectTaxConnectionResponse.md)
-- [DisconnectTaxConnectionResult](DisconnectTaxConnectionResult.md)
-- [DiscountPreview](DiscountPreview.md)
-- [DiscountPreviewRequest](DiscountPreviewRequest.md)
-- [DiscountPreviewRequestInput](DiscountPreviewRequestInput.md)
 

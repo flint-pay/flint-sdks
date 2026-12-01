@@ -1,3 +1,18 @@
+import type { LineItemFulfillmentRequestModelInput, LineItemFulfillmentRequest } from './types-42.js';
+import type { MoneyValueInput, MoneyValuePreviousAttributes, MoneyValue } from './types-46.js';
+import type { OrderDraftLineItemTaxCalculationRequestModelInput } from './types-47.js';
+import type {
+    ReturnReplacementLineItemInputBundle,
+    ReturnReplacementLineItemInputCustom,
+    ReturnReplacementLineItemInputVariant,
+    ReturnReplacementLineItemInputBundleInput,
+    ReturnReplacementLineItemInputCustomInput,
+    ReturnReplacementLineItem,
+    ReturnRefundTenderEstimate,
+    ReturnReceipt,
+    ReturnReceiptPreviousAttributes
+} from './types-67.js';
+import type { TaxCalculationRequest } from './types-77.js';
 import type {
     ExpandedOrderSummary,
     ExpandedPaymentIntentSummary,
@@ -10,7 +25,6 @@ import type {
     DisputesAcceptParams
 } from './types-27.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type { Refund } from './types-62.js';
 import type {
     ReturnActor,
@@ -18,19 +32,9 @@ import type {
     RetryReturnResolutionRequestInput,
     ReturnCompletionBlocker,
     ReturnDisposition,
-    ReturnFinancialSummary,
-    ReturnHandoffRequirement,
     ReturnCompletionBlockerPreviousAttributes,
-    ReturnDispositionPreviousAttributes,
-    ReturnFinancialSummaryPreviousAttributes
+    ReturnDispositionPreviousAttributes
 } from './types-65.js';
-import type {
-    ReturnReplacementLineItem,
-    ReturnRefundTenderEstimate,
-    ReturnReplacementLineItemPreviousAttributes,
-    ReturnReceipt,
-    ReturnReceiptPreviousAttributes
-} from './types-67.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type {
     WebhookSnapshotRefund,
@@ -40,17 +44,20 @@ import type {
     WebhookSnapshotReturnReceipt,
     WebhookSnapshotReturnResolution
 } from './types-83.js';
-import type { ResourceReference, ResourceReferencePreviousAttributes, ReopenReturnRequestInput } from './types-64.js';
-import type { RefundPreviousAttributes, ReleaseReturnResolutionRequestInput } from './types-63.js';
+import type { ResourceReference, ResourceReferencePreviousAttributes, ReleaseReturnResolutionRequestInput } from './types-64.js';
+import type { RefundPreviousAttributes } from './types-63.js';
 import type { InputValue } from '../runtime.js';
 import type { CancelReturnResolutionRequestInput, CancelReturnLineItemRequestInput, CancelReturnRequestInput } from './types-5.js';
 import type { ConfirmReturnResolutionRequestInput, CompleteReturnRequestInput } from './types-8.js';
 import type { CreateReturnResolutionRequestInput, CreateReturnRequestInput } from './types-14.js';
-import type { UpdateReturnResolutionRequestInput, WaiveReturnLineInspectionRequestInput } from './types-81.js';
+import type { UpdateReturnResolutionRequestInput } from './types-81.js';
 import type {
+    ReturnFinancialSummary,
+    ReturnHandoffRequirement,
     ReturnInspection,
     ReturnLineItem,
     ReturnPolicyEvaluation,
+    ReturnFinancialSummaryPreviousAttributes,
     ReturnHandoffRequirementPreviousAttributes,
     ReturnInspectionPreviousAttributes,
     ReturnLineItemPreviousAttributes,
@@ -59,8 +66,311 @@ import type {
 import type { ImportsCancelParams } from './types-32.js';
 import type { AddReturnLineItemRequestInput } from './types-0.js';
 import type { DecideReturnRequestInput } from './types-18.js';
-import type { ProcessExistingReturnRequestInput } from './types-59.js';
-import type { UpdateReturnLineItemRequestInput, UpdateReturnRequestInput } from './types-80.js';
+/** The `variant` variant of `ReturnReplacementLineItemInput`. */
+export type ReturnReplacementLineItemInputVariantInput = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /** Description of the replacement item. minLength: 1. */
+    "description"?: string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment"?: LineItemFulfillmentRequestModelInput;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /** SKU of the replacement item. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
+     * an unambiguous original calculation for matching returned merchandise at the original
+     * destination. Automatic and callback orders calculate their own tax. External tax for
+     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
+     */
+    "tax"?: ReturnReplacementTaxRequestInput;
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant".
+     */
+    "type": "variant";
+    /**
+     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
+     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    /**
+     * External tax calculation for this catalog replacement. Its taxability comes from the
+     * catalog. calculation (Required): {@link OrderDraftLineItemTaxCalculationRequestModelInput}.
+     * A tax calculation you supply for a draft order line item, made of tax components and a price
+     * mode.
+     */
+    "tax"?: {
+        /**
+         * A tax calculation you supply for a draft order line item, made of tax components and a
+         * price mode.
+         */
+        "calculation": OrderDraftLineItemTaxCalculationRequestModelInput;
+    };
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant".
+     */
+    "type": "variant";
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+})
+    & (({
+    "bundle_id"?: never;
+}) & ({
+    "name"?: never;
+}) & ({
+    "fulfillment"?: never;
+})));
+export type ReturnReplacementLineItemPreviousAttributes = ({
+    /**
+     * ID of the bundle the replacement line is for. anyOf[1] (Value): string. ID of the bundle the
+     * replacement line is for. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". anyOf[2] (Value): null.
+     */
+    "bundle_id"?: ((string) | (null));
+    /**
+     * Description of the replacement item. anyOf[1] (Value): string. Description of the
+     * replacement item. anyOf[2] (Value): null.
+     */
+    "description"?: ((string) | (null));
+    /**
+     * Discount on the replacement units. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "discount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Name of the replacement item. anyOf[1] (Value): string. Name of the replacement item.
+     * anyOf[2] (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * The product this replacement variant belongs to. Present whenever variant_id is present;
+     * omitted for bundles and custom items. anyOf[1] (Value): string. The product this replacement
+     * variant belongs to. Present whenever variant_id is present; omitted for bundles and custom
+     * items. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     * anyOf[2] (Value): null.
+     */
+    "product_id"?: ((string) | (null));
+    /**
+     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
+     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
+     * (Value): null.
+     */
+    "quantity"?: ((number) | (null));
+    /**
+     * Unique identifier for this return replacement line item, prefixed `retrepli_`. anyOf[1]
+     * (Value): string. Unique identifier for this return replacement line item, prefixed
+     * `retrepli_`. Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2". anyOf[2] (Value): null.
+     */
+    "return_replacement_line_item_id"?: ((string) | (null));
+    /**
+     * ID of the resolution the line belongs to. anyOf[1] (Value): string. ID of the resolution the
+     * line belongs to. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3". anyOf[2] (Value): null.
+     */
+    "return_resolution_id"?: ((string) | (null));
+    /**
+     * SKU of the replacement item. anyOf[1] (Value): string. SKU of the replacement item. anyOf[2]
+     * (Value): null.
+     */
+    "sku"?: ((string) | (null));
+    /**
+     * Subtotal of the replacement units, before discount and tax. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Tax on the replacement units. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Subtotal minus discount, plus tax. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "total_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Price of one replacement unit. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * ID of the variant the replacement line is for. anyOf[1] (Value): string. ID of the variant
+     * the replacement line is for. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value):
+     * null.
+     */
+    "variant_id"?: ((string) | (null));
+});
+/**
+ * A replacement item to include in a return resolution, from a variant, a bundle, or a custom name
+ * and price.
+ */
+export type ReturnReplacementLineItemRequest = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /** Description of the replacement item. minLength: 1. */
+    "description"?: string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment"?: LineItemFulfillmentRequest;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /** SKU of the replacement item. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
+     * an unambiguous original calculation for matching returned merchandise at the original
+     * destination. Automatic and callback orders calculate their own tax. External tax for
+     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
+     */
+    "tax"?: ReturnReplacementTaxRequest;
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant", "bundle", "custom".
+     */
+    "type": "variant" | "bundle" | "custom" | (string & {});
+    /**
+     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
+     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "unit_price_money"?: MoneyValue;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & ((Exclude<ReturnReplacementLineItemInputVariant & object, readonly unknown[]>)
+    | (Exclude<ReturnReplacementLineItemInputBundle & object, readonly unknown[]>)
+    | (Exclude<ReturnReplacementLineItemInputCustom & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/**
+ * A replacement item to include in a return resolution, from a variant, a bundle, or a custom name
+ * and price.
+ */
+export type ReturnReplacementLineItemRequestInput = ({
+    /**
+     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: string;
+    /** Description of the replacement item. minLength: 1. */
+    "description"?: string;
+    /**
+     * Fulfillment requirements for custom replacement merchandise, using the same input as an
+     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
+     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
+     * types, package size and weight, and origin.
+     */
+    "fulfillment"?: LineItemFulfillmentRequestModelInput;
+    /**
+     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
+     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
+     * is supported. minLength: 1.
+     */
+    "name"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /** SKU of the replacement item. minLength: 1. */
+    "sku"?: string;
+    /**
+     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
+     * an unambiguous original calculation for matching returned merchandise at the original
+     * destination. Automatic and callback orders calculate their own tax. External tax for
+     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
+     */
+    "tax"?: ReturnReplacementTaxRequestInput;
+    /**
+     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
+     * "variant", "bundle", "custom".
+     */
+    "type": "variant" | "bundle" | "custom";
+    /**
+     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
+     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "unit_price_money"?: MoneyValueInput;
+    /**
+     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+})
+    & ((Exclude<ReturnReplacementLineItemInputVariantInput & object, readonly unknown[]>)
+    | (Exclude<ReturnReplacementLineItemInputBundleInput & object, readonly unknown[]>)
+    | (Exclude<ReturnReplacementLineItemInputCustomInput & object, readonly unknown[]>));
+/**
+ * External tax for replacement merchandise. Allowed only on merchant requests for external-tax
+ * orders.
+ */
+export type ReturnReplacementTaxRequest = {
+    /**
+     * External percentage tax components and price mode for this replacement line. A tax
+     * calculation you supply for a draft order line item, made of tax components and a price mode.
+     */
+    "calculation": TaxCalculationRequest;
+    /**
+     * Whether custom replacement merchandise is taxable. Defaults to true for custom merchandise
+     * with this calculation. Omit for catalog merchandise, which uses the catalog's taxability.
+     */
+    "taxable"?: boolean;
+};
+/**
+ * External tax for replacement merchandise. Allowed only on merchant requests for external-tax
+ * orders.
+ */
+export type ReturnReplacementTaxRequestInput = {
+    /**
+     * External percentage tax components and price mode for this replacement line. A tax
+     * calculation you supply for a draft order line item, made of tax components and a price mode.
+     */
+    "calculation": OrderDraftLineItemTaxCalculationRequestModelInput;
+    /**
+     * Whether custom replacement merchandise is taxable. Defaults to true for custom merchandise
+     * with this calculation. Omit for catalog merchandise, which uses the catalog's taxability.
+     */
+    "taxable"?: boolean;
+};
 /** The refund, exchange, or other outcome of a return. */
 export type ReturnResolution = {
     /**
@@ -10323,110 +10633,3 @@ export type ReturnsListParams = {
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-export type ReturnsProcessParams = (InputValue<ProcessExistingReturnRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnsReopenParams = (InputValue<ReopenReturnRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnsUpdateLineItemParams = (InputValue<UpdateReturnLineItemRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnsUpdateParams = (InputValue<UpdateReturnRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ReturnsWaiveLineItemInspectionParams = (InputValue<WaiveReturnLineInspectionRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/** The request body for: Reveal a license key. */
-export type RevealLicenseKeyRequestInput = {};

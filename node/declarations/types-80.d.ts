@@ -1,4 +1,16 @@
-import type { MetadataPatchRequestInput, ModifierSetGroupRequestInput, MetadataPatchRequest } from './types-45.js';
+import type { UpdateMeSubscriptionLineItemRequest } from './types-79.js';
+import type { SubscriptionDeliveryRequest, SubscriptionDeliveryRequestInput } from './types-73.js';
+import type { AddressRequest, AddressRequestInput } from './types-0.js';
+import type { ImageRequest, ImageRequestInput } from './types-32.js';
+import type {
+    MetadataPatchRequest,
+    MetadataPatchRequestInput,
+    ModifierRequest,
+    ModifierRequestInput,
+    ModifierSetGroupRequest,
+    ModifierSetGroupRequestInput
+} from './types-45.js';
+import type { TextModifierConfigPatchRequest, TextModifierConfigPatchRequestInput } from './types-78.js';
 import type { MoneyValue, MoneyValueInput } from './types-46.js';
 import type {
     OrderCalculatedChargeTax,
@@ -15,13 +27,12 @@ import type { OrderHandover, OrderHandoverRequestInput } from './types-48.js';
 import type { OrderTaxUpdateRequest, OrderTaxUpdateRequestInput } from './types-50.js';
 import type { Dimensions, DimensionsRequestInput } from './types-26.js';
 import type { Weight, WeightRequestInput } from './types-83.js';
+import type { PartnerAppPaymentSplits, PartnerAppPermissionManifestEntry, PartnerAppPaymentSplitsRequestInput } from './types-51.js';
 import type {
-    PartnerAppPaymentSplits,
-    PartnerAppPermissionManifestEntry,
-    PartnerAppPaymentSplitsRequestInput,
-    PartnerAppPermissionManifestEntryRequestInput
-} from './types-51.js';
-import type { PartnerAppPlatformProfile, PartnerAppPlatformProfileRequestInput } from './types-52.js';
+    PartnerAppPlatformProfile,
+    PartnerAppPermissionManifestEntryRequestInput,
+    PartnerAppPlatformProfileRequestInput
+} from './types-52.js';
 import type { PlatformFeeCap, PlatformFeeCapRequestInput, PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-58.js';
 import type {
     CheckoutBuyerFieldsPatchRequest,
@@ -29,13 +40,7 @@ import type {
     CheckoutBuyerFieldsPatchRequestInput,
     CheckoutPromotionConfigRequestInput
 } from './types-6.js';
-import type {
-    CheckoutTaxConfig,
-    CheckoutTipConfig,
-    CheckoutTaxConfigRequestInput,
-    CheckoutTipConfigRequestInput
-} from './types-7.js';
-import type { ImageRequest, ImageRequestInput } from './types-32.js';
+import type { CheckoutTaxConfig, CheckoutTipConfig, CheckoutTaxConfigRequestInput } from './types-7.js';
 import type { LegalSettingsRequest, LicenseKeyConfigurationRequest, LicenseKeyConfigurationRequestInput } from './types-40.js';
 import type {
     PaymentLinkCustomFieldPatchRequest,
@@ -56,7 +61,7 @@ import type {
     PaymentLinkRedirectsPatchRequestInput,
     PaymentLinkThemePatchRequestInput
 } from './types-55.js';
-import type { AddressRequest, AddressRequestInput } from './types-0.js';
+import type { CheckoutTipConfigRequestInput } from './types-8.js';
 import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-62.js';
 import type { GiftCardProductConfiguration, GiftCardProductConfigurationRequestInput } from './types-31.js';
 import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput } from './types-33.js';
@@ -76,9 +81,624 @@ import type {
     PromotionSchedulePatchInput
 } from './types-61.js';
 import type { GetReturnResponse, GetReturnPolicyResponse, GetReturnReasonResponse } from './types-29.js';
-import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-41.js';
-import type { ReturnReplacementTaxRequest, ReturnReplacementTaxRequestInput } from './types-67.js';
+import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-42.js';
+import type { ReturnReplacementTaxRequest, ReturnReplacementTaxRequestInput } from './types-68.js';
 import type { TaxCalculationRequest } from './types-77.js';
+/** The request body for: Swap subscription variant. minProperties: 1. */
+export type UpdateMeSubscriptionLineItemRequestInput = UpdateMeSubscriptionLineItemRequest;
+/** The request body for: Update subscription. minProperties: 1. */
+export type UpdateMeSubscriptionRequest = ({
+    /**
+     * New billing interval unit. Send it with `billing_interval_count`; the pair must be one the
+     * subscription's `billing_interval_options` offer. It applies from the next renewal that has
+     * not been paid, and it is refused while a plan change is scheduled. Not accepted as null.
+     * Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
+    /**
+     * Number of `billing_interval` units between charges, from 1 to 365. Send it with
+     * `billing_interval`. Not accepted as null. minimum: 1. maximum: 365.
+     */
+    "billing_interval_count"?: number;
+    /**
+     * Send `false` to undo a scheduled cancellation. `true` isn't accepted: schedule a
+     * cancellation with POST /v1/me/subscriptions/{subscription_id}/cancel. Not accepted as null.
+     * Value enum: false.
+     */
+    "cancel_at_period_end"?: boolean;
+    /**
+     * Replaces the whole saved delivery preference. The delivery method must be one the
+     * subscription's plan offers. Not accepted as null. The delivery preference to set on a
+     * subscription: delivery method, type, destination, and recipient.
+     */
+    "delivery"?: SubscriptionDeliveryRequest;
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * ID of the saved payment method to charge for renewals. It must belong to the subscription's
+     * customer, be active, and allow charges without the buyer present. Not accepted as null.
+     * minLength: 1. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
+     */
+    "payment_method_id"?: string;
+    /**
+     * Send null to cancel a scheduled plan change and keep the current plan. Omit to leave it
+     * unchanged. Schedule or replace through change-plan.
+     */
+    "scheduled_plan_change"?: null;
+});
+/** The request body for: Update subscription. minProperties: 1. */
+export type UpdateMeSubscriptionRequestInput = ({
+    /**
+     * New billing interval unit. Send it with `billing_interval_count`; the pair must be one the
+     * subscription's `billing_interval_options` offer. It applies from the next renewal that has
+     * not been paid, and it is refused while a plan change is scheduled. Not accepted as null.
+     * Value enum: "daily", "weekly", "monthly", "yearly".
+     */
+    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly";
+    /**
+     * Number of `billing_interval` units between charges, from 1 to 365. Send it with
+     * `billing_interval`. Not accepted as null. minimum: 1. maximum: 365.
+     */
+    "billing_interval_count"?: number;
+    /**
+     * Send `false` to undo a scheduled cancellation. `true` isn't accepted: schedule a
+     * cancellation with POST /v1/me/subscriptions/{subscription_id}/cancel. Not accepted as null.
+     * Value enum: false.
+     */
+    "cancel_at_period_end"?: false;
+    /**
+     * Replaces the whole saved delivery preference. The delivery method must be one the
+     * subscription's plan offers. Not accepted as null. The delivery preference to set on a
+     * subscription: delivery method, type, destination, and recipient.
+     */
+    "delivery"?: SubscriptionDeliveryRequestInput;
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * ID of the saved payment method to charge for renewals. It must belong to the subscription's
+     * customer, be active, and allow charges without the buyer present. Not accepted as null.
+     * minLength: 1. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
+     */
+    "payment_method_id"?: string;
+    /**
+     * Send null to cancel a scheduled plan change and keep the current plan. Omit to leave it
+     * unchanged. Schedule or replace through change-plan.
+     */
+    "scheduled_plan_change"?: null;
+});
+/** The request body for: Update merchant. minProperties: 1. */
+export type UpdateMerchantRequest = {
+    /**
+     * This field is shared across live and all sandboxes. Writing it requires a live-mode
+     * credential or a Dashboard session in any selected environment. Test credentials receive 403
+     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. A
+     * complete postal address. State and postal_code are required for US addresses and optional
+     * for other countries. Send null or omit line2, state, and postal_code when the address has
+     * none.
+     */
+    "address"?: AddressRequest;
+    /**
+     * Set the merchant default to any supported API version using a live-mode credential or a
+     * Dashboard session. Omit to leave it unchanged. Null is not accepted. The default is shared
+     * across live and test environments; requests with Flint-Version use that header instead. This
+     * field is shared across live and all sandboxes. Writing it requires a live-mode credential or
+     * a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
+     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+     */
+    "api_version"?: string;
+    /**
+     * Business name buyers see. Limited to 120 characters (Unicode code points) before trimming
+     * surrounding whitespace. The trimmed name must not be empty. The name cannot be cleared. This
+     * field is shared across live and all sandboxes. Writing it requires a live-mode credential or
+     * a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
+     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+     * maxLength: 120.
+     */
+    "business_name"?: string;
+    /**
+     * One bare email address with no display name or whitespace, a valid host, and at most 320
+     * characters. Send null to clear it. This field is shared across live and all sandboxes.
+     * Writing it requires a live-mode credential or a Dashboard session in any selected
+     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
+     * including for nulls and metadata changes. minLength: 1.
+     */
+    "email"?: string | null;
+    /**
+     * Requires api_version in the same request. The merchant’s current API version must match this
+     * value; otherwise returns VERSION_CONFLICT with current_api_version. It guards only
+     * api_version, which is shared across live and all sandboxes. Writing api_version requires a
+     * live-mode credential or a Dashboard session in any selected environment. Test credentials
+     * receive 403 FORBIDDEN with reason live_mode_required. minLength: 1.
+     */
+    "expected_api_version"?: string;
+    /**
+     * Merchant profile version last read. A different current version returns 409
+     * VERSION_CONFLICT. Send this value when saving a logo or icon to detect concurrent profile
+     * edits. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * A square image, at least 128 by 128 pixels, shown where the store needs a small mark:
+     * browser tabs and compact headers. This field is shared across live and all sandboxes.
+     * Writing it requires a live-mode credential or a Dashboard session in any selected
+     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
+     * including for nulls and metadata changes. anyOf[1] (Value): {@link ImageRequest}. An image
+     * you supply by `source_url`, with optional `alt` text and external reference. anyOf[2]
+     * (Value): null.
+     */
+    "icon"?: ((ImageRequest) | (null) | (unknown));
+    /**
+     * This field is shared across live and all sandboxes. Writing it requires a live-mode
+     * credential or a Dashboard session in any selected environment. Test credentials receive 403
+     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. anyOf[1]
+     * (Value): {@link ImageRequest}. An image you supply by `source_url`, with optional `alt` text
+     * and external reference. anyOf[2] (Value): null.
+     */
+    "logo"?: ((ImageRequest) | (null) | (unknown));
+    /**
+     * This field is shared across live and all sandboxes. Writing it requires a live-mode
+     * credential or a Dashboard session in any selected environment. Test credentials receive 403
+     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. anyOf[1]
+     * (Value): {@link MetadataPatchRequest}. Changes to a caller-owned metadata map. Omit the
+     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
+     * an empty object makes no change; send null for the whole field to clear all caller-owned
+     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
+     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
+     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
+     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
+     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequest) | (null));
+    /**
+     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
+     * requires a live-mode credential or a Dashboard session in any selected environment. Test
+     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
+     * metadata changes. minLength: 1.
+     */
+    "phone"?: string | null;
+    /**
+     * One bare support email address with no display name or whitespace, a valid host, and at most
+     * 320 characters. Send null to clear it. Once the merchant can accept live payments, clearing
+     * is available only to merchants exempt from the support email requirement. This field is
+     * shared across live and all sandboxes. Writing it requires a live-mode credential or a
+     * Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
+     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+     */
+    "support_email"?: string | null;
+    /**
+     * Support phone in E.164 format, for example +12125551234. Send null to clear it. This field
+     * is shared across live and all sandboxes. Writing it requires a live-mode credential or a
+     * Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
+     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+     * maxLength: 16. pattern: ^\+[1-9][0-9]{6,14}$.
+     */
+    "support_phone"?: string | null;
+    /**
+     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
+     * requires a live-mode credential or a Dashboard session in any selected environment. Test
+     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
+     * metadata changes. minLength: 1.
+     */
+    "support_url"?: string | null;
+    /**
+     * Business IANA time zone, such as America/New_York. Defaults for new invoice deadlines,
+     * locations, notifications, and reporting use this zone unless a request supplies one.
+     * Existing resources keep their saved time zone. Omit to leave unchanged; null and empty
+     * values are not accepted. This field is shared across live and all sandboxes. Writing it
+     * requires a live-mode credential or a Dashboard session in any selected environment. Test
+     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
+     * metadata changes. minLength: 1.
+     */
+    "timezone"?: string;
+    /**
+     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
+     * requires a live-mode credential or a Dashboard session in any selected environment. Test
+     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
+     * metadata changes. minLength: 1.
+     */
+    "website_url"?: string | null;
+};
+/** The request body for: Update merchant. minProperties: 1. */
+export type UpdateMerchantRequestInput = {
+    /**
+     * This field is shared across live and all sandboxes. Writing it requires a live-mode
+     * credential or a Dashboard session in any selected environment. Test credentials receive 403
+     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. A
+     * complete postal address. State and postal_code are required for US addresses and optional
+     * for other countries. Send null or omit line2, state, and postal_code when the address has
+     * none.
+     */
+    "address"?: AddressRequestInput;
+    /**
+     * Set the merchant default to any supported API version using a live-mode credential or a
+     * Dashboard session. Omit to leave it unchanged. Null is not accepted. The default is shared
+     * across live and test environments; requests with Flint-Version use that header instead. This
+     * field is shared across live and all sandboxes. Writing it requires a live-mode credential or
+     * a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
+     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+     */
+    "api_version"?: string;
+    /**
+     * Business name buyers see. Limited to 120 characters (Unicode code points) before trimming
+     * surrounding whitespace. The trimmed name must not be empty. The name cannot be cleared. This
+     * field is shared across live and all sandboxes. Writing it requires a live-mode credential or
+     * a Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
+     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+     * maxLength: 120.
+     */
+    "business_name"?: string;
+    /**
+     * One bare email address with no display name or whitespace, a valid host, and at most 320
+     * characters. Send null to clear it. This field is shared across live and all sandboxes.
+     * Writing it requires a live-mode credential or a Dashboard session in any selected
+     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
+     * including for nulls and metadata changes. minLength: 1.
+     */
+    "email"?: string | null;
+    /**
+     * Requires api_version in the same request. The merchant’s current API version must match this
+     * value; otherwise returns VERSION_CONFLICT with current_api_version. It guards only
+     * api_version, which is shared across live and all sandboxes. Writing api_version requires a
+     * live-mode credential or a Dashboard session in any selected environment. Test credentials
+     * receive 403 FORBIDDEN with reason live_mode_required. minLength: 1.
+     */
+    "expected_api_version"?: string;
+    /**
+     * Merchant profile version last read. A different current version returns 409
+     * VERSION_CONFLICT. Send this value when saving a logo or icon to detect concurrent profile
+     * edits. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * A square image, at least 128 by 128 pixels, shown where the store needs a small mark:
+     * browser tabs and compact headers. This field is shared across live and all sandboxes.
+     * Writing it requires a live-mode credential or a Dashboard session in any selected
+     * environment. Test credentials receive 403 FORBIDDEN with reason live_mode_required,
+     * including for nulls and metadata changes. anyOf[1] (Value): {@link ImageRequestInput}. An
+     * image you supply by `source_url`, with optional `alt` text and external reference. anyOf[2]
+     * (Value): null.
+     */
+    "icon"?: ((ImageRequestInput) | (null));
+    /**
+     * This field is shared across live and all sandboxes. Writing it requires a live-mode
+     * credential or a Dashboard session in any selected environment. Test credentials receive 403
+     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. anyOf[1]
+     * (Value): {@link ImageRequestInput}. An image you supply by `source_url`, with optional `alt`
+     * text and external reference. anyOf[2] (Value): null.
+     */
+    "logo"?: ((ImageRequestInput) | (null));
+    /**
+     * This field is shared across live and all sandboxes. Writing it requires a live-mode
+     * credential or a Dashboard session in any selected environment. Test credentials receive 403
+     * FORBIDDEN with reason live_mode_required, including for nulls and metadata changes. anyOf[1]
+     * (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata map. Omit the
+     * field to leave metadata unchanged. Each key sets a value, a null value deletes the key, and
+     * an empty object makes no change; send null for the whole field to clear all caller-owned
+     * metadata. The resulting map is limited the same way as MetadataInput: Up to 50 key-value
+     * pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and
+     * keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is
+     * allowed, so the number of operations is not itself the stored-map limit. Values can't be
+     * empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2] (Value): null.
+     */
+    "metadata"?: ((MetadataPatchRequestInput) | (null));
+    /**
+     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
+     * requires a live-mode credential or a Dashboard session in any selected environment. Test
+     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
+     * metadata changes. minLength: 1.
+     */
+    "phone"?: string | null;
+    /**
+     * One bare support email address with no display name or whitespace, a valid host, and at most
+     * 320 characters. Send null to clear it. Once the merchant can accept live payments, clearing
+     * is available only to merchants exempt from the support email requirement. This field is
+     * shared across live and all sandboxes. Writing it requires a live-mode credential or a
+     * Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
+     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+     */
+    "support_email"?: string | null;
+    /**
+     * Support phone in E.164 format, for example +12125551234. Send null to clear it. This field
+     * is shared across live and all sandboxes. Writing it requires a live-mode credential or a
+     * Dashboard session in any selected environment. Test credentials receive 403 FORBIDDEN with
+     * reason live_mode_required, including for nulls and metadata changes. minLength: 1.
+     * maxLength: 16. pattern: ^\+[1-9][0-9]{6,14}$.
+     */
+    "support_phone"?: string | null;
+    /**
+     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
+     * requires a live-mode credential or a Dashboard session in any selected environment. Test
+     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
+     * metadata changes. minLength: 1.
+     */
+    "support_url"?: string | null;
+    /**
+     * Business IANA time zone, such as America/New_York. Defaults for new invoice deadlines,
+     * locations, notifications, and reporting use this zone unless a request supplies one.
+     * Existing resources keep their saved time zone. Omit to leave unchanged; null and empty
+     * values are not accepted. This field is shared across live and all sandboxes. Writing it
+     * requires a live-mode credential or a Dashboard session in any selected environment. Test
+     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
+     * metadata changes. minLength: 1.
+     */
+    "timezone"?: string;
+    /**
+     * Send null to clear it. This field is shared across live and all sandboxes. Writing it
+     * requires a live-mode credential or a Dashboard session in any selected environment. Test
+     * credentials receive 403 FORBIDDEN with reason live_mode_required, including for nulls and
+     * metadata changes. minLength: 1.
+     */
+    "website_url"?: string | null;
+};
+/** The request body for: Update modifier group. minProperties: 1. */
+export type UpdateModifierGroupRequest = ({
+    /** Whether buyers can select more than one unit of a list modifier. */
+    "allow_quantities"?: boolean;
+    /**
+     * Modifier group version last read by the caller. Required when modifiers is present. Format:
+     * uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Maximum whole-number quantity for each selected list modifier. Omit it to keep the current
+     * value; send null to clear it. Fractional quantities are not supported. Format: int64.
+     */
+    "max_quantity"?: number | null;
+    /**
+     * Maximum number of distinct list modifiers buyers can select. Omit it to keep the current
+     * value; send null to remove the limit. Format: int32.
+     */
+    "max_selected"?: number | null;
+    /**
+     * Maximum combined whole-number quantity across selected list modifiers. Omit it to keep the
+     * current value; send null to clear it. Fractional quantities are not supported. Format:
+     * int64.
+     */
+    "max_total_quantity"?: number | null;
+    /**
+     * Omitted metadata is unchanged. Objects merge by key, null values delete keys, an empty
+     * object is a no-op, and null clears all metadata. The merged map can contain at most 50 keys.
+     * This operation also limits the metadata object you send, before merging: at most 50 keys,
+     * counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8
+     * bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a
+     * caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
+     * value, a null value deletes the key, and an empty object makes no change; send null for the
+     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
+     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
+     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
+     * a key that does not exist is allowed, so the number of operations is not itself the
+     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
+     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
+     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
+     * object makes no change; send null for the whole field to clear all caller-owned metadata.
+     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
+     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
+     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
+     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
+     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
+     */
+    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
+    /**
+     * Minimum whole-number quantity for each selected list modifier. Omit it to keep the current
+     * value; send null to clear it. Fractional quantities are not supported. Format: int64.
+     */
+    "min_quantity"?: number | null;
+    /**
+     * Minimum number of distinct list modifiers buyers must select. Omit it to keep the current
+     * value; send null to remove the minimum. Format: int32.
+     */
+    "min_selected"?: number | null;
+    /**
+     * Replaces all modifiers atomically. Include modifier_id to retain an existing modifier, omit
+     * the ID to create one, and omit a previous modifier to archive it. Omit the array to leave
+     * modifiers unchanged. An empty array clears modifiers when the group rules permit it. Null is
+     * not accepted. [] (Value): {@link ModifierRequest}. A modifier you supply when creating or
+     * updating a modifier group, such as an add-on with a price change.
+     */
+    "modifiers"?: Array<ModifierRequest>;
+    /**
+     * Name of the modifier group shown to buyers. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Whether selections from this group appear in fulfillment details unless overridden for a
+     * modifier set.
+     */
+    "show_on_fulfillment"?: boolean;
+    /**
+     * Whether selections from this group appear on buyer receipts unless overridden for a modifier
+     * set.
+     */
+    "show_on_receipt"?: boolean;
+    /**
+     * Lifecycle status of the modifier group. Only active groups can be offered to buyers;
+     * archived groups remain readable and cannot be edited. Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+    /**
+     * Patch text entry rules by field. Omitted fields keep their current values; null clears the
+     * text configuration when the group rules permit it. An empty object is invalid. anyOf[1]
+     * (Value): {@link TextModifierConfigPatchRequest}. Send only text fields to change. Omitted
+     * fields keep their stored values. null clears min_length or max_length. An empty object is
+     * invalid. The merged configuration is validated. minProperties: 1. anyOf[2] (Value): null.
+     */
+    "text"?: ((TextModifierConfigPatchRequest) | (null));
+});
+/** The request body for: Update modifier group. minProperties: 1. */
+export type UpdateModifierGroupRequestInput = ({
+    /** Whether buyers can select more than one unit of a list modifier. */
+    "allow_quantities"?: boolean;
+    /**
+     * Modifier group version last read by the caller. Required when modifiers is present. Format:
+     * uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Maximum whole-number quantity for each selected list modifier. Omit it to keep the current
+     * value; send null to clear it. Fractional quantities are not supported. Format: int64.
+     */
+    "max_quantity"?: number | null;
+    /**
+     * Maximum number of distinct list modifiers buyers can select. Omit it to keep the current
+     * value; send null to remove the limit. Format: int32.
+     */
+    "max_selected"?: number | null;
+    /**
+     * Maximum combined whole-number quantity across selected list modifiers. Omit it to keep the
+     * current value; send null to clear it. Fractional quantities are not supported. Format:
+     * int64.
+     */
+    "max_total_quantity"?: number | null;
+    /**
+     * Omitted metadata is unchanged. Objects merge by key, null values delete keys, an empty
+     * object is a no-op, and null clears all metadata. The merged map can contain at most 50 keys.
+     * This operation also limits the metadata object you send, before merging: at most 50 keys,
+     * counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8
+     * bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a
+     * caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
+     * value, a null value deletes the key, and an empty object makes no change; send null for the
+     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
+     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
+     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
+     * a key that does not exist is allowed, so the number of operations is not itself the
+     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
+     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
+     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
+     * object makes no change; send null for the whole field to clear all caller-owned metadata.
+     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
+     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
+     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
+     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
+     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
+     */
+    "metadata"?: (((Exclude<MetadataPatchRequestInput & object, readonly unknown[]>)) | (null));
+    /**
+     * Minimum whole-number quantity for each selected list modifier. Omit it to keep the current
+     * value; send null to clear it. Fractional quantities are not supported. Format: int64.
+     */
+    "min_quantity"?: number | null;
+    /**
+     * Minimum number of distinct list modifiers buyers must select. Omit it to keep the current
+     * value; send null to remove the minimum. Format: int32.
+     */
+    "min_selected"?: number | null;
+    /**
+     * Replaces all modifiers atomically. Include modifier_id to retain an existing modifier, omit
+     * the ID to create one, and omit a previous modifier to archive it. Omit the array to leave
+     * modifiers unchanged. An empty array clears modifiers when the group rules permit it. Null is
+     * not accepted. [] (Value): {@link ModifierRequestInput}. A modifier you supply when creating
+     * or updating a modifier group, such as an add-on with a price change.
+     */
+    "modifiers"?: Array<ModifierRequestInput>;
+    /**
+     * Name of the modifier group shown to buyers. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Whether selections from this group appear in fulfillment details unless overridden for a
+     * modifier set.
+     */
+    "show_on_fulfillment"?: boolean;
+    /**
+     * Whether selections from this group appear on buyer receipts unless overridden for a modifier
+     * set.
+     */
+    "show_on_receipt"?: boolean;
+    /**
+     * Lifecycle status of the modifier group. Only active groups can be offered to buyers;
+     * archived groups remain readable and cannot be edited. Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive";
+    /**
+     * Patch text entry rules by field. Omitted fields keep their current values; null clears the
+     * text configuration when the group rules permit it. An empty object is invalid. anyOf[1]
+     * (Value): {@link TextModifierConfigPatchRequestInput}. Send only text fields to change.
+     * Omitted fields keep their stored values. null clears min_length or max_length. An empty
+     * object is invalid. The merged configuration is validated. minProperties: 1. anyOf[2]
+     * (Value): null.
+     */
+    "text"?: ((TextModifierConfigPatchRequestInput) | (null));
+});
+/** The request body for: Update modifier set. minProperties: 1. */
+export type UpdateModifierSetRequest = ({
+    /**
+     * Modifier set version last read by the caller. Required when modifier_groups is present.
+     * Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * Caller-owned identifier for this resource in an external system. Send null to clear it.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string | null;
+    /**
+     * Omitted metadata is unchanged. Objects merge by key, null values delete keys, an empty
+     * object is a no-op, and null clears all metadata. The merged map can contain at most 50 keys.
+     * This operation also limits the metadata object you send, before merging: at most 50 keys,
+     * counting null deletions, each key 1 to 256 Unicode code points, and at most 32768 UTF-8
+     * bytes of keys plus values. anyOf[1] (Value): {@link MetadataPatchRequest}. Changes to a
+     * caller-owned metadata map. Omit the field to leave metadata unchanged. Each key sets a
+     * value, a null value deletes the key, and an empty object makes no change; send null for the
+     * whole field to clear all caller-owned metadata. The resulting map is limited the same way as
+     * MetadataInput: Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values are 1
+     * to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes. Deleting
+     * a key that does not exist is allowed, so the number of operations is not itself the
+     * stored-map limit. Values can't be empty strings, and keys starting with flint_ are reserved
+     * for Flint. maxProperties: 50. Changes to a caller-owned metadata map. Omit the field to
+     * leave metadata unchanged. Each key sets a value, a null value deletes the key, and an empty
+     * object makes no change; send null for the whole field to clear all caller-owned metadata.
+     * The resulting map is limited the same way as MetadataInput: Up to 50 key-value pairs. Keys
+     * are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys plus
+     * values total at most 32768 UTF-8 bytes. Deleting a key that does not exist is allowed, so
+     * the number of operations is not itself the stored-map limit. Values can't be empty strings,
+     * and keys starting with flint_ are reserved for Flint. anyOf[1].* (Value): string or null.
+     * minLength: 1. maxLength: 4096. anyOf[2] (Value): null.
+     */
+    "metadata"?: (((Exclude<MetadataPatchRequest & object, readonly unknown[]>)) | (null) | (unknown));
+    /**
+     * Replaces the set's group entries atomically. Include modifier_set_group_id to retain an
+     * entry or omit it to create one. Entries omitted from the array are removed. Omit the array
+     * to leave entries unchanged; send [] to clear them. [] (Value): {@link
+     * ModifierSetGroupRequest}. A modifier group you add to a modifier set, either an existing
+     * group by ID or a new inline group, with selection limits and overrides.
+     */
+    "modifier_groups"?: Array<ModifierSetGroupRequest>;
+    /**
+     * Name used to identify this modifier set. Surrounding whitespace is trimmed before length
+     * validation. A supplied value cannot be blank; use null where clearing is supported.
+     * minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /**
+     * Lifecycle status of the modifier set. Only active sets can be offered to buyers; archived
+     * sets remain readable and cannot be edited. Value enum: "active", "inactive".
+     */
+    "status"?: "active" | "inactive" | (string & {});
+});
 /** The request body for: Update modifier set. minProperties: 1. */
 export type UpdateModifierSetRequestInput = ({
     /**
@@ -3835,541 +4455,3 @@ export type UpdateReturnReplacementLineItemInputBundleInput = ({
 }) & ({
     "fulfillment"?: never;
 })));
-/** The `custom` variant of `UpdateReturnReplacementLineItemInput`. */
-export type UpdateReturnReplacementLineItemInputCustom = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the replacement item. minLength: 1. */
-    "description"?: string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequest;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
-     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
-     */
-    "return_replacement_line_item_id"?: string;
-    /** SKU of the replacement item. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Automatic and callback orders calculate their own tax. External tax for
-     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     */
-    "tax"?: ReturnReplacementTaxRequest;
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "custom".
-     */
-    "type": "custom" | (string & {});
-    /**
-     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
-     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "custom".
-     */
-    "type": unknown;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequest;
-}));
-/** The `custom` variant of `UpdateReturnReplacementLineItemInput`. */
-export type UpdateReturnReplacementLineItemInputCustomInput = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the replacement item. minLength: 1. */
-    "description"?: string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequestModelInput;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
-     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
-     */
-    "return_replacement_line_item_id"?: string;
-    /** SKU of the replacement item. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Automatic and callback orders calculate their own tax. External tax for
-     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     */
-    "tax"?: ReturnReplacementTaxRequestInput;
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "custom".
-     */
-    "type": "custom";
-    /**
-     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
-     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & (({
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum: "custom".
-     */
-    "type": "custom";
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment": LineItemFulfillmentRequestModelInput;
-})
-    & (({
-    "variant_id"?: never;
-}) & ({
-    "bundle_id"?: never;
-})));
-/** The `variant` variant of `UpdateReturnReplacementLineItemInput`. */
-export type UpdateReturnReplacementLineItemInputVariant = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the replacement item. minLength: 1. */
-    "description"?: string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
-     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
-     */
-    "return_replacement_line_item_id"?: string;
-    /** SKU of the replacement item. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Automatic and callback orders calculate their own tax. External tax for
-     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     */
-    "tax"?: ReturnReplacementTaxRequest;
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant".
-     */
-    "type": "variant" | (string & {});
-    /**
-     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
-     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /**
-     * External tax calculation for this catalog replacement. Its taxability comes from the
-     * catalog. calculation (Required): {@link TaxCalculationRequest}. A tax calculation you supply
-     * for a draft order line item, made of tax components and a price mode.
-     */
-    "tax"?: {
-        /**
-         * A tax calculation you supply for a draft order line item, made of tax components and a
-         * price mode.
-         */
-        "calculation": TaxCalculationRequest;
-    };
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant".
-     */
-    "type": unknown;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-}));
-/** The `variant` variant of `UpdateReturnReplacementLineItemInput`. */
-export type UpdateReturnReplacementLineItemInputVariantInput = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the replacement item. minLength: 1. */
-    "description"?: string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequestModelInput;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
-     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
-     */
-    "return_replacement_line_item_id"?: string;
-    /** SKU of the replacement item. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Automatic and callback orders calculate their own tax. External tax for
-     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     */
-    "tax"?: ReturnReplacementTaxRequestInput;
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant".
-     */
-    "type": "variant";
-    /**
-     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
-     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    /**
-     * External tax calculation for this catalog replacement. Its taxability comes from the
-     * catalog. calculation (Required): {@link OrderDraftLineItemTaxCalculationRequestModelInput}.
-     * A tax calculation you supply for a draft order line item, made of tax components and a price
-     * mode.
-     */
-    "tax"?: {
-        /**
-         * A tax calculation you supply for a draft order line item, made of tax components and a
-         * price mode.
-         */
-        "calculation": OrderDraftLineItemTaxCalculationRequestModelInput;
-    };
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant".
-     */
-    "type": "variant";
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-})
-    & (({
-    "bundle_id"?: never;
-}) & ({
-    "name"?: never;
-}) & ({
-    "fulfillment"?: never;
-})));
-/**
- * A replacement item to keep or add when updating a return resolution. Include
- * `return_replacement_line_item_id` to keep an existing one.
- */
-export type UpdateReturnReplacementLineItemRequest = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the replacement item. minLength: 1. */
-    "description"?: string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequest;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
-     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
-     */
-    "return_replacement_line_item_id"?: string;
-    /** SKU of the replacement item. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Automatic and callback orders calculate their own tax. External tax for
-     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     */
-    "tax"?: ReturnReplacementTaxRequest;
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant", "bundle", "custom".
-     */
-    "type": "variant" | "bundle" | "custom" | (string & {});
-    /**
-     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
-     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValue;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<UpdateReturnReplacementLineItemInputVariant & object, readonly unknown[]>)
-    | (Exclude<UpdateReturnReplacementLineItemInputBundle & object, readonly unknown[]>)
-    | (Exclude<UpdateReturnReplacementLineItemInputCustom & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * A replacement item to keep or add when updating a return resolution. Include
- * `return_replacement_line_item_id` to keep an existing one.
- */
-export type UpdateReturnReplacementLineItemRequestInput = ({
-    /**
-     * ID of the bundle to send. Used when `type` is `bundle`. minLength: 1. Example:
-     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
-     */
-    "bundle_id"?: string;
-    /** Description of the replacement item. minLength: 1. */
-    "description"?: string;
-    /**
-     * Fulfillment requirements for custom replacement merchandise, using the same input as an
-     * order line. Required for custom lines; catalog lines use their catalog fulfillment profile.
-     * Fulfillment requirements you supply for an order line item, such as allowed fulfillment
-     * types, package size and weight, and origin.
-     */
-    "fulfillment"?: LineItemFulfillmentRequestModelInput;
-    /**
-     * Name of the replacement item. Required when `type` is `custom`. Surrounding whitespace is
-     * trimmed before length validation. A supplied value cannot be blank; use null where clearing
-     * is supported. minLength: 1.
-     */
-    "name"?: string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /**
-     * ID of an existing replacement line to keep. Leave out to add a new line. minLength: 1.
-     * Example: "retrepli_01KEZF7C00F6P8VWG80G0JC8W2".
-     */
-    "return_replacement_line_item_id"?: string;
-    /** SKU of the replacement item. minLength: 1. */
-    "sku"?: string;
-    /**
-     * Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse
-     * an unambiguous original calculation for matching returned merchandise at the original
-     * destination. Automatic and callback orders calculate their own tax. External tax for
-     * replacement merchandise. Allowed only on merchant requests for external-tax orders.
-     */
-    "tax"?: ReturnReplacementTaxRequestInput;
-    /**
-     * The source of the replacement merchandise: variant, bundle, or custom. Value enum:
-     * "variant", "bundle", "custom".
-     */
-    "type": "variant" | "bundle" | "custom";
-    /**
-     * Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is
-     * `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "unit_price_money"?: MoneyValueInput;
-    /**
-     * ID of the variant to send. Used when `type` is `variant`. minLength: 1. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id"?: string;
-})
-    & ((Exclude<UpdateReturnReplacementLineItemInputVariantInput & object, readonly unknown[]>)
-    | (Exclude<UpdateReturnReplacementLineItemInputBundleInput & object, readonly unknown[]>)
-    | (Exclude<UpdateReturnReplacementLineItemInputCustomInput & object, readonly unknown[]>));
-/** The request body for: Update return. minProperties: 1. */
-export type UpdateReturnRequestInput = {
-    /**
-     * Optional version of the Return. A stale value returns VERSION_CONFLICT with the current
-     * Return version. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Caller-owned identifier for this resource in an external system. Send null to clear it.
-     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string | null;
-    /**
-     * Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge
-     * by key, set a key to null to remove it, or set metadata to null to clear all caller-owned
-     * metadata. An empty object makes no change. Values can't be empty strings. Keys starting with
-     * flint_ are reserved for Flint, are not returned, and cannot be written through the public
-     * API. anyOf[1] (Value): {@link MetadataPatchRequestInput}. Changes to a caller-owned metadata
-     * map. Omit the field to leave metadata unchanged. Each key sets a value, a null value deletes
-     * the key, and an empty object makes no change; send null for the whole field to clear all
-     * caller-owned metadata. The resulting map is limited the same way as MetadataInput: Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Deleting a key that does not
-     * exist is allowed, so the number of operations is not itself the stored-map limit. Values
-     * can't be empty strings, and keys starting with flint_ are reserved for Flint. anyOf[2]
-     * (Value): null.
-     */
-    "metadata"?: ((MetadataPatchRequestInput) | (null));
-};
-/**
- * A fee or credit to keep or add when updating a return resolution. Include
- * `return_resolution_adjustment_id` to update an existing one.
- */
-export type UpdateReturnResolutionAdjustmentRequest = {
-    /**
-     * What the fee or credit is for. Value enum: "return_shipping_fee", "restocking_fee",
-     * "other_fee", "goodwill_credit", "price_correction", "other".
-     */
-    "adjustment_type": "return_shipping_fee"
-        | "restocking_fee"
-        | "other_fee"
-        | "goodwill_credit"
-        | "price_correction"
-        | "other"
-        | (string & {});
-    /**
-     * Amount that counts toward the resolution. It can't exceed `assessed_amount_money`, and is
-     * zero when the adjustment is waived. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "applied_amount_money": MoneyValue;
-    /**
-     * Amount the fee or credit comes to before any waiver. Same currency as
-     * `applied_amount_money`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "assessed_amount_money": MoneyValue;
-    /**
-     * Why the adjustment was made. Value enum: "return_policy", "inspection_result",
-     * "return_shipping_cost", "customer_service", "manual_correction", "other".
-     */
-    "reason": "return_policy"
-        | "inspection_result"
-        | "return_shipping_cost"
-        | "customer_service"
-        | "manual_correction"
-        | "other"
-        | (string & {});
-    /** Optional detail about `reason`, kept with the record. minLength: 1. */
-    "reason_message"?: string;
-    /**
-     * ID of the Return line a deduction applies to. Absent when it applies to the resolution as a
-     * whole. minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id"?: string;
-    /**
-     * Keep this member ID when updating an existing adjustment. Omit it to create a new
-     * adjustment. minLength: 1. Example: "retadj_01KEZF7C00EX1XSCX7WSCDKSZZ".
-     */
-    "return_resolution_adjustment_id"?: string;
-    /**
-     * Whether the adjustment counts toward the buyer's value. A waived adjustment applies zero.
-     * Value enum: "applied", "waived".
-     */
-    "status"?: "applied" | "waived" | (string & {});
-    /**
-     * Whether the adjustment reduces or increases what the buyer receives. Value enum:
-     * "deduction", "credit".
-     */
-    "value_effect": "deduction" | "credit" | (string & {});
-    /**
-     * Why the adjustment was waived. Value enum: "policy_override", "merchant_review",
-     * "customer_service", "other".
-     */
-    "waiver_reason"?: "policy_override" | "merchant_review" | "customer_service" | "other" | (string & {});
-    /** Detail about `waiver_reason`. minLength: 1. */
-    "waiver_reason_message"?: string;
-};

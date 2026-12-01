@@ -1,3 +1,6 @@
+import type { MoneyValuePreviousAttributes, MoneyValue } from './types-46.js';
+import type { SubscriptionIntervalOptionPreviousAttributes } from './types-74.js';
+import type { SubscriptionPlanLineItemPreviousAttributes } from './types-75.js';
 import type { ResponseMeta } from './types-65.js';
 import type { InputValue } from '../runtime.js';
 import type { ImportsCancelParams } from './types-32.js';
@@ -5,6 +8,7 @@ import type { CreateFileRequestInput, CreateFulfillmentEventRequestInput } from 
 import type {
     DisputesAcceptParams,
     ExpandedPaymentIntentSummary,
+    DisputePreviousAttributes,
     ExpandedPaymentIntentSummaryPreviousAttributes,
     ExpandedOrderSummary,
     ExpandedPackageSummary,
@@ -13,22 +17,16 @@ import type {
     ExpandedPackageSummaryPreviousAttributes,
     ExpandedShipmentSummaryPreviousAttributes
 } from './types-27.js';
-import type {
-    Dispute,
-    DisputePreviousAttributes,
-    DigitalFulfillmentDetails,
-    DigitalFulfillmentDetailsPreviousAttributes
-} from './types-26.js';
+import type { Dispute, DigitalFulfillmentDetails, DigitalFulfillmentDetailsPreviousAttributes } from './types-26.js';
 import type { MerchantWebhookEnvelope, MetadataMap, MetadataRequestInput } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
-import type { WebhookSnapshotDispute, WebhookSnapshotFulfillmentLineItem } from './types-82.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
+import type { WebhookSnapshotDispute, WebhookSnapshotFulfillmentLineItem } from './types-83.js';
 import type { DeliveryFulfillmentDetails, DeliveryFulfillmentDetailsPreviousAttributes } from './types-20.js';
 import type {
+    FulfillmentOutcome,
     FulfillmentRecipient,
-    FulfillmentRecipientPreviousAttributes,
-    FulfillmentSinglePackageRequest,
-    FulfillmentSinglePackageRequestInput
+    FulfillmentOutcomePreviousAttributes,
+    FulfillmentRecipientPreviousAttributes
 } from './types-29.js';
 import type { PickupFulfillmentDetails, PickupFulfillmentDetailsPreviousAttributes } from './types-57.js';
 import type {
@@ -41,6 +39,375 @@ import type { CreatePackageItemRequest, CreatePackageItemRequestInput } from './
 import type { PackageCreateRequest, PackageCreateRequestInput } from './types-50.js';
 import type { SinglePackageCreateRequest, SinglePackageCreateRequestInput } from './types-71.js';
 import type { OrderLineItemModifier, OrderLineItemModifierPreviousAttributes } from './types-48.js';
+export type ExpandedSubscriptionPlanSummaryPreviousAttributes = {
+    /**
+     * Unit of the plan's default billing period. Read with `billing_interval_count`: monthly with
+     * a count of 3 bills every three months. A new subscription starts on the pair the buyer chose
+     * from `billing_interval_options`, or on this one when they chose none. Value enum: "daily",
+     * "weekly", "monthly", "yearly". anyOf[1] (Value): string. Unit of the plan's default billing
+     * period. Read with `billing_interval_count`: monthly with a count of 3 bills every three
+     * months. A new subscription starts on the pair the buyer chose from
+     * `billing_interval_options`, or on this one when they chose none. Value enum: "daily",
+     * "weekly", "monthly", "yearly". anyOf[2] (Value): null.
+     */
+    "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
+    /**
+     * Number of `billing_interval` units between charges on the plan's default pair. anyOf[1]
+     * (Value): integer. Number of `billing_interval` units between charges on the plan's default
+     * pair. Format: int32. anyOf[2] (Value): null.
+     */
+    "billing_interval_count"?: ((number) | (null));
+    /**
+     * Offered billing interval and count pairs, including the plan's default pair. Prices of lines
+     * that ship are per delivery. Each option charges for all deliveries in its period. Use
+     * separate plans or promotions for different prices per interval. anyOf[1] (Value): Array of
+     * {@link SubscriptionIntervalOptionPreviousAttributes}. Offered billing interval and count
+     * pairs, including the plan's default pair. Prices of lines that ship are per delivery. Each
+     * option charges for all deliveries in its period. Use separate plans or promotions for
+     * different prices per interval. maxItems: 12. uniqueItems: true. anyOf[1][] (Value): {@link
+     * SubscriptionIntervalOptionPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
+     */
+    "currency"?: ((string) | (null));
+    /**
+     * Description of the plan. Omitted when none is set. anyOf[1] (Value): string. Description of
+     * the plan. Omitted when none is set. anyOf[2] (Value): null.
+     */
+    "description"?: ((string) | (null));
+    /**
+     * The lines a subscription on this plan bills each period, in the order you set them. Flint
+     * copied each catalog line's details from the catalog when it added the line. anyOf[1]
+     * (Value): Array of {@link SubscriptionPlanLineItemPreviousAttributes}. The lines a
+     * subscription on this plan bills each period, in the order you set them. Flint copied each
+     * catalog line's details from the catalog when it added the line. anyOf[1][] (Value): {@link
+     * SubscriptionPlanLineItemPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "line_items"?: ((Array<SubscriptionPlanLineItemPreviousAttributes>) | (null));
+    /**
+     * Name of the plan. Buyers see it at checkout and on their subscription. anyOf[1] (Value):
+     * string. Name of the plan. Buyers see it at checkout and on their subscription. anyOf[2]
+     * (Value): null.
+     */
+    "name"?: ((string) | (null));
+    /**
+     * One-time fee charged with the first payment of a new subscription, except one that continues
+     * an imported paid period. Omitted when the plan has no setup fee. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "setup_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Active plans accept new signups. Inactive plans refuse new signups with ACTION_NOT_ALLOWED
+     * while existing subscriptions keep renewing. Archived plans are read-only and their status is
+     * set only by DELETE /v1/subscription-plans/{subscription_plan_id}. Value enum: "active",
+     * "inactive", "archived". anyOf[1] (Value): string. Active plans accept new signups. Inactive
+     * plans refuse new signups with ACTION_NOT_ALLOWED while existing subscriptions keep renewing.
+     * Archived plans are read-only and their status is set only by DELETE
+     * /v1/subscription-plans/{subscription_plan_id}. Value enum: "active", "inactive", "archived".
+     * anyOf[2] (Value): null.
+     */
+    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+    /**
+     * Unique identifier for this subscription plan, prefixed `plan_`. anyOf[1] (Value): string.
+     * Unique identifier for this subscription plan, prefixed `plan_`. Example:
+     * "plan_01KEZF7C004CY5ZR33XST2AASV". anyOf[2] (Value): null.
+     */
+    "subscription_plan_id"?: ((string) | (null));
+    /**
+     * Days of free trial before the first recurring charge. Omitted or 0 when the plan has no
+     * trial. anyOf[1] (Value): integer. Days of free trial before the first recurring charge.
+     * Omitted or 0 when the plan has no trial. Format: int32. anyOf[2] (Value): null.
+     */
+    "trial_period_days"?: ((number) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+};
+/**
+ * A subscription's summary fields, including status, billing period, and next billing time,
+ * returned when the subscription is expanded.
+ */
+export type ExpandedSubscriptionSummary = {
+    /**
+     * Day of the month used for monthly and yearly billing in the subscription's billing timezone.
+     * Applies only to Flint-owned schedules; 0 when no anchor day is set. Format: int32.
+     */
+    "billing_anchor_day": number;
+    /** True when the subscription is scheduled to cancel instead of renewing. */
+    "cancel_at_period_end": boolean;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "current_period_end_at"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "current_period_start_at"?: string;
+    /** The customer this subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". */
+    "customer_id": string;
+    /**
+     * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only
+     * while a trialing or active subscription has a billing date and isn't set to cancel at the
+     * end of its period. Absent when no renewal is scheduled: a subscription in its final billing
+     * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due
+     * one reports the failed billing date in missed_billing_at and retries at next_retry_at, an
+     * incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to
+     * cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "next_billing_at"?: string;
+    /**
+     * Where the subscription is in its lifecycle. Each value says what it means. Value enum:
+     * "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled".
+     */
+    "status": "trialing"
+        | "active"
+        | "paused"
+        | "past_due"
+        | "canceled"
+        | "incomplete"
+        | "scheduled"
+        | (string & {});
+    /**
+     * Unique identifier for this subscription, prefixed `sub_`. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string;
+    /**
+     * ID of the subscription plan the terms come from. An empty string when `terms_type` is
+     * `subscription_offer`. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id": string;
+    /**
+     * Merchant lifecycle actions accepted by the subscription's current state. Always present with
+     * merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew",
+     * "change_plan", "change_quantity". [] (Value): string. Value enum: "cancel", "pause",
+     * "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
+     */
+    "supported_actions"?: Array<"cancel"
+        | "pause"
+        | "resume"
+        | "skip_cycle"
+        | "renew"
+        | "change_plan"
+        | "change_quantity"
+        | (string & {})>;
+    /**
+     * Terms come from the subscription plan in subscription_plan_id, or from subscription offers
+     * identified on each offer line by subscription_offer_id. Value enum: "subscription_plan",
+     * "subscription_offer".
+     */
+    "terms_type": "subscription_plan" | "subscription_offer" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at"?: string;
+};
+export type ExpandedSubscriptionSummaryPreviousAttributes = {
+    /**
+     * Day of the month used for monthly and yearly billing in the subscription's billing timezone.
+     * Applies only to Flint-owned schedules; 0 when no anchor day is set. anyOf[1] (Value):
+     * integer. Day of the month used for monthly and yearly billing in the subscription's billing
+     * timezone. Applies only to Flint-owned schedules; 0 when no anchor day is set. Format: int32.
+     * anyOf[2] (Value): null.
+     */
+    "billing_anchor_day"?: ((number) | (null));
+    /**
+     * True when the subscription is scheduled to cancel instead of renewing. anyOf[1] (Value):
+     * boolean. True when the subscription is scheduled to cancel instead of renewing. anyOf[2]
+     * (Value): null.
+     */
+    "cancel_at_period_end"?: ((boolean) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "current_period_end_at"?: ((string) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "current_period_start_at"?: ((string) | (null));
+    /**
+     * The customer this subscription bills. anyOf[1] (Value): string. The customer this
+     * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+     */
+    "customer_id"?: ((string) | (null));
+    /**
+     * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only
+     * while a trialing or active subscription has a billing date and isn't set to cancel at the
+     * end of its period. Absent when no renewal is scheduled: a subscription in its final billing
+     * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due
+     * one reports the failed billing date in missed_billing_at and retries at next_retry_at, an
+     * incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to
+     * cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. anyOf[1] (Value): string. When Flint next starts a scheduled
+     * renewal charge, as an RFC3339 timestamp. Present only while a trialing or active
+     * subscription has a billing date and isn't set to cancel at the end of its period. Absent
+     * when no renewal is scheduled: a subscription in its final billing cycle ends at expires_at,
+     * a paused subscription resumes at scheduled_resume_at, a past_due one reports the failed
+     * billing date in missed_billing_at and retries at next_retry_at, an incomplete one retries at
+     * next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
+     * scheduled_cancel_at, and an external schedule awaiting a date reports
+     * is_awaiting_billing_schedule. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
+     * (Value): null.
+     */
+    "next_billing_at"?: ((string) | (null));
+    /**
+     * Where the subscription is in its lifecycle. Each value says what it means. Value enum:
+     * "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled". anyOf[1]
+     * (Value): string. Where the subscription is in its lifecycle. Each value says what it means.
+     * Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+     * "scheduled". anyOf[2] (Value): null.
+     */
+    "status"?: (("trialing"
+        | "active"
+        | "paused"
+        | "past_due"
+        | "canceled"
+        | "incomplete"
+        | "scheduled"
+        | (string & {}))
+        | (null));
+    /**
+     * Unique identifier for this subscription, prefixed `sub_`. anyOf[1] (Value): string. Unique
+     * identifier for this subscription, prefixed `sub_`. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
+     */
+    "subscription_id"?: ((string) | (null));
+    /**
+     * ID of the subscription plan the terms come from. An empty string when `terms_type` is
+     * `subscription_offer`. anyOf[1] (Value): string. ID of the subscription plan the terms come
+     * from. An empty string when `terms_type` is `subscription_offer`. Example:
+     * "plan_01KEZF7C004CY5ZR33XST2AASV". anyOf[2] (Value): null.
+     */
+    "subscription_plan_id"?: ((string) | (null));
+    /**
+     * Merchant lifecycle actions accepted by the subscription's current state. Always present with
+     * merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew",
+     * "change_plan", "change_quantity". anyOf[1] (Value): Array of string. Merchant lifecycle
+     * actions accepted by the subscription's current state. Always present with merchant
+     * credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
+     * "change_quantity". anyOf[1][] (Value): string. Value enum: "cancel", "pause", "resume",
+     * "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[2] (Value): null.
+     */
+    "supported_actions"?: ((Array<"cancel"
+        | "pause"
+        | "resume"
+        | "skip_cycle"
+        | "renew"
+        | "change_plan"
+        | "change_quantity"
+        | (string & {})>)
+        | (null));
+    /**
+     * Terms come from the subscription plan in subscription_plan_id, or from subscription offers
+     * identified on each offer line by subscription_offer_id. Value enum: "subscription_plan",
+     * "subscription_offer". anyOf[1] (Value): string. Terms come from the subscription plan in
+     * subscription_plan_id, or from subscription offers identified on each offer line by
+     * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer". anyOf[2]
+     * (Value): null.
+     */
+    "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+};
+/** Records fulfillment failure and explicitly releases or preserves the allocated quantities. */
+export type FailFulfillmentRequest = {
+    /**
+     * Whether to send or suppress the buyer notification for this action. Value enum: "send",
+     * "suppress".
+     */
+    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
+    /** Resource version the caller last read. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
+     * evidence. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string;
+    /**
+     * Your internal note explaining this transition. Not included in buyer emails. minLength: 1.
+     * maxLength: 500.
+     */
+    "reason_message"?: string;
+    /**
+     * Whether the failed fulfillment releases its quantities for another fulfillment. false
+     * preserves the allocation.
+     */
+    "release_quantity": boolean;
+};
+/** Records fulfillment failure and explicitly releases or preserves the allocated quantities. */
+export type FailFulfillmentRequestInput = {
+    /**
+     * Whether to send or suppress the buyer notification for this action. Value enum: "send",
+     * "suppress".
+     */
+    "buyer_notification_behavior"?: "send" | "suppress";
+    /** Resource version the caller last read. Format: uint64. minimum: 1. */
+    "expected_version"?: number;
+    /**
+     * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
+     * evidence. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "occurred_at"?: string | globalThis.Date;
+    /**
+     * Your internal note explaining this transition. Not included in buyer emails. minLength: 1.
+     * maxLength: 500.
+     */
+    "reason_message"?: string;
+    /**
+     * Whether the failed fulfillment releases its quantities for another fulfillment. false
+     * preserves the allocation.
+     */
+    "release_quantity": boolean;
+};
+/**
+ * Merchant-only evidence from one failed payment attempt. Fields absent from the original attempt
+ * are omitted.
+ */
+export type FailedPaymentAttempt = {
+    /** Email used for risk evaluation at admission. */
+    "buyer_email"?: string;
+    /**
+     * Canonical buyer IP stored at admission. API-key relays must supply a trusted
+     * buyer_ip_address.
+     */
+    "buyer_ip_address"?: string;
+    /** Card brand recorded before authorization, when available. */
+    "card_brand"?: string;
+    /** Card issuing country, when provided by the processor. Not the buyer IP's country. */
+    "card_country"?: string;
+    /**
+     * Merchant/environment-scoped fingerprint used by risk card-fingerprint lists. Never a raw
+     * provider fingerprint.
+     */
+    "card_fingerprint"?: string;
+    /** Last four card digits recorded before authorization. Not a unique card identity. */
+    "card_last4"?: string;
+    /** UTC time the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Stable decline code recorded for this attempt. */
+    "decline_code": string;
+    /** Identity of the failed attempt. Example: "pia_01KEZF7C00CGGHWWR7KPCGNJRM". */
+    "payment_attempt_id": string;
+    /** Shop that created the order, when present. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
+    "shop_id"?: string;
+};
 export type FailedPaymentAttemptPreviousAttributes = {
     /**
      * Email used for risk evaluation at admission. anyOf[1] (Value): string. Email used for risk
@@ -14469,393 +14836,3 @@ export type FulfillmentNotificationResponse = {
      */
     "request_id": string;
 };
-export type FulfillmentNotificationsGetParams = FulfillmentEventsGetParams;
-export type FulfillmentNotificationsListParams = {
-    /**
-     * Optional fulfillment ID filter. pattern: ^ful_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
-     */
-    "fulfillment_id"?: InputValue<string>;
-    /**
-     * Optional order ID filter. pattern: ^ord_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: InputValue<string>;
-    /**
-     * Optional fulfillment event ID filter. pattern: ^fev_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "fev_01KEZF7C002XK9D7X3239ERT51".
-     */
-    "fulfillment_event_id"?: InputValue<string>;
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by notification channel. Values are trimmed and deduplicated in first-seen order;
-     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
-     * are ANDed. [] enum: "email". Value enum: "email". anyOf[1] (Value): Array of string.
-     * minItems: 1. [] enum: "email". anyOf[1][] (Value): string. Value enum: "email". anyOf[2]
-     * (Value): string. Value enum: "email".
-     */
-    "channel"?: InputValue<("email") | readonly ("email")[]>;
-    /**
-     * Filter by notification status. Values are trimmed and deduplicated in first-seen order;
-     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
-     * are ANDed. [] enum: "pending", "sent", "failed", "suppressed". Value enum: "pending",
-     * "sent", "failed", "suppressed". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
-     * "pending", "sent", "failed", "suppressed". anyOf[1][] (Value): string. Value enum:
-     * "pending", "sent", "failed", "suppressed". anyOf[2] (Value): string. Value enum: "pending",
-     * "sent", "failed", "suppressed".
-     */
-    "status"?: InputValue<("pending" | "sent" | "failed" | "suppressed")
-        | readonly ("pending" | "sent" | "failed" | "suppressed")[]>;
-    /**
-     * Filter by notification type. Values are trimmed and deduplicated in first-seen order; empty
-     * or unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "fulfillment_canceled", "fulfillment_completed", "fulfillment_delivered",
-     * "fulfillment_dispatched", "fulfillment_failed", "fulfillment_no_show", "fulfillment_ready",
-     * "fulfillment_shipped", "shipment_delivered", "shipment_delivery_attempted",
-     * "shipment_exception", "shipment_out_for_delivery", "shipment_returned", "shipment_shipped".
-     * Value enum: "fulfillment_canceled", "fulfillment_completed", "fulfillment_delivered",
-     * "fulfillment_dispatched", "fulfillment_failed", "fulfillment_no_show", "fulfillment_ready",
-     * "fulfillment_shipped", "shipment_delivered", "shipment_delivery_attempted",
-     * "shipment_exception", "shipment_out_for_delivery", "shipment_returned", "shipment_shipped".
-     * anyOf[1] (Value): Array of string. minItems: 1. [] enum: "fulfillment_canceled",
-     * "fulfillment_completed", "fulfillment_delivered", "fulfillment_dispatched",
-     * "fulfillment_failed", "fulfillment_no_show", "fulfillment_ready", "fulfillment_shipped",
-     * "shipment_delivered", "shipment_delivery_attempted", "shipment_exception",
-     * "shipment_out_for_delivery", "shipment_returned", "shipment_shipped". anyOf[1][] (Value):
-     * string. Value enum: "fulfillment_canceled", "fulfillment_completed",
-     * "fulfillment_delivered", "fulfillment_dispatched", "fulfillment_failed",
-     * "fulfillment_no_show", "fulfillment_ready", "fulfillment_shipped", "shipment_delivered",
-     * "shipment_delivery_attempted", "shipment_exception", "shipment_out_for_delivery",
-     * "shipment_returned", "shipment_shipped". anyOf[2] (Value): string. Value enum:
-     * "fulfillment_canceled", "fulfillment_completed", "fulfillment_delivered",
-     * "fulfillment_dispatched", "fulfillment_failed", "fulfillment_no_show", "fulfillment_ready",
-     * "fulfillment_shipped", "shipment_delivered", "shipment_delivery_attempted",
-     * "shipment_exception", "shipment_out_for_delivery", "shipment_returned", "shipment_shipped".
-     */
-    "notification_type"?: InputValue<("fulfillment_canceled"
-        | "fulfillment_completed"
-        | "fulfillment_delivered"
-        | "fulfillment_dispatched"
-        | "fulfillment_failed"
-        | "fulfillment_no_show"
-        | "fulfillment_ready"
-        | "fulfillment_shipped"
-        | "shipment_delivered"
-        | "shipment_delivery_attempted"
-        | "shipment_exception"
-        | "shipment_out_for_delivery"
-        | "shipment_returned"
-        | "shipment_shipped")
-        | readonly ("fulfillment_canceled"
-        | "fulfillment_completed"
-        | "fulfillment_delivered"
-        | "fulfillment_dispatched"
-        | "fulfillment_failed"
-        | "fulfillment_no_show"
-        | "fulfillment_ready"
-        | "fulfillment_shipped"
-        | "shipment_delivered"
-        | "shipment_delivery_attempted"
-        | "shipment_exception"
-        | "shipment_out_for_delivery"
-        | "shipment_returned"
-        | "shipment_shipped")[]>;
-    /**
-     * Include related objects in the response. Supported expansions: order. Include the requested
-     * related resources using scoped batch reads for this page. Each relationship requires its
-     * existing target read scopes. Expansion changes the representation without changing
-     * pagination tokens. Limits: at most 10 unique expand paths per request. [] enum: "order".
-     * Value enum: "order". anyOf[1] (Value): Array of string. [] enum: "order". anyOf[1][]
-     * (Value): string. Value enum: "order". anyOf[2] (Value): string. Value enum: "order".
-     */
-    "expand"?: InputValue<("order") | readonly ("order")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * The terminal outcome recorded for a fulfillment, such as a no-show, with its reason, notes, and
- * when it occurred.
- */
-export type FulfillmentOutcome = {
-    /** Additional notes about the fulfillment outcome. */
-    "notes"?: string;
-    /** Time the terminal outcome occurred. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "occurred_at": string;
-    /**
-     * Recorded fulfillment outcome, such as a missed service appointment. Value enum: "no_show".
-     */
-    "outcome_type": "no_show" | (string & {});
-    /**
-     * Machine-readable reason for the recorded outcome. Value enum: "customer_no_show",
-     * "provider_no_show", "location_unavailable", "scheduling_error", "other".
-     */
-    "reason": "customer_no_show"
-        | "provider_no_show"
-        | "location_unavailable"
-        | "scheduling_error"
-        | "other"
-        | (string & {});
-};
-export type FulfillmentOutcomePreviousAttributes = {
-    /**
-     * Additional notes about the fulfillment outcome. anyOf[1] (Value): string. Additional notes
-     * about the fulfillment outcome. anyOf[2] (Value): null.
-     */
-    "notes"?: ((string) | (null));
-    /**
-     * Time the terminal outcome occurred. anyOf[1] (Value): string. Time the terminal outcome
-     * occurred. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "occurred_at"?: ((string) | (null));
-    /**
-     * Recorded fulfillment outcome, such as a missed service appointment. Value enum: "no_show".
-     * anyOf[1] (Value): string. Recorded fulfillment outcome, such as a missed service
-     * appointment. Value enum: "no_show". anyOf[2] (Value): null.
-     */
-    "outcome_type"?: (("no_show" | (string & {})) | (null));
-    /**
-     * Machine-readable reason for the recorded outcome. Value enum: "customer_no_show",
-     * "provider_no_show", "location_unavailable", "scheduling_error", "other". anyOf[1] (Value):
-     * string. Machine-readable reason for the recorded outcome. Value enum: "customer_no_show",
-     * "provider_no_show", "location_unavailable", "scheduling_error", "other". anyOf[2] (Value):
-     * null.
-     */
-    "reason"?: (("customer_no_show"
-        | "provider_no_show"
-        | "location_unavailable"
-        | "scheduling_error"
-        | "other"
-        | (string & {}))
-        | (null));
-};
-/**
- * Creates an outbound shipment with one package using `packaging: single_package`, or 1 to 20
- * packages with explicit items using `packaging: itemized`. External reference and metadata are
- * optional.
- */
-export type FulfillmentPackagingRequest = ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /** Name of the external system that `external_reference_id` belongs to. minLength: 1. */
-    "external_system"?: string;
-    /**
-     * Caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * The one package that holds every submitted line quantity. The single package created with a
-     * shipment fulfillment. It receives the submitted fulfillment line quantities. Set status to
-     * created or shipped; items and return_line_items are not accepted.
-     */
-    "package"?: SinglePackageCreateRequest;
-    /**
-     * Packages for an itemized shipment, from 1 to 20, each listing the items it holds. minItems:
-     * 1. maxItems: 20. [] (Value): {@link PackageCreateRequest}. Package to create inline with its
-     * enclosing shipment or fulfillment. Set status to created before handoff, or shipped to
-     * report handoff during creation. [].buyer_notification_behavior (Optional): string. Controls
-     * buyer email handling. Omit or use send to send when recipient, template, and deduplication
-     * rules allow it. Use suppress when another system owns buyer messaging. Value enum: "send",
-     * "suppress". [].carrier (Optional): string. Carrier that handles the package. minLength: 1.
-     * [].dimensions (Optional): {@link Dimensions}. Dimensions of the package. Package or item
-     * dimensions as `length`, `width`, and `height` in the given `unit`. [].expected_delivery_at
-     * (Optional): string or null. When the carrier or merchant expects this package to arrive.
-     * Past dates are allowed. Send null to clear it; omit to leave it unchanged on updates and
-     * transitions. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     * [].external_reference_id (Optional): string. Caller-owned identifier for this resource in an
-     * external system. Requires external_system. External references are not unique. Use
-     * Idempotency-Key for retries. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     * [].external_system (Optional): string. Name of the external system that
-     * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
-     * for retries. minLength: 1. [].items (Required): Array of {@link CreatePackageItemRequest}.
-     * Independent package-item collection. Required when status is shipped unless
-     * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-     * atomically; edit items through the package item routes after creation. Each order line and
-     * bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[] (Value):
-     * {@link CreatePackageItemRequest}. The request body for: Create package item. [].label_url
-     * (Optional): string. HTTPS shipping-label URL supplied by your integration. Non-Flint URLs
-     * require external_system for provenance. Flint does not host the label file. minLength: 1.
-     * [].metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty
-     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
-     * written through the public API. Caller-owned key-value data for a new or replaced map. Omit
-     * it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256 Unicode code points, values
-     * are 1 to 4096 Unicode code points, and keys plus values total at most 32768 UTF-8 bytes.
-     * Values can't be empty strings, and keys starting with flint_ are reserved for Flint.
-     * maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put every item in the
-     * fulfillment into this outbound package. Use with status shipped and a single package. Omit
-     * items. Value enum: true. [].return_line_items (Optional): Array of {@link
-     * ReturnResolutionLineItemRequest}. Required for a package on a return shipment: allocates
-     * quantities from the shipment's return_line_items to this parcel. Rejected on outbound
-     * shipments. [].return_line_items[] (Value): {@link ReturnResolutionLineItemRequest}. A Return
-     * line and the quantity to place in a return shipment or package. The enclosing Return or
-     * shipment determines its parent. [].service_code (Optional): string. Carrier's code for the
-     * shipping service used. minLength: 1. [].shipped_at (Optional): string. Package handoff time.
-     * Defaults to request time. Only allowed with status shipped. Format: date-time. minLength: 1.
-     * Example: "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start
-     * as created or shipped. Return packages must start as created, omit items, and include
-     * return_line_items. Use mark_shipped after the buyer hands over the return package. Value
-     * enum: "created", "shipped". [].status_reason (Optional): string. Additional explanation of
-     * the package's starting status. minLength: 1. [].tracking_number (Optional): string. Carrier
-     * tracking number for the package. minLength: 1. [].tracking_url (Optional): string. Absolute
-     * HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. [].weight
-     * (Optional): {@link Weight}. Weight of the package. A weight value in grams, kilograms,
-     * ounces, or pounds, used in delivery profile configuration. [].oneOf[1] (Value): {@link
-     * PackageCreateInputCreated}. Package to create inline with its enclosing shipment or
-     * fulfillment. Set status to created before handoff, or shipped to report handoff during
-     * creation. [].oneOf[2] (Value): {@link PackageCreateInputShipped}. Package to create inline
-     * with its enclosing shipment or fulfillment. Set status to created before handoff, or shipped
-     * to report handoff during creation.
-     */
-    "packages"?: Array<({
-        /**
-         * Independent package-item collection. Required when status is shipped unless
-         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-         * atomically; edit items through the package item routes after creation. Each order line
-         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
-         * {@link CreatePackageItemRequest}. The request body for: Create package item.
-         */
-        "items": Array<CreatePackageItemRequest>;
-    })
-        & (Exclude<PackageCreateRequest & object, readonly unknown[]>)>;
-    /** How the shipment's packages are described. Value enum: "single_package", "itemized". */
-    "packaging": "single_package" | "itemized" | (string & {});
-})
-    & ((Exclude<FulfillmentSinglePackageRequest & object, readonly unknown[]>)
-    | (Exclude<FulfillmentItemizedPackagesRequest & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/**
- * Creates an outbound shipment with one package using `packaging: single_package`, or 1 to 20
- * packages with explicit items using `packaging: itemized`. External reference and metadata are
- * optional.
- */
-export type FulfillmentPackagingRequestInput = ({
-    /**
-     * Caller-owned identifier for this resource in an external system. Requires external_system.
-     * External references are not unique. Use Idempotency-Key for retries. minLength: 1.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /** Name of the external system that `external_reference_id` belongs to. minLength: 1. */
-    "external_system"?: string;
-    /**
-     * Caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data for a new or replaced map. Omit it for no metadata. Up to 50
-     * key-value pairs. Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code
-     * points, and keys plus values total at most 32768 UTF-8 bytes. Values can't be empty strings,
-     * and keys starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * The one package that holds every submitted line quantity. The single package created with a
-     * shipment fulfillment. It receives the submitted fulfillment line quantities. Set status to
-     * created or shipped; items and return_line_items are not accepted.
-     */
-    "package"?: SinglePackageCreateRequestInput;
-    /**
-     * Packages for an itemized shipment, from 1 to 20, each listing the items it holds. minItems:
-     * 1. maxItems: 20. [] (Value): {@link PackageCreateRequestInput}. Package to create inline
-     * with its enclosing shipment or fulfillment. Set status to created before handoff, or shipped
-     * to report handoff during creation. [].buyer_notification_behavior (Optional): string.
-     * Controls buyer email handling. Omit or use send to send when recipient, template, and
-     * deduplication rules allow it. Use suppress when another system owns buyer messaging. Value
-     * enum: "send", "suppress". [].carrier (Optional): string. Carrier that handles the package.
-     * minLength: 1. [].dimensions (Optional): {@link DimensionsRequestInput}. Dimensions of the
-     * package. Package or item dimensions as `length`, `width`, and `height` in the given `unit`.
-     * [].expected_delivery_at (Optional): string or null. When the carrier or merchant expects
-     * this package to arrive. Past dates are allowed. Send null to clear it; omit to leave it
-     * unchanged on updates and transitions. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z". [].external_reference_id (Optional): string. Caller-owned identifier
-     * for this resource in an external system. Requires external_system. External references are
-     * not unique. Use Idempotency-Key for retries. minLength: 1. maxLength: 255. Example:
-     * "warehouse-1842". [].external_system (Optional): string. Name of the external system that
-     * external_reference_id belongs to. External references are not unique. Use Idempotency-Key
-     * for retries. minLength: 1. [].items (Required): Array of {@link
-     * CreatePackageItemRequestInput}. Independent package-item collection. Required when status is
-     * shipped unless pack_fulfillment_items is true. Inline creation uses the child-create shape
-     * and commits atomically; edit items through the package item routes after creation. Each
-     * order line and bundle component pair may appear once. minItems: 1. maxItems: 100. [].items[]
-     * (Value): {@link CreatePackageItemRequestInput}. The request body for: Create package item.
-     * [].label_url (Optional): string. HTTPS shipping-label URL supplied by your integration.
-     * Non-Flint URLs require external_system for provenance. Flint does not host the label file.
-     * minLength: 1. [].metadata (Optional): {@link MetadataRequestInput}. Caller-owned metadata.
-     * Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not
-     * returned, and cannot be written through the public API. Caller-owned key-value data for a
-     * new or replaced map. Omit it for no metadata. Up to 50 key-value pairs. Keys are 1 to 256
-     * Unicode code points, values are 1 to 4096 Unicode code points, and keys plus values total at
-     * most 32768 UTF-8 bytes. Values can't be empty strings, and keys starting with flint_ are
-     * reserved for Flint. maxProperties: 50. [].pack_fulfillment_items (Optional): boolean. Put
-     * every item in the fulfillment into this outbound package. Use with status shipped and a
-     * single package. Omit items. Value enum: true. [].return_line_items (Optional): Array of
-     * {@link ReturnShipmentLineItemAllocationRequestInput}. Required for a package on a return
-     * shipment: allocates quantities from the shipment's return_line_items to this parcel.
-     * Rejected on outbound shipments. [].return_line_items[] (Value): {@link
-     * ReturnShipmentLineItemAllocationRequestInput}. A Return line and the quantity to place in a
-     * return shipment or package. The enclosing Return or shipment determines its parent.
-     * [].service_code (Optional): string. Carrier's code for the shipping service used. minLength:
-     * 1. [].shipped_at (Optional): string. Package handoff time. Defaults to request time. Only
-     * allowed with status shipped. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z". [].status (Required): string. Outbound packages can start as created
-     * or shipped. Return packages must start as created, omit items, and include
-     * return_line_items. Use mark_shipped after the buyer hands over the return package. Value
-     * enum: "created", "shipped". [].status_reason (Optional): string. Additional explanation of
-     * the package's starting status. minLength: 1. [].tracking_number (Optional): string. Carrier
-     * tracking number for the package. minLength: 1. [].tracking_url (Optional): string. Absolute
-     * HTTPS carrier tracking URL. Embedded URL credentials are rejected. minLength: 1. [].weight
-     * (Optional): {@link WeightRequestInput}. Weight of the package. A weight value in grams,
-     * kilograms, ounces, or pounds, used in delivery profile configuration. [].oneOf[1] (Value):
-     * {@link PackageCreateInputCreatedInput}. Package to create inline with its enclosing shipment
-     * or fulfillment. Set status to created before handoff, or shipped to report handoff during
-     * creation. [].oneOf[2] (Value): {@link PackageCreateInputShippedInput}. Package to create
-     * inline with its enclosing shipment or fulfillment. Set status to created before handoff, or
-     * shipped to report handoff during creation.
-     */
-    "packages"?: Array<({
-        /**
-         * Independent package-item collection. Required when status is shipped unless
-         * pack_fulfillment_items is true. Inline creation uses the child-create shape and commits
-         * atomically; edit items through the package item routes after creation. Each order line
-         * and bundle component pair may appear once. minItems: 1. maxItems: 100. [] (Value):
-         * {@link CreatePackageItemRequestInput}. The request body for: Create package item.
-         */
-        "items": Array<CreatePackageItemRequestInput>;
-    })
-        & (Exclude<PackageCreateRequestInput & object, readonly unknown[]>)>;
-    /** How the shipment's packages are described. Value enum: "single_package", "itemized". */
-    "packaging": "single_package" | "itemized";
-})
-    & ((Exclude<FulfillmentSinglePackageRequestInput & object, readonly unknown[]>)
-    | (Exclude<FulfillmentItemizedPackagesRequestInput & object, readonly unknown[]>));

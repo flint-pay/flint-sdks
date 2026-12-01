@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# TaxComponentRequestModelInput to UpdateInventoryReservationRequestInput
+# TaxCalculationRequestInput to UpdateGiftCardRequestInput
 
+- [TaxCalculationRequestInput](TaxCalculationRequestInput.md)
+- [TaxCalculationRequestModelInput](TaxCalculationRequestModelInput.md)
+- [TaxCalculationRequestPreviousAttributesInput](TaxCalculationRequestPreviousAttributesInput.md)
+- [TaxCalculationRequestRequestInput](TaxCalculationRequestRequestInput.md)
+- [TaxComponentRequestInput](TaxComponentRequestInput.md)
 - [TaxComponentRequestModelInput](TaxComponentRequestModelInput.md)
 - [TaxComponentRequestPreviousAttributesInput](TaxComponentRequestPreviousAttributesInput.md)
 - [TaxComponentRequestRequestInput](TaxComponentRequestRequestInput.md)
@@ -97,9 +102,4 @@
 - [UpdateDigitalFulfillmentDetailsInput](UpdateDigitalFulfillmentDetailsInput.md)
 - [UpdateFulfillmentRequestInput](UpdateFulfillmentRequestInput.md)
 - [UpdateGiftCardRequestInput](UpdateGiftCardRequestInput.md)
-- [UpdateInventoryAllocationPolicyRequestInput](UpdateInventoryAllocationPolicyRequestInput.md)
-- [UpdateInventoryCountRequestInput](UpdateInventoryCountRequestInput.md)
-- [UpdateInventoryItemRequestInput](UpdateInventoryItemRequestInput.md)
-- [UpdateInventoryLevelRequestInput](UpdateInventoryLevelRequestInput.md)
-- [UpdateInventoryReservationRequestInput](UpdateInventoryReservationRequestInput.md)
 

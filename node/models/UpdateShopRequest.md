@@ -24,7 +24,7 @@ Send at least one field to update.
 | `listings` | Optional | Array of [ShopListingPatchRequest](../models/ShopListingPatchRequest.md#shoplistingpatchrequest) | The complete ordered collection of owned listings. maxItems: `250`. |
 | `metadata` | Optional | [MetadataPatchRequest](../models/MetadataPatchRequest.md#metadatapatchrequest) or null | Merged by key. Send null for a key to remove it, or null for the map to clear caller-owned metadata. |
 | `name` | Optional | string | Shop name. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. maxLength: `255`. |
-| `payments` | Optional | [CheckoutPaymentConfig](../models/CheckoutPaymentConfig.md#checkoutpaymentconfig) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout payment configuration. Send null to remove every value you set in this section. `payments`: [declared alternatives](../models/CreateShopRequest.md#createshoprequestpayments). |
+| `payments` | Optional | [CheckoutPaymentConfig](../models/CheckoutPaymentConfig.md#checkoutpaymentconfig) or [ShopPaymentPatchRequest](../models/ShopPaymentPatchRequest.md#shoppaymentpatchrequest) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout payment configuration. Send null to remove every value you set in this section. `payments`: [declared alternatives](../models/UpdateShopRequest.md#updateshoprequestpayments). |
 | `promotion_config` | Optional | [CheckoutPromotionConfig](../models/CheckoutPromotionConfig.md#checkoutpromotionconfig) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout promotion configuration. Send null to remove every value you set in this section. `promotion_config`: [declared alternatives](../models/CreateShopRequest.md#createshoprequestpromotion_config). |
 | `redirects` | Optional | [CheckoutRedirects](../models/CheckoutRedirects.md#checkoutredirects) or null | Patch object: fields you send are applied, fields you omit are unchanged. Checkout redirects. Send null to remove every value you set in this section. `redirects`: [declared alternatives](../models/CreateShopRequest.md#createshoprequestredirects). |
 | `status` | Optional | string | Setting inactive closes open, unpaid checkouts. Payments in progress can finish. Values: `"active"`, `"inactive"`. |
@@ -41,7 +41,37 @@ Declared alternatives: [CreateShopRequest.legal](../models/CreateShopRequest.md#
 
 ### UpdateShopRequest.payments
 
-Declared alternatives: [CreateShopRequest.payments](../models/CreateShopRequest.md#createshoprequestpayments).
+Patch object: fields you send are applied, fields you omit are unchanged. Checkout payment configuration. Send null to remove every value you set in this section.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `enabled_payment_options` | Conditional | Array of string | Payment options to show at checkout. For direct checkout session creation, every option must be enabled in effective checkout settings. Omit this field to use the settings list. Items values: `"card"`, `"apple_pay"`, `"google_pay"`, `"affirm"`, `"ach_debit"`. |
+| `on_account_enabled` | Conditional | Varies by condition |  |
+| `on_account_po_number_collection` | Conditional | Varies by condition |  |
+| `payment_note` | Conditional | string | A note shown to the buyer with the payment options. minLength: `1`. |
+
+### UpdateShopRequest.payments variant 1
+
+anyOf CheckoutPaymentConfigRequest: Payment settings you supply when creating a checkout session: the enabled payment options and a note shown with payment..
+
+- Optional: `enabled_payment_options`, `on_account_enabled`, `on_account_po_number_collection`, `payment_note`.
+- Constraints for `on_account_enabled`: boolean. Whether checkout offers approved customers the option to place an order on account without paying. Omit to leave the option off.
+- Constraints for `on_account_po_number_collection`: string. Whether a buyer who places the order on account must give a PO number. Applies when on_account_enabled is true. Omit to make the PO number optional. Values: `"optional"`, `"required"`.
+
+### UpdateShopRequest.payments variant 2
+
+anyOf ShopPaymentPatchRequest: Changes to the shop’s checkout payment settings..
+
+- Optional: `enabled_payment_options`, `on_account_enabled`, `on_account_po_number_collection`, `payment_note`.
+- Constraints for `on_account_enabled`: boolean or null. Whether checkout offers approved customers the option to place an order on account without paying. Omit to leave unchanged. Send null to remove the setting.
+- Constraints for `on_account_po_number_collection`: string or null. Whether a buyer who places the order on account must give a PO number. Applies when on_account_enabled is true. Omit to leave unchanged. Send null to remove the setting. Values: `"optional"`, `"required"`, `null`.
+
+### UpdateShopRequest.payments variant 3
+
+anyOf variant 3.
+
+- Undeclared: `enabled_payment_options`, `on_account_enabled`, `on_account_po_number_collection`, `payment_note`.
+- Value shape: null. Patch object: fields you send are applied, fields you omit are unchanged. Checkout payment configuration. Send null to remove every value you set in this section. 
 
 ### UpdateShopRequest.promotion_config
 

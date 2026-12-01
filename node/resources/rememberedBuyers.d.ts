@@ -1,7 +1,7 @@
 import type { WithResponseInfo } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { RememberedBuyer } from '../declarations/types-63.js';
 import type {
+    RememberedBuyer,
     RememberedBuyerResponse,
     RememberedBuyersLookupParams,
     RememberedBuyersRevokeParams,
@@ -25,6 +25,7 @@ export type {
 export type {
     RememberedBuyersLookupParams,
     RequestOptions,
+    RememberedBuyer,
     RememberedBuyerResponse,
     RememberedBuyersRevokeParams,
     RememberedBuyerTokenRequestInput,
@@ -32,7 +33,6 @@ export type {
     RememberedBuyerTokenRequest
 } from '../declarations/types-64.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { RememberedBuyer } from '../declarations/types-63.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';

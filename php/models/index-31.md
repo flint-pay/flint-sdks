@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# SelectableErrorResourceInput to SubscriptionCanceledInstalledMerchantsEventInput
+# SavePaymentMethodRequestInput to SubscriptionBillingScheduleUpdateRequestInput
 
+- [SavePaymentMethodRequestInput](SavePaymentMethodRequestInput.md)
+- [SavePaymentMethodResponseInput](SavePaymentMethodResponseInput.md)
+- [ScheduleFulfillmentRequestInput](ScheduleFulfillmentRequestInput.md)
+- [ScopeRequirementInput](ScopeRequirementInput.md)
 - [SelectableErrorResourceInput](SelectableErrorResourceInput.md)
 - [SelectableOrderPaymentIntentInput](SelectableOrderPaymentIntentInput.md)
 - [SelectableOrderPaymentIntentPreviousAttributesInput](SelectableOrderPaymentIntentPreviousAttributesInput.md)
@@ -44,6 +48,7 @@
 - [ShopListingPatchRequestInput](ShopListingPatchRequestInput.md)
 - [ShopListingRequestInput](ShopListingRequestInput.md)
 - [ShopListResponseInput](ShopListResponseInput.md)
+- [ShopPaymentPatchRequestInput](ShopPaymentPatchRequestInput.md)
 - [ShopResponseInput](ShopResponseInput.md)
 - [ShopUpdatedInstalledMerchantsEventInput](ShopUpdatedInstalledMerchantsEventInput.md)
 - [ShopUpdatedMerchantEventInput](ShopUpdatedMerchantEventInput.md)
@@ -97,9 +102,4 @@
 - [SubscriptionBillingScheduleUpdateInputExternalInput](SubscriptionBillingScheduleUpdateInputExternalInput.md)
 - [SubscriptionBillingScheduleUpdateInputFlintInput](SubscriptionBillingScheduleUpdateInputFlintInput.md)
 - [SubscriptionBillingScheduleUpdateRequestInput](SubscriptionBillingScheduleUpdateRequestInput.md)
-- [SubscriptionBillingStartInputImmediateInput](SubscriptionBillingStartInputImmediateInput.md)
-- [SubscriptionBillingStartInputImportedInput](SubscriptionBillingStartInputImportedInput.md)
-- [SubscriptionBillingStartInputScheduledInput](SubscriptionBillingStartInputScheduledInput.md)
-- [SubscriptionBillingStartRequestInput](SubscriptionBillingStartRequestInput.md)
-- [SubscriptionCanceledInstalledMerchantsEventInput](SubscriptionCanceledInstalledMerchantsEventInput.md)
 

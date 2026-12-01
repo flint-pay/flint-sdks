@@ -4,6 +4,7 @@ namespace Flint;
 /**
  * @property-read string $action
  * @property-read array{'email'?: string, 'phone'?: string}|object $buyer_contact
+ * @property-read string $buyer_ip_address
  * @property-read string $client_action_type
  * @property-read array{'company_name'?: string, 'custom_field_values'?: array<array-key, string>|\stdClass, 'marketing_opt_in'?: array{'accepted': bool, 'consent_text': string}|object}|object $expected_checkout_buyer_inputs
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $expected_outstanding_money
@@ -12,7 +13,7 @@ namespace Flint;
  * @property-read PaymentSourceCredentialStripePaymentMethodInput|array<array-key, mixed>|\stdClass $setup_payment_source
  * Presence-aware input; omitted fields throw when accessed. */
 final class PayOrderRequestSetupInput extends Model {
-    /** @param array{'action': string, 'buyer_contact'?: array{'email'?: string, 'phone'?: string}|object, 'client_action_type'?: string, 'expected_checkout_buyer_inputs'?: array{'company_name'?: string, 'custom_field_values'?: array<array-key, string>|\stdClass, 'marketing_opt_in'?: array{'accepted': bool, 'consent_text': string}|object}|object, 'expected_outstanding_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'expected_version'?: int, 'payment_return_url'?: string, 'setup_payment_source'?: PaymentSourceCredentialStripePaymentMethodInput|array<array-key, mixed>|\stdClass}|object $values */
+    /** @param array{'action': string, 'buyer_contact'?: array{'email'?: string, 'phone'?: string}|object, 'buyer_ip_address'?: string, 'client_action_type'?: string, 'expected_checkout_buyer_inputs'?: array{'company_name'?: string, 'custom_field_values'?: array<array-key, string>|\stdClass, 'marketing_opt_in'?: array{'accepted': bool, 'consent_text': string}|object}|object, 'expected_outstanding_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'expected_version'?: int, 'payment_return_url'?: string, 'setup_payment_source'?: PaymentSourceCredentialStripePaymentMethodInput|array<array-key, mixed>|\stdClass}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PayOrderRequestSetupInput')); }
     /** Save a payment method on an order with no balance, without charging it. Send setup_payment_source to start; omit it to continue the same setup attempt after the buyer finishes its pending action. Value enum: "setup".
      * @return string
@@ -26,6 +27,12 @@ final class PayOrderRequestSetupInput extends Model {
      */
     public function getBuyerContact(): array|object { return $this->get('buyer_contact'); }
     public function hasBuyerContact(): bool { return $this->has('buyer_contact'); }
+    /** The buyer's IP address for card-attempt limits. Send it with an API key or partner token when your server starts card setup on the buyer's behalf. minLength: 1. maxLength: 64.
+     * @return string
+     * @throws SdkError When buyer_ip_address is omitted; use hasBuyerIpAddress() or valueOrDefault().
+     */
+    public function getBuyerIpAddress(): string { return $this->get('buyer_ip_address'); }
+    public function hasBuyerIpAddress(): bool { return $this->has('buyer_ip_address'); }
     /** How to complete the authentication step. Flint's API returns a Stripe client secret only for client_action_type stripe. A url action opens in a redirect, popup, or iframe; Stripe's authentication page receives what it needs to run the challenge, including the client secret for hosted 3DS2. If a payment is confirmed with a payment method Flint didn't approve, Flint doesn't count the charge, returns it to the buyer, and the payment intent ends canceled with cancellation_reason payment_returned. The Stripe secret can also confirm the payment with another card, so use it only with handleNextAction. Reader credentials do not support url; omit client_action_type or send stripe for reader payments. Defaults to url for a new confirmation; omission on a continuation keeps the existing type. Default: "url". Value enum: "url", "stripe".
      * @return string
      * @throws SdkError When client_action_type is omitted; use hasClientActionType() or valueOrDefault().

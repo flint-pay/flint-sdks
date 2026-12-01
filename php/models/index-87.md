@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# LicenseKeyUpdatedInstalledMerchantsEvent to ModifierGroupArchivedMerchantEventDataPreviousAttributes
+# LicenseKeyUpdatedMerchantEventDataPreviousAttributes to MerchantUpdatedInstalledMerchantsEventDataObject
 
+- [LicenseKeyUpdatedMerchantEventDataPreviousAttributes](LicenseKeyUpdatedMerchantEventDataPreviousAttributes.md)
+- [LicenseKeyUpdatedMerchantEventData](LicenseKeyUpdatedMerchantEventData.md)
+- [LicenseKeyUpdatedMerchantEventRequest](LicenseKeyUpdatedMerchantEventRequest.md)
+- [LicenseKeyUpdatedMerchantEvent](LicenseKeyUpdatedMerchantEvent.md)
+- [LicenseKeyUpdatedInstalledMerchantsEventDataObject](LicenseKeyUpdatedInstalledMerchantsEventDataObject.md)
+- [LicenseKeyUpdatedInstalledMerchantsEventDataPreviousAttributes](LicenseKeyUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
+- [LicenseKeyUpdatedInstalledMerchantsEventData](LicenseKeyUpdatedInstalledMerchantsEventData.md)
+- [LicenseKeyUpdatedInstalledMerchantsEventSource](LicenseKeyUpdatedInstalledMerchantsEventSource.md)
 - [LicenseKeyUpdatedInstalledMerchantsEvent](LicenseKeyUpdatedInstalledMerchantsEvent.md)
 - [LicenseKeyActivationCreatedMerchantEventDataObject](LicenseKeyActivationCreatedMerchantEventDataObject.md)
 - [LicenseKeyActivationCreatedMerchantEventData](LicenseKeyActivationCreatedMerchantEventData.md)
@@ -94,12 +102,4 @@
 - [MerchantUpdatedMerchantEventRequest](MerchantUpdatedMerchantEventRequest.md)
 - [MerchantUpdatedMerchantEvent](MerchantUpdatedMerchantEvent.md)
 - [MerchantUpdatedInstalledMerchantsEventDataObject](MerchantUpdatedInstalledMerchantsEventDataObject.md)
-- [MerchantUpdatedInstalledMerchantsEventDataPreviousAttributes](MerchantUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
-- [MerchantUpdatedInstalledMerchantsEventData](MerchantUpdatedInstalledMerchantsEventData.md)
-- [MerchantUpdatedInstalledMerchantsEventSource](MerchantUpdatedInstalledMerchantsEventSource.md)
-- [MerchantUpdatedInstalledMerchantsEvent](MerchantUpdatedInstalledMerchantsEvent.md)
-- [ModifierGroupArchivedMerchantEventDataObject](ModifierGroupArchivedMerchantEventDataObject.md)
-- [ModifierPreviousAttributes](ModifierPreviousAttributes.md)
-- [TextModifierConfigPreviousAttributes](TextModifierConfigPreviousAttributes.md)
-- [ModifierGroupArchivedMerchantEventDataPreviousAttributes](ModifierGroupArchivedMerchantEventDataPreviousAttributes.md)
 

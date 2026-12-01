@@ -1,7 +1,10 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { Package, PackageItem, PackageItemListResponse, PackageItemResponse } from '../declarations/types-50.js';
+import type { Package } from '../declarations/types-50.js';
 import type {
+    PackageItem,
+    PackageItemListResponse,
+    PackageItemResponse,
     PackageListResponse,
     PackageResponse,
     PackagesCreateItemParams,
@@ -43,10 +46,13 @@ export type {
     PackagesCreateParams,
     PackageResponse,
     PackagesCreateItemParams,
+    PackageItem,
+    PackageItemResponse,
     PackagesDeleteItemParams,
     PackagesGetParams,
     PackagesGetItemParams,
     PackagesListPackageItemsParams,
+    PackageItemListResponse,
     PackagesListParams,
     PackageListResponse,
     PackagesMarkDeliveredParams,
@@ -62,7 +68,7 @@ export type {
     PackagesVoidParams
 } from '../declarations/types-51.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { Package, PackageItem, PackageItemResponse, PackageItemListResponse } from '../declarations/types-50.js';
+export type { Package } from '../declarations/types-50.js';
 export type { _SdkWithoutIdempotency, WeightRequestInput, Weight } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
@@ -119,7 +125,7 @@ export {
     makeMetadataRequest,
     makeMoneyValue
 } from '../declarations/types-92.js';
-export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-95.js';
+export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-96.js';
 export { makeUpdatePackageItemRequest, makeUpdatePackageRequest } from '../declarations/types-98.js';
 export { makeVoidPackageRequest, makeWeightRequest } from '../declarations/types-99.js';
 export interface PackagesResource {

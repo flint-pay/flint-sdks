@@ -50,7 +50,7 @@ export type {
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
 } from '../declarations/types-56.js';
-export type { SplitReversalReference } from '../declarations/types-71.js';
+export type { SplitReversalReference } from '../declarations/types-72.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export { makeMoneyValue } from '../declarations/types-92.js';

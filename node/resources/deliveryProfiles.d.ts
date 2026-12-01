@@ -37,24 +37,24 @@ export type {
     DeliveryProfileListResponse,
     DeliveryProfilesUpdateParams,
     DeliveryProfileUnconfiguredAssignment,
+    DeliveryProfileConfigurationRequestInput,
     DeliveryProfileOriginPolicyRequestInput,
     DeliveryProfileOriginPolicyInputFixedLocationInput,
     DeliveryProfileOriginPolicyInputInventoryRoutingInput,
     DeliveryProfileOriginPolicyInputMethodOriginInput,
-    DeliveryProfileOriginPolicy
+    DeliveryProfileOriginPolicy,
+    DeliveryProfileDiagnostics
 } from '../declarations/types-23.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     DeliveryProfileAssignment,
     DeliveryProfileAssignmentResponse,
     DeliveryProfile,
-    DeliveryProfileConfigurationRequestInput,
     DeliveryProfileConfigurationInputNoneInput,
     DeliveryProfileConfigurationInputRequiredInput,
     DeliveryProfileConfigurationInputQuoteInput,
     DeliveryProfileConfigurationInputManualInput,
-    DeliveryProfileConfiguration,
-    DeliveryProfileDiagnostics
+    DeliveryProfileConfiguration
 } from '../declarations/types-22.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
@@ -67,7 +67,7 @@ export type { CreateDeliveryProfileRequestInput } from '../declarations/types-9.
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
 export type { UpdateDeliveryProfileRequestInput } from '../declarations/types-79.js';
 export type { DeliveryLocationSetsDeleteParams } from '../declarations/types-20.js';
-export { makeAssignToUnconfiguredDeliveryProfileRequest } from '../declarations/types-83.js';
+export { makeAssignToUnconfiguredDeliveryProfileRequest } from '../declarations/types-84.js';
 export { makeCreateDeliveryProfileRequest } from '../declarations/types-85.js';
 export {
     makeDeliveryProfileConfigurationInputManual,

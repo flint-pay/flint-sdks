@@ -5,12 +5,14 @@ import type {
     CustomerSessionResponse,
     CustomerSessionWithSecret,
     CustomerSessionWithSecretResponse,
-    CustomerSessionsCreateParams,
+    CustomerSessionsCreateParams
+} from '../declarations/types-17.js';
+import type {
     CustomerSessionsRefreshParams,
     CustomerSessionsRevocation,
     CustomerSessionsRevocationResponse,
     CustomerSessionsRevokeParams
-} from '../declarations/types-17.js';
+} from '../declarations/types-18.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { _SdkRequiredIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -31,14 +33,16 @@ export type {
     CustomerSessionsCreateParams,
     CustomerSessionWithSecret,
     CustomerSessionWithSecretResponse,
-    CustomerSessionsRefreshParams,
-    CustomerSessionsRevokeParams,
     CustomerSession,
-    CustomerSessionResponse,
-    CustomerSessionsRevocation,
-    CustomerSessionsRevocationResponse
+    CustomerSessionResponse
 } from '../declarations/types-17.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    CustomerSessionsRefreshParams,
+    CustomerSessionsRevokeParams,
+    CustomerSessionsRevocation,
+    CustomerSessionsRevocationResponse
+} from '../declarations/types-18.js';
 export type { _SdkRequiredIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateCustomerSessionRequestInput } from '../declarations/types-9.js';
@@ -53,7 +57,7 @@ export type {
 } from '../declarations/types-62.js';
 export { makeCreateCustomerSessionRequest } from '../declarations/types-85.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeRefreshCustomerSessionRequest } from '../declarations/types-94.js';
+export { makeRefreshCustomerSessionRequest } from '../declarations/types-95.js';
 export interface CustomerSessionsResource {
     /**
  * Mints a server-side, customer-scoped credential after the merchant has authenticated the buyer.

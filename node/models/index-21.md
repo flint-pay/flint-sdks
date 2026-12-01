@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# InvoiceIssueFailedMerchantEvent to InvoicePaymentTermsSnapshot
+# InvoiceDiscount to InvoicePaymentTermCalculationOnReceiptPreviousAttributes
 
+- [InvoiceDiscount](InvoiceDiscount.md)
+- [InvoiceDiscountPreviousAttributes](InvoiceDiscountPreviousAttributes.md)
+- [InvoiceDocumentRow](InvoiceDocumentRow.md)
+- [InvoiceIssuedInstalledMerchantsEvent](InvoiceIssuedInstalledMerchantsEvent.md)
+- [InvoiceIssuedMerchantEvent](InvoiceIssuedMerchantEvent.md)
+- [InvoiceIssueFailedInstalledMerchantsEvent](InvoiceIssueFailedInstalledMerchantsEvent.md)
 - [InvoiceIssueFailedMerchantEvent](InvoiceIssueFailedMerchantEvent.md)
 - [InvoiceLateFee](InvoiceLateFee.md)
 - [InvoiceLateFeeAssessedInstalledMerchantsEvent](InvoiceLateFeeAssessedInstalledMerchantsEvent.md)
@@ -96,10 +102,4 @@
 - [InvoicePaymentTermCalculationNetDaysRequestInput](InvoicePaymentTermCalculationNetDaysRequestInput.md)
 - [InvoicePaymentTermCalculationOnReceipt](InvoicePaymentTermCalculationOnReceipt.md)
 - [InvoicePaymentTermCalculationOnReceiptPreviousAttributes](InvoicePaymentTermCalculationOnReceiptPreviousAttributes.md)
-- [InvoicePaymentTermCalculationOnReceiptRequestInput](InvoicePaymentTermCalculationOnReceiptRequestInput.md)
-- [InvoicePaymentTermCalculationPreviousAttributes](InvoicePaymentTermCalculationPreviousAttributes.md)
-- [InvoicePaymentTermCalculationRequestInput](InvoicePaymentTermCalculationRequestInput.md)
-- [InvoicePaymentTermListResponse](InvoicePaymentTermListResponse.md)
-- [InvoicePaymentTermResponse](InvoicePaymentTermResponse.md)
-- [InvoicePaymentTermsSnapshot](InvoicePaymentTermsSnapshot.md)
 

@@ -27,6 +27,10 @@ Declared alternatives: [BuyerSavePaymentMethodResponse.data.consent](../models/B
 
 Declared alternatives: [DisputeResponse.data.customer](../models/DisputeResponse.md#disputeresponsedatacustomer).
 
+### PaymentMethodListResponse.data[].last_payment_error
+
+Field definitions: [SavePaymentMethodResponse.data.last_payment_error](../models/SavePaymentMethodResponse.md#savepaymentmethodresponsedatalast_payment_error).
+
 ### PaymentMethodListResponse.meta
 
 Field definitions: [DisputeResponse.meta](../models/DisputeResponse.md#disputeresponsemeta).

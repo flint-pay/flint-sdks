@@ -20,29 +20,25 @@ export type {
 export type {
     ResourceTimelinesGetParams,
     ResourceTimelineResponse,
+    ResourceTimelineEntry,
+    ResourceTimelineAPIRequestEntry,
     ResourceTimelineWebhookEventEntry,
     ReturnActor,
+    ResourceTimelineFieldChange,
     ResourceTimelineWebhookDeliveryAttemptEntry,
+    ResourceTimelineImageMutationEntry,
+    ResourceTimelinePoolAttestationEntry,
+    ResourceTimelineLicenseKeyRestrictionChangeEntry,
     ResponseMeta,
     ResponseWarning
 } from '../declarations/types-65.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type {
-    RequestOptions,
-    ResourceTimeline,
-    ResourceTimelineEntry,
-    ResourceTimelineAPIRequestEntry,
-    ResourceReference,
-    ResourceTimelineFieldChange,
-    ResourceTimelineImageMutationEntry,
-    ResourceTimelinePoolAttestationEntry,
-    ResourceTimelineLicenseKeyRestrictionChangeEntry
-} from '../declarations/types-64.js';
+export type { RequestOptions, ResourceTimeline, ResourceReference } from '../declarations/types-64.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { MoneyValue, NextAction } from '../declarations/types-46.js';
-export type { PaymentActivityActor } from '../declarations/types-52.js';
+export type { PaymentActivityActor } from '../declarations/types-53.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export interface ResourceTimelinesResource {

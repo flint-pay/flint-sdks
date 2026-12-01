@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CreateCategoryRequest to CreateEmailChangeRequest
+# CreateBundleRequestInput to CreateDigitalFulfillmentDetailsInput
 
+- [CreateBundleRequestInput](CreateBundleRequestInput.md)
 - [CreateCategoryRequest](CreateCategoryRequest.md)
 - [CreateCategoryRequestInput](CreateCategoryRequestInput.md)
 - [CreateCheckoutDeliveryQuoteRequest](CreateCheckoutDeliveryQuoteRequest.md)
@@ -101,5 +102,4 @@
 - [CreateDeviceRequestInput](CreateDeviceRequestInput.md)
 - [CreateDigitalFulfillmentDetails](CreateDigitalFulfillmentDetails.md)
 - [CreateDigitalFulfillmentDetailsInput](CreateDigitalFulfillmentDetailsInput.md)
-- [CreateEmailChangeRequest](CreateEmailChangeRequest.md)
 

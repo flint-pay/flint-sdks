@@ -10,6 +10,7 @@ namespace Flint;
  * @property-read list<DeferredPromotionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null $deferred_promotions
  * @property-read string|null $fulfillment_status
  * @property-read string|null $governing_delivery_selection_id
+ * @property-read bool|null $is_on_payment_terms
  * @property-read string|null $order_id
  * @property-read string|null $order_number
  * @property-read string|\DateTimeInterface|null $paid_at
@@ -23,7 +24,7 @@ namespace Flint;
  * @property-read string|\DateTimeInterface|null $updated_at
  * Presence-aware input; omitted fields throw when accessed. */
 final class ExpandedOrderSummaryPreviousAttributesInput extends Model {
-    /** @param array{'buyer_contact'?: CheckoutBuyerContactPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'closed_at'?: string|\DateTimeInterface|null, 'closed_reason'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'customer_id'?: string|null, 'deferred_promotions'?: list<DeferredPromotionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'fulfillment_status'?: string|null, 'governing_delivery_selection_id'?: string|null, 'order_id'?: string|null, 'order_number'?: string|null, 'paid_at'?: string|\DateTimeInterface|null, 'payment_intent_ids'?: list<string>|null, 'payment_status'?: string|null, 'pricing_amounts'?: PricingAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'refund_status'?: string|null, 'settlement_amounts'?: OrderSettlementAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'status'?: string|null, 'supported_actions'?: list<string>|null, 'updated_at'?: string|\DateTimeInterface|null, ...}|object $values */
+    /** @param array{'buyer_contact'?: CheckoutBuyerContactPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'closed_at'?: string|\DateTimeInterface|null, 'closed_reason'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'customer_id'?: string|null, 'deferred_promotions'?: list<DeferredPromotionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'fulfillment_status'?: string|null, 'governing_delivery_selection_id'?: string|null, 'is_on_payment_terms'?: bool|null, 'order_id'?: string|null, 'order_number'?: string|null, 'paid_at'?: string|\DateTimeInterface|null, 'payment_intent_ids'?: list<string>|null, 'payment_status'?: string|null, 'pricing_amounts'?: PricingAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'refund_status'?: string|null, 'settlement_amounts'?: OrderSettlementAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'status'?: string|null, 'supported_actions'?: list<string>|null, 'updated_at'?: string|\DateTimeInterface|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ExpandedOrderSummaryPreviousAttributesInput')); }
     /** Buyer contact recorded on the order, including guest contact when retained. Omitted when the order has no recorded contact. anyOf[1] (Value): {@see CheckoutBuyerContactPreviousAttributesInput}. anyOf[2] (Value): null.
      * @return CheckoutBuyerContactPreviousAttributesInput|array<array-key, mixed>|\stdClass|null
@@ -73,6 +74,12 @@ final class ExpandedOrderSummaryPreviousAttributesInput extends Model {
      */
     public function getGoverningDeliverySelectionId(): mixed { return $this->get('governing_delivery_selection_id'); }
     public function hasGoverningDeliverySelectionId(): bool { return $this->has('governing_delivery_selection_id'); }
+    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+     * @return bool|null
+     * @throws SdkError When is_on_payment_terms is omitted; use hasIsOnPaymentTerms() or valueOrDefault().
+     */
+    public function getIsOnPaymentTerms(): mixed { return $this->get('is_on_payment_terms'); }
+    public function hasIsOnPaymentTerms(): bool { return $this->has('is_on_payment_terms'); }
     /** Stable identifier of the expanded order. anyOf[1] (Value): string. Stable identifier of the expanded order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When order_id is omitted; use hasOrderId() or valueOrDefault().

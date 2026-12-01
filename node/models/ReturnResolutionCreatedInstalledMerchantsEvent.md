@@ -55,7 +55,7 @@ Field definitions: [BuyerReturnResolution.deduction_money](../models/BuyerReturn
 
 ### ReturnResolutionCreatedInstalledMerchantsEvent.data.object.metadata
 
-Field definitions: [CancelOrderEditResult.order.metadata](../models/CancelOrderEditResult.md#cancelordereditresultordermetadata).
+Field definitions: [CheckoutSession.metadata](../models/CheckoutSession.md#checkoutsessionmetadata).
 
 ### ReturnResolutionCreatedInstalledMerchantsEvent.data.object.replacement_total_money
 

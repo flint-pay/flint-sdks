@@ -1,12 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type {
-    FulfillmentNotification,
-    FulfillmentNotificationListResponse,
-    FulfillmentNotificationResponse,
-    FulfillmentNotificationsGetParams,
-    FulfillmentNotificationsListParams
-} from '../declarations/types-28.js';
+import type { FulfillmentNotification, FulfillmentNotificationListResponse, FulfillmentNotificationResponse } from '../declarations/types-28.js';
+import type { FulfillmentNotificationsGetParams, FulfillmentNotificationsListParams } from '../declarations/types-29.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -23,16 +18,15 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
+export type { FulfillmentNotificationsGetParams, FulfillmentNotificationsListParams } from '../declarations/types-29.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
-    FulfillmentNotificationsGetParams,
     FulfillmentNotification,
     FulfillmentNotificationResponse,
-    FulfillmentNotificationsListParams,
     FulfillmentNotificationListResponse,
     FulfillmentEventsGetParams
 } from '../declarations/types-28.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';

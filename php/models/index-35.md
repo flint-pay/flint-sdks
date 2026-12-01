@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# UpdateInventoryTransferRequestInput to WebhookEventListResponseInput
+# UpdateInventoryAllocationPolicyRequestInput to WebhookEndpointListResponseInput
 
+- [UpdateInventoryAllocationPolicyRequestInput](UpdateInventoryAllocationPolicyRequestInput.md)
+- [UpdateInventoryCountRequestInput](UpdateInventoryCountRequestInput.md)
+- [UpdateInventoryItemRequestInput](UpdateInventoryItemRequestInput.md)
+- [UpdateInventoryLevelRequestInput](UpdateInventoryLevelRequestInput.md)
+- [UpdateInventoryReservationRequestInput](UpdateInventoryReservationRequestInput.md)
 - [UpdateInventoryTransferRequestInput](UpdateInventoryTransferRequestInput.md)
 - [UpdateInvoicePaymentTermRequestInput](UpdateInvoicePaymentTermRequestInput.md)
 - [UpdateInvoiceQuickPayRequestInput](UpdateInvoiceQuickPayRequestInput.md)
@@ -97,9 +102,4 @@
 - [WebhookDeliveryResponseInput](WebhookDeliveryResponseInput.md)
 - [WebhookEndpointInput](WebhookEndpointInput.md)
 - [WebhookEndpointListResponseInput](WebhookEndpointListResponseInput.md)
-- [WebhookEndpointResponseInput](WebhookEndpointResponseInput.md)
-- [WebhookEndpointWithSecretInput](WebhookEndpointWithSecretInput.md)
-- [WebhookEndpointWithSecretResponseInput](WebhookEndpointWithSecretResponseInput.md)
-- [WebhookEventInput](WebhookEventInput.md)
-- [WebhookEventListResponseInput](WebhookEventListResponseInput.md)
 

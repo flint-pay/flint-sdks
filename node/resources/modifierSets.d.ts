@@ -1,7 +1,9 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { ModifierSet, ModifierSetListResponse, ModifierSetResponse } from '../declarations/types-45.js';
+import type { ModifierSet } from '../declarations/types-45.js';
 import type {
+    ModifierSetListResponse,
+    ModifierSetResponse,
     ModifierSetsCreateParams,
     ModifierSetsDeleteParams,
     ModifierSetsGetParams,
@@ -26,9 +28,11 @@ export type {
 } from '../runtime.js';
 export type {
     ModifierSetsCreateParams,
+    ModifierSetResponse,
     ModifierSetsDeleteParams,
     ModifierSetsGetParams,
     ModifierSetsListParams,
+    ModifierSetListResponse,
     ModifierSetsUpdateParams,
     MoneyValueInput,
     MoneyValue,
@@ -37,8 +41,6 @@ export type {
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     ModifierSet,
-    ModifierSetResponse,
-    ModifierSetListResponse,
     MetadataRequestInput,
     ModifierOverrideRequestInput,
     MetadataMap,
@@ -62,7 +64,7 @@ export type {
     CreateModifierSetGroupInputExistingInput,
     CreateModifierSetGroupInputInlineInput
 } from '../declarations/types-12.js';
-export type { CreateInlineModifierGroupRequestInput } from '../declarations/types-10.js';
+export type { CreateInlineModifierGroupRequestInput } from '../declarations/types-11.js';
 export type { TextModifierConfigRequestInput, TextModifierConfig, TextModifierConfigRequest } from '../declarations/types-78.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
@@ -71,14 +73,14 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-62.j
 export type { UpdateModifierSetRequestInput } from '../declarations/types-80.js';
 export type { InlineModifierGroupRequestInput } from '../declarations/types-32.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
+export { makeCreateInlineModifierGroupRequest } from '../declarations/types-86.js';
 export {
-    makeCreateInlineModifierGroupRequest,
     makeCreateModifierRequest,
     makeCreateModifierSetGroupInputExisting,
     makeCreateModifierSetGroupInputInline,
     makeCreateModifierSetGroupRequest,
     makeCreateModifierSetRequest
-} from '../declarations/types-86.js';
+} from '../declarations/types-87.js';
 export { makeInlineModifierGroupRequest } from '../declarations/types-91.js';
 export {
     makeMetadataPatchRequest,

@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# OnboardingVerifyEmailResponse to PartnerAppPlatformCurrentTerms
+# UpdateReturnLineItemResponse to Fulfillment
 
+- [UpdateReturnLineItemResponse](UpdateReturnLineItemResponse.md)
+- [UpdateReturnPolicyResponse](UpdateReturnPolicyResponse.md)
+- [UpdateReturnReasonResponse](UpdateReturnReasonResponse.md)
+- [UpdateReturnResolutionResponse](UpdateReturnResolutionResponse.md)
+- [LicenseKeyValidationResponse](LicenseKeyValidationResponse.md)
 - [OnboardingVerifyEmailResponse](OnboardingVerifyEmailResponse.md)
 - [VerifyReturnReceiptLineItemResponse](VerifyReturnReceiptLineItemResponse.md)
 - [VoidShipmentResponse](VoidShipmentResponse.md)
@@ -97,9 +102,4 @@
 - [ShipmentFulfillmentDetails](ShipmentFulfillmentDetails.md)
 - [ExpandedShipmentSummary](ExpandedShipmentSummary.md)
 - [Fulfillment](Fulfillment.md)
-- [PartnerAppMerchantActionRouting](PartnerAppMerchantActionRouting.md)
-- [PartnerAppPaymentSplits](PartnerAppPaymentSplits.md)
-- [PartnerAppPermissionManifestEntry](PartnerAppPermissionManifestEntry.md)
-- [PartnerAppPlatformCapability](PartnerAppPlatformCapability.md)
-- [PartnerAppPlatformCurrentTerms](PartnerAppPlatformCurrentTerms.md)
 

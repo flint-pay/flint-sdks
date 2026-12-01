@@ -1,11 +1,11 @@
-import { d664 as c0 } from '../descriptors/data/38.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
-import { d9022 as c1 } from '../descriptors/data/408.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
-import { d9028 as c2, d9029 as c3, d9035 as c4, d9036 as c5, d9037 as c6, d9038 as c7, d9039 as c8 } from '../descriptors/data/409.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
-import { d664 as d664 } from '../descriptors/data/38.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d665 as c0 } from '../descriptors/data/38.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d9032 as c1 } from '../descriptors/data/409.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d9038 as c2, d9039 as c3, d9045 as c4, d9046 as c5, d9047 as c6, d9048 as c7, d9049 as c8 } from '../descriptors/data/410.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d665 as d665 } from '../descriptors/data/38.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d664;
+const read = d665;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["DeliveryProfileConfigurationInputNone"]:c0(),["DeliveryProfileOriginPolicyRequest"]:c1(),["SharedCodec1042"]:c2(),["SharedCodec1043"]:c3(),["SharedCodec1057"]:c4(),["SharedCodec1058"]:c5(),["SharedCodec1060"]:c6(),["SharedCodec1061"]:c7(),["SharedCodec1062"]:c8()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["DeliveryProfileConfigurationInputNone"]:c0(),["DeliveryProfileOriginPolicyRequest"]:c1(),["SharedCodec1045"]:c2(),["SharedCodec1046"]:c3(),["SharedCodec1060"]:c4(),["SharedCodec1061"]:c5(),["SharedCodec1063"]:c6(),["SharedCodec1064"]:c7(),["SharedCodec1065"]:c8()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeDeliveryProfileConfigurationInputNone(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

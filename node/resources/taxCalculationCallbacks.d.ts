@@ -7,16 +7,16 @@ import type {
     TaxCalculationCallbackConnectionCheckResponse,
     TaxCalculationCallbackListResponse,
     TaxCalculationCallbackResponse,
-    TaxCalculationCallbackSigningKey,
+    TaxCalculationCallbackSigningKey
+} from '../declarations/types-76.js';
+import type {
     TaxCalculationCallbackSigningKeyRotationResponse,
     TaxCalculationCallbackTestDelivery,
     TaxCalculationCallbackTestDeliveryResponse,
     TaxCalculationCallbacksCheckConnectionParams,
     TaxCalculationCallbacksCreateParams,
     TaxCalculationCallbacksCreateTestDeliveryParams,
-    TaxCalculationCallbacksDeleteParams
-} from '../declarations/types-76.js';
-import type {
+    TaxCalculationCallbacksDeleteParams,
     TaxCalculationCallbacksGetParams,
     TaxCalculationCallbacksListParams,
     TaxCalculationCallbacksRotateSecretParams,
@@ -39,29 +39,29 @@ export type {
 } from '../runtime.js';
 export type {
     TaxCalculationCallbacksCheckConnectionParams,
-    TaxCalculationCallbackConnectionCheck,
-    TaxCalculationCallbackConnectionCheckResponse,
     TaxCalculationCallbacksCreateParams,
-    TaxCalculationCallback,
-    TaxCalculationCallbackResponse,
     TaxCalculationCallbacksCreateTestDeliveryParams,
     TaxCalculationCallbackTestDelivery,
     TaxCalculationCallbackTestDeliveryResponse,
     TaxCalculationCallbacksDeleteParams,
+    TaxCalculationCallbacksGetParams,
+    TaxCalculationCallbacksListParams,
+    TaxCalculationCallbacksRotateSecretParams,
+    TaxCalculationCallbackSigningKeyRotationResponse,
+    TaxCalculationCallbacksUpdateParams
+} from '../declarations/types-77.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    TaxCalculationCallbackConnectionCheck,
+    TaxCalculationCallbackConnectionCheckResponse,
+    TaxCalculationCallback,
+    TaxCalculationCallbackResponse,
     TaxCalculationCallbackListResponse,
     TaxCalculationCallbackSigningKey,
-    TaxCalculationCallbackSigningKeyRotationResponse,
     TaxCalculationCallbackConfigurationRequestInput,
     TaxCalculationCallbackConfiguration,
     TaxCalculationCallbackConfigurationPatchRequestInput
 } from '../declarations/types-76.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type {
-    TaxCalculationCallbacksGetParams,
-    TaxCalculationCallbacksListParams,
-    TaxCalculationCallbacksRotateSecretParams,
-    TaxCalculationCallbacksUpdateParams
-} from '../declarations/types-77.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
@@ -77,8 +77,7 @@ export {
     makeTaxCalculationCallbackConfigurationPatchRequest,
     makeTaxCalculationCallbackConfigurationRequest
 } from '../declarations/types-97.js';
-export { makeUpdateTaxCalculationCallbackRequest } from '../declarations/types-98.js';
-export { makeWebhookSigningMethod } from '../declarations/types-99.js';
+export { makeUpdateTaxCalculationCallbackRequest, makeWebhookSigningMethod } from '../declarations/types-99.js';
 export interface TaxCalculationCallbacksResource {
     /**
  * Tax calculation callback configuration is scoped to the selected environment. Partner

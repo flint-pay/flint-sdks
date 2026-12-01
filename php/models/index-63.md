@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# MerchantBillingBalanceUpdatedEventDataPreviousAttributes to PlatformFeeUpdatedEventDataObject
+# ImportCanceledEventData to PlatformFeeCreatedEventDataObject
 
+- [ImportCanceledEventData](ImportCanceledEventData.md)
+- [ImportCanceledEventRequest](ImportCanceledEventRequest.md)
+- [ImportCompletedEventDataObject](ImportCompletedEventDataObject.md)
+- [ImportCompletedEventDataPreviousAttributes](ImportCompletedEventDataPreviousAttributes.md)
+- [ImportCompletedEventData](ImportCompletedEventData.md)
+- [ImportCompletedEventRequest](ImportCompletedEventRequest.md)
+- [MerchantBillingBalanceUpdatedEventDataObject](MerchantBillingBalanceUpdatedEventDataObject.md)
 - [MerchantBillingBalanceUpdatedEventDataPreviousAttributes](MerchantBillingBalanceUpdatedEventDataPreviousAttributes.md)
 - [MerchantBillingBalanceUpdatedEventData](MerchantBillingBalanceUpdatedEventData.md)
 - [MerchantBillingBalanceUpdatedEventRequest](MerchantBillingBalanceUpdatedEventRequest.md)
@@ -95,11 +102,4 @@
 - [PlatformFeeCanceledEventData](PlatformFeeCanceledEventData.md)
 - [PlatformFeeCanceledEventRequest](PlatformFeeCanceledEventRequest.md)
 - [PlatformFeeCreatedEventDataObject](PlatformFeeCreatedEventDataObject.md)
-- [PlatformFeeCreatedEventData](PlatformFeeCreatedEventData.md)
-- [PlatformFeeCreatedEventRequest](PlatformFeeCreatedEventRequest.md)
-- [PlatformFeeSucceededEventDataObject](PlatformFeeSucceededEventDataObject.md)
-- [PlatformFeeSucceededEventDataPreviousAttributes](PlatformFeeSucceededEventDataPreviousAttributes.md)
-- [PlatformFeeSucceededEventData](PlatformFeeSucceededEventData.md)
-- [PlatformFeeSucceededEventRequest](PlatformFeeSucceededEventRequest.md)
-- [PlatformFeeUpdatedEventDataObject](PlatformFeeUpdatedEventDataObject.md)
 
