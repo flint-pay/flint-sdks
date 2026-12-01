@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# VoidShipmentResponse to PartnerAppPlatformLimits
+# OnboardingVerifyEmailResponse to PartnerAppPlatformCurrentTerms
 
+- [OnboardingVerifyEmailResponse](OnboardingVerifyEmailResponse.md)
+- [VerifyReturnReceiptLineItemResponse](VerifyReturnReceiptLineItemResponse.md)
 - [VoidShipmentResponse](VoidShipmentResponse.md)
 - [WaiveReturnLineInspectionResponse](WaiveReturnLineInspectionResponse.md)
 - [ApiKeyCreatedEvent](ApiKeyCreatedEvent.md)
@@ -100,6 +102,4 @@
 - [PartnerAppPermissionManifestEntry](PartnerAppPermissionManifestEntry.md)
 - [PartnerAppPlatformCapability](PartnerAppPlatformCapability.md)
 - [PartnerAppPlatformCurrentTerms](PartnerAppPlatformCurrentTerms.md)
-- [PartnerAppPlatformUsage](PartnerAppPlatformUsage.md)
-- [PartnerAppPlatformLimits](PartnerAppPlatformLimits.md)
 

@@ -20,8 +20,11 @@ import type {
     CreateCustomerTaxExemptionRequestInput
 } from './types-9.js';
 import type { CreateEmailChangeRequestInput } from './types-10.js';
-import type { UpdateCustomerAddressRequestInput, UpdateCustomerRequestInput } from './types-78.js';
-import type { UpdateCustomerTaxExemptionRequestInput } from './types-79.js';
+import type {
+    UpdateCustomerAddressRequestInput,
+    UpdateCustomerRequestInput,
+    UpdateCustomerTaxExemptionRequestInput
+} from './types-79.js';
 import type { GetReturnInspectionResponse, GetReturnResponse, GetReturnPolicyResponse, GetReturnReasonResponse } from './types-29.js';
 import type { ReturnLineDecision, ReturnLineDecisionInput } from './types-66.js';
 /**

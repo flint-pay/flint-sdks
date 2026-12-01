@@ -1,18 +1,19 @@
+import type { InputValue } from '../runtime.js';
+import type { CreateReturnPreviewRequestInput, CreateReturnReasonRequestInput, CreateReturnReceiptRequestInput } from './types-14.js';
 import type { MetadataMap, MetadataRequestInput, MerchantWebhookEnvelope } from './types-45.js';
 import type {
     ReturnSourceSystemRequest,
     ReturnSourceSystemRequestInput,
     ReturnResolutionAdjustmentRequest,
     ReturnResolutionAdjustmentRequestInput,
+    ReturnResolution,
     ReturnResource,
     ReturnSourceSystem,
     ReturnUnverifiedItem,
     ReturnUnverifiedItemInput,
     ReturnUnverifiedItemPreviousAttributes,
     ReturnSourceSystemPreviousAttributes,
-    ReturnResolutionPreviousAttributes,
-    ReturnResolutionExecutionBlocker,
-    ReturnResolutionLineItem
+    ReturnResolutionPreviousAttributes
 } from './types-68.js';
 import type {
     ReturnDisposition,
@@ -33,8 +34,6 @@ import type {
     ReturnPolicyEvaluation,
     ReturnPolicyEvaluationPreviousAttributes
 } from './types-66.js';
-import type { InputValue } from '../runtime.js';
-import type { CreateReturnReasonRequestInput, CreateReturnReceiptRequestInput } from './types-14.js';
 import type {
     DisputesAcceptParams,
     ExpandedCustomerSummary,
@@ -42,8 +41,7 @@ import type {
     ExpandedOrderSummary,
     ExpandedOrderSummaryPreviousAttributes,
     ExpandedShipmentSummary,
-    ExpandedShipmentSummaryPreviousAttributes,
-    ExpandedPaymentIntentSummary
+    ExpandedShipmentSummaryPreviousAttributes
 } from './types-27.js';
 import type { UpdateReturnReasonRequestInput } from './types-80.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
@@ -57,9 +55,178 @@ import type {
 import type { VerifyReturnReceiptLineItemRequestInput } from './types-81.js';
 import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-46.js';
 import type { LineItemFulfillmentRequest, LineItemFulfillmentRequestModelInput } from './types-41.js';
-import type { TaxCalculationRequest } from './types-76.js';
+import type { TaxCalculationRequest } from './types-77.js';
 import type { OrderDraftLineItemTaxCalculationRequestModelInput } from './types-47.js';
-import type { Refund } from './types-62.js';
+export type ReturnPreviewsCreateParams = (CreateReturnPreviewRequestInput)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/**
+ * Start from the pinned policy proposal recomputed for approved_quantity when the line has a
+ * policy evaluation and the proposal can be built. Otherwise start with return_required_quantity
+ * equal to approved_quantity, allowed_resolution_types containing refund, exchange, replacement,
+ * no_monetary_action, and store_credit in that order regardless of whether the original payment is
+ * refundable, no automatic_resolution_type, is_inspection_required false, and no
+ * receiving_location_id. Each supplied field replaces its starting value; allowed_resolution_types
+ * replaces the whole list. Omit automatic_resolution_type to keep its starting value, or send null
+ * to resolve manually. Then fill an omitted release_timing with after_inspection when merchandise
+ * is required and inspection is required, after_receipt when merchandise is required without
+ * inspection, or after_approval when no merchandise is required. Validate the merged decision for
+ * quantity bounds, allowed resolution types, and reachable timing and inspection requirements. A
+ * pinned policy always requires override_reason when approved_quantity exceeds evaluated
+ * eligible_quantity, even when no proposal can be built. With a pinned policy but no proposal,
+ * other decision fields use these defaults and override_reason is otherwise optional. Example:
+ * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}.
+ */
+export type ReturnProcessDecision = ({
+    /**
+     * Optional replacement for the entire starting list. Defaults to the buildable pinned policy
+     * proposal; otherwise refund, exchange, replacement, no_monetary_action, and store_credit in
+     * that order, independent of the original payment's refundability. The resulting list must be
+     * valid and non-empty when approved_quantity is above zero. [] enum: "refund", "exchange",
+     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
+     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
+     */
+    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
+    /**
+     * Required whole-number quantity from zero through the line's requested_quantity; fractional
+     * quantities are not supported. When approved_quantity is below requested_quantity, send
+     * decline_reason; decline_reason_message is optional. Both decline fields are forbidden when
+     * all requested quantity is approved. Format: int64. minimum: 0.
+     */
+    "approved_quantity": number;
+    /**
+     * Optional refund, store_credit, or no_monetary_action that Flint creates and confirms
+     * automatically. Omit to keep the policy proposal's value, or the absent value from no-policy
+     * defaults. Send null to resolve the line manually; clearing a policy proposal's automatic
+     * value requires override_reason. Must be in the resulting allowed_resolution_types. Exchange
+     * and replacement cannot be automated. An unavailable automatic refund or store credit fails
+     * with 409 ACTION_NOT_ALLOWED and reason refund_unavailable or store_credit_unavailable. Value
+     * enum: "refund", "store_credit", "no_monetary_action", null.
+     */
+    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | null | (string & {}) | null;
+    /**
+     * Why the line's declined quantity is declined. Value enum: "not_eligible",
+     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
+     * "other".
+     */
+    "decline_reason"?: "not_eligible"
+        | "quantity_unavailable"
+        | "evidence_missing"
+        | "suspected_abuse"
+        | "merchant_discretion"
+        | "other"
+        | (string & {});
+    /**
+     * Optional explanation accompanying decline_reason, up to 2048 characters (Unicode code
+     * points), counted before normalization. Requires decline_reason and is forbidden when all
+     * requested quantity is approved. minLength: 1. maxLength: 2048.
+     */
+    "decline_reason_message"?: string;
+    /**
+     * Optional inspection requirement. Defaults to the buildable pinned policy proposal or false
+     * when no proposal can be built. The resulting requirement must be reachable with the merged
+     * merchandise quantity and release timing.
+     */
+    "is_inspection_required"?: boolean;
+    /**
+     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
+     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
+     * when no proposal can be built. The release timing fill also applies to the proposal and does
+     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
+     * or no deviation exists. Forbidden without a pinned policy. Value enum:
+     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
+     * "other".
+     */
+    "override_reason"?: "customer_service_exception"
+        | "policy_correction"
+        | "risk_review"
+        | "merchant_discretion"
+        | "other"
+        | (string & {});
+    /**
+     * Optional explanation accompanying override_reason. Requires override_reason and is forbidden
+     * without a pinned policy. minLength: 1.
+     */
+    "override_reason_message"?: string;
+    /**
+     * Optional receiving Location with a postal address. Defaults to the buildable pinned policy
+     * proposal or no location when no proposal can be built. Required when the resulting
+     * return_required_quantity is above zero and there is no starting location. A process receipt
+     * does not supply the decision's location. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "receiving_location_id"?: string;
+    /**
+     * Optional gate for every resolution type. Defaults to the policy proposal's timing when set.
+     * After merging supplied fields, an unset timing becomes after_inspection when
+     * return_required_quantity is above zero and inspection is required, after_receipt when
+     * return_required_quantity is above zero without inspection, or after_approval when
+     * return_required_quantity is zero. Applies to every resolution type, including exchanges and
+     * replacements. manual is held until a merchant calls POST
+     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
+     * "after_receipt", "after_inspection", "manual".
+     */
+    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
+    /**
+     * How much of the approved quantity the buyer must physically send back; fractional quantities
+     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
+     * the Return still settles the money. Format: int64. minimum: 0.
+     */
+    "return_required_quantity"?: number;
+})
+    & (((unknown)
+    | ({
+    /**
+     * Why the line's declined quantity is declined. Value enum: "not_eligible",
+     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
+     * "other".
+     */
+    "decline_reason": "not_eligible"
+        | "quantity_unavailable"
+        | "evidence_missing"
+        | "suspected_abuse"
+        | "merchant_discretion"
+        | "other"
+        | (string & {});
+})
+    | (Record<string, unknown>)))
+    & (((unknown)
+    | ({
+    /**
+     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
+     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
+     * when no proposal can be built. The release timing fill also applies to the proposal and does
+     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
+     * or no deviation exists. Forbidden without a pinned policy. Value enum:
+     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
+     * "other".
+     */
+    "override_reason": "customer_service_exception"
+        | "policy_correction"
+        | "risk_review"
+        | "merchant_discretion"
+        | "other"
+        | (string & {});
+})
+    | (Record<string, unknown>)));
 /**
  * Start from the pinned policy proposal recomputed for approved_quantity when the line has a
  * policy evaluation and the proposal can be built. Otherwise start with return_required_quantity
@@ -8867,353 +9034,4 @@ export type ReturnReplacementTaxRequestInput = {
      * with this calculation. Omit for catalog merchandise, which uses the catalog's taxability.
      */
     "taxable"?: boolean;
-};
-/** The refund, exchange, or other outcome of a return. */
-export type ReturnResolution = {
-    /**
-     * Why a requires_action resolution is waiting. buyer_payment means the buyer must pay the
-     * exchange balance; manual_release means the merchant must release the resolution. Value enum:
-     * "buyer_payment", "manual_release".
-     */
-    "action_reason"?: "buyer_payment" | "manual_release" | (string & {});
-    /**
-     * Who has to act while the resolution's status is `requires_action`. Value enum: "buyer",
-     * "merchant".
-     */
-    "action_required_by"?: "buyer" | "merchant" | (string & {});
-    /**
-     * Fees and credits applied to the resolution's amounts. [] (Value): {@link
-     * ReturnResolutionAdjustment}. A fee or credit applied to a return resolution, such as a
-     * restocking fee, with the assessed and applied amounts and any waiver.
-     */
-    "adjustments": Array<ReturnResolutionAdjustment>;
-    /**
-     * Amount the buyer owes when deduction_money and replacement_total_money exceed
-     * returned_total_money plus credit_adjustment_money. Zero when the buyer is owed a refund and
-     * for no_monetary_action. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "buyer_payment_amount_money": MoneyValue;
-    /**
-     * Value returned to the buyer: returned_total_money plus credit_adjustment_money, minus
-     * deduction_money and replacement_total_money, when that balance is zero or more. For
-     * store_credit, the value issued on new gift cards. Zero for no_monetary_action. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "buyer_refund_amount_money": MoneyValue;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "canceled_at"?: string;
-    /**
-     * Who canceled the resolution. Merchant reads only. Who performed a return action: a buyer,
-     * merchant, integration, or the system, with an optional ID.
-     */
-    "canceled_by"?: ReturnActor;
-    /**
-     * Why the resolution was canceled. Value enum: "buyer_request", "merchant_request",
-     * "duplicate", "expired", "created_in_error", "other".
-     */
-    "cancellation_reason"?: "buyer_request"
-        | "merchant_request"
-        | "duplicate"
-        | "expired"
-        | "created_in_error"
-        | "other"
-        | (string & {});
-    /** Detail sent with the cancellation. Merchant reads only. */
-    "cancellation_reason_message"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "confirmed_at"?: string;
-    /**
-     * Who confirmed the resolution. Who performed a return action: a buyer, merchant, integration,
-     * or the system, with an optional ID.
-     */
-    "confirmed_by"?: ReturnActor;
-    /**
-     * ID of the settled resolution this correction adjusts. Present only when `resolution_type` is
-     * `correction`. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "corrects_return_resolution_id"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Who created the resolution. Who performed a return action: a buyer, merchant, integration,
-     * or the system, with an optional ID.
-     */
-    "created_by": ReturnActor;
-    /**
-     * Credits added by the resolution's adjustments. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "credit_adjustment_money": MoneyValue;
-    /**
-     * Deductions taken by the resolution's adjustments, such as a restocking fee. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "deduction_money": MoneyValue;
-    /**
-     * What a confirmed resolution is still waiting for. Empty when nothing is. [] (Value): {@link
-     * ReturnResolutionExecutionBlocker}. Work that must complete before a Return resolution can
-     * finish.
-     */
-    "execution_blockers": Array<ReturnResolutionExecutionBlocker>;
-    /**
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Reason code for a failed Return resolution, when available.
-     * refund_payment_balance_unavailable means the original payments cannot fund the resolution;
-     * cancel it, then add an explicit deduction or settle the shortfall outside Flint.
-     * refund_line_value_unavailable means another refund already returned part of an order line,
-     * so retrying cannot succeed; cancel the resolution and resolve the line for fewer units or
-     * without a refund. replacement_fulfillment_canceled means the replacement Order's fulfillment
-     * was canceled, so it won't be sent. gift_card_refund_destination_required means the original
-     * gift card cannot accept the refund; retry with gift_card_refund_destination set to
-     * new_gift_card. store_credit_unavailable means the original payment cannot fund store credit;
-     * cancel the resolution and create a refund resolution. Value enum:
-     * "refund_payment_balance_unavailable", "gift_card_refund_destination_required",
-     * "store_credit_unavailable", "refund_creation_failed", "refund_failed",
-     * "refund_line_value_unavailable", "payment_intent_creation_failed", "payment_failed",
-     * "replacement_order_creation_failed", "replacement_fulfillment_canceled",
-     * "resolution_effect_failed".
-     */
-    "failure_code"?: "refund_payment_balance_unavailable"
-        | "gift_card_refund_destination_required"
-        | "store_credit_unavailable"
-        | "refund_creation_failed"
-        | "refund_failed"
-        | "refund_line_value_unavailable"
-        | "payment_intent_creation_failed"
-        | "payment_failed"
-        | "replacement_order_creation_failed"
-        | "replacement_fulfillment_canceled"
-        | "resolution_effect_failed"
-        | (string & {});
-    /** Explanation of a failed Return resolution, when available. */
-    "failure_message"?: string;
-    /** When the resolution completed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "fulfilled_at"?: string;
-    /**
-     * Where the gift-card-paid portion is refunded. original credits the original gift card;
-     * new_gift_card issues new gift cards. Accepted for refund, exchange, and correction, except a
-     * correction of store_credit. Omit for store_credit, replacement, and no_monetary_action;
-     * sending it returns INVALID_REQUEST with a NOT_ALLOWED detail at gift_card_refund_destination
-     * and conflicting_fields naming resolution_type. Store credit and its corrections always issue
-     * new gift cards. PATCH can change it only while proposed. Retry persists the chosen
-     * destination before starting the new attempt. Default: "original". Value enum: "original",
-     * "new_gift_card".
-     */
-    "gift_card_refund_destination"?: "original" | "new_gift_card" | (string & {});
-    /**
-     * Return lines and quantities the resolution covers. Absent on a correction. [] (Value):
-     * {@link ReturnResolutionLineItem}. A return line included in a resolution, with its quantity
-     * and returned total.
-     */
-    "line_items": Array<ReturnResolutionLineItem>;
-    /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them.
-     */
-    "metadata": MetadataMap;
-    /**
-     * IDs of the payment intents that collect the buyer's balance for this resolution, in the
-     * order Flint linked them. Empty until a payment exists. [] (Value): string. Example:
-     * "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_ids": Array<string>;
-    /**
-     * Present only when `expand` includes `payment_intents`. Summaries of the payment intents in
-     * `payment_intent_ids`, in the same order. [] (Value): {@link ExpandedPaymentIntentSummary}. A
-     * payment intent's summary fields, including amount, status, and capture method, returned when
-     * the payment intent is expanded.
-     */
-    "payment_intents"?: Array<ExpandedPaymentIntentSummary>;
-    /**
-     * How replacement lines are priced. Present on exchanges and replacements. Value enum:
-     * "original_price", "current_price", "merchant_agreed_price".
-     */
-    "pricing_basis"?: "original_price" | "current_price" | "merchant_agreed_price" | (string & {});
-    /**
-     * IDs of the Refunds that pay the buyer for this resolution, in the order Flint linked them.
-     * Empty until a Refund exists. [] (Value): string. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
-     */
-    "refund_ids": Array<string>;
-    /**
-     * Present only when `expand` includes `refunds`. The refunds in `refund_ids`, in the same
-     * order. [] (Value): {@link Refund}. Money returned against a collected payment.
-     */
-    "refunds"?: Array<Refund>;
-    /**
-     * Merchandise the buyer receives instead, for an exchange or replacement. [] (Value): {@link
-     * ReturnReplacementLineItem}. A replacement item added to a return resolution, with its
-     * quantity and price totals.
-     */
-    "replacement_line_items": Array<ReturnReplacementLineItem>;
-    /**
-     * Present only when `expand` includes `replacement_order`; `null` when expanded and there is
-     * no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's summary fields,
-     * including status, payment and refund status, and pricing and settlement amounts, returned
-     * when the order is expanded. anyOf[2] (Value): null.
-     */
-    "replacement_order"?: ((ExpandedOrderSummary) | (null));
-    /**
-     * ID of the replacement Order Flint created for an exchange or replacement. Absent until it
-     * exists. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "replacement_order_id"?: string;
-    /**
-     * Total of the replacement items the buyer receives. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "replacement_total_money": MoneyValue;
-    /**
-     * What the buyer gets for the approved quantity. Value enum: "refund", "exchange",
-     * "replacement", "store_credit", "no_monetary_action", "correction".
-     */
-    "resolution_type": "refund"
-        | "exchange"
-        | "replacement"
-        | "store_credit"
-        | "no_monetary_action"
-        | "correction"
-        | (string & {});
-    /** ID of the Return the resolution belongs to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-    "return_id": string;
-    /**
-     * Policy that owns return_policy_revision_id. `null` when return_policy_revision_id is null.
-     * Example: "rpol_01KEZF7C00H8C042BEK6HBRANX".
-     */
-    "return_policy_id": string | null;
-    /**
-     * ID of the return policy revision that judged the lines. Set only when Flint created the
-     * resolution itself and no merchant decision overrode the policy. Absent otherwise, including
-     * on resolutions you create and on corrections. Example: "rpolv_01KEZF7C007AWH6P4QC14Q25TC".
-     */
-    "return_policy_revision_id"?: string;
-    /**
-     * Unique identifier for this return resolution, prefixed `retres_`. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id": string;
-    /**
-     * Value of the returned units this resolution covers. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "returned_total_money": MoneyValue;
-    /**
-     * completed means the buyer has the value: every linked Refund succeeded, any balance was
-     * collected, and any replacement Order's fulfillment_status is fulfilled or not_applicable.
-     * Value enum: "proposed", "pending", "requires_action", "completed", "failed", "canceled".
-     */
-    "status": "proposed" | "pending" | "requires_action" | "completed" | "failed" | "canceled" | (string & {});
-    /**
-     * Actions that can succeed now. checkout_session is listed while a replacement Order needs a
-     * buyer payment, including when the parent Return is not open. Other actions require an open
-     * Return. A failed resolution lists retry while it has a failed effect and its failure code
-     * permits retry. It lists cancel when it never created a Refund, PaymentIntent, or Order. []
-     * enum: "cancel", "checkout_session", "confirm", "release", "retry". [] (Value): string. Value
-     * enum: "cancel", "checkout_session", "confirm", "release", "retry".
-     */
-    "supported_actions": Array<"cancel" | "checkout_session" | "confirm" | "release" | "retry" | (string & {})>;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Current version of this resource's owned state. Send it as `expected_version` when changing
-     * the resource to reject a stale write. Format: int64. minimum: 0.
-     */
-    "version": number;
-};
-/**
- * A fee or credit applied to a return resolution, such as a restocking fee, with the assessed and
- * applied amounts and any waiver.
- */
-export type ReturnResolutionAdjustment = {
-    /**
-     * What the fee or credit is for. Value enum: "return_shipping_fee", "restocking_fee",
-     * "other_fee", "goodwill_credit", "price_correction", "other".
-     */
-    "adjustment_type": "return_shipping_fee"
-        | "restocking_fee"
-        | "other_fee"
-        | "goodwill_credit"
-        | "price_correction"
-        | "other"
-        | (string & {});
-    /**
-     * Amount that counts toward the resolution. It can't exceed `assessed_amount_money`, and is
-     * zero when the adjustment is waived. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "applied_amount_money": MoneyValue;
-    /**
-     * Amount the fee or credit comes to before any waiver. Same currency as
-     * `applied_amount_money`. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "assessed_amount_money": MoneyValue;
-    /**
-     * Why the adjustment was made. Value enum: "return_policy", "inspection_result",
-     * "return_shipping_cost", "customer_service", "manual_correction", "other".
-     */
-    "reason": "return_policy"
-        | "inspection_result"
-        | "return_shipping_cost"
-        | "customer_service"
-        | "manual_correction"
-        | "other"
-        | (string & {});
-    /** Optional detail about `reason`, kept with the record. */
-    "reason_message"?: string;
-    /**
-     * Return that owns return_line_item_id. `null` when return_line_item_id is null. Example:
-     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
-     */
-    "return_id": string | null;
-    /**
-     * ID of the Return line a deduction applies to. Absent when it applies to the resolution as a
-     * whole. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id"?: string;
-    /**
-     * Policy that owns return_policy_revision_id. `null` when return_policy_revision_id is null.
-     * Example: "rpol_01KEZF7C00H8C042BEK6HBRANX".
-     */
-    "return_policy_id": string | null;
-    /**
-     * ID of the return policy revision that judged the Return line, recorded when `reason` is
-     * `return_policy`. Absent for other reasons. Example: "rpolv_01KEZF7C007AWH6P4QC14Q25TC".
-     */
-    "return_policy_revision_id"?: string;
-    /**
-     * Unique identifier for this return resolution adjustment, prefixed `retadj_`. Example:
-     * "retadj_01KEZF7C00EX1XSCX7WSCDKSZZ".
-     */
-    "return_resolution_adjustment_id": string;
-    /**
-     * Whether the adjustment counts toward the buyer's value. A waived adjustment applies zero.
-     * Value enum: "applied", "waived".
-     */
-    "status": "applied" | "waived" | (string & {});
-    /**
-     * Whether the adjustment reduces or increases what the buyer receives. Value enum:
-     * "deduction", "credit".
-     */
-    "value_effect": "deduction" | "credit" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "waived_at"?: string;
-    /**
-     * Who waived the adjustment. Who performed a return action: a buyer, merchant, integration, or
-     * the system, with an optional ID.
-     */
-    "waived_by"?: ReturnActor;
-    /**
-     * Why the adjustment was waived. Value enum: "policy_override", "merchant_review",
-     * "customer_service", "other".
-     */
-    "waiver_reason"?: "policy_override" | "merchant_review" | "customer_service" | "other" | (string & {});
-    /** Detail about `waiver_reason`. */
-    "waiver_reason_message"?: string;
 };

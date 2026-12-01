@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# InvoiceScheduleEntry to DeliveryMethodConfigurationOriginFixedLocation
+# InvoiceScheduleEntryDueDate to DeliveryTransitTimeRule
 
+- [InvoiceScheduleEntryDueDate](InvoiceScheduleEntryDueDate.md)
+- [InvoiceScheduleEntryDueInvoiceDueDate](InvoiceScheduleEntryDueInvoiceDueDate.md)
 - [InvoiceScheduleEntry](InvoiceScheduleEntry.md)
 - [DocumentTaxID](DocumentTaxID.md)
 - [TaxIdentity](TaxIdentity.md)
@@ -100,6 +102,4 @@
 - [DeliveryScheduleWindowRule](DeliveryScheduleWindowRule.md)
 - [DeliveryBusinessDayRange](DeliveryBusinessDayRange.md)
 - [DeliveryTransitTimeRule](DeliveryTransitTimeRule.md)
-- [DeliveryEstimateRule](DeliveryEstimateRule.md)
-- [DeliveryMethodConfigurationOriginFixedLocation](DeliveryMethodConfigurationOriginFixedLocation.md)
 

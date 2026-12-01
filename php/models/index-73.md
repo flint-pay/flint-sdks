@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# FraudWarningCreatedMerchantEvent to GiftCardUpdatedMerchantEventData
+# FraudWarningCreatedMerchantEventData to GiftCardRestrictionPreviousAttributes
 
+- [FraudWarningCreatedMerchantEventData](FraudWarningCreatedMerchantEventData.md)
+- [FraudWarningCreatedMerchantEventRequest](FraudWarningCreatedMerchantEventRequest.md)
 - [FraudWarningCreatedMerchantEvent](FraudWarningCreatedMerchantEvent.md)
 - [FraudWarningCreatedInstalledMerchantsEventDataObject](FraudWarningCreatedInstalledMerchantsEventDataObject.md)
 - [FraudWarningCreatedInstalledMerchantsEventData](FraudWarningCreatedInstalledMerchantsEventData.md)
@@ -100,6 +102,4 @@
 - [GiftCardCreatedInstalledMerchantsEvent](GiftCardCreatedInstalledMerchantsEvent.md)
 - [GiftCardUpdatedMerchantEventDataObject](GiftCardUpdatedMerchantEventDataObject.md)
 - [GiftCardRestrictionPreviousAttributes](GiftCardRestrictionPreviousAttributes.md)
-- [GiftCardUpdatedMerchantEventDataPreviousAttributes](GiftCardUpdatedMerchantEventDataPreviousAttributes.md)
-- [GiftCardUpdatedMerchantEventData](GiftCardUpdatedMerchantEventData.md)
 

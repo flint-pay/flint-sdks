@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# LicenseKeyActivationCreatedMerchantEventData to ModifierGroupArchivedMerchantEventRequest
+# LicenseKeyUpdatedInstalledMerchantsEvent to ModifierGroupArchivedMerchantEventDataPreviousAttributes
 
+- [LicenseKeyUpdatedInstalledMerchantsEvent](LicenseKeyUpdatedInstalledMerchantsEvent.md)
+- [LicenseKeyActivationCreatedMerchantEventDataObject](LicenseKeyActivationCreatedMerchantEventDataObject.md)
 - [LicenseKeyActivationCreatedMerchantEventData](LicenseKeyActivationCreatedMerchantEventData.md)
 - [LicenseKeyActivationCreatedMerchantEventRequest](LicenseKeyActivationCreatedMerchantEventRequest.md)
 - [LicenseKeyActivationCreatedMerchantEvent](LicenseKeyActivationCreatedMerchantEvent.md)
@@ -100,6 +102,4 @@
 - [ModifierPreviousAttributes](ModifierPreviousAttributes.md)
 - [TextModifierConfigPreviousAttributes](TextModifierConfigPreviousAttributes.md)
 - [ModifierGroupArchivedMerchantEventDataPreviousAttributes](ModifierGroupArchivedMerchantEventDataPreviousAttributes.md)
-- [ModifierGroupArchivedMerchantEventData](ModifierGroupArchivedMerchantEventData.md)
-- [ModifierGroupArchivedMerchantEventRequest](ModifierGroupArchivedMerchantEventRequest.md)
 

@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# TaxCalculationCallbackTestDeliveryResponse to UpdateCreditNoteRequestInput
+# TaxCalculationCallbackResponse to UpdateCategoryRequestInput
 
+- [TaxCalculationCallbackResponse](TaxCalculationCallbackResponse.md)
+- [TaxCalculationCallbackSigningKey](TaxCalculationCallbackSigningKey.md)
+- [TaxCalculationCallbackSigningKeyRotationResponse](TaxCalculationCallbackSigningKeyRotationResponse.md)
+- [TaxCalculationCallbackTestDelivery](TaxCalculationCallbackTestDelivery.md)
 - [TaxCalculationCallbackTestDeliveryResponse](TaxCalculationCallbackTestDeliveryResponse.md)
 - [TaxCalculationCallbackUpdatedEvent](TaxCalculationCallbackUpdatedEvent.md)
 - [TaxCalculationRequest](TaxCalculationRequest.md)
@@ -98,8 +102,4 @@
 - [UpdateBundleRequestInput](UpdateBundleRequestInput.md)
 - [UpdateCategoryRequest](UpdateCategoryRequest.md)
 - [UpdateCategoryRequestInput](UpdateCategoryRequestInput.md)
-- [UpdateCheckoutSessionRequest](UpdateCheckoutSessionRequest.md)
-- [UpdateCheckoutSessionRequestInput](UpdateCheckoutSessionRequestInput.md)
-- [UpdateCreditNoteRequest](UpdateCreditNoteRequest.md)
-- [UpdateCreditNoteRequestInput](UpdateCreditNoteRequestInput.md)
 

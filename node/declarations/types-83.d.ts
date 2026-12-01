@@ -1,22 +1,31 @@
-import type { MoneyValuePreviousAttributes, MoneyValue } from './types-46.js';
-import type { OrderPaymentAttemptPaymentMethodSavePreviousAttributes } from './types-49.js';
+import type { InventoryActionRequired, Image } from './types-32.js';
+import type { InventoryReservationLine, InventoryReservationOwner } from './types-34.js';
+import type { InventoryRoutingSource, InventoryTransferLine } from './types-35.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
 import type {
-    PaymentAttemptGiftCardRedemptionPreviousAttributes,
-    PaymentAttemptPaymentIntentPreviousAttributes
-} from './types-52.js';
-import type { PaymentErrorSummaryPreviousAttributes, PaymentErrorSummary } from './types-53.js';
-import type { PendingPaymentActionPreviousAttributes, PayoutTraceID } from './types-57.js';
+    PaymentErrorSummary,
+    PaymentAttemptPaymentIntentPreviousAttributes,
+    PaymentErrorSummaryPreviousAttributes
+} from './types-53.js';
 import type {
-    ExpandedPayoutDestinationSummary,
-    ExpandedPayoutSummary,
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
+    ExpandedPayoutDestinationSummary,
+    ExpandedPayoutSummary,
     ExpandedPaymentIntentSummary,
     ExpandedShipmentSummary,
     ExpandedPaymentMethodSummary,
     ExpandedSubscriptionPlanSummary
 } from './types-27.js';
+import type { LicenseKeyRestriction } from './types-41.js';
 import type { MetadataMap } from './types-45.js';
+import type { OrderPaymentAttemptPaymentMethodSave, OrderPaymentAttemptPaymentMethodSavePreviousAttributes } from './types-49.js';
+import type {
+    PaymentAttemptGiftCardRedemption,
+    PaymentAttemptPaymentIntent,
+    PaymentAttemptGiftCardRedemptionPreviousAttributes
+} from './types-52.js';
+import type { PendingPaymentAction, PendingPaymentActionPreviousAttributes, PayoutTraceID } from './types-57.js';
 import type { PaymentRefund } from './types-55.js';
 import type { RefundChargeAllocation } from './types-62.js';
 import type {
@@ -33,7 +42,12 @@ import type {
     ResponseMeta
 } from './types-65.js';
 import type { ReturnPolicyEvaluation, ReturnInspectionLineItem, ReturnLineItemEligibility, ReturnLineItemValue } from './types-66.js';
-import type { ReturnSourceSystem, ReturnResolutionExecutionBlocker, ReturnResolutionLineItem } from './types-68.js';
+import type {
+    ReturnSourceSystem,
+    ReturnResolutionAdjustment,
+    ReturnResolutionExecutionBlocker,
+    ReturnResolutionLineItem
+} from './types-68.js';
 import type {
     BundleComponent,
     AssessInvoiceLateFeeRequestInput,
@@ -42,9 +56,8 @@ import type {
     BuyerCancelReturnRequestInput,
     BuyerCapabilitiesRequestInput
 } from './types-1.js';
-import type { Image } from './types-32.js';
 import type { OrderLineItemModifier } from './types-48.js';
-import type { ReturnReason, ReturnReceiptLineItem, ReturnReplacementLineItem, ReturnResolutionAdjustment } from './types-67.js';
+import type { ReturnReason, ReturnReceiptLineItem, ReturnReplacementLineItem } from './types-67.js';
 import type { SelectedProductOption } from './types-70.js';
 import type { WebhookSnapshotFulfillment, WebhookDeliveryAction } from './types-82.js';
 import type { PlatformFeeRule } from './types-58.js';
@@ -94,13 +107,606 @@ import type {
 import type {
     BuyerCreateReturnPreviewRequestInput,
     BuyerCreateReturnPreviewRequestEligibilityInput,
-    BuyerCreateReturnPreviewRequestResolutionInput,
-    BuyerCreateReturnRequestInput,
-    BuyerCreateReturnResolutionPreviewRequestInput,
-    BuyerInstructionsConfigRequestInput
+    BuyerCreateReturnPreviewRequestResolutionInput
 } from './types-2.js';
-import type { BuyerPauseCapabilityInput, BuyerRetentionOfferRequestInput } from './types-3.js';
-import type { BuyerReturnReplacementLineItemInputBundleInput } from './types-4.js';
+/**
+ * A claim on stock. Quantity moves from held to committed to consumed, and can be released or
+ * reallocated.
+ */
+export type WebhookSnapshotInventoryReservation = {
+    /**
+     * How the reservation ended. adopted when its remaining held stock moved to a delivery
+     * selection. mixed when more than one terminal outcome applied. `null` when the reservation
+     * isn't closed. Value enum: "consumed", "released", "expired", "reallocated", "adopted",
+     * "mixed", null.
+     */
+    "closed_reason"?: "consumed"
+        | "released"
+        | "expired"
+        | "reallocated"
+        | "adopted"
+        | "mixed"
+        | null
+        | (string & {})
+        | null;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * Deadline for held or unconfirmed backordered quantity. While an order payment waits for a
+     * buyer action, this is the earlier of the stock hold deadline and the payment attempt
+     * deadline. Flint can keep stock held while the payment outcome is uncertain. `null` when no
+     * line holds quantity or has unconfirmed backordered quantity. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string | null;
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     */
+    "idempotency_key"?: string | null;
+    /**
+     * Present when the claim needs a merchant action before commerce can continue. Says that an
+     * inventory reservation needs action, with the `reason` and the reservation lines affected.
+     */
+    "inventory_action_required"?: InventoryActionRequired;
+    /**
+     * Unique identifier for this inventory reservation, prefixed `invr_`. Example:
+     * "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "inventory_reservation_id": string;
+    /**
+     * How Flint chooses the Locations that serve the reservation: one fixed Location, an
+     * allocation policy, or a specific policy revision. Where an order, payment link, or
+     * reservation routes inventory from: a fixed Location, an inventory allocation policy, or one
+     * policy revision.
+     */
+    "inventory_routing_source": InventoryRoutingSource;
+    /**
+     * Allocations of the reserved stock, one for each item and Location. [] (Value): {@link
+     * InventoryReservationLine}. One item's location allocation within a reservation.
+     */
+    "lines": Array<InventoryReservationLine>;
+    /**
+     * Who holds the reservation: a `key` you choose, or an order Flint holds the stock for. Who
+     * holds an inventory reservation: either a merchant claim identified by your `key`, or an
+     * order.
+     */
+    "owner": InventoryReservationOwner;
+    /**
+     * Set on a reservation whose claim Flint moved when it rerouted an order: the replacement
+     * reservation that now holds the quantity named in this reservation's reallocated_quantity.
+     * Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "replacement_inventory_reservation_id"?: string;
+    /**
+     * Set on a replacement reservation: the reservation whose claim Flint moved here when it
+     * rerouted an order. This reservation holds the quantity that reservation reports as
+     * reallocated_quantity. Example: "invr_01KEZF7C0041ENRR0C2NF3AP12".
+     */
+    "source_inventory_reservation_id"?: string;
+    /**
+     * active while any held, committed, or backordered quantity remains; closed once none does.
+     * Value enum: "active", "closed".
+     */
+    "status": "active" | "closed" | (string & {});
+    /**
+     * Actions that can change this reservation now. Empty for a closed reservation and for one
+     * Flint holds for an order. Resending targets already applied succeeds in any status. Computed
+     * when Flint produced this response or event, so replays and webhooks keep their original
+     * value. [] enum: "commit", "consume", "release". [] (Value): string. Value enum: "commit",
+     * "consume", "release".
+     */
+    "supported_actions": Array<"commit" | "consume" | "release" | (string & {})>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * The reservation version. Send it as expected_version to reject a write if the reservation
+     * changed. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** Stock moving between locations. */
+export type WebhookSnapshotInventoryTransfer = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "closed_at"?: string;
+    /**
+     * How the transfer ended. `null` when the transfer isn't closed. Value enum: "received",
+     * "canceled", "received_with_cancellation", "returned", "lost", "mixed", null.
+     */
+    "closed_reason"?: "received"
+        | "canceled"
+        | "received_with_cancellation"
+        | "returned"
+        | "lost"
+        | "mixed"
+        | null
+        | (string & {})
+        | null;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "departed_at"?: string;
+    /** ID of the Location the stock goes to. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+    "destination_location_id": string;
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     */
+    "idempotency_key"?: string | null;
+    /**
+     * Unique identifier for this inventory transfer, prefixed `invtr_`. Example:
+     * "invtr_01KEZF7C00HKPTX1QRZ8Y1M6BP".
+     */
+    "inventory_transfer_id": string;
+    /**
+     * Owned collection of transfer lines. Lines have no lifecycle outside this transfer; PATCH
+     * replaces the full collection. [] (Value): {@link InventoryTransferLine}. One line of an
+     * inventory transfer, with its quantities.
+     */
+    "lines": Array<InventoryTransferLine>;
+    /** Free-text note about the transfer. */
+    "note"?: string;
+    /** ID of the Location the stock leaves. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
+    "origin_location_id": string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "received_at"?: string;
+    /**
+     * Where the transfer stands, worked out from the quantities that have left the origin and have
+     * since been received, returned, or reported lost. Value enum: "draft", "in_transit",
+     * "partially_resolved", "closed".
+     */
+    "status": "draft" | "in_transit" | "partially_resolved" | "closed" | (string & {});
+    /**
+     * Actions that can change this transfer now. `depart` and `cancel` need units that haven't
+     * left the origin. `receive`, `return_to_origin`, and `report_loss` need units in transit.
+     * Empty once the transfer is closed. [] enum: "depart", "receive", "return_to_origin",
+     * "report_loss", "cancel". [] (Value): string. Value enum: "depart", "receive",
+     * "return_to_origin", "report_loss", "cancel".
+     */
+    "supported_actions": Array<"depart" | "receive" | "return_to_origin" | "report_loss" | "cancel" | (string & {})>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/**
+ * A recorded offline payment against an invoice. Its amount contributes to invoice paid_money
+ * while recorded. Reversing it restores outstanding_money, or written_off_money if the invoice was
+ * written off. A payment can cover principal and late fees. Manual payments are separate from
+ * online payment attempts.
+ */
+export type WebhookSnapshotInvoiceManualPayment = {
+    /**
+     * Full amount received, including any principal and late fees covered. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     */
+    "idempotency_key"?: string | null;
+    /** The invoice this payment was recorded against. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
+    "invoice_id": string;
+    /**
+     * Stable payment ID. IDs begin with omp_. Gift card loads funded by this payment expose this
+     * value as source.order_manual_payment_id. Example: "omp_01KEZF7C007J18203RBJKB9TYE".
+     */
+    "invoice_manual_payment_id": string;
+    /** Note about the offline payment, up to 4096 characters. minLength: 1. maxLength: 4096. */
+    "note"?: string;
+    /**
+     * Caller-owned check, wire, or bank reference, stored unmodified. minLength: 1. maxLength:
+     * 255.
+     */
+    "payment_reference"?: string;
+    /** When the payment was received. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "received_at": string;
+    /**
+     * Note supplied when reversing the payment. Present only when reversed and a note was
+     * supplied. minLength: 1. maxLength: 4096.
+     */
+    "reversal_note"?: string;
+    /**
+     * When the payment was reversed. Present only when reversed. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "reversed_at"?: string;
+    /**
+     * Whether the payment is recorded or has been reversed in full. Value enum: "recorded",
+     * "reversed".
+     */
+    "status": "recorded" | "reversed" | (string & {});
+    /**
+     * Lifecycle actions Flint accepts for this resource now, based on stored state. Independent of
+     * the caller's permissions; each action still requires its route's scope. Always [] when no
+     * action is available. [] enum: "reverse". [] (Value): string. Value enum: "reverse".
+     */
+    "supported_actions": Array<"reverse" | (string & {})>;
+};
+/** An attempt to collect payment for an invoice. */
+export type WebhookSnapshotInvoicePaymentAttempt = {
+    /**
+     * When the attempt was canceled. An attempt canceled with its checkout session before payment
+     * started may not have it. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "canceled_at"?: string;
+    /**
+     * When cancellation of this attempt was last requested. It stays set when the payment
+     * processor refuses the cancellation or the payment settles first, so read status and
+     * canceled_at for the outcome. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "cancellation_requested_at"?: string;
+    /**
+     * The hosted or headless checkout session the buyer pays through. Absent for automatic
+     * charges. Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     */
+    "checkout_session_id"?: string;
+    /**
+     * The amount this attempt collects: the outstanding balance, or the targeted schedule entry's
+     * outstanding amount. Monetary amount represented as integer minor units plus an ISO 4217
+     * currency code.
+     */
+    "expected_amount_money": MoneyValue;
+    /**
+     * When a checkout attempt expires, matching its checkout session. Absent for automatic
+     * charges. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "expires_at"?: string;
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Buyer sessions on routes
+     * shared with merchants get `null`. `/v1/me` responses do not include this field.
+     */
+    "idempotency_key"?: string | null;
+    /** The invoice this attempt collects. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4". */
+    "invoice_id": string;
+    /** Flint invoice payment attempt ID. Example: "invpa_01KEZF7C00PMWEDPAYYEKDTPBX". */
+    "invoice_payment_attempt_id": string;
+    /**
+     * The schedule entry this attempt collects. Absent when the attempt collects the invoice
+     * balance. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+    /**
+     * Why the payment failed. Present only when status is failed. A summary of why a payment
+     * attempt failed, with a normalized error code, a message, the failure time, and remediation.
+     */
+    "last_payment_error"?: PaymentErrorSummary;
+    /**
+     * The payment intent behind this attempt. Absent until payment starts, such as a hosted
+     * attempt the buyer hasn't paid yet. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
+     */
+    "payment_intent_id"?: string;
+    /**
+     * How the attempt collects: card, including Apple Pay, Google Pay, and Affirm, or ACH debit.
+     * Value enum: "card", "ach_debit", "gift_card".
+     */
+    "rail": "card" | "ach_debit" | "gift_card" | (string & {});
+    /**
+     * When this attempt first settled successfully. Duplicate payment notifications preserve this
+     * timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "settled_at"?: string;
+    /** When the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "started_at"?: string;
+    /**
+     * Current payment attempt status. succeeded means this attempt completed successfully, even if
+     * the invoice still has an outstanding balance. invoice_payment_attempt.succeeded reports that
+     * completion. Value enum: "open", "succeeded", "failed", "canceled", "expired", "processing".
+     */
+    "status": "open" | "succeeded" | "failed" | "canceled" | "expired" | "processing" | (string & {});
+    /**
+     * Lifecycle actions accepted now. An open or processing attempt can be canceled; the payment
+     * processor can still refuse cancellation. [] enum: "cancel". [] (Value): string. Value enum:
+     * "cancel".
+     */
+    "supported_actions": Array<"cancel" | (string & {})>;
+    /**
+     * When this attempt last changed. Duplicate payment notifications preserve this timestamp.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "updated_at": string;
+};
+/** A license key issued to a buyer, with its display suffix. */
+export type WebhookSnapshotLicenseKey = {
+    /** Maximum active installations. Null when activations are unlimited. Format: int32. */
+    "activation_limit": number | null;
+    /** Number of currently active installations. Format: int32. */
+    "active_activation_count": number;
+    /**
+     * ID of the component in the order line's bundle_components that this key was issued for. Null
+     * when the key belongs to a non-bundle order line or a subscription line. Example:
+     * "bunc_01KEZF7C00CQASEZGAPEANTGD1".
+     */
+    "bundle_component_id"?: string | null;
+    /** When the license key was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The linked customer. Present only when `expand` includes `customer`; `null` when expanded
+     * and there is no related customer. anyOf[1] (Value): {@link ExpandedCustomerSummary}. A
+     * customer's summary fields, returned in place of a customer ID when the customer is expanded.
+     * anyOf[2] (Value): null.
+     */
+    "customer"?: ((ExpandedCustomerSummary) | (null));
+    /**
+     * The current customer of the owning order or subscription. Null when the order has no linked
+     * customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string | null;
+    /**
+     * When the key expires. Null when no expiry is set. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "expires_at": string | null;
+    /** Last four characters of the assigned key. Null when the key is awaiting assignment. */
+    "key_last4": string | null;
+    /** Unique license key ID with the lk_ prefix. Example: "lk_01KEZF7C000QD7VJ83G43V0NSN". */
+    "license_key_id": string;
+    /**
+     * The source pool ID. Null when the key is generated. Example:
+     * "lkp_01KEZF7C00AQV1X2DPWG2NXS7H".
+     */
+    "license_key_pool_id": string | null;
+    /**
+     * Merchant-defined key-value pairs. Caller-owned key-value data stored on a resource. Keys
+     * starting with flint_ are reserved for Flint and are not returned. Writes follow the limits
+     * on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
+     * them.
+     */
+    "metadata": MetadataMap;
+    /**
+     * The linked order. Present only when `expand` includes `order`; `null` when expanded and
+     * there is no related order. anyOf[1] (Value): {@link ExpandedOrderSummary}. An order's
+     * summary fields, including status, payment and refund status, and pricing and settlement
+     * amounts, returned when the order is expanded. anyOf[2] (Value): null.
+     */
+    "order"?: ((ExpandedOrderSummary) | (null));
+    /**
+     * The owning order or the order that started the subscription. Null when a subscription has no
+     * starting order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string | null;
+    /**
+     * The owning order line. Null when the key belongs to a subscription line. Example:
+     * "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string | null;
+    /**
+     * The product ID. For a bundle key, this identifies the component's product. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id": string;
+    /**
+     * Restrictions currently in force. [] (Value): {@link LicenseKeyRestriction}. One occurrence
+     * of a cause keeping the key disabled.
+     */
+    "restrictions": Array<LicenseKeyRestriction>;
+    /** How the key was supplied. Value enum: "generated", "pool". */
+    "source": "generated" | "pool" | (string & {});
+    /**
+     * Whether the key is usable. Expiry takes effect at expires_at. Value enum: "pending",
+     * "active", "disabled", "expired".
+     */
+    "status": "pending" | "active" | "disabled" | "expired" | (string & {});
+    /**
+     * The owning subscription. Null when the key belongs to an order line. Example:
+     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
+     */
+    "subscription_id": string | null;
+    /**
+     * The owning subscription line. Null when the key belongs to an order line. Example:
+     * "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     */
+    "subscription_line_item_id": string | null;
+    /**
+     * Lifecycle actions currently available for this key. [] enum: "disable", "reinstate". []
+     * (Value): string. Value enum: "disable", "reinstate".
+     */
+    "supported_actions": Array<"disable" | "reinstate" | (string & {})>;
+    /**
+     * The key's position on the owning line, starting at 1. For a bundle line, keys are numbered
+     * in bundle_components order. Use bundle_component_id to identify the component. Format:
+     * int32.
+     */
+    "unit_ordinal": number;
+    /**
+     * When the license key version last changed. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "updated_at": string;
+    /**
+     * The product variant ID. For a bundle key, this identifies the component's variant. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+/** An attempt to pay an order. */
+export type WebhookSnapshotOrderPaymentAttempt = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "completed_at"?: string;
+    /**
+     * The outstanding balance this attempt was started to collect, fixed when it started. For an
+     * order that gift cards partly cover, it includes the gift card part. Later changes to the
+     * order's balance don't change it, and a resume request that sends
+     * `expected_outstanding_money` is compared with this amount. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "expected_outstanding_money": MoneyValue;
+    /**
+     * Gift cards this attempt holds or has redeemed, one entry per card. Each amount is reserved
+     * while the attempt is open and is taken from the card when the attempt succeeds. A failed or
+     * canceled attempt releases it. Empty when no gift card is used. [] (Value): {@link
+     * PaymentAttemptGiftCardRedemption}. A gift card redemption made as part of an order payment
+     * attempt, with the amount, tip, and gift card.
+     */
+    "gift_card_redemptions": Array<PaymentAttemptGiftCardRedemption>;
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Buyer sessions on routes
+     * shared with merchants get `null`. `/v1/me` responses do not include this field.
+     */
+    "idempotency_key"?: string | null;
+    /**
+     * Whether the attempt can continue through PayOrder with action: resume and this
+     * order_payment_attempt_id after any pending client action is complete. If false, check status
+     * before starting another payment; the attempt may still be in progress.
+     */
+    "is_resumable": boolean;
+    /**
+     * The concluded failure of a payment leg that failed this attempt. Absent for non-payment
+     * failures. A summary of why a payment attempt failed, with a normalized error code, a
+     * message, the failure time, and remediation.
+     */
+    "last_payment_error"?: PaymentErrorSummary;
+    /**
+     * Whether the attempt collects the order's balance, saves a payment method without charging
+     * it, or settles the order without a processor payment. Value enum: "payment", "setup",
+     * "settlement".
+     */
+    "mode": "payment" | "setup" | "settlement" | (string & {});
+    /**
+     * The order this payment attempt collects money for or saves a payment method for. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * Unique identifier for this order payment attempt, prefixed `opat_`. Example:
+     * "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
+     */
+    "order_payment_attempt_id": string;
+    /**
+     * The payment intents this attempt collects through, each with its amount, status, tip, and
+     * latest error. Empty for an attempt that collects no processor payment, such as a setup, or
+     * an order that gift cards or return credit settle alone. [] (Value): {@link
+     * PaymentAttemptPaymentIntent}. A payment intent used as one leg of an order payment attempt,
+     * with its amount, status, tip, and latest error.
+     */
+    "payment_intents": Array<PaymentAttemptPaymentIntent>;
+    /**
+     * Reports only a checkout buyer's skipped save when the pay request sent save_payment_method:
+     * true and the attempt paid without saving the payment method. A merchant save has no entry
+     * here; read payment_source.card.payment_method_id on the payment intent. A card typed into
+     * checkout and saved has no entry here; read payment_method_save on the checkout session for a
+     * card waiting for confirmation. What became of the buyer's save_payment_method. The payment
+     * does not depend on it.
+     */
+    "payment_method_save"?: OrderPaymentAttemptPaymentMethodSave;
+    /**
+     * Steps the buyer must finish in your client before the attempt can continue, such as
+     * authentication. Empty when none is pending. Complete them, then resume the attempt. []
+     * (Value): {@link PendingPaymentAction}. Client-side action required before continuing a
+     * payment. Resume an order through PayOrder with order_payment_attempt_id, or continue a
+     * standalone PaymentIntent through its confirm endpoint without a replacement credential.
+     */
+    "pending_actions": Array<PendingPaymentAction>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "started_at"?: string;
+    /**
+     * Where the attempt is in collecting payment or saving a payment method.
+     * `partially_succeeded`, `succeeded`, `failed`, `canceled`, and `expired` are final. Value
+     * enum: "processing", "requires_action", "requires_capture", "partially_succeeded",
+     * "succeeded", "failed", "expired", "canceled".
+     */
+    "status": "processing"
+        | "requires_action"
+        | "requires_capture"
+        | "partially_succeeded"
+        | "succeeded"
+        | "failed"
+        | "expired"
+        | "canceled"
+        | (string & {});
+    /**
+     * Non-payment reason an attempt failed, was canceled, or expired. Failed attempts with an
+     * unmapped non-payment reason report other. Canceled and expired attempts include a reason
+     * only when it adds information beyond status. New values may be added. Value enum:
+     * "authorization_canceled", "canceled_on_reader", "reader_unavailable",
+     * "coupon_reservation_failed", "gift_card_hold_acquisition_failed", "invalid_payment_source",
+     * "inventory_unavailable", "order_changed_before_payment", "order_payment_customer_mismatch",
+     * "other", "payment_authorization_canceled", "payment_authorization_expired",
+     * "payment_confirmation_rejected", "payment_link_capacity_claim_failed",
+     * "payment_link_capacity_validation_failed", "payment_method_activation_pending",
+     * "payment_method_required", "payment_option_not_allowed", "payment_option_unavailable",
+     * "payment_returned", "payment_source_binding_failed", "payment_source_conflict",
+     * "payment_source_not_updatable", "payment_source_ownership_mismatch", "rate_limit_exceeded",
+     * "resource_guarantee_failed", "setup_action_unavailable", "setup_hold_acquisition_failed",
+     * "setup_result_incomplete", "tip_allocation_sync_failed",
+     * "zero_balance_hold_acquisition_failed".
+     */
+    "status_reason"?: "authorization_canceled"
+        | "canceled_on_reader"
+        | "reader_unavailable"
+        | "coupon_reservation_failed"
+        | "gift_card_hold_acquisition_failed"
+        | "invalid_payment_source"
+        | "inventory_unavailable"
+        | "order_changed_before_payment"
+        | "order_payment_customer_mismatch"
+        | "other"
+        | "payment_authorization_canceled"
+        | "payment_authorization_expired"
+        | "payment_confirmation_rejected"
+        | "payment_link_capacity_claim_failed"
+        | "payment_link_capacity_validation_failed"
+        | "payment_method_activation_pending"
+        | "payment_method_required"
+        | "payment_option_not_allowed"
+        | "payment_option_unavailable"
+        | "payment_returned"
+        | "payment_source_binding_failed"
+        | "payment_source_conflict"
+        | "payment_source_not_updatable"
+        | "payment_source_ownership_mismatch"
+        | "rate_limit_exceeded"
+        | "resource_guarantee_failed"
+        | "setup_action_unavailable"
+        | "setup_hold_acquisition_failed"
+        | "setup_result_incomplete"
+        | "tip_allocation_sync_failed"
+        | "zero_balance_hold_acquisition_failed"
+        | (string & {});
+    /**
+     * Lifecycle actions accepted now. Cancel is available during collection until a payment leg
+     * succeeds. Attempts applying their outcome to the order and terminal attempts list no
+     * actions. Always present with merchant credentials. [] enum: "cancel". [] (Value): string.
+     * Value enum: "cancel".
+     */
+    "supported_actions"?: Array<"cancel" | (string & {})>;
+};
 export type WebhookSnapshotOrderPaymentAttemptPreviousAttributes = {
     /**
      * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
@@ -3527,9 +4133,3 @@ export declare function makeBuyerCapabilitiesRequest(value: InputValue<BuyerCapa
 export declare function makeBuyerCreateReturnPreviewRequest(value: InputValue<BuyerCreateReturnPreviewRequestInput>): Model<BuyerCreateReturnPreviewRequestInput>;
 export declare function makeBuyerCreateReturnPreviewRequestEligibility(value: InputValue<BuyerCreateReturnPreviewRequestEligibilityInput>): Model<BuyerCreateReturnPreviewRequestEligibilityInput>;
 export declare function makeBuyerCreateReturnPreviewRequestResolution(value: InputValue<BuyerCreateReturnPreviewRequestResolutionInput>): Model<BuyerCreateReturnPreviewRequestResolutionInput>;
-export declare function makeBuyerCreateReturnRequest(value: InputValue<BuyerCreateReturnRequestInput>): Model<BuyerCreateReturnRequestInput>;
-export declare function makeBuyerCreateReturnResolutionPreviewRequest(value: InputValue<BuyerCreateReturnResolutionPreviewRequestInput>): Model<BuyerCreateReturnResolutionPreviewRequestInput>;
-export declare function makeBuyerInstructionsConfigRequest(value: InputValue<BuyerInstructionsConfigRequestInput>): Model<BuyerInstructionsConfigRequestInput>;
-export declare function makeBuyerPauseCapability(value: InputValue<BuyerPauseCapabilityInput>): Model<BuyerPauseCapabilityInput>;
-export declare function makeBuyerRetentionOfferRequest(value: InputValue<BuyerRetentionOfferRequestInput>): Model<BuyerRetentionOfferRequestInput>;
-export declare function makeBuyerReturnReplacementLineItemInputBundle(value: InputValue<BuyerReturnReplacementLineItemInputBundleInput>): Model<BuyerReturnReplacementLineItemInputBundleInput>;

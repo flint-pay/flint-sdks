@@ -1,7 +1,7 @@
-import { d11157 as c0, d11164 as c1, d11165 as c2 } from '../descriptors/data/536.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
-import { d11157 as d11157 } from '../descriptors/data/536.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d11168 as c0, d11175 as c1, d11176 as c2 } from '../descriptors/data/536.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d11168 as d11168 } from '../descriptors/data/536.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d11157;
+const read = d11168;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["RiskPredicateNodeInRequest"]:c0(),["SharedCodec587"]:c1(),["SharedCodec588"]:c2()}); }
 export { codec as _validate };

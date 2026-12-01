@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ModifierGroupArchivedMerchantEvent to DeliveryChargeTaxCalculationRequestPreviousAttributes
+# ModifierGroupArchivedMerchantEventData to OrderTaxAttentionPreviousAttributes
 
+- [ModifierGroupArchivedMerchantEventData](ModifierGroupArchivedMerchantEventData.md)
+- [ModifierGroupArchivedMerchantEventRequest](ModifierGroupArchivedMerchantEventRequest.md)
 - [ModifierGroupArchivedMerchantEvent](ModifierGroupArchivedMerchantEvent.md)
 - [ModifierGroupArchivedInstalledMerchantsEventDataObject](ModifierGroupArchivedInstalledMerchantsEventDataObject.md)
 - [ModifierGroupArchivedInstalledMerchantsEventDataPreviousAttributes](ModifierGroupArchivedInstalledMerchantsEventDataPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [ExpandedSubscriptionSummaryPreviousAttributes](ExpandedSubscriptionSummaryPreviousAttributes.md)
 - [ExpandedSubscriptionPlanSummaryPreviousAttributes](ExpandedSubscriptionPlanSummaryPreviousAttributes.md)
 - [OrderTaxAttentionPreviousAttributes](OrderTaxAttentionPreviousAttributes.md)
-- [OrderTaxCallbackEvaluationPreviousAttributes](OrderTaxCallbackEvaluationPreviousAttributes.md)
-- [DeliveryChargeTaxCalculationRequestPreviousAttributes](DeliveryChargeTaxCalculationRequestPreviousAttributes.md)
 

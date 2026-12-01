@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PublicPaymentLinkLineItemsItemCustomVariableMinUnitPriceMoney to RetryOrderEditRefundResult
+# PublicPaymentLinkLineItemsItemCustomVariableInventoryAvailability to ResolvedPaymentLinkCheckout
 
+- [PublicPaymentLinkLineItemsItemCustomVariableInventoryAvailability](PublicPaymentLinkLineItemsItemCustomVariableInventoryAvailability.md)
+- [PublicPaymentLinkLineItemsItemCustomVariableMaxUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomVariableMaxUnitPriceMoney.md)
 - [PublicPaymentLinkLineItemsItemCustomVariableMinUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomVariableMinUnitPriceMoney.md)
 - [PublicPaymentLinkLineItemsItemCustomVariableResolvedPriceRangeMaxUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomVariableResolvedPriceRangeMaxUnitPriceMoney.md)
 - [PublicPaymentLinkLineItemsItemCustomVariableResolvedPriceRangeMinUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomVariableResolvedPriceRangeMinUnitPriceMoney.md)
@@ -100,6 +102,4 @@
 - [BuyerSubscriptionRenewalResult](BuyerSubscriptionRenewalResult.md)
 - [SubscriptionRenewalResult](SubscriptionRenewalResult.md)
 - [ResolvedPaymentLinkCheckout](ResolvedPaymentLinkCheckout.md)
-- [ResolvedShopCheckout](ResolvedShopCheckout.md)
-- [RetryOrderEditRefundResult](RetryOrderEditRefundResult.md)
 

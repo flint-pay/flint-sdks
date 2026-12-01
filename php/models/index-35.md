@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# UpdateInvoiceQuickPayRequestInput to WebhookEventSourceInput
+# UpdateInventoryTransferRequestInput to WebhookEventListResponseInput
 
+- [UpdateInventoryTransferRequestInput](UpdateInventoryTransferRequestInput.md)
+- [UpdateInvoicePaymentTermRequestInput](UpdateInvoicePaymentTermRequestInput.md)
 - [UpdateInvoiceQuickPayRequestInput](UpdateInvoiceQuickPayRequestInput.md)
 - [UpdateInvoiceRequestInput](UpdateInvoiceRequestInput.md)
 - [UpdateLicenseKeyPoolRequestInput](UpdateLicenseKeyPoolRequestInput.md)
@@ -100,6 +102,4 @@
 - [WebhookEndpointWithSecretResponseInput](WebhookEndpointWithSecretResponseInput.md)
 - [WebhookEventInput](WebhookEventInput.md)
 - [WebhookEventListResponseInput](WebhookEventListResponseInput.md)
-- [WebhookEventResponseInput](WebhookEventResponseInput.md)
-- [WebhookEventSourceInput](WebhookEventSourceInput.md)
 

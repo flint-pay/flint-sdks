@@ -17,7 +17,7 @@ import type { CreatePromotionRequestInput } from './types-13.js';
 import type { CategoriesDeleteParams, CatalogSalePrice } from './types-5.js';
 import type { DisputesAcceptParams } from './types-27.js';
 import type { UpdatePromotionRequestInput } from './types-80.js';
-import type { TextModifierRequest, ThemeConfig } from './types-78.js';
+import type { TextModifierRequest, ThemeConfig, TextModifierConfigRequest } from './types-78.js';
 import type { Image } from './types-32.js';
 import type { InventoryAvailability } from './types-33.js';
 import type { QuantityPriceBreak } from './types-62.js';
@@ -28,9 +28,54 @@ import type { PaymentLinkCustomField, PaymentLinkEventConfig, PaymentLinkLineIte
 import type { CheckoutTheme } from './types-7.js';
 import type { PaymentLinkSubscriptionPreview } from './types-55.js';
 import type { BundleComponentVariantSummary } from './types-1.js';
-import type { TextModifierConfigRequest } from './types-77.js';
 import type { ReturnPolicyRevisionRequest, ReturnPolicyRevisionRequestInput } from './types-66.js';
-import type { GetReturnPolicyResponse } from './types-29.js';
+/** The `repeating` variant of `PromotionRecurrence`. */
+export type PromotionRecurrenceRepeating = ({
+    /**
+     * Number of charged payments for repeating recurrence. Omit for once and forever. minimum: 1.
+     */
+    "period_count": number;
+    /**
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum:
+     * "repeating".
+     */
+    "type": "repeating" | (string & {});
+})
+    & ({
+    /**
+     * Apply the promotion to period_count charged subscription payments. Value enum: "repeating".
+     */
+    "type": unknown;
+    /**
+     * Number of charged payments for repeating recurrence. Omit for once and forever. minimum: 1.
+     */
+    "period_count": number;
+});
+export type PromotionRecurrenceRepeatingPreviousAttributes = ({
+    /**
+     * Number of charged payments for repeating recurrence. Omit for once and forever. anyOf[1]
+     * (Value): integer. Number of charged payments for repeating recurrence. Omit for once and
+     * forever. minimum: 1. anyOf[2] (Value): null.
+     */
+    "period_count"?: ((number) | (null));
+    /**
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum:
+     * "repeating". anyOf[1] (Value): string. Use once for the first charged payment, repeating for
+     * a fixed number of charged payments, or forever for every payment. period_count is required
+     * only for repeating. Value enum: "repeating". anyOf[2] (Value): null.
+     */
+    "type"?: (("repeating" | (string & {})) | (null));
+})
+    & ({
+    /**
+     * Apply the promotion to period_count charged subscription payments. Value enum: "repeating".
+     * anyOf[1] (Value): any. Apply the promotion to period_count charged subscription payments.
+     * Value enum: "repeating". anyOf[2] (Value): null.
+     */
+    "type"?: ((unknown) | (null) | (unknown));
+});
 /** The `repeating` variant of `PromotionRecurrence`. */
 export type PromotionRecurrenceRepeatingRequestInput = ({
     /**
@@ -2889,32 +2934,4 @@ export type PublishReturnPolicyRevisionRequestInput = {
      * window, approval and resolution modes, shipping, and restocking fee.
      */
     "revision": ReturnPolicyRevisionRequestInput;
-};
-export type PublishReturnPolicyRevisionResponse = GetReturnPolicyResponse;
-/**
- * A gift card issued for one unit of a purchased order line item, with its last four code
- * characters and any card it replaced.
- */
-export type PurchasedGiftCard = {
-    /**
-     * ID of the gift card issued for the purchased unit. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "gift_card_id": string;
-    /** Last four characters of the card's current code. */
-    "last4": string;
-    /**
-     * ID of the card that this card replaces. Set when restoring reversed value needed a
-     * replacement card. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
-     */
-    "original_gift_card_id"?: string;
-    /**
-     * What restored the reversed value onto a replacement card. Value enum: "manual_recollection",
-     * "processor_recollection".
-     */
-    "restoration_reason"?: "manual_recollection" | "processor_recollection" | (string & {});
-    /**
-     * Which unit of the line item's quantity this card was issued for, starting at 1. Format:
-     * int64. minimum: 1.
-     */
-    "unit_ordinal": number;
 };

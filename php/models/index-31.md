@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# SelectableErrorResourceInput to SubscriptionCancellationDetailsInput
+# SelectableErrorResourceInput to SubscriptionCanceledInstalledMerchantsEventInput
 
 - [SelectableErrorResourceInput](SelectableErrorResourceInput.md)
 - [SelectableOrderPaymentIntentInput](SelectableOrderPaymentIntentInput.md)
@@ -54,6 +54,8 @@
 - [SignedWebhookEndpointDeliveryResponseInput](SignedWebhookEndpointDeliveryResponseInput.md)
 - [SignWebhookEndpointDeliveryRequestInput](SignWebhookEndpointDeliveryRequestInput.md)
 - [SimulateDisputeRequestInput](SimulateDisputeRequestInput.md)
+- [SimulateMerchantRequestInput](SimulateMerchantRequestInput.md)
+- [SimulatePaymentMethodRequestInput](SimulatePaymentMethodRequestInput.md)
 - [SimulateReaderRequestInput](SimulateReaderRequestInput.md)
 - [SinglePackageCreateInputCreatedInput](SinglePackageCreateInputCreatedInput.md)
 - [SinglePackageCreateInputShippedInput](SinglePackageCreateInputShippedInput.md)
@@ -100,6 +102,4 @@
 - [SubscriptionBillingStartInputScheduledInput](SubscriptionBillingStartInputScheduledInput.md)
 - [SubscriptionBillingStartRequestInput](SubscriptionBillingStartRequestInput.md)
 - [SubscriptionCanceledInstalledMerchantsEventInput](SubscriptionCanceledInstalledMerchantsEventInput.md)
-- [SubscriptionCanceledMerchantEventInput](SubscriptionCanceledMerchantEventInput.md)
-- [SubscriptionCancellationDetailsInput](SubscriptionCancellationDetailsInput.md)
 

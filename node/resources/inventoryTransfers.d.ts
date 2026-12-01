@@ -83,7 +83,7 @@ export {
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeReceiveInventoryTransferRequest } from '../declarations/types-94.js';
 export { makeReportInventoryTransferLossRequest, makeReturnInventoryTransferToOriginRequest } from '../declarations/types-95.js';
-export { makeUpdateInventoryTransferRequest } from '../declarations/types-97.js';
+export { makeUpdateInventoryTransferRequest } from '../declarations/types-98.js';
 export interface InventoryTransfersResource {
     /**
  * Cancels requested quantity that hasn't departed. Call it only when cancel is in

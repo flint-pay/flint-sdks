@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# WebhookEventTypeInput to GiftCardResponse
+# WebhookEventResponseInput to TaxCalculationCallbackConnectionCheckResponse
 
+- [WebhookEventResponseInput](WebhookEventResponseInput.md)
+- [WebhookEventSourceInput](WebhookEventSourceInput.md)
 - [WebhookEventTypeInput](WebhookEventTypeInput.md)
 - [WebhookEventTypeListResponseInput](WebhookEventTypeListResponseInput.md)
 - [WebhookInvoiceInput](WebhookInvoiceInput.md)
@@ -100,6 +102,4 @@
 - [DeliveryRateCallbackConnectionCheckResponse](DeliveryRateCallbackConnectionCheckResponse.md)
 - [TicketResponse](TicketResponse.md)
 - [TaxCalculationCallbackConnectionCheckResponse](TaxCalculationCallbackConnectionCheckResponse.md)
-- [CheckoutSessionResponse](CheckoutSessionResponse.md)
-- [GiftCardResponse](GiftCardResponse.md)
 

@@ -5,9 +5,29 @@ import type {
     CredentialProvider,
     WorkloadIdentityOptions
 } from '../runtime.js';
-import type { WaiveInvoiceLateFeeRequestInput, WaiveReturnLineInspectionRequestInput, VerifiedWebhook } from './types-81.js';
+import type {
+    UpdateTicketRequestInput,
+    UpdateWebhookEndpointRequestInput,
+    UpdateWorkloadIdentityRequestInput,
+    ValidateLicenseKeyRequestInput,
+    VerifyMerchantSignupRequestInput,
+    VerifyReturnReceiptLineItemRequestInput,
+    VoidPackageRequestInput,
+    VoidShipmentRequestInput,
+    WaiveInvoiceLateFeeRequestInput,
+    WaiveReturnLineInspectionRequestInput,
+    VerifiedWebhook
+} from './types-81.js';
 import type { WebhookSigningMethodInput } from './types-82.js';
 import type { WeightRequestInput, WorkloadIdentityClaimConditionRequestInput, WebhookVerificationOptions } from './types-83.js';
+export declare function makeUpdateTicketRequest(value: InputValue<UpdateTicketRequestInput>): Model<UpdateTicketRequestInput>;
+export declare function makeUpdateWebhookEndpointRequest(value: InputValue<UpdateWebhookEndpointRequestInput>): Model<UpdateWebhookEndpointRequestInput>;
+export declare function makeUpdateWorkloadIdentityRequest(value: InputValue<UpdateWorkloadIdentityRequestInput>): Model<UpdateWorkloadIdentityRequestInput>;
+export declare function makeValidateLicenseKeyRequest(value: InputValue<ValidateLicenseKeyRequestInput>): Model<ValidateLicenseKeyRequestInput>;
+export declare function makeVerifyMerchantSignupRequest(value: InputValue<VerifyMerchantSignupRequestInput>): Model<VerifyMerchantSignupRequestInput>;
+export declare function makeVerifyReturnReceiptLineItemRequest(value: InputValue<VerifyReturnReceiptLineItemRequestInput>): Model<VerifyReturnReceiptLineItemRequestInput>;
+export declare function makeVoidPackageRequest(value: InputValue<VoidPackageRequestInput>): Model<VoidPackageRequestInput>;
+export declare function makeVoidShipmentRequest(value: InputValue<VoidShipmentRequestInput>): Model<VoidShipmentRequestInput>;
 export declare function makeWaiveInvoiceLateFeeRequest(value: InputValue<WaiveInvoiceLateFeeRequestInput>): Model<WaiveInvoiceLateFeeRequestInput>;
 export declare function makeWaiveReturnLineInspectionRequest(value: InputValue<WaiveReturnLineInspectionRequestInput>): Model<WaiveReturnLineInspectionRequestInput>;
 export declare function makeWebhookSigningMethod(value: InputValue<WebhookSigningMethodInput>): Model<WebhookSigningMethodInput>;

@@ -1,5 +1,13 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    PaymentLinkPaymentConfigInput,
+    PaymentLinkPaymentPatchRequestInput,
+    PaymentLinkRedirectsPatchRequestInput,
+    PaymentLinkResolvePrefillRequestInput,
+    PaymentLinkThemeConfigInput,
+    PaymentLinkThemePatchRequestInput
+} from './types-55.js';
+import type {
     PaymentSettingsPatchInput,
     PaymentSourceCredentialInput,
     PaymentSourceCredentialPaymentMethodInput,
@@ -22,10 +30,10 @@ import type {
     ProcessExistingReturnRequestInput,
     ProductImportEntryRequestInput,
     ProductVariantRequestInput,
-    ProductVariantSelectedOptionRequestInput,
-    PromotionAmountOffMethodRequestInput
+    ProductVariantSelectedOptionRequestInput
 } from './types-59.js';
 import type {
+    PromotionAmountOffMethodRequestInput,
     PromotionApplicationMethodPatchInput,
     PromotionApplicationMethodRequestInput,
     PromotionBuyXGetYMethodRequestInput,
@@ -64,19 +72,15 @@ import type {
     RefreshCustomerSessionRequestInput,
     RefundAdjustmentAuditInput,
     RefundAdjustmentReasonRequestInput,
-    RefundChargeInput,
-    RefundDestinationsInput
+    RefundChargeInput
 } from './types-62.js';
-import type {
-    RefundLineItemInput,
-    RefundLineItemAdjustmentInInput,
-    RefundLineItemAdjustmentRefundInInput,
-    RefundTaxBreakdownRefundInInput,
-    RefundTenderAllocationInputGiftCardRedemptionInput,
-    RefundTenderAllocationInputPaymentIntentInput,
-    RefundTenderAllocationRequestInput,
-    ReleaseFulfillmentHoldRequestInput
-} from './types-63.js';
+import type { RefundDestinationsInput, RefundLineItemInput, RefundLineItemAdjustmentInInput } from './types-63.js';
+export declare function makePaymentLinkPaymentConfig(value: InputValue<PaymentLinkPaymentConfigInput>): Model<PaymentLinkPaymentConfigInput>;
+export declare function makePaymentLinkPaymentPatchRequest(value: InputValue<PaymentLinkPaymentPatchRequestInput>): Model<PaymentLinkPaymentPatchRequestInput>;
+export declare function makePaymentLinkRedirectsPatchRequest(value: InputValue<PaymentLinkRedirectsPatchRequestInput>): Model<PaymentLinkRedirectsPatchRequestInput>;
+export declare function makePaymentLinkResolvePrefillRequest(value: InputValue<PaymentLinkResolvePrefillRequestInput>): Model<PaymentLinkResolvePrefillRequestInput>;
+export declare function makePaymentLinkThemeConfig(value: InputValue<PaymentLinkThemeConfigInput>): Model<PaymentLinkThemeConfigInput>;
+export declare function makePaymentLinkThemePatchRequest(value: InputValue<PaymentLinkThemePatchRequestInput>): Model<PaymentLinkThemePatchRequestInput>;
 export declare function makePaymentSettingsPatch(value: InputValue<PaymentSettingsPatchInput>): Model<PaymentSettingsPatchInput>;
 export declare function makePaymentSourceCredential(value: InputValue<Exclude<PaymentSourceCredentialInput & object, readonly unknown[]>>): Model<Exclude<PaymentSourceCredentialInput & object, readonly unknown[]>>;
 export declare function makePaymentSourceCredential(value: InputValue<PaymentSourceCredentialInput>): Model<PaymentSourceCredentialInput>;
@@ -139,9 +143,3 @@ export declare function makeRefundCharge(value: InputValue<RefundChargeInput>): 
 export declare function makeRefundDestinations(value: InputValue<RefundDestinationsInput>): Model<RefundDestinationsInput>;
 export declare function makeRefundLineItem(value: InputValue<RefundLineItemInput>): Model<RefundLineItemInput>;
 export declare function makeRefundLineItemAdjustmentIn(value: InputValue<RefundLineItemAdjustmentInInput>): Model<RefundLineItemAdjustmentInInput>;
-export declare function makeRefundLineItemAdjustmentRefundIn(value: InputValue<RefundLineItemAdjustmentRefundInInput>): Model<RefundLineItemAdjustmentRefundInInput>;
-export declare function makeRefundTaxBreakdownRefundIn(value: InputValue<RefundTaxBreakdownRefundInInput>): Model<RefundTaxBreakdownRefundInInput>;
-export declare function makeRefundTenderAllocationInputGiftCardRedemption(value: InputValue<RefundTenderAllocationInputGiftCardRedemptionInput>): Model<RefundTenderAllocationInputGiftCardRedemptionInput>;
-export declare function makeRefundTenderAllocationInputPaymentIntent(value: InputValue<RefundTenderAllocationInputPaymentIntentInput>): Model<RefundTenderAllocationInputPaymentIntentInput>;
-export declare function makeRefundTenderAllocationRequest(value: InputValue<RefundTenderAllocationRequestInput>): Model<RefundTenderAllocationRequestInput>;
-export declare function makeReleaseFulfillmentHoldRequest(value: InputValue<ReleaseFulfillmentHoldRequestInput>): Model<ReleaseFulfillmentHoldRequestInput>;

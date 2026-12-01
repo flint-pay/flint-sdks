@@ -56,7 +56,8 @@ export type { MetadataRequestInput, MetadataMap } from '../declarations/types-45
 export type { TextModifierRequestInput, TextModifierRequest } from '../declarations/types-78.js';
 export type { SubscribedLineRequestModelInput } from '../declarations/types-72.js';
 export type { DimensionsRequestInput } from '../declarations/types-26.js';
-export type { RefundChargeInput, RefundDestinationsInput, ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { RefundChargeInput, ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { RefundDestinationsInput } from '../declarations/types-63.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
@@ -72,21 +73,24 @@ export {
     makeGiftCardPurchaseRecipientRequest,
     makeImageReferenceRequest
 } from '../declarations/types-90.js';
-export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-91.js';
 export {
+    makeLineItemFulfillmentOriginRequestModel,
+    makeLineItemFulfillmentRequestModel,
     makeMetadataRequest,
     makeMoneyValue,
     makeOrderDraftLineItemInventoryDemandRequest,
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftLineItemTaxRequestModel,
     makeOrderDraftTaxComponentRequestModel,
-    makeOrderDraftTaxJurisdictionRequestModel,
+    makeOrderDraftTaxJurisdictionRequestModel
+} from '../declarations/types-92.js';
+export {
     makeOrderEditPreviewRequest,
     makeOrderEditRemovalRequest,
     makeOrderLineItemModifierInputCatalogRequest,
-    makeOrderLineItemModifierInputTextRequest
-} from '../declarations/types-92.js';
-export { makeOrderLineItemModifierRequestModel } from '../declarations/types-93.js';
+    makeOrderLineItemModifierInputTextRequest,
+    makeOrderLineItemModifierRequestModel
+} from '../declarations/types-93.js';
 export { makeRefundCharge, makeRefundDestinations } from '../declarations/types-94.js';
 export { makeSubscribedLineRequestModel } from '../declarations/types-96.js';
 export { makeTextModifierRequest } from '../declarations/types-97.js';

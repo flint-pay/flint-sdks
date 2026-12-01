@@ -63,8 +63,7 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-62.j
 export type { UpdateInventoryAllocationPolicyRequestInput } from '../declarations/types-79.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateInventoryAllocationPolicyRequest } from '../declarations/types-86.js';
-export { makeInventoryAllocationPolicyConfigurationRequest } from '../declarations/types-90.js';
-export { makeInventoryAllocationPolicyLocation } from '../declarations/types-91.js';
+export { makeInventoryAllocationPolicyConfigurationRequest, makeInventoryAllocationPolicyLocation } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
 export { makeUpdateInventoryAllocationPolicyRequest } from '../declarations/types-97.js';
 export interface InventoryAllocationPoliciesResource {

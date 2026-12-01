@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# TaxComponentRequestRequestInput to UpdateInvoicePaymentTermRequestInput
+# TaxComponentRequestModelInput to UpdateInventoryReservationRequestInput
 
+- [TaxComponentRequestModelInput](TaxComponentRequestModelInput.md)
+- [TaxComponentRequestPreviousAttributesInput](TaxComponentRequestPreviousAttributesInput.md)
 - [TaxComponentRequestRequestInput](TaxComponentRequestRequestInput.md)
 - [TaxConnectionInput](TaxConnectionInput.md)
 - [TaxConnectionDisclosureInput](TaxConnectionDisclosureInput.md)
@@ -100,6 +102,4 @@
 - [UpdateInventoryItemRequestInput](UpdateInventoryItemRequestInput.md)
 - [UpdateInventoryLevelRequestInput](UpdateInventoryLevelRequestInput.md)
 - [UpdateInventoryReservationRequestInput](UpdateInventoryReservationRequestInput.md)
-- [UpdateInventoryTransferRequestInput](UpdateInventoryTransferRequestInput.md)
-- [UpdateInvoicePaymentTermRequestInput](UpdateInvoicePaymentTermRequestInput.md)
 

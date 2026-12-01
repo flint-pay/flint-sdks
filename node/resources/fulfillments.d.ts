@@ -145,9 +145,10 @@ export type {
 export type { UpdatePickupFulfillmentDetailsInput } from '../declarations/types-80.js';
 export type { UpdateServiceFulfillmentDetailsInput } from '../declarations/types-81.js';
 export { makeAcceptFulfillmentRequest, makeAddressRequest } from '../declarations/types-83.js';
-export { makeCancelFulfillmentRequest, makeCompleteFulfillmentRequest } from '../declarations/types-84.js';
-export { makeCreateDeliveryFulfillmentDetails, makeCreateDigitalFulfillmentDetails } from '../declarations/types-85.js';
+export { makeCancelFulfillmentRequest } from '../declarations/types-84.js';
+export { makeCompleteFulfillmentRequest, makeCreateDeliveryFulfillmentDetails } from '../declarations/types-85.js';
 export {
+    makeCreateDigitalFulfillmentDetails,
     makeCreateFulfillmentRequest,
     makeCreateFulfillmentRequestDigital,
     makeCreateFulfillmentRequestLocalDelivery,
@@ -179,8 +180,7 @@ export {
     makeMoneyValue
 } from '../declarations/types-92.js';
 export { makePackageCreateInputCreated, makePackageCreateInputShipped, makePackageCreateRequest } from '../declarations/types-93.js';
-export { makeReleaseFulfillmentHoldRequest } from '../declarations/types-94.js';
-export { makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-95.js';
+export { makeReleaseFulfillmentHoldRequest, makeReturnShipmentLineItemAllocationRequest } from '../declarations/types-95.js';
 export {
     makeScheduleFulfillmentRequest,
     makeSinglePackageCreateInputCreated,

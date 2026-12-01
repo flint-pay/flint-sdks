@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PartnerAppPlatformReserve to SubscribedLine
+# PartnerAppPlatformUsage to PurchasedGiftCard
 
+- [PartnerAppPlatformUsage](PartnerAppPlatformUsage.md)
+- [PartnerAppPlatformLimits](PartnerAppPlatformLimits.md)
 - [PartnerAppPlatformReserve](PartnerAppPlatformReserve.md)
 - [PartnerAppPlatformTermsAcceptance](PartnerAppPlatformTermsAcceptance.md)
 - [PartnerAppPlatform](PartnerAppPlatform.md)
@@ -100,6 +102,4 @@
 - [LineItemInventoryDemand](LineItemInventoryDemand.md)
 - [LineItemInventorySnapshot](LineItemInventorySnapshot.md)
 - [PurchasedGiftCard](PurchasedGiftCard.md)
-- [OrderLineItemRefundable](OrderLineItemRefundable.md)
-- [SubscribedLine](SubscribedLine.md)
 

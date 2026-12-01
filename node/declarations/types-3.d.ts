@@ -7,13 +7,7 @@ import type {
     BuyerExpandedPaymentIntentSummaryPreviousAttributes,
     BuyerExpandedOrderSummary
 } from './types-2.js';
-import type {
-    ResponseMeta,
-    ReturnHandoffRequirementLineItem,
-    ReturnFinancialSummary,
-    ReturnEligibilitySelection,
-    ReturnExchangeVariant
-} from './types-65.js';
+import type { ResponseMeta, ReturnFinancialSummary, ReturnEligibilitySelection, ReturnExchangeVariant } from './types-65.js';
 import type { BuyerAction, BundleComponent } from './types-1.js';
 import type {
     BuyerSetupCollection,
@@ -46,7 +40,7 @@ import type {
     OrderLineSubscriptionOfferSummary,
     OrderPaymentAttemptPaymentMethodSave
 } from './types-49.js';
-import type { PricingAmounts } from './types-59.js';
+import type { PricingAmounts, PricePreviewSchedule } from './types-59.js';
 import type { TicketedEvent, TextModifierRequest } from './types-78.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
 import type { CategoryReference, CardDetails } from './types-5.js';
@@ -54,9 +48,9 @@ import type { Dimensions } from './types-26.js';
 import type { GiftCardPurchaseSnapshot } from './types-31.js';
 import type { Image } from './types-32.js';
 import type { LineItemInventorySnapshot } from './types-41.js';
-import type { PurchasedGiftCard } from './types-61.js';
+import type { PurchasedGiftCard } from './types-62.js';
 import type { SelectedProductOption } from './types-70.js';
-import type { SubscribedLine } from './types-72.js';
+import type { SubscribedLine, StripeClientSetup } from './types-72.js';
 import type { Weight } from './types-83.js';
 import type { PaymentAttemptGiftCardRedemption } from './types-52.js';
 import type { PendingPaymentAction } from './types-57.js';
@@ -64,15 +58,18 @@ import type { DeliveryChargeTaxCalculationRequest } from './types-19.js';
 import type { TaxBreakdown } from './types-76.js';
 import type { TaxReverseCharge } from './types-77.js';
 import type { Address } from './types-0.js';
+import type {
+    ReturnHandoffRequirementLineItem,
+    ReturnLineItemValue,
+    ReturnLineItemDecisionProposal,
+    ReturnPolicyAdjustmentProposal
+} from './types-66.js';
 import type { PaymentErrorSummary, PaymentFulfillmentHold } from './types-53.js';
 import type { PaymentSourceSummary } from './types-56.js';
 import type { PaymentMethodConsent } from './types-55.js';
-import type { StripeClientSetup } from './types-71.js';
-import type { PricePreviewSchedule } from './types-58.js';
 import type { ExpandedCustomerSummary } from './types-27.js';
 import type { RefundLineItemAllocation, RefundTaxBreakdownRefund, RefundTenderAllocation } from './types-63.js';
 import type { ReturnReasonSummary } from './types-67.js';
-import type { ReturnLineItemValue, ReturnLineItemDecisionProposal, ReturnPolicyAdjustmentProposal } from './types-66.js';
 /** A page of `BuyerLicenseKeyActivation` objects. */
 export type BuyerLicenseKeyActivationListResponse = {
     /**

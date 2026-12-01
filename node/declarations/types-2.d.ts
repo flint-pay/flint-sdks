@@ -46,7 +46,7 @@ import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-5
 import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-56.js';
 import type { SubscriptionIntervalOption } from './types-73.js';
 import type { CardDetails } from './types-5.js';
-import type { StripeClientSetup } from './types-71.js';
+import type { StripeClientSetup } from './types-72.js';
 import type { FulfillmentChargeLink } from './types-28.js';
 import type { FulfillmentRecipient } from './types-29.js';
 import type { PickupFulfillmentDetails } from './types-57.js';

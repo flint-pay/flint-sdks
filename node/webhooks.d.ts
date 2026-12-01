@@ -245,11 +245,11 @@ export type {
     PaymentSplitFailedEvent,
     PaymentSplitSucceededEvent,
     PaymentSplitUpdatedEvent,
-    PayoutDestinationArchivedEvent,
     PayoutCanceledEvent,
     PayoutCreatedEvent
 } from './declarations/types-56.js';
 export type {
+    PayoutDestinationArchivedEvent,
     PayoutDestinationCreatedEvent,
     PayoutDestinationDisabledEvent,
     PayoutDestinationUpdatedEvent,
@@ -257,13 +257,13 @@ export type {
     PayoutFailedEvent,
     PayoutReversedEvent,
     PayoutSucceededEvent,
-    PayoutUpdatedEvent,
-    PlatformFeeCanceledEvent
+    PayoutUpdatedEvent
 } from './declarations/types-57.js';
 export type {
     PlatformFeePayoutCreatedEvent,
     PlatformFeePayoutFailedEvent,
     PlatformFeePayoutSucceededEvent,
+    PlatformFeeCanceledEvent,
     PlatformFeeCreatedEvent,
     PlatformFeeSucceededEvent,
     PlatformFeeUpdatedEvent,
@@ -310,8 +310,8 @@ export type {
     ReturnReopenedEvent
 } from './declarations/types-67.js';
 export type { ReturnResolutionCreatedEvent, ReturnResolutionUpdatedEvent, ReturnUpdatedEvent } from './declarations/types-68.js';
-export type { ShipmentCreatedEvent, ShipmentUpdatedEvent, ShopArchivedEvent } from './declarations/types-70.js';
-export type { ShopCreatedEvent, ShopUpdatedEvent } from './declarations/types-71.js';
+export type { ShipmentCreatedEvent, ShipmentUpdatedEvent } from './declarations/types-70.js';
+export type { ShopArchivedEvent, ShopCreatedEvent, ShopUpdatedEvent } from './declarations/types-71.js';
 export type {
     SubscriptionDeliveryMigrationCompletedEvent,
     SubscriptionDeliveryPauseUpcomingEvent,
@@ -338,13 +338,9 @@ export type {
     SubscriptionCycleSkippedEvent,
     SubscriptionDeliveryActionRequiredEvent
 } from './declarations/types-72.js';
+export type { SubscriptionReactivatedEvent, SubscriptionRenewalUpcomingEvent, SubscriptionResumedEvent } from './declarations/types-75.js';
 export type {
-    SubscriptionReactivatedEvent,
-    SubscriptionRenewalUpcomingEvent,
-    SubscriptionResumedEvent,
-    SubscriptionTrialEndingEvent
-} from './declarations/types-75.js';
-export type {
+    SubscriptionTrialEndingEvent,
     SubscriptionUpdatedEvent,
     TaxCalculationCallbackActivatedEvent,
     TaxCalculationCallbackArchivedEvent,

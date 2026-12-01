@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# TippingSettingsSmartTipMoneyOptionsItem to PublicPaymentLinkLineItemsItemCustomVariableMaxUnitPriceMoney
+# TaxDefaultCalculation to PublicPaymentLinkLineItemsItemCustomFixed
 
+- [TaxDefaultCalculation](TaxDefaultCalculation.md)
+- [TaxSettings](TaxSettings.md)
 - [TippingSettingsSmartTipMoneyOptionsItem](TippingSettingsSmartTipMoneyOptionsItem.md)
 - [TippingSettings](TippingSettings.md)
 - [Settings](Settings.md)
@@ -100,6 +102,4 @@
 - [PublicPaymentLinkLineItemsItemCustomFixedTax](PublicPaymentLinkLineItemsItemCustomFixedTax.md)
 - [PublicPaymentLinkLineItemsItemCustomFixedUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedUnitPriceMoney.md)
 - [PublicPaymentLinkLineItemsItemCustomFixed](PublicPaymentLinkLineItemsItemCustomFixed.md)
-- [PublicPaymentLinkLineItemsItemCustomVariableInventoryAvailability](PublicPaymentLinkLineItemsItemCustomVariableInventoryAvailability.md)
-- [PublicPaymentLinkLineItemsItemCustomVariableMaxUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomVariableMaxUnitPriceMoney.md)
 

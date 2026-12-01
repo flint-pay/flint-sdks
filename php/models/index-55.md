@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# BuyerReturnPreviewResponseDataEligibilityResolutionBuyerRefundAmountMoney to PartnerAppCredentialPublicKey
+# BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItem to PartnerAppWithSecret
 
+- [BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItem](BuyerReturnPreviewResponseDataEligibilityResolutionAdjustmentsItem.md)
+- [BuyerReturnPreviewResponseDataEligibilityResolutionBuyerPaymentAmountMoney](BuyerReturnPreviewResponseDataEligibilityResolutionBuyerPaymentAmountMoney.md)
 - [BuyerReturnPreviewResponseDataEligibilityResolutionBuyerRefundAmountMoney](BuyerReturnPreviewResponseDataEligibilityResolutionBuyerRefundAmountMoney.md)
 - [BuyerReturnPreviewResponseDataEligibilityResolutionCreditAdjustmentMoney](BuyerReturnPreviewResponseDataEligibilityResolutionCreditAdjustmentMoney.md)
 - [BuyerReturnPreviewResponseDataEligibilityResolutionDeductionMoney](BuyerReturnPreviewResponseDataEligibilityResolutionDeductionMoney.md)
@@ -100,6 +102,4 @@
 - [Package](Package.md)
 - [PackageItem](PackageItem.md)
 - [PartnerAppWithSecret](PartnerAppWithSecret.md)
-- [PartnerAppCredentialJWKSURL](PartnerAppCredentialJWKSURL.md)
-- [PartnerAppCredentialPublicKey](PartnerAppCredentialPublicKey.md)
 

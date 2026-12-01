@@ -50,11 +50,10 @@ import type {
     PaymentLinkCustomTextConfigInput,
     PaymentLinkEventConfigRequestInput,
     PaymentLinkLegalConfigInput,
-    PaymentLinkLineItemRequestInput,
-    PaymentLinkPaymentConfigInput
+    PaymentLinkLineItemRequestInput
 } from './types-54.js';
 import type { ThemeConfig } from './types-78.js';
-import type { PaymentLinkThemeConfigInput } from './types-55.js';
+import type { PaymentLinkPaymentConfigInput, PaymentLinkThemeConfigInput } from './types-55.js';
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
 import type { ResponseMeta, ReturnEligibilitySelection, ReturnEligibilitySelectionRequestInput } from './types-65.js';
 import type {
@@ -81,11 +80,13 @@ import type {
 } from './types-61.js';
 import type { CreateSmartReaderRequest, CreateSmartReaderRequestInput } from './types-14.js';
 import type { CreateTapToPayReaderRequest, CreateTapToPayReaderRequestInput } from './types-15.js';
-import type { RefundCharge, RefundDestinations, RefundChargeInput, RefundDestinationsInput } from './types-62.js';
+import type { RefundCharge, RefundChargeInput } from './types-62.js';
 import type {
+    RefundDestinations,
     RefundLineItem,
     RefundTaxBreakdownRefundIn,
     RefundTenderAllocationRequest,
+    RefundDestinationsInput,
     RefundLineItemInput,
     RefundTaxBreakdownRefundInInput,
     RefundTenderAllocationRequestInput,

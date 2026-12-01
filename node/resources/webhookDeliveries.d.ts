@@ -5,9 +5,7 @@ import type {
     WebhookDeliveriesCreateParams,
     WebhookDeliveriesGetParams,
     WebhookDeliveriesListAttemptsParams,
-    WebhookDeliveriesListParams
-} from '../declarations/types-81.js';
-import type {
+    WebhookDeliveriesListParams,
     WebhookDeliveriesResendParams,
     WebhookDelivery,
     WebhookDeliveryAction,
@@ -34,26 +32,24 @@ export type {
 } from '../runtime.js';
 export type {
     WebhookDeliveriesCreateParams,
-    WebhookDeliveriesGetParams,
-    WebhookDeliveriesListParams,
-    WebhookDeliveriesListAttemptsParams
-} from '../declarations/types-81.js';
-export type {
-    RequestOptions,
-    ResourceReference,
-    ResendWebhookDeliveryRequestInput,
-    ResendWebhookDeliveryRequest
-} from '../declarations/types-64.js';
-export type {
     WebhookDelivery,
     WebhookDeliveryResponse,
+    WebhookDeliveriesGetParams,
+    WebhookDeliveriesListParams,
     WebhookDeliveryListResponse,
+    WebhookDeliveriesListAttemptsParams,
     WebhookDeliveryAttemptListResponse,
     WebhookDeliveryAttempt,
     WebhookDeliveriesResendParams,
     WebhookDeliveryAction,
     WebhookDeliveryActionResponse
 } from '../declarations/types-82.js';
+export type {
+    RequestOptions,
+    ResourceReference,
+    ResendWebhookDeliveryRequestInput,
+    ResendWebhookDeliveryRequest
+} from '../declarations/types-64.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateWebhookDeliveryRequestInput, Credentials, CreateWebhookDeliveryRequest } from '../declarations/types-15.js';

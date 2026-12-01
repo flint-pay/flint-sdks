@@ -102,10 +102,9 @@ export {
     makeDeliveryAddressRequest,
     makeDeliveryBuyerLocationInputAddress,
     makeDeliveryBuyerLocationInputCoordinate,
-    makeDeliveryBuyerLocationRequest,
-    makeDeliveryCoordinateRequest
+    makeDeliveryBuyerLocationRequest
 } from '../declarations/types-88.js';
-export { makeDeliveryInventoryAssignmentRequest } from '../declarations/types-89.js';
+export { makeDeliveryCoordinateRequest, makeDeliveryInventoryAssignmentRequest } from '../declarations/types-89.js';
 export { makeDeliveryWindowRequest } from '../declarations/types-90.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export interface DeliveryQuotesResource {

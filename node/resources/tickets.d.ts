@@ -66,7 +66,7 @@ export type { UpdateTicketRequestInput, UpdateTicketRequest } from '../declarati
 export { makeCheckInTicketRequest } from '../declarations/types-84.js';
 export { makeLookupTicketRequest, makeMoneyValue } from '../declarations/types-92.js';
 export { makeTicketVersionRequest } from '../declarations/types-97.js';
-export { makeUpdateTicketRequest } from '../declarations/types-98.js';
+export { makeUpdateTicketRequest } from '../declarations/types-99.js';
 export interface TicketsResource {
     /**
  * Admits an issued ticket. Concurrent check-ins of one ticket admit it once: the others return 409

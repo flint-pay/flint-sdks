@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# PromotionArchivedInstalledMerchantsEvent to ReaderArchivedMerchantEventRequest
+# PromotionArchivedInstalledMerchantsEventData to ReaderArchivedMerchantEventDataPreviousAttributes
 
+- [PromotionArchivedInstalledMerchantsEventData](PromotionArchivedInstalledMerchantsEventData.md)
+- [PromotionArchivedInstalledMerchantsEventSource](PromotionArchivedInstalledMerchantsEventSource.md)
 - [PromotionArchivedInstalledMerchantsEvent](PromotionArchivedInstalledMerchantsEvent.md)
 - [PromotionCreatedMerchantEventDataObjectApplicationMethodPercentOffRecurrenceOnce](PromotionCreatedMerchantEventDataObjectApplicationMethodPercentOffRecurrenceOnce.md)
 - [PromotionCreatedMerchantEventDataObjectApplicationMethodPercentOffRecurrenceRepeating](PromotionCreatedMerchantEventDataObjectApplicationMethodPercentOffRecurrenceRepeating.md)
@@ -100,6 +102,4 @@
 - [ReaderArchivedMerchantEventDataObject](ReaderArchivedMerchantEventDataObject.md)
 - [ReaderConnectivityPreviousAttributes](ReaderConnectivityPreviousAttributes.md)
 - [ReaderArchivedMerchantEventDataPreviousAttributes](ReaderArchivedMerchantEventDataPreviousAttributes.md)
-- [ReaderArchivedMerchantEventData](ReaderArchivedMerchantEventData.md)
-- [ReaderArchivedMerchantEventRequest](ReaderArchivedMerchantEventRequest.md)
 

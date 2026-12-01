@@ -1,8 +1,8 @@
-import { d11202 as c0, d11203 as c1 } from '../descriptors/data/538.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
-import { d7948 as c2 } from '../descriptors/data/337.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
-import { d7948 as d7948 } from '../descriptors/data/337.js?sdk=1a04db2176c0dc3e9575cf8fe0574f9adc9b504bf74d10cc0a1998b9eb10cfaa';
+import { d11213 as c0, d11214 as c1 } from '../descriptors/data/538.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d7957 as c2 } from '../descriptors/data/337.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import { d7957 as d7957 } from '../descriptors/data/337.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d7948;
+const read = d7957;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3155"]:c0(),["SharedCodec3156"]:c1(),["TaxSettingsRequest"]:c2()}); }
 export { codec as _validate };

@@ -111,6 +111,7 @@ export type {
     OrderTaxLocationInputPostalCodeInput,
     OrderTaxLocationPostalAddressRequestInput,
     OrderTaxLocationInputFullAddressInput,
+    OrderTaxLocationFullAddressRequestInput,
     OrderTaxUpdateRequestInput,
     OrderTaxLocationPostalAddressRequest
 } from '../declarations/types-50.js';
@@ -145,7 +146,6 @@ export type {
     OrderCalculatedChargeTaxRequestInput,
     OrderChargeInputAmountInput,
     OrderChargeInputPercentInput,
-    OrderEditLineAddition,
     OrderEditChargeRefund,
     OrderCalculatedChargeTax,
     OrderCalculatedLineItemTax,
@@ -176,7 +176,6 @@ export type {
     OrderTaxExemptionInputCustomerInput,
     OrderTaxExemptionInputNoneInput,
     OrderTaxExemptionInputOrderInput,
-    OrderTaxLocationFullAddressRequestInput,
     OrderPaymentAttemptPaymentMethodSave,
     OrderLineSubscriptionOfferSummary,
     OrderPaymentIntentSelectionInput,
@@ -250,6 +249,7 @@ export type {
     OrderLineItemModifierInputCatalogRequestInput,
     OrderLineItemModifierInputTextRequestInput,
     OrderEditRemovalRequestInput,
+    OrderEditLineAddition,
     OrderEditLineRemoval,
     OrderLineItemFulfillmentQuantities,
     OrderLineItemFulfillmentRequirements,
@@ -271,12 +271,7 @@ export type {
 export type { ClientOptions, CloseOrderRequestInput } from '../declarations/types-8.js';
 export type { ManualDiscountRequestInput } from '../declarations/types-42.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
-export type {
-    PromotionRefRequestInput,
-    PromotionRefInputPromotionIDInput,
-    PromotionRefInputPromotionCodeInput,
-    PurchasedGiftCard
-} from '../declarations/types-61.js';
+export type { PromotionRefRequestInput, PromotionRefInputPromotionIDInput, PromotionRefInputPromotionCodeInput } from '../declarations/types-61.js';
 export type {
     AuthMode,
     BuyerAction,
@@ -369,10 +364,10 @@ export type {
 export type {
     ReadinessMerchantAccountSession,
     RefundChargeInput,
-    RefundDestinationsInput,
     Refund,
     RefundChargeAllocation,
     RefundAdjustmentReason,
+    PurchasedGiftCard,
     ReaderPaymentSourceTipInput,
     ReaderPaymentSourceTip
 } from '../declarations/types-62.js';
@@ -388,15 +383,15 @@ export type {
     PaymentSourceCredentialReaderInput,
     PaymentSplitRequestInput
 } from '../declarations/types-56.js';
-export type { SubscriptionIntervalOption } from '../declarations/types-73.js';
 export type {
-    SubscriptionPlanLineItem,
-    SubscriptionPlanLineItemVariant,
-    SubscriptionPlanLineItemBundle,
-    SubscriptionPlanLineItemCustom
-} from '../declarations/types-74.js';
+    SubscriptionIntervalOption,
+    SubscriptionDeliveryDestinationRequestInput,
+    SubscriptionDeliveryDestinationInputCustomerAddressInput,
+    SubscriptionDeliveryDestinationInputAddressInput
+} from '../declarations/types-73.js';
+export type { SubscriptionPlanLineItem, SubscriptionPlanLineItemBundle, SubscriptionPlanLineItemCustom } from '../declarations/types-74.js';
 export type { Image, ImageReferenceRequestInput, ImportsCancelParams, ImageReferenceRequest } from '../declarations/types-32.js';
-export type { SubscriptionPlanSwapVariant } from '../declarations/types-75.js';
+export type { SubscriptionPlanSwapVariant, SubscriptionPlanLineItemVariant } from '../declarations/types-75.js';
 export type { DeliveryChargeTaxCalculationRequest, DeliveryChargeTaxCalculationRequestModelInput } from '../declarations/types-19.js';
 export type {
     TaxComponentRequest,
@@ -406,23 +401,11 @@ export type {
     TaxJurisdictionRequestModelInput,
     TaxCalculationRequestRequestInput,
     TaxComponentRequestRequestInput,
-    TaxJurisdictionRequestInput
-} from '../declarations/types-77.js';
-export type {
-    TaxBreakdown,
-    TaxBreakdownPercentage,
-    TaxBreakdownFlatAmount,
+    TaxJurisdictionRequestInput,
     TaxCalculationRequest,
     TaxCalculationRequestModelInput
-} from '../declarations/types-76.js';
-export type {
-    SubscriptionDeliveryDestinationRequestInput,
-    SubscriptionDeliveryDestinationInputCustomerAddressInput,
-    SubscriptionDeliveryDestinationInputAddressInput,
-    SubscribedLineRequestModelInput,
-    StripeTerminalPaymentIntentClientAction,
-    SubscribedLine
-} from '../declarations/types-72.js';
+} from '../declarations/types-77.js';
+export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-76.js';
 export type { DeliverySelectionRecipientRequestInput, DeliverySelectionRecipientRequest } from '../declarations/types-25.js';
 export type {
     LineItemFulfillmentRequestModelInput,
@@ -439,6 +422,14 @@ export type {
     GiftCardPurchaseRecipientPatchRequestInput
 } from '../declarations/types-31.js';
 export type {
+    SubscribedLineRequestModelInput,
+    StripePaymentClientAction,
+    StripeSetupIntentClientAction,
+    StripeTerminalPaymentIntentClientAction,
+    SubscribedLine
+} from '../declarations/types-72.js';
+export type {
+    RefundDestinationsInput,
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
     RefundLineItemAdjustment,
@@ -449,10 +440,10 @@ export type {
     RefundUnissuedGiftCardRecovery
 } from '../declarations/types-63.js';
 export type { PaymentRefund } from '../declarations/types-55.js';
-export type { SplitReversalReference, StripePaymentClientAction, StripeSetupIntentClientAction } from '../declarations/types-71.js';
+export type { SplitReversalReference } from '../declarations/types-71.js';
 export type { PlatformFeeRequestInput, PlatformFeeMoneyInput } from '../declarations/types-58.js';
-export type { UpdateOrderRequestInput } from '../declarations/types-80.js';
-export type { UpdateOrderChargeRequestInput, UpdateLineItemRequestInput } from '../declarations/types-79.js';
+export type { UpdateOrderRequestInput, UpdateOrderChargeRequestInput } from '../declarations/types-80.js';
+export type { UpdateLineItemRequestInput } from '../declarations/types-79.js';
 export {
     makeAddLineItemsRequest,
     makeAddOrderChargeRequest,
@@ -472,9 +463,7 @@ export {
     makeCreateOrderDiscount,
     makeCreateOrderDiscountManual,
     makeCreateOrderDiscountPromotion,
-    makeCreateOrderEditRequest
-} from '../declarations/types-86.js';
-export {
+    makeCreateOrderEditRequest,
     makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
@@ -487,11 +476,11 @@ export {
 export {
     makeCustomerTaxExemptionCoverageAllStatesRequest,
     makeCustomerTaxExemptionCoverageRequest,
-    makeCustomerTaxExemptionCoverageStatesRequest,
-    makeDeliveryChargeTaxCalculationRequestModel
+    makeCustomerTaxExemptionCoverageStatesRequest
 } from '../declarations/types-88.js';
-export { makeDeliverySelectionRecipientRequest } from '../declarations/types-89.js';
+export { makeDeliveryChargeTaxCalculationRequestModel } from '../declarations/types-89.js';
 export {
+    makeDeliverySelectionRecipientRequest,
     makeDimensionsRequest,
     makeGiftCardPurchaseDetailsRequest,
     makeGiftCardPurchaseRecipientPatchRequest,
@@ -502,11 +491,11 @@ export {
     makeInventoryRoutingSourceInputFixedLocation,
     makeInventoryRoutingSourceInputPolicy,
     makeInventoryRoutingSourceInputPolicyRevision,
-    makeInventoryRoutingSourceRequest,
-    makeLineItemFulfillmentOriginRequestModel,
-    makeLineItemFulfillmentRequestModel
+    makeInventoryRoutingSourceRequest
 } from '../declarations/types-91.js';
 export {
+    makeLineItemFulfillmentOriginRequestModel,
+    makeLineItemFulfillmentRequestModel,
     makeManualDiscountRequest,
     makeMetadataPatchRequest,
     makeMetadataRequest,
@@ -524,14 +513,14 @@ export {
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftLineItemTaxRequestModel,
     makeOrderDraftTaxComponentRequestModel,
-    makeOrderDraftTaxJurisdictionRequestModel,
+    makeOrderDraftTaxJurisdictionRequestModel
+} from '../declarations/types-92.js';
+export {
     makeOrderEditRemovalRequest,
     makeOrderGiftCardAllocationAcceptance,
     makeOrderHandoverRequest,
     makeOrderLineItemModifierInputCatalogRequest,
-    makeOrderLineItemModifierInputTextRequest
-} from '../declarations/types-92.js';
-export {
+    makeOrderLineItemModifierInputTextRequest,
     makeOrderLineItemModifierRequestModel,
     makeOrderLineItemTaxAssignment,
     makeOrderPaymentIntentSelection,
@@ -593,10 +582,9 @@ export {
     makeTaxComponentRequestRequest,
     makeTaxJurisdictionRequest,
     makeTaxJurisdictionRequestModel,
-    makeTextModifierRequest,
-    makeUpdateLineItemRequest
+    makeTextModifierRequest
 } from '../declarations/types-97.js';
-export { makeUpdateOrderChargeRequest, makeUpdateOrderRequest } from '../declarations/types-98.js';
+export { makeUpdateLineItemRequest, makeUpdateOrderChargeRequest, makeUpdateOrderRequest } from '../declarations/types-98.js';
 export { makeWeightRequest } from '../declarations/types-99.js';
 export interface OrdersResource {
     /**

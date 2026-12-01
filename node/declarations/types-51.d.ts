@@ -1,15 +1,12 @@
 import type { Package } from './types-50.js';
-import type {
-    ResponseMeta,
-    ReturnHandoffRequirementLineItem,
-    ReturnHandoffRequirementLineItemPreviousAttributes
-} from './types-65.js';
+import type { ResponseMeta } from './types-65.js';
 import type { Dimensions, DimensionsPreviousAttributes } from './types-26.js';
 import type { ExpandedOrderSummary, ExpandedOrderSummaryPreviousAttributes } from './types-27.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
 import type {
     PartnerWebhookEnvelope,
     PartnerAppPlatformProfile,
+    PartnerAppPlatformContact,
     PartnerEnvironmentGrant,
     PartnerEnvironmentGrantPreviousAttributes,
     PartnerAppPlatformCurrentTerms,
@@ -19,6 +16,7 @@ import type {
     PartnerAppPlatformPreviousAttributes,
     PartnerAppPlatformProfilePreviousAttributes
 } from './types-52.js';
+import type { ReturnHandoffRequirementLineItem, ReturnHandoffRequirementLineItemPreviousAttributes } from './types-66.js';
 import type {
     Weight,
     WeightPreviousAttributes,
@@ -43,6 +41,29 @@ import type { UpdatePackageItemRequestInput, UpdatePackageRequestInput } from '.
 import type { VoidPackageRequestInput } from './types-81.js';
 import type { PlatformFeeCap, PlatformFeeCapPreviousAttributes } from './types-58.js';
 import type { WebhookPartnerAppInstall } from './types-82.js';
+/** A page of `Package` objects. */
+export type PackageListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * Package}. A package within a shipment.
+     */
+    "data": Array<Package>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 /** A response containing `Package` data. */
 export type PackageResponse = {
     /**
@@ -3638,22 +3659,4 @@ export type PartnerAppPlatformCapabilityPreviousAttributes = {
      * "inactive". anyOf[2] (Value): null.
      */
     "status"?: (("active" | "inactive" | (string & {})) | (null));
-};
-/** The platform's support contact shown to merchants. */
-export type PartnerAppPlatformContact = {
-    /**
-     * Where the platform's merchants get support. Format: email. maxLength: 320. Example:
-     * "buyer@example.com".
-     */
-    "support_email": string;
-    /**
-     * Support phone number in E.164 format, such as +14155550123. Optional. pattern:
-     * ^\+[1-9][0-9]{1,14}$.
-     */
-    "support_phone"?: string;
-    /**
-     * The platform's website, as an https URL. Format: uri. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "website_url": string;
 };

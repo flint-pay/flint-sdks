@@ -2,8 +2,8 @@ import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { CreateDeveloperSandboxResult } from '../declarations/types-10.js';
 import type { RequestOptions } from '../declarations/types-64.js';
-import type { Sandbox } from '../declarations/types-69.js';
 import type {
+    Sandbox,
     SandboxListResponse,
     SandboxResponse,
     SandboxWithAPIKeyResponse,
@@ -32,6 +32,7 @@ export type {
     SandboxesCreateParams,
     SandboxWithAPIKeyResponse,
     SandboxesDeleteParams,
+    Sandbox,
     SandboxResponse,
     SandboxesGetParams,
     SandboxesListParams,
@@ -40,7 +41,6 @@ export type {
 } from '../declarations/types-70.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { CreateDeveloperSandboxResult } from '../declarations/types-10.js';
-export type { Sandbox } from '../declarations/types-69.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateSandboxRequestInput } from '../declarations/types-14.js';

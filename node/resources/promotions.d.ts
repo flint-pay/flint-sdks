@@ -42,11 +42,12 @@ export type {
     PromotionRuleGroup,
     PromotionRule,
     PromotionRuleValue,
+    PromotionRecurrenceRepeating,
     PromotionSchedule,
     PromotionSchedulePatchInput
 } from '../declarations/types-61.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { Promotion, PromotionAmountOffMethodRequestInput, PromotionAmountOffMethod } from '../declarations/types-59.js';
+export type { Promotion, PromotionAmountOffMethod } from '../declarations/types-59.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type {
     PromotionListResponse,
@@ -54,6 +55,7 @@ export type {
     PromotionPercentOffMethodRequestInput,
     PromotionRecurrenceOnceRequestInput,
     PromotionRecurrenceForeverRequestInput,
+    PromotionAmountOffMethodRequestInput,
     PromotionBuyXGetYMethodRequestInput,
     PromotionCodeRequestInput,
     PromotionCombinesWithRequestInput,
@@ -62,7 +64,6 @@ export type {
     PromotionPercentOffMethod,
     PromotionRecurrence,
     PromotionRecurrenceOnce,
-    PromotionRecurrenceRepeating,
     PromotionRecurrenceForever,
     PromotionBuyXGetYMethod,
     PromotionCode,

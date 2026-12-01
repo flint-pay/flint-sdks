@@ -69,14 +69,14 @@ export type { CreateMerchantSignupRequestInput } from '../declarations/types-12.
 export type { VerifyMerchantSignupRequestInput } from '../declarations/types-81.js';
 export type { LicenseKeyVersionRequestInput } from '../declarations/types-41.js';
 export { makeCreateMerchantSignupRequest } from '../declarations/types-86.js';
-export { makeLicenseKeyVersionRequest } from '../declarations/types-91.js';
 export {
+    makeLicenseKeyVersionRequest,
     makeMerchantSignupOwnerRequest,
     makeMerchantSignupTermsAcceptanceRequest,
     makeMerchantSignupVersionRequest,
     makeMoneyValue
 } from '../declarations/types-92.js';
-export { makeVerifyMerchantSignupRequest } from '../declarations/types-98.js';
+export { makeVerifyMerchantSignupRequest } from '../declarations/types-99.js';
 export interface MerchantSignupsResource {
     /**
  * Cancels a `pending` signup and voids its code, so a code email still queued is never sent. A

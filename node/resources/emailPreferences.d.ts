@@ -29,8 +29,7 @@ export type { Credentials } from '../declarations/types-15.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export { makeLookupEmailPreferencesRequest } from '../declarations/types-91.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
+export { makeLookupEmailPreferencesRequest, makeMoneyValue } from '../declarations/types-92.js';
 export interface EmailPreferencesResource {
     /**
  * Reads an address's email preferences without putting it in a URL. Matches after trimming

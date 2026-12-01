@@ -73,7 +73,7 @@ export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-46.js';
-export type { ResponseMeta, ResponseWarning, ReturnHandoffRequirementLineItem } from '../declarations/types-65.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession, QuantityPriceBreakRequestInput, QuotaDetails } from '../declarations/types-62.js';
 export type {
     CreateCustomerImportEntriesRequestInput,
@@ -147,6 +147,7 @@ export type {
     SelectableOrderPaymentIntent
 } from '../declarations/types-70.js';
 export type { PickupFulfillmentDetails } from '../declarations/types-57.js';
+export type { ReturnHandoffRequirementLineItem } from '../declarations/types-66.js';
 export type { Package } from '../declarations/types-50.js';
 export type { CustomDomain, CustomDomainDNSRecord } from '../declarations/types-16.js';
 export type {

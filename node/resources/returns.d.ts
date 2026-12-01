@@ -71,6 +71,8 @@ export type {
     ReturnsWaiveLineItemInspectionParams,
     ReturnSourceSystem,
     ReturnUnverifiedItem,
+    ReturnResolution,
+    ReturnResolutionAdjustment,
     ReturnResolutionExecutionBlocker,
     ReturnResolutionLineItem,
     ReturnResolutionAdjustmentRequestInput,
@@ -98,6 +100,7 @@ export type { DecideReturnResponse, DeleteReturnLineItemResponse, DeferredPromot
 export type { GetReturnResponse, GetReturnLineItemResponse, FulfillmentRecipient } from '../declarations/types-29.js';
 export type {
     ReturnLineItem,
+    ReturnHandoffRequirementLineItem,
     ReturnPolicyEvaluation,
     ReturnPolicyEvaluationLineItem,
     ReturnPolicyAdjustmentProposal,
@@ -117,7 +120,6 @@ export type {
     ReturnFinancialSummary,
     ReturnHandoffRequirement,
     ReturnHandoffDestination,
-    ReturnHandoffRequirementLineItem,
     ReturnDisposition,
     ResponseMeta,
     ResponseWarning
@@ -126,8 +128,6 @@ export type {
     ReturnProcessResult,
     ReturnReceipt,
     ReturnReceiptLineItem,
-    ReturnResolution,
-    ReturnResolutionAdjustment,
     ReturnReplacementLineItem,
     ReturnReason,
     ReturnProcessDecisionInput,
@@ -197,11 +197,13 @@ export type {
     OrderDraftTaxJurisdictionRequestModelInput
 } from '../declarations/types-47.js';
 export { makeAddReturnLineItemRequest } from '../declarations/types-83.js';
-export { makeCancelReturnLineItemRequest, makeCancelReturnRequest, makeCompleteReturnRequest } from '../declarations/types-84.js';
+export { makeCancelReturnLineItemRequest, makeCancelReturnRequest } from '../declarations/types-84.js';
+export { makeCompleteReturnRequest } from '../declarations/types-85.js';
 export { makeCreateReturnRequest } from '../declarations/types-87.js';
 export { makeDecideReturnRequest } from '../declarations/types-88.js';
-export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-91.js';
 export {
+    makeLineItemFulfillmentOriginRequestModel,
+    makeLineItemFulfillmentRequestModel,
     makeMetadataPatchRequest,
     makeMetadataRequest,
     makeMoneyValue,
@@ -225,9 +227,9 @@ export {
     makeReturnReplacementLineItemRequest,
     makeReturnReplacementTaxRequest,
     makeReturnResolutionAdjustmentRequest,
-    makeReturnSourceSystemRequest,
-    makeReturnUnverifiedItem
+    makeReturnSourceSystemRequest
 } from '../declarations/types-95.js';
+export { makeReturnUnverifiedItem } from '../declarations/types-96.js';
 export { makeTextModifierRequest } from '../declarations/types-97.js';
 export { makeUpdateReturnLineItemRequest, makeUpdateReturnRequest } from '../declarations/types-98.js';
 export { makeWaiveReturnLineInspectionRequest } from '../declarations/types-99.js';

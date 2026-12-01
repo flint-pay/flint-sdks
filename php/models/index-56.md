@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# WorkloadIdentityClaimCondition to RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefund
+# PartnerAppCredentialJWKSURL to RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefundTaxMoney
 
+- [PartnerAppCredentialJWKSURL](PartnerAppCredentialJWKSURL.md)
+- [PartnerAppCredentialPublicKey](PartnerAppCredentialPublicKey.md)
 - [WorkloadIdentityClaimCondition](WorkloadIdentityClaimCondition.md)
 - [PartnerAppCredentialWorkloadIdentity](PartnerAppCredentialWorkloadIdentity.md)
 - [PartnerAppCredential](PartnerAppCredential.md)
@@ -100,6 +102,4 @@
 - [RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefundDiscountMoney](RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefundDiscountMoney.md)
 - [RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefundSubtotalMoney](RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefundSubtotalMoney.md)
 - [RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefundTaxMoney](RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefundTaxMoney.md)
-- [RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefundTotalMoney](RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefundTotalMoney.md)
-- [RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefund](RefundWithGiftCardCodesLineItemAllocationsItemAutomaticRefund.md)
 

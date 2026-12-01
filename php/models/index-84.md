@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# InvoiceReminderDueInstalledMerchantsEventSource to InvoiceUpdatedMerchantEventData
+# InvoiceReminderDueInstalledMerchantsEventDataObject to InvoiceUpdatedMerchantEventDataObject
 
+- [InvoiceReminderDueInstalledMerchantsEventDataObject](InvoiceReminderDueInstalledMerchantsEventDataObject.md)
+- [InvoiceReminderDueInstalledMerchantsEventData](InvoiceReminderDueInstalledMerchantsEventData.md)
 - [InvoiceReminderDueInstalledMerchantsEventSource](InvoiceReminderDueInstalledMerchantsEventSource.md)
 - [InvoiceReminderDueInstalledMerchantsEvent](InvoiceReminderDueInstalledMerchantsEvent.md)
 - [InvoiceReopenedMerchantEventDataObjectCollectionBuyerInitiatedPaymentPolicyPaymentOptionLimitsItemMaxTotalMoney](InvoiceReopenedMerchantEventDataObjectCollectionBuyerInitiatedPaymentPolicyPaymentOptionLimitsItemMaxTotalMoney.md)
@@ -100,6 +102,4 @@
 - [InvoiceUpdatedMerchantEventDataObjectPaymentDueDate](InvoiceUpdatedMerchantEventDataObjectPaymentDueDate.md)
 - [InvoiceUpdatedMerchantEventDataObjectPaymentDuePaymentTerms](InvoiceUpdatedMerchantEventDataObjectPaymentDuePaymentTerms.md)
 - [InvoiceUpdatedMerchantEventDataObject](InvoiceUpdatedMerchantEventDataObject.md)
-- [InvoiceUpdatedMerchantEventDataPreviousAttributes](InvoiceUpdatedMerchantEventDataPreviousAttributes.md)
-- [InvoiceUpdatedMerchantEventData](InvoiceUpdatedMerchantEventData.md)
 

@@ -141,8 +141,11 @@ export type {
     PendingPaymentActionPaymentIntentSubject,
     PendingPaymentActionSetupPaymentSourceSubject
 } from '../declarations/types-57.js';
-export type { StripePaymentClientAction, StripeSetupIntentClientAction } from '../declarations/types-71.js';
-export type { StripeTerminalPaymentIntentClientAction } from '../declarations/types-72.js';
+export type {
+    StripePaymentClientAction,
+    StripeSetupIntentClientAction,
+    StripeTerminalPaymentIntentClientAction
+} from '../declarations/types-72.js';
 export type { CustomFieldAnswer, CustomFieldAnswerDropdown, CustomFieldAnswerCheckbox, CustomField } from '../declarations/types-16.js';
 export type { CustomFieldAnswerText, CustomFieldAnswerTextarea, CustomFieldRequestInput } from '../declarations/types-17.js';
 export type { Address, AddressRequestInput, AddressRequest } from '../declarations/types-0.js';
@@ -242,10 +245,10 @@ export {
     makeCheckoutTaxCalculationRequest,
     makeCheckoutTaxConfigRequest,
     makeCheckoutTipConfigRequest,
-    makeCloseCheckoutSessionRequest,
-    makeConfirmCheckoutSessionCustomerVerificationRequest
+    makeCloseCheckoutSessionRequest
 } from '../declarations/types-84.js';
 export {
+    makeConfirmCheckoutSessionCustomerVerificationRequest,
     makeCreateCheckoutSessionConfirmSavedPaymentMethodVerificationRequest,
     makeCreateCheckoutSessionCustomerVerificationRequest,
     makeCreateCheckoutSessionDiscount,
@@ -275,8 +278,12 @@ export {
     makePromotionRefInputPromotionID,
     makePromotionRefRequest
 } from '../declarations/types-94.js';
-export { makeSubscriptionGiftRecipientRequest, makeSubscriptionPlanChangeLineItemRequest } from '../declarations/types-96.js';
-export { makeThemeConfigRequest, makeUpdateCheckoutSessionRequest } from '../declarations/types-97.js';
+export {
+    makeSubscriptionGiftRecipientRequest,
+    makeSubscriptionPlanChangeLineItemRequest,
+    makeThemeConfigRequest,
+    makeUpdateCheckoutSessionRequest
+} from '../declarations/types-97.js';
 export interface CheckoutSessionsResource {
     /**
  * Closes an open checkout session before it expires. For a shop checkout, this also closes its

@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# ReaderArchivedMerchantEvent to ReturnInspectionLineItemPreviousAttributes
+# ReaderArchivedMerchantEventData to ReturnPolicyEvaluationPreviousAttributes
 
+- [ReaderArchivedMerchantEventData](ReaderArchivedMerchantEventData.md)
+- [ReaderArchivedMerchantEventRequest](ReaderArchivedMerchantEventRequest.md)
 - [ReaderArchivedMerchantEvent](ReaderArchivedMerchantEvent.md)
 - [ReaderArchivedInstalledMerchantsEventDataObject](ReaderArchivedInstalledMerchantsEventDataObject.md)
 - [ReaderArchivedInstalledMerchantsEventDataPreviousAttributes](ReaderArchivedInstalledMerchantsEventDataPreviousAttributes.md)
@@ -100,6 +102,4 @@
 - [ReturnLineItemPreviousAttributes](ReturnLineItemPreviousAttributes.md)
 - [ReturnPolicyEvaluationLineItemPreviousAttributes](ReturnPolicyEvaluationLineItemPreviousAttributes.md)
 - [ReturnPolicyEvaluationPreviousAttributes](ReturnPolicyEvaluationPreviousAttributes.md)
-- [ReturnDispositionPreviousAttributes](ReturnDispositionPreviousAttributes.md)
-- [ReturnInspectionLineItemPreviousAttributes](ReturnInspectionLineItemPreviousAttributes.md)
 

@@ -47,7 +47,7 @@ export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js'
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { UpdateDeviceRequestInput } from '../declarations/types-79.js';
-export { makeCreateDeviceRequest } from '../declarations/types-85.js';
+export { makeCreateDeviceRequest } from '../declarations/types-86.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
 export { makeUpdateDeviceRequest } from '../declarations/types-97.js';
 export interface DevicesResource {

@@ -65,14 +65,13 @@ export type { AuthMode } from '../declarations/types-1.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { RotateWebhookSecretRequestInput } from '../declarations/types-69.js';
+export type { RotateWebhookSecretRequestInput } from '../declarations/types-70.js';
 export type { UpdateWebhookEndpointRequestInput } from '../declarations/types-81.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateWebhookEndpointRequest, makeCreateWebhookTestEventRequest } from '../declarations/types-88.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeRotateWebhookSecretRequest, makeSignWebhookEndpointDeliveryRequest } from '../declarations/types-96.js';
-export { makeUpdateWebhookEndpointRequest } from '../declarations/types-98.js';
-export { makeWebhookSigningMethod } from '../declarations/types-99.js';
+export { makeUpdateWebhookEndpointRequest, makeWebhookSigningMethod } from '../declarations/types-99.js';
 export interface WebhookEndpointsResource {
     /**
  * Creates a webhook endpoint. signing_methods defaults to ["jwt"]. A shared secret is issued and

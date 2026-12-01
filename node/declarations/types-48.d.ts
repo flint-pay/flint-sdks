@@ -1,4 +1,4 @@
-import type { MoneyValuePreviousAttributes, MoneyValue, MoneyValueInput } from './types-46.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type {
     OrderEdit,
     OrderEditChargeRefund,
@@ -13,13 +13,8 @@ import type {
 } from './types-47.js';
 import type { ResponseMeta } from './types-65.js';
 import type { CreateOrderLineItemRequest, CreateOrderLineItemRequestInput } from './types-12.js';
-import type {
-    RefundCharge,
-    RefundDestinations,
-    RefundChargeInput,
-    RefundDestinationsInput,
-    PurchasedGiftCardPreviousAttributes
-} from './types-62.js';
+import type { RefundCharge, RefundChargeInput, PurchasedGiftCard, PurchasedGiftCardPreviousAttributes } from './types-62.js';
+import type { RefundDestinations, RefundDestinationsInput } from './types-63.js';
 import type { InputValue } from '../runtime.js';
 import type { MerchantWebhookEnvelope, MetadataMap, MetadataRequestInput } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
@@ -61,12 +56,64 @@ import type { Dimensions, DimensionsPreviousAttributes } from './types-26.js';
 import type { GiftCardPurchaseSnapshot, GiftCardPurchaseSnapshotPreviousAttributes } from './types-31.js';
 import type { Image, ImagePreviousAttributes } from './types-32.js';
 import type { LineItemInventorySnapshot } from './types-41.js';
-import type { PurchasedGiftCard } from './types-61.js';
 import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-70.js';
 import type { SubscribedLine, SubscribedLinePreviousAttributes } from './types-72.js';
 import type { Weight, WeightPreviousAttributes } from './types-83.js';
 import type { LineItemInventorySnapshotPreviousAttributes } from './types-42.js';
-import type { TaxCalculationRequest, TaxCalculationRequestModelInput } from './types-76.js';
+import type { TaxCalculationRequest, TaxCalculationRequestModelInput } from './types-77.js';
+/** An order line added by the enclosing edit, with its value frozen at creation. */
+export type OrderEditLineAddition = {
+    /** The catalog bundle, for a bundle line. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id"?: string;
+    /**
+     * Always zero: promotions aren't re-evaluated for added lines. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "discount_money": MoneyValue;
+    /** The line's name. */
+    "name": string;
+    /**
+     * The order line reserved by this edit. While pending, the line isn't on the order yet.
+     * Example: "li_01KEZF7C008YPRCK7VDKTGWR31".
+     */
+    "order_line_item_id": string;
+    /**
+     * ID of the catalog product the item was sold from. Absent on bundle and custom lines.
+     * Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /**
+     * Whole-number quantity; fractional quantities are not supported. Units to add. Format: int64.
+     * minimum: 1.
+     */
+    "quantity": number;
+    /** The line's SKU, when it has one. */
+    "sku"?: string;
+    /**
+     * Unit price times quantity, including modifiers. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "subtotal_money": MoneyValue;
+    /**
+     * Tax on the line, calculated through the order's tax settings. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "tax_money": MoneyValue;
+    /**
+     * What the line costs: subtotal_money minus discount_money plus additive tax. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "total_money": MoneyValue;
+    /** The kind of line, as in the request. Value enum: "variant", "bundle", "custom". */
+    "type": "variant" | "bundle" | "custom" | (string & {});
+    /**
+     * The unit price from the catalog, price list, customer pricing or request. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_money": MoneyValue;
+    /** The catalog variant, for a variant line. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id"?: string;
+};
 export type OrderEditLineAdditionPreviousAttributes = {
     /**
      * The catalog bundle, for a bundle line. anyOf[1] (Value): string. The catalog bundle, for a
@@ -10152,20 +10199,4 @@ export type OrderLineSubscriptionOfferDiscount = {
      * absent for a fixed amount. multipleOf: 0.0001.
      */
     "percent_off"?: number;
-};
-export type OrderLineSubscriptionOfferDiscountPreviousAttributes = {
-    /**
-     * Fixed amount the promotion is set to take off, in the order's currency. Depending on the
-     * promotion's allocation it can apply to each eligible unit, so a charge can take off more.
-     * Present for an amount-off promotion, and absent for a percentage. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "amount_off_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Percentage the promotion takes off each charge. Present for a percent-off promotion, and
-     * absent for a fixed amount. anyOf[1] (Value): number. Percentage the promotion takes off each
-     * charge. Present for a percent-off promotion, and absent for a fixed amount. multipleOf:
-     * 0.0001. anyOf[2] (Value): null.
-     */
-    "percent_off"?: ((number) | (null));
 };

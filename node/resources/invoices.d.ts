@@ -258,6 +258,7 @@ export type {
     OrderTaxLocationInputPostalCodeInput,
     OrderTaxLocationPostalAddressRequestInput,
     OrderTaxLocationInputFullAddressInput,
+    OrderTaxLocationFullAddressRequestInput,
     OrderTaxLocationPostalAddressRequest
 } from '../declarations/types-50.js';
 export type {
@@ -270,7 +271,6 @@ export type {
     OrderTaxExemptionInputCustomerInput,
     OrderTaxExemptionInputNoneInput,
     OrderTaxExemptionInputOrderInput,
-    OrderTaxLocationFullAddressRequestInput,
     OrderSettlementAmounts,
     OrderTaxExemption,
     OrderTaxLocationFullAddressRequest
@@ -300,7 +300,7 @@ export type { PricingAmounts } from '../declarations/types-59.js';
 export type { SettlementAmounts, SelectedProductOption } from '../declarations/types-70.js';
 export type { CategoryReference } from '../declarations/types-5.js';
 export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-76.js';
-export type { ReverseInvoiceManualPaymentRequestInput } from '../declarations/types-68.js';
+export type { ReverseInvoiceManualPaymentRequestInput } from '../declarations/types-69.js';
 export type { UpdateInvoiceRequestInput, UpdateInvoiceQuickPayRequestInput } from '../declarations/types-79.js';
 export type { WaiveInvoiceLateFeeRequestInput, WaiveInvoiceLateFeeRequest } from '../declarations/types-81.js';
 export type { CreditNotesListAllocationsParams } from '../declarations/types-16.js';
@@ -313,12 +313,12 @@ export {
     makeCreateInvoiceQuickPayRequest,
     makeCreateInvoiceRequest,
     makeCreateInvoiceRequestOrder,
-    makeCreateInvoiceRequestQuickPay,
-    makeCreateOrderDiscount,
-    makeCreateOrderDiscountManual,
-    makeCreateOrderDiscountPromotion
+    makeCreateInvoiceRequestQuickPay
 } from '../declarations/types-86.js';
 export {
+    makeCreateOrderDiscount,
+    makeCreateOrderDiscountManual,
+    makeCreateOrderDiscountPromotion,
     makeCreateOrderLineItemInputBundle,
     makeCreateOrderLineItemInputCustom,
     makeCreateOrderLineItemInputVariant,
@@ -330,9 +330,9 @@ export {
 export {
     makeCustomerTaxExemptionCoverageAllStatesRequest,
     makeCustomerTaxExemptionCoverageRequest,
-    makeCustomerTaxExemptionCoverageStatesRequest,
-    makeDeliveryChargeTaxCalculationRequestModel
+    makeCustomerTaxExemptionCoverageStatesRequest
 } from '../declarations/types-88.js';
+export { makeDeliveryChargeTaxCalculationRequestModel } from '../declarations/types-89.js';
 export {
     makeDimensionsRequest,
     makeGiftCardPurchaseDetailsRequest,
@@ -369,11 +369,11 @@ export {
     makeInvoiceScheduleEntryWriteBalance,
     makeInvoiceScheduleEntryWriteDeposit,
     makeInvoiceScheduleEntryWriteInstallment,
-    makeIssueInvoiceRequest,
-    makeLineItemFulfillmentOriginRequestModel,
-    makeLineItemFulfillmentRequestModel
+    makeIssueInvoiceRequest
 } from '../declarations/types-91.js';
 export {
+    makeLineItemFulfillmentOriginRequestModel,
+    makeLineItemFulfillmentRequestModel,
     makeManualDiscountRequest,
     makeMetadataPatchRequest,
     makeMetadataRequest,
@@ -384,11 +384,11 @@ export {
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftLineItemTaxRequestModel,
     makeOrderDraftTaxComponentRequestModel,
-    makeOrderDraftTaxJurisdictionRequestModel,
-    makeOrderLineItemModifierInputCatalogRequest,
-    makeOrderLineItemModifierInputTextRequest
+    makeOrderDraftTaxJurisdictionRequestModel
 } from '../declarations/types-92.js';
 export {
+    makeOrderLineItemModifierInputCatalogRequest,
+    makeOrderLineItemModifierInputTextRequest,
     makeOrderLineItemModifierRequestModel,
     makeOrderTaxCalculationInputAutomatic,
     makeOrderTaxCalculationInputExternal,
@@ -412,15 +412,10 @@ export {
     makePromotionRefInputPromotionID,
     makePromotionRefRequest
 } from '../declarations/types-94.js';
-export { makeResourceVersionRequest, makeReverseInvoiceManualPaymentRequest } from '../declarations/types-95.js';
-export { makeSubscribedLineRequestModel } from '../declarations/types-96.js';
-export {
-    makeTaxComponentRequestModel,
-    makeTaxJurisdictionRequestModel,
-    makeTextModifierRequest,
-    makeUpdateInvoiceQuickPayRequest,
-    makeUpdateInvoiceRequest
-} from '../declarations/types-97.js';
+export { makeResourceVersionRequest } from '../declarations/types-95.js';
+export { makeReverseInvoiceManualPaymentRequest, makeSubscribedLineRequestModel } from '../declarations/types-96.js';
+export { makeTaxComponentRequestModel, makeTaxJurisdictionRequestModel, makeTextModifierRequest } from '../declarations/types-97.js';
+export { makeUpdateInvoiceQuickPayRequest, makeUpdateInvoiceRequest } from '../declarations/types-98.js';
 export { makeWaiveInvoiceLateFeeRequest, makeWeightRequest } from '../declarations/types-99.js';
 export interface InvoicesResource {
     /**

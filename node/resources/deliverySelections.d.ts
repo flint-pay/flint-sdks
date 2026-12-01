@@ -114,7 +114,7 @@ export type {
     ExpandedSubscriptionPlanSummary,
     DisputesAcceptParams
 } from '../declarations/types-27.js';
-export type { ReadinessMerchantAccountSession, RefundAdjustmentReason } from '../declarations/types-62.js';
+export type { ReadinessMerchantAccountSession, RefundAdjustmentReason, PurchasedGiftCard } from '../declarations/types-62.js';
 export type {
     PendingPaymentAction,
     PendingPaymentActionSubject,
@@ -122,8 +122,12 @@ export type {
     PendingPaymentActionSetupPaymentSourceSubject,
     PickupFulfillmentDetails
 } from '../declarations/types-57.js';
-export type { StripePaymentClientAction, StripeSetupIntentClientAction } from '../declarations/types-71.js';
-export type { StripeTerminalPaymentIntentClientAction, SubscribedLine } from '../declarations/types-72.js';
+export type {
+    StripePaymentClientAction,
+    StripeSetupIntentClientAction,
+    StripeTerminalPaymentIntentClientAction,
+    SubscribedLine
+} from '../declarations/types-72.js';
 export type { CustomFieldAnswer, CustomFieldAnswerDropdown, CustomFieldAnswerCheckbox, CustomField } from '../declarations/types-16.js';
 export type { CustomFieldAnswerText, CustomFieldAnswerTextarea } from '../declarations/types-17.js';
 export type {
@@ -252,23 +256,20 @@ export type {
 export type { FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-29.js';
 export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-31.js';
 export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-41.js';
-export type { PurchasedGiftCard } from '../declarations/types-61.js';
-export type { TaxCalculationRequest, TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-76.js';
-export type { TaxComponentRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-77.js';
-export type {
-    SubscriptionPlanLineItem,
-    SubscriptionPlanLineItemVariant,
-    SubscriptionPlanLineItemBundle,
-    SubscriptionPlanLineItemCustom
-} from '../declarations/types-74.js';
-export type { SubscriptionPlanSwapVariant } from '../declarations/types-75.js';
+export type { TaxCalculationRequest, TaxComponentRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-77.js';
+export type { SubscriptionPlanLineItem, SubscriptionPlanLineItemBundle, SubscriptionPlanLineItemCustom } from '../declarations/types-74.js';
+export type { SubscriptionPlanSwapVariant, SubscriptionPlanLineItemVariant } from '../declarations/types-75.js';
+export type { TaxBreakdown, TaxBreakdownPercentage, TaxBreakdownFlatAmount } from '../declarations/types-76.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { LocationCoordinate } from '../declarations/types-42.js';
 export { makeAddressRequest } from '../declarations/types-83.js';
 export { makeCheckoutMarketingOptIn } from '../declarations/types-84.js';
 export { makeCreateDeliverySelectionChoiceRequest, makeCreateDeliverySelectionRequest } from '../declarations/types-85.js';
-export { makeDeliverySelectionInstructionsRequest, makeDeliverySelectionRecipientRequest } from '../declarations/types-89.js';
-export { makeDeliveryWindowRequest } from '../declarations/types-90.js';
+export {
+    makeDeliverySelectionInstructionsRequest,
+    makeDeliverySelectionRecipientRequest,
+    makeDeliveryWindowRequest
+} from '../declarations/types-90.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeTextModifierRequest } from '../declarations/types-97.js';
 export interface DeliverySelectionsResource {

@@ -147,24 +147,27 @@ export type {
     LinkCustomerGuestPurchasesRequest
 } from '../declarations/types-42.js';
 export type { CreateEmailChangeRequestInput, CreateEmailChangeRequest } from '../declarations/types-10.js';
-export type { UpdateCustomerRequestInput, UpdateCustomerAddressRequestInput } from '../declarations/types-78.js';
-export type { UpdateCustomerTaxExemptionRequestInput } from '../declarations/types-79.js';
+export type {
+    UpdateCustomerRequestInput,
+    UpdateCustomerAddressRequestInput,
+    UpdateCustomerTaxExemptionRequestInput
+} from '../declarations/types-79.js';
 export { makeAddressRequest } from '../declarations/types-83.js';
 export {
     makeCreateCustomerAccessLinkRequest,
     makeCreateCustomerAddressRequest,
     makeCreateCustomerRequest,
-    makeCreateCustomerTaxExemptionRequest,
-    makeCreateEmailChangeRequest
+    makeCreateCustomerTaxExemptionRequest
 } from '../declarations/types-85.js';
+export { makeCreateEmailChangeRequest } from '../declarations/types-86.js';
 export {
     makeCustomerTaxExemptionCoverageAllStatesRequest,
     makeCustomerTaxExemptionCoverageRequest,
     makeCustomerTaxExemptionCoverageStatesRequest
 } from '../declarations/types-88.js';
 export { makeDocumentTaxIDRequest } from '../declarations/types-90.js';
-export { makeLinkCustomerGuestPurchasesRequest } from '../declarations/types-91.js';
 export {
+    makeLinkCustomerGuestPurchasesRequest,
     makeMarketingConsentGrantRequest,
     makeMarketingConsentRequest,
     makeMarketingConsentWithdrawalRequest,

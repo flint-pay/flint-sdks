@@ -31,7 +31,8 @@ import type { OrderSettlementAmounts, OrderSettlementAmountsPreviousAttributes }
 import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-56.js';
 import type { CardDetails, CardDetailsPreviousAttributes } from './types-5.js';
 import type { SubscriptionIntervalOption, SubscriptionIntervalOptionPreviousAttributes } from './types-73.js';
-import type { SubscriptionPlanLineItem, SubscriptionPlanLineItemPreviousAttributes } from './types-74.js';
+import type { SubscriptionPlanLineItem } from './types-74.js';
+import type { SubscriptionPlanLineItemPreviousAttributes } from './types-75.js';
 /**
  * Single-use account session secret and the Stripe.js call that uses it to load the embedded
  * dispute response component.

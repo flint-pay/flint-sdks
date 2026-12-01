@@ -1,14 +1,106 @@
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
+import type { InputValue } from '../runtime.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type { PlatformFee } from './types-57.js';
 import type { ResponseMeta } from './types-65.js';
-import type { InputValue } from '../runtime.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-62.js';
-import type { CreatePriceListRequestInput, CreatePriceListPricesRequestInput, CreatePricePreviewRequestInput } from './types-13.js';
+import type { CreatePriceListRequestInput, CreatePriceListPricesRequestInput } from './types-13.js';
 import type { DisputesAcceptParams } from './types-27.js';
 import type { UpdatePriceListRequestInput, UpdatePriceListPriceRequestInput } from './types-80.js';
 import type { CatalogPricing } from './types-5.js';
+import type { PricePreviewSchedule } from './types-59.js';
+export type PlatformFeeBalancesListParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Exact match on the partner app. minLength: 1. pattern: ^papp_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
+     */
+    "partner_app_id"?: InputValue<string>;
+    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
+    "currency"?: InputValue<string>;
+};
+export type PlatformFeeCanceledEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "canceled_reason"?: "payment_not_completed"
+                | "install_revoked"
+                | "install_revoked_by_app"
+                | "platform_capability_inactive"
+                | "uncollectible"
+                | (string & {});
+            "checkout_session_id"?: string;
+            "collected_at"?: string;
+            "created_at": string;
+            "invoice_id"?: string;
+            "merchant_id": string;
+            "partner_app_id": string;
+            "partner_app_install_id": string;
+            "payment_intent_id": string;
+            "payment_link_id"?: string;
+            "platform_fee_id": string;
+            "platform_fee_rule"?: PlatformFeeRule;
+            "refunded_money": MoneyValue;
+            "requested_amount_money": MoneyValue;
+            "reserve_available_at"?: string;
+            "reserve_hold_money"?: MoneyValue;
+            "status": "pending" | "succeeded" | "canceled" | (string & {});
+            "subscription_id"?: string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "canceled_reason"?: (("payment_not_completed"
+                | "install_revoked"
+                | "install_revoked_by_app"
+                | "platform_capability_inactive"
+                | "uncollectible"
+                | (string & {}))
+                | (null));
+            "checkout_session_id"?: ((string) | (null));
+            "collected_at"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "invoice_id"?: ((string) | (null));
+            "merchant_id"?: ((string) | (null));
+            "partner_app_id"?: ((string) | (null));
+            "partner_app_install_id"?: ((string) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_link_id"?: ((string) | (null));
+            "platform_fee_id"?: ((string) | (null));
+            "platform_fee_rule"?: ((PlatformFeeRulePreviousAttributes) | (null));
+            "refunded_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "requested_amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "reserve_available_at"?: ((string) | (null));
+            "reserve_hold_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "status"?: (("pending" | "succeeded" | "canceled" | (string & {})) | (null));
+            "subscription_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "platform_fee.canceled";
+})
+    & {
+    "event_type": "platform_fee.canceled";
+});
 /**
  * The most a platform fee can take from one payment. The largest platform fee on a payment is
  * percent of the amount it collects, rounded half up to the minor unit, plus the currency's fixed
@@ -3450,39 +3542,4 @@ export type PricePreviewResponse = {
      * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
-};
-/** The schedule used to select the line's net unit price. */
-export type PricePreviewSchedule = {
-    /**
-     * Quantity breaks from smallest to largest minimum. An empty array means the base price
-     * applies at every quantity. [] (Value): {@link QuantityPriceBreak}. A net unit price that
-     * applies when one catalog line reaches minimum_quantity.
-     */
-    "quantity_price_breaks": Array<QuantityPriceBreak>;
-    /**
-     * Base net unit price, in the currency's smallest unit. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-};
-export type PricePreviewsCreateParams = (InputValue<CreatePricePreviewRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
 };

@@ -106,7 +106,7 @@ export type { DimensionsRequestInput, Dimensions } from '../declarations/types-2
 export type { AuthMode, BundlesGetParams } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { CategoryReference } from '../declarations/types-5.js';
-export type { TextModifierConfig } from '../declarations/types-77.js';
+export type { TextModifierConfig } from '../declarations/types-78.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { InventoryRoutingSource } from '../declarations/types-35.js';
 export type { SelectedProductOption } from '../declarations/types-70.js';

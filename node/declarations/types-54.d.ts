@@ -1,4 +1,5 @@
 import type { InputValue } from '../runtime.js';
+import type { CapturePaymentIntentRequestInput } from './types-5.js';
 import type { ConfirmPaymentIntentRequestInput } from './types-8.js';
 import type { CreatePaymentIntentRequestInput } from './types-13.js';
 import type { PaymentIntentWithCollectionResponse } from './types-53.js';
@@ -26,6 +27,35 @@ import type { InventoryAvailability, InventoryAvailabilityPreviousAttributes } f
 import type { OrderLineItemTax, OrderLineItemTaxPreviousAttributes, OrderLineItemTaxRequestInput } from './types-48.js';
 import type { ProductPriceRange, ProductPriceRangePreviousAttributes } from './types-59.js';
 import type { ResponseMeta } from './types-65.js';
+export type PaymentIntentsCaptureParams = (InputValue<CapturePaymentIntentRequestInput>
+    | {
+    "amount_money"?: never;
+    "expected_version"?: never;
+    "final_amount_money"?: never;
+    "platform_fee"?: never;
+    "splits"?: never;
+    "tip_money"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type PaymentIntentsConfirmParams = (InputValue<ConfirmPaymentIntentRequestInput>
     | {
     "buyer_ip_address"?: never;
@@ -7279,18 +7309,4 @@ export type PaymentLinkListResponse = {
      * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
-};
-/**
- * Payment settings on a payment link: the enabled payment options and a note shown with payment.
- */
-export type PaymentLinkPaymentConfigInput = {
-    /**
-     * Payment options for this payment link. Checkout offers only the options that are also
-     * enabled in settings.checkout.enabled_payment_options; omit the list to use that setting. []
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit". [] (Value): string. Value
-     * enum: "card", "apple_pay", "google_pay", "affirm", "ach_debit".
-     */
-    "enabled_payment_options"?: Array<"card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit">;
-    /** A note shown to the buyer with the payment options. minLength: 1. maxLength: 500. */
-    "payment_note"?: string;
 };

@@ -106,14 +106,10 @@ export type { DocumentTaxID, DocumentTaxIDRequestInput, DisputesAcceptParams } f
 export type { TippingSettings, TippingSettingsPatchInput } from '../declarations/types-78.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { UpdateSettingsRequestInput } from '../declarations/types-81.js';
+export { makeAddressRequest, makeBrandingSettingsRequest, makeBuyerCapabilitiesRequest } from '../declarations/types-83.js';
 export {
-    makeAddressRequest,
-    makeBrandingSettingsRequest,
-    makeBuyerCapabilitiesRequest,
     makeBuyerPauseCapability,
-    makeBuyerRetentionOfferRequest
-} from '../declarations/types-83.js';
-export {
+    makeBuyerRetentionOfferRequest,
     makeBuyerSkipCapability,
     makeCheckoutRecoveryEmailSettingsRequest,
     makeCheckoutSavedPaymentDetailsSettingsRequest,

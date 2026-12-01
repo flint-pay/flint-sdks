@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { PayoutDestination } from '../declarations/types-56.js';
 import type {
+    PayoutDestination,
     PayoutDestinationListResponse,
     PayoutDestinationResponse,
     PayoutDestinationsDeleteParams,
@@ -27,6 +27,7 @@ export type {
 } from '../runtime.js';
 export type {
     PayoutDestinationsDeleteParams,
+    PayoutDestination,
     PayoutDestinationResponse,
     PayoutDestinationsGetParams,
     PayoutDestinationsListParams,
@@ -34,7 +35,6 @@ export type {
     PayoutDestinationsUpdateParams
 } from '../declarations/types-57.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { PayoutDestination } from '../declarations/types-56.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';

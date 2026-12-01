@@ -55,8 +55,8 @@ export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js'
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { UpdateAPIKeyRequestInput } from '../declarations/types-78.js';
-export { makeConfigurationVersionRequest } from '../declarations/types-84.js';
 export {
+    makeConfigurationVersionRequest,
     makeCreateAPIKeyRequest,
     makeCreateAPIKeyRequestFull,
     makeCreateAPIKeyRequestReadOnly,

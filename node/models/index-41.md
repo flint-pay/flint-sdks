@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# UpdateCustomerAddressRequest to UpdateProductRequestInput
+# UpdateCheckoutSessionRequest to UpdateProductOptionRequestInput
 
+- [UpdateCheckoutSessionRequest](UpdateCheckoutSessionRequest.md)
+- [UpdateCheckoutSessionRequestInput](UpdateCheckoutSessionRequestInput.md)
+- [UpdateCreditNoteRequest](UpdateCreditNoteRequest.md)
+- [UpdateCreditNoteRequestInput](UpdateCreditNoteRequestInput.md)
 - [UpdateCustomerAddressRequest](UpdateCustomerAddressRequest.md)
 - [UpdateCustomerAddressRequestInput](UpdateCustomerAddressRequestInput.md)
 - [UpdateCustomerEmailPreferencesRequest](UpdateCustomerEmailPreferencesRequest.md)
@@ -98,8 +102,4 @@
 - [UpdatePriceListRequestInput](UpdatePriceListRequestInput.md)
 - [UpdateProductOptionRequest](UpdateProductOptionRequest.md)
 - [UpdateProductOptionRequestInput](UpdateProductOptionRequestInput.md)
-- [UpdateProductOptionValueRequest](UpdateProductOptionValueRequest.md)
-- [UpdateProductOptionValueRequestInput](UpdateProductOptionValueRequestInput.md)
-- [UpdateProductRequest](UpdateProductRequest.md)
-- [UpdateProductRequestInput](UpdateProductRequestInput.md)
 

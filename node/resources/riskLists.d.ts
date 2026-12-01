@@ -70,7 +70,7 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-62.j
 export type { UpdateRiskListRequestInput, UpdateRiskListRequest } from '../declarations/types-81.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeAddRiskListItemsRequest } from '../declarations/types-83.js';
-export { makeCreateRiskListRequest } from '../declarations/types-87.js';
+export { makeCreateRiskListRequest } from '../declarations/types-88.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeUpdateRiskListRequest } from '../declarations/types-98.js';
 export interface RiskListsResource {

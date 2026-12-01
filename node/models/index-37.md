@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# ShopArchivedInstalledMerchantsEvent to SubscriptionCreatePreview
+# ShopArchivedInstalledMerchantsEvent to SubscriptionCounts
 
 - [ShopArchivedInstalledMerchantsEvent](ShopArchivedInstalledMerchantsEvent.md)
 - [ShopArchivedMerchantEvent](ShopArchivedMerchantEvent.md)
@@ -31,6 +31,10 @@
 - [SignWebhookEndpointDeliveryRequestInput](SignWebhookEndpointDeliveryRequestInput.md)
 - [SimulateDisputeRequest](SimulateDisputeRequest.md)
 - [SimulateDisputeRequestInput](SimulateDisputeRequestInput.md)
+- [SimulateMerchantRequest](SimulateMerchantRequest.md)
+- [SimulateMerchantRequestInput](SimulateMerchantRequestInput.md)
+- [SimulatePaymentMethodRequest](SimulatePaymentMethodRequest.md)
+- [SimulatePaymentMethodRequestInput](SimulatePaymentMethodRequestInput.md)
 - [SimulateReaderRequest](SimulateReaderRequest.md)
 - [SimulateReaderRequestInput](SimulateReaderRequestInput.md)
 - [SinglePackageCreateInputCreated](SinglePackageCreateInputCreated.md)
@@ -98,8 +102,4 @@
 - [SubscriptionCancellationScheduledMerchantEvent](SubscriptionCancellationScheduledMerchantEvent.md)
 - [SubscriptionChargeEstimate](SubscriptionChargeEstimate.md)
 - [SubscriptionCounts](SubscriptionCounts.md)
-- [SubscriptionCountsPreviousAttributes](SubscriptionCountsPreviousAttributes.md)
-- [SubscriptionCreatedInstalledMerchantsEvent](SubscriptionCreatedInstalledMerchantsEvent.md)
-- [SubscriptionCreatedMerchantEvent](SubscriptionCreatedMerchantEvent.md)
-- [SubscriptionCreatePreview](SubscriptionCreatePreview.md)
 

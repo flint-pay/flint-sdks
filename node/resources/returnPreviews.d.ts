@@ -2,7 +2,7 @@ import type { WithResponseInfo } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { CreateReturnPreviewData, CreateReturnPreviewResponse } from '../declarations/types-14.js';
 import type { RequestOptions } from '../declarations/types-64.js';
-import type { ReturnPreviewsCreateParams } from '../declarations/types-66.js';
+import type { ReturnPreviewsCreateParams } from '../declarations/types-67.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
@@ -20,12 +20,18 @@ export type {
 } from '../runtime.js';
 export type {
     ReturnPreviewsCreateParams,
-    ReturnLineItemEligibility,
-    ReturnLineItemDecisionProposal,
-    ReturnPolicyAdjustmentProposal,
-    ReturnPolicyEvaluation,
-    ReturnPolicyEvaluationLineItem
-} from '../declarations/types-66.js';
+    ReturnReplacementLineItemRequestInput,
+    ReturnReplacementTaxRequestInput,
+    ReturnReplacementLineItemInputVariantInput,
+    ReturnReplacementLineItemInputBundleInput,
+    ReturnReplacementLineItemInputCustomInput,
+    ReturnReasonSummary,
+    ReturnRefundEstimate,
+    ReturnRefundTenderEstimate,
+    ReturnRefundTenderEstimatePaymentIntent,
+    ReturnRefundTenderEstimateGiftCardRedemption,
+    ReturnReplacementLineItem
+} from '../declarations/types-67.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
@@ -62,24 +68,11 @@ export type {
     ReturnResolutionAdjustmentRequestInput,
     ReturnResolutionLineItemRequestInput,
     ReturnResolutionPreview,
+    ReturnResolutionAdjustment,
     ReturnResolutionLineItem,
     ReturnResolutionLineItemRequest
 } from '../declarations/types-68.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
-export type {
-    ReturnReplacementLineItemRequestInput,
-    ReturnReplacementTaxRequestInput,
-    ReturnReplacementLineItemInputVariantInput,
-    ReturnReplacementLineItemInputBundleInput,
-    ReturnReplacementLineItemInputCustomInput,
-    ReturnReasonSummary,
-    ReturnRefundEstimate,
-    ReturnRefundTenderEstimate,
-    ReturnRefundTenderEstimatePaymentIntent,
-    ReturnRefundTenderEstimateGiftCardRedemption,
-    ReturnResolutionAdjustment,
-    ReturnReplacementLineItem
-} from '../declarations/types-67.js';
 export type { LineItemFulfillmentRequestModelInput, LineItemFulfillmentOriginRequestModelInput } from '../declarations/types-41.js';
 export type {
     OrderDraftLineItemTaxCalculationRequestModelInput,
@@ -89,6 +82,13 @@ export type {
 export type { AuthMode, BundleComponent, BundleComponentVariantSummary } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { SelectedProductOption } from '../declarations/types-70.js';
+export type {
+    ReturnLineItemEligibility,
+    ReturnLineItemDecisionProposal,
+    ReturnPolicyAdjustmentProposal,
+    ReturnPolicyEvaluation,
+    ReturnPolicyEvaluationLineItem
+} from '../declarations/types-66.js';
 export type { Image } from '../declarations/types-32.js';
 export type { OrderLineItemModifier } from '../declarations/types-48.js';
 export type { MetadataMap } from '../declarations/types-45.js';
@@ -103,8 +103,9 @@ export {
     makeCreateReturnResolutionPreviewRequestCorrection,
     makeCreateReturnResolutionPreviewRequestStandard
 } from '../declarations/types-87.js';
-export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-91.js';
 export {
+    makeLineItemFulfillmentOriginRequestModel,
+    makeLineItemFulfillmentRequestModel,
     makeMoneyValue,
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftTaxComponentRequestModel,

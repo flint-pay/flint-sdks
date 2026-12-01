@@ -69,11 +69,15 @@ export type { Credentials } from '../declarations/types-15.js';
 export type { CategoryReference } from '../declarations/types-5.js';
 export type { InventoryAvailability } from '../declarations/types-33.js';
 export type { InventoryRoutingSource } from '../declarations/types-35.js';
-export type { TextModifierConfig } from '../declarations/types-77.js';
+export type {
+    TextModifierConfig,
+    UpdateBundleRequestInput,
+    UpdateBundleComponentRequestInput,
+    UpdateBundleComponentRequest
+} from '../declarations/types-78.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { SelectedProductOption } from '../declarations/types-70.js';
-export type { UpdateBundleRequestInput, UpdateBundleComponentRequestInput, UpdateBundleComponentRequest } from '../declarations/types-78.js';
 export { makeCreateBundleComponentRequest, makeCreateBundleRequest } from '../declarations/types-85.js';
 export { makeImageInputFile, makeImageInputSourceURL, makeImageRequest } from '../declarations/types-90.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';

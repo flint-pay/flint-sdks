@@ -1,6 +1,5 @@
 import type {
     ReturnHandoffDestinationPreviousAttributes,
-    ReturnHandoffRequirementLineItemPreviousAttributes,
     ReturnDisposition,
     ReturnDispositionPreviousAttributes,
     ReturnActor,
@@ -32,9 +31,36 @@ import type { ReturnReason, ReturnReasonPreviousAttributes } from './types-67.js
 import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-70.js';
 import type { FulfillmentPreviousAttributes } from './types-29.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
-import type { CreateReturnPolicyRequestInput, CreateReturnPreviewRequestInput } from './types-14.js';
+import type { CreateReturnPolicyRequestInput } from './types-14.js';
 import type { PublishReturnPolicyRevisionRequestInput } from './types-61.js';
 import type { UpdateReturnPolicyRequestInput } from './types-80.js';
+/** A return line and the quantity the buyer must hand back. */
+export type ReturnHandoffRequirementLineItem = {
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /** Return that owns return_line_item_id. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
+    "return_id": string;
+    /** ID of the Return line the entry is about. Example: "retli_01KEZF7C00R813VR7ECXS062QG". */
+    "return_line_item_id": string;
+};
+export type ReturnHandoffRequirementLineItemPreviousAttributes = {
+    /**
+     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
+     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
+     * (Value): null.
+     */
+    "quantity"?: ((number) | (null));
+    /**
+     * Return that owns return_line_item_id. anyOf[1] (Value): string. Return that owns
+     * return_line_item_id. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
+     */
+    "return_id"?: ((string) | (null));
+    /**
+     * ID of the Return line the entry is about. anyOf[1] (Value): string. ID of the Return line
+     * the entry is about. Example: "retli_01KEZF7C00R813VR7ECXS062QG". anyOf[2] (Value): null.
+     */
+    "return_line_item_id"?: ((string) | (null));
+};
 export type ReturnHandoffRequirementPreviousAttributes = {
     /**
      * Where the buyer sends the merchandise. anyOf[1] (Value): {@link
@@ -7652,173 +7678,3 @@ export type ReturnPolicyScopeRequestInput = ({
 })
     & ((Exclude<ReturnPolicyScopeAllRequestInput & object, readonly unknown[]>)
     | (Exclude<ReturnPolicyScopeIncludeRequestInput & object, readonly unknown[]>));
-export type ReturnPreviewsCreateParams = (CreateReturnPreviewRequestInput)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * Start from the pinned policy proposal recomputed for approved_quantity when the line has a
- * policy evaluation and the proposal can be built. Otherwise start with return_required_quantity
- * equal to approved_quantity, allowed_resolution_types containing refund, exchange, replacement,
- * no_monetary_action, and store_credit in that order regardless of whether the original payment is
- * refundable, no automatic_resolution_type, is_inspection_required false, and no
- * receiving_location_id. Each supplied field replaces its starting value; allowed_resolution_types
- * replaces the whole list. Omit automatic_resolution_type to keep its starting value, or send null
- * to resolve manually. Then fill an omitted release_timing with after_inspection when merchandise
- * is required and inspection is required, after_receipt when merchandise is required without
- * inspection, or after_approval when no merchandise is required. Validate the merged decision for
- * quantity bounds, allowed resolution types, and reachable timing and inspection requirements. A
- * pinned policy always requires override_reason when approved_quantity exceeds evaluated
- * eligible_quantity, even when no proposal can be built. With a pinned policy but no proposal,
- * other decision fields use these defaults and override_reason is otherwise optional. Example:
- * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}.
- */
-export type ReturnProcessDecision = ({
-    /**
-     * Optional replacement for the entire starting list. Defaults to the buildable pinned policy
-     * proposal; otherwise refund, exchange, replacement, no_monetary_action, and store_credit in
-     * that order, independent of the original payment's refundability. The resulting list must be
-     * valid and non-empty when approved_quantity is above zero. [] enum: "refund", "exchange",
-     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
-     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
-     */
-    "allowed_resolution_types"?: Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
-    /**
-     * Required whole-number quantity from zero through the line's requested_quantity; fractional
-     * quantities are not supported. When approved_quantity is below requested_quantity, send
-     * decline_reason; decline_reason_message is optional. Both decline fields are forbidden when
-     * all requested quantity is approved. Format: int64. minimum: 0.
-     */
-    "approved_quantity": number;
-    /**
-     * Optional refund, store_credit, or no_monetary_action that Flint creates and confirms
-     * automatically. Omit to keep the policy proposal's value, or the absent value from no-policy
-     * defaults. Send null to resolve the line manually; clearing a policy proposal's automatic
-     * value requires override_reason. Must be in the resulting allowed_resolution_types. Exchange
-     * and replacement cannot be automated. An unavailable automatic refund or store credit fails
-     * with 409 ACTION_NOT_ALLOWED and reason refund_unavailable or store_credit_unavailable. Value
-     * enum: "refund", "store_credit", "no_monetary_action", null.
-     */
-    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | null | (string & {}) | null;
-    /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
-     */
-    "decline_reason"?: "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-    /**
-     * Optional explanation accompanying decline_reason, up to 2048 characters (Unicode code
-     * points), counted before normalization. Requires decline_reason and is forbidden when all
-     * requested quantity is approved. minLength: 1. maxLength: 2048.
-     */
-    "decline_reason_message"?: string;
-    /**
-     * Optional inspection requirement. Defaults to the buildable pinned policy proposal or false
-     * when no proposal can be built. The resulting requirement must be reachable with the merged
-     * merchandise quantity and release timing.
-     */
-    "is_inspection_required"?: boolean;
-    /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason"?: "customer_service_exception"
-        | "policy_correction"
-        | "risk_review"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-    /**
-     * Optional explanation accompanying override_reason. Requires override_reason and is forbidden
-     * without a pinned policy. minLength: 1.
-     */
-    "override_reason_message"?: string;
-    /**
-     * Optional receiving Location with a postal address. Defaults to the buildable pinned policy
-     * proposal or no location when no proposal can be built. Required when the resulting
-     * return_required_quantity is above zero and there is no starting location. A process receipt
-     * does not supply the decision's location. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "receiving_location_id"?: string;
-    /**
-     * Optional gate for every resolution type. Defaults to the policy proposal's timing when set.
-     * After merging supplied fields, an unset timing becomes after_inspection when
-     * return_required_quantity is above zero and inspection is required, after_receipt when
-     * return_required_quantity is above zero without inspection, or after_approval when
-     * return_required_quantity is zero. Applies to every resolution type, including exchanges and
-     * replacements. manual is held until a merchant calls POST
-     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
-     * "after_receipt", "after_inspection", "manual".
-     */
-    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
-    /**
-     * How much of the approved quantity the buyer must physically send back; fractional quantities
-     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
-     * the Return still settles the money. Format: int64. minimum: 0.
-     */
-    "return_required_quantity"?: number;
-})
-    & (((unknown)
-    | ({
-    /**
-     * Why the line's declined quantity is declined. Value enum: "not_eligible",
-     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
-     * "other".
-     */
-    "decline_reason": "not_eligible"
-        | "quantity_unavailable"
-        | "evidence_missing"
-        | "suspected_abuse"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-})
-    | (Record<string, unknown>)))
-    & (((unknown)
-    | ({
-    /**
-     * Required when a decision differs from a buildable pinned policy proposal. With a pinned
-     * policy, also required whenever approved_quantity exceeds evaluated eligible_quantity, even
-     * when no proposal can be built. The release timing fill also applies to the proposal and does
-     * not count as a deviation. Otherwise optional when a pinned policy proposal cannot be built
-     * or no deviation exists. Forbidden without a pinned policy. Value enum:
-     * "customer_service_exception", "policy_correction", "risk_review", "merchant_discretion",
-     * "other".
-     */
-    "override_reason": "customer_service_exception"
-        | "policy_correction"
-        | "risk_review"
-        | "merchant_discretion"
-        | "other"
-        | (string & {});
-})
-    | (Record<string, unknown>)));

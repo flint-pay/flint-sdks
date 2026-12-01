@@ -1,6 +1,16 @@
 import type { InputValue, Model } from '../runtime.js';
-import type { SubscriptionPlanLineItemInputVariantInput, SubscriptionPlanLineItemRequestInput } from './types-74.js';
+import type { SubscriptionGiftRecipientRequestInput, SubscriptionIntervalOptionRequestInput } from './types-73.js';
 import type {
+    SubscriptionOfferLineItemRequestInput,
+    SubscriptionOfferTermsRequestInput,
+    SubscriptionPlanChangeLineItemRequestInput,
+    SubscriptionPlanChangeOptionRequestInput,
+    SubscriptionPlanLineItemInputBundleInput,
+    SubscriptionPlanLineItemInputCustomInput
+} from './types-74.js';
+import type {
+    SubscriptionPlanLineItemInputVariantInput,
+    SubscriptionPlanLineItemRequestInput,
     SubscriptionPlanTermsRequestInput,
     SubscriptionPromotionRequestInput,
     SubscriptionQuantityChangeLineItemRequestInput,
@@ -9,16 +19,16 @@ import type {
     SubscriptionServiceLocationRequestInput,
     SubscriptionSettingsRequestInput,
     SubscriptionSwapPreviewRequestInput,
-    SubscriptionTaxCalculationRequestInput,
-    SubscriptionTaxRequestInput,
-    SubscriptionTermsRequestInput
+    SubscriptionTaxCalculationRequestInput
 } from './types-75.js';
 import type {
+    SubscriptionTaxRequestInput,
+    SubscriptionTermsRequestInput,
     TaxCalculationCallbackConfigurationPatchRequestInput,
-    TaxCalculationCallbackConfigurationRequestInput,
-    TaxCalculationRequestModelInput
+    TaxCalculationCallbackConfigurationRequestInput
 } from './types-76.js';
 import type {
+    TaxCalculationRequestModelInput,
     TaxCalculationRequestRequestInput,
     TaxComponentRequestModelInput,
     TaxComponentRequestRequestInput,
@@ -27,10 +37,10 @@ import type {
     TaxIdentityRequestInput,
     TaxJurisdictionRequestInput,
     TaxJurisdictionRequestModelInput,
-    TaxSettingsRequestInput,
-    TextModifierConfigPatchRequestInput
+    TaxSettingsRequestInput
 } from './types-77.js';
 import type {
+    TextModifierConfigPatchRequestInput,
     TextModifierConfigRequestInput,
     TextModifierRequestInput,
     ThemeConfigRequestInput,
@@ -42,12 +52,12 @@ import type {
     UpdateBundleRequestInput,
     UpdateCategoryRequestInput,
     UpdateCheckoutSessionRequestInput,
-    UpdateCreditNoteRequestInput,
-    UpdateCustomerAddressRequestInput,
-    UpdateCustomerEmailPreferencesRequestInput,
-    UpdateCustomerRequestInput
+    UpdateCreditNoteRequestInput
 } from './types-78.js';
 import type {
+    UpdateCustomerAddressRequestInput,
+    UpdateCustomerEmailPreferencesRequestInput,
+    UpdateCustomerRequestInput,
     UpdateCustomerTaxExemptionRequestInput,
     UpdateDeliveryFulfillmentDetailsInput,
     UpdateDeliveryLocationSetRequestInput,
@@ -62,16 +72,16 @@ import type {
     UpdateInventoryAllocationPolicyRequestInput,
     UpdateInventoryCountRequestInput,
     UpdateInventoryItemRequestInput,
-    UpdateInventoryLevelRequestInput,
-    UpdateInventoryReservationRequestInput,
-    UpdateInventoryTransferRequestInput,
-    UpdateInvoicePaymentTermRequestInput,
-    UpdateInvoiceQuickPayRequestInput,
-    UpdateInvoiceRequestInput,
-    UpdateLicenseKeyPoolRequestInput,
-    UpdateLicenseKeyRequestInput,
-    UpdateLineItemRequestInput
+    UpdateInventoryLevelRequestInput
 } from './types-79.js';
+export declare function makeSubscriptionGiftRecipientRequest(value: InputValue<SubscriptionGiftRecipientRequestInput>): Model<SubscriptionGiftRecipientRequestInput>;
+export declare function makeSubscriptionIntervalOptionRequest(value: InputValue<SubscriptionIntervalOptionRequestInput>): Model<SubscriptionIntervalOptionRequestInput>;
+export declare function makeSubscriptionOfferLineItemRequest(value: InputValue<SubscriptionOfferLineItemRequestInput>): Model<SubscriptionOfferLineItemRequestInput>;
+export declare function makeSubscriptionOfferTermsRequest(value: InputValue<SubscriptionOfferTermsRequestInput>): Model<SubscriptionOfferTermsRequestInput>;
+export declare function makeSubscriptionPlanChangeLineItemRequest(value: InputValue<SubscriptionPlanChangeLineItemRequestInput>): Model<SubscriptionPlanChangeLineItemRequestInput>;
+export declare function makeSubscriptionPlanChangeOptionRequest(value: InputValue<SubscriptionPlanChangeOptionRequestInput>): Model<SubscriptionPlanChangeOptionRequestInput>;
+export declare function makeSubscriptionPlanLineItemInputBundle(value: InputValue<SubscriptionPlanLineItemInputBundleInput>): Model<SubscriptionPlanLineItemInputBundleInput>;
+export declare function makeSubscriptionPlanLineItemInputCustom(value: InputValue<SubscriptionPlanLineItemInputCustomInput>): Model<SubscriptionPlanLineItemInputCustomInput>;
 export declare function makeSubscriptionPlanLineItemInputVariant(value: InputValue<SubscriptionPlanLineItemInputVariantInput>): Model<SubscriptionPlanLineItemInputVariantInput>;
 export declare function makeSubscriptionPlanLineItemRequest(value: InputValue<SubscriptionPlanLineItemRequestInput>): Model<SubscriptionPlanLineItemRequestInput>;
 export declare function makeSubscriptionPlanTermsRequest(value: InputValue<SubscriptionPlanTermsRequestInput>): Model<SubscriptionPlanTermsRequestInput>;
@@ -130,11 +140,3 @@ export declare function makeUpdateInventoryAllocationPolicyRequest(value: InputV
 export declare function makeUpdateInventoryCountRequest(value: InputValue<UpdateInventoryCountRequestInput>): Model<UpdateInventoryCountRequestInput>;
 export declare function makeUpdateInventoryItemRequest(value: InputValue<UpdateInventoryItemRequestInput>): Model<UpdateInventoryItemRequestInput>;
 export declare function makeUpdateInventoryLevelRequest(value: InputValue<UpdateInventoryLevelRequestInput>): Model<UpdateInventoryLevelRequestInput>;
-export declare function makeUpdateInventoryReservationRequest(value: InputValue<UpdateInventoryReservationRequestInput>): Model<UpdateInventoryReservationRequestInput>;
-export declare function makeUpdateInventoryTransferRequest(value: InputValue<UpdateInventoryTransferRequestInput>): Model<UpdateInventoryTransferRequestInput>;
-export declare function makeUpdateInvoicePaymentTermRequest(value: InputValue<UpdateInvoicePaymentTermRequestInput>): Model<UpdateInvoicePaymentTermRequestInput>;
-export declare function makeUpdateInvoiceQuickPayRequest(value: InputValue<UpdateInvoiceQuickPayRequestInput>): Model<UpdateInvoiceQuickPayRequestInput>;
-export declare function makeUpdateInvoiceRequest(value: InputValue<UpdateInvoiceRequestInput>): Model<UpdateInvoiceRequestInput>;
-export declare function makeUpdateLicenseKeyPoolRequest(value: InputValue<UpdateLicenseKeyPoolRequestInput>): Model<UpdateLicenseKeyPoolRequestInput>;
-export declare function makeUpdateLicenseKeyRequest(value: InputValue<UpdateLicenseKeyRequestInput>): Model<UpdateLicenseKeyRequestInput>;
-export declare function makeUpdateLineItemRequest(value: InputValue<UpdateLineItemRequestInput>): Model<UpdateLineItemRequestInput>;

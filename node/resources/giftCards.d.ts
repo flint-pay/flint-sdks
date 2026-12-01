@@ -133,9 +133,9 @@ export {
     makeGiftCardFundingSourceImportRequest,
     makeGiftCardFundingSourceRequest,
     makeGiftCardFundingSourceStoreCreditRequest,
-    makeGiftCardNotificationRecipient,
-    makeInitialGiftCardFunding
+    makeGiftCardNotificationRecipient
 } from '../declarations/types-90.js';
+export { makeInitialGiftCardFunding } from '../declarations/types-91.js';
 export { makeLookupGiftCardRequest, makeMoneyValue } from '../declarations/types-92.js';
 export { makeRotateGiftCardCodeRequest, makeSignedMoneyRequest } from '../declarations/types-96.js';
 export { makeUnfreezeGiftCardRequest, makeUpdateGiftCardRequest } from '../declarations/types-97.js';

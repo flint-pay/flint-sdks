@@ -1,10 +1,11 @@
+import type { ResourceTimeline, ResourceReference, ResourceTimelineFieldChange } from './types-64.js';
 import type { PaymentActivityActor, PartnerWebhookEnvelope } from './types-52.js';
-import type { ResourceReference, ResourceTimelineFieldChange } from './types-64.js';
 import type { InputValue } from '../runtime.js';
 import type { ConfirmReturnResolutionRequestInput } from './types-8.js';
 import type { MoneyValue, NextAction, MoneyValuePreviousAttributes } from './types-46.js';
-import type { RefundDestinations, RefundDestinationsInput, Refund } from './types-62.js';
+import type { RefundDestinations, RefundDestinationsInput } from './types-63.js';
 import type { OrderEdit } from './types-47.js';
+import type { Refund } from './types-62.js';
 import type { GetReturnDispositionResponse, GetReturnResolutionResponse } from './types-29.js';
 import type {
     ExpandedCustomerSummary,
@@ -22,7 +23,8 @@ import type {
     ReturnLineItemPreviousAttributes,
     ReturnPolicyEvaluation,
     ReturnPolicyEvaluationPreviousAttributes,
-    ReturnLineItemEligibility
+    ReturnLineItemEligibility,
+    ReturnHandoffRequirementLineItem
 } from './types-66.js';
 import type { ReturnReceiptPreviousAttributes, ReturnRefundEstimate, ReturnReasonSummary } from './types-67.js';
 import type { ReturnResolutionPreviousAttributes } from './types-68.js';
@@ -40,6 +42,128 @@ import type { Image } from './types-32.js';
 import type { OrderLineItemModifier } from './types-48.js';
 import type { SelectedProductOption } from './types-70.js';
 import type { Address, AddressPreviousAttributes } from './types-0.js';
+/** A response containing `ResourceTimeline` data. */
+export type ResourceTimelineResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The activity timeline
+     * for one resource, such as API requests, webhook events and deliveries, and image changes.
+     * Request entries include the resource itself and one level of directly owned resources,
+     * resolved when the timeline is read: orders include their payment intents, public refunds,
+     * fulfillments, returns, invoices, and disputes; payment intents include their public refunds
+     * and disputes. Included requests require the caller's read access to each owned resource
+     * type. Types the caller cannot read are excluded before pagination. Ownership follows the
+     * child resource's order_id or payment_intent_id. Other resource types include only directly
+     * attributed requests. Internal payment-refund children are excluded. attributed_resource
+     * always names the resource the request log is attributed to. Webhook and image entries remain
+     * scoped to the timeline resource. Page sizes and ordering are unchanged.
+     */
+    "data": ResourceTimeline;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A webhook delivery attempt recorded in this resource's timeline. */
+export type ResourceTimelineWebhookDeliveryAttemptEntry = {
+    /**
+     * ID of the API request log associated with this attempt. Omitted when no request log is
+     * associated. Example: "rlog_01KEZF7C008XJCH6BHA224X46F".
+     */
+    "api_request_log_id"?: string;
+    /** Which attempt this is for the delivery, starting at 1. Format: int32. */
+    "attempt_number": number;
+    /**
+     * The activation this entry refers to. Present for license key activation entries. A reference
+     * to another resource by `resource_type` and `resource_id`.
+     */
+    "attributed_resource"?: ResourceReference;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "completed_at"?: string;
+    /**
+     * What caused this attempt. Value enum: "automatic_delivery", "automatic_retry",
+     * "manual_resend", "manual_delivery".
+     */
+    "delivery_trigger": "automatic_delivery" | "automatic_retry" | "manual_resend" | "manual_delivery" | (string & {});
+    /** How long the attempt took, in milliseconds. Format: int64. */
+    "duration_milliseconds"?: number;
+    /**
+     * Always `webhook_delivery_attempt` for this kind of entry. Value enum:
+     * "webhook_delivery_attempt".
+     */
+    "entry_type": "webhook_delivery_attempt" | (string & {});
+    /**
+     * The kind of failure for this attempt. Present only when this attempt's `status` is `failed`.
+     * Value enum: "webhook_timeout", "webhook_dns", "webhook_tls", "webhook_connection",
+     * "webhook_blocked_target", "webhook_request", "webhook_redirect", "webhook_http_4xx",
+     * "webhook_http_5xx", "webhook_payload_render", "webhook_delivery".
+     */
+    "error_category"?: "webhook_timeout"
+        | "webhook_dns"
+        | "webhook_tls"
+        | "webhook_connection"
+        | "webhook_blocked_target"
+        | "webhook_request"
+        | "webhook_redirect"
+        | "webhook_http_4xx"
+        | "webhook_http_5xx"
+        | "webhook_payload_render"
+        | "webhook_delivery"
+        | (string & {});
+    /**
+     * A concise explanation of the failure for this attempt. Present only when this attempt's
+     * `status` is `failed`.
+     */
+    "error_summary"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "occurred_at": string;
+    /** The note supplied when this action was requested. */
+    "reason_message"?: string;
+    /**
+     * The next step to resolve this attempt's failure. Present only when this attempt's `status`
+     * is `failed`.
+     */
+    "recommended_action"?: string;
+    /**
+     * Records created before server-minted request IDs keep their original ID. maxLength: 128.
+     * Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id"?: string;
+    /** ID of this timeline entry. Example: "watt_01KEZF7C00RG6XMCAFJB8HH55R". */
+    "resource_timeline_entry_id": string;
+    /**
+     * Whether sending this delivery again without changing your endpoint is likely to succeed.
+     * Present only when this attempt's `status` is `failed`. While the delivery is pending, Flint
+     * retries automatically either way.
+     */
+    "retryable"?: boolean;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "started_at"?: string;
+    /**
+     * Outcome of this individual delivery attempt. Value enum: "pending", "delivered", "failed".
+     */
+    "status": "pending" | "delivered" | "failed" | (string & {});
+    /** HTTP status code the endpoint returned. Format: int32. */
+    "status_code"?: number;
+    /** ID of the delivery attempt. Example: "watt_01KEZF7C00RG6XMCAFJB8HH55R". */
+    "webhook_delivery_attempt_id": string;
+    /** ID of the delivery the attempt belongs to. Example: "wdel_01KEZF7C001DWSNDCDZHCTBN0A". */
+    "webhook_delivery_id": string;
+    /** ID of the endpoint the delivery goes to. Example: "whep_01KEZF7C006FXYTAJRZCGCBJTN". */
+    "webhook_endpoint_id": string;
+    /** ID of the event being delivered. Example: "whev_01KEZF7C00362MS3HV970TRZGS". */
+    "webhook_event_id": string;
+};
 /** A webhook event recorded in this resource's timeline. */
 export type ResourceTimelineWebhookEventEntry = {
     /**
@@ -16717,31 +16841,4 @@ export type ReturnHandoffRequirement = {
      * empty array means nothing is waiting on the buyer. Value enum: "pending", "in_progress".
      */
     "status": "pending" | "in_progress" | (string & {});
-};
-/** A return line and the quantity the buyer must hand back. */
-export type ReturnHandoffRequirementLineItem = {
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quantity": number;
-    /** Return that owns return_line_item_id. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
-    "return_id": string;
-    /** ID of the Return line the entry is about. Example: "retli_01KEZF7C00R813VR7ECXS062QG". */
-    "return_line_item_id": string;
-};
-export type ReturnHandoffRequirementLineItemPreviousAttributes = {
-    /**
-     * Whole-number quantity; fractional quantities are not supported. anyOf[1] (Value): integer.
-     * Whole-number quantity; fractional quantities are not supported. Format: int64. anyOf[2]
-     * (Value): null.
-     */
-    "quantity"?: ((number) | (null));
-    /**
-     * Return that owns return_line_item_id. anyOf[1] (Value): string. Return that owns
-     * return_line_item_id. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". anyOf[2] (Value): null.
-     */
-    "return_id"?: ((string) | (null));
-    /**
-     * ID of the Return line the entry is about. anyOf[1] (Value): string. ID of the Return line
-     * the entry is about. Example: "retli_01KEZF7C00R813VR7ECXS062QG". anyOf[2] (Value): null.
-     */
-    "return_line_item_id"?: ((string) | (null));
 };

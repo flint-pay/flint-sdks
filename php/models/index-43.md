@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# SubscriptionIntervalOption to SubscriptionDeliveryDestination
+# OrderLineItemRefundable to SubscriptionAddressVerification
 
+- [OrderLineItemRefundable](OrderLineItemRefundable.md)
+- [SubscribedLine](SubscribedLine.md)
 - [SubscriptionIntervalOption](SubscriptionIntervalOption.md)
 - [OrderLineSubscriptionOfferDiscount](OrderLineSubscriptionOfferDiscount.md)
 - [OrderLineSubscriptionOfferSummary](OrderLineSubscriptionOfferSummary.md)
@@ -100,6 +102,4 @@
 - [SubscriptionBillingHold](SubscriptionBillingHold.md)
 - [SubscriptionCancellationDetails](SubscriptionCancellationDetails.md)
 - [SubscriptionAddressVerification](SubscriptionAddressVerification.md)
-- [SubscriptionDeliveryMethodSummary](SubscriptionDeliveryMethodSummary.md)
-- [SubscriptionDeliveryDestination](SubscriptionDeliveryDestination.md)
 

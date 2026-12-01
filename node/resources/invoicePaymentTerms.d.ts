@@ -93,7 +93,7 @@ export {
     makeInvoicePaymentTermCalculationRequest
 } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateInvoicePaymentTermRequest } from '../declarations/types-97.js';
+export { makeUpdateInvoicePaymentTermRequest } from '../declarations/types-98.js';
 export interface InvoicePaymentTermsResource {
     /**
  * Creates a reusable payment term that decides when an invoice is due, for example on receipt, net

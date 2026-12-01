@@ -78,11 +78,16 @@ export type { RevealLicenseKeyRequestInput } from '../declarations/types-68.js';
 export type { UpdateLicenseKeyRequestInput } from '../declarations/types-79.js';
 export type { ValidateLicenseKeyRequestInput, ValidateLicenseKeyRequest } from '../declarations/types-81.js';
 export { makeDisableLicenseKeyRequest } from '../declarations/types-90.js';
-export { makeLicenseKeyVersionRequest } from '../declarations/types-91.js';
-export { makeLookupLicenseKeyRequest, makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeResendLicenseKeyRequest, makeRevealLicenseKeyRequest } from '../declarations/types-95.js';
-export { makeUpdateLicenseKeyRequest } from '../declarations/types-97.js';
-export { makeValidateLicenseKeyRequest } from '../declarations/types-98.js';
+export {
+    makeLicenseKeyVersionRequest,
+    makeLookupLicenseKeyRequest,
+    makeMetadataPatchRequest,
+    makeMoneyValue
+} from '../declarations/types-92.js';
+export { makeResendLicenseKeyRequest } from '../declarations/types-95.js';
+export { makeRevealLicenseKeyRequest } from '../declarations/types-96.js';
+export { makeUpdateLicenseKeyRequest } from '../declarations/types-98.js';
+export { makeValidateLicenseKeyRequest } from '../declarations/types-99.js';
 export interface LicenseKeysResource {
     /**
  * Adds a merchant restriction, including when another cause already disables the key. A second

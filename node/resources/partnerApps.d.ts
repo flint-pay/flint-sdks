@@ -78,7 +78,8 @@ export type {
     PartnerAppPlatformProfile,
     PartnerAppPlatformProfileRequestInput,
     PartnerEnvironmentGrant,
-    PartnerEnvironmentGrantPaymentSplits
+    PartnerEnvironmentGrantPaymentSplits,
+    PartnerAppPlatformContact
 } from '../declarations/types-52.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
@@ -107,7 +108,6 @@ export type {
     PartnerAppCredentialWorkloadIdentity,
     PartnerAppMerchantReadiness,
     PartnerAppMerchantReadinessAxis,
-    PartnerAppPlatformContact,
     PartnerAppCredentialPublicKeyRequest
 } from '../declarations/types-51.js';
 export type {

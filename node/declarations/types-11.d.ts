@@ -61,8 +61,11 @@ import type {
     SubscriptionQuantityChangeLineItemRequestInput,
     SubscriptionSwapPreviewRequestInput
 } from './types-75.js';
-import type { SubscriptionDeliveryDestinationRequestInput } from './types-72.js';
-import type { SubscriptionDeliveryRequest, SubscriptionDeliveryRequestInput } from './types-73.js';
+import type {
+    SubscriptionDeliveryDestinationRequestInput,
+    SubscriptionDeliveryRequest,
+    SubscriptionDeliveryRequestInput
+} from './types-73.js';
 /**
  * The `balance_transactions_itemized_v1` variant of `CreateReportRequest`. The
  * `gift_card_liability_v1` variant of `CreateReportRequest`. The `invoices_itemized_v1` variant of

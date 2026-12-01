@@ -133,8 +133,7 @@ export type { DeliveryWindowRequest, DeliveryShipmentDetails } from '../declarat
 export type { BuyerInstructionsConfig } from '../declarations/types-2.js';
 export type { DeliveryQuoteExecutionLegResource, DeliveryQuoteLineItemResource } from '../declarations/types-23.js';
 export type { DeliveryRecipientRequirement } from '../declarations/types-24.js';
-export type { TaxCalculationRequest } from '../declarations/types-76.js';
-export type { TaxComponentRequest, TaxJurisdiction } from '../declarations/types-77.js';
+export type { TaxCalculationRequest, TaxComponentRequest, TaxJurisdiction } from '../declarations/types-77.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export {
@@ -152,10 +151,9 @@ export {
     makeDeliveryAddressRequest,
     makeDeliveryBuyerLocationInputAddress,
     makeDeliveryBuyerLocationInputCoordinate,
-    makeDeliveryBuyerLocationRequest,
-    makeDeliveryCoordinateRequest
+    makeDeliveryBuyerLocationRequest
 } from '../declarations/types-88.js';
-export { makeDeliveryPickupAvailabilityMaximumDistanceRequest } from '../declarations/types-89.js';
+export { makeDeliveryCoordinateRequest, makeDeliveryPickupAvailabilityMaximumDistanceRequest } from '../declarations/types-89.js';
 export {
     makeDeliveryWindowRequest,
     makeDimensionsRequest,
@@ -167,22 +165,24 @@ export {
     makeInventoryRoutingSourceInputFixedLocation,
     makeInventoryRoutingSourceInputPolicy,
     makeInventoryRoutingSourceInputPolicyRevision,
-    makeInventoryRoutingSourceRequest,
-    makeLineItemFulfillmentOriginRequestModel,
-    makeLineItemFulfillmentRequestModel
+    makeInventoryRoutingSourceRequest
 } from '../declarations/types-91.js';
 export {
+    makeLineItemFulfillmentOriginRequestModel,
+    makeLineItemFulfillmentRequestModel,
     makeMetadataRequest,
     makeMoneyValue,
     makeOrderDraftLineItemInventoryDemandRequest,
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftLineItemTaxRequestModel,
     makeOrderDraftTaxComponentRequestModel,
-    makeOrderDraftTaxJurisdictionRequestModel,
-    makeOrderLineItemModifierInputCatalogRequest,
-    makeOrderLineItemModifierInputTextRequest
+    makeOrderDraftTaxJurisdictionRequestModel
 } from '../declarations/types-92.js';
-export { makeOrderLineItemModifierRequestModel } from '../declarations/types-93.js';
+export {
+    makeOrderLineItemModifierInputCatalogRequest,
+    makeOrderLineItemModifierInputTextRequest,
+    makeOrderLineItemModifierRequestModel
+} from '../declarations/types-93.js';
 export { makeSubscribedLineRequestModel } from '../declarations/types-96.js';
 export { makeTextModifierRequest } from '../declarations/types-97.js';
 export { makeWeightRequest } from '../declarations/types-99.js';

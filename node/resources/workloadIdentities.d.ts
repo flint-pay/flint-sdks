@@ -49,8 +49,7 @@ export type { ReadinessMerchantAccountSession } from '../declarations/types-62.j
 export type { UpdateWorkloadIdentityRequestInput } from '../declarations/types-81.js';
 export { makeCreateWorkloadIdentityRequest } from '../declarations/types-88.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateWorkloadIdentityRequest } from '../declarations/types-98.js';
-export { makeWorkloadIdentityClaimConditionRequest } from '../declarations/types-99.js';
+export { makeUpdateWorkloadIdentityRequest, makeWorkloadIdentityClaimConditionRequest } from '../declarations/types-99.js';
 export interface WorkloadIdentitiesResource {
     /**
  * Creates an active identity in the authenticated environment and validates issuer discovery. A

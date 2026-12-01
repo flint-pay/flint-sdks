@@ -1,10 +1,4 @@
-import type {
-    ResponseMeta,
-    ReturnHandoffRequirementLineItem,
-    ReturnHandoffRequirementLineItemPreviousAttributes,
-    ReturnActor
-} from './types-65.js';
-import type { Sandbox } from './types-69.js';
+import type { ResponseMeta } from './types-65.js';
 import type { CreateDeveloperSandboxResult } from './types-10.js';
 import type { CreateSandboxRequestInput, CreateShipmentRequestInput } from './types-14.js';
 import type { InputValue } from '../runtime.js';
@@ -20,10 +14,10 @@ import type {
     PaymentCollectionStripeElementsPreviousAttributes
 } from './types-53.js';
 import type { BrandingSettings } from './types-1.js';
-import type { CheckoutSettings, CheckoutTaxConfig, CheckoutTipConfig, CheckoutTipConfigPreviousAttributes } from './types-7.js';
+import type { CheckoutSettings } from './types-7.js';
 import type { CustomerAccountSettings, CustomerEmailDeliverySettings } from './types-17.js';
 import type { FulfillmentSettings } from './types-29.js';
-import type { InventorySettings, InventoryRoutingSource, InventoryRoutingSourcePreviousAttributes } from './types-35.js';
+import type { InventorySettings } from './types-35.js';
 import type { InvoiceSettings } from './types-39.js';
 import type { LegalSettings } from './types-40.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
@@ -31,7 +25,7 @@ import type { PaymentLimitSettings } from './types-54.js';
 import type { PaymentSettings } from './types-56.js';
 import type { PromotionSettings } from './types-61.js';
 import type { ReceiptSettings } from './types-62.js';
-import type { SubscriptionSettings, SubscriptionTaxPreviousAttributes } from './types-75.js';
+import type { SubscriptionSettings } from './types-75.js';
 import type { TaxIdentity, TaxSettings } from './types-77.js';
 import type { TippingSettings } from './types-78.js';
 import type {
@@ -42,20 +36,59 @@ import type {
     ExpandedPackageSummaryPreviousAttributes
 } from './types-27.js';
 import type { UpdateSettingsRequestInput, UpdateShipmentRequestInput, VoidShipmentRequestInput } from './types-81.js';
-import type {
-    CheckoutBuyerFields,
-    CheckoutCustomTextConfig,
-    CheckoutPaymentConfig,
-    CheckoutPromotionConfig,
-    CheckoutRedirects,
-    CheckoutBuyerFieldsPreviousAttributes,
-    CheckoutCustomTextConfigPreviousAttributes,
-    CheckoutLegalConfigPreviousAttributes,
-    CheckoutPaymentConfigPreviousAttributes,
-    CheckoutPromotionConfigPreviousAttributes,
-    CheckoutRedirectsPreviousAttributes
-} from './types-6.js';
-import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-32.js';
+import type { ReturnHandoffRequirementLineItem, ReturnHandoffRequirementLineItemPreviousAttributes } from './types-66.js';
+/** The request body for: Rotate webhook secret. */
+export type RotateWebhookSecretRequestInput = {
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * When the replaced secret stops signing. Omit for a 24-hour overlap; send a time at or before
+     * now to stop it immediately. Must be no later than 7 days from now. Null is not accepted.
+     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+     */
+    "expire_previous_secret_at"?: string | globalThis.Date;
+};
+/** An isolated environment for testing an integration. */
+export type Sandbox = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The onboarding state the sandbox starts in, and returns to when you reset it. `complete`
+     * prefills a verified test identity; `not_started` leaves requirements due so you can rehearse
+     * onboarding. Value enum: "complete", "not_started".
+     */
+    "initial_onboarding": "complete" | "not_started" | (string & {});
+    /**
+     * Whether this is the merchant's one default sandbox. It can be reset but cannot be archived.
+     */
+    "is_default": boolean;
+    /** Sandbox name. Archiving appends (Archived XXXXXXXX) to free the original name for reuse. */
+    "name": string;
+    /**
+     * When the last reset stopped after repeated failures. Before data deletion starts, the
+     * sandbox keeps its previous data and remains usable. Once deletion starts, requests are
+     * blocked until you retry the reset or archive a non-default sandbox. Null when no reset has
+     * failed or a later reset succeeded. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "reset_failed_at": string | null;
+    /**
+     * Unique identifier for this sandbox, prefixed `test_`. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "sandbox_id": string;
+    /**
+     * Sandbox availability. Active sandboxes accept test requests. Archived sandboxes are retired,
+     * with their API keys revoked; reset preserves an active sandbox and its credentials. Value
+     * enum: "active", "archived".
+     */
+    "status": "active" | "archived" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+};
 /** A page of `Sandbox` objects. */
 export type SandboxListResponse = {
     /**
@@ -3811,266 +3844,3 @@ export type ShipmentsVoidParams = (InputValue<VoidShipmentRequestInput>
      */
     "Flint-Sandbox-Id"?: InputValue<string>;
 };
-/** A hosted catalog configured by a merchant. */
-export type Shop = {
-    /**
-     * Buyer information requested at checkout. Omitted when the shop has no override. What
-     * checkout asks the buyer for. Address and contact requirements use your checkout settings
-     * when omitted. Company name collection and marketing opt-in are off unless configured here.
-     */
-    "buyer_fields"?: CheckoutBuyerFields;
-    /** Checkout lifetime in seconds. Null when checkout settings apply. Format: int64. */
-    "checkout_session_expires_in_seconds": number | null;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Listing currency. Null when the shop is empty. Uses ISO 4217 currency codes. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string | null;
-    /**
-     * Merchant text shown in checkout. Omitted when the shop has no override. Custom text shown in
-     * checkout: an order summary message and a shipping address label.
-     */
-    "custom_text"?: CheckoutCustomTextConfig;
-    /**
-     * An empty array follows checkout settings. [] (Value): string. Example:
-     * "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "delivery_method_ids": Array<string>;
-    /** Shop description. Null when unset. */
-    "description": string | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. Null when unset. minLength:
-     * 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id": string | null;
-    /** Readable address. Null when a handle has not been assigned. */
-    "handle": string | null;
-    /**
-     * Cover image. Null when unset. anyOf[1] (Value): {@link ImageAttachment}. An image attached
-     * to a resource, with its display properties and attachment metadata. anyOf[2] (Value): null.
-     */
-    "image": ((ImageAttachment) | (null));
-    /** Inactive message. Null when unset. */
-    "inactive_message": string | null;
-    /**
-     * Explicit inventory routing. Null when checkout settings apply. anyOf[1] (Value): {@link
-     * InventoryRoutingSource}. Where an order, payment link, or reservation routes inventory from:
-     * a fixed Location, an inventory allocation policy, or one policy revision. anyOf[2] (Value):
-     * null.
-     */
-    "inventory_routing_source": ((InventoryRoutingSource) | (null));
-    /**
-     * Legal policies shown to buyers. Omitted when the shop has no override. Legal settings for a
-     * checkout: whether buyers must accept terms, and links to the terms, refund policy, shipping
-     * policy, and contract.
-     */
-    "legal"?: LegalSettings;
-    /** The number of listings on the shop, including unavailable entries. Format: int32. */
-    "listing_count": number;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules.
-     * Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for
-     * Flint and are not returned. Writes follow the limits on MetadataInput and
-     * MetadataPatchInput; maps written before those limits may not satisfy them.
-     */
-    "metadata": MetadataMap;
-    /** The title buyers see on the shop. */
-    "name": string;
-    /**
-     * Payment options for the shop. Omitted when the shop has no override. Payment settings for a
-     * checkout: the enabled payment options and a note shown with payment.
-     */
-    "payments"?: CheckoutPaymentConfig;
-    /**
-     * Promotion settings for shop checkouts. Omitted when the shop has no override. Promotion
-     * settings for a checkout: whether automatic promotions apply and whether the buyer can apply
-     * promotion codes.
-     */
-    "promotion_config"?: CheckoutPromotionConfig;
-    /**
-     * Redirects configured for checkouts started from the shop. Where hosted checkout sends the
-     * buyer. Not allowed when surface is headless; use payment_return_url.
-     */
-    "redirects": CheckoutRedirects;
-    /**
-     * Shop ID. pattern: ^shop_[0-9A-HJKMNP-TV-Z]{26}$. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE".
-     */
-    "shop_id": string;
-    /** Availability or retirement status. Value enum: "active", "inactive", "archived". */
-    "status": "active" | "inactive" | "archived" | (string & {});
-    /**
-     * Tax settings for shop checkouts. Omitted when the shop has no override. Whether tax is
-     * collected for a checkout session or payment link.
-     */
-    "tax"?: CheckoutTaxConfig;
-    /**
-     * Tipping options for the shop. Omitted when the shop has no override. Tip settings for a
-     * checkout: whether tips are enabled, the percent or fixed amount options, the default tip,
-     * and custom tips.
-     */
-    "tip"?: CheckoutTipConfig;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * The hosted shop address. Live shops use the merchant's healthy custom checkout hostname when
-     * available.
-     */
-    "url": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-export type ShopArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "buyer_fields"?: CheckoutBuyerFields;
-            "checkout_session_expires_in_seconds": number | null;
-            "created_at": string;
-            "currency": string | null;
-            "custom_text"?: CheckoutCustomTextConfig;
-            "delivery_method_ids": Array<string>;
-            "description": string | null;
-            "external_reference_id": string | null;
-            "handle": string | null;
-            "image": ((ImageAttachment) | (null));
-            "inactive_message": string | null;
-            "inventory_routing_source": ((InventoryRoutingSource) | (null));
-            "legal"?: LegalSettings;
-            "listing_count": number;
-            "merchant_id": string;
-            "metadata": MetadataMap;
-            "name": string;
-            "payments"?: CheckoutPaymentConfig;
-            "promotion_config"?: CheckoutPromotionConfig;
-            "redirects": CheckoutRedirects;
-            "shop_id": string;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "tax"?: CheckoutTaxConfig;
-            "tip"?: CheckoutTipConfig;
-            "updated_at": string;
-            "url": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "buyer_fields"?: ((CheckoutBuyerFieldsPreviousAttributes) | (null));
-            "checkout_session_expires_in_seconds"?: ((number) | (null));
-            "created_at"?: ((string) | (null));
-            "currency"?: ((string) | (null));
-            "custom_text"?: ((CheckoutCustomTextConfigPreviousAttributes) | (null));
-            "delivery_method_ids"?: ((Array<string>) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "handle"?: ((string) | (null));
-            "image"?: ((ImageAttachmentPreviousAttributes) | (null));
-            "inactive_message"?: ((string) | (null));
-            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
-            "legal"?: ((CheckoutLegalConfigPreviousAttributes) | (null));
-            "listing_count"?: ((number) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "payments"?: ((CheckoutPaymentConfigPreviousAttributes) | (null));
-            "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
-            "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
-            "shop_id"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
-            "tip"?: ((CheckoutTipConfigPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "url"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "shop.archived";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "actor"?: ReturnActor;
-        "object": {
-            "buyer_fields"?: CheckoutBuyerFields;
-            "checkout_session_expires_in_seconds": number | null;
-            "created_at": string;
-            "currency": string | null;
-            "custom_text"?: CheckoutCustomTextConfig;
-            "delivery_method_ids": Array<string>;
-            "description": string | null;
-            "external_reference_id": string | null;
-            "handle": string | null;
-            "image": ((ImageAttachment) | (null));
-            "inactive_message": string | null;
-            "inventory_routing_source": ((InventoryRoutingSource) | (null));
-            "legal"?: LegalSettings;
-            "listing_count": number;
-            "merchant_id": string;
-            "metadata": MetadataMap;
-            "name": string;
-            "payments"?: CheckoutPaymentConfig;
-            "promotion_config"?: CheckoutPromotionConfig;
-            "redirects": CheckoutRedirects;
-            "shop_id": string;
-            "status": "active" | "inactive" | "archived" | (string & {});
-            "tax"?: CheckoutTaxConfig;
-            "tip"?: CheckoutTipConfig;
-            "updated_at": string;
-            "url": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "buyer_fields"?: ((CheckoutBuyerFieldsPreviousAttributes) | (null));
-            "checkout_session_expires_in_seconds"?: ((number) | (null));
-            "created_at"?: ((string) | (null));
-            "currency"?: ((string) | (null));
-            "custom_text"?: ((CheckoutCustomTextConfigPreviousAttributes) | (null));
-            "delivery_method_ids"?: ((Array<string>) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "handle"?: ((string) | (null));
-            "image"?: ((ImageAttachmentPreviousAttributes) | (null));
-            "inactive_message"?: ((string) | (null));
-            "inventory_routing_source"?: ((InventoryRoutingSourcePreviousAttributes) | (null));
-            "legal"?: ((CheckoutLegalConfigPreviousAttributes) | (null));
-            "listing_count"?: ((number) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "name"?: ((string) | (null));
-            "payments"?: ((CheckoutPaymentConfigPreviousAttributes) | (null));
-            "promotion_config"?: ((CheckoutPromotionConfigPreviousAttributes) | (null));
-            "redirects"?: ((CheckoutRedirectsPreviousAttributes) | (null));
-            "shop_id"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "tax"?: ((SubscriptionTaxPreviousAttributes) | (null));
-            "tip"?: ((CheckoutTipConfigPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "url"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "shop.archived";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "shop.archived";
-});

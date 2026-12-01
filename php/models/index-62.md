@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# LicenseKeyWithKey to MerchantBillingBalanceUpdatedEventData
+# ResolvedShopCheckout to MerchantBillingBalanceUpdatedEventDataObject
 
+- [ResolvedShopCheckout](ResolvedShopCheckout.md)
+- [RetryOrderEditRefundResult](RetryOrderEditRefundResult.md)
 - [LicenseKeyWithKey](LicenseKeyWithKey.md)
 - [CustomerSession](CustomerSession.md)
 - [CustomerSessionsRevocation](CustomerSessionsRevocation.md)
@@ -100,6 +102,4 @@
 - [ImportCompletedEventData](ImportCompletedEventData.md)
 - [ImportCompletedEventRequest](ImportCompletedEventRequest.md)
 - [MerchantBillingBalanceUpdatedEventDataObject](MerchantBillingBalanceUpdatedEventDataObject.md)
-- [MerchantBillingBalanceUpdatedEventDataPreviousAttributes](MerchantBillingBalanceUpdatedEventDataPreviousAttributes.md)
-- [MerchantBillingBalanceUpdatedEventData](MerchantBillingBalanceUpdatedEventData.md)
 

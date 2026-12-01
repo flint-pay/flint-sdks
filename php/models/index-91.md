@@ -1,7 +1,9 @@
 [Model index](../MODELS.md)
 
-# OrderEditUpdatedInstalledMerchantsEventSource to PaymentIntentRequiresActionInstalledMerchantsEventDataPreviousAttributes
+# OrderEditUpdatedInstalledMerchantsEventDataPreviousAttributes to PaymentIntentRequiresActionMerchantEvent
 
+- [OrderEditUpdatedInstalledMerchantsEventDataPreviousAttributes](OrderEditUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
+- [OrderEditUpdatedInstalledMerchantsEventData](OrderEditUpdatedInstalledMerchantsEventData.md)
 - [OrderEditUpdatedInstalledMerchantsEventSource](OrderEditUpdatedInstalledMerchantsEventSource.md)
 - [OrderEditUpdatedInstalledMerchantsEvent](OrderEditUpdatedInstalledMerchantsEvent.md)
 - [PackageCreatedMerchantEventDataObject](PackageCreatedMerchantEventDataObject.md)
@@ -100,6 +102,4 @@
 - [PaymentIntentRequiresActionMerchantEventData](PaymentIntentRequiresActionMerchantEventData.md)
 - [PaymentIntentRequiresActionMerchantEventRequest](PaymentIntentRequiresActionMerchantEventRequest.md)
 - [PaymentIntentRequiresActionMerchantEvent](PaymentIntentRequiresActionMerchantEvent.md)
-- [PaymentIntentRequiresActionInstalledMerchantsEventDataObject](PaymentIntentRequiresActionInstalledMerchantsEventDataObject.md)
-- [PaymentIntentRequiresActionInstalledMerchantsEventDataPreviousAttributes](PaymentIntentRequiresActionInstalledMerchantsEventDataPreviousAttributes.md)
 

@@ -50,10 +50,11 @@ export {
     makeCreateRiskPreviewRequest,
     makeCreateRiskPreviewRequestInline,
     makeCreateRiskPreviewRequestStoredRule
-} from '../declarations/types-87.js';
+} from '../declarations/types-88.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeRiskPredicateNodeAllRequest, makeRiskPredicateNodeAnyRequest } from '../declarations/types-95.js';
 export {
+    makeRiskPredicateNodeAllRequest,
+    makeRiskPredicateNodeAnyRequest,
     makeRiskPredicateNodeComparisonRequest,
     makeRiskPredicateNodeInListRequest,
     makeRiskPredicateNodeInRequest,

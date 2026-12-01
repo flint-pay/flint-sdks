@@ -1,3 +1,4 @@
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type {
     ExpandedCustomerSummary,
     ExpandedCustomerSummaryPreviousAttributes,
@@ -12,16 +13,92 @@ import type {
     ExpandedPayoutSummaryPreviousAttributes
 } from './types-27.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
-import type { PaymentReviewPaymentSummary, PaymentReviewPaymentSummaryPreviousAttributes, PaymentReview } from './types-55.js';
 import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-64.js';
+import type { PaymentReview } from './types-55.js';
 import type { ResponseMeta } from './types-65.js';
 import type { InputValue } from '../runtime.js';
 import type { DeclinePaymentReviewRequestInput } from './types-18.js';
 import type { StatementDescriptorStatus } from './types-71.js';
 import type { ReaderPaymentSourceTip, ReaderPaymentSourceTipInput } from './types-62.js';
 import type { PayoutTraceID, PayoutTraceIDPreviousAttributes } from './types-57.js';
+/**
+ * The payment details shown on a review: amount, capture method, authorization expiry, card brand
+ * and last four digits, and buyer email.
+ */
+export type PaymentReviewPaymentSummary = {
+    /**
+     * The payment's requested amount when it was confirmed. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Effective Flint capture deadline: the earlier of the provider capture deadline and any order
+     * resource guarantee. `null` when the payment has no authorization deadline. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "authorization_expires_at": string | null;
+    /**
+     * Whether the payment collects when confirmed or holds the funds for a later capture. Value
+     * enum: "automatic", "manual".
+     */
+    "capture_method": "automatic" | "manual" | (string & {});
+    /**
+     * The buyer's email address used for screening: the payment's receipt email, or else the email
+     * on the payment method, in lowercase. Empty when neither is known.
+     */
+    "email": string;
+    /** Last four digits of the card number. Empty when the payment has no card details. */
+    "last4": string;
+    /**
+     * The card network, as recorded when the payment was confirmed. Value enum: "amex",
+     * "discover", "diners", "jcb", "mastercard", "unionpay", "visa".
+     */
+    "payment_method_brand": "amex" | "discover" | "diners" | "jcb" | "mastercard" | "unionpay" | "visa" | (string & {});
+};
+export type PaymentReviewPaymentSummaryPreviousAttributes = {
+    /**
+     * The payment's requested amount when it was confirmed. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Effective Flint capture deadline: the earlier of the provider capture deadline and any order
+     * resource guarantee. `null` when the payment has no authorization deadline. anyOf[1] (Value):
+     * string. Effective Flint capture deadline: the earlier of the provider capture deadline and
+     * any order resource guarantee. `null` when the payment has no authorization deadline. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "authorization_expires_at"?: ((string) | (null));
+    /**
+     * Whether the payment collects when confirmed or holds the funds for a later capture. Value
+     * enum: "automatic", "manual". anyOf[1] (Value): string. Whether the payment collects when
+     * confirmed or holds the funds for a later capture. Value enum: "automatic", "manual".
+     * anyOf[2] (Value): null.
+     */
+    "capture_method"?: (("automatic" | "manual" | (string & {})) | (null));
+    /**
+     * The buyer's email address used for screening: the payment's receipt email, or else the email
+     * on the payment method, in lowercase. Empty when neither is known. anyOf[1] (Value): string.
+     * The buyer's email address used for screening: the payment's receipt email, or else the email
+     * on the payment method, in lowercase. Empty when neither is known. anyOf[2] (Value): null.
+     */
+    "email"?: ((string) | (null));
+    /**
+     * Last four digits of the card number. Empty when the payment has no card details. anyOf[1]
+     * (Value): string. Last four digits of the card number. Empty when the payment has no card
+     * details. anyOf[2] (Value): null.
+     */
+    "last4"?: ((string) | (null));
+    /**
+     * The card network, as recorded when the payment was confirmed. Value enum: "amex",
+     * "discover", "diners", "jcb", "mastercard", "unionpay", "visa". anyOf[1] (Value): string. The
+     * card network, as recorded when the payment was confirmed. Value enum: "amex", "discover",
+     * "diners", "jcb", "mastercard", "unionpay", "visa". anyOf[2] (Value): null.
+     */
+    "payment_method_brand"?: (("amex" | "discover" | "diners" | "jcb" | "mastercard" | "unionpay" | "visa" | (string & {}))
+        | (null));
+};
 export type PaymentReviewReopenedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
@@ -7119,223 +7196,4 @@ export type PayoutCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & obje
     "event_source"?: "merchant" | (string & {});
     /** Value enum: "payout.created". */
     "event_type"?: "payout.created";
-});
-/** The account that receives merchant payouts. */
-export type PayoutDestination = {
-    /**
-     * Payout methods available through Flint for this destination. Only standard is currently
-     * available. [] enum: "standard". [] (Value): string. Value enum: "standard".
-     */
-    "available_payout_methods": Array<"standard" | (string & {})>;
-    /** Name of the bank, when your processor reports it. */
-    "bank_name"?: string;
-    /**
-     * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example:
-     * "US".
-     */
-    "country"?: string;
-    /** When the destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
-    "currency": string;
-    /**
-     * When the destination was last disabled or archived. Absent if it never was. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "disabled_at"?: string;
-    /**
-     * Flint-normalized reason the payout destination cannot currently be used. Unknown
-     * provider/backend values are returned as destination_unavailable. Value enum:
-     * "destination_disabled", "destination_removed", "destination_unavailable",
-     * "destination_rejected", "destination_under_review", "requirements_past_due",
-     * "requirements_pending_verification".
-     */
-    "disabled_reason"?: "destination_disabled"
-        | "destination_removed"
-        | "destination_unavailable"
-        | "destination_rejected"
-        | "destination_under_review"
-        | "requirements_past_due"
-        | "requirements_pending_verification"
-        | (string & {});
-    /**
-     * Whether this is the default destination for its currency. Scheduled payouts, and payouts
-     * created without payout_destination_id, go to the default, and only an active destination can
-     * be it.
-     */
-    "is_default_for_currency": boolean;
-    /** Last four digits of the account or card number. */
-    "last4"?: string;
-    /** Merchant that owns the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /** Stable identifier of the payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B". */
-    "payout_destination_id": string;
-    /**
-     * Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
-     * "active", "verification_required", "disabled", "archived", "failed".
-     */
-    "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
-    /**
-     * When Flint last recorded the destination's status. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "status_updated_at"?: string;
-    /**
-     * Destination type. Unmapped destination types are returned as other. Value enum:
-     * "bank_account", "debit_card", "other".
-     */
-    "type": "bank_account" | "debit_card" | "other" | (string & {});
-    /** When the destination last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version": number;
-};
-export type PayoutDestinationArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "available_payout_methods": Array<"standard" | (string & {})>;
-            "bank_name"?: string;
-            "country"?: string;
-            "created_at": string;
-            "currency": string;
-            "disabled_at"?: string;
-            "disabled_reason"?: "destination_disabled"
-                | "destination_removed"
-                | "destination_unavailable"
-                | "destination_rejected"
-                | "destination_under_review"
-                | "requirements_past_due"
-                | "requirements_pending_verification"
-                | (string & {});
-            "is_default_for_currency": boolean;
-            "last4"?: string;
-            "merchant_id": string;
-            "metadata"?: MetadataMap;
-            "payout_destination_id": string;
-            "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
-            "status_updated_at"?: string;
-            "type": "bank_account" | "debit_card" | "other" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "available_payout_methods"?: ((Array<"standard" | (string & {})>) | (null));
-            "bank_name"?: ((string) | (null));
-            "country"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "currency"?: ((string) | (null));
-            "disabled_at"?: ((string) | (null));
-            "disabled_reason"?: (("destination_disabled"
-                | "destination_removed"
-                | "destination_unavailable"
-                | "destination_rejected"
-                | "destination_under_review"
-                | "requirements_past_due"
-                | "requirements_pending_verification"
-                | (string & {}))
-                | (null));
-            "is_default_for_currency"?: ((boolean) | (null));
-            "last4"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "payout_destination_id"?: ((string) | (null));
-            "status"?: (("pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {}))
-                | (null));
-            "status_updated_at"?: ((string) | (null));
-            "type"?: (("bank_account" | "debit_card" | "other" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "payout_destination.archived";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "available_payout_methods": Array<"standard" | (string & {})>;
-            "bank_name"?: string;
-            "country"?: string;
-            "created_at": string;
-            "currency": string;
-            "disabled_at"?: string;
-            "disabled_reason"?: "destination_disabled"
-                | "destination_removed"
-                | "destination_unavailable"
-                | "destination_rejected"
-                | "destination_under_review"
-                | "requirements_past_due"
-                | "requirements_pending_verification"
-                | (string & {});
-            "is_default_for_currency": boolean;
-            "last4"?: string;
-            "merchant_id": string;
-            "metadata"?: MetadataMap;
-            "payout_destination_id": string;
-            "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
-            "status_updated_at"?: string;
-            "type": "bank_account" | "debit_card" | "other" | (string & {});
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "available_payout_methods"?: ((Array<"standard" | (string & {})>) | (null));
-            "bank_name"?: ((string) | (null));
-            "country"?: ((string) | (null));
-            "created_at"?: ((string) | (null));
-            "currency"?: ((string) | (null));
-            "disabled_at"?: ((string) | (null));
-            "disabled_reason"?: (("destination_disabled"
-                | "destination_removed"
-                | "destination_unavailable"
-                | "destination_rejected"
-                | "destination_under_review"
-                | "requirements_past_due"
-                | "requirements_pending_verification"
-                | (string & {}))
-                | (null));
-            "is_default_for_currency"?: ((boolean) | (null));
-            "last4"?: ((string) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "payout_destination_id"?: ((string) | (null));
-            "status"?: (("pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {}))
-                | (null));
-            "status_updated_at"?: ((string) | (null));
-            "type"?: (("bank_account" | "debit_card" | "other" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "payout_destination.archived";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "payout_destination.archived";
 });

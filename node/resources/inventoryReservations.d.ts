@@ -94,7 +94,7 @@ export {
 } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeReleaseInventoryReservationRequest } from '../declarations/types-95.js';
-export { makeUpdateInventoryReservationRequest } from '../declarations/types-97.js';
+export { makeUpdateInventoryReservationRequest } from '../declarations/types-98.js';
 export interface InventoryReservationsResource {
     /**
  * Commits held quantity, usually once the buyer pays. Commit before expires_at: after the

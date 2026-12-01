@@ -20,10 +20,9 @@ import type {
     OnboardingStateResponse,
     OnboardingVerifyEmailParams,
     OnboardingVerifyEmailRequest,
-    OnboardingVerifyEmailRequestInput,
-    OnboardingVerifyEmailResponse
+    OnboardingVerifyEmailRequestInput
 } from '../declarations/types-46.js';
-import type { OnboardingVerifyEmailResult } from '../declarations/types-47.js';
+import type { OnboardingVerifyEmailResponse, OnboardingVerifyEmailResult } from '../declarations/types-47.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -50,7 +49,6 @@ export type {
     OnboardingStartResult,
     OnboardingStartResponse,
     OnboardingVerifyEmailParams,
-    OnboardingVerifyEmailResponse,
     OnboardingAdvanceRequest,
     OnboardingAdvanceRequestInput,
     OnboardingProfile,
@@ -67,7 +65,7 @@ export type {
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { AccessLink, AccessLinkResponse, Address } from '../declarations/types-0.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { OnboardingVerifyEmailResult } from '../declarations/types-47.js';
+export type { OnboardingVerifyEmailResult, OnboardingVerifyEmailResponse } from '../declarations/types-47.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
@@ -87,7 +85,7 @@ export type { PaymentsAccount } from '../declarations/types-56.js';
 export type { CapabilityReadiness } from '../declarations/types-5.js';
 export type { User } from '../declarations/types-81.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateOnboardingAccessLinkRequest } from '../declarations/types-86.js';
+export { makeCreateOnboardingAccessLinkRequest } from '../declarations/types-87.js';
 export {
     makeMoneyValue,
     makeOnboardingAdvanceRequest,

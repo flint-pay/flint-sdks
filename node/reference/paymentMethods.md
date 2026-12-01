@@ -254,3 +254,73 @@ const result = await client.paymentMethods.list({}, {  });
 
 [Complete runnable example](../examples/paymentMethods-list.mjs)
 
+### paymentMethods.simulate
+
+Sandbox only. Creates an imported test card for an active customer with an email address and sends `payment_method.activated`. The card can be charged with `customer_presence: absent`. At checkout, the buyer unlocks it with an email code.
+
+`POST /v1/payment-methods/simulate`
+
+Signature: `simulate(params: PaymentMethodsSimulateParams, options?: RequestOptions<"merchant">)`
+
+#### Request fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
+| `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `body` | Required | [SimulatePaymentMethodRequestInput](../models/SimulatePaymentMethodRequest.md#simulatepaymentmethodrequest) | The request body for: Simulate an imported payment method. |
+
+Body model: [SimulatePaymentMethodRequestInput](../models/SimulatePaymentMethodRequest.md#simulatepaymentmethodrequest).
+
+#### paymentMethods.simulate body fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `card_brand` | Optional | string | Brand of the test card. Omit for Visa. Default: `"visa"`. Values: `"visa"`, `"mastercard"`, `"amex"`, `"discover"`. |
+| `customer_id` | Required | string | ID of an active customer with an email address in this sandbox. minLength: `1`. |
+| `outcome` | Required | string | Use `imported` to create a saved test card as if it had been imported. Values: `"imported"`. |
+
+#### Response
+
+Returned payload: [PaymentMethod](../models/PaymentMethod.md#paymentmethod).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 409 | ConflictError |
+| 413 | ApiError |
+| 415 | ApiError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+| 504 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Idempotent: key automatic, [At least 24 hours. A retry with the same key and request within that window returns the original result instead of repeating it; afterwards the key may run as a new request retention](../RUNTIME.md#idempotency).
+
+Authentication modes: `merchant`. [Credential setup](../RUNTIME.md#authentication).
+
+#### Example
+
+```typescript
+// Persist this key with the action before sending; reuse it for every resubmission.
+const idempotencyKey = crypto.randomUUID();
+
+const result = await client.paymentMethods.simulate({card_brand: "visa", customer_id: "cus_01KEZF7C003ACYXT6Q5EQZ78EE", outcome: "imported"}, { idempotencyKey: idempotencyKey });
+```
+
+[Complete runnable example](../examples/paymentMethods-simulate.mjs)
+
