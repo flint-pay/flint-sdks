@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# RefundAdjustmentReason to ResolvePaymentLinkLineItemModifiers
+# ReceiveInventoryTransferRequestInput to ResetDemoSessionRequestInput
 
+- [ReceiveInventoryTransferRequestInput](ReceiveInventoryTransferRequestInput.md)
+- [RefreshCustomerSessionRequest](RefreshCustomerSessionRequest.md)
+- [RefreshCustomerSessionRequestInput](RefreshCustomerSessionRequestInput.md)
+- [Refund](Refund.md)
+- [RefundAdjustmentAudit](RefundAdjustmentAudit.md)
+- [RefundAdjustmentAuditInput](RefundAdjustmentAuditInput.md)
 - [RefundAdjustmentReason](RefundAdjustmentReason.md)
 - [RefundAdjustmentReasonPreviousAttributes](RefundAdjustmentReasonPreviousAttributes.md)
 - [RefundAdjustmentReasonRequestInput](RefundAdjustmentReasonRequestInput.md)
@@ -96,10 +102,4 @@
 - [ResendWebhookDeliveryRequestInput](ResendWebhookDeliveryRequestInput.md)
 - [ResetDemoSessionRequest](ResetDemoSessionRequest.md)
 - [ResetDemoSessionRequestInput](ResetDemoSessionRequestInput.md)
-- [ResolveCustomerDeletionRequest](ResolveCustomerDeletionRequest.md)
-- [ResolveCustomerDeletionRequestInput](ResolveCustomerDeletionRequestInput.md)
-- [ResolvedPaymentLinkCheckout](ResolvedPaymentLinkCheckout.md)
-- [ResolvedShopCheckout](ResolvedShopCheckout.md)
-- [ResolveOrderInventoryExceptionRequestInput](ResolveOrderInventoryExceptionRequestInput.md)
-- [ResolvePaymentLinkLineItemModifiers](ResolvePaymentLinkLineItemModifiers.md)
 

@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# ReturnWindowRequestInput to Shop
+# ReturnUnverifiedItem to ShipmentFulfillmentDetails
 
+- [ReturnUnverifiedItem](ReturnUnverifiedItem.md)
+- [ReturnUnverifiedItemInput](ReturnUnverifiedItemInput.md)
+- [ReturnUnverifiedItemPreviousAttributes](ReturnUnverifiedItemPreviousAttributes.md)
+- [ReturnUpdatedInstalledMerchantsEvent](ReturnUpdatedInstalledMerchantsEvent.md)
+- [ReturnUpdatedMerchantEvent](ReturnUpdatedMerchantEvent.md)
+- [ReturnWindow](ReturnWindow.md)
 - [ReturnWindowRequestInput](ReturnWindowRequestInput.md)
 - [RevealLicenseKeyRequestInput](RevealLicenseKeyRequestInput.md)
 - [ReverseInvoiceManualPaymentRequest](ReverseInvoiceManualPaymentRequest.md)
@@ -96,10 +102,4 @@
 - [ShipmentCreatedInstalledMerchantsEvent](ShipmentCreatedInstalledMerchantsEvent.md)
 - [ShipmentCreatedMerchantEvent](ShipmentCreatedMerchantEvent.md)
 - [ShipmentFulfillmentDetails](ShipmentFulfillmentDetails.md)
-- [ShipmentFulfillmentDetailsPreviousAttributes](ShipmentFulfillmentDetailsPreviousAttributes.md)
-- [ShipmentListResponse](ShipmentListResponse.md)
-- [ShipmentResponse](ShipmentResponse.md)
-- [ShipmentUpdatedInstalledMerchantsEvent](ShipmentUpdatedInstalledMerchantsEvent.md)
-- [ShipmentUpdatedMerchantEvent](ShipmentUpdatedMerchantEvent.md)
-- [Shop](Shop.md)
 

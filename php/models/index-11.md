@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# DeliveryPricingTierBandRequestInput to DeliveryScheduleWindowRulePreviousAttributesInput
+# DeliveryPricingStrategyTieredInput to DeliveryRevocationTargetDeliveryRateCallbackRevisionInput
 
+- [DeliveryPricingStrategyTieredInput](DeliveryPricingStrategyTieredInput.md)
+- [DeliveryPricingStrategyTieredPreviousAttributesInput](DeliveryPricingStrategyTieredPreviousAttributesInput.md)
+- [DeliveryPricingTierBandInput](DeliveryPricingTierBandInput.md)
+- [DeliveryPricingTierBandPreviousAttributesInput](DeliveryPricingTierBandPreviousAttributesInput.md)
 - [DeliveryPricingTierBandRequestInput](DeliveryPricingTierBandRequestInput.md)
 - [DeliveryProfileInput](DeliveryProfileInput.md)
 - [DeliveryProfileArchivedInstalledMerchantsEventInput](DeliveryProfileArchivedInstalledMerchantsEventInput.md)
@@ -98,8 +102,4 @@
 - [DeliveryRevocationTargetInput](DeliveryRevocationTargetInput.md)
 - [DeliveryRevocationTargetDeliveryMethodRevisionInput](DeliveryRevocationTargetDeliveryMethodRevisionInput.md)
 - [DeliveryRevocationTargetDeliveryRateCallbackRevisionInput](DeliveryRevocationTargetDeliveryRateCallbackRevisionInput.md)
-- [DeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput](DeliveryRevocationTargetDeliveryRateCallbackSigningKeyInput.md)
-- [DeliveryRevocationTargetLocationGeographyInput](DeliveryRevocationTargetLocationGeographyInput.md)
-- [DeliveryScheduleWindowRuleInput](DeliveryScheduleWindowRuleInput.md)
-- [DeliveryScheduleWindowRulePreviousAttributesInput](DeliveryScheduleWindowRulePreviousAttributesInput.md)
 

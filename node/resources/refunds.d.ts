@@ -35,6 +35,7 @@ export type {
     RefundsListParams,
     RefundListResponse,
     RefundsUpdateParams,
+    RefundChargeInput,
     RefundDestinationsInput,
     RefundLineItemInput,
     RefundLineItemAdjustmentRefundInInput,
@@ -43,6 +44,7 @@ export type {
     RefundTenderAllocationRequestInput,
     RefundTenderAllocationInputPaymentIntentInput,
     RefundTenderAllocationInputGiftCardRedemptionInput,
+    RefundChargeAllocation,
     RefundGiftCardCode,
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
@@ -65,17 +67,15 @@ export type {
 } from '../declarations/types-13.js';
 export type {
     Refund,
-    RefundChargeInput,
     RefundAdjustmentReasonRequestInput,
     RefundAdjustmentAuditInput,
-    RefundChargeAllocation,
     RefundAdjustmentReason,
     ReadinessMerchantAccountSession
 } from '../declarations/types-62.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
-export type { SplitReversalRequestInput, SplitReversalReference } from '../declarations/types-71.js';
+export type { SplitReversalRequestInput, SplitReversalReference } from '../declarations/types-72.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { ExpandedCustomerSummary, ExpandedOrderSummary, ExpandedPaymentIntentSummary } from '../declarations/types-27.js';
@@ -109,9 +109,7 @@ export {
     makeRefundCharge,
     makeRefundDestinations,
     makeRefundLineItem,
-    makeRefundLineItemAdjustmentIn
-} from '../declarations/types-94.js';
-export {
+    makeRefundLineItemAdjustmentIn,
     makeRefundLineItemAdjustmentRefundIn,
     makeRefundTaxBreakdownRefundIn,
     makeRefundTenderAllocationInputGiftCardRedemption,

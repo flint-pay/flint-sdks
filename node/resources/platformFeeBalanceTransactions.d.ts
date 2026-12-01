@@ -6,7 +6,7 @@ import type {
     PlatformFeeBalanceTransactionResponse,
     PlatformFeeBalanceTransactionsGetParams,
     PlatformFeeBalanceTransactionsListParams
-} from '../declarations/types-57.js';
+} from '../declarations/types-58.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -29,7 +29,7 @@ export type {
     PlatformFeeBalanceTransactionResponse,
     PlatformFeeBalanceTransactionsListParams,
     PlatformFeeBalanceTransactionListResponse
-} from '../declarations/types-57.js';
+} from '../declarations/types-58.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { ClientOptions } from '../declarations/types-8.js';

@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# PromotionRecurrenceRepeatingPreviousAttributes to RefundAdjustmentAuditInput
+# PromotionRecurrenceForeverRequestInput to ReceiveInventoryTransferRequest
 
+- [PromotionRecurrenceForeverRequestInput](PromotionRecurrenceForeverRequestInput.md)
+- [PromotionRecurrenceOnce](PromotionRecurrenceOnce.md)
+- [PromotionRecurrenceOncePreviousAttributes](PromotionRecurrenceOncePreviousAttributes.md)
+- [PromotionRecurrenceOnceRequestInput](PromotionRecurrenceOnceRequestInput.md)
+- [PromotionRecurrencePreviousAttributes](PromotionRecurrencePreviousAttributes.md)
+- [PromotionRecurrenceRepeating](PromotionRecurrenceRepeating.md)
 - [PromotionRecurrenceRepeatingPreviousAttributes](PromotionRecurrenceRepeatingPreviousAttributes.md)
 - [PromotionRecurrenceRepeatingRequestInput](PromotionRecurrenceRepeatingRequestInput.md)
 - [PromotionRecurrenceRequestInput](PromotionRecurrenceRequestInput.md)
@@ -96,10 +102,4 @@
 - [ReceiptSettingsPatch](ReceiptSettingsPatch.md)
 - [ReceiptSettingsPatchInput](ReceiptSettingsPatchInput.md)
 - [ReceiveInventoryTransferRequest](ReceiveInventoryTransferRequest.md)
-- [ReceiveInventoryTransferRequestInput](ReceiveInventoryTransferRequestInput.md)
-- [RefreshCustomerSessionRequest](RefreshCustomerSessionRequest.md)
-- [RefreshCustomerSessionRequestInput](RefreshCustomerSessionRequestInput.md)
-- [Refund](Refund.md)
-- [RefundAdjustmentAudit](RefundAdjustmentAudit.md)
-- [RefundAdjustmentAuditInput](RefundAdjustmentAuditInput.md)
 

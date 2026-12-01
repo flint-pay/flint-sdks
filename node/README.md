@@ -7,7 +7,7 @@ Generated with [Flint's SDK generator](https://github.com/flint-pay/sdk-generato
 ## Install
 
 ```sh
-npm install @flintpay/node@8.0.0-beta.15
+npm install @flintpay/node@8.0.0-beta.16
 ```
 
 Requires Node.js 22.3+, or Node.js 22.12+ to `require()` from CommonJS. TypeScript projects need TypeScript 5.9+ with NodeNext module resolution and `@types/node` 20.19.0+ on the 20.x line or 22.16.0+. For a Node.js 22 project, use `npm install --save-dev @types/node@22`.
@@ -132,4 +132,4 @@ Selected methods use positional path arguments; check their signatures. Request 
 - [Agent index](llms.txt): a small documentation entry point
 - `examples/`: a runnable script per operation. Run `node examples/RESOURCE-METHOD.mjs`; examples are checked with TypeScript checkJs.
 
-Package 8.0.0-beta.15, generated for API 2026-09-07.
+Package 8.0.0-beta.16, generated for API 2026-09-07.

@@ -3,8 +3,8 @@ import type { AccessLink, AccessLinkResponse } from '../declarations/types-0.js'
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { Subscription } from '../declarations/types-72.js';
-import type { SubscriptionLineItem } from '../declarations/types-73.js';
 import type {
+    SubscriptionLineItem,
     SubscriptionLineItemsListResponse,
     SubscriptionListResponse,
     SubscriptionPaymentRetry,
@@ -80,11 +80,13 @@ export type {
     SubscriptionsSkipCycleParams,
     SubscriptionsUpdateParams,
     SubscriptionsUpdateLineItemParams,
+    SubscriptionTax,
     SubscriptionUpcomingDeliveryHold,
     TaxBreakdown,
     TaxBreakdownPercentage,
     TaxBreakdownFlatAmount,
     SubscriptionTaxRequestInput,
+    SubscriptionTaxCalculationRequestInput,
     SubscriptionTermsRequestInput
 } from '../declarations/types-76.js';
 export type {
@@ -98,7 +100,6 @@ export type {
     Subscription,
     SubscriptionBillingHold,
     SubscriptionCancellationDetails,
-    SubscriptionDelivery,
     SubscriptionAddressVerification,
     StripePaymentClientAction,
     StripeSetupIntentClientAction,
@@ -111,6 +112,7 @@ export type {
     SubscriptionBillingStartInputImmediateInput,
     SubscriptionBillingStartInputScheduledInput,
     SubscriptionBillingStartInputImportedInput,
+    SkipSubscriptionCycleRequestInput,
     SubscriptionBillingScheduleUpdateRequestInput,
     SubscriptionBillingScheduleUpdateInputFlintInput,
     SubscriptionBillingScheduleUpdateInputExternalInput
@@ -126,13 +128,12 @@ export type {
     SubscriptionServiceLocation,
     SubscriptionPlanSwapVariant,
     SubscriptionPlanLineItemVariant,
-    SubscriptionTax,
+    SubscriptionPlanLineItemCustom,
     SubscriptionQuantityChangeLineItemRequestInput,
     SubscriptionPromotionRequestInput,
     SubscriptionServiceLocationRequestInput,
     SubscriptionServiceLocationInputCustomerAddressInput,
     SubscriptionServiceLocationInputAddressInput,
-    SubscriptionTaxCalculationRequestInput,
     SubscriptionPlanTermsRequestInput,
     SubscriptionQuantityChangeLineItemRequest
 } from '../declarations/types-75.js';
@@ -143,13 +144,16 @@ export type {
     SubscriptionPaymentRetry,
     SubscriptionPaymentRetryResponse,
     SubscriptionLineItemsListResponse,
+    SubscriptionLineItem,
     SubscriptionPaymentRetryListResponse,
     SubscriptionListResponse,
+    SubscriptionIntervalOption,
+    SubscriptionInventoryWait,
     SubscriptionPausedDeliveryHold,
     SubscriptionPlanLineItem,
     SubscriptionPlanLineItemBundle,
-    SubscriptionPlanLineItemCustom,
     SubscriptionPlanChangeLineItemRequestInput,
+    SubscriptionGiftRecipientRequestInput,
     SubscriptionOfferTermsRequestInput,
     SubscriptionOfferLineItemRequestInput,
     SubscriptionPlanChangeLineItemRequest,
@@ -163,32 +167,12 @@ export type {
     AddressRequestInput,
     AddressRequest
 } from '../declarations/types-0.js';
-export type {
-    SubscriptionLineItem,
-    SubscriptionIntervalOption,
-    SubscriptionDeliveryMethodSummary,
-    SubscriptionDeliveryDestination,
-    SubscriptionDeliveryHold,
-    SubscriptionEndAfter,
-    SubscriptionEndAfterCycles,
-    SubscriptionEndAfterDate,
-    SubscriptionGiftRecipient,
-    SubscriptionInventoryWait,
-    SubscriptionDeliveryRequestInput,
-    SubscriptionDeliveryDestinationRequestInput,
-    SubscriptionDeliveryDestinationInputCustomerAddressInput,
-    SubscriptionDeliveryDestinationInputAddressInput,
-    SubscriptionEndAfterRequestInput,
-    SubscriptionEndAfterCyclesRequestInput,
-    SubscriptionEndAfterDateRequestInput,
-    SubscriptionGiftRecipientRequestInput,
-    SubscriptionGiftRecipientRequest
-} from '../declarations/types-73.js';
 export type { ClientOptions, ConfigurationVersionRequestInput, ConfirmReturnResolutionRequestInput } from '../declarations/types-8.js';
 export type {
     PromotionRefRequestInput,
     PromotionRefInputPromotionIDInput,
     PromotionRefInputPromotionCodeInput,
+    PromotionRecurrenceOnce,
     PromotionRecurrenceRepeating
 } from '../declarations/types-61.js';
 export type {
@@ -214,14 +198,34 @@ export type {
     ExpandedOrderSummary,
     ExpandedPackageSummary,
     ExpandedShipmentSummary,
+    ExpandedInvoiceSummary,
     ExpandedPaymentIntentSummary,
-    ExpandedSubscriptionSummary,
     DisputesAcceptParams
 } from '../declarations/types-27.js';
+export type {
+    SubscriptionDelivery,
+    SubscriptionDeliveryMethodSummary,
+    SubscriptionDeliveryDestination,
+    SubscriptionDeliveryHold,
+    SubscriptionEndAfter,
+    SubscriptionEndAfterCycles,
+    SubscriptionEndAfterDate,
+    SubscriptionGiftRecipient,
+    SubscriptionDeliveryRequestInput,
+    SubscriptionDeliveryDestinationRequestInput,
+    SubscriptionDeliveryDestinationInputCustomerAddressInput,
+    SubscriptionDeliveryDestinationInputAddressInput,
+    SubscriptionEndAfterRequestInput,
+    SubscriptionEndAfterCyclesRequestInput,
+    SubscriptionEndAfterDateRequestInput,
+    SubscriptionGiftRecipientRequest
+} from '../declarations/types-73.js';
 export type { DeliveryRecipientResource } from '../declarations/types-24.js';
 export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-46.js';
 export type {
     PaymentErrorSummary,
+    PaymentAttemptGiftCardRedemption,
+    PaymentAttemptPaymentIntent,
     PaymentClientAction,
     PaymentClientActionURL,
     PaymentClientActionStripe,
@@ -233,7 +237,7 @@ export type { ReadinessMerchantAccountSession, PurchasedGiftCard } from '../decl
 export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
 export type { CardDetails, CategoryReference, CancelSubscriptionRequestInput, CatalogPricing } from '../declarations/types-5.js';
 export type { PlatformFeeRule, PlatformFeeRuleRequestInput } from '../declarations/types-58.js';
-export type { PromotionRecurrence, PromotionRecurrenceOnce, PromotionRecurrenceForever } from '../declarations/types-60.js';
+export type { PromotionRecurrence, PromotionRecurrenceForever } from '../declarations/types-60.js';
 export type {
     SelectedProductOption,
     SettlementAmounts,
@@ -257,8 +261,7 @@ export type {
     OrderLineItemFulfillmentRequirements,
     OrderLineItemFulfillmentComponent,
     OrderLineItemFulfillmentProfile,
-    OrderLineItemRefundable,
-    OrderLineSubscriptionOfferDiscount
+    OrderLineItemRefundable
 } from '../declarations/types-48.js';
 export type {
     TextModifierRequest,
@@ -291,19 +294,13 @@ export type {
     OrderPaymentAttemptPaymentMethodSave,
     OrderSettlementAmounts,
     OrderLineSubscriptionOfferSummary,
+    OrderLineSubscriptionOfferDiscount,
     OrderReturnCreditSettlement,
     OrderTax,
     OrderTaxAttention,
     OrderTaxCallbackEvaluation,
-    OrderTaxExemption,
-    OrderTaxLocation
+    OrderTaxExemption
 } from '../declarations/types-49.js';
-export type {
-    PaymentAttemptGiftCardRedemption,
-    PaymentAttemptPaymentIntent,
-    PauseSubscriptionRequestInput,
-    PauseSubscriptionRequest
-} from '../declarations/types-52.js';
 export type {
     PendingPaymentAction,
     PendingPaymentActionSubject,
@@ -327,14 +324,21 @@ export type {
     CustomerTaxID,
     CustomersListAddressesParams
 } from '../declarations/types-18.js';
-export type { Fulfillment, FulfillmentHold, FulfillmentChargeLink, FulfillmentLineItem, FulfillmentOutcome } from '../declarations/types-28.js';
+export type {
+    Fulfillment,
+    FulfillmentHold,
+    FulfillmentChargeLink,
+    FulfillmentLineItem,
+    ExpandedSubscriptionSummary
+} from '../declarations/types-28.js';
 export type { DigitalFulfillmentDetails, Dimensions } from '../declarations/types-26.js';
 export type { DeliveryFulfillmentDetails } from '../declarations/types-20.js';
 export type { PricingAmounts } from '../declarations/types-59.js';
-export type { FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-29.js';
+export type { FulfillmentOutcome, FulfillmentRecipient, GiftCardCustomAmountBounds } from '../declarations/types-29.js';
 export type { InventoryRoutingSource } from '../declarations/types-35.js';
+export type { InvoiceSettlementAmounts } from '../declarations/types-39.js';
 export type { GiftCardPurchaseSnapshot, GiftCardProductConfiguration, GiftCardPurchaseRecipient } from '../declarations/types-31.js';
-export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-41.js';
+export type { LineItemInventorySnapshot, LineItemInventoryDemand } from '../declarations/types-42.js';
 export type { TaxCalculationRequest, TaxComponentRequest, TaxJurisdiction, TaxReverseCharge } from '../declarations/types-77.js';
 export type {
     PaymentSourceSummary,
@@ -343,10 +347,11 @@ export type {
     PaymentSourceCardPresentDetails
 } from '../declarations/types-56.js';
 export type { DeliveryChargeTaxCalculationRequest } from '../declarations/types-19.js';
+export type { OrderTaxLocation } from '../declarations/types-50.js';
 export type { DeliverySelectionRecipientRequestInput, DeliverySelectionRecipientRequest } from '../declarations/types-25.js';
 export type { CreateSubscriptionAccessLinkRequestInput } from '../declarations/types-14.js';
 export type { BuyerSubscriptionPaymentRetry } from '../declarations/types-4.js';
-export type { SkipSubscriptionCycleRequestInput } from '../declarations/types-71.js';
+export type { PauseSubscriptionRequestInput, PauseSubscriptionRequest } from '../declarations/types-52.js';
 export type {
     UpdateSubscriptionRequestInput,
     UpdateSubscriptionLineItemRequestInput,
@@ -390,7 +395,9 @@ export {
     makeSubscriptionBillingScheduleUpdateInputFlint,
     makeSubscriptionBillingScheduleUpdateRequest,
     makeSubscriptionBillingStartInputImmediate,
-    makeSubscriptionBillingStartInputImported,
+    makeSubscriptionBillingStartInputImported
+} from '../declarations/types-96.js';
+export {
     makeSubscriptionBillingStartInputScheduled,
     makeSubscriptionBillingStartRequest,
     makeSubscriptionDeliveryDestinationInputAddress,
@@ -399,9 +406,7 @@ export {
     makeSubscriptionDeliveryRequest,
     makeSubscriptionEndAfterCyclesRequest,
     makeSubscriptionEndAfterDateRequest,
-    makeSubscriptionEndAfterRequest
-} from '../declarations/types-96.js';
-export {
+    makeSubscriptionEndAfterRequest,
     makeSubscriptionGiftRecipientRequest,
     makeSubscriptionOfferLineItemRequest,
     makeSubscriptionOfferTermsRequest,
@@ -417,7 +422,7 @@ export {
     makeSubscriptionTermsRequest,
     makeTextModifierRequest
 } from '../declarations/types-97.js';
-export { makeUpdateSubscriptionLineItemRequest, makeUpdateSubscriptionRequest } from '../declarations/types-98.js';
+export { makeUpdateSubscriptionLineItemRequest, makeUpdateSubscriptionRequest } from '../declarations/types-99.js';
 export interface SubscriptionsResource {
     /**
  * Attaches a promotion to a subscription for future charged cycles. Send exactly one of
@@ -448,10 +453,12 @@ export interface SubscriptionsResource {
  * next_retry_at instead of that retry. Scheduled, incomplete, paused, and past_due without
  * next_retry_at require cancel_immediately: true or fail with `ACTION_NOT_ALLOWED` and reason
  * `period_end_unavailable`. Paid deliveries extend a scheduled cancellation to the last paid
- * delivery when it is later. A merchant can cancel immediately without an automatic refund. A
- * buyer cannot cancel immediately while prepaid deliveries remain and period-end cancellation is
- * available; the refusal reason is `prepaid_deliveries_remaining`. Read scheduled_cancel_at for
- * the scheduled end time. A buyer's cancellation follows the store's
+ * delivery when it is later. A merchant can cancel immediately without an automatic refund when no
+ * prepaid deliveries remain. If prepaid deliveries remain, an immediate cancellation returns HTTP
+ * 409 with reason `prepaid_deliveries_remaining`; schedule cancellation so the paid deliveries can
+ * continue. A buyer cannot cancel immediately while prepaid deliveries remain and period-end
+ * cancellation is available; the refusal reason is `prepaid_deliveries_remaining`. Read
+ * scheduled_cancel_at for the scheduled end time. A buyer's cancellation follows the store's
  * customer_account.buyer_capabilities. Send expected_version to reject a concurrent change.
  *
  * `POST /v1/subscriptions/{subscription_id}/cancel`

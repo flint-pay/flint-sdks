@@ -9,6 +9,7 @@ namespace Flint;
  * @property-read list<DeferredPromotionPreviousAttributes>|null $deferred_promotions
  * @property-read string|null $fulfillment_status
  * @property-read string|null $governing_delivery_selection_id
+ * @property-read bool|null $is_on_payment_terms
  * @property-read string|null $order_id
  * @property-read string|null $order_number
  * @property-read string|null $paid_at
@@ -21,7 +22,7 @@ namespace Flint;
  * @property-read string|null $updated_at
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerExpandedOrderSummaryPreviousAttributes extends Model {
-    /** @param array{'closed_at'?: mixed, 'closed_reason'?: mixed, 'created_at'?: mixed, 'customer_id'?: mixed, 'deferred_promotions'?: mixed, 'fulfillment_status'?: mixed, 'governing_delivery_selection_id'?: mixed, 'order_id'?: mixed, 'order_number'?: mixed, 'paid_at'?: mixed, 'payment_intent_ids'?: mixed, 'payment_status'?: mixed, 'pricing_amounts'?: mixed, 'refund_status'?: mixed, 'settlement_amounts'?: mixed, 'status'?: mixed, 'updated_at'?: mixed, ...}|object $values */
+    /** @param array{'closed_at'?: mixed, 'closed_reason'?: mixed, 'created_at'?: mixed, 'customer_id'?: mixed, 'deferred_promotions'?: mixed, 'fulfillment_status'?: mixed, 'governing_delivery_selection_id'?: mixed, 'is_on_payment_terms'?: mixed, 'order_id'?: mixed, 'order_number'?: mixed, 'paid_at'?: mixed, 'payment_intent_ids'?: mixed, 'payment_status'?: mixed, 'pricing_amounts'?: mixed, 'refund_status'?: mixed, 'settlement_amounts'?: mixed, 'status'?: mixed, 'updated_at'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerExpandedOrderSummaryPreviousAttributes')); }
     /** When the order last closed. Present exactly when status is closed. anyOf[1] (Value): string. When the order last closed. Present exactly when status is closed. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
@@ -58,6 +59,11 @@ final class BuyerExpandedOrderSummaryPreviousAttributes extends Model {
      */
     public function getGoverningDeliverySelectionId(): string|null { return $this->get('governing_delivery_selection_id'); }
     public function hasGoverningDeliverySelectionId(): bool { return $this->has('governing_delivery_selection_id'); }
+    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+     * @return bool|null
+     */
+    public function getIsOnPaymentTerms(): bool|null { return $this->get('is_on_payment_terms'); }
+    public function hasIsOnPaymentTerms(): bool { return $this->has('is_on_payment_terms'); }
     /** Stable identifier of the expanded order. anyOf[1] (Value): string. Stable identifier of the expanded order. anyOf[2] (Value): null.
      * @return string|null
      */

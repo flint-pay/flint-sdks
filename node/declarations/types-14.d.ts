@@ -1,4 +1,23 @@
 import type {
+    ReturnInspectionLineItemRequestInput,
+    ReturnPolicyRevisionRequest,
+    ReturnPolicyRevisionRequestInput,
+    ReturnLineItemRequest,
+    ReturnLineItemRequestInput
+} from './types-66.js';
+import type {
+    ReturnSourceSystemRequestInput,
+    ReturnResolutionPreview,
+    ReturnSourceSystemRequest,
+    ReturnReplacementLineItemRequest,
+    ReturnResolutionAdjustmentRequest,
+    ReturnResolutionLineItemRequest,
+    ReturnResolutionAdjustmentRequestInput,
+    ReturnReplacementLineItemRequestInput,
+    ReturnResolutionLineItemRequestInput,
+    ReturnShipmentLineItemAllocationRequestInput
+} from './types-68.js';
+import type {
     GetReturnInspectionResponse,
     GetReturnPolicyResponse,
     GetReturnReasonResponse,
@@ -7,30 +26,9 @@ import type {
     GetReturnResponse
 } from './types-29.js';
 import type { MetadataMap, MetadataRequestInput } from './types-45.js';
-import type {
-    ReturnPolicyRevisionRequest,
-    ReturnPolicyRevisionRequestInput,
-    ReturnLineItemRequest,
-    ReturnLineItemRequestInput
-} from './types-66.js';
 import type { ReturnEligibilityPreview, ResponseMeta } from './types-65.js';
-import type {
-    ReturnResolutionPreview,
-    ReturnSourceSystemRequest,
-    ReturnSourceSystemRequestInput,
-    ReturnResolutionAdjustmentRequest,
-    ReturnResolutionLineItemRequest,
-    ReturnResolutionAdjustmentRequestInput,
-    ReturnResolutionLineItemRequestInput,
-    ReturnShipmentLineItemAllocationRequestInput
-} from './types-68.js';
 import type { CreateReturnEligibilityPreviewRequest, CreateReturnEligibilityPreviewRequestInput } from './types-13.js';
-import type {
-    ReturnReceiptLineItemRequest,
-    ReturnReceiptLineItemRequestInput,
-    ReturnReplacementLineItemRequest,
-    ReturnReplacementLineItemRequestInput
-} from './types-67.js';
+import type { ReturnReceiptLineItemRequest, ReturnReceiptLineItemRequestInput } from './types-67.js';
 import type { RiskPredicateNodeRequest, RiskPredicateNodeRequestInput } from './types-69.js';
 import type { PackageCreateRequest, PackageCreateRequestInput } from './types-50.js';
 import type {
@@ -46,16 +44,74 @@ import type {
     CheckoutPromotionConfigRequestInput,
     CheckoutRedirectsRequestInput
 } from './types-6.js';
-import type {
-    CheckoutTaxConfig,
-    CheckoutTipConfig,
-    CheckoutTaxConfigRequestInput,
-    CheckoutTipConfigRequestInput
-} from './types-7.js';
+import type { CheckoutTaxConfig, CheckoutTipConfig, CheckoutTaxConfigRequestInput } from './types-7.js';
 import type { ImageRequest, ImageRequestInput } from './types-32.js';
 import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-35.js';
 import type { LegalSettings } from './types-40.js';
 import type { ShopListingRequest, ShopListingRequestInput } from './types-71.js';
+import type { CheckoutTipConfigRequestInput } from './types-8.js';
+/** The request body for: Create return inspection. */
+export type CreateReturnInspectionRequestInput = {
+    /**
+     * Why this observation replaces an earlier one. Send with `supersedes_return_receipt_id` or
+     * `supersedes_return_inspection_id`. Value enum: "entry_error", "duplicate_observation",
+     * "source_correction", "reconciliation_correction", "other".
+     */
+    "correction_reason"?: "entry_error"
+        | "duplicate_observation"
+        | "source_correction"
+        | "reconciliation_correction"
+        | "other";
+    /** Detail about `correction_reason`. minLength: 1. */
+    "correction_reason_message"?: string;
+    /**
+     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
+     * minLength: 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_actor_id"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * When the event occurred, at most 5 minutes in the future. Format: date-time. minLength: 1.
+     * Example: "2026-08-02T16:00:00Z".
+     */
+    "inspected_at": string | globalThis.Date;
+    /**
+     * Location where the returned merchandise was inspected. Must match the receipt
+     * receiving_location_id. minLength: 1. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "inspection_location_id": string;
+    /**
+     * The lines recorded. minItems: 1. [] (Value): {@link ReturnInspectionLineItemRequestInput}.
+     * The inspection result for one received return line: acceptance status, condition, and
+     * findings.
+     */
+    "line_items": Array<ReturnInspectionLineItemRequestInput>;
+    /**
+     * ID of the Return the goods belong to. minLength: 1. Example:
+     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
+     */
+    "return_id": string;
+    /**
+     * ID of the receipt being inspected. minLength: 1. Example:
+     * "retrc_01KEZF7C0052GWDW41D9AJAVJZ".
+     */
+    "return_receipt_id": string;
+    /**
+     * System that recorded the observation. `null` when no source system was recorded. The system
+     * a return event came from, such as a point of sale or warehouse system, with its own
+     * identifier.
+     */
+    "source_system"?: ReturnSourceSystemRequestInput;
+    /**
+     * ID of the inspection this one corrects. minLength: 1. Example:
+     * "retins_01KEZF7C00WPB0BR4WTT7CMSB8".
+     */
+    "supersedes_return_inspection_id"?: string;
+};
 export type CreateReturnInspectionResponse = GetReturnInspectionResponse;
 /** The request body for: Create return policy. */
 export type CreateReturnPolicyRequest = {
@@ -3495,5 +3551,3 @@ export type CreateSubscriptionDeliveryMigrationRequest = {
      */
     "to_delivery_method_id": string;
 };
-/** The request body for: Move subscribers to another delivery method. */
-export type CreateSubscriptionDeliveryMigrationRequestInput = CreateSubscriptionDeliveryMigrationRequest;

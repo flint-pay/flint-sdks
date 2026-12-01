@@ -14,12 +14,12 @@ import type {
     ReadinessRequirementsPreviousAttributes
 } from './types-62.js';
 import type { PlatformFeeRequest, PlatformFeeRequestInput } from './types-58.js';
-import type { SplitReversalRequest } from './types-71.js';
+import type { SplitReversalRequest } from './types-72.js';
 import type { GiftCardTransaction } from './types-31.js';
 import type { InputValue } from '../runtime.js';
 import type { CreateCategoryRequestInput } from './types-8.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { UpdateCategoryRequestInput } from './types-78.js';
+import type { UpdateCategoryRequestInput } from './types-79.js';
 import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
 /** The `cannot_calculate` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
 export type CallerSuppliedDeliveryOutcomeRequestCannotCalculateInput = ({

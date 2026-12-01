@@ -38,12 +38,11 @@ export type {
 } from '../declarations/types-66.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { CreateReturnInspectionResponse } from '../declarations/types-14.js';
+export type { CreateReturnInspectionResponse, CreateReturnInspectionRequestInput } from '../declarations/types-14.js';
 export type { DecideReturnInspectionLineItemResponse, DecideReturnInspectionLineItemRequestInput } from '../declarations/types-18.js';
 export type { GetReturnInspectionResponse } from '../declarations/types-29.js';
 export type { ListReturnInspectionsResponse } from '../declarations/types-42.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateReturnInspectionRequestInput } from '../declarations/types-13.js';
 export type { ReturnSourceSystemRequestInput, ReturnSourceSystem } from '../declarations/types-68.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
@@ -55,7 +54,8 @@ export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateReturnInspectionRequest } from '../declarations/types-87.js';
 export { makeDecideReturnInspectionLineItemRequest } from '../declarations/types-88.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeReturnInspectionLineItemRequest, makeReturnSourceSystemRequest } from '../declarations/types-95.js';
+export { makeReturnInspectionLineItemRequest } from '../declarations/types-95.js';
+export { makeReturnSourceSystemRequest } from '../declarations/types-96.js';
 export interface ReturnInspectionsResource {
     /**
  * Record an immutable inspection observation. Corrections supersede an earlier inspection instead

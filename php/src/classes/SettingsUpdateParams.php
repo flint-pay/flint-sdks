@@ -90,7 +90,7 @@ final class SettingsUpdateParams extends Model {
      */
     public function getPaymentLimits(): mixed { return $this->get('payment_limits'); }
     public function hasPaymentLimits(): bool { return $this->has('payment_limits'); }
-    /** Patch object: fields you send are applied, fields you omit are unchanged. Changes the statement text for new payments. Changes to the statement text for new payments.
+    /** Patch object: fields you send are applied, fields you omit are unchanged. Changes the statement text for new payments. Changes to the statement text for new payments. When payments_account.owner is merchant, changing or clearing the descriptor returns 409 ACTION_NOT_ALLOWED with reason managed_externally.
      * @return PaymentSettingsPatchInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When payments is omitted; use hasPayments() or valueOrDefault().
      */

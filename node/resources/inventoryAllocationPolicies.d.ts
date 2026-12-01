@@ -65,7 +65,7 @@ export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateInventoryAllocationPolicyRequest } from '../declarations/types-86.js';
 export { makeInventoryAllocationPolicyConfigurationRequest, makeInventoryAllocationPolicyLocation } from '../declarations/types-91.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateInventoryAllocationPolicyRequest } from '../declarations/types-97.js';
+export { makeUpdateInventoryAllocationPolicyRequest } from '../declarations/types-98.js';
 export interface InventoryAllocationPoliciesResource {
     /**
  * Create an allocation policy with its routing configuration. Idempotency is scoped to the

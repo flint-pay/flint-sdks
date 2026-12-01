@@ -68,7 +68,7 @@ export { makeCancelInventoryCountRequest } from '../declarations/types-84.js';
 export { makeCreateInventoryCountRequest } from '../declarations/types-86.js';
 export { makeInventoryCountObservationRequest, makeInventorySourceSystemRequest } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateInventoryCountRequest } from '../declarations/types-97.js';
+export { makeUpdateInventoryCountRequest } from '../declarations/types-98.js';
 export interface InventoryCountsResource {
     /**
  * Sets inventory levels to the counted quantities of an open physical count. Every line needs an

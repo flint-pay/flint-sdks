@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# ShopArchivedInstalledMerchantsEventData to SubscriptionDeliveryActionRequiredMerchantEventDataActor
+# ShopArchivedMerchantEventDataObject to SubscriptionCycleSkippedMerchantEventRequest
 
+- [ShopArchivedMerchantEventDataObject](ShopArchivedMerchantEventDataObject.md)
+- [ShopArchivedMerchantEventDataPreviousAttributes](ShopArchivedMerchantEventDataPreviousAttributes.md)
+- [ShopArchivedMerchantEventData](ShopArchivedMerchantEventData.md)
+- [ShopArchivedMerchantEventRequest](ShopArchivedMerchantEventRequest.md)
+- [ShopArchivedMerchantEvent](ShopArchivedMerchantEvent.md)
+- [ShopArchivedInstalledMerchantsEventDataActor](ShopArchivedInstalledMerchantsEventDataActor.md)
+- [ShopArchivedInstalledMerchantsEventDataObject](ShopArchivedInstalledMerchantsEventDataObject.md)
+- [ShopArchivedInstalledMerchantsEventDataPreviousAttributes](ShopArchivedInstalledMerchantsEventDataPreviousAttributes.md)
 - [ShopArchivedInstalledMerchantsEventData](ShopArchivedInstalledMerchantsEventData.md)
 - [ShopArchivedInstalledMerchantsEventSource](ShopArchivedInstalledMerchantsEventSource.md)
 - [ShopArchivedInstalledMerchantsEvent](ShopArchivedInstalledMerchantsEvent.md)
@@ -94,12 +102,4 @@
 - [SubscriptionCycleSkippedMerchantEventDataPreviousAttributes](SubscriptionCycleSkippedMerchantEventDataPreviousAttributes.md)
 - [SubscriptionCycleSkippedMerchantEventData](SubscriptionCycleSkippedMerchantEventData.md)
 - [SubscriptionCycleSkippedMerchantEventRequest](SubscriptionCycleSkippedMerchantEventRequest.md)
-- [SubscriptionCycleSkippedMerchantEvent](SubscriptionCycleSkippedMerchantEvent.md)
-- [SubscriptionCycleSkippedInstalledMerchantsEventDataActor](SubscriptionCycleSkippedInstalledMerchantsEventDataActor.md)
-- [SubscriptionCycleSkippedInstalledMerchantsEventDataObject](SubscriptionCycleSkippedInstalledMerchantsEventDataObject.md)
-- [SubscriptionCycleSkippedInstalledMerchantsEventDataPreviousAttributes](SubscriptionCycleSkippedInstalledMerchantsEventDataPreviousAttributes.md)
-- [SubscriptionCycleSkippedInstalledMerchantsEventData](SubscriptionCycleSkippedInstalledMerchantsEventData.md)
-- [SubscriptionCycleSkippedInstalledMerchantsEventSource](SubscriptionCycleSkippedInstalledMerchantsEventSource.md)
-- [SubscriptionCycleSkippedInstalledMerchantsEvent](SubscriptionCycleSkippedInstalledMerchantsEvent.md)
-- [SubscriptionDeliveryActionRequiredMerchantEventDataActor](SubscriptionDeliveryActionRequiredMerchantEventDataActor.md)
 

@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# FulfillmentUpdatedInstalledMerchantsEventInput to GiftCardPurchaseRefundValueAllocationPreviousAttributesInput
+# FulfillmentResponseInput to GiftCardPurchaseRefundRecoveryDestinationInput
 
+- [FulfillmentResponseInput](FulfillmentResponseInput.md)
+- [FulfillmentSettingsInput](FulfillmentSettingsInput.md)
+- [FulfillmentSettingsRequestInput](FulfillmentSettingsRequestInput.md)
+- [FulfillmentSinglePackageRequestInput](FulfillmentSinglePackageRequestInput.md)
 - [FulfillmentUpdatedInstalledMerchantsEventInput](FulfillmentUpdatedInstalledMerchantsEventInput.md)
 - [FulfillmentUpdatedMerchantEventInput](FulfillmentUpdatedMerchantEventInput.md)
 - [GeneratedLicenseKeyConfigurationInput](GeneratedLicenseKeyConfigurationInput.md)
@@ -98,8 +102,4 @@
 - [GiftCardPurchaseRefundAllocationPreviousAttributesInput](GiftCardPurchaseRefundAllocationPreviousAttributesInput.md)
 - [GiftCardPurchaseRefundRecoveryInput](GiftCardPurchaseRefundRecoveryInput.md)
 - [GiftCardPurchaseRefundRecoveryDestinationInput](GiftCardPurchaseRefundRecoveryDestinationInput.md)
-- [GiftCardPurchaseRefundRecoveryDestinationPreviousAttributesInput](GiftCardPurchaseRefundRecoveryDestinationPreviousAttributesInput.md)
-- [GiftCardPurchaseRefundRecoveryPreviousAttributesInput](GiftCardPurchaseRefundRecoveryPreviousAttributesInput.md)
-- [GiftCardPurchaseRefundValueAllocationInput](GiftCardPurchaseRefundValueAllocationInput.md)
-- [GiftCardPurchaseRefundValueAllocationPreviousAttributesInput](GiftCardPurchaseRefundValueAllocationPreviousAttributesInput.md)
 

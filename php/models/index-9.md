@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# CustomFieldPreviousAttributesInput to DeliveryLocationSetCreatedMerchantEventInput
+# CustomFieldAnswerTextInput to DeliveryLocationSetArchivedMerchantEventInput
 
+- [CustomFieldAnswerTextInput](CustomFieldAnswerTextInput.md)
+- [CustomFieldAnswerTextareaInput](CustomFieldAnswerTextareaInput.md)
+- [CustomFieldAnswerTextareaPreviousAttributesInput](CustomFieldAnswerTextareaPreviousAttributesInput.md)
+- [CustomFieldAnswerTextPreviousAttributesInput](CustomFieldAnswerTextPreviousAttributesInput.md)
 - [CustomFieldPreviousAttributesInput](CustomFieldPreviousAttributesInput.md)
 - [CustomFieldRequestInput](CustomFieldRequestInput.md)
 - [DecideReturnInspectionLineItemRequestInput](DecideReturnInspectionLineItemRequestInput.md)
@@ -98,8 +102,4 @@
 - [DeliveryLocationSetInput](DeliveryLocationSetInput.md)
 - [DeliveryLocationSetArchivedInstalledMerchantsEventInput](DeliveryLocationSetArchivedInstalledMerchantsEventInput.md)
 - [DeliveryLocationSetArchivedMerchantEventInput](DeliveryLocationSetArchivedMerchantEventInput.md)
-- [DeliveryLocationSetConfigurationInput](DeliveryLocationSetConfigurationInput.md)
-- [DeliveryLocationSetConfigurationPreviousAttributesInput](DeliveryLocationSetConfigurationPreviousAttributesInput.md)
-- [DeliveryLocationSetCreatedInstalledMerchantsEventInput](DeliveryLocationSetCreatedInstalledMerchantsEventInput.md)
-- [DeliveryLocationSetCreatedMerchantEventInput](DeliveryLocationSetCreatedMerchantEventInput.md)
 

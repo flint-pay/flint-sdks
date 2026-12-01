@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CreateProductRequestOptioned to CreateSubscriptionOfferRequest
+# CreateProductRequestInput to CreateSubscriptionLineItemRequestVariantInput
 
+- [CreateProductRequestInput](CreateProductRequestInput.md)
 - [CreateProductRequestOptioned](CreateProductRequestOptioned.md)
 - [CreateProductRequestOptionedInput](CreateProductRequestOptionedInput.md)
 - [CreateProductRequestSimple](CreateProductRequestSimple.md)
@@ -101,5 +102,4 @@
 - [CreateSubscriptionLineItemRequestBundleInput](CreateSubscriptionLineItemRequestBundleInput.md)
 - [CreateSubscriptionLineItemRequestVariant](CreateSubscriptionLineItemRequestVariant.md)
 - [CreateSubscriptionLineItemRequestVariantInput](CreateSubscriptionLineItemRequestVariantInput.md)
-- [CreateSubscriptionOfferRequest](CreateSubscriptionOfferRequest.md)
 

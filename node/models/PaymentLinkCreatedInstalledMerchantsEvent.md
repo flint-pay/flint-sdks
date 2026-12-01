@@ -63,7 +63,7 @@ Field definitions: [PaymentLink.legal](../models/PaymentLink.md#paymentlinklegal
 
 ### PaymentLinkCreatedInstalledMerchantsEvent.data.object.metadata
 
-Field definitions: [CancelOrderEditResult.order.metadata](../models/CancelOrderEditResult.md#cancelordereditresultordermetadata).
+Field definitions: [CheckoutSession.metadata](../models/CheckoutSession.md#checkoutsessionmetadata).
 
 ### PaymentLinkCreatedInstalledMerchantsEvent.data.object.payments
 

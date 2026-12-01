@@ -1,1 +1,1 @@
-{"shared":"SubscriptionTax","phpRepresentation":{"kind":"record","fields":{"calculation":{"kind":"nullable","value":{"kind":"entity","name":"SubscriptionTaxCalculation"}},"enabled":{"kind":"value","type":"bool"}}},"dependencies":["SharedCodec2976","SharedCodec2977","SubscriptionTax"]}
+{"shared":"SubscriptionTax","phpRepresentation":{"kind":"record","fields":{"calculation":{"kind":"nullable","value":{"kind":"entity","name":"SubscriptionTaxCalculation"}},"enabled":{"kind":"value","type":"bool"}}},"dependencies":["SharedCodec2978","SharedCodec2979","SubscriptionTax"]}

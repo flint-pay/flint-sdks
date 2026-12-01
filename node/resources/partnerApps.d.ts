@@ -34,7 +34,7 @@ import type {
     PartnerAppsUpdateParams
 } from '../declarations/types-52.js';
 import type { RequestOptions } from '../declarations/types-64.js';
-import type { RotatePartnerAppSecretResponse } from '../declarations/types-69.js';
+import type { RotatePartnerAppSecretResponse } from '../declarations/types-70.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
@@ -70,12 +70,15 @@ export type {
     PartnerAppsRotateSecretParams,
     PartnerAppWithRotatedSecret,
     PartnerAppsUpdateParams,
+    PartnerAppPlatform,
+    PartnerAppPlatformCapability,
     PartnerAppPlatformCurrentTerms,
     PartnerAppPlatformLimits,
     PartnerAppPlatformUsage,
     PartnerAppPlatformReserve,
     PartnerAppPlatformTermsAcceptance,
     PartnerAppPlatformProfile,
+    PartnerAppPermissionManifestEntryRequestInput,
     PartnerAppPlatformProfileRequestInput,
     PartnerEnvironmentGrant,
     PartnerEnvironmentGrantPaymentSplits,
@@ -96,10 +99,7 @@ export type {
     PartnerAppMerchantActionRouting,
     PartnerAppPaymentSplits,
     PartnerAppPermissionManifestEntry,
-    PartnerAppPlatform,
-    PartnerAppPlatformCapability,
     PartnerAppPaymentSplitsRequestInput,
-    PartnerAppPermissionManifestEntryRequestInput,
     PartnerAppCredentialPublicKeyRequestInput,
     PartnerAppCredentialJWKSURLRequestInput,
     PartnerAppCredentialWorkloadIdentityRequestInput,
@@ -115,7 +115,7 @@ export type {
     WorkloadIdentityClaimConditionRequestInput,
     WorkloadIdentityClaimCondition
 } from '../declarations/types-83.js';
-export type { RotatePartnerAppSecretResponse, RotatePartnerAppSecretRequestInput } from '../declarations/types-69.js';
+export type { RotatePartnerAppSecretResponse, RotatePartnerAppSecretRequestInput } from '../declarations/types-70.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AcceptPartnerAppPlatformTermsRequestInput, AcceptPartnerAppPlatformTermsRequest } from '../declarations/types-0.js';
 export type { AuthMode } from '../declarations/types-1.js';
@@ -124,12 +124,11 @@ export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/ty
 export type { PlatformFeeCap, PlatformFeeCapRequestInput } from '../declarations/types-58.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { CreatePartnerAppRequestInput } from '../declarations/types-13.js';
+export type { CreatePartnerAppRequestInput, CreatePartnerAppCredentialWorkloadIdentityRequestInput } from '../declarations/types-13.js';
 export type {
     CreatePartnerAppCredentialRequestInput,
     CreatePartnerAppCredentialPublicKeyRequestInput,
-    CreatePartnerAppCredentialJWKSURLRequestInput,
-    CreatePartnerAppCredentialWorkloadIdentityRequestInput
+    CreatePartnerAppCredentialJWKSURLRequestInput
 } from '../declarations/types-12.js';
 export type { UpdatePartnerAppRequestInput } from '../declarations/types-80.js';
 export type { CheckoutSessionsListCustomerVerificationsParams } from '../declarations/types-7.js';

@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# PlatformFeeUpdatedEventDataPreviousAttributes to BalanceTransactionUpdatedInstalledMerchantsEventData
+# PlatformFeeCreatedEventData to ExpandedOrderSummaryPreviousAttributes
 
+- [PlatformFeeCreatedEventData](PlatformFeeCreatedEventData.md)
+- [PlatformFeeCreatedEventRequest](PlatformFeeCreatedEventRequest.md)
+- [PlatformFeeSucceededEventDataObject](PlatformFeeSucceededEventDataObject.md)
+- [PlatformFeeSucceededEventDataPreviousAttributes](PlatformFeeSucceededEventDataPreviousAttributes.md)
+- [PlatformFeeSucceededEventData](PlatformFeeSucceededEventData.md)
+- [PlatformFeeSucceededEventRequest](PlatformFeeSucceededEventRequest.md)
+- [PlatformFeeUpdatedEventDataObject](PlatformFeeUpdatedEventDataObject.md)
 - [PlatformFeeUpdatedEventDataPreviousAttributes](PlatformFeeUpdatedEventDataPreviousAttributes.md)
 - [PlatformFeeUpdatedEventData](PlatformFeeUpdatedEventData.md)
 - [PlatformFeeUpdatedEventRequest](PlatformFeeUpdatedEventRequest.md)
@@ -95,11 +102,4 @@
 - [PricingAmountsPreviousAttributes](PricingAmountsPreviousAttributes.md)
 - [OrderSettlementAmountsPreviousAttributes](OrderSettlementAmountsPreviousAttributes.md)
 - [ExpandedOrderSummaryPreviousAttributes](ExpandedOrderSummaryPreviousAttributes.md)
-- [BalanceTransactionUpdatedMerchantEventDataPreviousAttributes](BalanceTransactionUpdatedMerchantEventDataPreviousAttributes.md)
-- [BalanceTransactionUpdatedMerchantEventData](BalanceTransactionUpdatedMerchantEventData.md)
-- [BalanceTransactionUpdatedMerchantEventRequest](BalanceTransactionUpdatedMerchantEventRequest.md)
-- [BalanceTransactionUpdatedMerchantEvent](BalanceTransactionUpdatedMerchantEvent.md)
-- [BalanceTransactionUpdatedInstalledMerchantsEventDataObject](BalanceTransactionUpdatedInstalledMerchantsEventDataObject.md)
-- [BalanceTransactionUpdatedInstalledMerchantsEventDataPreviousAttributes](BalanceTransactionUpdatedInstalledMerchantsEventDataPreviousAttributes.md)
-- [BalanceTransactionUpdatedInstalledMerchantsEventData](BalanceTransactionUpdatedInstalledMerchantsEventData.md)
 

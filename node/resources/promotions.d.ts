@@ -1,7 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { Promotion } from '../declarations/types-59.js';
-import type { PromotionListResponse } from '../declarations/types-60.js';
+import type { Promotion, PromotionListResponse } from '../declarations/types-60.js';
 import type {
     PromotionResponse,
     PromotionsCreateParams,
@@ -37,24 +36,24 @@ export type {
     PromotionRuleRequestInput,
     PromotionRuleValueRequestInput,
     PromotionRecurrenceRequestInput,
+    PromotionRecurrenceOnceRequestInput,
     PromotionRecurrenceRepeatingRequestInput,
+    PromotionRecurrenceForeverRequestInput,
     PromotionScheduleRequestInput,
     PromotionRuleGroup,
     PromotionRule,
     PromotionRuleValue,
+    PromotionRecurrenceOnce,
     PromotionRecurrenceRepeating,
     PromotionSchedule,
     PromotionSchedulePatchInput
 } from '../declarations/types-61.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { Promotion, PromotionAmountOffMethod } from '../declarations/types-59.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type {
+    Promotion,
     PromotionListResponse,
     PromotionApplicationMethodRequestInput,
     PromotionPercentOffMethodRequestInput,
-    PromotionRecurrenceOnceRequestInput,
-    PromotionRecurrenceForeverRequestInput,
     PromotionAmountOffMethodRequestInput,
     PromotionBuyXGetYMethodRequestInput,
     PromotionCodeRequestInput,
@@ -63,8 +62,8 @@ export type {
     PromotionApplicationMethod,
     PromotionPercentOffMethod,
     PromotionRecurrence,
-    PromotionRecurrenceOnce,
     PromotionRecurrenceForever,
+    PromotionAmountOffMethod,
     PromotionBuyXGetYMethod,
     PromotionCode,
     PromotionCodesSummary,
@@ -77,6 +76,7 @@ export type {
     PromotionExclusivityRequest,
     PromotionExclusivityPatch
 } from '../declarations/types-60.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreatePromotionRequestInput } from '../declarations/types-13.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';

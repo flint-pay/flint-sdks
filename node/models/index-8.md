@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CreateMerchantSignupRequestInput to CreateProductRequestInput
+# CreateMerchantSignupRequest to CreateProductRequest
 
+- [CreateMerchantSignupRequest](CreateMerchantSignupRequest.md)
 - [CreateMerchantSignupRequestInput](CreateMerchantSignupRequestInput.md)
 - [CreateMeSubscriptionPreviewRequest](CreateMeSubscriptionPreviewRequest.md)
 - [CreateMeSubscriptionPreviewRequestInput](CreateMeSubscriptionPreviewRequestInput.md)
@@ -101,5 +102,4 @@
 - [CreateProductOptionValueRequest](CreateProductOptionValueRequest.md)
 - [CreateProductOptionValueRequestInput](CreateProductOptionValueRequestInput.md)
 - [CreateProductRequest](CreateProductRequest.md)
-- [CreateProductRequestInput](CreateProductRequestInput.md)
 

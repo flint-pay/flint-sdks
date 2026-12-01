@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# UpdateProductOptionValueRequest to WebhookEndpoint
+# UpdatePickupFulfillmentDetails to WebhookDelivery
 
+- [UpdatePickupFulfillmentDetails](UpdatePickupFulfillmentDetails.md)
+- [UpdatePickupFulfillmentDetailsInput](UpdatePickupFulfillmentDetailsInput.md)
+- [UpdatePriceListPriceRequest](UpdatePriceListPriceRequest.md)
+- [UpdatePriceListPriceRequestInput](UpdatePriceListPriceRequestInput.md)
+- [UpdatePriceListRequest](UpdatePriceListRequest.md)
+- [UpdatePriceListRequestInput](UpdatePriceListRequestInput.md)
+- [UpdateProductOptionRequest](UpdateProductOptionRequest.md)
+- [UpdateProductOptionRequestInput](UpdateProductOptionRequestInput.md)
 - [UpdateProductOptionValueRequest](UpdateProductOptionValueRequest.md)
 - [UpdateProductOptionValueRequestInput](UpdateProductOptionValueRequestInput.md)
 - [UpdateProductRequest](UpdateProductRequest.md)
@@ -94,12 +102,4 @@
 - [WebhookBundle](WebhookBundle.md)
 - [WebhookCheckoutSession](WebhookCheckoutSession.md)
 - [WebhookDelivery](WebhookDelivery.md)
-- [WebhookDeliveryAction](WebhookDeliveryAction.md)
-- [WebhookDeliveryActionResponse](WebhookDeliveryActionResponse.md)
-- [WebhookDeliveryAttempt](WebhookDeliveryAttempt.md)
-- [WebhookDeliveryAttemptListResponse](WebhookDeliveryAttemptListResponse.md)
-- [WebhookDeliveryListResponse](WebhookDeliveryListResponse.md)
-- [WebhookDeliveryProfile](WebhookDeliveryProfile.md)
-- [WebhookDeliveryResponse](WebhookDeliveryResponse.md)
-- [WebhookEndpoint](WebhookEndpoint.md)
 

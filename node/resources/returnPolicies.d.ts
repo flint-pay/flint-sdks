@@ -46,18 +46,16 @@ export type {
     ReturnPoliciesListRevisionsParams,
     ReturnPoliciesUpdateParams,
     ReturnPolicyRevisionRequestInput,
-    ReturnPolicyScopeRequestInput,
-    ReturnPolicyScopeAllRequestInput,
-    ReturnPolicyScopeIncludeRequestInput,
     ReturnPolicyRevisionInputIneligibleInput,
-    ReturnPolicyRevisionInputReturnableInput,
-    ReturnPolicyScope,
-    ReturnPolicyScopeAll,
-    ReturnPolicyScopeInclude
+    ReturnPolicyRevisionInputReturnableInput
 } from '../declarations/types-66.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { CreateReturnPolicyResponse, CreateReturnPolicyRequestInput } from '../declarations/types-14.js';
-export type { PublishReturnPolicyRevisionResponse, ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type {
+    PublishReturnPolicyRevisionResponse,
+    PublishReturnPolicyRevisionRequestInput,
+    ReadinessMerchantAccountSession
+} from '../declarations/types-62.js';
 export type { DeleteReturnPolicyResponse } from '../declarations/types-18.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { GetReturnPolicyResponse, GetReturnPolicyRevisionResponse } from '../declarations/types-29.js';
@@ -74,9 +72,16 @@ export type {
     ReturnWindow
 } from '../declarations/types-68.js';
 export type { MoneyValueInput, NextAction, MoneyValue } from '../declarations/types-46.js';
+export type {
+    ReturnPolicyScopeRequestInput,
+    ReturnPolicyScopeAllRequestInput,
+    ReturnPolicyScopeIncludeRequestInput,
+    ReturnPolicyScope,
+    ReturnPolicyScopeAll,
+    ReturnPolicyScopeInclude
+} from '../declarations/types-67.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { PublishReturnPolicyRevisionRequestInput } from '../declarations/types-61.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateReturnPolicyRequest } from '../declarations/types-87.js';
@@ -88,11 +93,9 @@ export {
     makeReturnPolicyRevisionRequest,
     makeReturnPolicyScopeAllRequest,
     makeReturnPolicyScopeIncludeRequest,
-    makeReturnPolicyScopeRequest,
-    makeReturnRestockingFeePolicyRequest,
-    makeReturnShippingPolicyRequest
+    makeReturnPolicyScopeRequest
 } from '../declarations/types-95.js';
-export { makeReturnWindowRequest } from '../declarations/types-96.js';
+export { makeReturnRestockingFeePolicyRequest, makeReturnShippingPolicyRequest, makeReturnWindowRequest } from '../declarations/types-96.js';
 export { makeUpdateReturnPolicyRequest } from '../declarations/types-98.js';
 export interface ReturnPoliciesResource {
     /**

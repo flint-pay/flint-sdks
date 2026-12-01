@@ -1,16 +1,22 @@
-import type { CustomerTaxExemption, CustomerReceivables, CustomerReceivablesPreviousAttributes } from './types-17.js';
+import type { InputValue } from '../runtime.js';
+import type { RefreshCustomerSessionRequestInput } from './types-62.js';
 import type { ResponseMeta, ReturnActor } from './types-65.js';
+import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
 import type { Address, AddressPreviousAttributes } from './types-0.js';
+import type {
+    CustomerOnAccount,
+    CustomerOnAccountPreviousAttributes,
+    CustomerReceivables,
+    CustomerReceivablesPreviousAttributes
+} from './types-17.js';
 import type {
     ExpandedPaymentMethodSummary,
     ExpandedPaymentMethodSummaryPreviousAttributes,
     DisputesAcceptParams
 } from './types-27.js';
 import type { MarketingConsent, MarketingConsentPreviousAttributes, LinkCustomerGuestPurchasesRequestInput } from './types-42.js';
-import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { TaxIdentity, TaxIdentityPreviousAttributes } from './types-77.js';
-import type { InputValue } from '../runtime.js';
 import type { ConfirmCustomerVerificationRequestInput } from './types-8.js';
 import type {
     CreateCustomerVerificationRequestInput,
@@ -27,6 +33,132 @@ import type {
 } from './types-79.js';
 import type { GetReturnInspectionResponse, GetReturnResponse, GetReturnPolicyResponse, GetReturnReasonResponse } from './types-29.js';
 import type { ReturnLineDecision, ReturnLineDecisionInput } from './types-66.js';
+export type CustomerSessionsRefreshParams = (InputValue<RefreshCustomerSessionRequestInput>);
+/**
+ * The result of revoking a customer's sessions: the customer ID and how many sessions were
+ * revoked.
+ */
+export type CustomerSessionsRevocation = {
+    /**
+     * ID of the customer whose sessions were revoked. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * Number of sessions this call revoked. Sessions that were already revoked are not counted.
+     * Format: int64.
+     */
+    "revoked_count": number;
+};
+/** A response containing `CustomerSessionsRevocation` data. */
+export type CustomerSessionsRevocationResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The result of revoking a
+     * customer's sessions: the customer ID and how many sessions were revoked.
+     */
+    "data": CustomerSessionsRevocation;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type CustomerSessionsRevokeParams = {};
+/**
+ * Nested child of a customer, bounded to 100 unarchived records per customer. Archives remain
+ * retrievable by ID and through the archived status filter. Expired and archived records cannot be
+ * edited. An active record applies to the customer's sales whose taxable destination its coverage
+ * contains, within its date range, and is snapshotted on each exempt sale. Saving one doesn't
+ * change the customer's blanket tax_exempt flag, which still takes precedence.
+ */
+export type CustomerTaxExemption = {
+    /**
+     * Merchant's exemption certificate number. Null when none is recorded. minLength: 1.
+     * maxLength: 255.
+     */
+    "certificate_number": string | null;
+    /**
+     * Replaced as a whole: send every field you want to keep. Replaced as a whole: send every
+     * field you want to keep. Covers all US states or an explicit list of US states and DC.
+     */
+    "coverage": CustomerTaxExemptionCoverage;
+    /** When the exemption was recorded. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The customer that owns this nested child for its lifetime. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id": string;
+    /**
+     * Flint customer tax exemption ID, prefixed ctex_. Example: "ctex_01KEZF7C009N0YTK0NMWP1XZPW".
+     */
+    "customer_tax_exemption_id": string;
+    /**
+     * Explanation of the exemption. Required for other. Null when none is recorded. minLength: 1.
+     * maxLength: 500.
+     */
+    "description": string | null;
+    /**
+     * Last day of the exemption, inclusive, in YYYY-MM-DD format. Null when the exemption has no
+     * end date. Format: date. Example: "2026-08-02".
+     */
+    "end_date": string | null;
+    /**
+     * Merchant-only reference to the supporting document. Never shown to buyers or printed on
+     * buyer documents. Null when none is recorded. minLength: 1. maxLength: 1024.
+     */
+    "evidence_reference": string | null;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
+     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
+     * written before those limits may not satisfy them.
+     */
+    "metadata": MetadataMap;
+    /**
+     * Exemption reason. Other requires a description. Value enum: "federal_government",
+     * "state_or_local_government", "tribal_government", "foreign_diplomat",
+     * "charitable_organization", "religious_organization", "educational_organization", "resale",
+     * "agricultural_production", "industrial_production", "direct_pay_permit", "direct_mail",
+     * "other".
+     */
+    "reason": "federal_government"
+        | "state_or_local_government"
+        | "tribal_government"
+        | "foreign_diplomat"
+        | "charitable_organization"
+        | "religious_organization"
+        | "educational_organization"
+        | "resale"
+        | "agricultural_production"
+        | "industrial_production"
+        | "direct_pay_permit"
+        | "direct_mail"
+        | "other"
+        | (string & {});
+    /**
+     * First day of the exemption, inclusive, in YYYY-MM-DD format. May be up to 365 days in the
+     * future. Format: date. Example: "2026-08-02".
+     */
+    "start_date": string;
+    /**
+     * Derived from dates in the merchant timezone, using UTC when unset. DELETE archives the
+     * record. Value enum: "scheduled", "active", "expired", "archived".
+     */
+    "status": "scheduled" | "active" | "expired" | "archived" | (string & {});
+    /** When the exemption last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Current resource version. Date-derived status changes do not advance it. Format: uint64.
+     * minimum: 1.
+     */
+    "version": number;
+};
 /**
  * Replaced as a whole: send every field you want to keep. Covers all US states or an explicit list
  * of US states and DC.
@@ -1002,6 +1134,7 @@ export type CustomerUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "merchant_id": string;
             "metadata"?: MetadataMap;
             "name": string | null;
+            "on_account"?: CustomerOnAccount;
             "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
             "phone": string | null;
             "price_list_id": string | null;
@@ -1034,6 +1167,7 @@ export type CustomerUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "name"?: ((string) | (null));
+            "on_account"?: ((CustomerOnAccountPreviousAttributes) | (null));
             "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
             "phone"?: ((string) | (null));
             "price_list_id"?: ((string) | (null));
@@ -1071,6 +1205,7 @@ export type CustomerUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "merchant_id": string;
             "metadata"?: MetadataMap;
             "name": string | null;
+            "on_account"?: CustomerOnAccount;
             "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
             "phone": string | null;
             "price_list_id": string | null;
@@ -1103,6 +1238,7 @@ export type CustomerUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "merchant_id"?: ((string) | (null));
             "metadata"?: ((MetadataMap) | (null));
             "name"?: ((string) | (null));
+            "on_account"?: ((CustomerOnAccountPreviousAttributes) | (null));
             "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
             "phone"?: ((string) | (null));
             "price_list_id"?: ((string) | (null));
@@ -1186,7 +1322,9 @@ export type CustomerUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are
      * reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
      * MetadataPatchInput; maps written before those limits may not satisfy them. object.name
-     * (Required): string or null. Customer name. `null` when none is set. object.origin
+     * (Required): string or null. Customer name. `null` when none is set. object.on_account
+     * (Optional): {@link CustomerOnAccount}. The customer’s approval and credit limit for orders
+     * placed on account. The customer's on-account approval and credit limit. object.origin
      * (Optional): string. `flint` for a customer created in Flint, or `imported` for a customer
      * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
      * "imported". object.phone (Required): string or null. Customer phone number. `null` when none
@@ -1309,36 +1447,40 @@ export type CustomerUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
      * previous_attributes.name (Optional): string or null. Customer name. `null` when none is set.
      * previous_attributes.name.anyOf[1] (Value): string. Customer name. `null` when none is set.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.origin (Optional):
-     * string or null. `flint` for a customer created in Flint, or `imported` for a customer
-     * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
-     * "imported". previous_attributes.origin.anyOf[1] (Value): string. `flint` for a customer
-     * created in Flint, or `imported` for a customer imported from your payment provider account.
-     * Value enum: "flint", "provider_dashboard", "imported". previous_attributes.origin.anyOf[2]
-     * (Value): null. previous_attributes.phone (Optional): string or null. Customer phone number.
-     * `null` when none is set. previous_attributes.phone.anyOf[1] (Value): string. Customer phone
-     * number. `null` when none is set. previous_attributes.phone.anyOf[2] (Value): null.
-     * previous_attributes.price_list_id (Optional): string or null. ID of the customer's direct
-     * wholesale price list. `null` when none is set. An inactive list can be assigned but does not
-     * apply. Not returned to customer sessions. previous_attributes.price_list_id.anyOf[1]
-     * (Value): string. ID of the customer's direct wholesale price list. `null` when none is set.
-     * An inactive list can be assigned but does not apply. Not returned to customer sessions.
-     * pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
-     * previous_attributes.price_list_id.anyOf[2] (Value): null. previous_attributes.receivables
-     * (Optional): {@link CustomerReceivablesPreviousAttributes} or null. What this customer owes
-     * you on invoices: the outstanding and overdue amounts, one balance per currency. Present only
-     * when `expand` includes `receivables`. previous_attributes.receivables.anyOf[1] (Value):
-     * {@link CustomerReceivablesPreviousAttributes}. previous_attributes.receivables.anyOf[2]
-     * (Value): null. previous_attributes.segment (Optional): string or null. Free-form label you
-     * assign, such as wholesale, so promotion and delivery rules can match groups of customers. It
-     * is not an ID; Flint does not check it against any resource. `null` when none is set. Not
-     * returned to customer sessions. previous_attributes.segment.anyOf[1] (Value): string.
-     * Free-form label you assign, such as wholesale, so promotion and delivery rules can match
-     * groups of customers. It is not an ID; Flint does not check it against any resource. `null`
-     * when none is set. Not returned to customer sessions. previous_attributes.segment.anyOf[2]
-     * (Value): null. previous_attributes.shipping_address (Optional): {@link
-     * AddressPreviousAttributes} or null. The customer's default shipping address: a copy of the
-     * address of the saved address marked is_default_shipping. Read-only; change it through
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.on_account (Optional):
+     * {@link CustomerOnAccountPreviousAttributes} or null. The customer’s approval and credit
+     * limit for orders placed on account. previous_attributes.on_account.anyOf[1] (Value): {@link
+     * CustomerOnAccountPreviousAttributes}. previous_attributes.on_account.anyOf[2] (Value): null.
+     * previous_attributes.origin (Optional): string or null. `flint` for a customer created in
+     * Flint, or `imported` for a customer imported from your payment provider account. Value enum:
+     * "flint", "provider_dashboard", "imported". previous_attributes.origin.anyOf[1] (Value):
+     * string. `flint` for a customer created in Flint, or `imported` for a customer imported from
+     * your payment provider account. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.phone (Optional):
+     * string or null. Customer phone number. `null` when none is set.
+     * previous_attributes.phone.anyOf[1] (Value): string. Customer phone number. `null` when none
+     * is set. previous_attributes.phone.anyOf[2] (Value): null. previous_attributes.price_list_id
+     * (Optional): string or null. ID of the customer's direct wholesale price list. `null` when
+     * none is set. An inactive list can be assigned but does not apply. Not returned to customer
+     * sessions. previous_attributes.price_list_id.anyOf[1] (Value): string. ID of the customer's
+     * direct wholesale price list. `null` when none is set. An inactive list can be assigned but
+     * does not apply. Not returned to customer sessions. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q". previous_attributes.price_list_id.anyOf[2]
+     * (Value): null. previous_attributes.receivables (Optional): {@link
+     * CustomerReceivablesPreviousAttributes} or null. What this customer owes you on invoices: the
+     * outstanding and overdue amounts, one balance per currency. Present only when `expand`
+     * includes `receivables`. previous_attributes.receivables.anyOf[1] (Value): {@link
+     * CustomerReceivablesPreviousAttributes}. previous_attributes.receivables.anyOf[2] (Value):
+     * null. previous_attributes.segment (Optional): string or null. Free-form label you assign,
+     * such as wholesale, so promotion and delivery rules can match groups of customers. It is not
+     * an ID; Flint does not check it against any resource. `null` when none is set. Not returned
+     * to customer sessions. previous_attributes.segment.anyOf[1] (Value): string. Free-form label
+     * you assign, such as wholesale, so promotion and delivery rules can match groups of
+     * customers. It is not an ID; Flint does not check it against any resource. `null` when none
+     * is set. Not returned to customer sessions. previous_attributes.segment.anyOf[2] (Value):
+     * null. previous_attributes.shipping_address (Optional): {@link AddressPreviousAttributes} or
+     * null. The customer's default shipping address: a copy of the address of the saved address
+     * marked is_default_shipping. Read-only; change it through
      * /v1/customers/{customer_id}/addresses. Checkout prefills it. `null` when no saved address is
      * the shipping default. previous_attributes.shipping_address.anyOf[1] (Value): {@link
      * AddressPreviousAttributes}. previous_attributes.shipping_address.anyOf[2] (Value): null.
@@ -1428,8 +1570,10 @@ export type CustomerUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * and size rules. Caller-owned key-value data stored on a resource. Keys starting with
          * flint_ are reserved for Flint and are not returned. Writes follow the limits on
          * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-         * them. name (Required): string or null. Customer name. `null` when none is set. origin
-         * (Optional): string. `flint` for a customer created in Flint, or `imported` for a
+         * them. name (Required): string or null. Customer name. `null` when none is set.
+         * on_account (Optional): {@link CustomerOnAccount}. The customer’s approval and credit
+         * limit for orders placed on account. The customer's on-account approval and credit limit.
+         * origin (Optional): string. `flint` for a customer created in Flint, or `imported` for a
          * customer imported from your payment provider account. Value enum: "flint",
          * "provider_dashboard", "imported". phone (Required): string or null. Customer phone
          * number. `null` when none is set. price_list_id (Required): string or null. ID of the
@@ -1564,6 +1708,11 @@ export type CustomerUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
             "metadata"?: MetadataMap;
             /** Customer name. `null` when none is set. */
             "name": string | null;
+            /**
+             * The customer’s approval and credit limit for orders placed on account. The
+             * customer's on-account approval and credit limit.
+             */
+            "on_account"?: CustomerOnAccount;
             /**
              * `flint` for a customer created in Flint, or `imported` for a customer imported from
              * your payment provider account. Value enum: "flint", "provider_dashboard",
@@ -1708,34 +1857,38 @@ export type CustomerUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
          * MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string or null. Customer
          * name. `null` when none is set. name.anyOf[1] (Value): string. Customer name. `null` when
-         * none is set. name.anyOf[2] (Value): null. origin (Optional): string or null. `flint` for
-         * a customer created in Flint, or `imported` for a customer imported from your payment
-         * provider account. Value enum: "flint", "provider_dashboard", "imported". origin.anyOf[1]
-         * (Value): string. `flint` for a customer created in Flint, or `imported` for a customer
-         * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
-         * "imported". origin.anyOf[2] (Value): null. phone (Optional): string or null. Customer
-         * phone number. `null` when none is set. phone.anyOf[1] (Value): string. Customer phone
-         * number. `null` when none is set. phone.anyOf[2] (Value): null. price_list_id (Optional):
-         * string or null. ID of the customer's direct wholesale price list. `null` when none is
+         * none is set. name.anyOf[2] (Value): null. on_account (Optional): {@link
+         * CustomerOnAccountPreviousAttributes} or null. The customer’s approval and credit limit
+         * for orders placed on account. on_account.anyOf[1] (Value): {@link
+         * CustomerOnAccountPreviousAttributes}. on_account.anyOf[2] (Value): null. origin
+         * (Optional): string or null. `flint` for a customer created in Flint, or `imported` for a
+         * customer imported from your payment provider account. Value enum: "flint",
+         * "provider_dashboard", "imported". origin.anyOf[1] (Value): string. `flint` for a
+         * customer created in Flint, or `imported` for a customer imported from your payment
+         * provider account. Value enum: "flint", "provider_dashboard", "imported". origin.anyOf[2]
+         * (Value): null. phone (Optional): string or null. Customer phone number. `null` when none
+         * is set. phone.anyOf[1] (Value): string. Customer phone number. `null` when none is set.
+         * phone.anyOf[2] (Value): null. price_list_id (Optional): string or null. ID of the
+         * customer's direct wholesale price list. `null` when none is set. An inactive list can be
+         * assigned but does not apply. Not returned to customer sessions. price_list_id.anyOf[1]
+         * (Value): string. ID of the customer's direct wholesale price list. `null` when none is
          * set. An inactive list can be assigned but does not apply. Not returned to customer
-         * sessions. price_list_id.anyOf[1] (Value): string. ID of the customer's direct wholesale
-         * price list. `null` when none is set. An inactive list can be assigned but does not
-         * apply. Not returned to customer sessions. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$.
-         * Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q". price_list_id.anyOf[2] (Value): null.
-         * receivables (Optional): {@link CustomerReceivablesPreviousAttributes} or null. What this
-         * customer owes you on invoices: the outstanding and overdue amounts, one balance per
-         * currency. Present only when `expand` includes `receivables`. receivables.anyOf[1]
-         * (Value): {@link CustomerReceivablesPreviousAttributes}. receivables.anyOf[2] (Value):
-         * null. segment (Optional): string or null. Free-form label you assign, such as wholesale,
-         * so promotion and delivery rules can match groups of customers. It is not an ID; Flint
-         * does not check it against any resource. `null` when none is set. Not returned to
-         * customer sessions. segment.anyOf[1] (Value): string. Free-form label you assign, such as
-         * wholesale, so promotion and delivery rules can match groups of customers. It is not an
-         * ID; Flint does not check it against any resource. `null` when none is set. Not returned
-         * to customer sessions. segment.anyOf[2] (Value): null. shipping_address (Optional):
-         * {@link AddressPreviousAttributes} or null. The customer's default shipping address: a
-         * copy of the address of the saved address marked is_default_shipping. Read-only; change
-         * it through /v1/customers/{customer_id}/addresses. Checkout prefills it. `null` when no
+         * sessions. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+         * "prl_01KEZF7C00EH39P59GN3XMGS2Q". price_list_id.anyOf[2] (Value): null. receivables
+         * (Optional): {@link CustomerReceivablesPreviousAttributes} or null. What this customer
+         * owes you on invoices: the outstanding and overdue amounts, one balance per currency.
+         * Present only when `expand` includes `receivables`. receivables.anyOf[1] (Value): {@link
+         * CustomerReceivablesPreviousAttributes}. receivables.anyOf[2] (Value): null. segment
+         * (Optional): string or null. Free-form label you assign, such as wholesale, so promotion
+         * and delivery rules can match groups of customers. It is not an ID; Flint does not check
+         * it against any resource. `null` when none is set. Not returned to customer sessions.
+         * segment.anyOf[1] (Value): string. Free-form label you assign, such as wholesale, so
+         * promotion and delivery rules can match groups of customers. It is not an ID; Flint does
+         * not check it against any resource. `null` when none is set. Not returned to customer
+         * sessions. segment.anyOf[2] (Value): null. shipping_address (Optional): {@link
+         * AddressPreviousAttributes} or null. The customer's default shipping address: a copy of
+         * the address of the saved address marked is_default_shipping. Read-only; change it
+         * through /v1/customers/{customer_id}/addresses. Checkout prefills it. `null` when no
          * saved address is the shipping default. shipping_address.anyOf[1] (Value): {@link
          * AddressPreviousAttributes}. shipping_address.anyOf[2] (Value): null. status (Optional):
          * string or null. Where the customer is in the deletion lifecycle. Value enum: "active",
@@ -1871,6 +2024,11 @@ export type CustomerUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
              * `null` when none is set. anyOf[2] (Value): null.
              */
             "name"?: ((string) | (null));
+            /**
+             * The customer’s approval and credit limit for orders placed on account. anyOf[1]
+             * (Value): {@link CustomerOnAccountPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "on_account"?: ((CustomerOnAccountPreviousAttributes) | (null));
             /**
              * `flint` for a customer created in Flint, or `imported` for a customer imported from
              * your payment provider account. Value enum: "flint", "provider_dashboard",
@@ -2058,7 +2216,9 @@ export type CustomerUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are
      * reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
      * MetadataPatchInput; maps written before those limits may not satisfy them. object.name
-     * (Required): string or null. Customer name. `null` when none is set. object.origin
+     * (Required): string or null. Customer name. `null` when none is set. object.on_account
+     * (Optional): {@link CustomerOnAccount}. The customer’s approval and credit limit for orders
+     * placed on account. The customer's on-account approval and credit limit. object.origin
      * (Optional): string. `flint` for a customer created in Flint, or `imported` for a customer
      * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
      * "imported". object.phone (Required): string or null. Customer phone number. `null` when none
@@ -2181,36 +2341,40 @@ export type CustomerUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * (Value): {@link MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
      * previous_attributes.name (Optional): string or null. Customer name. `null` when none is set.
      * previous_attributes.name.anyOf[1] (Value): string. Customer name. `null` when none is set.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.origin (Optional):
-     * string or null. `flint` for a customer created in Flint, or `imported` for a customer
-     * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
-     * "imported". previous_attributes.origin.anyOf[1] (Value): string. `flint` for a customer
-     * created in Flint, or `imported` for a customer imported from your payment provider account.
-     * Value enum: "flint", "provider_dashboard", "imported". previous_attributes.origin.anyOf[2]
-     * (Value): null. previous_attributes.phone (Optional): string or null. Customer phone number.
-     * `null` when none is set. previous_attributes.phone.anyOf[1] (Value): string. Customer phone
-     * number. `null` when none is set. previous_attributes.phone.anyOf[2] (Value): null.
-     * previous_attributes.price_list_id (Optional): string or null. ID of the customer's direct
-     * wholesale price list. `null` when none is set. An inactive list can be assigned but does not
-     * apply. Not returned to customer sessions. previous_attributes.price_list_id.anyOf[1]
-     * (Value): string. ID of the customer's direct wholesale price list. `null` when none is set.
-     * An inactive list can be assigned but does not apply. Not returned to customer sessions.
-     * pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q".
-     * previous_attributes.price_list_id.anyOf[2] (Value): null. previous_attributes.receivables
-     * (Optional): {@link CustomerReceivablesPreviousAttributes} or null. What this customer owes
-     * you on invoices: the outstanding and overdue amounts, one balance per currency. Present only
-     * when `expand` includes `receivables`. previous_attributes.receivables.anyOf[1] (Value):
-     * {@link CustomerReceivablesPreviousAttributes}. previous_attributes.receivables.anyOf[2]
-     * (Value): null. previous_attributes.segment (Optional): string or null. Free-form label you
-     * assign, such as wholesale, so promotion and delivery rules can match groups of customers. It
-     * is not an ID; Flint does not check it against any resource. `null` when none is set. Not
-     * returned to customer sessions. previous_attributes.segment.anyOf[1] (Value): string.
-     * Free-form label you assign, such as wholesale, so promotion and delivery rules can match
-     * groups of customers. It is not an ID; Flint does not check it against any resource. `null`
-     * when none is set. Not returned to customer sessions. previous_attributes.segment.anyOf[2]
-     * (Value): null. previous_attributes.shipping_address (Optional): {@link
-     * AddressPreviousAttributes} or null. The customer's default shipping address: a copy of the
-     * address of the saved address marked is_default_shipping. Read-only; change it through
+     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.on_account (Optional):
+     * {@link CustomerOnAccountPreviousAttributes} or null. The customer’s approval and credit
+     * limit for orders placed on account. previous_attributes.on_account.anyOf[1] (Value): {@link
+     * CustomerOnAccountPreviousAttributes}. previous_attributes.on_account.anyOf[2] (Value): null.
+     * previous_attributes.origin (Optional): string or null. `flint` for a customer created in
+     * Flint, or `imported` for a customer imported from your payment provider account. Value enum:
+     * "flint", "provider_dashboard", "imported". previous_attributes.origin.anyOf[1] (Value):
+     * string. `flint` for a customer created in Flint, or `imported` for a customer imported from
+     * your payment provider account. Value enum: "flint", "provider_dashboard", "imported".
+     * previous_attributes.origin.anyOf[2] (Value): null. previous_attributes.phone (Optional):
+     * string or null. Customer phone number. `null` when none is set.
+     * previous_attributes.phone.anyOf[1] (Value): string. Customer phone number. `null` when none
+     * is set. previous_attributes.phone.anyOf[2] (Value): null. previous_attributes.price_list_id
+     * (Optional): string or null. ID of the customer's direct wholesale price list. `null` when
+     * none is set. An inactive list can be assigned but does not apply. Not returned to customer
+     * sessions. previous_attributes.price_list_id.anyOf[1] (Value): string. ID of the customer's
+     * direct wholesale price list. `null` when none is set. An inactive list can be assigned but
+     * does not apply. Not returned to customer sessions. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q". previous_attributes.price_list_id.anyOf[2]
+     * (Value): null. previous_attributes.receivables (Optional): {@link
+     * CustomerReceivablesPreviousAttributes} or null. What this customer owes you on invoices: the
+     * outstanding and overdue amounts, one balance per currency. Present only when `expand`
+     * includes `receivables`. previous_attributes.receivables.anyOf[1] (Value): {@link
+     * CustomerReceivablesPreviousAttributes}. previous_attributes.receivables.anyOf[2] (Value):
+     * null. previous_attributes.segment (Optional): string or null. Free-form label you assign,
+     * such as wholesale, so promotion and delivery rules can match groups of customers. It is not
+     * an ID; Flint does not check it against any resource. `null` when none is set. Not returned
+     * to customer sessions. previous_attributes.segment.anyOf[1] (Value): string. Free-form label
+     * you assign, such as wholesale, so promotion and delivery rules can match groups of
+     * customers. It is not an ID; Flint does not check it against any resource. `null` when none
+     * is set. Not returned to customer sessions. previous_attributes.segment.anyOf[2] (Value):
+     * null. previous_attributes.shipping_address (Optional): {@link AddressPreviousAttributes} or
+     * null. The customer's default shipping address: a copy of the address of the saved address
+     * marked is_default_shipping. Read-only; change it through
      * /v1/customers/{customer_id}/addresses. Checkout prefills it. `null` when no saved address is
      * the shipping default. previous_attributes.shipping_address.anyOf[1] (Value): {@link
      * AddressPreviousAttributes}. previous_attributes.shipping_address.anyOf[2] (Value): null.
@@ -2300,8 +2464,10 @@ export type CustomerUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * and size rules. Caller-owned key-value data stored on a resource. Keys starting with
          * flint_ are reserved for Flint and are not returned. Writes follow the limits on
          * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-         * them. name (Required): string or null. Customer name. `null` when none is set. origin
-         * (Optional): string. `flint` for a customer created in Flint, or `imported` for a
+         * them. name (Required): string or null. Customer name. `null` when none is set.
+         * on_account (Optional): {@link CustomerOnAccount}. The customer’s approval and credit
+         * limit for orders placed on account. The customer's on-account approval and credit limit.
+         * origin (Optional): string. `flint` for a customer created in Flint, or `imported` for a
          * customer imported from your payment provider account. Value enum: "flint",
          * "provider_dashboard", "imported". phone (Required): string or null. Customer phone
          * number. `null` when none is set. price_list_id (Required): string or null. ID of the
@@ -2436,6 +2602,11 @@ export type CustomerUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
             "metadata"?: MetadataMap;
             /** Customer name. `null` when none is set. */
             "name": string | null;
+            /**
+             * The customer’s approval and credit limit for orders placed on account. The
+             * customer's on-account approval and credit limit.
+             */
+            "on_account"?: CustomerOnAccount;
             /**
              * `flint` for a customer created in Flint, or `imported` for a customer imported from
              * your payment provider account. Value enum: "flint", "provider_dashboard",
@@ -2580,34 +2751,38 @@ export type CustomerUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * `MetadataInput` for key, value, and size rules. metadata.anyOf[1] (Value): {@link
          * MetadataMap}. metadata.anyOf[2] (Value): null. name (Optional): string or null. Customer
          * name. `null` when none is set. name.anyOf[1] (Value): string. Customer name. `null` when
-         * none is set. name.anyOf[2] (Value): null. origin (Optional): string or null. `flint` for
-         * a customer created in Flint, or `imported` for a customer imported from your payment
-         * provider account. Value enum: "flint", "provider_dashboard", "imported". origin.anyOf[1]
-         * (Value): string. `flint` for a customer created in Flint, or `imported` for a customer
-         * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
-         * "imported". origin.anyOf[2] (Value): null. phone (Optional): string or null. Customer
-         * phone number. `null` when none is set. phone.anyOf[1] (Value): string. Customer phone
-         * number. `null` when none is set. phone.anyOf[2] (Value): null. price_list_id (Optional):
-         * string or null. ID of the customer's direct wholesale price list. `null` when none is
+         * none is set. name.anyOf[2] (Value): null. on_account (Optional): {@link
+         * CustomerOnAccountPreviousAttributes} or null. The customer’s approval and credit limit
+         * for orders placed on account. on_account.anyOf[1] (Value): {@link
+         * CustomerOnAccountPreviousAttributes}. on_account.anyOf[2] (Value): null. origin
+         * (Optional): string or null. `flint` for a customer created in Flint, or `imported` for a
+         * customer imported from your payment provider account. Value enum: "flint",
+         * "provider_dashboard", "imported". origin.anyOf[1] (Value): string. `flint` for a
+         * customer created in Flint, or `imported` for a customer imported from your payment
+         * provider account. Value enum: "flint", "provider_dashboard", "imported". origin.anyOf[2]
+         * (Value): null. phone (Optional): string or null. Customer phone number. `null` when none
+         * is set. phone.anyOf[1] (Value): string. Customer phone number. `null` when none is set.
+         * phone.anyOf[2] (Value): null. price_list_id (Optional): string or null. ID of the
+         * customer's direct wholesale price list. `null` when none is set. An inactive list can be
+         * assigned but does not apply. Not returned to customer sessions. price_list_id.anyOf[1]
+         * (Value): string. ID of the customer's direct wholesale price list. `null` when none is
          * set. An inactive list can be assigned but does not apply. Not returned to customer
-         * sessions. price_list_id.anyOf[1] (Value): string. ID of the customer's direct wholesale
-         * price list. `null` when none is set. An inactive list can be assigned but does not
-         * apply. Not returned to customer sessions. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$.
-         * Example: "prl_01KEZF7C00EH39P59GN3XMGS2Q". price_list_id.anyOf[2] (Value): null.
-         * receivables (Optional): {@link CustomerReceivablesPreviousAttributes} or null. What this
-         * customer owes you on invoices: the outstanding and overdue amounts, one balance per
-         * currency. Present only when `expand` includes `receivables`. receivables.anyOf[1]
-         * (Value): {@link CustomerReceivablesPreviousAttributes}. receivables.anyOf[2] (Value):
-         * null. segment (Optional): string or null. Free-form label you assign, such as wholesale,
-         * so promotion and delivery rules can match groups of customers. It is not an ID; Flint
-         * does not check it against any resource. `null` when none is set. Not returned to
-         * customer sessions. segment.anyOf[1] (Value): string. Free-form label you assign, such as
-         * wholesale, so promotion and delivery rules can match groups of customers. It is not an
-         * ID; Flint does not check it against any resource. `null` when none is set. Not returned
-         * to customer sessions. segment.anyOf[2] (Value): null. shipping_address (Optional):
-         * {@link AddressPreviousAttributes} or null. The customer's default shipping address: a
-         * copy of the address of the saved address marked is_default_shipping. Read-only; change
-         * it through /v1/customers/{customer_id}/addresses. Checkout prefills it. `null` when no
+         * sessions. pattern: ^prl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+         * "prl_01KEZF7C00EH39P59GN3XMGS2Q". price_list_id.anyOf[2] (Value): null. receivables
+         * (Optional): {@link CustomerReceivablesPreviousAttributes} or null. What this customer
+         * owes you on invoices: the outstanding and overdue amounts, one balance per currency.
+         * Present only when `expand` includes `receivables`. receivables.anyOf[1] (Value): {@link
+         * CustomerReceivablesPreviousAttributes}. receivables.anyOf[2] (Value): null. segment
+         * (Optional): string or null. Free-form label you assign, such as wholesale, so promotion
+         * and delivery rules can match groups of customers. It is not an ID; Flint does not check
+         * it against any resource. `null` when none is set. Not returned to customer sessions.
+         * segment.anyOf[1] (Value): string. Free-form label you assign, such as wholesale, so
+         * promotion and delivery rules can match groups of customers. It is not an ID; Flint does
+         * not check it against any resource. `null` when none is set. Not returned to customer
+         * sessions. segment.anyOf[2] (Value): null. shipping_address (Optional): {@link
+         * AddressPreviousAttributes} or null. The customer's default shipping address: a copy of
+         * the address of the saved address marked is_default_shipping. Read-only; change it
+         * through /v1/customers/{customer_id}/addresses. Checkout prefills it. `null` when no
          * saved address is the shipping default. shipping_address.anyOf[1] (Value): {@link
          * AddressPreviousAttributes}. shipping_address.anyOf[2] (Value): null. status (Optional):
          * string or null. Where the customer is in the deletion lifecycle. Value enum: "active",
@@ -2743,6 +2918,11 @@ export type CustomerUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
              * `null` when none is set. anyOf[2] (Value): null.
              */
             "name"?: ((string) | (null));
+            /**
+             * The customer’s approval and credit limit for orders placed on account. anyOf[1]
+             * (Value): {@link CustomerOnAccountPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "on_account"?: ((CustomerOnAccountPreviousAttributes) | (null));
             /**
              * `flint` for a customer created in Flint, or `imported` for a customer imported from
              * your payment provider account. Value enum: "flint", "provider_dashboard",
@@ -2997,6 +3177,7 @@ export type CustomersCreateParams = (InputValue<CreateCustomerRequestInput>
     "is_merchant_verified"?: never;
     "metadata"?: never;
     "name"?: never;
+    "on_account"?: never;
     "on_email_conflict"?: never;
     "phone"?: never;
     "price_list_id"?: never;
@@ -3546,96 +3727,4 @@ export type DeliveryAddressAdvisoryResource = {
     "suggested_address"?: Address;
     /** How far address verification got. Value enum: "needs_review", "unverifiable". */
     "verification_state": "needs_review" | "unverifiable" | (string & {});
-};
-export type DeliveryAddressAdvisoryResourcePreviousAttributes = {
-    /**
-     * Which address the advisory is about. Value enum: "destination_address", "buyer_location".
-     * anyOf[1] (Value): string. Which address the advisory is about. Value enum:
-     * "destination_address", "buyer_location". anyOf[2] (Value): null.
-     */
-    "role"?: (("destination_address" | "buyer_location" | (string & {})) | (null));
-    /**
-     * Omitted for a checkout session credential that doesn't act for the customer the buyer
-     * verified. anyOf[1] (Value): {@link AddressPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "suggested_address"?: ((AddressPreviousAttributes) | (null));
-    /**
-     * How far address verification got. Value enum: "needs_review", "unverifiable". anyOf[1]
-     * (Value): string. How far address verification got. Value enum: "needs_review",
-     * "unverifiable". anyOf[2] (Value): null.
-     */
-    "verification_state"?: (("needs_review" | "unverifiable" | (string & {})) | (null));
-};
-/**
- * A partial address for delivery quotes, previews, and buyer locations. Country is required when
- * any member is present.
- */
-export type DeliveryAddressRequest = ({
-    /** City, town, or locality. minLength: 1. maxLength: 100. */
-    "city"?: string;
-    /**
-     * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example:
-     * "US".
-     */
-    "country"?: string;
-    /** First line of the street address. minLength: 1. maxLength: 255. */
-    "line1"?: string;
-    /**
-     * Second line of the street address, such as an apartment or suite. minLength: 1. maxLength:
-     * 255.
-     */
-    "line2"?: string;
-    /** Postal or ZIP code. minLength: 1. maxLength: 20. */
-    "postal_code"?: string;
-    /**
-     * State, province, or region. State conditions read it as a subdivision of the address's
-     * country: send its code with or without the country prefix, such as NY or US-NY. In the US
-     * and Canada, the English name, such as New York, also matches. US addresses also accept the
-     * USPS military codes AA, AE, and AP. If the address country is listed by a state condition
-     * but state names no subdivision of that country, the condition cannot be decided: the method
-     * or rate is left out as cannot_calculate (invalid_buyer_input). minLength: 1. maxLength: 100.
-     */
-    "state"?: string;
-});
-/**
- * A partial address for delivery quotes, previews, and buyer locations. Country is required when
- * any member is present.
- */
-export type DeliveryAddressRequestInput = DeliveryAddressRequest;
-/**
- * The estimated arrival date range for a delivery option, as calendar dates in the option's
- * timezone.
- */
-export type DeliveryArrivalEstimate = {
-    /**
-     * Calendar date in the option timezone. Do not parse it as a UTC timestamp. Format: date.
-     * Example: "2026-08-02".
-     */
-    "earliest_date": string;
-    /**
-     * Calendar date in the option timezone. Do not parse it as a UTC timestamp. Format: date.
-     * Example: "2026-08-02".
-     */
-    "latest_date": string;
-    /** Uses an IANA time zone name. */
-    "timezone": string;
-};
-export type DeliveryArrivalEstimatePreviousAttributes = {
-    /**
-     * Calendar date in the option timezone. Do not parse it as a UTC timestamp. anyOf[1] (Value):
-     * string. Calendar date in the option timezone. Do not parse it as a UTC timestamp. Format:
-     * date. Example: "2026-08-02". anyOf[2] (Value): null.
-     */
-    "earliest_date"?: ((string) | (null));
-    /**
-     * Calendar date in the option timezone. Do not parse it as a UTC timestamp. anyOf[1] (Value):
-     * string. Calendar date in the option timezone. Do not parse it as a UTC timestamp. Format:
-     * date. Example: "2026-08-02". anyOf[2] (Value): null.
-     */
-    "latest_date"?: ((string) | (null));
-    /**
-     * Uses an IANA time zone name. anyOf[1] (Value): string. Uses an IANA time zone name. anyOf[2]
-     * (Value): null.
-     */
-    "timezone"?: ((string) | (null));
 };

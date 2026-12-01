@@ -37,7 +37,7 @@ final class ExpandedPaymentMethodSummaryPreviousAttributesInput extends Model {
      */
     public function getPaymentMethodId(): mixed { return $this->get('payment_method_id'); }
     public function hasPaymentMethodId(): bool { return $this->has('payment_method_id'); }
-    /** Whether the payment method can be charged. Treat any value other than active as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed". anyOf[1] (Value): string. Whether the payment method can be charged. Treat any value other than active as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed". anyOf[2] (Value): null.
+    /** Whether the payment method can be charged. Treat any value other than active as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed", "locked". anyOf[1] (Value): string. Whether the payment method can be charged. Treat any value other than active as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed", "locked". anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
      */

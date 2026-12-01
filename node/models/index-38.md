@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# SubscriptionCountsPreviousAttributes to SubscriptionPlanChangePreview
+# SubscriptionCanceledInstalledMerchantsEvent to SubscriptionPlanChangeCanceledInstalledMerchantsEvent
 
+- [SubscriptionCanceledInstalledMerchantsEvent](SubscriptionCanceledInstalledMerchantsEvent.md)
+- [SubscriptionCanceledMerchantEvent](SubscriptionCanceledMerchantEvent.md)
+- [SubscriptionCancellationDetails](SubscriptionCancellationDetails.md)
+- [SubscriptionCancellationDetailsPreviousAttributes](SubscriptionCancellationDetailsPreviousAttributes.md)
+- [SubscriptionCancellationScheduledInstalledMerchantsEvent](SubscriptionCancellationScheduledInstalledMerchantsEvent.md)
+- [SubscriptionCancellationScheduledMerchantEvent](SubscriptionCancellationScheduledMerchantEvent.md)
+- [SubscriptionChargeEstimate](SubscriptionChargeEstimate.md)
+- [SubscriptionCounts](SubscriptionCounts.md)
 - [SubscriptionCountsPreviousAttributes](SubscriptionCountsPreviousAttributes.md)
 - [SubscriptionCreatedInstalledMerchantsEvent](SubscriptionCreatedInstalledMerchantsEvent.md)
 - [SubscriptionCreatedMerchantEvent](SubscriptionCreatedMerchantEvent.md)
@@ -94,12 +102,4 @@
 - [SubscriptionPaymentSucceededMerchantEvent](SubscriptionPaymentSucceededMerchantEvent.md)
 - [SubscriptionPlan](SubscriptionPlan.md)
 - [SubscriptionPlanChangeCanceledInstalledMerchantsEvent](SubscriptionPlanChangeCanceledInstalledMerchantsEvent.md)
-- [SubscriptionPlanChangeCanceledMerchantEvent](SubscriptionPlanChangeCanceledMerchantEvent.md)
-- [SubscriptionPlanChangedInstalledMerchantsEvent](SubscriptionPlanChangedInstalledMerchantsEvent.md)
-- [SubscriptionPlanChangedMerchantEvent](SubscriptionPlanChangedMerchantEvent.md)
-- [SubscriptionPlanChangeLineItemRequest](SubscriptionPlanChangeLineItemRequest.md)
-- [SubscriptionPlanChangeLineItemRequestInput](SubscriptionPlanChangeLineItemRequestInput.md)
-- [SubscriptionPlanChangeOption](SubscriptionPlanChangeOption.md)
-- [SubscriptionPlanChangeOptionRequestInput](SubscriptionPlanChangeOptionRequestInput.md)
-- [SubscriptionPlanChangePreview](SubscriptionPlanChangePreview.md)
 

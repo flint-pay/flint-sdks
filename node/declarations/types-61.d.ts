@@ -1,12 +1,10 @@
 import type {
-    PromotionRecurrenceForeverRequestInput,
-    PromotionRecurrenceOnceRequestInput,
+    Promotion,
     PromotionApplicationMethodPreviousAttributes,
     PromotionCodesSummaryPreviousAttributes,
     PromotionCombinesWithPreviousAttributes,
     PromotionExclusivityPreviousAttributes
 } from './types-60.js';
-import type { Promotion, ProductPriceRange } from './types-59.js';
 import type { ResponseMeta } from './types-65.js';
 import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput } from './types-46.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
@@ -28,7 +26,131 @@ import type { PaymentLinkCustomField, PaymentLinkEventConfig, PaymentLinkLineIte
 import type { CheckoutTheme } from './types-7.js';
 import type { PaymentLinkSubscriptionPreview } from './types-55.js';
 import type { BundleComponentVariantSummary } from './types-1.js';
-import type { ReturnPolicyRevisionRequest, ReturnPolicyRevisionRequestInput } from './types-66.js';
+import type { ProductPriceRange } from './types-59.js';
+export type PromotionRecurrenceForeverPreviousAttributes = ({
+    /**
+     * Number of charged payments for repeating recurrence. Omit for once and forever. anyOf[1]
+     * (Value): integer. Number of charged payments for repeating recurrence. Omit for once and
+     * forever. minimum: 1. anyOf[2] (Value): null.
+     */
+    "period_count"?: ((number) | (null));
+    /**
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum:
+     * "forever". anyOf[1] (Value): string. Use once for the first charged payment, repeating for a
+     * fixed number of charged payments, or forever for every payment. period_count is required
+     * only for repeating. Value enum: "forever". anyOf[2] (Value): null.
+     */
+    "type"?: (("forever" | (string & {})) | (null));
+})
+    & ({
+    /**
+     * Apply the promotion to every charged subscription payment. Value enum: "forever". anyOf[1]
+     * (Value): any. Apply the promotion to every charged subscription payment. Value enum:
+     * "forever". anyOf[2] (Value): null.
+     */
+    "type"?: ((unknown) | (null) | (unknown));
+});
+/** The `forever` variant of `PromotionRecurrence`. */
+export type PromotionRecurrenceForeverRequestInput = ({
+    /**
+     * Number of charged payments for repeating recurrence. Omit for once and forever. minimum: 1.
+     */
+    "period_count"?: number;
+    /**
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum:
+     * "forever".
+     */
+    "type": "forever";
+})
+    & (({
+    /** Apply the promotion to every charged subscription payment. Value enum: "forever". */
+    "type": ("forever") & ("forever");
+})
+    & ({
+    "period_count"?: never;
+}));
+/** The `once` variant of `PromotionRecurrence`. */
+export type PromotionRecurrenceOnce = ({
+    /**
+     * Number of charged payments for repeating recurrence. Omit for once and forever. minimum: 1.
+     */
+    "period_count"?: number;
+    /**
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum: "once".
+     */
+    "type": "once" | (string & {});
+})
+    & (({
+    /** Apply the promotion to the first charged subscription payment. Value enum: "once". */
+    "type": unknown;
+}));
+export type PromotionRecurrenceOncePreviousAttributes = ({
+    /**
+     * Number of charged payments for repeating recurrence. Omit for once and forever. anyOf[1]
+     * (Value): integer. Number of charged payments for repeating recurrence. Omit for once and
+     * forever. minimum: 1. anyOf[2] (Value): null.
+     */
+    "period_count"?: ((number) | (null));
+    /**
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum: "once".
+     * anyOf[1] (Value): string. Use once for the first charged payment, repeating for a fixed
+     * number of charged payments, or forever for every payment. period_count is required only for
+     * repeating. Value enum: "once". anyOf[2] (Value): null.
+     */
+    "type"?: (("once" | (string & {})) | (null));
+})
+    & ({
+    /**
+     * Apply the promotion to the first charged subscription payment. Value enum: "once". anyOf[1]
+     * (Value): any. Apply the promotion to the first charged subscription payment. Value enum:
+     * "once". anyOf[2] (Value): null.
+     */
+    "type"?: ((unknown) | (null) | (unknown));
+});
+/** The `once` variant of `PromotionRecurrence`. */
+export type PromotionRecurrenceOnceRequestInput = ({
+    /**
+     * Number of charged payments for repeating recurrence. Omit for once and forever. minimum: 1.
+     */
+    "period_count"?: number;
+    /**
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum: "once".
+     */
+    "type": "once";
+})
+    & (({
+    /** Apply the promotion to the first charged subscription payment. Value enum: "once". */
+    "type": ("once") & ("once");
+})
+    & ({
+    "period_count"?: never;
+}));
+export type PromotionRecurrencePreviousAttributes = ({
+    /**
+     * Number of charged payments for repeating recurrence. Omit for once and forever. anyOf[1]
+     * (Value): integer. Number of charged payments for repeating recurrence. Omit for once and
+     * forever. minimum: 1. anyOf[2] (Value): null.
+     */
+    "period_count"?: ((number) | (null));
+    /**
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum: "once",
+     * "repeating", "forever". anyOf[1] (Value): string. Use once for the first charged payment,
+     * repeating for a fixed number of charged payments, or forever for every payment. period_count
+     * is required only for repeating. Value enum: "once", "repeating", "forever". anyOf[2]
+     * (Value): null.
+     */
+    "type"?: (("once" | "repeating" | "forever" | (string & {})) | (null));
+})
+    & (((Exclude<PromotionRecurrenceOncePreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<PromotionRecurrenceRepeatingPreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<PromotionRecurrenceForeverPreviousAttributes & object, readonly unknown[]>)
+    | (Record<string, unknown>)));
 /** The `repeating` variant of `PromotionRecurrence`. */
 export type PromotionRecurrenceRepeating = ({
     /**
@@ -2769,169 +2891,4 @@ export type PublicShopListing = {
     "shop_listing_id": string;
     /** Listing type. Value enum: "product", "bundle". */
     "type": "product" | "bundle" | (string & {});
-};
-/** A response containing `PublicShopListing` data. */
-export type PublicShopListingResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Public listing details.
-     */
-    "data": PublicShopListing;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** Summary of a public listing. */
-export type PublicShopListingSummary = {
-    /** Listed bundle ID. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
-    "bundle_id"?: string;
-    /** Active category handles for this listing. [] (Value): string. */
-    "category_handles": Array<string>;
-    /**
-     * Compare-at price for a single variant. Null when the listing has no single variant
-     * compare-at price. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
-     */
-    "compare_at_price_money": ((MoneyValue) | (null));
-    /** First listed item image. An image with its URL, size, and alt text. */
-    "image"?: Image;
-    /**
-     * Current stock in whole bundles for a bundle listing. A product listing reports backorder
-     * here when all sellable variants are on backorder. See listing details for each variant's
-     * stock. Routed inventory and license key stock for one order line, computed at read time.
-     * Reads hold no stock.
-     */
-    "inventory_availability"?: InventoryAvailability;
-    /** Whether all sellable choices are sold out. */
-    "is_sold_out": boolean;
-    /** Listed item name. */
-    "name": string;
-    /**
-     * Current price range in the shop currency. The lowest and highest unit prices across a
-     * product's variants.
-     */
-    "price_range": ProductPriceRange;
-    /** Listed product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
-    "product_id"?: string;
-    /** Whether a variant or required modifier must be selected. */
-    "requires_selection": boolean;
-    /**
-     * Unit price range after eligible automatic line promotions. Omitted when no choice is on
-     * sale. The lowest and highest unit prices across a product's variants.
-     */
-    "sale_price_range"?: ProductPriceRange;
-    /**
-     * Automatic line promotion price previews for a bundle, before modifiers and tax. Checkout
-     * evaluates eligibility and totals for the full order. [] (Value): {@link CatalogSalePrice}.
-     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
-     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
-     * evaluates eligibility and totals for the full order.
-     */
-    "sale_prices"?: Array<CatalogSalePrice>;
-    /** Shop listing ID. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA". */
-    "shop_listing_id": string;
-    /** Listing type. Value enum: "product", "bundle". */
-    "type": "product" | "bundle" | (string & {});
-};
-/** A response containing `PublicShopResult` data. */
-export type PublicShopResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Public shop and
-     * resolution context.
-     */
-    "data": PublicShopResult;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** Public shop and resolution context. */
-export type PublicShopResult = {
-    /**
-     * Active categories of the returned listings, sorted by name. [] (Value): {@link
-     * PublicShopCategory}. Category shown on the shop.
-     */
-    "categories": Array<PublicShopCategory>;
-    /** Deadline for starting checkout. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "checkout_start_due_at": string;
-    /**
-     * Merchant checkout theme. Colors, corner radius, font family, and title that style a
-     * checkout, taken from the session or link theme or the merchant's branding settings.
-     */
-    "checkout_theme"?: CheckoutTheme;
-    /**
-     * Checkout policy links and terms acceptance settings. Legal settings for a checkout: whether
-     * buyers must accept terms, and links to the terms, refund policy, shipping policy, and
-     * contract.
-     */
-    "legal"?: LegalSettings;
-    /**
-     * Sellable listings in display order. [] (Value): {@link PublicShopListingSummary}. Summary of
-     * a public listing.
-     */
-    "listings": Array<PublicShopListingSummary>;
-    /** Merchant icon. An image with its URL, size, and alt text. */
-    "merchant_icon"?: Image;
-    /** Merchant logo. An image with its URL, size, and alt text. */
-    "merchant_logo"?: Image;
-    /** Merchant display name. */
-    "merchant_name"?: string;
-    /**
-     * Merchant support contact information. The merchant's support contact. Each field is omitted
-     * when the merchant has not set it.
-     */
-    "merchant_support"?: CheckoutMerchantSupport;
-    /** Private context for starting checkout from this shop. */
-    "resolution_context": string;
-    /** Resolution context expiry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "resolution_context_expires_at": string;
-    /**
-     * When to reread this page for the next scheduled automatic line promotion start or end.
-     * Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "sale_prices_refresh_at"?: string;
-    /** Shop details. Buyer-facing shop. */
-    "shop": PublicShop;
-    /** Whether the hosted shop shows the Flint mark. */
-    "show_flint_mark": boolean;
-};
-/** The request body for: Publish return policy revision. */
-export type PublishReturnPolicyRevisionRequest = {
-    /**
-     * Required current version of the Return policy. A stale value returns VERSION_CONFLICT.
-     * Publishing increments the policy version. Format: int64. minimum: 1.
-     */
-    "expected_return_policy_version": number;
-    /**
-     * The revision with the complete rules. A field you leave out doesn't carry over from the
-     * previous revision. The rules for a return policy revision: scope, eligibility, return
-     * window, approval and resolution modes, shipping, and restocking fee.
-     */
-    "revision": ReturnPolicyRevisionRequest;
-};
-/** The request body for: Publish return policy revision. */
-export type PublishReturnPolicyRevisionRequestInput = {
-    /**
-     * Required current version of the Return policy. A stale value returns VERSION_CONFLICT.
-     * Publishing increments the policy version. Format: int64. minimum: 1.
-     */
-    "expected_return_policy_version": number;
-    /**
-     * The revision with the complete rules. A field you leave out doesn't carry over from the
-     * previous revision. The rules for a return policy revision: scope, eligibility, return
-     * window, approval and resolution modes, shipping, and restocking fee.
-     */
-    "revision": ReturnPolicyRevisionRequestInput;
 };

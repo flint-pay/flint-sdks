@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# GiftCardLoadUpdatedInstalledMerchantsEvent to ImportProductRequest
+# GiftCardListResponse to ImportOpeningStockRequest
 
+- [GiftCardListResponse](GiftCardListResponse.md)
+- [GiftCardLoad](GiftCardLoad.md)
+- [GiftCardLoadCreatedInstalledMerchantsEvent](GiftCardLoadCreatedInstalledMerchantsEvent.md)
+- [GiftCardLoadCreatedMerchantEvent](GiftCardLoadCreatedMerchantEvent.md)
+- [GiftCardLoadListResponse](GiftCardLoadListResponse.md)
+- [GiftCardLoadResponse](GiftCardLoadResponse.md)
 - [GiftCardLoadUpdatedInstalledMerchantsEvent](GiftCardLoadUpdatedInstalledMerchantsEvent.md)
 - [GiftCardLoadUpdatedMerchantEvent](GiftCardLoadUpdatedMerchantEvent.md)
 - [GiftCardNotification](GiftCardNotification.md)
@@ -96,10 +102,4 @@
 - [ImportGiftCardRequestInput](ImportGiftCardRequestInput.md)
 - [ImportListResponse](ImportListResponse.md)
 - [ImportOpeningStockRequest](ImportOpeningStockRequest.md)
-- [ImportOpeningStockRequestInput](ImportOpeningStockRequestInput.md)
-- [ImportProductInputOptioned](ImportProductInputOptioned.md)
-- [ImportProductInputOptionedInput](ImportProductInputOptionedInput.md)
-- [ImportProductInputSimple](ImportProductInputSimple.md)
-- [ImportProductInputSimpleInput](ImportProductInputSimpleInput.md)
-- [ImportProductRequest](ImportProductRequest.md)
 

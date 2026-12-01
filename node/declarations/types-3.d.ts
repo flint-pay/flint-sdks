@@ -7,7 +7,7 @@ import type {
     BuyerExpandedPaymentIntentSummaryPreviousAttributes,
     BuyerExpandedOrderSummary
 } from './types-2.js';
-import type { ResponseMeta, ReturnFinancialSummary, ReturnEligibilitySelection, ReturnExchangeVariant } from './types-65.js';
+import type { ResponseMeta, ReturnEligibilitySelection } from './types-65.js';
 import type { BuyerAction, BundleComponent } from './types-1.js';
 import type {
     BuyerSetupCollection,
@@ -47,12 +47,12 @@ import type { CategoryReference, CardDetails } from './types-5.js';
 import type { Dimensions } from './types-26.js';
 import type { GiftCardPurchaseSnapshot } from './types-31.js';
 import type { Image } from './types-32.js';
-import type { LineItemInventorySnapshot } from './types-41.js';
+import type { LineItemInventorySnapshot } from './types-42.js';
 import type { PurchasedGiftCard } from './types-62.js';
 import type { SelectedProductOption } from './types-70.js';
 import type { SubscribedLine, StripeClientSetup } from './types-72.js';
 import type { Weight } from './types-83.js';
-import type { PaymentAttemptGiftCardRedemption } from './types-52.js';
+import type { PaymentAttemptGiftCardRedemption, PaymentErrorSummary, PaymentFulfillmentHold } from './types-53.js';
 import type { PendingPaymentAction } from './types-57.js';
 import type { DeliveryChargeTaxCalculationRequest } from './types-19.js';
 import type { TaxBreakdown } from './types-76.js';
@@ -60,11 +60,12 @@ import type { TaxReverseCharge } from './types-77.js';
 import type { Address } from './types-0.js';
 import type {
     ReturnHandoffRequirementLineItem,
+    ReturnFinancialSummary,
+    ReturnExchangeVariant,
     ReturnLineItemValue,
     ReturnLineItemDecisionProposal,
     ReturnPolicyAdjustmentProposal
 } from './types-66.js';
-import type { PaymentErrorSummary, PaymentFulfillmentHold } from './types-53.js';
 import type { PaymentSourceSummary } from './types-56.js';
 import type { PaymentMethodConsent } from './types-55.js';
 import type { ExpandedCustomerSummary } from './types-27.js';
@@ -314,6 +315,13 @@ export type BuyerOrder = {
      * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
      */
     "invoice_id": string | null;
+    /**
+     * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
+     * after the day it was issued. It follows the invoice, so it changes without advancing the
+     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
+     * invoice due on receipt, and an invoice that is paid, credited or written off.
+     */
+    "is_on_payment_terms": boolean;
     /**
      * Items the order sells, each with its pricing, tax, and fulfillment quantities. [] (Value):
      * {@link BuyerOrderLineItem}. An item purchased in an order.
@@ -2002,6 +2010,11 @@ export type BuyerPaymentMethod = {
      * subscription, or default. Flint retries abandoned removals automatically.
      */
     "is_removing": boolean;
+    /**
+     * The reason a card setup failed, when Flint has recorded it. Why a payment attempt failed: a
+     * normalized `code`, a message, when it failed, and recovery guidance.
+     */
+    "last_payment_error"?: BuyerPaymentErrorSummary;
     /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
     "merchant_id": string;
     /**
@@ -2017,9 +2030,9 @@ export type BuyerPaymentMethod = {
     /**
      * The saved card lifecycle. Offer the card for a new payment only when status is active and
      * is_removing is false. Treat any other status as not chargeable, including values added
-     * later. Value enum: "pending", "active", "expired", "archived", "failed".
+     * later. Value enum: "pending", "active", "expired", "archived", "failed", "locked".
      */
-    "status": "pending" | "active" | "expired" | "archived" | "failed" | (string & {});
+    "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
     /** Kind of payment method. Value enum: "card". */
     "type": "card" | (string & {});
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
@@ -2088,11 +2101,6 @@ export type BuyerPaymentMethodWithSetup = (Exclude<BuyerPaymentMethod & object, 
      * setup_collection is guidance instead and never carries a secret.
      */
     "client_setup"?: StripeClientSetup;
-    /**
-     * The reason a card confirmation failed. Present when the card was declined. Why a payment
-     * attempt failed: a normalized `code`, a message, when it failed, and recovery guidance.
-     */
-    "last_payment_error"?: BuyerPaymentErrorSummary;
     /**
      * Wording to show the buyer before they submit this card setup. Present when Flint supplies
      * the wording. After the card becomes active, consent records the wording and when the buyer

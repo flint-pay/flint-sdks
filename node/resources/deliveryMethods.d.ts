@@ -1,7 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { DeliveryMethod, DeliveryMethodListResponse } from '../declarations/types-20.js';
+import type { DeliveryMethod } from '../declarations/types-20.js';
 import type {
+    DeliveryMethodListResponse,
     DeliveryMethodResponse,
     DeliveryMethodsCreateParams,
     DeliveryMethodsDeleteParams,
@@ -31,6 +32,7 @@ export type {
     DeliveryMethodsDeleteParams,
     DeliveryMethodsGetParams,
     DeliveryMethodsListParams,
+    DeliveryMethodListResponse,
     DeliveryMethodsUpdateParams,
     DeliveryPostalCodeConditionRequestInput,
     DeliveryPostalCodeValueRequestInput,
@@ -43,26 +45,24 @@ export type {
     DeliveryMethodOriginSelectorInputPickupLocationCollectionDeliveryLocationSetInput,
     DeliveryMethodOriginSelectorInputPickupLocationCollectionLocationsInput,
     DeliveryPricingRateCreateRequestInput,
-    DeliveryPricingRateRequestInput,
     DeliveryPostalCodeCondition,
     DeliveryPostalCodeValue,
+    DeliveryMethodOriginSelector,
     DeliveryMethodOriginSelectorFixedLocation,
+    DeliveryMethodOriginSelectorAllocatedOriginGroup,
     DeliveryMethodOriginSelectorPickupLocationCollection,
-    DeliveryPricingStrategy,
-    DeliveryPricingRate,
-    DeliveryPricingStrategyCalculated
+    DeliveryPricingRate
 } from '../declarations/types-21.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     DeliveryMethod,
-    DeliveryMethodListResponse,
     DeliveryMethodConfigurationCreateRequestInput,
+    DeliveryEligibilityExpressionRequestInput,
     DeliveryEstimateRuleRequestInput,
     DeliveryFixedPricingStrategyRequestInput,
     DeliveryMethodConfigurationRequestInput,
     DeliveryMethodConfiguration,
-    DeliveryMethodOriginSelector,
-    DeliveryMethodOriginSelectorAllocatedOriginGroup,
+    DeliveryEstimateRule,
     DeliveryExternalPricingStrategy,
     DeliveryFixedPricingStrategy,
     DeliveryMethodConfigurationPatchRequestInput,
@@ -78,7 +78,6 @@ export type {
 } from '../declarations/types-9.js';
 export type { BuyerInstructionsConfigRequestInput, BuyerInstructionsConfig } from '../declarations/types-2.js';
 export type {
-    DeliveryEligibilityExpressionRequestInput,
     DeliveryCountryConditionRequestInput,
     DeliveryCustomerBooleanConditionInput,
     DeliveryCustomerSegmentConditionInput,
@@ -93,7 +92,6 @@ export type {
     DeliveryEligibilityExpression,
     DeliveryCustomerBooleanCondition,
     DeliveryDistance,
-    DeliveryEstimateRule,
     DeliveryAvailability,
     DeliveryBlackoutInterval,
     DeliveryBusinessDayRange,
@@ -110,6 +108,7 @@ export type {
     DeliveryStateConditionRequestInput,
     DeliveryWindowTimeConditionInput,
     DeliveryZoneConditionRequestInput,
+    DeliveryScheduleWindowRuleRequestInput,
     DeliveryWeeklyIntervalRequestInput,
     DeliveryTransitTimeRuleRequestInput,
     DeliveryWeightUnitPriceRequestInput,
@@ -119,6 +118,7 @@ export type {
     DeliveryStateCondition,
     DeliveryWindowTimeCondition,
     DeliveryZoneCondition,
+    DeliveryScheduleWindowRule,
     DeliveryWeeklyInterval,
     DeliveryTransitTimeRule,
     DeliveryWeightUnitPrice,
@@ -126,15 +126,6 @@ export type {
     DeliveryTieredPricingStrategyWeight,
     DeliveryTieredPricingStrategyQuantityOrMoney
 } from '../declarations/types-25.js';
-export type {
-    DeliveryScheduleWindowRuleRequestInput,
-    DeliveryRateTablePricingStrategyCreateRequestInput,
-    DeliveryRecipientRequirementRequestInput,
-    DeliveryRateTablePricingStrategyRequestInput,
-    DeliveryScheduleWindowRule,
-    DeliveryRateTablePricingStrategy,
-    DeliveryRecipientRequirement
-} from '../declarations/types-24.js';
 export type {
     DeliveryPricingStrategyCreateRequestInput,
     DeliveryPricingTierBandRequestInput,
@@ -145,13 +136,16 @@ export type {
     DeliveryPricingStrategyCreateInputRateTableInput,
     DeliveryPricingStrategyCreateInputTieredInput,
     DeliveryPricingStrategyRequestInput,
+    DeliveryPricingRateRequestInput,
     DeliveryPricingStrategyInputCalculatedInput,
     DeliveryPricingStrategyInputCallbackInput,
     DeliveryPricingStrategyInputCallerSuppliedInput,
     DeliveryPricingStrategyInputFixedInput,
     DeliveryPricingStrategyInputRateTableInput,
     DeliveryPricingStrategyInputTieredInput,
+    DeliveryPricingStrategy,
     DeliveryPricingTierBand,
+    DeliveryPricingStrategyCalculated,
     DeliveryPricingStrategyCallback,
     DeliveryPricingStrategyCallerSupplied,
     DeliveryPricingStrategyFixed,
@@ -159,6 +153,13 @@ export type {
     DeliveryPricingStrategyTiered
 } from '../declarations/types-22.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
+export type {
+    DeliveryRateTablePricingStrategyCreateRequestInput,
+    DeliveryRecipientRequirementRequestInput,
+    DeliveryRateTablePricingStrategyRequestInput,
+    DeliveryRateTablePricingStrategy,
+    DeliveryRecipientRequirement
+} from '../declarations/types-24.js';
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
@@ -181,9 +182,7 @@ export {
     makeDeliveryBlackoutIntervalRequest,
     makeDeliveryBusinessDayRangeRequest,
     makeDeliveryCalculatedPricingStrategyRequest,
-    makeDeliveryCallbackPricingStrategyRequest
-} from '../declarations/types-88.js';
-export {
+    makeDeliveryCallbackPricingStrategyRequest,
     makeDeliveryCallerSuppliedPricingStrategyRequest,
     makeDeliveryCountryConditionRequest,
     makeDeliveryCustomerBooleanCondition,

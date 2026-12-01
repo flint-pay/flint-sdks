@@ -1,23 +1,23 @@
-import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
-import type { PartnerWebhookEnvelope } from './types-52.js';
 import type {
-    MoneyMovementListMeta,
+    ExpandedPayoutDestinationSummary,
+    ExpandedPayoutDestinationSummaryPreviousAttributes,
+    ExpandedPayoutSummary,
+    ExpandedPayoutSummaryPreviousAttributes,
+    DisputesAcceptParams
+} from './types-27.js';
+import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
+import type {
     MoneyValue,
     MoneyValuePreviousAttributes,
+    MoneyMovementListMeta,
     MoneyMovementBlockedReason,
     NextAction,
     MoneyMovementBlockedReasonPreviousAttributes,
     NextActionPreviousAttributes
 } from './types-46.js';
+import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { ResponseMeta } from './types-65.js';
 import type { InputValue } from '../runtime.js';
-import type {
-    DisputesAcceptParams,
-    ExpandedPayoutDestinationSummary,
-    ExpandedPayoutDestinationSummaryPreviousAttributes,
-    ExpandedPayoutSummary,
-    ExpandedPayoutSummaryPreviousAttributes
-} from './types-27.js';
 import type { UpdatePayoutDestinationRequestInput, UpdatePayoutSettingsRequestInput } from './types-80.js';
 import type { Payout } from './types-56.js';
 import type { CancelPayoutRequestInput } from './types-5.js';
@@ -25,7 +25,3506 @@ import type { CreatePayoutRequestInput } from './types-13.js';
 import type { PaymentClientAction, PaymentClientActionPreviousAttributes } from './types-53.js';
 import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type { PlatformFeeRule } from './types-58.js';
-import type { ResourceReference } from './types-64.js';
+export type PayoutCanceledEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "arrival_date"?: ((string) | (null));
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            "failure_message"?: ((string) | (null));
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "original_payout_id"?: ((string) | (null));
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            "payout_destination_id"?: ((string) | (null));
+            "payout_id"?: ((string) | (null));
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "reversed_by_payout_id"?: ((string) | (null));
+            "statement_descriptor"?: ((string) | (null));
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "payout.canceled";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "arrival_date"?: ((string) | (null));
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            "failure_message"?: ((string) | (null));
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "original_payout_id"?: ((string) | (null));
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            "payout_destination_id"?: ((string) | (null));
+            "payout_id"?: ((string) | (null));
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "reversed_by_payout_id"?: ((string) | (null));
+            "statement_descriptor"?: ((string) | (null));
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "payout.canceled";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "payout.canceled";
+});
+/**
+ * The `payout.canceled` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
+ */
+export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount moved between
+     * your bank and Flint. Always positive. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.arrival_date (Optional): string. Expected settlement
+     * date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * Format: date. Example: "2026-08-02". object.balance_source_type (Required): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". object.created_at (Required): string. When the payout was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * object.description (Optional): string. Description sent when the payout was created. Absent
+     * when there is none. object.direction (Required): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound". object.external_reference_id
+     * (Optional): string. Caller-owned identifier for this resource in an external system.
+     * maxLength: 255. Example: "warehouse-1842". object.failure_code (Optional): string.
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". object.failure_message (Optional):
+     * string. Flint-authored payout failure message. This is stable explanatory text, not a raw
+     * provider message. object.fee_amount_status (Required): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable". object.fee_money
+     * (Required): {@link MoneyValue} or null. Fee for this payout, never negative. Payouts carry
+     * no fee, so this is 0 once your processor records the payout. `null` when your processor
+     * hasn't recorded the payout yet. object.fee_money.anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.fee_money.anyOf[2] (Value): null. object.idempotency_key (Optional): string or null.
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. object.initiated_by
+     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
+     * An outbound payout imported from your processor follows the processor: scheduled when it
+     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
+     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
+     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
+     * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+     * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.method
+     * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+     * `standard`. `instant` appears only on a payout Flint recorded from the processor that was
+     * sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+     * "instant", "other". object.net_money (Required): {@link MoneyValue} or null. Signed effect
+     * of this payout on your Flint balance. Negative for outbound payouts and positive for inbound
+     * payouts. `null` when your processor hasn't recorded the payout yet.
+     * object.net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. object.net_money.anyOf[2] (Value): null.
+     * object.original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this
+     * one reverses, inlined when you request expand=original_payout. null when expanded and
+     * original_payout_id is absent. Present only when `expand` includes `original_payout`; `null`
+     * when expanded and there is no related payout. object.original_payout.anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. object.original_payout.anyOf[2]
+     * (Value): null. object.original_payout_id (Optional): string. On a payout that reverses
+     * another payout, the payout it reverses. Present only when Flint has the matching original
+     * payout. A payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+     * "po_01KEZF7C00PXK8XREWJA6K4FGV". object.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you request
+     * expand=payout_destination. null when expanded and payout_destination_id is absent. Present
+     * only when `expand` includes `payout_destination`; `null` when expanded and there is no
+     * related payout destination. object.payout_destination.anyOf[1] (Value): {@link
+     * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type, bank
+     * name, last four digits, and status, returned when the destination is expanded.
+     * object.payout_destination.anyOf[2] (Value): null. object.payout_destination_id (Optional):
+     * string. Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.payout_id (Required): string. Stable identifier
+     * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.reversal_status (Required):
+     * string. Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed". object.reversed_by_payout
+     * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. object.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status, and
+     * arrival date, returned when the payout is expanded. object.reversed_by_payout.anyOf[2]
+     * (Value): null. object.reversed_by_payout_id (Optional): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * object.statement_descriptor (Optional): string. Text shown on your bank statement for the
+     * transfer, when one was set. object.status (Required): string. Where the payout is: pending
+     * until it is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
+     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
+     * can use to locate it. Its status says whether the number is pending, available, or
+     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
+     * information. A payout's bank trace ID, with whether it is pending, available, or
+     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.amount_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Amount moved between your bank and Flint. Always
+     * positive. previous_attributes.amount_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.arrival_date (Optional): string or null. Expected settlement date of the
+     * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * previous_attributes.arrival_date.anyOf[1] (Value): string. Expected settlement date of the
+     * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+     * Example: "2026-08-02". previous_attributes.arrival_date.anyOf[2] (Value): null.
+     * previous_attributes.balance_source_type (Optional): string or null. Balance source this
+     * payout draws from. Flint chooses the source when balance_source_type is omitted at create.
+     * Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". previous_attributes.balance_source_type.anyOf[1] (Value): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". previous_attributes.balance_source_type.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the payout was created.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the payout was created.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.currency (Optional): string or null. ISO 4217 currency
+     * code. previous_attributes.currency.anyOf[1] (Value): string. ISO 4217 currency code.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * previous_attributes.currency.anyOf[2] (Value): null. previous_attributes.description
+     * (Optional): string or null. Description sent when the payout was created. Absent when there
+     * is none. previous_attributes.description.anyOf[1] (Value): string. Description sent when the
+     * payout was created. Absent when there is none. previous_attributes.description.anyOf[2]
+     * (Value): null. previous_attributes.direction (Optional): string or null. Direction of the
+     * money movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw funds
+     * to cover a negative Flint balance. Value enum: "outbound", "inbound".
+     * previous_attributes.direction.anyOf[1] (Value): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound".
+     * previous_attributes.direction.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.failure_code (Optional): string or null. Flint-normalized payout failure
+     * code. Unknown provider values are returned as payout_failed. Value enum: "account_closed",
+     * "account_frozen", "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+     * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+     * "incorrect_account_holder_name", "incorrect_account_holder_address",
+     * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+     * "payout_failed". previous_attributes.failure_code.anyOf[1] (Value): string. Flint-normalized
+     * payout failure code. Unknown provider values are returned as payout_failed. Value enum:
+     * "account_closed", "account_frozen", "bank_account_restricted", "bank_ownership_changed",
+     * "could_not_process", "debit_not_authorized", "declined", "insufficient_funds",
+     * "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". previous_attributes.failure_code.anyOf[2]
+     * (Value): null. previous_attributes.failure_message (Optional): string or null.
+     * Flint-authored payout failure message. This is stable explanatory text, not a raw provider
+     * message. previous_attributes.failure_message.anyOf[1] (Value): string. Flint-authored payout
+     * failure message. This is stable explanatory text, not a raw provider message.
+     * previous_attributes.failure_message.anyOf[2] (Value): null.
+     * previous_attributes.fee_amount_status (Optional): string or null. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     * previous_attributes.fee_amount_status.anyOf[1] (Value): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     * previous_attributes.fee_amount_status.anyOf[2] (Value): null. previous_attributes.fee_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Fee for this payout, never
+     * negative. Payouts carry no fee, so this is 0 once your processor records the payout. `null`
+     * when your processor hasn't recorded the payout yet. previous_attributes.fee_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.fee_money.anyOf[2]
+     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
+     * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
+     * Inbound payouts are always platform initiated. An outbound payout imported from your
+     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
+     * manual. Only scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+     * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
+     * Inbound payouts are always platform initiated. An outbound payout imported from your
+     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
+     * manual. Only scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+     * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
+     * payout changes. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
+     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
+     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
+     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.method (Optional): string or null. Payouts Flint sends, by API,
+     * Dashboard or schedule, are always `standard`. `instant` appears only on a payout Flint
+     * recorded from the processor that was sent outside Flint. `other` is a method Flint doesn't
+     * map. Value enum: "standard", "instant", "other". previous_attributes.method.anyOf[1]
+     * (Value): string. Payouts Flint sends, by API, Dashboard or schedule, are always `standard`.
+     * `instant` appears only on a payout Flint recorded from the processor that was sent outside
+     * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant", "other".
+     * previous_attributes.method.anyOf[2] (Value): null. previous_attributes.net_money (Optional):
+     * {@link MoneyValuePreviousAttributes} or null. Signed effect of this payout on your Flint
+     * balance. Negative for outbound payouts and positive for inbound payouts. `null` when your
+     * processor hasn't recorded the payout yet. previous_attributes.net_money.anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. previous_attributes.net_money.anyOf[2] (Value): null.
+     * previous_attributes.original_payout (Optional): {@link
+     * ExpandedPayoutSummaryPreviousAttributes} or null. The payout this one reverses, inlined when
+     * you request expand=original_payout. null when expanded and original_payout_id is absent.
+     * Present only when `expand` includes `original_payout`; `null` when expanded and there is no
+     * related payout. previous_attributes.original_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummaryPreviousAttributes}. previous_attributes.original_payout.anyOf[2]
+     * (Value): null. previous_attributes.original_payout_id (Optional): string or null. On a
+     * payout that reverses another payout, the payout it reverses. Present only when Flint has the
+     * matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. previous_attributes.original_payout_id.anyOf[1] (Value): string. On a
+     * payout that reverses another payout, the payout it reverses. Present only when Flint has the
+     * matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * previous_attributes.original_payout_id.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummaryPreviousAttributes} or null. The payout destination, inlined
+     * when you request expand=payout_destination. null when expanded and payout_destination_id is
+     * absent. Present only when `expand` includes `payout_destination`; `null` when expanded and
+     * there is no related payout destination. previous_attributes.payout_destination.anyOf[1]
+     * (Value): {@link ExpandedPayoutDestinationSummaryPreviousAttributes}.
+     * previous_attributes.payout_destination.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination_id (Optional): string or null. Bank account or debit
+     * card used for the payout. Absent when Flint can't match your processor's destination to a
+     * payout destination. previous_attributes.payout_destination_id.anyOf[1] (Value): string. Bank
+     * account or debit card used for the payout. Absent when Flint can't match your processor's
+     * destination to a payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+     * previous_attributes.payout_destination_id.anyOf[2] (Value): null.
+     * previous_attributes.payout_id (Optional): string or null. Stable identifier of the payout.
+     * previous_attributes.payout_id.anyOf[1] (Value): string. Stable identifier of the payout.
+     * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". previous_attributes.payout_id.anyOf[2] (Value):
+     * null. previous_attributes.reversal_status (Optional): string or null. Whether Flint has
+     * pulled a paid payout back from your bank: none until the reversal completes, then reversed.
+     * A payout_reversal balance transaction returns the money, and status stays succeeded. Value
+     * enum: "none", "reversed". previous_attributes.reversal_status.anyOf[1] (Value): string.
+     * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed".
+     * previous_attributes.reversal_status.anyOf[2] (Value): null.
+     * previous_attributes.reversed_by_payout (Optional): {@link
+     * ExpandedPayoutSummaryPreviousAttributes} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. previous_attributes.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummaryPreviousAttributes}. previous_attributes.reversed_by_payout.anyOf[2]
+     * (Value): null. previous_attributes.reversed_by_payout_id (Optional): string or null. The
+     * separate payout reversing this one, when Flint has the matching payout. Its presence does
+     * not mean the reversal has completed; read reversal_status. A payout has at most one of
+     * original_payout_id and reversed_by_payout_id.
+     * previous_attributes.reversed_by_payout_id.anyOf[1] (Value): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * previous_attributes.reversed_by_payout_id.anyOf[2] (Value): null.
+     * previous_attributes.statement_descriptor (Optional): string or null. Text shown on your bank
+     * statement for the transfer, when one was set.
+     * previous_attributes.statement_descriptor.anyOf[1] (Value): string. Text shown on your bank
+     * statement for the transfer, when one was set.
+     * previous_attributes.statement_descriptor.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Where the payout is: pending until it is sent, in_transit moving
+     * between Flint and your bank, then succeeded or failed. A succeeded payout can still become
+     * failed if the bank returns the transfer, and canceled means a manual payout was canceled
+     * while pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the payout is: pending until it
+     * is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
+     * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
+     * transfer, which your bank can use to locate it. Its status says whether the number is
+     * pending, available, or unsupported, and value holds the number when Flint has it. Absent
+     * when Flint has no trace information. previous_attributes.trace_id.anyOf[1] (Value): {@link
+     * PayoutTraceIDPreviousAttributes}. previous_attributes.trace_id.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the payout last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When the payout last changed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount moved between your bank and Flint.
+         * Always positive. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. arrival_date (Optional): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". balance_source_type (Required): string. Balance source this
+         * payout draws from. Flint chooses the source when balance_source_type is omitted at
+         * create. Clients must accept source types added in future releases. Value enum: "card",
+         * "bank_account". created_at (Required): string. When the payout was created. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string. ISO 4217
+         * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * description (Optional): string. Description sent when the payout was created. Absent
+         * when there is none. direction (Required): string. Direction of the money movement.
+         * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+         * negative Flint balance. Value enum: "outbound", "inbound". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". failure_code (Optional): string.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_message (Optional): string. Flint-authored payout failure
+         * message. This is stable explanatory text, not a raw provider message. fee_amount_status
+         * (Required): string. Whether the payout fee is estimated or final. not_applicable means
+         * no applicable fee status is known, including unmapped fee states. Value enum:
+         * "estimated", "final", "not_applicable". fee_money (Required): {@link MoneyValue} or
+         * null. Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+         * processor records the payout. `null` when your processor hasn't recorded the payout yet.
+         * fee_money.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. fee_money.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. initiated_by (Required): string. What
+         * started the payout. Inbound payouts are always platform initiated. An outbound payout
+         * imported from your processor follows the processor: scheduled when it sent the payout
+         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
+         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
+         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
+         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
+         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them. method
+         * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+         * `standard`. `instant` appears only on a payout Flint recorded from the processor that
+         * was sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+         * "instant", "other". net_money (Required): {@link MoneyValue} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. net_money.anyOf[2] (Value): null.
+         * original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this one
+         * reverses, inlined when you request expand=original_payout. null when expanded and
+         * original_payout_id is absent. Present only when `expand` includes `original_payout`;
+         * `null` when expanded and there is no related payout. original_payout.anyOf[1] (Value):
+         * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method,
+         * status, and arrival date, returned when the payout is expanded. original_payout.anyOf[2]
+         * (Value): null. original_payout_id (Optional): string. On a payout that reverses another
+         * payout, the payout it reverses. Present only when Flint has the matching original
+         * payout. A payout has at most one of original_payout_id and reversed_by_payout_id.
+         * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you
+         * request expand=payout_destination. null when expanded and payout_destination_id is
+         * absent. Present only when `expand` includes `payout_destination`; `null` when expanded
+         * and there is no related payout destination. payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type,
+         * bank name, last four digits, and status, returned when the destination is expanded.
+         * payout_destination.anyOf[2] (Value): null. payout_destination_id (Optional): string.
+         * Bank account or debit card used for the payout. Absent when Flint can't match your
+         * processor's destination to a payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_id (Required): string. Stable identifier of
+         * the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". reversal_status (Required):
+         * string. Whether Flint has pulled a paid payout back from your bank: none until the
+         * reversal completes, then reversed. A payout_reversal balance transaction returns the
+         * money, and status stays succeeded. Value enum: "none", "reversed". reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one,
+         * inlined when you request expand=reversed_by_payout. null when expanded and
+         * reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary
+         * fields, including amount, method, status, and arrival date, returned when the payout is
+         * expanded. reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional):
+         * string. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". statement_descriptor (Optional): string. Text shown on
+         * your bank statement for the transfer, when one was set. status (Required): string. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
+         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
+         * while an outbound payout is pending unless it was scheduled automatically. Inbound
+         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
+         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
+         * the transfer, which your bank can use to locate it. Its status says whether the number
+         * is pending, available, or unsupported, and value holds the number when Flint has it.
+         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
+         * pending, available, or unsupported. updated_at (Required): string. When the payout last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount moved between your bank and Flint. Always positive. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. Format: date. Example: "2026-08-02".
+             */
+            "arrival_date"?: string;
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account".
+             */
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /** Description sent when the payout was created. Absent when there is none. */
+            "description"?: string;
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound".
+             */
+            "direction": "outbound" | "inbound" | (string & {});
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed".
+             */
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message.
+             */
+            "failure_message"?: string;
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable".
+             */
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "fee_money": ((MoneyValue) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other".
+             */
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            /**
+             * Merchant whose balance the payout changes. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other".
+             */
+            "method": "standard" | "instant" | "other" | (string & {});
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "net_money": ((MoneyValue) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummary}. A payout's summary fields, including amount,
+             * method, status, and arrival date, returned when the payout is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "original_payout_id"?: string;
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout
+             * destination's summary fields, such as type, bank name, last four digits, and status,
+             * returned when the destination is expanded. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id"?: string;
+            /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+            "payout_id": string;
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed".
+             */
+            "reversal_status": "none" | "reversed" | (string & {});
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary fields,
+             * including amount, method, status, and arrival date, returned when the payout is
+             * expanded. anyOf[2] (Value): null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "reversed_by_payout_id"?: string;
+            /** Text shown on your bank statement for the transfer, when one was set. */
+            "statement_descriptor"?: string;
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             */
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             */
+            "supported_actions": Array<"cancel" | (string & {})>;
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information. A
+             * payout's bank trace ID, with whether it is pending, available, or unsupported.
+             */
+            "trace_id"?: PayoutTraceID;
+            /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Amount moved between your bank and Flint. Always
+         * positive. amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * amount_money.anyOf[2] (Value): null. arrival_date (Optional): string or null. Expected
+         * settlement date of the transfer, in YYYY-MM-DD format using the UTC date of the expected
+         * arrival. arrival_date.anyOf[1] (Value): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". arrival_date.anyOf[2] (Value): null. balance_source_type
+         * (Optional): string or null. Balance source this payout draws from. Flint chooses the
+         * source when balance_source_type is omitted at create. Clients must accept source types
+         * added in future releases. Value enum: "card", "bank_account".
+         * balance_source_type.anyOf[1] (Value): string. Balance source this payout draws from.
+         * Flint chooses the source when balance_source_type is omitted at create. Clients must
+         * accept source types added in future releases. Value enum: "card", "bank_account".
+         * balance_source_type.anyOf[2] (Value): null. created_at (Optional): string or null. When
+         * the payout was created. created_at.anyOf[1] (Value): string. When the payout was
+         * created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. currency (Optional): string or null. ISO 4217 currency code.
+         * currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3. maxLength: 3.
+         * pattern: ^[A-Z]{3}$. Example: "USD". currency.anyOf[2] (Value): null. description
+         * (Optional): string or null. Description sent when the payout was created. Absent when
+         * there is none. description.anyOf[1] (Value): string. Description sent when the payout
+         * was created. Absent when there is none. description.anyOf[2] (Value): null. direction
+         * (Optional): string or null. Direction of the money movement. Outbound payouts deposit
+         * funds in your bank; inbound payouts withdraw funds to cover a negative Flint balance.
+         * Value enum: "outbound", "inbound". direction.anyOf[1] (Value): string. Direction of the
+         * money movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw
+         * funds to cover a negative Flint balance. Value enum: "outbound", "inbound".
+         * direction.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. failure_code (Optional): string or null.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_code.anyOf[1] (Value): string. Flint-normalized payout failure
+         * code. Unknown provider values are returned as payout_failed. Value enum:
+         * "account_closed", "account_frozen", "bank_account_restricted", "bank_ownership_changed",
+         * "could_not_process", "debit_not_authorized", "declined", "insufficient_funds",
+         * "invalid_account_number", "incorrect_account_holder_name",
+         * "incorrect_account_holder_address", "incorrect_account_holder_tax_id",
+         * "invalid_currency", "no_account", "unsupported_card", "payout_failed".
+         * failure_code.anyOf[2] (Value): null. failure_message (Optional): string or null.
+         * Flint-authored payout failure message. This is stable explanatory text, not a raw
+         * provider message. failure_message.anyOf[1] (Value): string. Flint-authored payout
+         * failure message. This is stable explanatory text, not a raw provider message.
+         * failure_message.anyOf[2] (Value): null. fee_amount_status (Optional): string or null.
+         * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+         * status is known, including unmapped fee states. Value enum: "estimated", "final",
+         * "not_applicable". fee_amount_status.anyOf[1] (Value): string. Whether the payout fee is
+         * estimated or final. not_applicable means no applicable fee status is known, including
+         * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+         * fee_amount_status.anyOf[2] (Value): null. fee_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Fee for this payout, never negative. Payouts
+         * carry no fee, so this is 0 once your processor records the payout. `null` when your
+         * processor hasn't recorded the payout yet. fee_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. fee_money.anyOf[2] (Value): null. idempotency_key
+         * (Optional): string or null. The Idempotency-Key of the request that created this
+         * resource. `null` when that request sent no key, Flint created the resource, the reader
+         * isn't the caller that created it (another app install, a buyer, or the merchant reading
+         * an app's or buyer's record), or the caller that created an older record is unknown.
+         * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+         * responses and webhook events, can return `null`. To find a key that a replay returns as
+         * `null`, read the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key
+         * of the request that created this resource. `null` when that request sent no key, Flint
+         * created the resource, the reader isn't the caller that created it (another app install,
+         * a buyer, or the merchant reading an app's or buyer's record), or the caller that created
+         * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
+         * payloads, including replayed responses and webhook events, can return `null`. To find a
+         * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
+         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
+         * payouts are always platform initiated. An outbound payout imported from your processor
+         * follows the processor: scheduled when it sent the payout automatically, otherwise
+         * manual. Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
+         * are always platform initiated. An outbound payout imported from your processor follows
+         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+         * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
+         * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
+         * Merchant whose balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+         * reserved for Flint, are not returned, and cannot be written through the public API.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. method
+         * (Optional): string or null. Payouts Flint sends, by API, Dashboard or schedule, are
+         * always `standard`. `instant` appears only on a payout Flint recorded from the processor
+         * that was sent outside Flint. `other` is a method Flint doesn't map. Value enum:
+         * "standard", "instant", "other". method.anyOf[1] (Value): string. Payouts Flint sends, by
+         * API, Dashboard or schedule, are always `standard`. `instant` appears only on a payout
+         * Flint recorded from the processor that was sent outside Flint. `other` is a method Flint
+         * doesn't map. Value enum: "standard", "instant", "other". method.anyOf[2] (Value): null.
+         * net_money (Optional): {@link MoneyValuePreviousAttributes} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. net_money.anyOf[2]
+         * (Value): null. original_payout (Optional): {@link
+         * ExpandedPayoutSummaryPreviousAttributes} or null. The payout this one reverses, inlined
+         * when you request expand=original_payout. null when expanded and original_payout_id is
+         * absent. Present only when `expand` includes `original_payout`; `null` when expanded and
+         * there is no related payout. original_payout.anyOf[1] (Value): {@link
+         * ExpandedPayoutSummaryPreviousAttributes}. original_payout.anyOf[2] (Value): null.
+         * original_payout_id (Optional): string or null. On a payout that reverses another payout,
+         * the payout it reverses. Present only when Flint has the matching original payout. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id.
+         * original_payout_id.anyOf[1] (Value): string. On a payout that reverses another payout,
+         * the payout it reverses. Present only when Flint has the matching original payout. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". original_payout_id.anyOf[2] (Value): null.
+         * payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummaryPreviousAttributes} or null. The payout destination,
+         * inlined when you request expand=payout_destination. null when expanded and
+         * payout_destination_id is absent. Present only when `expand` includes
+         * `payout_destination`; `null` when expanded and there is no related payout destination.
+         * payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummaryPreviousAttributes}. payout_destination.anyOf[2]
+         * (Value): null. payout_destination_id (Optional): string or null. Bank account or debit
+         * card used for the payout. Absent when Flint can't match your processor's destination to
+         * a payout destination. payout_destination_id.anyOf[1] (Value): string. Bank account or
+         * debit card used for the payout. Absent when Flint can't match your processor's
+         * destination to a payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+         * payout_destination_id.anyOf[2] (Value): null. payout_id (Optional): string or null.
+         * Stable identifier of the payout. payout_id.anyOf[1] (Value): string. Stable identifier
+         * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_id.anyOf[2] (Value):
+         * null. reversal_status (Optional): string or null. Whether Flint has pulled a paid payout
+         * back from your bank: none until the reversal completes, then reversed. A payout_reversal
+         * balance transaction returns the money, and status stays succeeded. Value enum: "none",
+         * "reversed". reversal_status.anyOf[1] (Value): string. Whether Flint has pulled a paid
+         * payout back from your bank: none until the reversal completes, then reversed. A
+         * payout_reversal balance transaction returns the money, and status stays succeeded. Value
+         * enum: "none", "reversed". reversal_status.anyOf[2] (Value): null. reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummaryPreviousAttributes} or null. The payout
+         * reversing this one, inlined when you request expand=reversed_by_payout. null when
+         * expanded and reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummaryPreviousAttributes}.
+         * reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional): string or
+         * null. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. reversed_by_payout_id.anyOf[1]
+         * (Value): string. The separate payout reversing this one, when Flint has the matching
+         * payout. Its presence does not mean the reversal has completed; read reversal_status. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". reversed_by_payout_id.anyOf[2] (Value): null.
+         * statement_descriptor (Optional): string or null. Text shown on your bank statement for
+         * the transfer, when one was set. statement_descriptor.anyOf[1] (Value): string. Text
+         * shown on your bank statement for the transfer, when one was set.
+         * statement_descriptor.anyOf[2] (Value): null. status (Optional): string or null. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". status.anyOf[1] (Value):
+         * string. Where the payout is: pending until it is sent, in_transit moving between Flint
+         * and your bank, then succeeded or failed. A succeeded payout can still become failed if
+         * the bank returns the transfer, and canceled means a manual payout was canceled while
+         * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+         * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
+         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
+         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
+         * which your bank can use to locate it. Its status says whether the number is pending,
+         * available, or unsupported, and value holds the number when Flint has it. Absent when
+         * Flint has no trace information. trace_id.anyOf[1] (Value): {@link
+         * PayoutTraceIDPreviousAttributes}. trace_id.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. When the payout last changed. updated_at.anyOf[1] (Value):
+         * string. When the payout last changed. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Amount moved between your bank and Flint. Always positive. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. anyOf[1] (Value): string. Expected settlement date of the
+             * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format:
+             * date. Example: "2026-08-02". anyOf[2] (Value): null.
+             */
+            "arrival_date"?: ((string) | (null));
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account". anyOf[1] (Value): string.
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account". anyOf[2] (Value): null.
+             */
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            /**
+             * When the payout was created. anyOf[1] (Value): string. When the payout was created.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength:
+             * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: ((string) | (null));
+            /**
+             * Description sent when the payout was created. Absent when there is none. anyOf[1]
+             * (Value): string. Description sent when the payout was created. Absent when there is
+             * none. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound". anyOf[1] (Value): string. Direction of the money movement.
+             * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover
+             * a negative Flint balance. Value enum: "outbound", "inbound". anyOf[2] (Value): null.
+             */
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed". anyOf[1] (Value): string. Flint-normalized
+             * payout failure code. Unknown provider values are returned as payout_failed. Value
+             * enum: "account_closed", "account_frozen", "bank_account_restricted",
+             * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+             * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+             * "incorrect_account_holder_address", "incorrect_account_holder_tax_id",
+             * "invalid_currency", "no_account", "unsupported_card", "payout_failed". anyOf[2]
+             * (Value): null.
+             */
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message. anyOf[1] (Value): string. Flint-authored payout failure message.
+             * This is stable explanatory text, not a raw provider message. anyOf[2] (Value): null.
+             */
+            "failure_message"?: ((string) | (null));
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable". anyOf[1] (Value): string. Whether the payout fee is estimated or
+             * final. not_applicable means no applicable fee status is known, including unmapped
+             * fee states. Value enum: "estimated", "final", "not_applicable". anyOf[2] (Value):
+             * null.
+             */
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             */
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            /**
+             * Merchant whose balance the payout changes. anyOf[1] (Value): string. Merchant whose
+             * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2]
+             * (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other". anyOf[1] (Value): string. Payouts Flint sends, by API, Dashboard or
+             * schedule, are always `standard`. `instant` appears only on a payout Flint recorded
+             * from the processor that was sent outside Flint. `other` is a method Flint doesn't
+             * map. Value enum: "standard", "instant", "other". anyOf[2] (Value): null.
+             */
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. anyOf[1] (Value): string. On a payout
+             * that reverses another payout, the payout it reverses. Present only when Flint has
+             * the matching original payout. A payout has at most one of original_payout_id and
+             * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value):
+             * null.
+             */
+            "original_payout_id"?: ((string) | (null));
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link
+             * ExpandedPayoutDestinationSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. anyOf[1] (Value): string. Bank
+             * account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". anyOf[2] (Value): null.
+             */
+            "payout_destination_id"?: ((string) | (null));
+            /**
+             * Stable identifier of the payout. anyOf[1] (Value): string. Stable identifier of the
+             * payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value): null.
+             */
+            "payout_id"?: ((string) | (null));
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed". anyOf[1] (Value):
+             * string. Whether Flint has pulled a paid payout back from your bank: none until the
+             * reversal completes, then reversed. A payout_reversal balance transaction returns the
+             * money, and status stays succeeded. Value enum: "none", "reversed". anyOf[2] (Value):
+             * null.
+             */
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummaryPreviousAttributes}. anyOf[2] (Value):
+             * null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. anyOf[1] (Value):
+             * string. The separate payout reversing this one, when Flint has the matching payout.
+             * Its presence does not mean the reversal has completed; read reversal_status. A
+             * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value): null.
+             */
+            "reversed_by_payout_id"?: ((string) | (null));
+            /**
+             * Text shown on your bank statement for the transfer, when one was set. anyOf[1]
+             * (Value): string. Text shown on your bank statement for the transfer, when one was
+             * set. anyOf[2] (Value): null.
+             */
+            "statement_descriptor"?: ((string) | (null));
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             * anyOf[1] (Value): string. Where the payout is: pending until it is sent, in_transit
+             * moving between Flint and your bank, then succeeded or failed. A succeeded payout can
+             * still become failed if the bank returns the transfer, and canceled means a manual
+             * payout was canceled while pending. Value enum: "pending", "in_transit", "succeeded",
+             * "failed", "canceled". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
+             * now. cancel is offered while an outbound payout is pending unless it was scheduled
+             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
+             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information.
+             * anyOf[1] (Value): {@link PayoutTraceIDPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            /**
+             * When the payout last changed. anyOf[1] (Value): string. When the payout last
+             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "payout.canceled". */
+    "event_type"?: "payout.canceled";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `payout.canceled` webhook payload for the `merchant` event source. Fields shared by merchant
+ * webhook payloads.
+ */
+export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount moved between
+     * your bank and Flint. Always positive. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.arrival_date (Optional): string. Expected settlement
+     * date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * Format: date. Example: "2026-08-02". object.balance_source_type (Required): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". object.created_at (Required): string. When the payout was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * object.description (Optional): string. Description sent when the payout was created. Absent
+     * when there is none. object.direction (Required): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound". object.external_reference_id
+     * (Optional): string. Caller-owned identifier for this resource in an external system.
+     * maxLength: 255. Example: "warehouse-1842". object.failure_code (Optional): string.
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". object.failure_message (Optional):
+     * string. Flint-authored payout failure message. This is stable explanatory text, not a raw
+     * provider message. object.fee_amount_status (Required): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable". object.fee_money
+     * (Required): {@link MoneyValue} or null. Fee for this payout, never negative. Payouts carry
+     * no fee, so this is 0 once your processor records the payout. `null` when your processor
+     * hasn't recorded the payout yet. object.fee_money.anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.fee_money.anyOf[2] (Value): null. object.idempotency_key (Optional): string or null.
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. object.initiated_by
+     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
+     * An outbound payout imported from your processor follows the processor: scheduled when it
+     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
+     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
+     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
+     * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+     * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.method
+     * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+     * `standard`. `instant` appears only on a payout Flint recorded from the processor that was
+     * sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+     * "instant", "other". object.net_money (Required): {@link MoneyValue} or null. Signed effect
+     * of this payout on your Flint balance. Negative for outbound payouts and positive for inbound
+     * payouts. `null` when your processor hasn't recorded the payout yet.
+     * object.net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. object.net_money.anyOf[2] (Value): null.
+     * object.original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this
+     * one reverses, inlined when you request expand=original_payout. null when expanded and
+     * original_payout_id is absent. Present only when `expand` includes `original_payout`; `null`
+     * when expanded and there is no related payout. object.original_payout.anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. object.original_payout.anyOf[2]
+     * (Value): null. object.original_payout_id (Optional): string. On a payout that reverses
+     * another payout, the payout it reverses. Present only when Flint has the matching original
+     * payout. A payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+     * "po_01KEZF7C00PXK8XREWJA6K4FGV". object.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you request
+     * expand=payout_destination. null when expanded and payout_destination_id is absent. Present
+     * only when `expand` includes `payout_destination`; `null` when expanded and there is no
+     * related payout destination. object.payout_destination.anyOf[1] (Value): {@link
+     * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type, bank
+     * name, last four digits, and status, returned when the destination is expanded.
+     * object.payout_destination.anyOf[2] (Value): null. object.payout_destination_id (Optional):
+     * string. Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.payout_id (Required): string. Stable identifier
+     * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.reversal_status (Required):
+     * string. Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed". object.reversed_by_payout
+     * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. object.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status, and
+     * arrival date, returned when the payout is expanded. object.reversed_by_payout.anyOf[2]
+     * (Value): null. object.reversed_by_payout_id (Optional): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * object.statement_descriptor (Optional): string. Text shown on your bank statement for the
+     * transfer, when one was set. object.status (Required): string. Where the payout is: pending
+     * until it is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
+     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
+     * can use to locate it. Its status says whether the number is pending, available, or
+     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
+     * information. A payout's bank trace ID, with whether it is pending, available, or
+     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.amount_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Amount moved between your bank and Flint. Always
+     * positive. previous_attributes.amount_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.arrival_date (Optional): string or null. Expected settlement date of the
+     * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * previous_attributes.arrival_date.anyOf[1] (Value): string. Expected settlement date of the
+     * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+     * Example: "2026-08-02". previous_attributes.arrival_date.anyOf[2] (Value): null.
+     * previous_attributes.balance_source_type (Optional): string or null. Balance source this
+     * payout draws from. Flint chooses the source when balance_source_type is omitted at create.
+     * Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". previous_attributes.balance_source_type.anyOf[1] (Value): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". previous_attributes.balance_source_type.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the payout was created.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the payout was created.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.currency (Optional): string or null. ISO 4217 currency
+     * code. previous_attributes.currency.anyOf[1] (Value): string. ISO 4217 currency code.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * previous_attributes.currency.anyOf[2] (Value): null. previous_attributes.description
+     * (Optional): string or null. Description sent when the payout was created. Absent when there
+     * is none. previous_attributes.description.anyOf[1] (Value): string. Description sent when the
+     * payout was created. Absent when there is none. previous_attributes.description.anyOf[2]
+     * (Value): null. previous_attributes.direction (Optional): string or null. Direction of the
+     * money movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw funds
+     * to cover a negative Flint balance. Value enum: "outbound", "inbound".
+     * previous_attributes.direction.anyOf[1] (Value): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound".
+     * previous_attributes.direction.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.failure_code (Optional): string or null. Flint-normalized payout failure
+     * code. Unknown provider values are returned as payout_failed. Value enum: "account_closed",
+     * "account_frozen", "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+     * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+     * "incorrect_account_holder_name", "incorrect_account_holder_address",
+     * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+     * "payout_failed". previous_attributes.failure_code.anyOf[1] (Value): string. Flint-normalized
+     * payout failure code. Unknown provider values are returned as payout_failed. Value enum:
+     * "account_closed", "account_frozen", "bank_account_restricted", "bank_ownership_changed",
+     * "could_not_process", "debit_not_authorized", "declined", "insufficient_funds",
+     * "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". previous_attributes.failure_code.anyOf[2]
+     * (Value): null. previous_attributes.failure_message (Optional): string or null.
+     * Flint-authored payout failure message. This is stable explanatory text, not a raw provider
+     * message. previous_attributes.failure_message.anyOf[1] (Value): string. Flint-authored payout
+     * failure message. This is stable explanatory text, not a raw provider message.
+     * previous_attributes.failure_message.anyOf[2] (Value): null.
+     * previous_attributes.fee_amount_status (Optional): string or null. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     * previous_attributes.fee_amount_status.anyOf[1] (Value): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     * previous_attributes.fee_amount_status.anyOf[2] (Value): null. previous_attributes.fee_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Fee for this payout, never
+     * negative. Payouts carry no fee, so this is 0 once your processor records the payout. `null`
+     * when your processor hasn't recorded the payout yet. previous_attributes.fee_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.fee_money.anyOf[2]
+     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
+     * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
+     * Inbound payouts are always platform initiated. An outbound payout imported from your
+     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
+     * manual. Only scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+     * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
+     * Inbound payouts are always platform initiated. An outbound payout imported from your
+     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
+     * manual. Only scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+     * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
+     * payout changes. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
+     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
+     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
+     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.method (Optional): string or null. Payouts Flint sends, by API,
+     * Dashboard or schedule, are always `standard`. `instant` appears only on a payout Flint
+     * recorded from the processor that was sent outside Flint. `other` is a method Flint doesn't
+     * map. Value enum: "standard", "instant", "other". previous_attributes.method.anyOf[1]
+     * (Value): string. Payouts Flint sends, by API, Dashboard or schedule, are always `standard`.
+     * `instant` appears only on a payout Flint recorded from the processor that was sent outside
+     * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant", "other".
+     * previous_attributes.method.anyOf[2] (Value): null. previous_attributes.net_money (Optional):
+     * {@link MoneyValuePreviousAttributes} or null. Signed effect of this payout on your Flint
+     * balance. Negative for outbound payouts and positive for inbound payouts. `null` when your
+     * processor hasn't recorded the payout yet. previous_attributes.net_money.anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. previous_attributes.net_money.anyOf[2] (Value): null.
+     * previous_attributes.original_payout (Optional): {@link
+     * ExpandedPayoutSummaryPreviousAttributes} or null. The payout this one reverses, inlined when
+     * you request expand=original_payout. null when expanded and original_payout_id is absent.
+     * Present only when `expand` includes `original_payout`; `null` when expanded and there is no
+     * related payout. previous_attributes.original_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummaryPreviousAttributes}. previous_attributes.original_payout.anyOf[2]
+     * (Value): null. previous_attributes.original_payout_id (Optional): string or null. On a
+     * payout that reverses another payout, the payout it reverses. Present only when Flint has the
+     * matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. previous_attributes.original_payout_id.anyOf[1] (Value): string. On a
+     * payout that reverses another payout, the payout it reverses. Present only when Flint has the
+     * matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * previous_attributes.original_payout_id.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummaryPreviousAttributes} or null. The payout destination, inlined
+     * when you request expand=payout_destination. null when expanded and payout_destination_id is
+     * absent. Present only when `expand` includes `payout_destination`; `null` when expanded and
+     * there is no related payout destination. previous_attributes.payout_destination.anyOf[1]
+     * (Value): {@link ExpandedPayoutDestinationSummaryPreviousAttributes}.
+     * previous_attributes.payout_destination.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination_id (Optional): string or null. Bank account or debit
+     * card used for the payout. Absent when Flint can't match your processor's destination to a
+     * payout destination. previous_attributes.payout_destination_id.anyOf[1] (Value): string. Bank
+     * account or debit card used for the payout. Absent when Flint can't match your processor's
+     * destination to a payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+     * previous_attributes.payout_destination_id.anyOf[2] (Value): null.
+     * previous_attributes.payout_id (Optional): string or null. Stable identifier of the payout.
+     * previous_attributes.payout_id.anyOf[1] (Value): string. Stable identifier of the payout.
+     * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". previous_attributes.payout_id.anyOf[2] (Value):
+     * null. previous_attributes.reversal_status (Optional): string or null. Whether Flint has
+     * pulled a paid payout back from your bank: none until the reversal completes, then reversed.
+     * A payout_reversal balance transaction returns the money, and status stays succeeded. Value
+     * enum: "none", "reversed". previous_attributes.reversal_status.anyOf[1] (Value): string.
+     * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed".
+     * previous_attributes.reversal_status.anyOf[2] (Value): null.
+     * previous_attributes.reversed_by_payout (Optional): {@link
+     * ExpandedPayoutSummaryPreviousAttributes} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. previous_attributes.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummaryPreviousAttributes}. previous_attributes.reversed_by_payout.anyOf[2]
+     * (Value): null. previous_attributes.reversed_by_payout_id (Optional): string or null. The
+     * separate payout reversing this one, when Flint has the matching payout. Its presence does
+     * not mean the reversal has completed; read reversal_status. A payout has at most one of
+     * original_payout_id and reversed_by_payout_id.
+     * previous_attributes.reversed_by_payout_id.anyOf[1] (Value): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * previous_attributes.reversed_by_payout_id.anyOf[2] (Value): null.
+     * previous_attributes.statement_descriptor (Optional): string or null. Text shown on your bank
+     * statement for the transfer, when one was set.
+     * previous_attributes.statement_descriptor.anyOf[1] (Value): string. Text shown on your bank
+     * statement for the transfer, when one was set.
+     * previous_attributes.statement_descriptor.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Where the payout is: pending until it is sent, in_transit moving
+     * between Flint and your bank, then succeeded or failed. A succeeded payout can still become
+     * failed if the bank returns the transfer, and canceled means a manual payout was canceled
+     * while pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the payout is: pending until it
+     * is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
+     * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
+     * transfer, which your bank can use to locate it. Its status says whether the number is
+     * pending, available, or unsupported, and value holds the number when Flint has it. Absent
+     * when Flint has no trace information. previous_attributes.trace_id.anyOf[1] (Value): {@link
+     * PayoutTraceIDPreviousAttributes}. previous_attributes.trace_id.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the payout last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When the payout last changed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount moved between your bank and Flint.
+         * Always positive. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. arrival_date (Optional): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". balance_source_type (Required): string. Balance source this
+         * payout draws from. Flint chooses the source when balance_source_type is omitted at
+         * create. Clients must accept source types added in future releases. Value enum: "card",
+         * "bank_account". created_at (Required): string. When the payout was created. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string. ISO 4217
+         * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * description (Optional): string. Description sent when the payout was created. Absent
+         * when there is none. direction (Required): string. Direction of the money movement.
+         * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+         * negative Flint balance. Value enum: "outbound", "inbound". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". failure_code (Optional): string.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_message (Optional): string. Flint-authored payout failure
+         * message. This is stable explanatory text, not a raw provider message. fee_amount_status
+         * (Required): string. Whether the payout fee is estimated or final. not_applicable means
+         * no applicable fee status is known, including unmapped fee states. Value enum:
+         * "estimated", "final", "not_applicable". fee_money (Required): {@link MoneyValue} or
+         * null. Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+         * processor records the payout. `null` when your processor hasn't recorded the payout yet.
+         * fee_money.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. fee_money.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. initiated_by (Required): string. What
+         * started the payout. Inbound payouts are always platform initiated. An outbound payout
+         * imported from your processor follows the processor: scheduled when it sent the payout
+         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
+         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
+         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
+         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
+         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them. method
+         * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+         * `standard`. `instant` appears only on a payout Flint recorded from the processor that
+         * was sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+         * "instant", "other". net_money (Required): {@link MoneyValue} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. net_money.anyOf[2] (Value): null.
+         * original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this one
+         * reverses, inlined when you request expand=original_payout. null when expanded and
+         * original_payout_id is absent. Present only when `expand` includes `original_payout`;
+         * `null` when expanded and there is no related payout. original_payout.anyOf[1] (Value):
+         * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method,
+         * status, and arrival date, returned when the payout is expanded. original_payout.anyOf[2]
+         * (Value): null. original_payout_id (Optional): string. On a payout that reverses another
+         * payout, the payout it reverses. Present only when Flint has the matching original
+         * payout. A payout has at most one of original_payout_id and reversed_by_payout_id.
+         * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you
+         * request expand=payout_destination. null when expanded and payout_destination_id is
+         * absent. Present only when `expand` includes `payout_destination`; `null` when expanded
+         * and there is no related payout destination. payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type,
+         * bank name, last four digits, and status, returned when the destination is expanded.
+         * payout_destination.anyOf[2] (Value): null. payout_destination_id (Optional): string.
+         * Bank account or debit card used for the payout. Absent when Flint can't match your
+         * processor's destination to a payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_id (Required): string. Stable identifier of
+         * the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". reversal_status (Required):
+         * string. Whether Flint has pulled a paid payout back from your bank: none until the
+         * reversal completes, then reversed. A payout_reversal balance transaction returns the
+         * money, and status stays succeeded. Value enum: "none", "reversed". reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one,
+         * inlined when you request expand=reversed_by_payout. null when expanded and
+         * reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary
+         * fields, including amount, method, status, and arrival date, returned when the payout is
+         * expanded. reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional):
+         * string. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". statement_descriptor (Optional): string. Text shown on
+         * your bank statement for the transfer, when one was set. status (Required): string. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
+         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
+         * while an outbound payout is pending unless it was scheduled automatically. Inbound
+         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
+         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
+         * the transfer, which your bank can use to locate it. Its status says whether the number
+         * is pending, available, or unsupported, and value holds the number when Flint has it.
+         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
+         * pending, available, or unsupported. updated_at (Required): string. When the payout last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount moved between your bank and Flint. Always positive. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. Format: date. Example: "2026-08-02".
+             */
+            "arrival_date"?: string;
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account".
+             */
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /** Description sent when the payout was created. Absent when there is none. */
+            "description"?: string;
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound".
+             */
+            "direction": "outbound" | "inbound" | (string & {});
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed".
+             */
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message.
+             */
+            "failure_message"?: string;
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable".
+             */
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "fee_money": ((MoneyValue) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other".
+             */
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            /**
+             * Merchant whose balance the payout changes. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other".
+             */
+            "method": "standard" | "instant" | "other" | (string & {});
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "net_money": ((MoneyValue) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummary}. A payout's summary fields, including amount,
+             * method, status, and arrival date, returned when the payout is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "original_payout_id"?: string;
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout
+             * destination's summary fields, such as type, bank name, last four digits, and status,
+             * returned when the destination is expanded. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id"?: string;
+            /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+            "payout_id": string;
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed".
+             */
+            "reversal_status": "none" | "reversed" | (string & {});
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary fields,
+             * including amount, method, status, and arrival date, returned when the payout is
+             * expanded. anyOf[2] (Value): null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "reversed_by_payout_id"?: string;
+            /** Text shown on your bank statement for the transfer, when one was set. */
+            "statement_descriptor"?: string;
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             */
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             */
+            "supported_actions": Array<"cancel" | (string & {})>;
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information. A
+             * payout's bank trace ID, with whether it is pending, available, or unsupported.
+             */
+            "trace_id"?: PayoutTraceID;
+            /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Amount moved between your bank and Flint. Always
+         * positive. amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * amount_money.anyOf[2] (Value): null. arrival_date (Optional): string or null. Expected
+         * settlement date of the transfer, in YYYY-MM-DD format using the UTC date of the expected
+         * arrival. arrival_date.anyOf[1] (Value): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". arrival_date.anyOf[2] (Value): null. balance_source_type
+         * (Optional): string or null. Balance source this payout draws from. Flint chooses the
+         * source when balance_source_type is omitted at create. Clients must accept source types
+         * added in future releases. Value enum: "card", "bank_account".
+         * balance_source_type.anyOf[1] (Value): string. Balance source this payout draws from.
+         * Flint chooses the source when balance_source_type is omitted at create. Clients must
+         * accept source types added in future releases. Value enum: "card", "bank_account".
+         * balance_source_type.anyOf[2] (Value): null. created_at (Optional): string or null. When
+         * the payout was created. created_at.anyOf[1] (Value): string. When the payout was
+         * created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. currency (Optional): string or null. ISO 4217 currency code.
+         * currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3. maxLength: 3.
+         * pattern: ^[A-Z]{3}$. Example: "USD". currency.anyOf[2] (Value): null. description
+         * (Optional): string or null. Description sent when the payout was created. Absent when
+         * there is none. description.anyOf[1] (Value): string. Description sent when the payout
+         * was created. Absent when there is none. description.anyOf[2] (Value): null. direction
+         * (Optional): string or null. Direction of the money movement. Outbound payouts deposit
+         * funds in your bank; inbound payouts withdraw funds to cover a negative Flint balance.
+         * Value enum: "outbound", "inbound". direction.anyOf[1] (Value): string. Direction of the
+         * money movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw
+         * funds to cover a negative Flint balance. Value enum: "outbound", "inbound".
+         * direction.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
+         * Caller-owned identifier for this resource in an external system.
+         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
+         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
+         * external_reference_id.anyOf[2] (Value): null. failure_code (Optional): string or null.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_code.anyOf[1] (Value): string. Flint-normalized payout failure
+         * code. Unknown provider values are returned as payout_failed. Value enum:
+         * "account_closed", "account_frozen", "bank_account_restricted", "bank_ownership_changed",
+         * "could_not_process", "debit_not_authorized", "declined", "insufficient_funds",
+         * "invalid_account_number", "incorrect_account_holder_name",
+         * "incorrect_account_holder_address", "incorrect_account_holder_tax_id",
+         * "invalid_currency", "no_account", "unsupported_card", "payout_failed".
+         * failure_code.anyOf[2] (Value): null. failure_message (Optional): string or null.
+         * Flint-authored payout failure message. This is stable explanatory text, not a raw
+         * provider message. failure_message.anyOf[1] (Value): string. Flint-authored payout
+         * failure message. This is stable explanatory text, not a raw provider message.
+         * failure_message.anyOf[2] (Value): null. fee_amount_status (Optional): string or null.
+         * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+         * status is known, including unmapped fee states. Value enum: "estimated", "final",
+         * "not_applicable". fee_amount_status.anyOf[1] (Value): string. Whether the payout fee is
+         * estimated or final. not_applicable means no applicable fee status is known, including
+         * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+         * fee_amount_status.anyOf[2] (Value): null. fee_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Fee for this payout, never negative. Payouts
+         * carry no fee, so this is 0 once your processor records the payout. `null` when your
+         * processor hasn't recorded the payout yet. fee_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. fee_money.anyOf[2] (Value): null. idempotency_key
+         * (Optional): string or null. The Idempotency-Key of the request that created this
+         * resource. `null` when that request sent no key, Flint created the resource, the reader
+         * isn't the caller that created it (another app install, a buyer, or the merchant reading
+         * an app's or buyer's record), or the caller that created an older record is unknown.
+         * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+         * responses and webhook events, can return `null`. To find a key that a replay returns as
+         * `null`, read the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key
+         * of the request that created this resource. `null` when that request sent no key, Flint
+         * created the resource, the reader isn't the caller that created it (another app install,
+         * a buyer, or the merchant reading an app's or buyer's record), or the caller that created
+         * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
+         * payloads, including replayed responses and webhook events, can return `null`. To find a
+         * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
+         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
+         * payouts are always platform initiated. An outbound payout imported from your processor
+         * follows the processor: scheduled when it sent the payout automatically, otherwise
+         * manual. Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
+         * are always platform initiated. An outbound payout imported from your processor follows
+         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+         * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
+         * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
+         * Merchant whose balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+         * reserved for Flint, are not returned, and cannot be written through the public API.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. method
+         * (Optional): string or null. Payouts Flint sends, by API, Dashboard or schedule, are
+         * always `standard`. `instant` appears only on a payout Flint recorded from the processor
+         * that was sent outside Flint. `other` is a method Flint doesn't map. Value enum:
+         * "standard", "instant", "other". method.anyOf[1] (Value): string. Payouts Flint sends, by
+         * API, Dashboard or schedule, are always `standard`. `instant` appears only on a payout
+         * Flint recorded from the processor that was sent outside Flint. `other` is a method Flint
+         * doesn't map. Value enum: "standard", "instant", "other". method.anyOf[2] (Value): null.
+         * net_money (Optional): {@link MoneyValuePreviousAttributes} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. net_money.anyOf[2]
+         * (Value): null. original_payout (Optional): {@link
+         * ExpandedPayoutSummaryPreviousAttributes} or null. The payout this one reverses, inlined
+         * when you request expand=original_payout. null when expanded and original_payout_id is
+         * absent. Present only when `expand` includes `original_payout`; `null` when expanded and
+         * there is no related payout. original_payout.anyOf[1] (Value): {@link
+         * ExpandedPayoutSummaryPreviousAttributes}. original_payout.anyOf[2] (Value): null.
+         * original_payout_id (Optional): string or null. On a payout that reverses another payout,
+         * the payout it reverses. Present only when Flint has the matching original payout. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id.
+         * original_payout_id.anyOf[1] (Value): string. On a payout that reverses another payout,
+         * the payout it reverses. Present only when Flint has the matching original payout. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". original_payout_id.anyOf[2] (Value): null.
+         * payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummaryPreviousAttributes} or null. The payout destination,
+         * inlined when you request expand=payout_destination. null when expanded and
+         * payout_destination_id is absent. Present only when `expand` includes
+         * `payout_destination`; `null` when expanded and there is no related payout destination.
+         * payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummaryPreviousAttributes}. payout_destination.anyOf[2]
+         * (Value): null. payout_destination_id (Optional): string or null. Bank account or debit
+         * card used for the payout. Absent when Flint can't match your processor's destination to
+         * a payout destination. payout_destination_id.anyOf[1] (Value): string. Bank account or
+         * debit card used for the payout. Absent when Flint can't match your processor's
+         * destination to a payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+         * payout_destination_id.anyOf[2] (Value): null. payout_id (Optional): string or null.
+         * Stable identifier of the payout. payout_id.anyOf[1] (Value): string. Stable identifier
+         * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_id.anyOf[2] (Value):
+         * null. reversal_status (Optional): string or null. Whether Flint has pulled a paid payout
+         * back from your bank: none until the reversal completes, then reversed. A payout_reversal
+         * balance transaction returns the money, and status stays succeeded. Value enum: "none",
+         * "reversed". reversal_status.anyOf[1] (Value): string. Whether Flint has pulled a paid
+         * payout back from your bank: none until the reversal completes, then reversed. A
+         * payout_reversal balance transaction returns the money, and status stays succeeded. Value
+         * enum: "none", "reversed". reversal_status.anyOf[2] (Value): null. reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummaryPreviousAttributes} or null. The payout
+         * reversing this one, inlined when you request expand=reversed_by_payout. null when
+         * expanded and reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummaryPreviousAttributes}.
+         * reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional): string or
+         * null. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. reversed_by_payout_id.anyOf[1]
+         * (Value): string. The separate payout reversing this one, when Flint has the matching
+         * payout. Its presence does not mean the reversal has completed; read reversal_status. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". reversed_by_payout_id.anyOf[2] (Value): null.
+         * statement_descriptor (Optional): string or null. Text shown on your bank statement for
+         * the transfer, when one was set. statement_descriptor.anyOf[1] (Value): string. Text
+         * shown on your bank statement for the transfer, when one was set.
+         * statement_descriptor.anyOf[2] (Value): null. status (Optional): string or null. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". status.anyOf[1] (Value):
+         * string. Where the payout is: pending until it is sent, in_transit moving between Flint
+         * and your bank, then succeeded or failed. A succeeded payout can still become failed if
+         * the bank returns the transfer, and canceled means a manual payout was canceled while
+         * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+         * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
+         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
+         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
+         * which your bank can use to locate it. Its status says whether the number is pending,
+         * available, or unsupported, and value holds the number when Flint has it. Absent when
+         * Flint has no trace information. trace_id.anyOf[1] (Value): {@link
+         * PayoutTraceIDPreviousAttributes}. trace_id.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. When the payout last changed. updated_at.anyOf[1] (Value):
+         * string. When the payout last changed. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Amount moved between your bank and Flint. Always positive. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. anyOf[1] (Value): string. Expected settlement date of the
+             * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format:
+             * date. Example: "2026-08-02". anyOf[2] (Value): null.
+             */
+            "arrival_date"?: ((string) | (null));
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account". anyOf[1] (Value): string.
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account". anyOf[2] (Value): null.
+             */
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            /**
+             * When the payout was created. anyOf[1] (Value): string. When the payout was created.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength:
+             * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: ((string) | (null));
+            /**
+             * Description sent when the payout was created. Absent when there is none. anyOf[1]
+             * (Value): string. Description sent when the payout was created. Absent when there is
+             * none. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound". anyOf[1] (Value): string. Direction of the money movement.
+             * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover
+             * a negative Flint balance. Value enum: "outbound", "inbound". anyOf[2] (Value): null.
+             */
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed". anyOf[1] (Value): string. Flint-normalized
+             * payout failure code. Unknown provider values are returned as payout_failed. Value
+             * enum: "account_closed", "account_frozen", "bank_account_restricted",
+             * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+             * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+             * "incorrect_account_holder_address", "incorrect_account_holder_tax_id",
+             * "invalid_currency", "no_account", "unsupported_card", "payout_failed". anyOf[2]
+             * (Value): null.
+             */
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message. anyOf[1] (Value): string. Flint-authored payout failure message.
+             * This is stable explanatory text, not a raw provider message. anyOf[2] (Value): null.
+             */
+            "failure_message"?: ((string) | (null));
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable". anyOf[1] (Value): string. Whether the payout fee is estimated or
+             * final. not_applicable means no applicable fee status is known, including unmapped
+             * fee states. Value enum: "estimated", "final", "not_applicable". anyOf[2] (Value):
+             * null.
+             */
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             */
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            /**
+             * Merchant whose balance the payout changes. anyOf[1] (Value): string. Merchant whose
+             * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2]
+             * (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other". anyOf[1] (Value): string. Payouts Flint sends, by API, Dashboard or
+             * schedule, are always `standard`. `instant` appears only on a payout Flint recorded
+             * from the processor that was sent outside Flint. `other` is a method Flint doesn't
+             * map. Value enum: "standard", "instant", "other". anyOf[2] (Value): null.
+             */
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. anyOf[1] (Value): string. On a payout
+             * that reverses another payout, the payout it reverses. Present only when Flint has
+             * the matching original payout. A payout has at most one of original_payout_id and
+             * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value):
+             * null.
+             */
+            "original_payout_id"?: ((string) | (null));
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link
+             * ExpandedPayoutDestinationSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. anyOf[1] (Value): string. Bank
+             * account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". anyOf[2] (Value): null.
+             */
+            "payout_destination_id"?: ((string) | (null));
+            /**
+             * Stable identifier of the payout. anyOf[1] (Value): string. Stable identifier of the
+             * payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value): null.
+             */
+            "payout_id"?: ((string) | (null));
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed". anyOf[1] (Value):
+             * string. Whether Flint has pulled a paid payout back from your bank: none until the
+             * reversal completes, then reversed. A payout_reversal balance transaction returns the
+             * money, and status stays succeeded. Value enum: "none", "reversed". anyOf[2] (Value):
+             * null.
+             */
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummaryPreviousAttributes}. anyOf[2] (Value):
+             * null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. anyOf[1] (Value):
+             * string. The separate payout reversing this one, when Flint has the matching payout.
+             * Its presence does not mean the reversal has completed; read reversal_status. A
+             * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value): null.
+             */
+            "reversed_by_payout_id"?: ((string) | (null));
+            /**
+             * Text shown on your bank statement for the transfer, when one was set. anyOf[1]
+             * (Value): string. Text shown on your bank statement for the transfer, when one was
+             * set. anyOf[2] (Value): null.
+             */
+            "statement_descriptor"?: ((string) | (null));
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             * anyOf[1] (Value): string. Where the payout is: pending until it is sent, in_transit
+             * moving between Flint and your bank, then succeeded or failed. A succeeded payout can
+             * still become failed if the bank returns the transfer, and canceled means a manual
+             * payout was canceled while pending. Value enum: "pending", "in_transit", "succeeded",
+             * "failed", "canceled". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
+             * now. cancel is offered while an outbound payout is pending unless it was scheduled
+             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
+             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information.
+             * anyOf[1] (Value): {@link PayoutTraceIDPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            /**
+             * When the payout last changed. anyOf[1] (Value): string. When the payout last
+             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "payout.canceled". */
+    "event_type"?: "payout.canceled";
+});
+export type PayoutCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "payout.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "payout.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "payout.created";
+});
+/**
+ * The `payout.created` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
+ */
+export type PayoutCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount moved between
+     * your bank and Flint. Always positive. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.arrival_date (Optional): string. Expected settlement
+     * date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * Format: date. Example: "2026-08-02". object.balance_source_type (Required): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". object.created_at (Required): string. When the payout was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * object.description (Optional): string. Description sent when the payout was created. Absent
+     * when there is none. object.direction (Required): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound". object.external_reference_id
+     * (Optional): string. Caller-owned identifier for this resource in an external system.
+     * maxLength: 255. Example: "warehouse-1842". object.failure_code (Optional): string.
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". object.failure_message (Optional):
+     * string. Flint-authored payout failure message. This is stable explanatory text, not a raw
+     * provider message. object.fee_amount_status (Required): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable". object.fee_money
+     * (Required): {@link MoneyValue} or null. Fee for this payout, never negative. Payouts carry
+     * no fee, so this is 0 once your processor records the payout. `null` when your processor
+     * hasn't recorded the payout yet. object.fee_money.anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.fee_money.anyOf[2] (Value): null. object.idempotency_key (Optional): string or null.
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. object.initiated_by
+     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
+     * An outbound payout imported from your processor follows the processor: scheduled when it
+     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
+     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
+     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
+     * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+     * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.method
+     * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+     * `standard`. `instant` appears only on a payout Flint recorded from the processor that was
+     * sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+     * "instant", "other". object.net_money (Required): {@link MoneyValue} or null. Signed effect
+     * of this payout on your Flint balance. Negative for outbound payouts and positive for inbound
+     * payouts. `null` when your processor hasn't recorded the payout yet.
+     * object.net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. object.net_money.anyOf[2] (Value): null.
+     * object.original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this
+     * one reverses, inlined when you request expand=original_payout. null when expanded and
+     * original_payout_id is absent. Present only when `expand` includes `original_payout`; `null`
+     * when expanded and there is no related payout. object.original_payout.anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. object.original_payout.anyOf[2]
+     * (Value): null. object.original_payout_id (Optional): string. On a payout that reverses
+     * another payout, the payout it reverses. Present only when Flint has the matching original
+     * payout. A payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+     * "po_01KEZF7C00PXK8XREWJA6K4FGV". object.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you request
+     * expand=payout_destination. null when expanded and payout_destination_id is absent. Present
+     * only when `expand` includes `payout_destination`; `null` when expanded and there is no
+     * related payout destination. object.payout_destination.anyOf[1] (Value): {@link
+     * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type, bank
+     * name, last four digits, and status, returned when the destination is expanded.
+     * object.payout_destination.anyOf[2] (Value): null. object.payout_destination_id (Optional):
+     * string. Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.payout_id (Required): string. Stable identifier
+     * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.reversal_status (Required):
+     * string. Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed". object.reversed_by_payout
+     * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. object.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status, and
+     * arrival date, returned when the payout is expanded. object.reversed_by_payout.anyOf[2]
+     * (Value): null. object.reversed_by_payout_id (Optional): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * object.statement_descriptor (Optional): string. Text shown on your bank statement for the
+     * transfer, when one was set. object.status (Required): string. Where the payout is: pending
+     * until it is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
+     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
+     * can use to locate it. Its status says whether the number is pending, available, or
+     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
+     * information. A payout's bank trace ID, with whether it is pending, available, or
+     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount moved between your bank and Flint.
+         * Always positive. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. arrival_date (Optional): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". balance_source_type (Required): string. Balance source this
+         * payout draws from. Flint chooses the source when balance_source_type is omitted at
+         * create. Clients must accept source types added in future releases. Value enum: "card",
+         * "bank_account". created_at (Required): string. When the payout was created. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string. ISO 4217
+         * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * description (Optional): string. Description sent when the payout was created. Absent
+         * when there is none. direction (Required): string. Direction of the money movement.
+         * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+         * negative Flint balance. Value enum: "outbound", "inbound". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". failure_code (Optional): string.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_message (Optional): string. Flint-authored payout failure
+         * message. This is stable explanatory text, not a raw provider message. fee_amount_status
+         * (Required): string. Whether the payout fee is estimated or final. not_applicable means
+         * no applicable fee status is known, including unmapped fee states. Value enum:
+         * "estimated", "final", "not_applicable". fee_money (Required): {@link MoneyValue} or
+         * null. Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+         * processor records the payout. `null` when your processor hasn't recorded the payout yet.
+         * fee_money.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. fee_money.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. initiated_by (Required): string. What
+         * started the payout. Inbound payouts are always platform initiated. An outbound payout
+         * imported from your processor follows the processor: scheduled when it sent the payout
+         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
+         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
+         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
+         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
+         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them. method
+         * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+         * `standard`. `instant` appears only on a payout Flint recorded from the processor that
+         * was sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+         * "instant", "other". net_money (Required): {@link MoneyValue} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. net_money.anyOf[2] (Value): null.
+         * original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this one
+         * reverses, inlined when you request expand=original_payout. null when expanded and
+         * original_payout_id is absent. Present only when `expand` includes `original_payout`;
+         * `null` when expanded and there is no related payout. original_payout.anyOf[1] (Value):
+         * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method,
+         * status, and arrival date, returned when the payout is expanded. original_payout.anyOf[2]
+         * (Value): null. original_payout_id (Optional): string. On a payout that reverses another
+         * payout, the payout it reverses. Present only when Flint has the matching original
+         * payout. A payout has at most one of original_payout_id and reversed_by_payout_id.
+         * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you
+         * request expand=payout_destination. null when expanded and payout_destination_id is
+         * absent. Present only when `expand` includes `payout_destination`; `null` when expanded
+         * and there is no related payout destination. payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type,
+         * bank name, last four digits, and status, returned when the destination is expanded.
+         * payout_destination.anyOf[2] (Value): null. payout_destination_id (Optional): string.
+         * Bank account or debit card used for the payout. Absent when Flint can't match your
+         * processor's destination to a payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_id (Required): string. Stable identifier of
+         * the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". reversal_status (Required):
+         * string. Whether Flint has pulled a paid payout back from your bank: none until the
+         * reversal completes, then reversed. A payout_reversal balance transaction returns the
+         * money, and status stays succeeded. Value enum: "none", "reversed". reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one,
+         * inlined when you request expand=reversed_by_payout. null when expanded and
+         * reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary
+         * fields, including amount, method, status, and arrival date, returned when the payout is
+         * expanded. reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional):
+         * string. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". statement_descriptor (Optional): string. Text shown on
+         * your bank statement for the transfer, when one was set. status (Required): string. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
+         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
+         * while an outbound payout is pending unless it was scheduled automatically. Inbound
+         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
+         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
+         * the transfer, which your bank can use to locate it. Its status says whether the number
+         * is pending, available, or unsupported, and value holds the number when Flint has it.
+         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
+         * pending, available, or unsupported. updated_at (Required): string. When the payout last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount moved between your bank and Flint. Always positive. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. Format: date. Example: "2026-08-02".
+             */
+            "arrival_date"?: string;
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account".
+             */
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /** Description sent when the payout was created. Absent when there is none. */
+            "description"?: string;
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound".
+             */
+            "direction": "outbound" | "inbound" | (string & {});
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed".
+             */
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message.
+             */
+            "failure_message"?: string;
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable".
+             */
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "fee_money": ((MoneyValue) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other".
+             */
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            /**
+             * Merchant whose balance the payout changes. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other".
+             */
+            "method": "standard" | "instant" | "other" | (string & {});
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "net_money": ((MoneyValue) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummary}. A payout's summary fields, including amount,
+             * method, status, and arrival date, returned when the payout is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "original_payout_id"?: string;
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout
+             * destination's summary fields, such as type, bank name, last four digits, and status,
+             * returned when the destination is expanded. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id"?: string;
+            /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+            "payout_id": string;
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed".
+             */
+            "reversal_status": "none" | "reversed" | (string & {});
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary fields,
+             * including amount, method, status, and arrival date, returned when the payout is
+             * expanded. anyOf[2] (Value): null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "reversed_by_payout_id"?: string;
+            /** Text shown on your bank statement for the transfer, when one was set. */
+            "statement_descriptor"?: string;
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             */
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             */
+            "supported_actions": Array<"cancel" | (string & {})>;
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information. A
+             * payout's bank trace ID, with whether it is pending, available, or unsupported.
+             */
+            "trace_id"?: PayoutTraceID;
+            /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "payout.created". */
+    "event_type"?: "payout.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `payout.created` webhook payload for the `merchant` event source. Fields shared by merchant
+ * webhook payloads.
+ */
+export type PayoutCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount moved between
+     * your bank and Flint. Always positive. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.arrival_date (Optional): string. Expected settlement
+     * date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * Format: date. Example: "2026-08-02". object.balance_source_type (Required): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". object.created_at (Required): string. When the payout was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * object.description (Optional): string. Description sent when the payout was created. Absent
+     * when there is none. object.direction (Required): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound". object.external_reference_id
+     * (Optional): string. Caller-owned identifier for this resource in an external system.
+     * maxLength: 255. Example: "warehouse-1842". object.failure_code (Optional): string.
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". object.failure_message (Optional):
+     * string. Flint-authored payout failure message. This is stable explanatory text, not a raw
+     * provider message. object.fee_amount_status (Required): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable". object.fee_money
+     * (Required): {@link MoneyValue} or null. Fee for this payout, never negative. Payouts carry
+     * no fee, so this is 0 once your processor records the payout. `null` when your processor
+     * hasn't recorded the payout yet. object.fee_money.anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.fee_money.anyOf[2] (Value): null. object.idempotency_key (Optional): string or null.
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. object.initiated_by
+     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
+     * An outbound payout imported from your processor follows the processor: scheduled when it
+     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
+     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
+     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
+     * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+     * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.method
+     * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+     * `standard`. `instant` appears only on a payout Flint recorded from the processor that was
+     * sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+     * "instant", "other". object.net_money (Required): {@link MoneyValue} or null. Signed effect
+     * of this payout on your Flint balance. Negative for outbound payouts and positive for inbound
+     * payouts. `null` when your processor hasn't recorded the payout yet.
+     * object.net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. object.net_money.anyOf[2] (Value): null.
+     * object.original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this
+     * one reverses, inlined when you request expand=original_payout. null when expanded and
+     * original_payout_id is absent. Present only when `expand` includes `original_payout`; `null`
+     * when expanded and there is no related payout. object.original_payout.anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. object.original_payout.anyOf[2]
+     * (Value): null. object.original_payout_id (Optional): string. On a payout that reverses
+     * another payout, the payout it reverses. Present only when Flint has the matching original
+     * payout. A payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+     * "po_01KEZF7C00PXK8XREWJA6K4FGV". object.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you request
+     * expand=payout_destination. null when expanded and payout_destination_id is absent. Present
+     * only when `expand` includes `payout_destination`; `null` when expanded and there is no
+     * related payout destination. object.payout_destination.anyOf[1] (Value): {@link
+     * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type, bank
+     * name, last four digits, and status, returned when the destination is expanded.
+     * object.payout_destination.anyOf[2] (Value): null. object.payout_destination_id (Optional):
+     * string. Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.payout_id (Required): string. Stable identifier
+     * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.reversal_status (Required):
+     * string. Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed". object.reversed_by_payout
+     * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. object.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status, and
+     * arrival date, returned when the payout is expanded. object.reversed_by_payout.anyOf[2]
+     * (Value): null. object.reversed_by_payout_id (Optional): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * object.statement_descriptor (Optional): string. Text shown on your bank statement for the
+     * transfer, when one was set. object.status (Required): string. Where the payout is: pending
+     * until it is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
+     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
+     * can use to locate it. Its status says whether the number is pending, available, or
+     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
+     * information. A payout's bank trace ID, with whether it is pending, available, or
+     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount moved between your bank and Flint.
+         * Always positive. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. arrival_date (Optional): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". balance_source_type (Required): string. Balance source this
+         * payout draws from. Flint chooses the source when balance_source_type is omitted at
+         * create. Clients must accept source types added in future releases. Value enum: "card",
+         * "bank_account". created_at (Required): string. When the payout was created. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". currency (Required): string. ISO 4217
+         * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * description (Optional): string. Description sent when the payout was created. Absent
+         * when there is none. direction (Required): string. Direction of the money movement.
+         * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+         * negative Flint balance. Value enum: "outbound", "inbound". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". failure_code (Optional): string.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_message (Optional): string. Flint-authored payout failure
+         * message. This is stable explanatory text, not a raw provider message. fee_amount_status
+         * (Required): string. Whether the payout fee is estimated or final. not_applicable means
+         * no applicable fee status is known, including unmapped fee states. Value enum:
+         * "estimated", "final", "not_applicable". fee_money (Required): {@link MoneyValue} or
+         * null. Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+         * processor records the payout. `null` when your processor hasn't recorded the payout yet.
+         * fee_money.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. fee_money.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. initiated_by (Required): string. What
+         * started the payout. Inbound payouts are always platform initiated. An outbound payout
+         * imported from your processor follows the processor: scheduled when it sent the payout
+         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
+         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
+         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
+         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
+         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them. method
+         * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+         * `standard`. `instant` appears only on a payout Flint recorded from the processor that
+         * was sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+         * "instant", "other". net_money (Required): {@link MoneyValue} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. net_money.anyOf[2] (Value): null.
+         * original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this one
+         * reverses, inlined when you request expand=original_payout. null when expanded and
+         * original_payout_id is absent. Present only when `expand` includes `original_payout`;
+         * `null` when expanded and there is no related payout. original_payout.anyOf[1] (Value):
+         * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method,
+         * status, and arrival date, returned when the payout is expanded. original_payout.anyOf[2]
+         * (Value): null. original_payout_id (Optional): string. On a payout that reverses another
+         * payout, the payout it reverses. Present only when Flint has the matching original
+         * payout. A payout has at most one of original_payout_id and reversed_by_payout_id.
+         * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you
+         * request expand=payout_destination. null when expanded and payout_destination_id is
+         * absent. Present only when `expand` includes `payout_destination`; `null` when expanded
+         * and there is no related payout destination. payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type,
+         * bank name, last four digits, and status, returned when the destination is expanded.
+         * payout_destination.anyOf[2] (Value): null. payout_destination_id (Optional): string.
+         * Bank account or debit card used for the payout. Absent when Flint can't match your
+         * processor's destination to a payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_id (Required): string. Stable identifier of
+         * the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". reversal_status (Required):
+         * string. Whether Flint has pulled a paid payout back from your bank: none until the
+         * reversal completes, then reversed. A payout_reversal balance transaction returns the
+         * money, and status stays succeeded. Value enum: "none", "reversed". reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one,
+         * inlined when you request expand=reversed_by_payout. null when expanded and
+         * reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary
+         * fields, including amount, method, status, and arrival date, returned when the payout is
+         * expanded. reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional):
+         * string. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". statement_descriptor (Optional): string. Text shown on
+         * your bank statement for the transfer, when one was set. status (Required): string. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
+         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
+         * while an outbound payout is pending unless it was scheduled automatically. Inbound
+         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
+         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
+         * the transfer, which your bank can use to locate it. Its status says whether the number
+         * is pending, available, or unsupported, and value holds the number when Flint has it.
+         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
+         * pending, available, or unsupported. updated_at (Required): string. When the payout last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount moved between your bank and Flint. Always positive. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. Format: date. Example: "2026-08-02".
+             */
+            "arrival_date"?: string;
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account".
+             */
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /** Description sent when the payout was created. Absent when there is none. */
+            "description"?: string;
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound".
+             */
+            "direction": "outbound" | "inbound" | (string & {});
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed".
+             */
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message.
+             */
+            "failure_message"?: string;
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable".
+             */
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "fee_money": ((MoneyValue) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other".
+             */
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            /**
+             * Merchant whose balance the payout changes. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other".
+             */
+            "method": "standard" | "instant" | "other" | (string & {});
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "net_money": ((MoneyValue) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummary}. A payout's summary fields, including amount,
+             * method, status, and arrival date, returned when the payout is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "original_payout_id"?: string;
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout
+             * destination's summary fields, such as type, bank name, last four digits, and status,
+             * returned when the destination is expanded. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id"?: string;
+            /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+            "payout_id": string;
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed".
+             */
+            "reversal_status": "none" | "reversed" | (string & {});
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary fields,
+             * including amount, method, status, and arrival date, returned when the payout is
+             * expanded. anyOf[2] (Value): null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "reversed_by_payout_id"?: string;
+            /** Text shown on your bank statement for the transfer, when one was set. */
+            "statement_descriptor"?: string;
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             */
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             */
+            "supported_actions": Array<"cancel" | (string & {})>;
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information. A
+             * payout's bank trace ID, with whether it is pending, available, or unsupported.
+             */
+            "trace_id"?: PayoutTraceID;
+            /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "payout.created". */
+    "event_type"?: "payout.created";
+});
 /** The account that receives merchant payouts. */
 export type PayoutDestination = {
     /**
@@ -15915,209 +19414,4 @@ export type PlatformFeeBalance = {
     "reserve_money": MoneyValue;
     /** When the balance last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "updated_at": string;
-};
-/** A page of `PlatformFeeBalance` objects. */
-export type PlatformFeeBalanceListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * PlatformFeeBalance}. One partner app's platform fee balance in one currency.
-     */
-    "data": Array<PlatformFeeBalance>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * One entry of a partner app's platform fee ledger. Entries keep their amounts; status,
- * available_at and the payout link can be filled later.
- */
-export type PlatformFeeBalanceTransaction = {
-    /**
-     * The signed effect on available_money plus pending_money: positive for money in, negative for
-     * money out. Signed monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * When the entry becomes, or became, available. Absent while Flint hasn't verified the
-     * application fee that carries it. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "available_at"?: string;
-    /** When Flint recorded the entry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** Display text, not for matching. */
-    "description"?: string;
-    /** When the movement happened. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "occurred_at": string;
-    /** The partner app the entry belongs to. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV". */
-    "partner_app_id": string;
-    /**
-     * Unique identifier for the balance transaction. Example: "pfbt_01KEZF7C0079KPKMAHC7C60G1T".
-     */
-    "platform_fee_balance_transaction_id": string;
-    /**
-     * The fee the entry concerns, when it concerns one. Example:
-     * "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
-     */
-    "platform_fee_id"?: string;
-    /**
-     * The payout that carried the entry. Set once when a payout is prepared, and never changed.
-     * Example: "pfpo_01KEZF7C00H58B147FK286D4A4".
-     */
-    "platform_fee_payout_id"?: string;
-    /**
-     * Earlier entries this one is linked to. Empty when none. [] (Value): string. Example:
-     * "btxn_01KEZF7C00H1Z82CMFWWXMZGHZ".
-     */
-    "related_balance_transaction_ids": Array<string>;
-    /**
-     * The Flint resource behind the entry, when it has one other than the fee. A reference to
-     * another resource by `resource_type` and `resource_id`.
-     */
-    "related_resource"?: ResourceReference;
-    /** Whether the amount counts toward available_money yet. Value enum: "pending", "available". */
-    "status": "pending" | "available" | (string & {});
-    /**
-     * What the entry records. Can gain values; treat an unknown value as other. Value enum:
-     * "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
-     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
-     * "platform_fee_payout", "platform_fee_payout_reversal", "other".
-     */
-    "type": "platform_fee"
-        | "reserve_hold"
-        | "reserve_release"
-        | "loss_coverage"
-        | "loss_coverage_reversal"
-        | "platform_fee_refund"
-        | "platform_fee_refund_reversal"
-        | "platform_fee_payout"
-        | "platform_fee_payout_reversal"
-        | "other"
-        | (string & {});
-};
-/** A page of `PlatformFeeBalanceTransaction` objects. */
-export type PlatformFeeBalanceTransactionListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * PlatformFeeBalanceTransaction}. One entry of a partner app's platform fee ledger. Entries
-     * keep their amounts; status, available_at and the payout link can be filled later.
-     */
-    "data": Array<PlatformFeeBalanceTransaction>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A response containing `PlatformFeeBalanceTransaction` data. */
-export type PlatformFeeBalanceTransactionResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. One entry of a partner
-     * app's platform fee ledger. Entries keep their amounts; status, available_at and the payout
-     * link can be filled later.
-     */
-    "data": PlatformFeeBalanceTransaction;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type PlatformFeeBalanceTransactionsGetParams = {};
-export type PlatformFeeBalanceTransactionsListParams = {
-    /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
-     */
-    "page_size"?: InputValue<number>;
-    /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Exact match on the partner app. minLength: 1. pattern: ^papp_[0-9A-HJKMNP-TV-Z]{26}$.
-     * Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
-     */
-    "partner_app_id"?: InputValue<string>;
-    /**
-     * Exact match on the fee the entry concerns. minLength: 1. pattern:
-     * ^pfee_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pfee_01KEZF7C00JHAZN19B3MMW0R3A".
-     */
-    "platform_fee_id"?: InputValue<string>;
-    /**
-     * Exact match on the payout that carried the entry. minLength: 1. pattern:
-     * ^pfpo_[0-9A-HJKMNP-TV-Z]{26}$. Example: "pfpo_01KEZF7C00H58B147FK286D4A4".
-     */
-    "platform_fee_payout_id"?: InputValue<string>;
-    /**
-     * Types to include. Omit it to list every type. Values are trimmed and deduplicated in
-     * first-seen order; empty or unknown entries are rejected. Values within this filter are ORed;
-     * separate filters are ANDed. [] enum: "platform_fee", "reserve_hold", "reserve_release",
-     * "loss_coverage", "loss_coverage_reversal", "platform_fee_refund",
-     * "platform_fee_refund_reversal", "platform_fee_payout", "platform_fee_payout_reversal". Value
-     * enum: "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
-     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
-     * "platform_fee_payout", "platform_fee_payout_reversal". anyOf[1] (Value): Array of string.
-     * minItems: 1. [] enum: "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
-     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
-     * "platform_fee_payout", "platform_fee_payout_reversal". anyOf[1][] (Value): string. Value
-     * enum: "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
-     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
-     * "platform_fee_payout", "platform_fee_payout_reversal". anyOf[2] (Value): string. Value enum:
-     * "platform_fee", "reserve_hold", "reserve_release", "loss_coverage",
-     * "loss_coverage_reversal", "platform_fee_refund", "platform_fee_refund_reversal",
-     * "platform_fee_payout", "platform_fee_payout_reversal".
-     */
-    "type"?: InputValue<("platform_fee"
-        | "reserve_hold"
-        | "reserve_release"
-        | "loss_coverage"
-        | "loss_coverage_reversal"
-        | "platform_fee_refund"
-        | "platform_fee_refund_reversal"
-        | "platform_fee_payout"
-        | "platform_fee_payout_reversal")
-        | readonly ("platform_fee"
-        | "reserve_hold"
-        | "reserve_release"
-        | "loss_coverage"
-        | "loss_coverage_reversal"
-        | "platform_fee_refund"
-        | "platform_fee_refund_reversal"
-        | "platform_fee_payout"
-        | "platform_fee_payout_reversal")[]>;
-    /** Inclusive lower bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "occurred_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on occurred_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "occurred_before"?: InputValue<string | globalThis.Date>;
 };

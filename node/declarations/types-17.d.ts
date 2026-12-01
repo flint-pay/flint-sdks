@@ -1,3 +1,4 @@
+import type { CustomFieldAnswerCheckboxPreviousAttributes, CustomFieldAnswerDropdownPreviousAttributes } from './types-16.js';
 import type { Address } from './types-0.js';
 import type { ExpandedPaymentMethodSummary, ErrorResourceReference, ErrorResourceReferencePreviousAttributes } from './types-27.js';
 import type { MarketingConsent } from './types-42.js';
@@ -16,8 +17,46 @@ import type {
 import type { ResolveCustomerDeletionRequestInput } from './types-64.js';
 import type { ImportEntryRejection, ImportEntryRejectionInput } from './types-32.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
-import type { RefreshCustomerSessionRequestInput } from './types-62.js';
-import type { CustomerTaxExemptionCoverage } from './types-18.js';
+export type CustomFieldAnswerPreviousAttributes = ({
+    /**
+     * The kind of field answered, which determines the type of `value`. Value enum: "text",
+     * "textarea", "dropdown", "checkbox". anyOf[1] (Value): string. The kind of field answered,
+     * which determines the type of `value`. Value enum: "text", "textarea", "dropdown",
+     * "checkbox". anyOf[2] (Value): null.
+     */
+    "custom_field_type"?: (("text" | "textarea" | "dropdown" | "checkbox" | (string & {})) | (null));
+    /**
+     * The field's `key` when checkout started. anyOf[1] (Value): string. The field's `key` when
+     * checkout started. minLength: 1. maxLength: 243. anyOf[2] (Value): null.
+     */
+    "key"?: ((string) | (null));
+    /**
+     * The question the buyer saw: the field's `label` when checkout started. anyOf[1] (Value):
+     * string. The question the buyer saw: the field's `label` when checkout started. minLength: 1.
+     * maxLength: 255. anyOf[2] (Value): null.
+     */
+    "label"?: ((string) | (null));
+    /**
+     * Present for payment link answers. Identifies the payment link field the buyer answered, even
+     * if the link has since changed. anyOf[1] (Value): string. Present for payment link answers.
+     * Identifies the payment link field the buyer answered, even if the link has since changed.
+     * pattern: ^plcf_[0-9A-HJKMNP-TV-Z]{26}$. Example: "plcf_01KEZF7C00JBQMP98WBXZA3RHS". anyOf[2]
+     * (Value): null.
+     */
+    "payment_link_custom_field_id"?: ((string) | (null));
+    /**
+     * The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for
+     * `checkbox`. anyOf[1] (Value): (string or boolean). The buyer's answer: a string for `text`,
+     * `textarea`, and `dropdown`; a boolean for `checkbox`. anyOf[1].anyOf[1] (Value): string.
+     * minLength: 1. maxLength: 4096. anyOf[1].anyOf[2] (Value): boolean. anyOf[2] (Value): null.
+     */
+    "value"?: (((((string) | (boolean) | (unknown)))) | (null) | (unknown));
+})
+    & (((Exclude<CustomFieldAnswerTextPreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<CustomFieldAnswerTextareaPreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<CustomFieldAnswerDropdownPreviousAttributes & object, readonly unknown[]>)
+    | (Exclude<CustomFieldAnswerCheckboxPreviousAttributes & object, readonly unknown[]>)
+    | (Record<string, unknown>)));
 /**
  * One answer to a checkout session or payment link question. `custom_field_type` determines the
  * type of `value`.
@@ -385,6 +424,11 @@ export type Customer = {
     "metadata"?: MetadataMap;
     /** Customer name. `null` when none is set. */
     "name": string | null;
+    /**
+     * The customer’s approval and credit limit for orders placed on account. The customer's
+     * on-account approval and credit limit.
+     */
+    "on_account"?: CustomerOnAccount;
     /**
      * `flint` for a customer created in Flint, or `imported` for a customer imported from your
      * payment provider account. Value enum: "flint", "provider_dashboard", "imported".
@@ -844,6 +888,7 @@ export type CustomerCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "merchant_id": string;
             "metadata"?: MetadataMap;
             "name": string | null;
+            "on_account"?: CustomerOnAccount;
             "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
             "phone": string | null;
             "price_list_id": string | null;
@@ -881,6 +926,7 @@ export type CustomerCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "merchant_id": string;
             "metadata"?: MetadataMap;
             "name": string | null;
+            "on_account"?: CustomerOnAccount;
             "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
             "phone": string | null;
             "price_list_id": string | null;
@@ -964,7 +1010,9 @@ export type CustomerCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are
      * reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
      * MetadataPatchInput; maps written before those limits may not satisfy them. object.name
-     * (Required): string or null. Customer name. `null` when none is set. object.origin
+     * (Required): string or null. Customer name. `null` when none is set. object.on_account
+     * (Optional): {@link CustomerOnAccount}. The customer’s approval and credit limit for orders
+     * placed on account. The customer's on-account approval and credit limit. object.origin
      * (Optional): string. `flint` for a customer created in Flint, or `imported` for a customer
      * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
      * "imported". object.phone (Required): string or null. Customer phone number. `null` when none
@@ -1062,8 +1110,10 @@ export type CustomerCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * and size rules. Caller-owned key-value data stored on a resource. Keys starting with
          * flint_ are reserved for Flint and are not returned. Writes follow the limits on
          * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-         * them. name (Required): string or null. Customer name. `null` when none is set. origin
-         * (Optional): string. `flint` for a customer created in Flint, or `imported` for a
+         * them. name (Required): string or null. Customer name. `null` when none is set.
+         * on_account (Optional): {@link CustomerOnAccount}. The customer’s approval and credit
+         * limit for orders placed on account. The customer's on-account approval and credit limit.
+         * origin (Optional): string. `flint` for a customer created in Flint, or `imported` for a
          * customer imported from your payment provider account. Value enum: "flint",
          * "provider_dashboard", "imported". phone (Required): string or null. Customer phone
          * number. `null` when none is set. price_list_id (Required): string or null. ID of the
@@ -1198,6 +1248,11 @@ export type CustomerCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
             "metadata"?: MetadataMap;
             /** Customer name. `null` when none is set. */
             "name": string | null;
+            /**
+             * The customer’s approval and credit limit for orders placed on account. The
+             * customer's on-account approval and credit limit.
+             */
+            "on_account"?: CustomerOnAccount;
             /**
              * `flint` for a customer created in Flint, or `imported` for a customer imported from
              * your payment provider account. Value enum: "flint", "provider_dashboard",
@@ -1370,7 +1425,9 @@ export type CustomerCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are
      * reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
      * MetadataPatchInput; maps written before those limits may not satisfy them. object.name
-     * (Required): string or null. Customer name. `null` when none is set. object.origin
+     * (Required): string or null. Customer name. `null` when none is set. object.on_account
+     * (Optional): {@link CustomerOnAccount}. The customer’s approval and credit limit for orders
+     * placed on account. The customer's on-account approval and credit limit. object.origin
      * (Optional): string. `flint` for a customer created in Flint, or `imported` for a customer
      * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
      * "imported". object.phone (Required): string or null. Customer phone number. `null` when none
@@ -1468,8 +1525,10 @@ export type CustomerCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * and size rules. Caller-owned key-value data stored on a resource. Keys starting with
          * flint_ are reserved for Flint and are not returned. Writes follow the limits on
          * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-         * them. name (Required): string or null. Customer name. `null` when none is set. origin
-         * (Optional): string. `flint` for a customer created in Flint, or `imported` for a
+         * them. name (Required): string or null. Customer name. `null` when none is set.
+         * on_account (Optional): {@link CustomerOnAccount}. The customer’s approval and credit
+         * limit for orders placed on account. The customer's on-account approval and credit limit.
+         * origin (Optional): string. `flint` for a customer created in Flint, or `imported` for a
          * customer imported from your payment provider account. Value enum: "flint",
          * "provider_dashboard", "imported". phone (Required): string or null. Customer phone
          * number. `null` when none is set. price_list_id (Required): string or null. ID of the
@@ -1604,6 +1663,11 @@ export type CustomerCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
             "metadata"?: MetadataMap;
             /** Customer name. `null` when none is set. */
             "name": string | null;
+            /**
+             * The customer’s approval and credit limit for orders placed on account. The
+             * customer's on-account approval and credit limit.
+             */
+            "on_account"?: CustomerOnAccount;
             /**
              * `flint` for a customer created in Flint, or `imported` for a customer imported from
              * your payment provider account. Value enum: "flint", "provider_dashboard",
@@ -1706,6 +1770,7 @@ export type CustomerDeletedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "merchant_id": string;
             "metadata"?: MetadataMap;
             "name": string | null;
+            "on_account"?: CustomerOnAccount;
             "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
             "phone": string | null;
             "price_list_id": string | null;
@@ -1743,6 +1808,7 @@ export type CustomerDeletedEvent = ((((Exclude<MerchantWebhookEnvelope & object,
             "merchant_id": string;
             "metadata"?: MetadataMap;
             "name": string | null;
+            "on_account"?: CustomerOnAccount;
             "origin"?: "flint" | "provider_dashboard" | "imported" | (string & {});
             "phone": string | null;
             "price_list_id": string | null;
@@ -1826,7 +1892,9 @@ export type CustomerDeletedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
      * size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are
      * reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
      * MetadataPatchInput; maps written before those limits may not satisfy them. object.name
-     * (Required): string or null. Customer name. `null` when none is set. object.origin
+     * (Required): string or null. Customer name. `null` when none is set. object.on_account
+     * (Optional): {@link CustomerOnAccount}. The customer’s approval and credit limit for orders
+     * placed on account. The customer's on-account approval and credit limit. object.origin
      * (Optional): string. `flint` for a customer created in Flint, or `imported` for a customer
      * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
      * "imported". object.phone (Required): string or null. Customer phone number. `null` when none
@@ -1924,8 +1992,10 @@ export type CustomerDeletedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
          * and size rules. Caller-owned key-value data stored on a resource. Keys starting with
          * flint_ are reserved for Flint and are not returned. Writes follow the limits on
          * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-         * them. name (Required): string or null. Customer name. `null` when none is set. origin
-         * (Optional): string. `flint` for a customer created in Flint, or `imported` for a
+         * them. name (Required): string or null. Customer name. `null` when none is set.
+         * on_account (Optional): {@link CustomerOnAccount}. The customer’s approval and credit
+         * limit for orders placed on account. The customer's on-account approval and credit limit.
+         * origin (Optional): string. `flint` for a customer created in Flint, or `imported` for a
          * customer imported from your payment provider account. Value enum: "flint",
          * "provider_dashboard", "imported". phone (Required): string or null. Customer phone
          * number. `null` when none is set. price_list_id (Required): string or null. ID of the
@@ -2060,6 +2130,11 @@ export type CustomerDeletedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnve
             "metadata"?: MetadataMap;
             /** Customer name. `null` when none is set. */
             "name": string | null;
+            /**
+             * The customer’s approval and credit limit for orders placed on account. The
+             * customer's on-account approval and credit limit.
+             */
+            "on_account"?: CustomerOnAccount;
             /**
              * `flint` for a customer created in Flint, or `imported` for a customer imported from
              * your payment provider account. Value enum: "flint", "provider_dashboard",
@@ -2232,7 +2307,9 @@ export type CustomerDeletedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
      * size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are
      * reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
      * MetadataPatchInput; maps written before those limits may not satisfy them. object.name
-     * (Required): string or null. Customer name. `null` when none is set. object.origin
+     * (Required): string or null. Customer name. `null` when none is set. object.on_account
+     * (Optional): {@link CustomerOnAccount}. The customer’s approval and credit limit for orders
+     * placed on account. The customer's on-account approval and credit limit. object.origin
      * (Optional): string. `flint` for a customer created in Flint, or `imported` for a customer
      * imported from your payment provider account. Value enum: "flint", "provider_dashboard",
      * "imported". object.phone (Required): string or null. Customer phone number. `null` when none
@@ -2330,8 +2407,10 @@ export type CustomerDeletedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
          * and size rules. Caller-owned key-value data stored on a resource. Keys starting with
          * flint_ are reserved for Flint and are not returned. Writes follow the limits on
          * MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy
-         * them. name (Required): string or null. Customer name. `null` when none is set. origin
-         * (Optional): string. `flint` for a customer created in Flint, or `imported` for a
+         * them. name (Required): string or null. Customer name. `null` when none is set.
+         * on_account (Optional): {@link CustomerOnAccount}. The customer’s approval and credit
+         * limit for orders placed on account. The customer's on-account approval and credit limit.
+         * origin (Optional): string. `flint` for a customer created in Flint, or `imported` for a
          * customer imported from your payment provider account. Value enum: "flint",
          * "provider_dashboard", "imported". phone (Required): string or null. Customer phone
          * number. `null` when none is set. price_list_id (Required): string or null. ID of the
@@ -2466,6 +2545,11 @@ export type CustomerDeletedMerchantEvent = (Exclude<MerchantWebhookEnvelope & ob
             "metadata"?: MetadataMap;
             /** Customer name. `null` when none is set. */
             "name": string | null;
+            /**
+             * The customer’s approval and credit limit for orders placed on account. The
+             * customer's on-account approval and credit limit.
+             */
+            "on_account"?: CustomerOnAccount;
             /**
              * `flint` for a customer created in Flint, or `imported` for a customer imported from
              * your payment provider account. Value enum: "flint", "provider_dashboard",
@@ -3662,6 +3746,76 @@ export type CustomerListResponse = {
      */
     "request_id": string;
 };
+/** The customer's on-account approval and credit limit. */
+export type CustomerOnAccount = {
+    /**
+     * The most this customer's open invoice balance can reach through on-account checkout orders,
+     * in this currency. Null when the customer has no limit. anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code. anyOf[2]
+     * (Value): null.
+     */
+    "credit_limit_money": ((MoneyValue) | (null));
+    /** Whether this customer can place orders on account at checkouts that offer it. */
+    "enabled": boolean;
+};
+export type CustomerOnAccountPreviousAttributes = {
+    /**
+     * The most this customer's open invoice balance can reach through on-account checkout orders,
+     * in this currency. Null when the customer has no limit. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "credit_limit_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Whether this customer can place orders on account at checkouts that offer it. anyOf[1]
+     * (Value): boolean. Whether this customer can place orders on account at checkouts that offer
+     * it. anyOf[2] (Value): null.
+     */
+    "enabled"?: ((boolean) | (null));
+};
+/** Patch object. Fields you send are applied. Fields you omit are unchanged. */
+export type CustomerOnAccountRequest = {
+    /**
+     * The most this customer's open invoice balance can reach through on-account checkout orders,
+     * in this currency. Null when the customer has no limit. Send null to clear it. amount
+     * (Required): integer string. Positive amount in minor currency units. Use an integer string
+     * (decimal digits), not a floating-point number. Format: int64. minimum: 1. currency
+     * (Required): string. Three-letter ISO 4217 currency code. minLength: 1. pattern: ^[A-Z]{3}$.
+     */
+    "credit_limit_money"?: {
+        /**
+         * Positive amount in minor currency units. Use an integer string (decimal digits), not a
+         * floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}`;
+        /** Three-letter ISO 4217 currency code. minLength: 1. pattern: ^[A-Z]{3}$. */
+        "currency": string;
+    }
+        | null;
+    /** Whether this customer can place orders on account at checkouts that offer it. */
+    "enabled"?: boolean;
+};
+/** Patch object. Fields you send are applied. Fields you omit are unchanged. */
+export type CustomerOnAccountRequestInput = {
+    /**
+     * The most this customer's open invoice balance can reach through on-account checkout orders,
+     * in this currency. Null when the customer has no limit. Send null to clear it. amount
+     * (Required): integer string. Positive amount in minor currency units. Use an integer string
+     * (decimal digits), not a floating-point number. Format: int64. minimum: 1. currency
+     * (Required): string. Three-letter ISO 4217 currency code. minLength: 1. pattern: ^[A-Z]{3}$.
+     */
+    "credit_limit_money"?: {
+        /**
+         * Positive amount in minor currency units. Use an integer string (decimal digits), not a
+         * floating-point number. Format: int64. minimum: 1.
+         */
+        "amount": `${bigint}` | bigint;
+        /** Three-letter ISO 4217 currency code. minLength: 1. pattern: ^[A-Z]{3}$. */
+        "currency": string;
+    }
+        | null;
+    /** Whether this customer can place orders on account at checkouts that offer it. */
+    "enabled"?: boolean;
+};
 /** A customer's outstanding and overdue amounts in one currency. */
 export type CustomerReceivableBalance = {
     /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
@@ -3852,129 +4006,3 @@ export type CustomerSessionWithSecretResponse = {
     "request_id": string;
 };
 export type CustomerSessionsCreateParams = (InputValue<CreateCustomerSessionRequestInput>);
-export type CustomerSessionsRefreshParams = (InputValue<RefreshCustomerSessionRequestInput>);
-/**
- * The result of revoking a customer's sessions: the customer ID and how many sessions were
- * revoked.
- */
-export type CustomerSessionsRevocation = {
-    /**
-     * ID of the customer whose sessions were revoked. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string;
-    /**
-     * Number of sessions this call revoked. Sessions that were already revoked are not counted.
-     * Format: int64.
-     */
-    "revoked_count": number;
-};
-/** A response containing `CustomerSessionsRevocation` data. */
-export type CustomerSessionsRevocationResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The result of revoking a
-     * customer's sessions: the customer ID and how many sessions were revoked.
-     */
-    "data": CustomerSessionsRevocation;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type CustomerSessionsRevokeParams = {};
-/**
- * Nested child of a customer, bounded to 100 unarchived records per customer. Archives remain
- * retrievable by ID and through the archived status filter. Expired and archived records cannot be
- * edited. An active record applies to the customer's sales whose taxable destination its coverage
- * contains, within its date range, and is snapshotted on each exempt sale. Saving one doesn't
- * change the customer's blanket tax_exempt flag, which still takes precedence.
- */
-export type CustomerTaxExemption = {
-    /**
-     * Merchant's exemption certificate number. Null when none is recorded. minLength: 1.
-     * maxLength: 255.
-     */
-    "certificate_number": string | null;
-    /**
-     * Replaced as a whole: send every field you want to keep. Replaced as a whole: send every
-     * field you want to keep. Covers all US states or an explicit list of US states and DC.
-     */
-    "coverage": CustomerTaxExemptionCoverage;
-    /** When the exemption was recorded. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * The customer that owns this nested child for its lifetime. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
-     */
-    "customer_id": string;
-    /**
-     * Flint customer tax exemption ID, prefixed ctex_. Example: "ctex_01KEZF7C009N0YTK0NMWP1XZPW".
-     */
-    "customer_tax_exemption_id": string;
-    /**
-     * Explanation of the exemption. Required for other. Null when none is recorded. minLength: 1.
-     * maxLength: 500.
-     */
-    "description": string | null;
-    /**
-     * Last day of the exemption, inclusive, in YYYY-MM-DD format. Null when the exemption has no
-     * end date. Format: date. Example: "2026-08-02".
-     */
-    "end_date": string | null;
-    /**
-     * Merchant-only reference to the supporting document. Never shown to buyers or printed on
-     * buyer documents. Null when none is recorded. minLength: 1. maxLength: 1024.
-     */
-    "evidence_reference": string | null;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
-     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
-     * written before those limits may not satisfy them.
-     */
-    "metadata": MetadataMap;
-    /**
-     * Exemption reason. Other requires a description. Value enum: "federal_government",
-     * "state_or_local_government", "tribal_government", "foreign_diplomat",
-     * "charitable_organization", "religious_organization", "educational_organization", "resale",
-     * "agricultural_production", "industrial_production", "direct_pay_permit", "direct_mail",
-     * "other".
-     */
-    "reason": "federal_government"
-        | "state_or_local_government"
-        | "tribal_government"
-        | "foreign_diplomat"
-        | "charitable_organization"
-        | "religious_organization"
-        | "educational_organization"
-        | "resale"
-        | "agricultural_production"
-        | "industrial_production"
-        | "direct_pay_permit"
-        | "direct_mail"
-        | "other"
-        | (string & {});
-    /**
-     * First day of the exemption, inclusive, in YYYY-MM-DD format. May be up to 365 days in the
-     * future. Format: date. Example: "2026-08-02".
-     */
-    "start_date": string;
-    /**
-     * Derived from dates in the merchant timezone, using UTC when unset. DELETE archives the
-     * record. Value enum: "scheduled", "active", "expired", "archived".
-     */
-    "status": "scheduled" | "active" | "expired" | "archived" | (string & {});
-    /** When the exemption last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * Current resource version. Date-derived status changes do not advance it. Format: uint64.
-     * minimum: 1.
-     */
-    "version": number;
-};

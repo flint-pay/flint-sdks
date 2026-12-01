@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { InventoryAdjustment } from '../declarations/types-32.js';
 import type {
+    InventoryAdjustment,
     InventoryAdjustmentListResponse,
     InventoryAdjustmentResponse,
     InventoryAdjustmentResult,
@@ -31,16 +31,18 @@ export type {
     InventoryAdjustmentResult,
     InventoryAdjustmentResultResponse,
     InventoryAdjustmentsGetParams,
+    InventoryAdjustment,
     InventoryAdjustmentResponse,
     InventoryAdjustmentsListParams,
     InventoryAdjustmentListResponse,
     InventoryAdjustmentQuantityLineRequestInput,
+    InventoryAdjustmentConditionChangeLineRequestInput,
     InventoryAdjustmentSetLineRequestInput,
-    InventoryItem
+    InventoryItem,
+    InventoryAdjustmentLine
 } from '../declarations/types-33.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { InventoryAdjustment, InventoryAdjustmentConditionChangeLineRequestInput, InventoryAdjustmentLine } from '../declarations/types-32.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type {
     CreateInventoryAdjustmentRequestInput,

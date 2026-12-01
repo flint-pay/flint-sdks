@@ -39,13 +39,13 @@ export type {
     GiftCardRedemptionResponse,
     GiftCardRedemptionsListParams,
     GiftCardRedemptionListResponse,
-    GiftCardVersionRequestInput,
     GiftCardRestriction,
     GiftCardTransaction
 } from '../declarations/types-31.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
+export type { GiftCardVersionRequestInput } from '../declarations/types-32.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { GiftCard } from '../declarations/types-29.js';

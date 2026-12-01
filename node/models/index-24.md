@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# MerchantBillingBalanceUpdatedEvent to OnboardingProfile
+# MerchantAccountSessionStripeCollectionOptions to OAuthTokenRequestRefreshTokenInput
 
+- [MerchantAccountSessionStripeCollectionOptions](MerchantAccountSessionStripeCollectionOptions.md)
+- [MerchantAccountSessionStripeComponent](MerchantAccountSessionStripeComponent.md)
+- [MerchantAccountSessionStripeRequirements](MerchantAccountSessionStripeRequirements.md)
+- [MerchantBillingBalance](MerchantBillingBalance.md)
+- [MerchantBillingBalanceListResponse](MerchantBillingBalanceListResponse.md)
+- [MerchantBillingBalanceResponse](MerchantBillingBalanceResponse.md)
 - [MerchantBillingBalanceUpdatedEvent](MerchantBillingBalanceUpdatedEvent.md)
 - [MerchantBillingEntry](MerchantBillingEntry.md)
 - [MerchantBillingEntryListResponse](MerchantBillingEntryListResponse.md)
@@ -96,10 +102,4 @@
 - [OAuthTokenRequestDeviceCodeInput](OAuthTokenRequestDeviceCodeInput.md)
 - [OAuthTokenRequestRefreshToken](OAuthTokenRequestRefreshToken.md)
 - [OAuthTokenRequestRefreshTokenInput](OAuthTokenRequestRefreshTokenInput.md)
-- [OAuthTokenRequestTokenExchange](OAuthTokenRequestTokenExchange.md)
-- [OAuthTokenRequestTokenExchangeInput](OAuthTokenRequestTokenExchangeInput.md)
-- [OAuthTokenResponse](OAuthTokenResponse.md)
-- [OnboardingAdvanceRequest](OnboardingAdvanceRequest.md)
-- [OnboardingAdvanceRequestInput](OnboardingAdvanceRequestInput.md)
-- [OnboardingProfile](OnboardingProfile.md)
 

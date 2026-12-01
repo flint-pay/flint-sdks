@@ -78,7 +78,7 @@ final class BuyerSubscriptionInput extends Model {
      */
     public function getBillingAnchorDay(): int { return $this->get('billing_anchor_day'); }
     public function hasBillingAnchorDay(): bool { return $this->has('billing_anchor_day'); }
-    /** Why billing is delayed. Null when there is no current billing hold. A hold does not mean the card was declined. reason (Required): string. The reported cause of the billing hold. Value enum: "payment_account_disconnected", "other".
+    /** Why billing is delayed. Null when there is no current billing hold. A hold does not mean the card was declined. reason (Required): string. The reported cause of the billing hold. Value enum: "payment_account_disconnected", "billing_address_required", "other".
      * @return array{'reason': string, ...}|object|null
      * @throws SdkError When billing_hold is omitted; use hasBillingHold() or valueOrDefault().
      */

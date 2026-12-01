@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# SubscriptionPlanLineItemsItemVariantSwapVariantsItemSelectedOptionsItem to SubscriptionSettings
+# SubscriptionPlanLineItemsItemVariantImage to InvoiceSettings
 
+- [SubscriptionPlanLineItemsItemVariantImage](SubscriptionPlanLineItemsItemVariantImage.md)
+- [SubscriptionPlanLineItemsItemVariantModifiersItemText](SubscriptionPlanLineItemsItemVariantModifiersItemText.md)
+- [SubscriptionPlanLineItemsItemVariantModifiersItemTotalMoney](SubscriptionPlanLineItemsItemVariantModifiersItemTotalMoney.md)
+- [SubscriptionPlanLineItemsItemVariantModifiersItemUnitPriceDeltaMoney](SubscriptionPlanLineItemsItemVariantModifiersItemUnitPriceDeltaMoney.md)
+- [SubscriptionPlanLineItemsItemVariantModifiersItem](SubscriptionPlanLineItemsItemVariantModifiersItem.md)
+- [SubscriptionPlanLineItemsItemVariantSelectedOptionsItem](SubscriptionPlanLineItemsItemVariantSelectedOptionsItem.md)
+- [SubscriptionPlanLineItemsItemVariantSwapVariantsItemImage](SubscriptionPlanLineItemsItemVariantSwapVariantsItemImage.md)
 - [SubscriptionPlanLineItemsItemVariantSwapVariantsItemSelectedOptionsItem](SubscriptionPlanLineItemsItemVariantSwapVariantsItemSelectedOptionsItem.md)
 - [SubscriptionPlanLineItemsItemVariantSwapVariantsItemUnitPriceMoney](SubscriptionPlanLineItemsItemVariantSwapVariantsItemUnitPriceMoney.md)
 - [SubscriptionPlanLineItemsItemVariantSwapVariantsItem](SubscriptionPlanLineItemsItemVariantSwapVariantsItem.md)
@@ -95,11 +102,4 @@
 - [InvoiceReminderRule](InvoiceReminderRule.md)
 - [InvoiceReminderPolicy](InvoiceReminderPolicy.md)
 - [InvoiceSettings](InvoiceSettings.md)
-- [LegalSettings](LegalSettings.md)
-- [PaymentLimitSettings](PaymentLimitSettings.md)
-- [StatementDescriptorStatus](StatementDescriptorStatus.md)
-- [PaymentSettings](PaymentSettings.md)
-- [PromotionSettings](PromotionSettings.md)
-- [ReceiptSettings](ReceiptSettings.md)
-- [SubscriptionSettings](SubscriptionSettings.md)
 

@@ -1,19 +1,21 @@
+import type { MoneyValuePreviousAttributes, MoneyValue, NextAction, NextActionPreviousAttributes } from './types-46.js';
+import type { SplitReversalReferencePreviousAttributes, SplitReversalReference } from './types-72.js';
+import type { Dispute } from './types-26.js';
+import type { ResponseMeta } from './types-65.js';
 import type { MerchantWebhookEnvelope } from './types-45.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, NextAction, NextActionPreviousAttributes } from './types-46.js';
 import type {
     PartnerWebhookEnvelope,
     PartnerEnvironmentGrantPaymentSplits,
+    PartnerAppPermissionManifestEntryPreviousAttributes,
     PartnerEnvironmentGrantPaymentSplitsPreviousAttributes
 } from './types-52.js';
-import type { SplitReversalReference, SplitReversalReferencePreviousAttributes, SimulateDisputeRequestInput } from './types-71.js';
 import type { InputValue } from '../runtime.js';
-import type { ResponseMeta } from './types-65.js';
+import type { SimulateDisputeRequestInput } from './types-71.js';
 import type { LookupEmailPreferencesRequestInput } from './types-42.js';
 import type {
     PartnerAppMerchantReadiness,
     PartnerAppPermissionManifestEntry,
-    PartnerAppMerchantReadinessPreviousAttributes,
-    PartnerAppPermissionManifestEntryPreviousAttributes
+    PartnerAppMerchantReadinessPreviousAttributes
 } from './types-51.js';
 import type { PlatformFeeCap, PlatformFeeCapPreviousAttributes } from './types-58.js';
 import type { CustomDomain } from './types-16.js';
@@ -30,9 +32,394 @@ import type { DeferredPromotion, DeferredPromotionPreviousAttributes } from './t
 import type { OrderSettlementAmounts, OrderSettlementAmountsPreviousAttributes } from './types-49.js';
 import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-56.js';
 import type { CardDetails, CardDetailsPreviousAttributes } from './types-5.js';
-import type { SubscriptionIntervalOption, SubscriptionIntervalOptionPreviousAttributes } from './types-73.js';
-import type { SubscriptionPlanLineItem } from './types-74.js';
-import type { SubscriptionPlanLineItemPreviousAttributes } from './types-75.js';
+import type { SubscriptionIntervalOption, SubscriptionPlanLineItem } from './types-74.js';
+export type DisputePreviousAttributes = {
+    /**
+     * Amount in dispute. For a chargeback, this amount left your balance when the case opened; an
+     * inquiry moves no money. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * Whether Flint supports submitting evidence for this open dispute. It turns false when the
+     * dispute closes. Use is_action_required to know whether a response is needed now. anyOf[1]
+     * (Value): boolean. Whether Flint supports submitting evidence for this open dispute. It turns
+     * false when the dispute closes. Use is_action_required to know whether a response is needed
+     * now. anyOf[2] (Value): null.
+     */
+    "can_respond_with_evidence"?: ((boolean) | (null));
+    /**
+     * Kind of case the card network or bank opened. `status` and `is_action_required` say whether
+     * a response is needed. Value enum: "inquiry", "chargeback", "compliance", "resolution",
+     * "block", "other", "bank_return". anyOf[1] (Value): string. Kind of case the card network or
+     * bank opened. `status` and `is_action_required` say whether a response is needed. Value enum:
+     * "inquiry", "chargeback", "compliance", "resolution", "block", "other", "bank_return".
+     * anyOf[2] (Value): null.
+     */
+    "case_type"?: (("inquiry"
+        | "chargeback"
+        | "compliance"
+        | "resolution"
+        | "block"
+        | "other"
+        | "bank_return"
+        | (string & {}))
+        | (null));
+    /**
+     * Why the dispute closed, when Flint recorded the cause. Absent when Flint has no confirmed
+     * closure reason. Value enum: "merchant_accepted". anyOf[1] (Value): string. Why the dispute
+     * closed, when Flint recorded the cause. Absent when Flint has no confirmed closure reason.
+     * Value enum: "merchant_accepted". anyOf[2] (Value): null.
+     */
+    "closed_reason"?: (("merchant_accepted" | (string & {})) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * Present only when `expand` includes `customer`; `null` when expanded and there is no related
+     * customer. anyOf[1] (Value): {@link ExpandedCustomerSummaryPreviousAttributes}. anyOf[2]
+     * (Value): null.
+     */
+    "customer"?: ((ExpandedCustomerSummaryPreviousAttributes) | (null));
+    /**
+     * The customer on the disputed payment. Absent when the payment has none. anyOf[1] (Value):
+     * string. The customer on the disputed payment. Absent when the payment has none. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
+     */
+    "customer_id"?: ((string) | (null));
+    /**
+     * Stable identifier of the dispute. anyOf[1] (Value): string. Stable identifier of the
+     * dispute. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". anyOf[2] (Value): null.
+     */
+    "dispute_id"?: ((string) | (null));
+    /**
+     * Deadline for submitting evidence. Respond before it when is_action_required is true. `null`
+     * when the dispute has no response window, such as a bank return or a case your processor gave
+     * no deadline for. anyOf[1] (Value): string. Deadline for submitting evidence. Respond before
+     * it when is_action_required is true. `null` when the dispute has no response window, such as
+     * a bank return or a case your processor gave no deadline for. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "evidence_due_at"?: ((string) | (null));
+    /**
+     * How many times evidence was submitted for this dispute. 0 until you submit. anyOf[1]
+     * (Value): integer. How many times evidence was submitted for this dispute. 0 until you
+     * submit. Format: int32. anyOf[2] (Value): null.
+     */
+    "evidence_submission_count"?: ((number) | (null));
+    /**
+     * The fraud warning the card network sent for this payment before the dispute. Absent when
+     * there was none. anyOf[1] (Value): string. The fraud warning the card network sent for this
+     * payment before the dispute. Absent when there was none. Example:
+     * "frw_01KEZF7C00WD6W4TAFS0FH851W". anyOf[2] (Value): null.
+     */
+    "fraud_warning_id"?: ((string) | (null));
+    /**
+     * Whether evidence is saved for this dispute, submitted or not. In test mode this includes an
+     * unsubmitted draft Flint saves when the dispute first needs a response, so it doesn't mean
+     * someone started a response. evidence_submission_count says whether evidence was submitted.
+     * anyOf[1] (Value): boolean. Whether evidence is saved for this dispute, submitted or not. In
+     * test mode this includes an unsubmitted draft Flint saves when the dispute first needs a
+     * response, so it doesn't mean someone started a response. evidence_submission_count says
+     * whether evidence was submitted. anyOf[2] (Value): null.
+     */
+    "has_evidence"?: ((boolean) | (null));
+    /**
+     * True when status is needs_response or inquiry_needs_response and the response window is
+     * open. When response_unavailable_reason is managed_externally, the merchant responds in the
+     * payment provider's dashboard before evidence_due_at. Evaluated when the dispute is read; in
+     * a webhook payload, as of when Flint recorded the change. It turns false once evidence_due_at
+     * has passed, with no event. anyOf[1] (Value): boolean. True when status is needs_response or
+     * inquiry_needs_response and the response window is open. When response_unavailable_reason is
+     * managed_externally, the merchant responds in the payment provider's dashboard before
+     * evidence_due_at. Evaluated when the dispute is read; in a webhook payload, as of when Flint
+     * recorded the change. It turns false once evidence_due_at has passed, with no event. anyOf[2]
+     * (Value): null.
+     */
+    "is_action_required"?: ((boolean) | (null));
+    /**
+     * Whether evidence_due_at has passed on a dispute that had a response window, including after
+     * the dispute closes. False when the dispute never had one (no deadline, or a bank return).
+     * Evaluated when the dispute is read; in a webhook payload, as of when Flint recorded the
+     * change. It turns true once evidence_due_at has passed, with no event. anyOf[1] (Value):
+     * boolean. Whether evidence_due_at has passed on a dispute that had a response window,
+     * including after the dispute closes. False when the dispute never had one (no deadline, or a
+     * bank return). Evaluated when the dispute is read; in a webhook payload, as of when Flint
+     * recorded the change. It turns true once evidence_due_at has passed, with no event. anyOf[2]
+     * (Value): null.
+     */
+    "is_evidence_deadline_passed"?: ((boolean) | (null));
+    /**
+     * ID of the merchant this resource belongs to. anyOf[1] (Value): string. ID of the merchant
+     * this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+     */
+    "merchant_id"?: ((string) | (null));
+    /**
+     * Opaque reason code assigned by the card network. Read it with the disputed payment's card
+     * brand; codes differ by network. `null` when the network supplied no code or the supplied
+     * code has an unsupported shape. anyOf[1] (Value): string. Opaque reason code assigned by the
+     * card network. Read it with the disputed payment's card brand; codes differ by network.
+     * `null` when the network supplied no code or the supplied code has an unsupported shape.
+     * pattern: ^[A-Z0-9.]{1,8}$. anyOf[2] (Value): null.
+     */
+    "network_reason_code"?: ((string) | (null));
+    /**
+     * Present only when `expand` includes `order`; `null` when expanded and there is no related
+     * order. anyOf[1] (Value): {@link ExpandedOrderSummaryPreviousAttributes}. anyOf[2] (Value):
+     * null.
+     */
+    "order"?: ((ExpandedOrderSummaryPreviousAttributes) | (null));
+    /**
+     * ID of the order the disputed payment was for. Absent when Flint can't link the dispute to an
+     * order. anyOf[1] (Value): string. ID of the order the disputed payment was for. Absent when
+     * Flint can't link the dispute to an order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * anyOf[2] (Value): null.
+     */
+    "order_id"?: ((string) | (null));
+    /**
+     * Always `flint`. Flint recorded this dispute on a payment it created. Value enum: "flint",
+     * "provider_dashboard", "imported". anyOf[1] (Value): string. Always `flint`. Flint recorded
+     * this dispute on a payment it created. Value enum: "flint", "provider_dashboard", "imported".
+     * anyOf[2] (Value): null.
+     */
+    "origin"?: (("flint" | "provider_dashboard" | "imported" | (string & {})) | (null));
+    /**
+     * Present only when `expand` includes `payment_intent`; `null` when expanded and there is no
+     * related payment intent. anyOf[1] (Value): {@link
+     * ExpandedPaymentIntentSummaryPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "payment_intent"?: ((ExpandedPaymentIntentSummaryPreviousAttributes) | (null));
+    /**
+     * ID of the payment intent that took the disputed payment. Absent when Flint can't link the
+     * dispute to a payment intent. anyOf[1] (Value): string. ID of the payment intent that took
+     * the disputed payment. Absent when Flint can't link the dispute to a payment intent. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
+     */
+    "payment_intent_id"?: ((string) | (null));
+    /**
+     * How the buyer paid for the disputed payment. `null` when Flint hasn't linked the dispute to
+     * a payment intent that records a payment option. Value enum: "card", "apple_pay",
+     * "google_pay", "affirm", "ach_debit", null. anyOf[1] (Value): string. How the buyer paid for
+     * the disputed payment. `null` when Flint hasn't linked the dispute to a payment intent that
+     * records a payment option. Value enum: "card", "apple_pay", "google_pay", "affirm",
+     * "ach_debit", null. anyOf[2] (Value): null.
+     */
+    "payment_option"?: (("card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | null | (string & {})) | (null));
+    /**
+     * Why the payment was disputed. A reason Flint doesn't recognize is `other`. Value enum:
+     * "fraudulent", "unrecognized", "duplicate", "product_not_received",
+     * "product_not_as_described", "refund_not_processed", "subscription_canceled", "noncompliant",
+     * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other". anyOf[1]
+     * (Value): string. Why the payment was disputed. A reason Flint doesn't recognize is `other`.
+     * Value enum: "fraudulent", "unrecognized", "duplicate", "product_not_received",
+     * "product_not_as_described", "refund_not_processed", "subscription_canceled", "noncompliant",
+     * "insufficient_funds", "debit_not_authorized", "bank_account_not_found", "other". anyOf[2]
+     * (Value): null.
+     */
+    "reason"?: (("fraudulent"
+        | "unrecognized"
+        | "duplicate"
+        | "product_not_received"
+        | "product_not_as_described"
+        | "refund_not_processed"
+        | "subscription_canceled"
+        | "noncompliant"
+        | "insufficient_funds"
+        | "debit_not_authorized"
+        | "bank_account_not_found"
+        | "other"
+        | (string & {}))
+        | (null));
+    /**
+     * Evidence types that usually answer this reason, chosen by Flint, most useful first. Use the
+     * ones that fit what you sold. Empty when Flint has no recommendation, including bank returns.
+     * Chosen from the stored reason and case_type; in a webhook, frozen when Flint records the
+     * change. [] enum: "customer_details", "customer_communication", "customer_signature",
+     * "receipt", "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". anyOf[1] (Value): Array of string. Evidence types that usually answer
+     * this reason, chosen by Flint, most useful first. Use the ones that fit what you sold. Empty
+     * when Flint has no recommendation, including bank returns. Chosen from the stored reason and
+     * case_type; in a webhook, frozen when Flint records the change. [] enum: "customer_details",
+     * "customer_communication", "customer_signature", "receipt", "shipping_documentation",
+     * "service_documentation", "access_activity_log", "product_description", "refund_policy",
+     * "duplicate_charge_documentation", "cancellation_policy". anyOf[1][] (Value): string. Value
+     * enum: "customer_details", "customer_communication", "customer_signature", "receipt",
+     * "shipping_documentation", "service_documentation", "access_activity_log",
+     * "product_description", "refund_policy", "duplicate_charge_documentation",
+     * "cancellation_policy". anyOf[2] (Value): null.
+     */
+    "recommended_evidence_types"?: ((Array<"customer_details"
+        | "customer_communication"
+        | "customer_signature"
+        | "receipt"
+        | "shipping_documentation"
+        | "service_documentation"
+        | "access_activity_log"
+        | "product_description"
+        | "refund_policy"
+        | "duplicate_charge_documentation"
+        | "cancellation_policy"
+        | (string & {})>)
+        | (null));
+    /**
+     * Why a response is unavailable when can_respond_with_evidence is false. Absent when no reason
+     * is reported. response_window_unavailable means no evidence deadline was supplied.
+     * managed_externally means the merchant responds in the payment provider's dashboard. Value
+     * enum: "bank_return_not_contestable", "response_window_unavailable", "managed_externally".
+     * anyOf[1] (Value): string. Why a response is unavailable when can_respond_with_evidence is
+     * false. Absent when no reason is reported. response_window_unavailable means no evidence
+     * deadline was supplied. managed_externally means the merchant responds in the payment
+     * provider's dashboard. Value enum: "bank_return_not_contestable",
+     * "response_window_unavailable", "managed_externally". anyOf[2] (Value): null.
+     */
+    "response_unavailable_reason"?: (("bank_return_not_contestable" | "response_window_unavailable" | "managed_externally" | (string & {}))
+        | (null));
+    /**
+     * Fixed seller allocations on the payment, each naming its payment split and reversal. Present
+     * only when the payment has splits; an empty array means no seller share was allocated. Read
+     * PaymentSplit.reversals for status, shortfall, and reinstated amounts. anyOf[1] (Value):
+     * Array of {@link SplitReversalReferencePreviousAttributes}. Fixed seller allocations on the
+     * payment, each naming its payment split and reversal. Present only when the payment has
+     * splits; an empty array means no seller share was allocated. Read PaymentSplit.reversals for
+     * status, shortfall, and reinstated amounts. anyOf[1][] (Value): {@link
+     * SplitReversalReferencePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "split_reversals"?: ((Array<SplitReversalReferencePreviousAttributes>) | (null));
+    /**
+     * Where the dispute stands. `needs_response` and `inquiry_needs_response` ask you to respond;
+     * `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+     * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed", "needs_response",
+     * "under_review", "won", "lost", "prevented", "other". anyOf[1] (Value): string. Where the
+     * dispute stands. `needs_response` and `inquiry_needs_response` ask you to respond;
+     * `inquiry_closed`, `won`, `lost`, and `prevented` are final. Value enum:
+     * "inquiry_needs_response", "inquiry_under_review", "inquiry_closed", "needs_response",
+     * "under_review", "won", "lost", "prevented", "other". anyOf[2] (Value): null.
+     */
+    "status"?: (("inquiry_needs_response"
+        | "inquiry_under_review"
+        | "inquiry_closed"
+        | "needs_response"
+        | "under_review"
+        | "won"
+        | "lost"
+        | "prevented"
+        | "other"
+        | (string & {}))
+        | (null));
+    /**
+     * Recorded time of the current status. On first observation this is the dispute creation time.
+     * Later status changes use the provider event time when available, or the time Flint observed
+     * the change. This may not be the exact decision or submission time. anyOf[1] (Value): string.
+     * Recorded time of the current status. On first observation this is the dispute creation time.
+     * Later status changes use the provider event time when available, or the time Flint observed
+     * the change. This may not be the exact decision or submission time. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "status_changed_at"?: ((string) | (null));
+    /**
+     * Lifecycle actions Flint accepts now. Evaluated when the dispute is read; in a webhook
+     * payload, as of when Flint recorded the change. It turns empty once evidence_due_at has
+     * passed, with no event. [] enum: "accept". anyOf[1] (Value): Array of string. Lifecycle
+     * actions Flint accepts now. Evaluated when the dispute is read; in a webhook payload, as of
+     * when Flint recorded the change. It turns empty once evidence_due_at has passed, with no
+     * event. [] enum: "accept". anyOf[1][] (Value): string. Value enum: "accept". anyOf[2]
+     * (Value): null.
+     */
+    "supported_actions"?: ((Array<"accept" | (string & {})>) | (null));
+    /**
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+};
+/** A response containing `Dispute` data. */
+export type DisputeResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A challenge to a
+     * collected payment.
+     */
+    "data": Dispute;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * A session for responding to a dispute in the browser, with the `dispute_id` and a short-lived
+ * `client_session` for the embedded response component.
+ */
+export type DisputeResponseSession = {
+    /**
+     * The browser session for the response component. It appears only in this response, never on
+     * the dispute, in lists, or in webhooks. Browser session for responding to a dispute, with its
+     * expiry and the Stripe details needed to load the embedded response component.
+     */
+    "client_session": DisputeResponseSessionClientSession;
+    /** ID of the dispute the session is for. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD". */
+    "dispute_id": string;
+};
+/**
+ * Browser session for responding to a dispute, with its expiry and the Stripe details needed to
+ * load the embedded response component.
+ */
+export type DisputeResponseSessionClientSession = {
+    /** Time the browser session expires. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at": string;
+    /**
+     * What the browser needs to load Stripe's embedded dispute component. Stripe details for the
+     * embedded dispute response component: the publishable key, an account session, and the
+     * components to render.
+     */
+    "stripe": DisputeResponseSessionStripe;
+};
+/** A response containing `DisputeResponseSession` data. */
+export type DisputeResponseSessionResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A session for responding
+     * to a dispute in the browser, with the `dispute_id` and a short-lived `client_session` for
+     * the embedded response component.
+     */
+    "data": DisputeResponseSession;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * Stripe details for the embedded dispute response component: the publishable key, an account
+ * session, and the components to render.
+ */
+export type DisputeResponseSessionStripe = {
+    /**
+     * The Stripe account session that lets the component load. Its `client_secret` is single use.
+     * Single-use account session secret and the Stripe.js call that uses it to load the embedded
+     * dispute response component.
+     */
+    "account_session": DisputeResponseSessionStripeAccountSession;
+    /**
+     * The components to render. Always one entry. minItems: 1. maxItems: 1. [] (Value): {@link
+     * DisputeResponseSessionStripeComponent}. An embedded Stripe component to render for the
+     * dispute response session, with the payment reference to pass to it.
+     */
+    "components": Array<DisputeResponseSessionStripeComponent>;
+    /** Stripe publishable key to pass to `loadConnectAndInitialize`. */
+    "publishable_key": string;
+};
 /**
  * Single-use account session secret and the Stripe.js call that uses it to load the embedded
  * dispute response component.
@@ -7041,13 +7428,6 @@ export type ErrorDetail = {
      */
     "payment_option"?: "card" | "apple_pay" | "google_pay" | "affirm" | "ach_debit" | (string & {});
     /**
-     * RFC 3339 timestamp in UTC when new account payout terms end on ACTION_NOT_ALLOWED with
-     * reason payout_frequency or payout_delay. Sent at second precision. Choose an allowed
-     * schedule or delay, or make the change after this time. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "payout_terms_expires_at"?: string;
-    /**
      * RFC 3339 timestamp when the previous signing key expires on ACTION_NOT_ALLOWED with reason
      * in_progress. Retry after this time, or revoke the current key before rotating if it leaked.
      * Format: date-time. Example: "2026-08-02T16:00:00Z".
@@ -7078,18 +7458,18 @@ export type ErrorDetail = {
      * package_empty, paid_period_required, payload_expired, payment_attempts_exhausted,
      * payment_collected, payment_disputed, payment_method_not_reusable, payment_method_required,
      * payment_required, payment_split_consent_required, payout_defaults_managed_externally,
-     * payout_delay, payout_frequency, period_end_unavailable, plan_change_scheduled,
-     * platform_capability_inactive, platform_fee_consent_required, platform_onboarding_required,
-     * platform_pending_review, platform_rejected, prepaid_deliveries_remaining,
-     * previous_refund_failed, provider_action_unsupported, quantity_not_carried,
-     * quantity_unavailable, reader_offline, reader_type_not_supported, reader_unavailable,
-     * reconciliation_required, refund_created, refund_unavailable, refund_window_expired,
-     * restricted, return_checkout, return_owned, return_tax_mismatch, sales_not_started,
-     * sandbox_reset_failed, secret_not_issued, seller_not_ready, simulated_reader_required,
-     * status_not_reached, stock_at_risk, store_credit_unavailable, subscription_owned,
-     * subscription_terms_locked, tax_destination_committed, terminal_status, test_event,
-     * trial_in_progress, unsupported_state, variant_not_targeted, verification_required. When code
-     * is ALREADY_EXISTS, one of: dashboard_sign_in_required, device_reader_already_exists,
+     * period_end_unavailable, plan_change_scheduled, platform_capability_inactive,
+     * platform_fee_consent_required, platform_onboarding_required, platform_pending_review,
+     * platform_rejected, prepaid_deliveries_remaining, previous_refund_failed,
+     * provider_action_unsupported, quantity_not_carried, quantity_unavailable, reader_offline,
+     * reader_type_not_supported, reader_unavailable, reconciliation_required, refund_created,
+     * refund_unavailable, refund_window_expired, restricted, return_checkout, return_owned,
+     * return_tax_mismatch, sales_not_started, sandbox_reset_failed, secret_not_issued,
+     * seller_not_ready, simulated_reader_required, status_not_reached, stock_at_risk,
+     * store_credit_unavailable, subscription_owned, subscription_terms_locked,
+     * tax_destination_committed, terminal_status, test_event, trial_in_progress,
+     * unsupported_state, variant_not_targeted, verification_required. When code is ALREADY_EXISTS,
+     * one of: dashboard_sign_in_required, device_reader_already_exists,
      * hardware_fingerprint_already_exists. When code is CONCURRENT_MODIFICATION, one of:
      * credit_note_refund_retry_exhausted. When code is DELIVERY_REQUOTE_REQUIRED, one of:
      * calculation_expired, caller_rates_required, destination_changed, input_required,
@@ -7112,23 +7492,24 @@ export type ErrorDetail = {
      * one of: repair_required. When code is INVALID_CREDENTIAL, one of: audience_mismatch,
      * expired, malformed, mode_mismatch, revoked, session_ended, unknown, wrong_credential_type.
      * When code is INVALID_REQUEST, one of: image_fetch_failed, image_format_unsupported,
-     * image_too_large, image_url_invalid. When code is INVENTORY_INSUFFICIENT, one of:
-     * backorder_limit_reached, location_ineligible, location_limit. When code is LIMIT_EXCEEDED,
-     * one of: buyer_daily, card_balance, card_daily, insufficient_available_value,
-     * merchant_adjustments_daily, merchant_imports_daily, order_edit_balance_due,
-     * rejected_entries. When code is LIMIT_REACHED, one of: active_imports, active_readers,
-     * checkout_tax_calculations, consecutive_skips, customer_tax_exemptions, daily_demo_sessions,
-     * daily_gift_card_purchases, delivery_selection_replacements, enabled_risk_rules,
-     * external_paid_orders, image_storage, license_key_activations, merchant_signups,
-     * monthly_tax_calculations, notification_contact_confirmations, notification_contacts,
-     * owned_merchants, partner_app_credentials, partner_app_install_links,
-     * payment_intents_per_order, payment_link_completions, payment_retries_per_period,
-     * pending_reports, price_list_prices, product_variants, reader_declines_per_payment,
-     * receipt_recipients, sandbox_email_recipients, saved_card_codes, shops,
-     * test_clock_subscriptions, verification_attempts, verification_codes, webhook_event_streams,
-     * webhook_listener_signatures_daily, workload_identities. When code is MERCHANT_NOT_READY, one
-     * of: account_rejected, account_sessions_unavailable, account_setup_repair_required,
-     * account_setup_unavailable, billing_suspended, business_address_required, capability_blocked,
+     * image_source_not_public, image_too_large, image_url_invalid. When code is
+     * INVENTORY_INSUFFICIENT, one of: backorder_limit_reached, location_ineligible,
+     * location_limit. When code is LIMIT_EXCEEDED, one of: buyer_daily, card_balance, card_daily,
+     * insufficient_available_value, merchant_adjustments_daily, merchant_imports_daily,
+     * order_edit_balance_due, rejected_entries. When code is LIMIT_REACHED, one of:
+     * active_imports, active_readers, checkout_tax_calculations, consecutive_skips,
+     * customer_tax_exemptions, daily_demo_sessions, daily_gift_card_purchases,
+     * delivery_selection_replacements, enabled_risk_rules, external_paid_orders, image_storage,
+     * license_key_activations, merchant_signups, monthly_tax_calculations,
+     * notification_contact_confirmations, notification_contacts, owned_merchants,
+     * partner_app_credentials, partner_app_install_links, payment_intents_per_order,
+     * payment_link_completions, payment_retries_per_period, pending_reports, price_list_prices,
+     * product_variants, reader_declines_per_payment, receipt_recipients, sandbox_email_recipients,
+     * saved_card_codes, shops, test_clock_subscriptions, verification_attempts,
+     * verification_codes, webhook_event_streams, webhook_listener_signatures_daily,
+     * workload_identities. When code is MERCHANT_NOT_READY, one of: account_rejected,
+     * account_sessions_unavailable, account_setup_repair_required, account_setup_unavailable,
+     * billing_suspended, business_address_required, capability_blocked, capability_not_active,
      * capability_not_requested, capability_pending, capability_unavailable,
      * default_environment_required, disabled_by_merchant_settings, disabled_by_platform_policy,
      * merchant_account_action_required, merchant_payments_disabled, onboarding_required,
@@ -7143,8 +7524,8 @@ export type ErrorDetail = {
      * delivery_selection_materializing, reader_busy, reader_screen_clear_unresolved,
      * sandbox_resetting. When code is PAYMENT_OPTION_UNAVAILABLE, one of: action_window_too_short,
      * amount_out_of_range, bounded_inventory_guarantee_not_supported, capability_blocked,
-     * capability_pending, disabled_by_merchant_settings, disabled_by_platform_policy,
-     * merchant_account_action_required, merchant_payments_disabled,
+     * capability_not_active, capability_pending, disabled_by_merchant_settings,
+     * disabled_by_platform_policy, merchant_account_action_required, merchant_payments_disabled,
      * payment_account_context_invalid, payment_account_setup_incomplete,
      * payment_option_access_not_provisioned, payment_option_activation_pending,
      * payment_option_not_available, payment_option_not_in_plan, platform_funding_unavailable,
@@ -7168,9 +7549,9 @@ export type ErrorDetail = {
      * "bank_return_not_contestable", "billing_suspended",
      * "bounded_inventory_guarantee_not_supported", "business_address_required",
      * "buy_item_missing", "buyer_daily", "calculation_expired", "caller_rates_required",
-     * "cancellation_scheduled", "capability_blocked", "capability_not_requested",
-     * "capability_pending", "capability_unavailable", "card_balance", "card_daily",
-     * "card_payments_in_progress", "checkout_launch_token_restricted",
+     * "cancellation_scheduled", "capability_blocked", "capability_not_active",
+     * "capability_not_requested", "capability_pending", "capability_unavailable", "card_balance",
+     * "card_daily", "card_payments_in_progress", "checkout_launch_token_restricted",
      * "checkout_recovery_attempt_mismatch", "checkout_recovery_restricted",
      * "checkout_session_order_mismatch", "checkout_session_payment_required",
      * "checkout_tax_calculations", "choice_group_unavailable", "code_invalid", "code_required",
@@ -7191,13 +7572,13 @@ export type ErrorDetail = {
      * "field_locked", "final_sale", "first_period_unpaid", "frozen_at_not_later",
      * "full_access_required", "funded_by_exchange", "gift_card_tender_ineligible",
      * "hardware_fingerprint_already_exists", "holds_refunded_units", "image_fetch_failed",
-     * "image_format_unsupported", "image_ingestion_restart_required", "image_storage",
-     * "image_too_large", "image_url_invalid", "in_progress", "inactive", "input_required",
-     * "install_scope_not_granted", "insufficient_available_value", "inventory_wait",
-     * "invoice_collection_unavailable", "invoice_finalized", "issuer_unavailable",
-     * "jwt_signing_not_enabled", "license_key_activations", "linked_key_not_allowed",
-     * "live_mode_required", "location_ineligible", "location_limit", "malformed",
-     * "managed_by_owner", "managed_externally", "max_promotions_reached",
+     * "image_format_unsupported", "image_ingestion_restart_required", "image_source_not_public",
+     * "image_storage", "image_too_large", "image_url_invalid", "in_progress", "inactive",
+     * "input_required", "install_scope_not_granted", "insufficient_available_value",
+     * "inventory_wait", "invoice_collection_unavailable", "invoice_finalized",
+     * "issuer_unavailable", "jwt_signing_not_enabled", "license_key_activations",
+     * "linked_key_not_allowed", "live_mode_required", "location_ineligible", "location_limit",
+     * "malformed", "managed_by_owner", "managed_externally", "max_promotions_reached",
      * "merchant_access_required", "merchant_account_action_required",
      * "merchant_adjustments_daily", "merchant_credential_required",
      * "merchant_hosted_customer_accounts", "merchant_imports_daily", "merchant_managed_email",
@@ -7219,36 +7600,35 @@ export type ErrorDetail = {
      * "payment_option_access_not_provisioned", "payment_option_activation_pending",
      * "payment_option_not_available", "payment_option_not_in_plan", "payment_required",
      * "payment_retries_per_period", "payment_split_consent_required",
-     * "payment_splits_unavailable", "payout_defaults_managed_externally", "payout_delay",
-     * "payout_frequency", "pending_reports", "period_end_unavailable", "plan_change_scheduled",
-     * "platform_capability_inactive", "platform_fee_consent_required",
-     * "platform_funding_unavailable", "platform_onboarding_required", "platform_pending_review",
-     * "platform_rejected", "platform_review", "prepaid_deliveries_remaining",
-     * "previous_refund_failed", "price_list_prices", "pricing_amount_below_minimum",
-     * "pricing_fee_at_or_above_amount", "pricing_not_authorized", "pricing_not_configured",
-     * "processing_not_enabled", "processing_restricted", "processor_not_configured",
-     * "processor_unavailable", "product_variants", "proof_rejected", "proof_required",
-     * "provider_action_unsupported", "provisioning", "quantity_not_carried",
-     * "quantity_unavailable", "quote_expired", "quote_revoked", "quote_stale",
-     * "rate_callback_failed", "rate_unavailable", "reader_busy", "reader_declines_per_payment",
-     * "reader_offline", "reader_screen_clear_unresolved", "reader_type_not_supported",
-     * "reader_unavailable", "receipt_recipients", "reconciliation_required",
-     * "recurrence_completed", "refund_created", "refund_unavailable", "refund_window_expired",
-     * "rejected_entries", "repair_required", "request_blocked", "requirements_due",
-     * "resource_in_different_environment", "restricted", "return_checkout", "return_owned",
-     * "return_tax_mismatch", "revoked", "risk_action_unsupported", "role_not_assignable",
-     * "sales_not_started", "sandbox_email_recipients", "sandbox_not_accessible",
-     * "sandbox_reset_failed", "sandbox_resetting", "sandbox_selection_forbidden",
-     * "saved_card_codes", "scope_not_granted", "scope_not_held", "secret_not_issued",
-     * "selected_by_active_variants", "selection_changed", "selection_expired",
-     * "self_role_edit_forbidden", "seller_not_ready", "seller_origin_unsupported",
-     * "session_ended", "shops", "simulated_reader_required", "status_not_reached",
-     * "stock_at_risk", "store_credit_unavailable", "subscription_balance_due",
-     * "subscription_owned", "subscription_payment_pending", "subscription_renewal",
-     * "subscription_terms_locked", "superseded", "superseded_by_better_offer",
-     * "superseded_by_higher_priority", "tax_callback_failed", "tax_category_required",
-     * "tax_destination_committed", "template_not_configured", "terminal_status",
-     * "test_clock_subscriptions", "test_event", "test_mode_required",
+     * "payment_splits_unavailable", "payout_defaults_managed_externally", "pending_reports",
+     * "period_end_unavailable", "plan_change_scheduled", "platform_capability_inactive",
+     * "platform_fee_consent_required", "platform_funding_unavailable",
+     * "platform_onboarding_required", "platform_pending_review", "platform_rejected",
+     * "platform_review", "prepaid_deliveries_remaining", "previous_refund_failed",
+     * "price_list_prices", "pricing_amount_below_minimum", "pricing_fee_at_or_above_amount",
+     * "pricing_not_authorized", "pricing_not_configured", "processing_not_enabled",
+     * "processing_restricted", "processor_not_configured", "processor_unavailable",
+     * "product_variants", "proof_rejected", "proof_required", "provider_action_unsupported",
+     * "provisioning", "quantity_not_carried", "quantity_unavailable", "quote_expired",
+     * "quote_revoked", "quote_stale", "rate_callback_failed", "rate_unavailable", "reader_busy",
+     * "reader_declines_per_payment", "reader_offline", "reader_screen_clear_unresolved",
+     * "reader_type_not_supported", "reader_unavailable", "receipt_recipients",
+     * "reconciliation_required", "recurrence_completed", "refund_created", "refund_unavailable",
+     * "refund_window_expired", "rejected_entries", "repair_required", "request_blocked",
+     * "requirements_due", "resource_in_different_environment", "restricted", "return_checkout",
+     * "return_owned", "return_tax_mismatch", "revoked", "risk_action_unsupported",
+     * "role_not_assignable", "sales_not_started", "sandbox_email_recipients",
+     * "sandbox_not_accessible", "sandbox_reset_failed", "sandbox_resetting",
+     * "sandbox_selection_forbidden", "saved_card_codes", "scope_not_granted", "scope_not_held",
+     * "secret_not_issued", "selected_by_active_variants", "selection_changed",
+     * "selection_expired", "self_role_edit_forbidden", "seller_not_ready",
+     * "seller_origin_unsupported", "session_ended", "shops", "simulated_reader_required",
+     * "status_not_reached", "stock_at_risk", "store_credit_unavailable",
+     * "subscription_balance_due", "subscription_owned", "subscription_payment_pending",
+     * "subscription_renewal", "subscription_terms_locked", "superseded",
+     * "superseded_by_better_offer", "superseded_by_higher_priority", "tax_callback_failed",
+     * "tax_category_required", "tax_destination_committed", "template_not_configured",
+     * "terminal_status", "test_clock_subscriptions", "test_event", "test_mode_required",
      * "transaction_purpose_unresolved", "transport_mismatch", "trial_in_progress", "unknown",
      * "unknown_type", "unsupported_state", "variant_not_targeted", "verification_attempts",
      * "verification_codes", "verification_required", "webhook_event_streams",
@@ -7281,6 +7661,7 @@ export type ErrorDetail = {
         | "caller_rates_required"
         | "cancellation_scheduled"
         | "capability_blocked"
+        | "capability_not_active"
         | "capability_not_requested"
         | "capability_pending"
         | "capability_unavailable"
@@ -7353,6 +7734,7 @@ export type ErrorDetail = {
         | "image_fetch_failed"
         | "image_format_unsupported"
         | "image_ingestion_restart_required"
+        | "image_source_not_public"
         | "image_storage"
         | "image_too_large"
         | "image_url_invalid"
@@ -7442,8 +7824,6 @@ export type ErrorDetail = {
         | "payment_split_consent_required"
         | "payment_splits_unavailable"
         | "payout_defaults_managed_externally"
-        | "payout_delay"
-        | "payout_frequency"
         | "pending_reports"
         | "period_end_unavailable"
         | "plan_change_scheduled"
@@ -8315,6 +8695,13 @@ export type ExpandedOrderSummary = {
      * order. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D".
      */
     "governing_delivery_selection_id": string | null;
+    /**
+     * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
+     * after the day it was issued. It follows the invoice, so it changes without advancing the
+     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
+     * invoice due on receipt, and an invoice that is paid, credited or written off.
+     */
+    "is_on_payment_terms"?: boolean;
     /** Stable identifier of the expanded order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
     "order_id": string;
     /** Human-readable order number for receipts and merchant reference. */
@@ -8452,6 +8839,18 @@ export type ExpandedOrderSummaryPreviousAttributes = {
      * (Value): null.
      */
     "governing_delivery_selection_id"?: ((string) | (null));
+    /**
+     * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
+     * after the day it was issued. It follows the invoice, so it changes without advancing the
+     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
+     * invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[1]
+     * (Value): boolean. Whether the order is on payment terms: its invoice is issued, has a
+     * balance, and was due after the day it was issued. It follows the invoice, so it changes
+     * without advancing the order's `version`. `false` for an order with no invoice, a draft or
+     * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+     * off. anyOf[2] (Value): null.
+     */
+    "is_on_payment_terms"?: ((boolean) | (null));
     /**
      * Stable identifier of the expanded order. anyOf[1] (Value): string. Stable identifier of the
      * expanded order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
@@ -9127,9 +9526,9 @@ export type ExpandedPaymentMethodSummary = {
     /**
      * Whether the payment method can be charged. Treat any value other than active as not
      * chargeable, including values added later. Value enum: "pending", "active", "expired",
-     * "archived", "failed".
+     * "archived", "failed", "locked".
      */
-    "status": "pending" | "active" | "expired" | "archived" | "failed" | (string & {});
+    "status": "pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {});
     /** Kind of payment method. Value enum: "card". */
     "type": "card" | (string & {});
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
@@ -9160,11 +9559,12 @@ export type ExpandedPaymentMethodSummaryPreviousAttributes = {
     /**
      * Whether the payment method can be charged. Treat any value other than active as not
      * chargeable, including values added later. Value enum: "pending", "active", "expired",
-     * "archived", "failed". anyOf[1] (Value): string. Whether the payment method can be charged.
-     * Treat any value other than active as not chargeable, including values added later. Value
-     * enum: "pending", "active", "expired", "archived", "failed". anyOf[2] (Value): null.
+     * "archived", "failed", "locked". anyOf[1] (Value): string. Whether the payment method can be
+     * charged. Treat any value other than active as not chargeable, including values added later.
+     * Value enum: "pending", "active", "expired", "archived", "failed", "locked". anyOf[2]
+     * (Value): null.
      */
-    "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | (string & {})) | (null));
+    "status"?: (("pending" | "active" | "expired" | "archived" | "failed" | "locked" | (string & {})) | (null));
     /**
      * Kind of payment method. Value enum: "card". anyOf[1] (Value): string. Kind of payment
      * method. Value enum: "card". anyOf[2] (Value): null.
@@ -9717,373 +10117,4 @@ export type ExpandedSubscriptionPlanSummary = {
     "trial_period_days"?: number;
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
     "updated_at"?: string;
-};
-export type ExpandedSubscriptionPlanSummaryPreviousAttributes = {
-    /**
-     * Unit of the plan's default billing period. Read with `billing_interval_count`: monthly with
-     * a count of 3 bills every three months. A new subscription starts on the pair the buyer chose
-     * from `billing_interval_options`, or on this one when they chose none. Value enum: "daily",
-     * "weekly", "monthly", "yearly". anyOf[1] (Value): string. Unit of the plan's default billing
-     * period. Read with `billing_interval_count`: monthly with a count of 3 bills every three
-     * months. A new subscription starts on the pair the buyer chose from
-     * `billing_interval_options`, or on this one when they chose none. Value enum: "daily",
-     * "weekly", "monthly", "yearly". anyOf[2] (Value): null.
-     */
-    "billing_interval"?: (("daily" | "weekly" | "monthly" | "yearly" | (string & {})) | (null));
-    /**
-     * Number of `billing_interval` units between charges on the plan's default pair. anyOf[1]
-     * (Value): integer. Number of `billing_interval` units between charges on the plan's default
-     * pair. Format: int32. anyOf[2] (Value): null.
-     */
-    "billing_interval_count"?: ((number) | (null));
-    /**
-     * Offered billing interval and count pairs, including the plan's default pair. Prices of lines
-     * that ship are per delivery. Each option charges for all deliveries in its period. Use
-     * separate plans or promotions for different prices per interval. anyOf[1] (Value): Array of
-     * {@link SubscriptionIntervalOptionPreviousAttributes}. Offered billing interval and count
-     * pairs, including the plan's default pair. Prices of lines that ship are per delivery. Each
-     * option charges for all deliveries in its period. Use separate plans or promotions for
-     * different prices per interval. maxItems: 12. uniqueItems: true. anyOf[1][] (Value): {@link
-     * SubscriptionIntervalOptionPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "billing_interval_options"?: ((Array<SubscriptionIntervalOptionPreviousAttributes>) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
-     */
-    "currency"?: ((string) | (null));
-    /**
-     * Description of the plan. Omitted when none is set. anyOf[1] (Value): string. Description of
-     * the plan. Omitted when none is set. anyOf[2] (Value): null.
-     */
-    "description"?: ((string) | (null));
-    /**
-     * The lines a subscription on this plan bills each period, in the order you set them. Flint
-     * copied each catalog line's details from the catalog when it added the line. anyOf[1]
-     * (Value): Array of {@link SubscriptionPlanLineItemPreviousAttributes}. The lines a
-     * subscription on this plan bills each period, in the order you set them. Flint copied each
-     * catalog line's details from the catalog when it added the line. anyOf[1][] (Value): {@link
-     * SubscriptionPlanLineItemPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "line_items"?: ((Array<SubscriptionPlanLineItemPreviousAttributes>) | (null));
-    /**
-     * Name of the plan. Buyers see it at checkout and on their subscription. anyOf[1] (Value):
-     * string. Name of the plan. Buyers see it at checkout and on their subscription. anyOf[2]
-     * (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * One-time fee charged with the first payment of a new subscription, except one that continues
-     * an imported paid period. Omitted when the plan has no setup fee. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "setup_fee_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Active plans accept new signups. Inactive plans refuse new signups with ACTION_NOT_ALLOWED
-     * while existing subscriptions keep renewing. Archived plans are read-only and their status is
-     * set only by DELETE /v1/subscription-plans/{subscription_plan_id}. Value enum: "active",
-     * "inactive", "archived". anyOf[1] (Value): string. Active plans accept new signups. Inactive
-     * plans refuse new signups with ACTION_NOT_ALLOWED while existing subscriptions keep renewing.
-     * Archived plans are read-only and their status is set only by DELETE
-     * /v1/subscription-plans/{subscription_plan_id}. Value enum: "active", "inactive", "archived".
-     * anyOf[2] (Value): null.
-     */
-    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-    /**
-     * Unique identifier for this subscription plan, prefixed `plan_`. anyOf[1] (Value): string.
-     * Unique identifier for this subscription plan, prefixed `plan_`. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV". anyOf[2] (Value): null.
-     */
-    "subscription_plan_id"?: ((string) | (null));
-    /**
-     * Days of free trial before the first recurring charge. Omitted or 0 when the plan has no
-     * trial. anyOf[1] (Value): integer. Days of free trial before the first recurring charge.
-     * Omitted or 0 when the plan has no trial. Format: int32. anyOf[2] (Value): null.
-     */
-    "trial_period_days"?: ((number) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-};
-/**
- * A subscription's summary fields, including status, billing period, and next billing time,
- * returned when the subscription is expanded.
- */
-export type ExpandedSubscriptionSummary = {
-    /**
-     * Day of the month used for monthly and yearly billing in the subscription's billing timezone.
-     * Applies only to Flint-owned schedules; 0 when no anchor day is set. Format: int32.
-     */
-    "billing_anchor_day": number;
-    /** True when the subscription is scheduled to cancel instead of renewing. */
-    "cancel_at_period_end": boolean;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "current_period_end_at"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "current_period_start_at"?: string;
-    /** The customer this subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". */
-    "customer_id": string;
-    /**
-     * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only
-     * while a trialing or active subscription has a billing date and isn't set to cancel at the
-     * end of its period. Absent when no renewal is scheduled: a subscription in its final billing
-     * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due
-     * one reports the failed billing date in missed_billing_at and retries at next_retry_at, an
-     * incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to
-     * cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports
-     * is_awaiting_billing_schedule. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "next_billing_at"?: string;
-    /**
-     * Where the subscription is in its lifecycle. Each value says what it means. Value enum:
-     * "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled".
-     */
-    "status": "trialing"
-        | "active"
-        | "paused"
-        | "past_due"
-        | "canceled"
-        | "incomplete"
-        | "scheduled"
-        | (string & {});
-    /**
-     * Unique identifier for this subscription, prefixed `sub_`. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-    /**
-     * ID of the subscription plan the terms come from. An empty string when `terms_type` is
-     * `subscription_offer`. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id": string;
-    /**
-     * Merchant lifecycle actions accepted by the subscription's current state. Always present with
-     * merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew",
-     * "change_plan", "change_quantity". [] (Value): string. Value enum: "cancel", "pause",
-     * "resume", "skip_cycle", "renew", "change_plan", "change_quantity".
-     */
-    "supported_actions"?: Array<"cancel"
-        | "pause"
-        | "resume"
-        | "skip_cycle"
-        | "renew"
-        | "change_plan"
-        | "change_quantity"
-        | (string & {})>;
-    /**
-     * Terms come from the subscription plan in subscription_plan_id, or from subscription offers
-     * identified on each offer line by subscription_offer_id. Value enum: "subscription_plan",
-     * "subscription_offer".
-     */
-    "terms_type": "subscription_plan" | "subscription_offer" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at"?: string;
-};
-export type ExpandedSubscriptionSummaryPreviousAttributes = {
-    /**
-     * Day of the month used for monthly and yearly billing in the subscription's billing timezone.
-     * Applies only to Flint-owned schedules; 0 when no anchor day is set. anyOf[1] (Value):
-     * integer. Day of the month used for monthly and yearly billing in the subscription's billing
-     * timezone. Applies only to Flint-owned schedules; 0 when no anchor day is set. Format: int32.
-     * anyOf[2] (Value): null.
-     */
-    "billing_anchor_day"?: ((number) | (null));
-    /**
-     * True when the subscription is scheduled to cancel instead of renewing. anyOf[1] (Value):
-     * boolean. True when the subscription is scheduled to cancel instead of renewing. anyOf[2]
-     * (Value): null.
-     */
-    "cancel_at_period_end"?: ((boolean) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "current_period_end_at"?: ((string) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "current_period_start_at"?: ((string) | (null));
-    /**
-     * The customer this subscription bills. anyOf[1] (Value): string. The customer this
-     * subscription bills. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD". anyOf[2] (Value): null.
-     */
-    "customer_id"?: ((string) | (null));
-    /**
-     * When Flint next starts a scheduled renewal charge, as an RFC3339 timestamp. Present only
-     * while a trialing or active subscription has a billing date and isn't set to cancel at the
-     * end of its period. Absent when no renewal is scheduled: a subscription in its final billing
-     * cycle ends at expires_at, a paused subscription resumes at scheduled_resume_at, a past_due
-     * one reports the failed billing date in missed_billing_at and retries at next_retry_at, an
-     * incomplete one retries at next_retry_at, a scheduled start begins at starts_at, one set to
-     * cancel ends at scheduled_cancel_at, and an external schedule awaiting a date reports
-     * is_awaiting_billing_schedule. anyOf[1] (Value): string. When Flint next starts a scheduled
-     * renewal charge, as an RFC3339 timestamp. Present only while a trialing or active
-     * subscription has a billing date and isn't set to cancel at the end of its period. Absent
-     * when no renewal is scheduled: a subscription in its final billing cycle ends at expires_at,
-     * a paused subscription resumes at scheduled_resume_at, a past_due one reports the failed
-     * billing date in missed_billing_at and retries at next_retry_at, an incomplete one retries at
-     * next_retry_at, a scheduled start begins at starts_at, one set to cancel ends at
-     * scheduled_cancel_at, and an external schedule awaiting a date reports
-     * is_awaiting_billing_schedule. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
-     * (Value): null.
-     */
-    "next_billing_at"?: ((string) | (null));
-    /**
-     * Where the subscription is in its lifecycle. Each value says what it means. Value enum:
-     * "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled". anyOf[1]
-     * (Value): string. Where the subscription is in its lifecycle. Each value says what it means.
-     * Value enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
-     * "scheduled". anyOf[2] (Value): null.
-     */
-    "status"?: (("trialing"
-        | "active"
-        | "paused"
-        | "past_due"
-        | "canceled"
-        | "incomplete"
-        | "scheduled"
-        | (string & {}))
-        | (null));
-    /**
-     * Unique identifier for this subscription, prefixed `sub_`. anyOf[1] (Value): string. Unique
-     * identifier for this subscription, prefixed `sub_`. Example:
-     * "sub_01KEZF7C00BVRE8YDBXQB74BBM". anyOf[2] (Value): null.
-     */
-    "subscription_id"?: ((string) | (null));
-    /**
-     * ID of the subscription plan the terms come from. An empty string when `terms_type` is
-     * `subscription_offer`. anyOf[1] (Value): string. ID of the subscription plan the terms come
-     * from. An empty string when `terms_type` is `subscription_offer`. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV". anyOf[2] (Value): null.
-     */
-    "subscription_plan_id"?: ((string) | (null));
-    /**
-     * Merchant lifecycle actions accepted by the subscription's current state. Always present with
-     * merchant credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew",
-     * "change_plan", "change_quantity". anyOf[1] (Value): Array of string. Merchant lifecycle
-     * actions accepted by the subscription's current state. Always present with merchant
-     * credentials. [] enum: "cancel", "pause", "resume", "skip_cycle", "renew", "change_plan",
-     * "change_quantity". anyOf[1][] (Value): string. Value enum: "cancel", "pause", "resume",
-     * "skip_cycle", "renew", "change_plan", "change_quantity". anyOf[2] (Value): null.
-     */
-    "supported_actions"?: ((Array<"cancel"
-        | "pause"
-        | "resume"
-        | "skip_cycle"
-        | "renew"
-        | "change_plan"
-        | "change_quantity"
-        | (string & {})>)
-        | (null));
-    /**
-     * Terms come from the subscription plan in subscription_plan_id, or from subscription offers
-     * identified on each offer line by subscription_offer_id. Value enum: "subscription_plan",
-     * "subscription_offer". anyOf[1] (Value): string. Terms come from the subscription plan in
-     * subscription_plan_id, or from subscription offers identified on each offer line by
-     * subscription_offer_id. Value enum: "subscription_plan", "subscription_offer". anyOf[2]
-     * (Value): null.
-     */
-    "terms_type"?: (("subscription_plan" | "subscription_offer" | (string & {})) | (null));
-    /**
-     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-};
-/** Records fulfillment failure and explicitly releases or preserves the allocated quantities. */
-export type FailFulfillmentRequest = {
-    /**
-     * Whether to send or suppress the buyer notification for this action. Value enum: "send",
-     * "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress" | (string & {});
-    /** Resource version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
-     * evidence. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string;
-    /**
-     * Your internal note explaining this transition. Not included in buyer emails. minLength: 1.
-     * maxLength: 500.
-     */
-    "reason_message"?: string;
-    /**
-     * Whether the failed fulfillment releases its quantities for another fulfillment. false
-     * preserves the allocation.
-     */
-    "release_quantity": boolean;
-};
-/** Records fulfillment failure and explicitly releases or preserves the allocated quantities. */
-export type FailFulfillmentRequestInput = {
-    /**
-     * Whether to send or suppress the buyer notification for this action. Value enum: "send",
-     * "suppress".
-     */
-    "buyer_notification_behavior"?: "send" | "suppress";
-    /** Resource version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * When the action occurred, as an RFC 3339 timestamp. On complete, also records completion
-     * evidence. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "occurred_at"?: string | globalThis.Date;
-    /**
-     * Your internal note explaining this transition. Not included in buyer emails. minLength: 1.
-     * maxLength: 500.
-     */
-    "reason_message"?: string;
-    /**
-     * Whether the failed fulfillment releases its quantities for another fulfillment. false
-     * preserves the allocation.
-     */
-    "release_quantity": boolean;
-};
-/**
- * Merchant-only evidence from one failed payment attempt. Fields absent from the original attempt
- * are omitted.
- */
-export type FailedPaymentAttempt = {
-    /** Email used for risk evaluation at admission. */
-    "buyer_email"?: string;
-    /**
-     * Canonical buyer IP stored at admission. API-key relays must supply a trusted
-     * buyer_ip_address.
-     */
-    "buyer_ip_address"?: string;
-    /** Card brand recorded before authorization, when available. */
-    "card_brand"?: string;
-    /** Card issuing country, when provided by the processor. Not the buyer IP's country. */
-    "card_country"?: string;
-    /**
-     * Merchant/environment-scoped fingerprint used by risk card-fingerprint lists. Never a raw
-     * provider fingerprint.
-     */
-    "card_fingerprint"?: string;
-    /** Last four card digits recorded before authorization. Not a unique card identity. */
-    "card_last4"?: string;
-    /** UTC time the attempt was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** Stable decline code recorded for this attempt. */
-    "decline_code": string;
-    /** Identity of the failed attempt. Example: "pia_01KEZF7C00CGGHWWR7KPCGNJRM". */
-    "payment_attempt_id": string;
-    /** Shop that created the order, when present. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
-    "shop_id"?: string;
 };

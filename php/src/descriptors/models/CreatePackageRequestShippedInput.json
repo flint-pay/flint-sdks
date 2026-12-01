@@ -1,1 +1,1 @@
-{"shared":"CreatePackageRequestShipped","dependencies":["CreatePackageItemRequest","CreatePackageRequestShipped","DimensionsRequest","MetadataRequest","ReturnShipmentLineItemAllocationRequest","SharedCodec528","WeightRequest"]}
+{"shared":"CreatePackageRequestShipped","dependencies":["CreatePackageItemRequest","CreatePackageRequestShipped","DimensionsRequest","MetadataRequest","ReturnShipmentLineItemAllocationRequest","SharedCodec529","WeightRequest"]}

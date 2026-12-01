@@ -1,4 +1,5 @@
 import type {
+    CheckoutRedirectsRequestInput,
     CheckoutBuyerFields,
     CheckoutCustomTextConfig,
     CheckoutPaymentConfig,
@@ -11,13 +12,11 @@ import type {
     CheckoutPaymentConfigRequestInput,
     CheckoutPrefillRequestInput,
     CheckoutPromotionConfigRequestInput,
-    CheckoutRedirectsRequestInput,
     CheckoutQuickPayItemRequest,
     CheckoutQuickPayItemRequestInput
 } from './types-6.js';
 import type {
     CheckoutTipConfig,
-    CheckoutTipConfigRequestInput,
     CheckoutTaxConfig,
     CheckoutTaxConfigRequestInput,
     CheckoutSubscriptionTermsRequest,
@@ -27,28 +26,25 @@ import type {
     CustomFieldRequest,
     CustomFieldRequestInput,
     CustomerImportEntryRequest,
-    CustomerImportEntryRequestInput
+    CustomerImportEntryRequestInput,
+    CustomerOnAccountRequest,
+    CustomerOnAccountRequestInput
 } from './types-17.js';
 import type { LegalSettings } from './types-40.js';
 import type { MetadataMap, MetadataRequestInput } from './types-45.js';
 import type { PlatformFeeRequest, PlatformFeeRuleRequest, PlatformFeeRequestInput, PlatformFeeRuleRequestInput } from './types-58.js';
 import type { ThemeConfig, ThemeConfigRequestInput } from './types-78.js';
 import type {
+    CheckoutTipConfigRequestInput,
     CreateCheckoutSessionDiscount,
     CreateCheckoutSessionDiscountInput,
-    CreateCheckoutSessionInvoice,
-    CreateCheckoutSessionInvoiceInput
+    CreateCheckoutSessionInvoice
 } from './types-8.js';
 import type { MoneyValue, MoneyValueInput } from './types-46.js';
 import type { CreditNoteLineItemRequest, CreditNoteLineItemRequestInput } from './types-16.js';
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
 import type { TaxIdentityPatch, TaxIdentityRequestInput } from './types-77.js';
-import type {
-    CustomerTaxExemptionCoverage,
-    CustomerTaxExemptionCoverageRequestInput,
-    DeliveryAddressRequest,
-    DeliveryAddressRequestInput
-} from './types-18.js';
+import type { CustomerTaxExemptionCoverage, CustomerTaxExemptionCoverageRequestInput } from './types-18.js';
 import type {
     DeliveryLocationSetConfiguration,
     DeliveryLocationSetConfigurationInput,
@@ -63,11 +59,174 @@ import type {
     DeliveryPickupAvailabilityMaximumDistanceRequestInput
 } from './types-21.js';
 import type { CreateOrderLineItemRequest, CreateOrderLineItemRequestInput } from './types-12.js';
-import type { DeliveryBuyerLocationRequest, DeliveryBuyerLocationRequestInput, DeliveryDistance } from './types-19.js';
+import type {
+    DeliveryAddressRequest,
+    DeliveryBuyerLocationRequest,
+    DeliveryAddressRequestInput,
+    DeliveryBuyerLocationRequestInput,
+    DeliveryDistance
+} from './types-19.js';
 import type { InventoryRoutingSourceRequest, InventoryRoutingSourceRequestInput } from './types-35.js';
-import type { DeliveryProfileConfigurationRequest, DeliveryProfileConfigurationRequestInput } from './types-22.js';
-import type { DeliveryRateCallbackConfiguration, DeliveryRateCallbackConfigurationRequestInput } from './types-23.js';
-import type { WebhookSigningMethod, WebhookSigningMethodInput } from './types-82.js';
+import type { DeliveryProfileConfigurationRequest } from './types-22.js';
+import type { DeliveryProfileConfigurationRequestInput, DeliveryRateCallbackConfiguration } from './types-23.js';
+import type { WebhookSigningMethod } from './types-82.js';
+/** The `invoice` variant of `CreateCheckoutSessionRequest`. */
+export type CreateCheckoutSessionInvoiceInput = ({
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. Required when type is invoice,
+     * and not allowed otherwise. minLength: 1. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string;
+    /**
+     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
+     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
+     * invoice without a schedule. Only with type invoice. minLength: 1. Example:
+     * "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
+     */
+    "invoice_schedule_entry_id"?: string;
+    /**
+     * Origin of the page where you render this headless checkout, such as
+     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
+     * receive its result. It does not let the browser call the Flint API. Accepted only when
+     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
+     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
+     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
+     */
+    "page_origin"?: string;
+    /**
+     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
+     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
+     * result. Required when the session offers affirm. It can't contain credentials, a query
+     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
+     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
+     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
+     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "payment_return_url"?: string;
+    /**
+     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
+     * payment_return_url.
+     */
+    "redirects"?: CheckoutRedirectsRequestInput;
+    /**
+     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
+     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
+     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
+     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
+     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
+     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
+     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
+     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
+     * or payment_return_url on headless checkout; keep them consistent when sending both. Only
+     * with type return_resolution or invoice. Format: uri. minLength: 1. maxLength: 2048. Example:
+     * "https://example.com/receipt".
+     */
+    "return_url"?: string;
+    /**
+     * Defaults to hosted when omitted. Use headless for a merchant-owned presentation. Default:
+     * "hosted". Value enum: "hosted", "headless".
+     */
+    "surface"?: "hosted" | "headless";
+    /**
+     * What the checkout collects payment for. order: an order you created; send order_id.
+     * quick_pay: one named amount; send quick_pay_item, and Flint creates the order.
+     * subscription_plan: a signup for an active plan; send subscription_plan_id, and Flint creates
+     * the order and, once the buyer pays, the subscription. return_resolution: the buyer's balance
+     * on a return resolution; send return_resolution_id. invoice: what is due now on an open
+     * invoice; send invoice_id. The order, quick_pay and subscription_plan types need
+     * checkouts.checkout_sessions.write; return_resolution needs
+     * commerce.returns.resolutions.write; invoice needs commerce.invoices.write. Value enum:
+     * "invoice".
+     */
+    "type": "invoice";
+})
+    & (({
+    /** Value enum: "invoice". */
+    "type": "invoice";
+    /**
+     * The open invoice whose balance due now this checkout collects. An open session for the
+     * invoice's current collection is reused and returned with 200. Required when type is invoice,
+     * and not allowed otherwise. minLength: 1. Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
+     */
+    "invoice_id": string;
+})
+    & (({
+    "order_id"?: never;
+})
+    & ({
+    "replace_checkout_session_id"?: never;
+})
+    & ({
+    "quick_pay_item"?: never;
+})
+    & ({
+    "subscription_plan_id"?: never;
+})
+    & ({
+    "subscription_terms"?: never;
+})
+    & ({
+    "customer_id"?: never;
+})
+    & ({
+    "tax"?: never;
+})
+    & ({
+    "discounts"?: never;
+})
+    & ({
+    "theme"?: never;
+})
+    & ({
+    "payments"?: never;
+})
+    & ({
+    "tip"?: never;
+})
+    & ({
+    "buyer_fields"?: never;
+})
+    & ({
+    "prefill"?: never;
+})
+    & ({
+    "metadata"?: never;
+})
+    & ({
+    "external_reference_id"?: never;
+})
+    & ({
+    "legal"?: never;
+})
+    & ({
+    "expires_in_seconds"?: never;
+})
+    & ({
+    "custom_text"?: never;
+})
+    & ({
+    "promotion_config"?: never;
+})
+    & ({
+    "delivery_method_ids"?: never;
+})
+    & ({
+    "platform_fee"?: never;
+})
+    & ({
+    "platform_fee_rule"?: never;
+})
+    & ({
+    "inventory_reservation_ids"?: never;
+})
+    & ({
+    "custom_fields"?: never;
+})
+    & ({
+    "return_resolution_id"?: never;
+})));
 /** The `order` variant of `CreateCheckoutSessionRequest`. */
 export type CreateCheckoutSessionOrder = ({
     /**
@@ -2003,6 +2162,21 @@ export type CreateCheckoutSessionSubscriptionPlan = ({
         "require_email"?: boolean;
     });
     /**
+     * Payment settings for this session: the payment options it offers and a note shown with them.
+     * Omit `enabled_payment_options` to use the merchant's
+     * `settings.checkout.enabled_payment_options`. Not allowed when `type` is `return_resolution`
+     * or `invoice`. on_account_enabled (Optional): any. Value enum: false.
+     */
+    "payments"?: null
+        | boolean
+        | number
+        | string
+        | unknown[]
+        | ({
+        /** Value enum: false. */
+        "on_account_enabled"?: unknown;
+    });
+    /**
      * What the checkout collects payment for. order: an order you created; send order_id.
      * quick_pay: one named amount; send quick_pay_item, and Flint creates the order.
      * subscription_plan: a signup for an active plan; send subscription_plan_id, and Flint creates
@@ -2226,6 +2400,21 @@ export type CreateCheckoutSessionSubscriptionPlanInput = ({
         | ({
         /** Value enum: true. */
         "require_email"?: true;
+    });
+    /**
+     * Payment settings for this session: the payment options it offers and a note shown with them.
+     * Omit `enabled_payment_options` to use the merchant's
+     * `settings.checkout.enabled_payment_options`. Not allowed when `type` is `return_resolution`
+     * or `invoice`. on_account_enabled (Optional): any. Value enum: false.
+     */
+    "payments"?: null
+        | boolean
+        | number
+        | string
+        | unknown[]
+        | ({
+        /** Value enum: false. */
+        "on_account_enabled"?: (false) & (false);
     });
     /**
      * What the checkout collects payment for. order: an order you created; send order_id.
@@ -2773,6 +2962,11 @@ export type CreateCustomerRequest = ({
      */
     "name"?: string;
     /**
+     * Approval and an optional credit limit for orders placed on account. Patch object. Fields you
+     * send are applied. Fields you omit are unchanged.
+     */
+    "on_account"?: CustomerOnAccountRequest;
+    /**
      * What to do when an active customer in this environment already has `email`. `error` returns
      * `409 ALREADY_EXISTS` naming that customer. `return_existing` returns that customer unchanged
      * with `200` instead of creating one; it requires `email`. Emails match case-insensitively.
@@ -2884,6 +3078,11 @@ export type CreateCustomerRequestInput = ({
      * cannot be blank; use null where clearing is supported. minLength: 1.
      */
     "name"?: string;
+    /**
+     * Approval and an optional credit limit for orders placed on account. Patch object. Fields you
+     * send are applied. Fields you omit are unchanged.
+     */
+    "on_account"?: CustomerOnAccountRequestInput;
     /**
      * What to do when an active customer in this environment already has `email`. `error` returns
      * `409 ALREADY_EXISTS` naming that customer. `return_existing` returns that customer unchanged
@@ -4830,36 +5029,4 @@ export type CreateDeliveryRateCallbackRequest = {
      * "inactive". Value enum: "inactive", "active".
      */
     "status"?: "inactive" | "active" | (string & {});
-};
-/** The request body for: Create delivery rate callback. */
-export type CreateDeliveryRateCallbackRequestInput = {
-    /**
-     * The settings that define this resource. Changing them publishes a new revision. Settings for
-     * a delivery rate callback: the endpoint `url` Flint calls, request timeout, request and
-     * response size limits, redirect policy, and whether previews can use it.
-     */
-    "configuration": DeliveryRateCallbackConfigurationRequestInput;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Merchant-facing name. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1.
-     */
-    "name": string;
-    /**
-     * Signing methods for callback requests. Defaults to JWT verification with Flint's public
-     * JWKS. When hmac is included, the response returns the shared secret and its
-     * delivery_rate_callback_signing_key_id once. minItems: 1. uniqueItems: true. Default:
-     * ["jwt"]. [] enum: "jwt", "hmac". [] (Value): {@link WebhookSigningMethodInput}. How Flint
-     * signs requests to this endpoint. Value enum: "jwt", "hmac".
-     */
-    "signing_methods"?: Array<WebhookSigningMethodInput>;
-    /**
-     * Whether active delivery methods can price with this callback. Defaults to inactive. Default:
-     * "inactive". Value enum: "inactive", "active".
-     */
-    "status"?: "inactive" | "active";
 };

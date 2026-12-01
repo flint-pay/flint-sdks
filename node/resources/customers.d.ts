@@ -10,12 +10,12 @@ import type {
     CustomerEmailPreferences,
     CustomerEmailPreferencesResponse,
     CustomerListResponse,
-    CustomerResponse,
-    CustomerSessionsRevocation,
-    CustomerSessionsRevocationResponse,
-    CustomerTaxExemption
+    CustomerResponse
 } from '../declarations/types-17.js';
 import type {
+    CustomerSessionsRevocation,
+    CustomerSessionsRevocationResponse,
+    CustomerTaxExemption,
     CustomerTaxExemptionListResponse,
     CustomerTaxExemptionResponse,
     CustomersCancelEmailChangeRequestParams,
@@ -66,6 +66,7 @@ export type {
     CustomersCreateAddressParams,
     CustomersCreateEmailChangeRequestParams,
     CustomersCreateTaxExemptionParams,
+    CustomerTaxExemption,
     CustomerTaxExemptionResponse,
     CustomersDeleteAddressParams,
     CustomersDeleteTaxExemptionParams,
@@ -81,6 +82,8 @@ export type {
     CustomersListTaxExemptionsParams,
     CustomerTaxExemptionListResponse,
     CustomersRevokeSessionsParams,
+    CustomerSessionsRevocation,
+    CustomerSessionsRevocationResponse,
     CustomersUpdateParams,
     CustomersUpdateAddressParams,
     CustomersUpdateTaxExemptionParams,
@@ -108,13 +111,12 @@ export type {
     CustomerAccessLinkResponse,
     CustomerAddress,
     CustomerAddressResponse,
-    CustomerTaxExemption,
     CustomerEmailPreferences,
     CustomerEmailPreferencesResponse,
     CustomerAddressListResponse,
     CustomerListResponse,
-    CustomerSessionsRevocation,
-    CustomerSessionsRevocationResponse,
+    CustomerOnAccountRequestInput,
+    CustomerOnAccount,
     CustomerReceivables,
     CustomerReceivableBalance,
     CustomerAccessLinkReturned,
@@ -161,6 +163,7 @@ export {
 } from '../declarations/types-85.js';
 export { makeCreateEmailChangeRequest } from '../declarations/types-86.js';
 export {
+    makeCustomerOnAccountRequest,
     makeCustomerTaxExemptionCoverageAllStatesRequest,
     makeCustomerTaxExemptionCoverageRequest,
     makeCustomerTaxExemptionCoverageStatesRequest

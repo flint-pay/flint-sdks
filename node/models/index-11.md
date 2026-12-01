@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CustomerAddress to DeliveryBuyerLocationResourceAddressPreviousAttributes
+# CustomerAccountSettingsRequestInput to DeliveryBuyerLocationInputCoordinateInput
 
+- [CustomerAccountSettingsRequestInput](CustomerAccountSettingsRequestInput.md)
 - [CustomerAddress](CustomerAddress.md)
 - [CustomerAddressListResponse](CustomerAddressListResponse.md)
 - [CustomerAddressResponse](CustomerAddressResponse.md)
@@ -26,6 +27,10 @@
 - [CustomerImportEntryRequest](CustomerImportEntryRequest.md)
 - [CustomerImportEntryRequestInput](CustomerImportEntryRequestInput.md)
 - [CustomerListResponse](CustomerListResponse.md)
+- [CustomerOnAccount](CustomerOnAccount.md)
+- [CustomerOnAccountPreviousAttributes](CustomerOnAccountPreviousAttributes.md)
+- [CustomerOnAccountRequest](CustomerOnAccountRequest.md)
+- [CustomerOnAccountRequestInput](CustomerOnAccountRequestInput.md)
 - [CustomerReceivableBalance](CustomerReceivableBalance.md)
 - [CustomerReceivableBalancePreviousAttributes](CustomerReceivableBalancePreviousAttributes.md)
 - [CustomerReceivables](CustomerReceivables.md)
@@ -97,9 +102,4 @@
 - [DeliveryBuyerLocationInputAddressInput](DeliveryBuyerLocationInputAddressInput.md)
 - [DeliveryBuyerLocationInputCoordinate](DeliveryBuyerLocationInputCoordinate.md)
 - [DeliveryBuyerLocationInputCoordinateInput](DeliveryBuyerLocationInputCoordinateInput.md)
-- [DeliveryBuyerLocationRequest](DeliveryBuyerLocationRequest.md)
-- [DeliveryBuyerLocationRequestInput](DeliveryBuyerLocationRequestInput.md)
-- [DeliveryBuyerLocationResource](DeliveryBuyerLocationResource.md)
-- [DeliveryBuyerLocationResourceAddress](DeliveryBuyerLocationResourceAddress.md)
-- [DeliveryBuyerLocationResourceAddressPreviousAttributes](DeliveryBuyerLocationResourceAddressPreviousAttributes.md)
 

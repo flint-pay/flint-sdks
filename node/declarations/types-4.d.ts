@@ -15,14 +15,8 @@ import type {
 import type { ReturnHandoffRequirementLineItem } from './types-66.js';
 import type { BuyerAction } from './types-1.js';
 import type { BuyerExpandedSubscriptionPlanSummary } from './types-2.js';
-import type { SubscriptionDelivery } from './types-72.js';
-import type {
-    SubscriptionDeliveryHold,
-    SubscriptionEndAfter,
-    SubscriptionGiftRecipient,
-    SubscriptionIntervalOption
-} from './types-73.js';
-import type { SubscriptionPausedDeliveryHold, SubscriptionPlanChangePreview } from './types-74.js';
+import type { SubscriptionDelivery, SubscriptionDeliveryHold, SubscriptionEndAfter, SubscriptionGiftRecipient } from './types-73.js';
+import type { SubscriptionIntervalOption, SubscriptionPausedDeliveryHold, SubscriptionPlanChangePreview } from './types-74.js';
 import type {
     SubscriptionPromotion,
     SubscriptionPlanSwapVariant,
@@ -885,14 +879,14 @@ export type BuyerSubscription = {
     /**
      * Why billing is delayed. Null when there is no current billing hold. A hold does not mean the
      * card was declined. reason (Required): string. The reported cause of the billing hold. Value
-     * enum: "payment_account_disconnected", "other".
+     * enum: "payment_account_disconnected", "billing_address_required", "other".
      */
     "billing_hold"?: {
         /**
          * The reported cause of the billing hold. Value enum: "payment_account_disconnected",
-         * "other".
+         * "billing_address_required", "other".
          */
-        "reason": "payment_account_disconnected" | "other" | (string & {});
+        "reason": "payment_account_disconnected" | "billing_address_required" | "other" | (string & {});
     }
         | null;
     /**

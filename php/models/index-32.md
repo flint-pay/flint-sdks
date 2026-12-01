@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# SubscriptionCanceledMerchantEventInput to SubscriptionPlanChangePreviewInput
+# SubscriptionBillingStartInputImmediateInput to SubscriptionPlanChangedInstalledMerchantsEventInput
 
+- [SubscriptionBillingStartInputImmediateInput](SubscriptionBillingStartInputImmediateInput.md)
+- [SubscriptionBillingStartInputImportedInput](SubscriptionBillingStartInputImportedInput.md)
+- [SubscriptionBillingStartInputScheduledInput](SubscriptionBillingStartInputScheduledInput.md)
+- [SubscriptionBillingStartRequestInput](SubscriptionBillingStartRequestInput.md)
+- [SubscriptionCanceledInstalledMerchantsEventInput](SubscriptionCanceledInstalledMerchantsEventInput.md)
 - [SubscriptionCanceledMerchantEventInput](SubscriptionCanceledMerchantEventInput.md)
 - [SubscriptionCancellationDetailsInput](SubscriptionCancellationDetailsInput.md)
 - [SubscriptionCancellationDetailsPreviousAttributesInput](SubscriptionCancellationDetailsPreviousAttributesInput.md)
@@ -97,9 +102,4 @@
 - [SubscriptionPlanChangeCanceledInstalledMerchantsEventInput](SubscriptionPlanChangeCanceledInstalledMerchantsEventInput.md)
 - [SubscriptionPlanChangeCanceledMerchantEventInput](SubscriptionPlanChangeCanceledMerchantEventInput.md)
 - [SubscriptionPlanChangedInstalledMerchantsEventInput](SubscriptionPlanChangedInstalledMerchantsEventInput.md)
-- [SubscriptionPlanChangedMerchantEventInput](SubscriptionPlanChangedMerchantEventInput.md)
-- [SubscriptionPlanChangeLineItemRequestInput](SubscriptionPlanChangeLineItemRequestInput.md)
-- [SubscriptionPlanChangeOptionInput](SubscriptionPlanChangeOptionInput.md)
-- [SubscriptionPlanChangeOptionRequestInput](SubscriptionPlanChangeOptionRequestInput.md)
-- [SubscriptionPlanChangePreviewInput](SubscriptionPlanChangePreviewInput.md)
 

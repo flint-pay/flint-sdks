@@ -59,16 +59,15 @@ export type { MetadataMap } from '../declarations/types-45.js';
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateReturnReceiptRequest } from '../declarations/types-87.js';
+export { makeCreateReturnReceiptRequest } from '../declarations/types-88.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export {
     makeReturnReceiptLineItemInputExcess,
     makeReturnReceiptLineItemInputMatched,
     makeReturnReceiptLineItemInputUnverified,
-    makeReturnReceiptLineItemRequest,
-    makeReturnSourceSystemRequest
+    makeReturnReceiptLineItemRequest
 } from '../declarations/types-95.js';
-export { makeReturnUnverifiedItem } from '../declarations/types-96.js';
+export { makeReturnSourceSystemRequest, makeReturnUnverifiedItem } from '../declarations/types-96.js';
 export { makeVerifyReturnReceiptLineItemRequest } from '../declarations/types-99.js';
 export interface ReturnReceiptsResource {
     /**

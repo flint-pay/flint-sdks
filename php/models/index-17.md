@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# InvoiceCollectionBlockResolvedInstalledMerchantsEventInput to InvoicePaymentOptionLimitInput
+# InvoiceCollectionAutomaticInput to InvoicePaymentDuePaymentTermsPreviousAttributesInput
 
+- [InvoiceCollectionAutomaticInput](InvoiceCollectionAutomaticInput.md)
+- [InvoiceCollectionAutomaticPreviousAttributesInput](InvoiceCollectionAutomaticPreviousAttributesInput.md)
+- [InvoiceCollectionBlockedInstalledMerchantsEventInput](InvoiceCollectionBlockedInstalledMerchantsEventInput.md)
+- [InvoiceCollectionBlockedMerchantEventInput](InvoiceCollectionBlockedMerchantEventInput.md)
 - [InvoiceCollectionBlockResolvedInstalledMerchantsEventInput](InvoiceCollectionBlockResolvedInstalledMerchantsEventInput.md)
 - [InvoiceCollectionBlockResolvedMerchantEventInput](InvoiceCollectionBlockResolvedMerchantEventInput.md)
 - [InvoiceCollectionBuyerInitiatedInput](InvoiceCollectionBuyerInitiatedInput.md)
@@ -98,8 +102,4 @@
 - [InvoicePaymentDueNonePreviousAttributesInput](InvoicePaymentDueNonePreviousAttributesInput.md)
 - [InvoicePaymentDuePaymentTermsInput](InvoicePaymentDuePaymentTermsInput.md)
 - [InvoicePaymentDuePaymentTermsPreviousAttributesInput](InvoicePaymentDuePaymentTermsPreviousAttributesInput.md)
-- [InvoicePaymentDuePreviousAttributesInput](InvoicePaymentDuePreviousAttributesInput.md)
-- [InvoicePaymentDueRequestInput](InvoicePaymentDueRequestInput.md)
-- [InvoicePaymentOptionCostComparisonInput](InvoicePaymentOptionCostComparisonInput.md)
-- [InvoicePaymentOptionLimitInput](InvoicePaymentOptionLimitInput.md)
 

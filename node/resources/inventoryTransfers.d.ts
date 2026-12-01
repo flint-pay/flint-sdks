@@ -1,13 +1,10 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { InventoryTransfer, InventoryTransferListResponse } from '../declarations/types-35.js';
 import type {
-    InventoryTransfer,
-    InventoryTransferListResponse,
     InventoryTransferResponse,
     InventoryTransferResult,
-    InventoryTransferResultResponse
-} from '../declarations/types-35.js';
-import type {
+    InventoryTransferResultResponse,
     InventoryTransfersCancelParams,
     InventoryTransfersCreateParams,
     InventoryTransfersDepartParams,
@@ -36,7 +33,10 @@ export type {
 } from '../runtime.js';
 export type {
     InventoryTransfersCancelParams,
+    InventoryTransferResult,
+    InventoryTransferResultResponse,
     InventoryTransfersCreateParams,
+    InventoryTransferResponse,
     InventoryTransfersDepartParams,
     InventoryTransfersGetParams,
     InventoryTransfersListParams,
@@ -47,10 +47,7 @@ export type {
 } from '../declarations/types-36.js';
 export type { RequestOptions, ResourceReference, ReportInventoryTransferLossRequestInput } from '../declarations/types-64.js';
 export type {
-    InventoryTransferResult,
-    InventoryTransferResultResponse,
     InventoryTransfer,
-    InventoryTransferResponse,
     InventoryTransferListResponse,
     InventorySourceSystemRequestInput,
     InventoryTransferLineRequestInput,
@@ -81,8 +78,11 @@ export {
     makeInventoryTransferLineRequest
 } from '../declarations/types-91.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeReceiveInventoryTransferRequest } from '../declarations/types-94.js';
-export { makeReportInventoryTransferLossRequest, makeReturnInventoryTransferToOriginRequest } from '../declarations/types-95.js';
+export {
+    makeReceiveInventoryTransferRequest,
+    makeReportInventoryTransferLossRequest,
+    makeReturnInventoryTransferToOriginRequest
+} from '../declarations/types-95.js';
 export { makeUpdateInventoryTransferRequest } from '../declarations/types-98.js';
 export interface InventoryTransfersResource {
     /**

@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# PaymentClientActionStripe to PaymentLinkLineItemVariant
+# PaymentAttemptGiftCardRedemption to PaymentLinkLineItemPatchInputVariantInput
 
+- [PaymentAttemptGiftCardRedemption](PaymentAttemptGiftCardRedemption.md)
+- [PaymentAttemptGiftCardRedemptionPreviousAttributes](PaymentAttemptGiftCardRedemptionPreviousAttributes.md)
+- [PaymentAttemptPaymentIntent](PaymentAttemptPaymentIntent.md)
+- [PaymentAttemptPaymentIntentPreviousAttributes](PaymentAttemptPaymentIntentPreviousAttributes.md)
+- [PaymentClientAction](PaymentClientAction.md)
+- [PaymentClientActionPreviousAttributes](PaymentClientActionPreviousAttributes.md)
 - [PaymentClientActionStripe](PaymentClientActionStripe.md)
 - [PaymentClientActionStripePreviousAttributes](PaymentClientActionStripePreviousAttributes.md)
 - [PaymentClientActionURL](PaymentClientActionURL.md)
@@ -96,10 +102,4 @@
 - [PaymentLinkLineItemPatchInputCustomVariableInput](PaymentLinkLineItemPatchInputCustomVariableInput.md)
 - [PaymentLinkLineItemPatchInputVariant](PaymentLinkLineItemPatchInputVariant.md)
 - [PaymentLinkLineItemPatchInputVariantInput](PaymentLinkLineItemPatchInputVariantInput.md)
-- [PaymentLinkLineItemPatchRequest](PaymentLinkLineItemPatchRequest.md)
-- [PaymentLinkLineItemPatchRequestInput](PaymentLinkLineItemPatchRequestInput.md)
-- [PaymentLinkLineItemPreviousAttributes](PaymentLinkLineItemPreviousAttributes.md)
-- [PaymentLinkLineItemRequest](PaymentLinkLineItemRequest.md)
-- [PaymentLinkLineItemRequestInput](PaymentLinkLineItemRequestInput.md)
-- [PaymentLinkLineItemVariant](PaymentLinkLineItemVariant.md)
 

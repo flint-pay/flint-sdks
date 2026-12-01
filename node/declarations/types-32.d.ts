@@ -1,7 +1,12 @@
 import type { InputValue } from '../runtime.js';
+import type { AdjustGiftCardBalanceRequestInput } from './types-0.js';
+import type { CashOutGiftCardRequestInput } from './types-5.js';
+import type { CloseGiftCardRequestInput } from './types-8.js';
+import type { CreateGiftCardRequestInput, CreateImportEntriesRequestInput, CreateImportRequestInput } from './types-10.js';
+import type { FreezeGiftCardRequestInput } from './types-28.js';
 import type { DisputesAcceptParams, ErrorDetail } from './types-27.js';
 import type { LookupGiftCardRequestInput } from './types-42.js';
-import type { RotateGiftCardCodeRequestInput } from './types-69.js';
+import type { RotateGiftCardCodeRequestInput } from './types-70.js';
 import type { UnfreezeGiftCardRequestInput, TextModifierConfigRequest, TextModifierConfigRequestInput } from './types-78.js';
 import type { UpdateGiftCardRequestInput } from './types-79.js';
 import type { ResponseMeta } from './types-65.js';
@@ -14,22 +19,134 @@ import type {
     ModifierRequestInput
 } from './types-45.js';
 import type { ResourceReference } from './types-64.js';
-import type { GiftCardFundingSource } from './types-29.js';
+import type { GiftCardFundingSource, GiftCardFundingSourceRequestInput, GiftCardNotificationRecipient } from './types-30.js';
 import type {
-    GiftCardFundingSourceRequestInput,
-    GiftCardNotificationRecipient,
-    GiftCardNotificationRecipientInput
-} from './types-30.js';
+    GiftCardNotificationRecipientInput,
+    GiftCardProductConfiguration,
+    GiftCardProductConfigurationRequestInput
+} from './types-31.js';
 import type { CreateProductOptionRequest, CreateProductOptionRequestInput } from './types-13.js';
 import type { Dimensions, DimensionsRequestInput } from './types-26.js';
-import type { GiftCardProductConfiguration, GiftCardProductConfigurationRequestInput } from './types-31.js';
 import type { InventoryItemCreateRequest, InventoryItemCreateRequestInput } from './types-33.js';
 import type { LicenseKeyConfigurationRequest, LicenseKeyConfigurationRequestInput } from './types-40.js';
 import type { ProductVariantSelectedOptionRequest, ProductVariantSelectedOptionRequestInput } from './types-59.js';
 import type { QuantityPriceBreak, QuantityPriceBreakRequestInput } from './types-62.js';
 import type { Weight, WeightRequestInput } from './types-83.js';
-import type { CreateImportEntriesRequestInput, CreateImportRequestInput } from './types-10.js';
-import type { InventorySourceSystem } from './types-35.js';
+/** Optional version fence for the redemption being captured or canceled. */
+export type GiftCardVersionRequestInput = {
+    /**
+     * The redemption version last read. Capture or cancel changes the redemption only when its
+     * current version matches. Format: int64. minimum: 1.
+     */
+    "expected_version"?: number;
+};
+export type GiftCardsAdjustBalanceParams = (InputValue<AdjustGiftCardBalanceRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardsCashOutParams = (InputValue<CashOutGiftCardRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardsCloseParams = (InputValue<CloseGiftCardRequestInput> | {
+    "expected_version"?: never;
+})
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardsCreateParams = (InputValue<CreateGiftCardRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type GiftCardsFreezeParams = (InputValue<FreezeGiftCardRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
 export type GiftCardsGetParams = DisputesAcceptParams;
 export type GiftCardsListParams = {
     /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
@@ -2579,175 +2696,4 @@ export type InlineModifierGroupRequestInput = {
      * required, multiline, and length limits.
      */
     "text"?: TextModifierConfigRequestInput;
-};
-/**
- * Says that an inventory reservation needs action, with the `reason` and the reservation lines
- * affected.
- */
-export type InventoryActionRequired = {
-    /**
-     * IDs of the reservation lines that need action. [] (Value): string. Example:
-     * "invrln_01KEZF7C002JCDA729XDSNWGY5".
-     */
-    "inventory_reservation_line_ids": Array<string>;
-    /**
-     * Why the reservation needs action. Value enum: "inventory_shortage", "hold_expired",
-     * "payment_pending", "other".
-     */
-    "reason": "inventory_shortage" | "hold_expired" | "payment_pending" | "other" | (string & {});
-};
-export type InventoryActionRequiredPreviousAttributes = {
-    /**
-     * IDs of the reservation lines that need action. anyOf[1] (Value): Array of string. IDs of the
-     * reservation lines that need action. anyOf[1][] (Value): string. Example:
-     * "invrln_01KEZF7C002JCDA729XDSNWGY5". anyOf[2] (Value): null.
-     */
-    "inventory_reservation_line_ids"?: ((Array<string>) | (null));
-    /**
-     * Why the reservation needs action. Value enum: "inventory_shortage", "hold_expired",
-     * "payment_pending", "other". anyOf[1] (Value): string. Why the reservation needs action.
-     * Value enum: "inventory_shortage", "hold_expired", "payment_pending", "other". anyOf[2]
-     * (Value): null.
-     */
-    "reason"?: (("inventory_shortage" | "hold_expired" | "payment_pending" | "other" | (string & {})) | (null));
-};
-/** A recorded stock change with its reason and the quantity changes Flint computed. */
-export type InventoryAdjustment = {
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Your identifier for the actor who recorded the event. Don't put secrets in this field.
-     * maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_actor_id"?: string;
-    /**
-     * The Idempotency-Key of the request that created this resource. `null` when that request sent
-     * no key, Flint created the resource, the reader isn't the caller that created it (another app
-     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
-     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
-     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
-     * find a key that a replay returns as `null`, read the resource.
-     */
-    "idempotency_key": string | null;
-    /**
-     * Unique identifier for this inventory adjustment, prefixed `invadj_`. Example:
-     * "invadj_01KEZF7C00HFCAS32T4NVHX75M".
-     */
-    "inventory_adjustment_id": string;
-    /**
-     * Stock changes, one for each inventory item and Location, from 1 to 100 lines. [] (Value):
-     * {@link InventoryAdjustmentLine}. One line of an inventory adjustment, with the item,
-     * Location, movement written, and the change in on-hand and each non-sellable quantity.
-     */
-    "lines": Array<InventoryAdjustmentLine>;
-    /** Free-text note explaining the change. Required when `reason` is `correction`. */
-    "note"?: string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "occurred_at": string;
-    /**
-     * Why the stock changed. It decides which fields each line takes. Value enum: "received",
-     * "returned", "sold", "theft", "loss", "condition_changed", "counted", "correction".
-     */
-    "reason": "received"
-        | "returned"
-        | "sold"
-        | "theft"
-        | "loss"
-        | "condition_changed"
-        | "counted"
-        | "correction"
-        | (string & {});
-    /**
-     * System the change came from, such as a point-of-sale or warehouse system. `null` when the
-     * request named no source system. anyOf[1] (Value): {@link InventorySourceSystem}. The system
-     * an inventory event came from, such as manual entry, a point of sale, a warehouse system, or
-     * Flint, with your source identifier when it applies. anyOf[2] (Value): null.
-     */
-    "source_system": ((InventorySourceSystem) | (null));
-};
-/**
- * One line of an inventory condition change: moves a `quantity` of an item at a Location from one
- * condition to another.
- */
-export type InventoryAdjustmentConditionChangeLineRequest = ({
-    /**
-     * Condition the units leave. Defaults to `sellable`. Default: "sellable". Value enum:
-     * "sellable", "quality_control", "damaged", "quarantined".
-     */
-    "from_condition"?: "sellable" | "quality_control" | "damaged" | "quarantined" | (string & {});
-    /**
-     * ID of the inventory item the stock is for. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id": string;
-    /**
-     * ID of the Location that holds the stock. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /**
-     * Units this line records. Must be at least 1. Whole-number quantity; fractional quantities
-     * are not supported. Format: int64. minimum: 1.
-     */
-    "quantity": number;
-    /**
-     * Condition the units move to. Must differ from `from_condition`. Value enum: "sellable",
-     * "quality_control", "damaged", "quarantined".
-     */
-    "to_condition": "sellable" | "quality_control" | "damaged" | "quarantined" | (string & {});
-});
-/**
- * One line of an inventory condition change: moves a `quantity` of an item at a Location from one
- * condition to another.
- */
-export type InventoryAdjustmentConditionChangeLineRequestInput = ({
-    /**
-     * Condition the units leave. Defaults to `sellable`. Default: "sellable". Value enum:
-     * "sellable", "quality_control", "damaged", "quarantined".
-     */
-    "from_condition"?: "sellable" | "quality_control" | "damaged" | "quarantined";
-    /**
-     * ID of the inventory item the stock is for. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id": string;
-    /**
-     * ID of the Location that holds the stock. minLength: 1. Example:
-     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
-     */
-    "location_id": string;
-    /**
-     * Units this line records. Must be at least 1. Whole-number quantity; fractional quantities
-     * are not supported. Format: int64. minimum: 1.
-     */
-    "quantity": number;
-    /**
-     * Condition the units move to. Must differ from `from_condition`. Value enum: "sellable",
-     * "quality_control", "damaged", "quarantined".
-     */
-    "to_condition": "sellable" | "quality_control" | "damaged" | "quarantined";
-})
-    & ((unknown) & (unknown) & (unknown) & (unknown));
-/**
- * One line of an inventory adjustment, with the item, Location, movement written, and the change
- * in on-hand and each non-sellable quantity.
- */
-export type InventoryAdjustmentLine = {
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "damaged_quantity_delta": number;
-    /** ID of the inventory item the stock is for. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY". */
-    "inventory_item_id": string;
-    /**
-     * Movement this line wrote. `null` when the line changed nothing. Example:
-     * "invm_01KEZF7C00DYPFT9PS0NZY805Z".
-     */
-    "inventory_movement_id": string | null;
-    /** ID of the Location that holds the stock. Example: "loc_01KEZF7C00CMHRRYA3MV996JB2". */
-    "location_id": string;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "on_hand_quantity_delta": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quality_control_quantity_delta": number;
-    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
-    "quarantined_quantity_delta": number;
 };

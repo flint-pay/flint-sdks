@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# DisputeUpdatedMerchantEventInput to FulfillmentSinglePackageRequestInput
+# DisputeResponseSessionStripeInput to FulfillmentRecipientRequestInput
 
+- [DisputeResponseSessionStripeInput](DisputeResponseSessionStripeInput.md)
+- [DisputeResponseSessionStripeAccountSessionInput](DisputeResponseSessionStripeAccountSessionInput.md)
+- [DisputeResponseSessionStripeComponentInput](DisputeResponseSessionStripeComponentInput.md)
+- [DisputeUpdatedInstalledMerchantsEventInput](DisputeUpdatedInstalledMerchantsEventInput.md)
 - [DisputeUpdatedMerchantEventInput](DisputeUpdatedMerchantEventInput.md)
 - [DisputeWonInstalledMerchantsEventInput](DisputeWonInstalledMerchantsEventInput.md)
 - [DisputeWonMerchantEventInput](DisputeWonMerchantEventInput.md)
@@ -98,8 +102,4 @@
 - [FulfillmentRecipientInput](FulfillmentRecipientInput.md)
 - [FulfillmentRecipientPreviousAttributesInput](FulfillmentRecipientPreviousAttributesInput.md)
 - [FulfillmentRecipientRequestInput](FulfillmentRecipientRequestInput.md)
-- [FulfillmentResponseInput](FulfillmentResponseInput.md)
-- [FulfillmentSettingsInput](FulfillmentSettingsInput.md)
-- [FulfillmentSettingsRequestInput](FulfillmentSettingsRequestInput.md)
-- [FulfillmentSinglePackageRequestInput](FulfillmentSinglePackageRequestInput.md)
 

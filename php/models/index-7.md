@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CreatePromotionCodeRequestInput to CreditNoteIssueAllocationRequestInput
+# CreateProductRequestSimpleInput to CreditNoteCreatedMerchantEventInput
 
+- [CreateProductRequestSimpleInput](CreateProductRequestSimpleInput.md)
 - [CreatePromotionCodeRequestInput](CreatePromotionCodeRequestInput.md)
 - [CreatePromotionRequestInput](CreatePromotionRequestInput.md)
 - [CreateReaderRequestInput](CreateReaderRequestInput.md)
@@ -101,5 +102,4 @@
 - [CreditNoteCorrectionRequestQuantityRequestInput](CreditNoteCorrectionRequestQuantityRequestInput.md)
 - [CreditNoteCreatedInstalledMerchantsEventInput](CreditNoteCreatedInstalledMerchantsEventInput.md)
 - [CreditNoteCreatedMerchantEventInput](CreditNoteCreatedMerchantEventInput.md)
-- [CreditNoteIssueAllocationRequestInput](CreditNoteIssueAllocationRequestInput.md)
 

@@ -10,6 +10,7 @@ namespace Flint;
  * @property-read string $fingerprint
  * @property-read bool $is_default
  * @property-read bool $is_removing
+ * @property-read PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass $last_payment_error
  * @property-read string $merchant_id
  * @property-read string $origin
  * @property-read string $payment_method_id
@@ -19,11 +20,10 @@ namespace Flint;
  * @property-read string|\DateTimeInterface $updated_at
  * @property-read string $usage
  * @property-read StripeClientSetupInput|array<array-key, mixed>|\stdClass $client_setup
- * @property-read PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass $last_payment_error
  * @property-read string $setup_consent_text
  * Presence-aware input; omitted fields throw when accessed. */
 final class PaymentMethodWithSetupInput extends Model {
-    /** @param array{'card'?: CardDetailsInput|array<array-key, mixed>|\stdClass, 'consent': array{'accepted_at': string|\DateTimeInterface, 'text': string, ...}|object|null, 'created_at': string|\DateTimeInterface, 'customer'?: array{'created_at'?: string|\DateTimeInterface, 'customer_id': string, 'email': string|null, 'name': string|null, 'phone': string|null, 'status': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'customer_id': string, 'fingerprint'?: string, 'is_default': bool, 'is_removing': bool, 'merchant_id': string, 'origin'?: string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string|\DateTimeInterface, 'usage': string, 'client_setup'?: StripeClientSetupInput|array<array-key, mixed>|\stdClass, 'last_payment_error'?: PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass, 'setup_consent_text'?: string, ...}|object $values */
+    /** @param array{'card'?: CardDetailsInput|array<array-key, mixed>|\stdClass, 'consent': array{'accepted_at': string|\DateTimeInterface, 'text': string, ...}|object|null, 'created_at': string|\DateTimeInterface, 'customer'?: array{'created_at'?: string|\DateTimeInterface, 'customer_id': string, 'email': string|null, 'name': string|null, 'phone': string|null, 'status': string, 'updated_at'?: string|\DateTimeInterface, ...}|object|null, 'customer_id': string, 'fingerprint'?: string, 'is_default': bool, 'is_removing': bool, 'last_payment_error'?: PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass, 'merchant_id': string, 'origin'?: string, 'payment_method_id': string, 'saved_with'?: string, 'status': string, 'type': string, 'updated_at': string|\DateTimeInterface, 'usage': string, 'client_setup'?: StripeClientSetupInput|array<array-key, mixed>|\stdClass, 'setup_consent_text'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentMethodWithSetupInput')); }
     /** Brand, expiry and last four digits. Present when `type` is `card`. Card details on a payment method: brand, expiration month and year, last four digits, and the wallet when one was used.
      * @return CardDetailsInput|array<array-key, mixed>|\stdClass
@@ -73,6 +73,12 @@ final class PaymentMethodWithSetupInput extends Model {
      */
     public function getIsRemoving(): bool { return $this->get('is_removing'); }
     public function hasIsRemoving(): bool { return $this->has('is_removing'); }
+    /** The reason a card setup failed, when Flint has recorded it. A summary of why a payment attempt failed, with a normalized error code, a message, the failure time, and remediation.
+     * @return PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When last_payment_error is omitted; use hasLastPaymentError() or valueOrDefault().
+     */
+    public function getLastPaymentError(): mixed { return $this->get('last_payment_error'); }
+    public function hasLastPaymentError(): bool { return $this->has('last_payment_error'); }
     /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      * @return string
      * @throws SdkError When merchant_id is omitted; use hasMerchantId() or valueOrDefault().
@@ -97,7 +103,7 @@ final class PaymentMethodWithSetupInput extends Model {
      */
     public function getSavedWith(): string { return $this->get('saved_with'); }
     public function hasSavedWith(): bool { return $this->has('saved_with'); }
-    /** The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed".
+    /** The saved card lifecycle. Offer the card for a new payment only when status is active and is_removing is false. Treat any other status as not chargeable, including values added later. Value enum: "pending", "active", "expired", "archived", "failed", "locked".
      * @return string
      * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().
      */
@@ -127,12 +133,6 @@ final class PaymentMethodWithSetupInput extends Model {
      */
     public function getClientSetup(): mixed { return $this->get('client_setup'); }
     public function hasClientSetup(): bool { return $this->has('client_setup'); }
-    /** The reason a card confirmation failed. Present when the card was declined. A summary of why a payment attempt failed, with a normalized error code, a message, the failure time, and remediation.
-     * @return PaymentErrorSummaryInput|array<array-key, mixed>|\stdClass
-     * @throws SdkError When last_payment_error is omitted; use hasLastPaymentError() or valueOrDefault().
-     */
-    public function getLastPaymentError(): mixed { return $this->get('last_payment_error'); }
-    public function hasLastPaymentError(): bool { return $this->has('last_payment_error'); }
     /** Wording to show the buyer before they submit this card setup. Present when Flint supplies the wording. After the card becomes active, consent records the wording and when the buyer submitted it.
      * @return string
      * @throws SdkError When setup_consent_text is omitted; use hasSetupConsentText() or valueOrDefault().

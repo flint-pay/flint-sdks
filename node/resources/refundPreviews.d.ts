@@ -18,7 +18,7 @@ export type {
     WorkloadIdentityOptions,
     WorkloadIdentitySource
 } from '../runtime.js';
-export type { RefundPreviewsCreateParams } from '../declarations/types-63.js';
+export type { RefundPreviewsCreateParams, RefundChargeInput } from '../declarations/types-63.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
@@ -29,13 +29,13 @@ export type {
 } from '../declarations/types-49.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
-export type { RefundChargeInput, ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeOrderRefundPreviewLine, makeOrderRefundPreviewRequest } from '../declarations/types-93.js';
-export { makeRefundCharge } from '../declarations/types-94.js';
+export { makeRefundCharge } from '../declarations/types-95.js';
 export interface RefundPreviewsResource {
     /**
  * Estimates how much an order refund would return to the original payment and gift cards. Send an

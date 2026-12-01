@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# OrderLineItemTaxPreviousAttributesInput to PartnerAppMerchantReadinessPreviousAttributesInput
+# OrderLineItemRefundablePreviousAttributesInput to PartnerAppMerchantActionRoutingPreviousAttributesInput
 
+- [OrderLineItemRefundablePreviousAttributesInput](OrderLineItemRefundablePreviousAttributesInput.md)
+- [OrderLineItemsListResponseInput](OrderLineItemsListResponseInput.md)
+- [OrderLineItemTaxInput](OrderLineItemTaxInput.md)
+- [OrderLineItemTaxAssignmentInput](OrderLineItemTaxAssignmentInput.md)
 - [OrderLineItemTaxPreviousAttributesInput](OrderLineItemTaxPreviousAttributesInput.md)
 - [OrderLineItemTaxRequestInput](OrderLineItemTaxRequestInput.md)
 - [OrderLineSubscriptionOfferDiscountInput](OrderLineSubscriptionOfferDiscountInput.md)
@@ -98,8 +102,4 @@
 - [PartnerAppListResponseInput](PartnerAppListResponseInput.md)
 - [PartnerAppMerchantActionRoutingInput](PartnerAppMerchantActionRoutingInput.md)
 - [PartnerAppMerchantActionRoutingPreviousAttributesInput](PartnerAppMerchantActionRoutingPreviousAttributesInput.md)
-- [PartnerAppMerchantReadinessInput](PartnerAppMerchantReadinessInput.md)
-- [PartnerAppMerchantReadinessAxisInput](PartnerAppMerchantReadinessAxisInput.md)
-- [PartnerAppMerchantReadinessAxisPreviousAttributesInput](PartnerAppMerchantReadinessAxisPreviousAttributesInput.md)
-- [PartnerAppMerchantReadinessPreviousAttributesInput](PartnerAppMerchantReadinessPreviousAttributesInput.md)
 

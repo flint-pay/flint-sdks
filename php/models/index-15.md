@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# GiftCardPurchaseRefundValueHoldInput to InventoryItemPreviousAttributesInput
+# GiftCardPurchaseRefundRecoveryDestinationPreviousAttributesInput to InventoryCountUpdatedMerchantEventInput
 
+- [GiftCardPurchaseRefundRecoveryDestinationPreviousAttributesInput](GiftCardPurchaseRefundRecoveryDestinationPreviousAttributesInput.md)
+- [GiftCardPurchaseRefundRecoveryPreviousAttributesInput](GiftCardPurchaseRefundRecoveryPreviousAttributesInput.md)
+- [GiftCardPurchaseRefundValueAllocationInput](GiftCardPurchaseRefundValueAllocationInput.md)
+- [GiftCardPurchaseRefundValueAllocationPreviousAttributesInput](GiftCardPurchaseRefundValueAllocationPreviousAttributesInput.md)
 - [GiftCardPurchaseRefundValueHoldInput](GiftCardPurchaseRefundValueHoldInput.md)
 - [GiftCardPurchaseRefundValueHoldPreviousAttributesInput](GiftCardPurchaseRefundValueHoldPreviousAttributesInput.md)
 - [GiftCardPurchaseRequestInput](GiftCardPurchaseRequestInput.md)
@@ -98,8 +102,4 @@
 - [InventoryCountResultResponseInput](InventoryCountResultResponseInput.md)
 - [InventoryCountUpdatedInstalledMerchantsEventInput](InventoryCountUpdatedInstalledMerchantsEventInput.md)
 - [InventoryCountUpdatedMerchantEventInput](InventoryCountUpdatedMerchantEventInput.md)
-- [InventoryItemInput](InventoryItemInput.md)
-- [InventoryItemCreateRequestInput](InventoryItemCreateRequestInput.md)
-- [InventoryItemListResponseInput](InventoryItemListResponseInput.md)
-- [InventoryItemPreviousAttributesInput](InventoryItemPreviousAttributesInput.md)
 

@@ -74,7 +74,7 @@ export type { SettlementAmounts } from '../declarations/types-70.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { LookupLicenseKeyRequestInput, LookupLicenseKeyRequest } from '../declarations/types-42.js';
-export type { RevealLicenseKeyRequestInput } from '../declarations/types-68.js';
+export type { RevealLicenseKeyRequestInput } from '../declarations/types-69.js';
 export type { UpdateLicenseKeyRequestInput } from '../declarations/types-79.js';
 export type { ValidateLicenseKeyRequestInput, ValidateLicenseKeyRequest } from '../declarations/types-81.js';
 export { makeDisableLicenseKeyRequest } from '../declarations/types-90.js';

@@ -1,17 +1,18 @@
 import type { InputValue } from '../runtime.js';
+import type { PauseSubscriptionRequestInput, PartnerWebhookEnvelope } from './types-52.js';
+import type { RenewSubscriptionRequestInput } from './types-64.js';
 import type { ResourceVersionRequestInput, ResponseMeta } from './types-65.js';
 import type { SaveMeGiftCardRequestInput } from './types-70.js';
 import type { SkipMeSubscriptionCycleRequestInput } from './types-71.js';
 import type {
     UpdateCustomerAddressRequestInput,
     UpdateCustomerEmailPreferencesRequestInput,
-    UpdateMeRequestInput,
-    UpdateMeSubscriptionLineItemRequestInput,
-    UpdateMeSubscriptionRequestInput
+    UpdateMeRequestInput
 } from './types-79.js';
+import type { UpdateMeSubscriptionLineItemRequestInput, UpdateMeSubscriptionRequestInput } from './types-80.js';
 import type { Address, AddressPreviousAttributes } from './types-0.js';
 import type { ImageAttachment, ImageAttachmentPreviousAttributes } from './types-32.js';
-import type { MetadataMap, MerchantWebhookEnvelope } from './types-45.js';
+import type { MetadataMap, MerchantWebhookEnvelope, MerchantSignupTerms, MerchantSignupTermsAcceptance } from './types-45.js';
 import type { PaymentsAccount, PaymentsAccountPreviousAttributes } from './types-56.js';
 import type { DisputeResponseSessionStripeAccountSession, DisputesAcceptParams } from './types-27.js';
 import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
@@ -22,10 +23,128 @@ import type {
     ReadinessAxisPreviousAttributes,
     ReadinessRequirementsPreviousAttributes
 } from './types-62.js';
-import type { PartnerWebhookEnvelope } from './types-52.js';
 import type { WebhookMerchant } from './types-82.js';
 import type { PlatformFeeCap } from './types-58.js';
-import type { LicenseKeyVersionRequestInput } from './types-41.js';
+export type MeListSubscriptionsParams = {
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Filter by subscription status. Values are trimmed and deduplicated in first-seen order;
+     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
+     * are ANDed. [] enum: "trialing", "active", "paused", "past_due", "canceled", "incomplete",
+     * "scheduled". Value enum: "trialing", "active", "paused", "past_due", "canceled",
+     * "incomplete", "scheduled". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "trialing", "active", "paused", "past_due", "canceled", "incomplete", "scheduled".
+     * anyOf[1][] (Value): string. Value enum: "trialing", "active", "paused", "past_due",
+     * "canceled", "incomplete", "scheduled". anyOf[2] (Value): string. Value enum: "trialing",
+     * "active", "paused", "past_due", "canceled", "incomplete", "scheduled".
+     */
+    "status"?: InputValue<("trialing" | "active" | "paused" | "past_due" | "canceled" | "incomplete" | "scheduled")
+        | readonly ("trialing" | "active" | "paused" | "past_due" | "canceled" | "incomplete" | "scheduled")[]>;
+    /**
+     * Separate subscriptions scheduled by Flint (flint) from those whose billing dates the store
+     * supplies (external). Values are trimmed and deduplicated in first-seen order; empty or
+     * unknown entries are rejected. Values within this filter are ORed; separate filters are
+     * ANDed. [] enum: "flint", "external". Value enum: "flint", "external". anyOf[1] (Value):
+     * Array of string. minItems: 1. [] enum: "flint", "external". anyOf[1][] (Value): string.
+     * Value enum: "flint", "external". anyOf[2] (Value): string. Value enum: "flint", "external".
+     */
+    "billing_schedule_owner"?: InputValue<("flint" | "external") | readonly ("flint" | "external")[]>;
+    /**
+     * When true, returns subscriptions scheduled to cancel at the end of the current period that
+     * are not yet canceled. When false, returns every other subscription.
+     */
+    "cancel_at_period_end"?: InputValue<boolean>;
+    /**
+     * Filter by the subscription's selected delivery method. pattern:
+     * ^dmet_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
+     */
+    "delivery_method_id"?: InputValue<string>;
+    /**
+     * Find subscriptions needing a new delivery method, address, or rate by the current
+     * delivery_hold reason. Does not match upcoming delivery issues. Values are trimmed and
+     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
+     * filter are ORed; separate filters are ANDed. [] enum: "method_unavailable",
+     * "destination_not_served", "rate_unavailable". Value enum: "method_unavailable",
+     * "destination_not_served", "rate_unavailable". anyOf[1] (Value): Array of string. minItems:
+     * 1. [] enum: "method_unavailable", "destination_not_served", "rate_unavailable". anyOf[1][]
+     * (Value): string. Value enum: "method_unavailable", "destination_not_served",
+     * "rate_unavailable". anyOf[2] (Value): string. Value enum: "method_unavailable",
+     * "destination_not_served", "rate_unavailable".
+     */
+    "hold_reason"?: InputValue<("method_unavailable" | "destination_not_served" | "rate_unavailable")
+        | readonly ("method_unavailable" | "destination_not_served" | "rate_unavailable")[]>;
+    /**
+     * Filter by Flint subscription plan ID. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "plan_01KEZF7C004CY5ZR33XST2AASV".
+     */
+    "subscription_plan_id"?: InputValue<string>;
+    /**
+     * Field to sort by. Defaults to created_at; ties are broken by subscription_id. Default:
+     * "created_at". Value enum: "created_at", "updated_at", "next_billing_at".
+     */
+    "sort_by"?: InputValue<"created_at" | "updated_at" | "next_billing_at">;
+    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Inclusive lower bound on next_billing_at. Format: date-time. Example:
+     * "2026-03-17T14:30:00Z".
+     */
+    "next_billing_after"?: InputValue<string | globalThis.Date>;
+    /**
+     * Exclusive upper bound on next_billing_at. Format: date-time. Example:
+     * "2026-03-17T14:30:00Z".
+     */
+    "next_billing_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Load subscriptions needing your attention. True matches subscriptions with a delivery hold,
+     * an upcoming delivery hold, or a delivery-action-required pause, plus past_due subscriptions
+     * and active or incomplete subscriptions whose billing date passed more than 24 hours ago
+     * without payment. False is the exact complement. Other filters still apply.
+     */
+    "needs_attention"?: InputValue<boolean>;
+};
+export type MeListTicketsParams = {
+    /**
+     * Only tickets belonging to this order. Another buyer's order returns no tickets. pattern:
+     * ^ord_[0-9A-HJKMNP-TV-Z]{26}$. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id"?: InputValue<string>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+};
+export type MePauseSubscriptionParams = (InputValue<PauseSubscriptionRequestInput>);
+export type MeReleaseLicenseKeyActivationParams = {};
+export type MeRemoveGiftCardParams = {};
+export type MeRenewSubscriptionParams = (InputValue<RenewSubscriptionRequestInput>);
 export type MeResendLicenseKeyParams = {};
 export type MeResumeSubscriptionParams = (InputValue<ResourceVersionRequestInput>);
 export type MeRevokeRememberedBuyerParams = {};
@@ -2463,80 +2582,3 @@ export type MerchantSignupResponse = {
      */
     "request_id": string;
 };
-/**
- * Flint's merchant terms the owner accepts by entering the code, fixed when the signup was
- * created.
- */
-export type MerchantSignupTerms = {
-    /** Where the terms are published. Link to it beside the checkbox in your form. */
-    "url": string;
-    /** The terms version. Send it as `terms_acceptance.merchant_terms_version` on verify. */
-    "version": string;
-};
-/**
- * The owner's acceptance of Flint's merchant terms, recorded at verify. Flint also stores the IP
- * address and user agent you reported; they aren't returned.
- */
-export type MerchantSignupTermsAcceptance = {
-    /** When the owner accepted the terms. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "accepted_at": string;
-    /** The terms version accepted. */
-    "merchant_terms_version": string;
-};
-/**
- * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
- * The platform terms oblige you to show it and to report real values.
- */
-export type MerchantSignupTermsAcceptanceRequest = {
-    /**
-     * The owner's browser IP address, IPv4 or IPv6. Request logs redact it. minLength: 2.
-     * maxLength: 64.
-     */
-    "ip_address": string;
-    /** Must equal the signup's `merchant_terms.version`. minLength: 1. */
-    "merchant_terms_version": string;
-    /**
-     * The owner's browser user agent, 1 to 1,024 characters. Request logs redact it. minLength: 1.
-     * maxLength: 1024.
-     */
-    "user_agent": string;
-};
-/**
- * Your statement that the owner ticked Flint's terms checkbox in your form, with Flint's wording.
- * The platform terms oblige you to show it and to report real values.
- */
-export type MerchantSignupTermsAcceptanceRequestInput = MerchantSignupTermsAcceptanceRequest;
-/**
- * The request body for: Cancel a merchant signup; Mint new authorization codes for a merchant
- * signup; Send a new merchant signup code.
- */
-export type MerchantSignupVersionRequestInput = LicenseKeyVersionRequestInput;
-/**
- * A completed merchant signup with the authorization codes to exchange for its grants' tokens. A
- * platform's request to create a merchant for an owner, who confirms it with a code Flint emails
- * them. Once verified, it is the record of the owner's consent, kept for as long as the merchant
- * exists.
- */
-export type MerchantSignupWithAuthorizationCodes = ({})
-    & (Exclude<MerchantSignup & object, readonly unknown[]>)
-    & ({
-    /**
-     * When the codes in this response expire, 5 minutes after they were minted. Present with them.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "authorization_codes_expire_at"?: string;
-    /**
-     * Exchange it at POST /v1/oauth/token for the live grant's tokens, with the code_verifier for
-     * the signup's code_challenge and without redirect_uri. Present when the signup installed in
-     * live mode and the code was minted by this request. Single use. An idempotent replay
-     * withholds it: mint new codes with rotate-authorization-codes.
-     */
-    "live_authorization_code"?: string;
-    /**
-     * Exchange it at POST /v1/oauth/token for the test grant's tokens, with the code_verifier for
-     * the signup's code_challenge and without redirect_uri. Present when the signup installed in
-     * test mode and the code was minted by this request. Single use. An idempotent replay
-     * withholds it: mint new codes with rotate-authorization-codes.
-     */
-    "test_authorization_code"?: string;
-});

@@ -118,6 +118,20 @@ export function projectWebhookSnapshots(schemas) {
 
 export function webhookConfigPath(root) {
   const api = JSON.parse(readFileSync(join(root, "spec/openapi.json"), "utf8"));
+  const schemas = api.components.schemas;
+  // Accept beta.15 payloads in both REST and webhooks while reusing the same model names.
+  const beta16OptionalFields = {
+    BuyerExpandedOrderSummary: "is_on_payment_terms",
+    Customer: "on_account",
+    ExpandedOrderSummary: "is_on_payment_terms",
+    WebhookOrder: "is_on_payment_terms",
+  };
+  for (const [name, field] of Object.entries(beta16OptionalFields)) {
+    const schema = schemas[name];
+    if (schema?.required?.includes(field))
+      schemas[name] = { ...schema, required: schema.required.filter((key) => key !== field) };
+  }
+
   const config = JSON.parse(readFileSync(join(root, "sdk.json"), "utf8"));
   const directory = join(root, ".generated");
   const path = join(directory, "webhook-sdk.json");
@@ -126,7 +140,7 @@ export function webhookConfigPath(root) {
   mkdirSync(directory, { recursive: true });
   writeFileSync(join(directory, snapshotProfile), JSON.stringify({
     include: [],
-    overrides: { "/components/schemas": projectWebhookSnapshots(api.components.schemas) },
+    overrides: { "/components/schemas": projectWebhookSnapshots(schemas) },
   }));
   writeFileSync(path, JSON.stringify(config));
   return path;

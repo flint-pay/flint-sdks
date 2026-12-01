@@ -45,7 +45,7 @@ export type { Credentials } from '../declarations/types-15.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { UpdateCategoryRequestInput } from '../declarations/types-78.js';
+export type { UpdateCategoryRequestInput } from '../declarations/types-79.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateCategoryRequest } from '../declarations/types-85.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';

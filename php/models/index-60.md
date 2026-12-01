@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# TaxDefaultCalculation to PublicPaymentLinkLineItemsItemCustomFixed
+# LegalSettings to PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRangeMaxUnitPriceMoney
 
+- [LegalSettings](LegalSettings.md)
+- [PaymentLimitSettings](PaymentLimitSettings.md)
+- [StatementDescriptorStatus](StatementDescriptorStatus.md)
+- [PaymentSettings](PaymentSettings.md)
+- [PromotionSettings](PromotionSettings.md)
+- [ReceiptSettings](ReceiptSettings.md)
+- [SubscriptionSettings](SubscriptionSettings.md)
 - [TaxDefaultCalculation](TaxDefaultCalculation.md)
 - [TaxSettings](TaxSettings.md)
 - [TippingSettingsSmartTipMoneyOptionsItem](TippingSettingsSmartTipMoneyOptionsItem.md)
@@ -95,11 +102,4 @@
 - [PublicPaymentLinkLineItemsItemCustomFixedMaxUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedMaxUnitPriceMoney.md)
 - [PublicPaymentLinkLineItemsItemCustomFixedMinUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedMinUnitPriceMoney.md)
 - [PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRangeMaxUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRangeMaxUnitPriceMoney.md)
-- [PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRangeMinUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRangeMinUnitPriceMoney.md)
-- [PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRange](PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRange.md)
-- [PublicPaymentLinkLineItemsItemCustomFixedResolvedUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedResolvedUnitPriceMoney.md)
-- [PublicPaymentLinkLineItemsItemCustomFixedSuggestedUnitPriceMoneyOptionsItem](PublicPaymentLinkLineItemsItemCustomFixedSuggestedUnitPriceMoneyOptionsItem.md)
-- [PublicPaymentLinkLineItemsItemCustomFixedTax](PublicPaymentLinkLineItemsItemCustomFixedTax.md)
-- [PublicPaymentLinkLineItemsItemCustomFixedUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedUnitPriceMoney.md)
-- [PublicPaymentLinkLineItemsItemCustomFixed](PublicPaymentLinkLineItemsItemCustomFixed.md)
 

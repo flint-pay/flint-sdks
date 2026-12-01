@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CreditNoteIssuedInstalledMerchantsEventInput to CustomFieldAnswerTextPreviousAttributesInput
+# CreditNoteIssueAllocationRequestInput to CustomFieldAnswerPreviousAttributesInput
 
+- [CreditNoteIssueAllocationRequestInput](CreditNoteIssueAllocationRequestInput.md)
 - [CreditNoteIssuedInstalledMerchantsEventInput](CreditNoteIssuedInstalledMerchantsEventInput.md)
 - [CreditNoteIssuedMerchantEventInput](CreditNoteIssuedMerchantEventInput.md)
 - [CreditNoteLineItemInput](CreditNoteLineItemInput.md)
@@ -61,6 +62,9 @@
 - [CustomerEmailPreferencesUpdatedMerchantEventInput](CustomerEmailPreferencesUpdatedMerchantEventInput.md)
 - [CustomerImportEntryRequestInput](CustomerImportEntryRequestInput.md)
 - [CustomerListResponseInput](CustomerListResponseInput.md)
+- [CustomerOnAccountInput](CustomerOnAccountInput.md)
+- [CustomerOnAccountPreviousAttributesInput](CustomerOnAccountPreviousAttributesInput.md)
+- [CustomerOnAccountRequestInput](CustomerOnAccountRequestInput.md)
 - [CustomerReceivableBalanceInput](CustomerReceivableBalanceInput.md)
 - [CustomerReceivableBalancePreviousAttributesInput](CustomerReceivableBalancePreviousAttributesInput.md)
 - [CustomerReceivablesInput](CustomerReceivablesInput.md)
@@ -98,8 +102,4 @@
 - [CustomFieldAnswerDropdownInput](CustomFieldAnswerDropdownInput.md)
 - [CustomFieldAnswerDropdownPreviousAttributesInput](CustomFieldAnswerDropdownPreviousAttributesInput.md)
 - [CustomFieldAnswerPreviousAttributesInput](CustomFieldAnswerPreviousAttributesInput.md)
-- [CustomFieldAnswerTextInput](CustomFieldAnswerTextInput.md)
-- [CustomFieldAnswerTextareaInput](CustomFieldAnswerTextareaInput.md)
-- [CustomFieldAnswerTextareaPreviousAttributesInput](CustomFieldAnswerTextareaPreviousAttributesInput.md)
-- [CustomFieldAnswerTextPreviousAttributesInput](CustomFieldAnswerTextPreviousAttributesInput.md)
 

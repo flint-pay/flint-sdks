@@ -88,7 +88,7 @@ final class Settings extends Model {
      */
     public function getPaymentLimits(): ?PaymentLimitSettings { return $this->get('payment_limits'); }
     public function hasPaymentLimits(): bool { return $this->has('payment_limits'); }
-    /** Statement text for new payments and Stripe's current decision about the card statement name. Settings for the statement text on new payments.
+    /** Statement text for new payments and Stripe's current decision about the card statement name. Settings for the statement text on new payments. Omitted when payments_account.owner is merchant. Manage the descriptor in your Stripe Dashboard on your own account.
      * @return ?PaymentSettings
      */
     public function getPayments(): ?PaymentSettings { return $this->get('payments'); }

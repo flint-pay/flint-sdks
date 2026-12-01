@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.0.0-beta.16
+
+Node and PHP target API date `2026-09-07` with Flint commit `e62dc03df3c4ea0d290eb490c844e7901e3aa4c8` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.16` in Composer.
+
+- Configure on-account checkout and read customer eligibility and order payment terms.
+- Read `last_payment_error` on payment methods to diagnose failed card setup.
+- Update Shop payment settings and read the ACH availability details in merchant payment settings.
+
 ## 8.0.0-beta.15
 
 Node and PHP target API date `2026-09-07` with Flint commit `43333bc67dafbdafc2db8c62d4b3a56b90805fff` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.15` in Composer.

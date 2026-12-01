@@ -5,9 +5,9 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/imports.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import r0 from '../descriptors/resources/imports.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=8e67d31e97003655175dda6580ab1fb1cb8375d7ad90a356caa3afc6697b3761';
+import settings from '../descriptors/settings.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
 
 const _sdkDescriptors = new DescriptorSource(settings, {["cancelImport"]:r0,["createImport"]:r0,["createImportEntries"]:r0,["getImport"]:r0,["listImportEntries"]:r0,["listImports"]:r0,["startImport"]:r0});
 export class Client {
@@ -173,6 +173,7 @@ export { makeCreateProductImportEntriesRequest } from '../models/CreateProductIm
 export { makeCreateProductOptionRequest } from '../models/CreateProductOptionRequest.js';
 export { makeCreateProductOptionValueRequest } from '../models/CreateProductOptionValueRequest.js';
 export { makeCustomerImportEntryRequest } from '../models/CustomerImportEntryRequest.js';
+export { makeCustomerOnAccountRequest } from '../models/CustomerOnAccountRequest.js';
 export { makeDimensionsRequest } from '../models/DimensionsRequest.js';
 export { makeDocumentTaxIDRequest } from '../models/DocumentTaxIDRequest.js';
 export { makeGeneratedLicenseKeyConfigurationRequest } from '../models/GeneratedLicenseKeyConfigurationRequest.js';

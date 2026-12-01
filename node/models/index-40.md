@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# TaxCalculationCallbackResponse to UpdateCategoryRequestInput
+# TaxCalculationCallbackConfigurationPatchRequestInput to UnfreezeGiftCardRequestInput
 
+- [TaxCalculationCallbackConfigurationPatchRequestInput](TaxCalculationCallbackConfigurationPatchRequestInput.md)
+- [TaxCalculationCallbackConfigurationPreviousAttributes](TaxCalculationCallbackConfigurationPreviousAttributes.md)
+- [TaxCalculationCallbackConfigurationRequestInput](TaxCalculationCallbackConfigurationRequestInput.md)
+- [TaxCalculationCallbackConnectionCheck](TaxCalculationCallbackConnectionCheck.md)
+- [TaxCalculationCallbackConnectionCheckResponse](TaxCalculationCallbackConnectionCheckResponse.md)
+- [TaxCalculationCallbackCreatedEvent](TaxCalculationCallbackCreatedEvent.md)
+- [TaxCalculationCallbackDeactivatedEvent](TaxCalculationCallbackDeactivatedEvent.md)
+- [TaxCalculationCallbackListResponse](TaxCalculationCallbackListResponse.md)
 - [TaxCalculationCallbackResponse](TaxCalculationCallbackResponse.md)
 - [TaxCalculationCallbackSigningKey](TaxCalculationCallbackSigningKey.md)
 - [TaxCalculationCallbackSigningKeyRotationResponse](TaxCalculationCallbackSigningKeyRotationResponse.md)
@@ -94,12 +102,4 @@
 - [TipValueSettlementAllocation](TipValueSettlementAllocation.md)
 - [TipValueSettlementAllocationPreviousAttributes](TipValueSettlementAllocationPreviousAttributes.md)
 - [UnfreezeGiftCardRequestInput](UnfreezeGiftCardRequestInput.md)
-- [UpdateAPIKeyRequest](UpdateAPIKeyRequest.md)
-- [UpdateAPIKeyRequestInput](UpdateAPIKeyRequestInput.md)
-- [UpdateBundleComponentRequest](UpdateBundleComponentRequest.md)
-- [UpdateBundleComponentRequestInput](UpdateBundleComponentRequestInput.md)
-- [UpdateBundleRequest](UpdateBundleRequest.md)
-- [UpdateBundleRequestInput](UpdateBundleRequestInput.md)
-- [UpdateCategoryRequest](UpdateCategoryRequest.md)
-- [UpdateCategoryRequestInput](UpdateCategoryRequestInput.md)
 

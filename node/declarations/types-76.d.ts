@@ -1,33 +1,36 @@
-import type { CheckoutTaxCalculationPreviousAttributes, CheckoutTaxCalculation } from './types-7.js';
+import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
+import type { CheckoutTaxCalculation, CheckoutTaxCalculationPreviousAttributes } from './types-7.js';
 import type {
-    SubscriptionTaxCalculationRequestInput,
+    SubscriptionOfferTermsRequest,
+    SubscriptionOfferTermsRequestInput,
+    SubscriptionIntervalOption,
+    SubscriptionInventoryWait,
+    SubscriptionLineItem,
+    SubscriptionPausedDeliveryHold,
+    SubscriptionIntervalOptionPreviousAttributes,
+    SubscriptionInventoryWaitPreviousAttributes,
+    SubscriptionLineItemPreviousAttributes,
+    SubscriptionPausedDeliveryHoldPreviousAttributes
+} from './types-74.js';
+import type {
     SubscriptionPlanTermsRequest,
     SubscriptionPlanTermsRequestInput,
     SubscriptionPromotion,
     SubscriptionScheduledPlanChange,
     SubscriptionServiceLocation,
-    SubscriptionTax,
     SubscriptionPromotionPreviousAttributes,
     SubscriptionScheduledPlanChangePreviousAttributes,
     SubscriptionServiceLocationPreviousAttributes
 } from './types-75.js';
-import type {
-    SubscriptionOfferTermsRequest,
-    SubscriptionOfferTermsRequestInput,
-    SubscriptionPausedDeliveryHold,
-    SubscriptionPausedDeliveryHoldPreviousAttributes
-} from './types-74.js';
 import type {
     ExpandedCustomerSummary,
     ExpandedPaymentMethodSummary,
     ExpandedSubscriptionPlanSummary,
     ExpandedCustomerSummaryPreviousAttributes,
     ExpandedPaymentMethodSummaryPreviousAttributes,
-    ExpandedSubscriptionPlanSummaryPreviousAttributes,
     DisputesAcceptParams
 } from './types-27.js';
 import type { MerchantWebhookEnvelope, MetadataMap } from './types-45.js';
-import type { MoneyValue, MoneyValuePreviousAttributes } from './types-46.js';
 import type { PartnerWebhookEnvelope, PauseSubscriptionRequestInput } from './types-52.js';
 import type { PaymentErrorSummary, PaymentErrorSummaryPreviousAttributes } from './types-53.js';
 import type { PlatformFeeRule, PlatformFeeRulePreviousAttributes } from './types-58.js';
@@ -35,43 +38,231 @@ import type { ReturnActor, ResponseMeta } from './types-65.js';
 import type {
     SubscriptionBillingHold,
     SubscriptionCancellationDetails,
-    SubscriptionDelivery,
     SubscriptionBillingHoldPreviousAttributes,
-    SubscriptionCancellationDetailsPreviousAttributes
+    SubscriptionCancellationDetailsPreviousAttributes,
+    SkipSubscriptionCycleRequestInput
 } from './types-72.js';
 import type {
+    SubscriptionDelivery,
     SubscriptionDeliveryHold,
     SubscriptionEndAfter,
     SubscriptionGiftRecipient,
-    SubscriptionIntervalOption,
-    SubscriptionInventoryWait,
-    SubscriptionLineItem,
     SubscriptionDeliveryHoldPreviousAttributes,
     SubscriptionDeliveryPreviousAttributes,
     SubscriptionEndAfterPreviousAttributes,
-    SubscriptionGiftRecipientPreviousAttributes,
-    SubscriptionIntervalOptionPreviousAttributes,
-    SubscriptionInventoryWaitPreviousAttributes,
-    SubscriptionLineItemPreviousAttributes
+    SubscriptionGiftRecipientPreviousAttributes
 } from './types-73.js';
+import type { ExpandedSubscriptionPlanSummaryPreviousAttributes } from './types-28.js';
 import type { InputValue } from '../runtime.js';
 import type { ApplySubscriptionPromotionRequestInput } from './types-0.js';
 import type { CancelSubscriptionRequestInput } from './types-5.js';
 import type { ChangeSubscriptionPlanRequestInput, ChangeSubscriptionQuantityRequestInput } from './types-6.js';
 import type { CreateSubscriptionAccessLinkRequestInput } from './types-14.js';
-import type {
-    CreateSubscriptionLineItemRequestInput,
-    CreateSubscriptionRequestInput,
-    CreateTaxCalculationCallbackRequestInput
-} from './types-15.js';
+import type { CreateSubscriptionLineItemRequestInput, CreateSubscriptionRequestInput } from './types-15.js';
 import type { ImportsCancelParams } from './types-32.js';
 import type { CustomersListAddressesParams } from './types-18.js';
 import type { CreditNotesListAllocationsParams } from './types-16.js';
 import type { RemoveSubscriptionPromotionsRequestInput, RenewSubscriptionRequestInput } from './types-64.js';
 import type { InvoicesMarkUncollectibleParams } from './types-40.js';
-import type { SkipSubscriptionCycleRequestInput } from './types-71.js';
 import type { UpdateSubscriptionLineItemRequestInput, UpdateSubscriptionRequestInput } from './types-81.js';
 import type { TaxJurisdiction, TaxJurisdictionPreviousAttributes } from './types-77.js';
+/**
+ * Subscription settings: the default billing schedule owner, dunning retry days and end action,
+ * and the backorder email.
+ */
+export type SubscriptionSettings = {
+    /**
+     * Who sets billing dates for a new subscription that doesn't send `billing_schedule`. Defaults
+     * to `flint`. Value enum: "flint", "external".
+     */
+    "default_billing_schedule_owner"?: "flint" | "external" | (string & {});
+    /**
+     * What happens to a subscription that Flint bills when every payment retry has failed.
+     * Defaults to `cancel`. Value enum: "cancel", "pause", "notify_only".
+     */
+    "dunning_end_action"?: "cancel" | "pause" | "notify_only" | (string & {});
+    /**
+     * Days automatic payment retries run after a renewal fails, from 1 to 90. Defaults to 16.
+     * Format: int32. minimum: 1. maximum: 90. Default: 16.
+     */
+    "dunning_retry_days"?: number;
+    /**
+     * What happens to a subscription with an external billing schedule when every payment retry
+     * has failed. Defaults to `notify_only`. Value enum: "cancel", "pause", "notify_only".
+     */
+    "external_dunning_end_action"?: "cancel" | "pause" | "notify_only" | (string & {});
+    /** Whether Flint emails the buyer when a renewal waits on stock. Defaults to false. */
+    "send_backordered_email"?: boolean;
+};
+/**
+ * Subscription settings: the default billing schedule owner, dunning retry days and end action,
+ * and the backorder email.
+ */
+export type SubscriptionSettingsRequestInput = {
+    /**
+     * Who sets billing dates for a new subscription that doesn't send `billing_schedule`. Defaults
+     * to `flint`. Value enum: "flint", "external".
+     */
+    "default_billing_schedule_owner"?: "flint" | "external";
+    /**
+     * What happens to a subscription that Flint bills when every payment retry has failed.
+     * Defaults to `cancel`. Value enum: "cancel", "pause", "notify_only".
+     */
+    "dunning_end_action"?: "cancel" | "pause" | "notify_only";
+    /**
+     * Days automatic payment retries run after a renewal fails, from 1 to 90. Defaults to 16.
+     * Format: int32. minimum: 1. maximum: 90. Default: 16.
+     */
+    "dunning_retry_days"?: number;
+    /**
+     * What happens to a subscription with an external billing schedule when every payment retry
+     * has failed. Defaults to `notify_only`. Value enum: "cancel", "pause", "notify_only".
+     */
+    "external_dunning_end_action"?: "cancel" | "pause" | "notify_only";
+    /** Whether Flint emails the buyer when a renewal waits on stock. Defaults to false. */
+    "send_backordered_email"?: boolean;
+};
+/**
+ * The half-open period [period_start_at, period_end_at) includes its start and excludes its end.
+ * Amounts and payments_count use currency; customer and subscription counts span currencies.
+ */
+export type SubscriptionSnapshotMetrics = {
+    /**
+     * Current mrr_money multiplied by 12, in currency, including active subscriptions scheduled to
+     * cancel. Annualizes the current discounted rate without forecasting future charges or
+     * discount expiration. Independent of the requested period. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "arr_money": MoneyValue;
+    /**
+     * Monthly recurring merchandise revenue from active and past_due billing snapshots, including
+     * active subscriptions scheduled to cancel and those on billing hold. Reflects frozen
+     * promotions applicable to the next charged cycle, restricted to currency. Excludes tax,
+     * shipping, setup fees, and one-time adjustments. Each subscription is normalized and rounded
+     * separately after discounts. Independent of the requested period. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "mrr_money": MoneyValue;
+    /**
+     * Current subscription counts by status across currencies; independent of the requested
+     * period. The half-open period [period_start_at, period_end_at) includes its start and
+     * excludes its end. Amounts and payments_count use currency; customer and subscription counts
+     * span currencies. Counts of current subscriptions by status, across currencies.
+     */
+    "status_counts": SubscriptionStatusCounts;
+};
+/** Counts of current subscriptions by status, across currencies. */
+export type SubscriptionStatusCounts = {
+    /**
+     * Active subscriptions across currencies, excluding subscriptions scheduled to cancel or on
+     * billing hold. Format: int64.
+     */
+    "active_count": number;
+    /**
+     * Active subscriptions across currencies with billing on hold or being retried, excluding
+     * subscriptions scheduled to cancel. Format: int64.
+     */
+    "billing_hold_count": number;
+    /**
+     * Current subscriptions with this status, across currencies. Selected by current subscription
+     * status, independent of the requested half-open period. Format: int64.
+     */
+    "canceled_count": number;
+    /**
+     * Active or trialing subscriptions across currencies that are scheduled to cancel at the end
+     * of their current period. Format: int64.
+     */
+    "canceling_count": number;
+    /**
+     * Current subscriptions with this status, across currencies. Selected by current subscription
+     * status, independent of the requested half-open period. Format: int64.
+     */
+    "incomplete_count": number;
+    /**
+     * Current subscriptions with this status, across currencies. Selected by current subscription
+     * status, independent of the requested half-open period. Format: int64.
+     */
+    "past_due_count": number;
+    /**
+     * Current subscriptions with this status, across currencies. Selected by current subscription
+     * status, independent of the requested half-open period. Format: int64.
+     */
+    "paused_count": number;
+    /**
+     * Current subscriptions with this status, across currencies. Selected by current subscription
+     * status, independent of the requested half-open period. Format: int64.
+     */
+    "scheduled_count": number;
+    /**
+     * Trialing subscriptions across currencies, excluding subscriptions scheduled to cancel.
+     * Format: int64.
+     */
+    "trialing_count": number;
+};
+/**
+ * A proposed item swap for a buyer renewal preview: the subscription line item and the variant to
+ * price in its place.
+ */
+export type SubscriptionSwapPreviewRequest = {
+    /**
+     * Version last read from the resource returned in `data` (the primary resource for a result
+     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
+     * the operation and fields being changed. Format: uint64. minimum: 1.
+     */
+    "expected_version"?: number;
+    /**
+     * ID of the subscription line item to swap. minLength: 1. pattern:
+     * ^sli_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sli_01KEZF7C00PPWVJ2N321V84ASA".
+     */
+    "subscription_line_item_id": string;
+    /**
+     * ID of the variant to price in place of the line item's current variant. minLength: 1.
+     * pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id": string;
+};
+/**
+ * A proposed item swap for a buyer renewal preview: the subscription line item and the variant to
+ * price in its place.
+ */
+export type SubscriptionSwapPreviewRequestInput = SubscriptionSwapPreviewRequest;
+/**
+ * The tax the subscription's renewal, setup fee and plan change orders use. Returned only to
+ * merchant credentials; omitted for buyer credentials.
+ */
+export type SubscriptionTax = {
+    /**
+     * How the subscription's orders calculate tax. `null` when they use `tax.default_calculation`
+     * from your settings, where a `provided` default means automatic. anyOf[1] (Value): {@link
+     * CheckoutTaxCalculation}. Replaced as a whole: send every field you want to keep. `automatic`
+     * calculates tax through your tax connection. `external` takes the tax your tax calculation
+     * callback returns, and requires `components_source: callback`, because Flint creates the
+     * subscription's orders and nobody can send their components. anyOf[2] (Value): null.
+     */
+    "calculation": ((CheckoutTaxCalculation) | (null));
+    /** Whether the subscription's orders calculate tax. */
+    "enabled": boolean;
+};
+/**
+ * Replaced as a whole: send every field you want to keep. `automatic` calculates tax through your
+ * tax connection. `external` takes the tax your tax calculation callback returns, and requires
+ * `components_source: callback`, because Flint creates the subscription's orders and nobody can
+ * send their components.
+ */
+export type SubscriptionTaxCalculationRequestInput = {
+    /**
+     * Where external tax comes from. Only `callback` is accepted: Flint asks the tax calculation
+     * callback selected in `tax.calculation_callback_id`. Required with mode `external`; not
+     * allowed with `automatic`. Value enum: "callback".
+     */
+    "components_source"?: "callback";
+    /** How the subscription's orders calculate tax. Value enum: "automatic", "external". */
+    "mode": "automatic" | "external";
+};
 export type SubscriptionTaxPreviousAttributes = {
     /**
      * How the subscription's orders calculate tax. `null` when they use `tax.default_calculation`
@@ -10700,155 +10891,4 @@ export type TaxCalculationCallbackSigningKey = {
      * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
      */
     "tax_calculation_callback_id": string;
-};
-/** A response containing `TaxCalculationCallbackSigningKey` data. */
-export type TaxCalculationCallbackSigningKeyRotationResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Result of rotating a tax
-     * calculation callback's HMAC secret, including the new `key_id` and the new `secret`, which
-     * is returned only in this response.
-     */
-    "data": TaxCalculationCallbackSigningKey;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * Result of sending a test delivery to a tax calculation callback, with its status, latency, HTTP
- * status code, and failure category if it failed.
- */
-export type TaxCalculationCallbackTestDelivery = {
-    /**
-     * Why the callback request failed and the action that can make the next one succeed. -
-     * `authentication_or_http_error`: Return a 2xx status after verifying the enabled signing
-     * methods. For a 401, check JWT verification with Flint's JWKS, issuer,
-     * tax_calculation_callback_id audience, expiration, and body_sha256 of the exact request
-     * bytes. For HMAC, check the shared secret and verify the raw body before parsing it. -
-     * `blocked_target`: Use a public HTTPS callback target allowed by Flint's outbound network
-     * policy. - `connection_error`: Restore network connectivity to the callback host, then test
-     * again. - `dns_error`: Fix the callback hostname or its DNS records, then test again. -
-     * `invalid_response`: Return a 2xx application/json response within maximum_response_bytes.
-     * For a test delivery, the body must also echo tax_calculation_evaluation_id with empty
-     * line_item_calculations and charge_calculations. Then test again. - `request_error`: Flint
-     * couldn't complete the request for another reason. Check the URL and your server logs, then
-     * test again. - `timeout`: Acknowledge the callback within its configured timeout, then test
-     * again. - `tls_error`: Fix the callback certificate and TLS configuration, then test again.
-     * Value enum: "authentication_or_http_error", "blocked_target", "connection_error",
-     * "dns_error", "invalid_response", "request_error", "timeout", "tls_error".
-     */
-    "failure_category"?: "authentication_or_http_error"
-        | "blocked_target"
-        | "connection_error"
-        | "dns_error"
-        | "invalid_response"
-        | "request_error"
-        | "timeout"
-        | "tls_error"
-        | (string & {});
-    /** HTTP status code your endpoint returned. Omitted when it returned no response. */
-    "http_status_code"?: number;
-    /**
-     * ID of the HMAC signing key that signed this request, as sent in the Flint-Signing-Key-Ids
-     * header. Empty for a JWT-only callback, which has no shared secret. Example:
-     * "cbkey_00112233445566778899aabb".
-     */
-    "key_id": string;
-    /** How long your endpoint took to answer, in milliseconds. Format: int64. */
-    "latency_milliseconds": number;
-    /**
-     * Whether your endpoint answered as the callback requires. - `succeeded`: Your endpoint
-     * answered as the request requires. - `failed`: The request failed. See `failure_category`.
-     * Value enum: "succeeded", "failed".
-     */
-    "status": "succeeded" | "failed" | (string & {});
-    /**
-     * ID of the callback that was called, beginning with `tcb_`. Example:
-     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
-     */
-    "tax_calculation_callback_id": string;
-    /**
-     * ID of the callback revision that was called, beginning with `tcbr_`. Example:
-     * "tcbr_01KEZF7C00V2GHWCXVV2NCWX29".
-     */
-    "tax_calculation_callback_revision_id": string;
-    /** When Flint sent the test delivery. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "tested_at": string;
-};
-/** A response containing `TaxCalculationCallbackTestDelivery` data. */
-export type TaxCalculationCallbackTestDeliveryResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. Result of sending a test
-     * delivery to a tax calculation callback, with its status, latency, HTTP status code, and
-     * failure category if it failed.
-     */
-    "data": TaxCalculationCallbackTestDelivery;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type TaxCalculationCallbackUpdatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "circuit_failure_count": number;
-            "circuit_state": "closed" | "open" | "half_open" | (string & {});
-            "configuration": TaxCalculationCallbackConfiguration;
-            "created_at": string;
-            "current_tax_calculation_callback_revision_id": string;
-            "external_reference_id"?: string;
-            "key_id"?: string;
-            "name": string;
-            "secret"?: string;
-            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
-            "status": "inactive" | "active" | "archived" | (string & {});
-            "tax_calculation_callback_id": string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "circuit_failure_count"?: ((number) | (null));
-            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
-            "configuration"?: ((TaxCalculationCallbackConfigurationPreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "current_tax_calculation_callback_revision_id"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "key_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "secret"?: ((string) | (null));
-            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
-            "status"?: (("inactive" | "active" | "archived" | (string & {})) | (null));
-            "tax_calculation_callback_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "tax_calculation_callback.updated";
-})
-    & {
-    "event_type": "tax_calculation_callback.updated";
-});
-export type TaxCalculationCallbacksCheckConnectionParams = {};
-export type TaxCalculationCallbacksCreateParams = (InputValue<CreateTaxCalculationCallbackRequestInput>);
-export type TaxCalculationCallbacksCreateTestDeliveryParams = {};
-export type TaxCalculationCallbacksDeleteParams = {
-    /** Current callback version. Format: uint64. minimum: 1. maximum: 9007199254740991. */
-    "expected_version"?: InputValue<number>;
 };

@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# PartnerAppPlatformUsage to PurchasedGiftCard
+# PartnerAppMerchantActionRouting to GiftCardCustomAmountBounds
 
+- [PartnerAppMerchantActionRouting](PartnerAppMerchantActionRouting.md)
+- [PartnerAppPaymentSplits](PartnerAppPaymentSplits.md)
+- [PartnerAppPermissionManifestEntry](PartnerAppPermissionManifestEntry.md)
+- [PartnerAppPlatformCapability](PartnerAppPlatformCapability.md)
+- [PartnerAppPlatformCurrentTerms](PartnerAppPlatformCurrentTerms.md)
 - [PartnerAppPlatformUsage](PartnerAppPlatformUsage.md)
 - [PartnerAppPlatformLimits](PartnerAppPlatformLimits.md)
 - [PartnerAppPlatformReserve](PartnerAppPlatformReserve.md)
@@ -85,6 +90,8 @@
 - [OrderGiftCardSettlement](OrderGiftCardSettlement.md)
 - [OrderHandover](OrderHandover.md)
 - [InventoryRoutingSource](InventoryRoutingSource.md)
+- [InvoiceSettlementAmounts](InvoiceSettlementAmounts.md)
+- [ExpandedInvoiceSummary](ExpandedInvoiceSummary.md)
 - [SelectedProductOption](SelectedProductOption.md)
 - [BundleComponentVariantSummary](BundleComponentVariantSummary.md)
 - [BundleComponent](BundleComponent.md)
@@ -95,11 +102,4 @@
 - [OrderLineItemFulfillmentComponent](OrderLineItemFulfillmentComponent.md)
 - [OrderLineItemFulfillmentRequirements](OrderLineItemFulfillmentRequirements.md)
 - [GiftCardCustomAmountBounds](GiftCardCustomAmountBounds.md)
-- [GiftCardProductConfiguration](GiftCardProductConfiguration.md)
-- [GiftCardPurchaseRecipient](GiftCardPurchaseRecipient.md)
-- [GiftCardPurchaseSnapshot](GiftCardPurchaseSnapshot.md)
-- [Image](Image.md)
-- [LineItemInventoryDemand](LineItemInventoryDemand.md)
-- [LineItemInventorySnapshot](LineItemInventorySnapshot.md)
-- [PurchasedGiftCard](PurchasedGiftCard.md)
 

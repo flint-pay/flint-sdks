@@ -1,1 +1,1 @@
-{"shared":"OrderLineItemModifierRequestModel","dependencies":["MetadataRequest","OrderLineItemModifierRequestModel","SharedCodec501","SharedCodec502","SharedCodec503","SharedCodec504","SharedCodec505","TextModifierRequest"]}
+{"shared":"OrderLineItemModifierRequestModel","dependencies":["MetadataRequest","OrderLineItemModifierRequestModel","SharedCodec502","SharedCodec503","SharedCodec504","SharedCodec505","SharedCodec506","TextModifierRequest"]}

@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# SubscriptionPlanChangeResultInput to TaxComponentRequestInput
+# SubscriptionPlanChangedMerchantEventInput to TaxCalculationCallbackUpdatedEventInput
 
+- [SubscriptionPlanChangedMerchantEventInput](SubscriptionPlanChangedMerchantEventInput.md)
+- [SubscriptionPlanChangeLineItemRequestInput](SubscriptionPlanChangeLineItemRequestInput.md)
+- [SubscriptionPlanChangeOptionInput](SubscriptionPlanChangeOptionInput.md)
+- [SubscriptionPlanChangeOptionRequestInput](SubscriptionPlanChangeOptionRequestInput.md)
+- [SubscriptionPlanChangePreviewInput](SubscriptionPlanChangePreviewInput.md)
 - [SubscriptionPlanChangeResultInput](SubscriptionPlanChangeResultInput.md)
 - [SubscriptionPlanChangeResultResponseInput](SubscriptionPlanChangeResultResponseInput.md)
 - [SubscriptionPlanChangeScheduledInstalledMerchantsEventInput](SubscriptionPlanChangeScheduledInstalledMerchantsEventInput.md)
@@ -97,9 +102,4 @@
 - [TaxCalculationCallbackTestDeliveryInput](TaxCalculationCallbackTestDeliveryInput.md)
 - [TaxCalculationCallbackTestDeliveryResponseInput](TaxCalculationCallbackTestDeliveryResponseInput.md)
 - [TaxCalculationCallbackUpdatedEventInput](TaxCalculationCallbackUpdatedEventInput.md)
-- [TaxCalculationRequestInput](TaxCalculationRequestInput.md)
-- [TaxCalculationRequestModelInput](TaxCalculationRequestModelInput.md)
-- [TaxCalculationRequestPreviousAttributesInput](TaxCalculationRequestPreviousAttributesInput.md)
-- [TaxCalculationRequestRequestInput](TaxCalculationRequestRequestInput.md)
-- [TaxComponentRequestInput](TaxComponentRequestInput.md)
 

@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# CheckoutSessionResponse to CreateReturnReasonResponse
+# SubscriptionPlanChangeResultResponse to CreateReturnInspectionResponse
 
+- [SubscriptionPlanChangeResultResponse](SubscriptionPlanChangeResultResponse.md)
+- [SubscriptionQuantityChangeResultResponse](SubscriptionQuantityChangeResultResponse.md)
+- [DeliveryRateCallbackConnectionCheckResponse](DeliveryRateCallbackConnectionCheckResponse.md)
+- [TicketResponse](TicketResponse.md)
+- [TaxCalculationCallbackConnectionCheckResponse](TaxCalculationCallbackConnectionCheckResponse.md)
 - [CheckoutSessionResponse](CheckoutSessionResponse.md)
 - [GiftCardResponse](GiftCardResponse.md)
 - [CollectInvoiceResponse](CollectInvoiceResponse.md)
@@ -97,9 +102,4 @@
 - [CreateReturnResponse](CreateReturnResponse.md)
 - [CreateReturnDispositionResponse](CreateReturnDispositionResponse.md)
 - [CreateReturnInspectionResponse](CreateReturnInspectionResponse.md)
-- [AddReturnLineItemResponse](AddReturnLineItemResponse.md)
-- [CreateReturnPolicyResponse](CreateReturnPolicyResponse.md)
-- [PublishReturnPolicyRevisionResponse](PublishReturnPolicyRevisionResponse.md)
-- [CreateReturnPreviewResponse](CreateReturnPreviewResponse.md)
-- [CreateReturnReasonResponse](CreateReturnReasonResponse.md)
 

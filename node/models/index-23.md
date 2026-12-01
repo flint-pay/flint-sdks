@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# LicenseKeyPoolCreatedMerchantEvent to MerchantBillingBalanceResponse
+# LicenseKeyPool to MerchantAccountSessionStripe
 
+- [LicenseKeyPool](LicenseKeyPool.md)
+- [LicenseKeyPoolAdditions](LicenseKeyPoolAdditions.md)
+- [LicenseKeyPoolAdditionsResponse](LicenseKeyPoolAdditionsResponse.md)
+- [LicenseKeyPoolArchivedInstalledMerchantsEvent](LicenseKeyPoolArchivedInstalledMerchantsEvent.md)
+- [LicenseKeyPoolArchivedMerchantEvent](LicenseKeyPoolArchivedMerchantEvent.md)
+- [LicenseKeyPoolCreatedInstalledMerchantsEvent](LicenseKeyPoolCreatedInstalledMerchantsEvent.md)
 - [LicenseKeyPoolCreatedMerchantEvent](LicenseKeyPoolCreatedMerchantEvent.md)
 - [LicenseKeyPoolKey](LicenseKeyPoolKey.md)
 - [LicenseKeyPoolKeyAddition](LicenseKeyPoolKeyAddition.md)
@@ -96,10 +102,4 @@
 - [MerchantAccountSessionRefreshRequestInput](MerchantAccountSessionRefreshRequestInput.md)
 - [MerchantAccountSessionResponse](MerchantAccountSessionResponse.md)
 - [MerchantAccountSessionStripe](MerchantAccountSessionStripe.md)
-- [MerchantAccountSessionStripeCollectionOptions](MerchantAccountSessionStripeCollectionOptions.md)
-- [MerchantAccountSessionStripeComponent](MerchantAccountSessionStripeComponent.md)
-- [MerchantAccountSessionStripeRequirements](MerchantAccountSessionStripeRequirements.md)
-- [MerchantBillingBalance](MerchantBillingBalance.md)
-- [MerchantBillingBalanceListResponse](MerchantBillingBalanceListResponse.md)
-- [MerchantBillingBalanceResponse](MerchantBillingBalanceResponse.md)
 

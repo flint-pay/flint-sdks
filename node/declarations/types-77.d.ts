@@ -1,20 +1,170 @@
+import type { ResponseMeta } from './types-65.js';
+import type {
+    TaxCalculationCallbackSigningKey,
+    TaxCalculationCallbackConfiguration,
+    TaxCalculationCallbackConfigurationPreviousAttributes
+} from './types-76.js';
+import type { MerchantWebhookEnvelope } from './types-45.js';
 import type { InputValue } from '../runtime.js';
+import type { CreateTaxCalculationCallbackRequestInput, CreateTaxRegistrationRequestInput } from './types-15.js';
 import type { UpdateTaxCalculationCallbackRequestInput, UpdateTaxRegistrationRequestInput } from './types-81.js';
 import type { MoneyValue, MoneyValueInput, MoneyValuePreviousAttributes } from './types-46.js';
-import type {
-    Address,
-    AddressPreviousAttributes,
-    AddressRequest,
-    AddressRequestInput,
-    AdvanceTestClockRequestInput
-} from './types-0.js';
+import type { Address, AddressPreviousAttributes, AddressRequest, AddressRequestInput } from './types-0.js';
 import type { ConnectTaxConnectionRequestInput } from './types-8.js';
-import type { CreateTaxRegistrationRequestInput, CreateTestClockRequestInput } from './types-15.js';
 import type { DisconnectTaxConnectionRequestInput } from './types-26.js';
-import type { ResponseMeta } from './types-65.js';
-import type { MerchantWebhookEnvelope } from './types-45.js';
 import type { DocumentTaxID, DocumentTaxIDRequestInput, DocumentTaxIDPreviousAttributes } from './types-27.js';
 import type { CustomerTaxID, CustomerTaxIDPreviousAttributes } from './types-18.js';
+/** A response containing `TaxCalculationCallbackSigningKey` data. */
+export type TaxCalculationCallbackSigningKeyRotationResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Result of rotating a tax
+     * calculation callback's HMAC secret, including the new `key_id` and the new `secret`, which
+     * is returned only in this response.
+     */
+    "data": TaxCalculationCallbackSigningKey;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * Result of sending a test delivery to a tax calculation callback, with its status, latency, HTTP
+ * status code, and failure category if it failed.
+ */
+export type TaxCalculationCallbackTestDelivery = {
+    /**
+     * Why the callback request failed and the action that can make the next one succeed. -
+     * `authentication_or_http_error`: Return a 2xx status after verifying the enabled signing
+     * methods. For a 401, check JWT verification with Flint's JWKS, issuer,
+     * tax_calculation_callback_id audience, expiration, and body_sha256 of the exact request
+     * bytes. For HMAC, check the shared secret and verify the raw body before parsing it. -
+     * `blocked_target`: Use a public HTTPS callback target allowed by Flint's outbound network
+     * policy. - `connection_error`: Restore network connectivity to the callback host, then test
+     * again. - `dns_error`: Fix the callback hostname or its DNS records, then test again. -
+     * `invalid_response`: Return a 2xx application/json response within maximum_response_bytes.
+     * For a test delivery, the body must also echo tax_calculation_evaluation_id with empty
+     * line_item_calculations and charge_calculations. Then test again. - `request_error`: Flint
+     * couldn't complete the request for another reason. Check the URL and your server logs, then
+     * test again. - `timeout`: Acknowledge the callback within its configured timeout, then test
+     * again. - `tls_error`: Fix the callback certificate and TLS configuration, then test again.
+     * Value enum: "authentication_or_http_error", "blocked_target", "connection_error",
+     * "dns_error", "invalid_response", "request_error", "timeout", "tls_error".
+     */
+    "failure_category"?: "authentication_or_http_error"
+        | "blocked_target"
+        | "connection_error"
+        | "dns_error"
+        | "invalid_response"
+        | "request_error"
+        | "timeout"
+        | "tls_error"
+        | (string & {});
+    /** HTTP status code your endpoint returned. Omitted when it returned no response. */
+    "http_status_code"?: number;
+    /**
+     * ID of the HMAC signing key that signed this request, as sent in the Flint-Signing-Key-Ids
+     * header. Empty for a JWT-only callback, which has no shared secret. Example:
+     * "cbkey_00112233445566778899aabb".
+     */
+    "key_id": string;
+    /** How long your endpoint took to answer, in milliseconds. Format: int64. */
+    "latency_milliseconds": number;
+    /**
+     * Whether your endpoint answered as the callback requires. - `succeeded`: Your endpoint
+     * answered as the request requires. - `failed`: The request failed. See `failure_category`.
+     * Value enum: "succeeded", "failed".
+     */
+    "status": "succeeded" | "failed" | (string & {});
+    /**
+     * ID of the callback that was called, beginning with `tcb_`. Example:
+     * "tcb_01KEZF7C00N7SER74Y2E6D1ZGT".
+     */
+    "tax_calculation_callback_id": string;
+    /**
+     * ID of the callback revision that was called, beginning with `tcbr_`. Example:
+     * "tcbr_01KEZF7C00V2GHWCXVV2NCWX29".
+     */
+    "tax_calculation_callback_revision_id": string;
+    /** When Flint sent the test delivery. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "tested_at": string;
+};
+/** A response containing `TaxCalculationCallbackTestDelivery` data. */
+export type TaxCalculationCallbackTestDeliveryResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Result of sending a test
+     * delivery to a tax calculation callback, with its status, latency, HTTP status code, and
+     * failure category if it failed.
+     */
+    "data": TaxCalculationCallbackTestDelivery;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+export type TaxCalculationCallbackUpdatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "circuit_failure_count": number;
+            "circuit_state": "closed" | "open" | "half_open" | (string & {});
+            "configuration": TaxCalculationCallbackConfiguration;
+            "created_at": string;
+            "current_tax_calculation_callback_revision_id": string;
+            "external_reference_id"?: string;
+            "key_id"?: string;
+            "name": string;
+            "secret"?: string;
+            "signing_methods": Array<"jwt" | "hmac" | (string & {})>;
+            "status": "inactive" | "active" | "archived" | (string & {});
+            "tax_calculation_callback_id": string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "circuit_failure_count"?: ((number) | (null));
+            "circuit_state"?: (("closed" | "open" | "half_open" | (string & {})) | (null));
+            "configuration"?: ((TaxCalculationCallbackConfigurationPreviousAttributes) | (null));
+            "created_at"?: ((string) | (null));
+            "current_tax_calculation_callback_revision_id"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "key_id"?: ((string) | (null));
+            "name"?: ((string) | (null));
+            "secret"?: ((string) | (null));
+            "signing_methods"?: ((Array<"jwt" | "hmac" | (string & {})>) | (null));
+            "status"?: (("inactive" | "active" | "archived" | (string & {})) | (null));
+            "tax_calculation_callback_id"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "tax_calculation_callback.updated";
+})
+    & {
+    "event_type": "tax_calculation_callback.updated";
+});
+export type TaxCalculationCallbacksCheckConnectionParams = {};
+export type TaxCalculationCallbacksCreateParams = (InputValue<CreateTaxCalculationCallbackRequestInput>);
+export type TaxCalculationCallbacksCreateTestDeliveryParams = {};
+export type TaxCalculationCallbacksDeleteParams = {
+    /** Current callback version. Format: uint64. minimum: 1. maximum: 9007199254740991. */
+    "expected_version"?: InputValue<number>;
+};
 export type TaxCalculationCallbacksGetParams = {};
 export type TaxCalculationCallbacksListParams = {
     /**
@@ -1593,117 +1743,3 @@ export type TestClockCreatedEvent = ((Exclude<MerchantWebhookEnvelope & object, 
     & {
     "event_type": "test_clock.created";
 });
-export type TestClockFailedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "frozen_at": string;
-            "name"?: string;
-            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
-            "test_clock_id": string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "frozen_at"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
-            "test_clock_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "test_clock.failed";
-})
-    & {
-    "event_type": "test_clock.failed";
-});
-/** A page of `TestClock` objects. */
-export type TestClockListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * TestClock}. A sandbox clock that customers created on it, and their subscriptions, read as
-     * the current time.
-     */
-    "data": Array<TestClock>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type TestClockReadyEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": {
-            "created_at": string;
-            "frozen_at": string;
-            "name"?: string;
-            "status": "ready" | "advancing" | "failed" | "archived" | (string & {});
-            "test_clock_id": string;
-            "updated_at": string;
-            "version": number;
-        };
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "created_at"?: ((string) | (null));
-            "frozen_at"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "status"?: (("ready" | "advancing" | "failed" | "archived" | (string & {})) | (null));
-            "test_clock_id"?: ((string) | (null));
-            "updated_at"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "test_clock.ready";
-})
-    & {
-    "event_type": "test_clock.ready";
-});
-/** A response containing `TestClock` data. */
-export type TestClockResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A sandbox clock that
-     * customers created on it, and their subscriptions, read as the current time.
-     */
-    "data": TestClock;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type TestClocksAdvanceParams = (InputValue<AdvanceTestClockRequestInput>);
-export type TestClocksCreateParams = (InputValue<CreateTestClockRequestInput>);
-export type TestClocksDeleteParams = {
-    /**
-     * Optional version most recently read. A stale value fails with `VERSION_CONFLICT` and the
-     * current version. Format: int64. minimum: 1. maximum: 9007199254740991.
-     */
-    "expected_version"?: InputValue<number>;
-};
-export type TestClocksGetParams = {};

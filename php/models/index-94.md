@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# PaymentMethodActivatedInstalledMerchantsEvent to PayoutReversedMerchantEvent
+# PaymentMethodActivatedMerchantEventDataPreviousAttributes to PayoutFailedInstalledMerchantsEventDataPreviousAttributes
 
+- [PaymentMethodActivatedMerchantEventDataPreviousAttributes](PaymentMethodActivatedMerchantEventDataPreviousAttributes.md)
+- [PaymentMethodActivatedMerchantEventData](PaymentMethodActivatedMerchantEventData.md)
+- [PaymentMethodActivatedMerchantEventRequest](PaymentMethodActivatedMerchantEventRequest.md)
+- [PaymentMethodActivatedMerchantEvent](PaymentMethodActivatedMerchantEvent.md)
+- [PaymentMethodActivatedInstalledMerchantsEventDataObject](PaymentMethodActivatedInstalledMerchantsEventDataObject.md)
+- [PaymentMethodActivatedInstalledMerchantsEventDataPreviousAttributes](PaymentMethodActivatedInstalledMerchantsEventDataPreviousAttributes.md)
+- [PaymentMethodActivatedInstalledMerchantsEventData](PaymentMethodActivatedInstalledMerchantsEventData.md)
+- [PaymentMethodActivatedInstalledMerchantsEventSource](PaymentMethodActivatedInstalledMerchantsEventSource.md)
 - [PaymentMethodActivatedInstalledMerchantsEvent](PaymentMethodActivatedInstalledMerchantsEvent.md)
 - [PaymentMethodArchivedMerchantEventDataObject](PaymentMethodArchivedMerchantEventDataObject.md)
 - [PaymentMethodArchivedMerchantEventDataPreviousAttributes](PaymentMethodArchivedMerchantEventDataPreviousAttributes.md)
@@ -94,12 +102,4 @@
 - [PayoutFailedMerchantEvent](PayoutFailedMerchantEvent.md)
 - [PayoutFailedInstalledMerchantsEventDataObject](PayoutFailedInstalledMerchantsEventDataObject.md)
 - [PayoutFailedInstalledMerchantsEventDataPreviousAttributes](PayoutFailedInstalledMerchantsEventDataPreviousAttributes.md)
-- [PayoutFailedInstalledMerchantsEventData](PayoutFailedInstalledMerchantsEventData.md)
-- [PayoutFailedInstalledMerchantsEventSource](PayoutFailedInstalledMerchantsEventSource.md)
-- [PayoutFailedInstalledMerchantsEvent](PayoutFailedInstalledMerchantsEvent.md)
-- [PayoutReversedMerchantEventDataObject](PayoutReversedMerchantEventDataObject.md)
-- [PayoutReversedMerchantEventDataPreviousAttributes](PayoutReversedMerchantEventDataPreviousAttributes.md)
-- [PayoutReversedMerchantEventData](PayoutReversedMerchantEventData.md)
-- [PayoutReversedMerchantEventRequest](PayoutReversedMerchantEventRequest.md)
-- [PayoutReversedMerchantEvent](PayoutReversedMerchantEvent.md)
 

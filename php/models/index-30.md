@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# ReturnRefundEstimateInput to ScopeRequirementInput
+# ReturnReceiptSupersededInstalledMerchantsEventInput to SaveMePaymentMethodRequestInput
 
+- [ReturnReceiptSupersededInstalledMerchantsEventInput](ReturnReceiptSupersededInstalledMerchantsEventInput.md)
+- [ReturnReceiptSupersededMerchantEventInput](ReturnReceiptSupersededMerchantEventInput.md)
+- [ReturnReceiptVerifiedInstalledMerchantsEventInput](ReturnReceiptVerifiedInstalledMerchantsEventInput.md)
+- [ReturnReceiptVerifiedMerchantEventInput](ReturnReceiptVerifiedMerchantEventInput.md)
 - [ReturnRefundEstimateInput](ReturnRefundEstimateInput.md)
 - [ReturnRefundTenderEstimateInput](ReturnRefundTenderEstimateInput.md)
 - [ReturnRefundTenderEstimateGiftCardRedemptionInput](ReturnRefundTenderEstimateGiftCardRedemptionInput.md)
@@ -98,8 +102,4 @@
 - [SaveMeGiftCardRequestCodeInput](SaveMeGiftCardRequestCodeInput.md)
 - [SaveMeGiftCardRequestRecipientAccessInput](SaveMeGiftCardRequestRecipientAccessInput.md)
 - [SaveMePaymentMethodRequestInput](SaveMePaymentMethodRequestInput.md)
-- [SavePaymentMethodRequestInput](SavePaymentMethodRequestInput.md)
-- [SavePaymentMethodResponseInput](SavePaymentMethodResponseInput.md)
-- [ScheduleFulfillmentRequestInput](ScheduleFulfillmentRequestInput.md)
-- [ScopeRequirementInput](ScopeRequirementInput.md)
 

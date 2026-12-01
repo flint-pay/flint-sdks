@@ -3,11 +3,11 @@ import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     DeliveryRateCallback,
     DeliveryRateCallbackConnectionCheck,
-    DeliveryRateCallbackConnectionCheckResponse,
-    DeliveryRateCallbackListResponse,
-    DeliveryRateCallbackResponse
+    DeliveryRateCallbackConnectionCheckResponse
 } from '../declarations/types-23.js';
 import type {
+    DeliveryRateCallbackListResponse,
+    DeliveryRateCallbackResponse,
     DeliveryRateCallbackTestDelivery,
     DeliveryRateCallbackTestDeliveryResponse,
     DeliveryRateCallbackWithSecret,
@@ -46,8 +46,10 @@ export type {
     DeliveryRateCallbackTestDelivery,
     DeliveryRateCallbackTestDeliveryResponse,
     DeliveryRateCallbacksDeleteParams,
+    DeliveryRateCallbackResponse,
     DeliveryRateCallbacksGetParams,
     DeliveryRateCallbacksListParams,
+    DeliveryRateCallbackListResponse,
     DeliveryRateCallbacksRotateSecretParams,
     DeliveryRateCallbacksUpdateParams
 } from '../declarations/types-24.js';
@@ -56,8 +58,6 @@ export type {
     DeliveryRateCallbackConnectionCheck,
     DeliveryRateCallbackConnectionCheckResponse,
     DeliveryRateCallback,
-    DeliveryRateCallbackResponse,
-    DeliveryRateCallbackListResponse,
     DeliveryRateCallbackConfigurationRequestInput,
     DeliveryRateCallbackConfiguration,
     DeliveryRateCallbackConfigurationPatchRequestInput
@@ -69,15 +69,15 @@ export type { Credentials } from '../declarations/types-15.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { CreateDeliveryRateCallbackRequestInput } from '../declarations/types-9.js';
+export type { CreateDeliveryRateCallbackRequestInput } from '../declarations/types-10.js';
 export type { WebhookSigningMethodInput } from '../declarations/types-82.js';
 export type { UpdateDeliveryRateCallbackRequestInput } from '../declarations/types-79.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export type { DeliveryLocationSetsDeleteParams } from '../declarations/types-20.js';
 export { makeCreateDeliveryRateCallbackRequest } from '../declarations/types-85.js';
-export { makeDeliveryRateCallbackConfigurationPatchRequest, makeDeliveryRateCallbackConfigurationRequest } from '../declarations/types-89.js';
+export { makeDeliveryRateCallbackConfigurationPatchRequest, makeDeliveryRateCallbackConfigurationRequest } from '../declarations/types-90.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateDeliveryRateCallbackRequest } from '../declarations/types-97.js';
+export { makeUpdateDeliveryRateCallbackRequest } from '../declarations/types-98.js';
 export { makeWebhookSigningMethod } from '../declarations/types-99.js';
 export interface DeliveryRateCallbacksResource {
     /**

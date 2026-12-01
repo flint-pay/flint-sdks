@@ -14,15 +14,18 @@ import type {
     OnboardingStartParams,
     OnboardingStartRequest,
     OnboardingStartRequestInput,
-    OnboardingStartResponse,
+    OnboardingStartResponse
+} from '../declarations/types-46.js';
+import type {
     OnboardingStartResult,
     OnboardingState,
     OnboardingStateResponse,
     OnboardingVerifyEmailParams,
     OnboardingVerifyEmailRequest,
-    OnboardingVerifyEmailRequestInput
-} from '../declarations/types-46.js';
-import type { OnboardingVerifyEmailResponse, OnboardingVerifyEmailResult } from '../declarations/types-47.js';
+    OnboardingVerifyEmailRequestInput,
+    OnboardingVerifyEmailResponse,
+    OnboardingVerifyEmailResult
+} from '../declarations/types-47.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -41,14 +44,10 @@ export type {
 } from '../runtime.js';
 export type {
     OnboardingAdvanceParams,
-    OnboardingState,
-    OnboardingStateResponse,
     OnboardingCreateAccessLinkParams,
     OnboardingGetStateParams,
     OnboardingStartParams,
-    OnboardingStartResult,
     OnboardingStartResponse,
-    OnboardingVerifyEmailParams,
     OnboardingAdvanceRequest,
     OnboardingAdvanceRequestInput,
     OnboardingProfile,
@@ -57,15 +56,22 @@ export type {
     OnboardingSessionAuthContext,
     OnboardingStartRequest,
     OnboardingStartRequestInput,
-    OnboardingVerifyEmailRequest,
-    OnboardingVerifyEmailRequestInput,
     NextAction,
     MoneyValue
 } from '../declarations/types-46.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type {
+    OnboardingState,
+    OnboardingStateResponse,
+    OnboardingStartResult,
+    OnboardingVerifyEmailParams,
+    OnboardingVerifyEmailResult,
+    OnboardingVerifyEmailResponse,
+    OnboardingVerifyEmailRequest,
+    OnboardingVerifyEmailRequestInput
+} from '../declarations/types-47.js';
 export type { AccessLink, AccessLinkResponse, Address } from '../declarations/types-0.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { OnboardingVerifyEmailResult, OnboardingVerifyEmailResponse } from '../declarations/types-47.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';

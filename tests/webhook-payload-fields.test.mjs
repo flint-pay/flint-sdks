@@ -176,6 +176,11 @@ function partialArrayItems(value) {
     );
   return value;
 }
+const retainedCreatedFields = {
+  "order.created": "is_on_payment_terms",
+  "customer.created": "on_account",
+};
+
 const webhookSamples = Object.entries(api.webhooks).flatMap(
   ([event, webhook]) => {
     const examples =
@@ -209,20 +214,21 @@ const webhookSamples = Object.entries(api.webhooks).flatMap(
             ),
           ]
         : [undefined];
-      const snapshots = variants.map((previous) => ({ previous, retained: false }));
-      if (event.startsWith("refund.") && Object.hasOwn(sample.data.object, "origin"))
-        snapshots.push({ previous: undefined, retained: true });
-      return snapshots.map(({ previous, retained }, index) => {
+      const snapshots = variants.map((previous) => ({ previous, omitted: [] }));
+      const field = retainedCreatedFields[event] ?? (event.startsWith("refund.") ? "origin" : undefined);
+      if (field && Object.hasOwn(sample.data.object, field))
+        snapshots.push({ previous: undefined, omitted: [field] });
+      return snapshots.map(({ previous, omitted }, index) => {
         const eventBody = structuredClone(sample);
         delete eventBody.data.previous_attributes;
         if (previous !== undefined)
           eventBody.data.previous_attributes = previous;
-        if (retained) delete eventBody.data.object.origin;
+        for (const field of omitted) delete eventBody.data.object[field];
         const body = JSON.stringify(eventBody);
         const id = "msg_catalog_fixture";
         const timestamp = "1700000000";
         return {
-          label: `${event}/${audience}/${index}`,
+          label: `${event}/${audience}/${omitted.length ? "retained" : index}`,
           body,
           headers: {
             "webhook-id": id,
@@ -238,6 +244,12 @@ const webhookSamples = Object.entries(api.webhooks).flatMap(
     });
   },
 );
+for (const event of Object.keys(retainedCreatedFields)) {
+  assert.ok(
+    webhookSamples.some((sample) => sample.label === `${event}/merchant/retained`),
+    event + " must cover the retained beta.15 payload",
+  );
+}
 for (const event of [
   "order.updated",
   "order.partially_refunded",

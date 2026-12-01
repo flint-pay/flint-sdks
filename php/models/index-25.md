@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# PaymentSourceCredentialStripeConfirmationTokenInput to PriceListArchivedMerchantEventInput
+# PaymentSourceCardSummaryPreviousAttributesInput to PoolLicenseKeyConfigurationPreviousAttributesInput
 
+- [PaymentSourceCardSummaryPreviousAttributesInput](PaymentSourceCardSummaryPreviousAttributesInput.md)
+- [PaymentSourceCredentialInput](PaymentSourceCredentialInput.md)
+- [PaymentSourceCredentialPaymentMethodInput](PaymentSourceCredentialPaymentMethodInput.md)
+- [PaymentSourceCredentialReaderInput](PaymentSourceCredentialReaderInput.md)
 - [PaymentSourceCredentialStripeConfirmationTokenInput](PaymentSourceCredentialStripeConfirmationTokenInput.md)
 - [PaymentSourceCredentialStripePaymentMethodInput](PaymentSourceCredentialStripePaymentMethodInput.md)
 - [PaymentSourceSummaryInput](PaymentSourceSummaryInput.md)
@@ -98,8 +102,4 @@
 - [PlatformFeeUpdatedEventInput](PlatformFeeUpdatedEventInput.md)
 - [PoolLicenseKeyConfigurationInput](PoolLicenseKeyConfigurationInput.md)
 - [PoolLicenseKeyConfigurationPreviousAttributesInput](PoolLicenseKeyConfigurationPreviousAttributesInput.md)
-- [PoolLicenseKeyConfigurationRequestInput](PoolLicenseKeyConfigurationRequestInput.md)
-- [PriceListInput](PriceListInput.md)
-- [PriceListArchivedInstalledMerchantsEventInput](PriceListArchivedInstalledMerchantsEventInput.md)
-- [PriceListArchivedMerchantEventInput](PriceListArchivedMerchantEventInput.md)
 

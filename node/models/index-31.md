@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# PricePreviewSchedule to PromotionRecurrenceRepeating
+# PriceListUpdatedMerchantEvent to PromotionRecurrenceForeverPreviousAttributes
 
+- [PriceListUpdatedMerchantEvent](PriceListUpdatedMerchantEvent.md)
+- [PricePreview](PricePreview.md)
+- [PricePreviewLine](PricePreviewLine.md)
+- [PricePreviewLineRequest](PricePreviewLineRequest.md)
+- [PricePreviewLineRequestInput](PricePreviewLineRequestInput.md)
+- [PricePreviewResponse](PricePreviewResponse.md)
 - [PricePreviewSchedule](PricePreviewSchedule.md)
 - [PricingAmounts](PricingAmounts.md)
 - [PricingAmountsPreviousAttributes](PricingAmountsPreviousAttributes.md)
@@ -96,10 +102,4 @@
 - [PromotionRecurrence](PromotionRecurrence.md)
 - [PromotionRecurrenceForever](PromotionRecurrenceForever.md)
 - [PromotionRecurrenceForeverPreviousAttributes](PromotionRecurrenceForeverPreviousAttributes.md)
-- [PromotionRecurrenceForeverRequestInput](PromotionRecurrenceForeverRequestInput.md)
-- [PromotionRecurrenceOnce](PromotionRecurrenceOnce.md)
-- [PromotionRecurrenceOncePreviousAttributes](PromotionRecurrenceOncePreviousAttributes.md)
-- [PromotionRecurrenceOnceRequestInput](PromotionRecurrenceOnceRequestInput.md)
-- [PromotionRecurrencePreviousAttributes](PromotionRecurrencePreviousAttributes.md)
-- [PromotionRecurrenceRepeating](PromotionRecurrenceRepeating.md)
 

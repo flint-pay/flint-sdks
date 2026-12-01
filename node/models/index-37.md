@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# ShopArchivedInstalledMerchantsEvent to SubscriptionCounts
+# ShipmentFulfillmentDetailsPreviousAttributes to SubscriptionBillingStartRequestInput
 
+- [ShipmentFulfillmentDetailsPreviousAttributes](ShipmentFulfillmentDetailsPreviousAttributes.md)
+- [ShipmentListResponse](ShipmentListResponse.md)
+- [ShipmentResponse](ShipmentResponse.md)
+- [ShipmentUpdatedInstalledMerchantsEvent](ShipmentUpdatedInstalledMerchantsEvent.md)
+- [ShipmentUpdatedMerchantEvent](ShipmentUpdatedMerchantEvent.md)
+- [Shop](Shop.md)
 - [ShopArchivedInstalledMerchantsEvent](ShopArchivedInstalledMerchantsEvent.md)
 - [ShopArchivedMerchantEvent](ShopArchivedMerchantEvent.md)
 - [ShopCreatedInstalledMerchantsEvent](ShopCreatedInstalledMerchantsEvent.md)
@@ -21,6 +27,8 @@
 - [ShopListingRequest](ShopListingRequest.md)
 - [ShopListingRequestInput](ShopListingRequestInput.md)
 - [ShopListResponse](ShopListResponse.md)
+- [ShopPaymentPatchRequest](ShopPaymentPatchRequest.md)
+- [ShopPaymentPatchRequestInput](ShopPaymentPatchRequestInput.md)
 - [ShopResponse](ShopResponse.md)
 - [ShopUpdatedInstalledMerchantsEvent](ShopUpdatedInstalledMerchantsEvent.md)
 - [ShopUpdatedMerchantEvent](ShopUpdatedMerchantEvent.md)
@@ -94,12 +102,4 @@
 - [SubscriptionBillingStartInputScheduledInput](SubscriptionBillingStartInputScheduledInput.md)
 - [SubscriptionBillingStartRequest](SubscriptionBillingStartRequest.md)
 - [SubscriptionBillingStartRequestInput](SubscriptionBillingStartRequestInput.md)
-- [SubscriptionCanceledInstalledMerchantsEvent](SubscriptionCanceledInstalledMerchantsEvent.md)
-- [SubscriptionCanceledMerchantEvent](SubscriptionCanceledMerchantEvent.md)
-- [SubscriptionCancellationDetails](SubscriptionCancellationDetails.md)
-- [SubscriptionCancellationDetailsPreviousAttributes](SubscriptionCancellationDetailsPreviousAttributes.md)
-- [SubscriptionCancellationScheduledInstalledMerchantsEvent](SubscriptionCancellationScheduledInstalledMerchantsEvent.md)
-- [SubscriptionCancellationScheduledMerchantEvent](SubscriptionCancellationScheduledMerchantEvent.md)
-- [SubscriptionChargeEstimate](SubscriptionChargeEstimate.md)
-- [SubscriptionCounts](SubscriptionCounts.md)
 

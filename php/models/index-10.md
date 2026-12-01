@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# DeliveryLocationSetListResponseInput to DeliveryPricingTierBandPreviousAttributesInput
+# DeliveryLocationSetConfigurationInput to DeliveryPricingStrategyRequestInput
 
+- [DeliveryLocationSetConfigurationInput](DeliveryLocationSetConfigurationInput.md)
+- [DeliveryLocationSetConfigurationPreviousAttributesInput](DeliveryLocationSetConfigurationPreviousAttributesInput.md)
+- [DeliveryLocationSetCreatedInstalledMerchantsEventInput](DeliveryLocationSetCreatedInstalledMerchantsEventInput.md)
+- [DeliveryLocationSetCreatedMerchantEventInput](DeliveryLocationSetCreatedMerchantEventInput.md)
 - [DeliveryLocationSetListResponseInput](DeliveryLocationSetListResponseInput.md)
 - [DeliveryLocationSetResponseInput](DeliveryLocationSetResponseInput.md)
 - [DeliveryLocationSetUpdatedInstalledMerchantsEventInput](DeliveryLocationSetUpdatedInstalledMerchantsEventInput.md)
@@ -98,8 +102,4 @@
 - [DeliveryPricingStrategyRateTableInput](DeliveryPricingStrategyRateTableInput.md)
 - [DeliveryPricingStrategyRateTablePreviousAttributesInput](DeliveryPricingStrategyRateTablePreviousAttributesInput.md)
 - [DeliveryPricingStrategyRequestInput](DeliveryPricingStrategyRequestInput.md)
-- [DeliveryPricingStrategyTieredInput](DeliveryPricingStrategyTieredInput.md)
-- [DeliveryPricingStrategyTieredPreviousAttributesInput](DeliveryPricingStrategyTieredPreviousAttributesInput.md)
-- [DeliveryPricingTierBandInput](DeliveryPricingTierBandInput.md)
-- [DeliveryPricingTierBandPreviousAttributesInput](DeliveryPricingTierBandPreviousAttributesInput.md)
 

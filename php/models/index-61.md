@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# PublicPaymentLinkLineItemsItemCustomVariableInventoryAvailability to ResolvedPaymentLinkCheckout
+# PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRangeMinUnitPriceMoney to PartnerAuthorizePreviewPermission
 
+- [PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRangeMinUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRangeMinUnitPriceMoney.md)
+- [PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRange](PublicPaymentLinkLineItemsItemCustomFixedResolvedPriceRange.md)
+- [PublicPaymentLinkLineItemsItemCustomFixedResolvedUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedResolvedUnitPriceMoney.md)
+- [PublicPaymentLinkLineItemsItemCustomFixedSuggestedUnitPriceMoneyOptionsItem](PublicPaymentLinkLineItemsItemCustomFixedSuggestedUnitPriceMoneyOptionsItem.md)
+- [PublicPaymentLinkLineItemsItemCustomFixedTax](PublicPaymentLinkLineItemsItemCustomFixedTax.md)
+- [PublicPaymentLinkLineItemsItemCustomFixedUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomFixedUnitPriceMoney.md)
+- [PublicPaymentLinkLineItemsItemCustomFixed](PublicPaymentLinkLineItemsItemCustomFixed.md)
 - [PublicPaymentLinkLineItemsItemCustomVariableInventoryAvailability](PublicPaymentLinkLineItemsItemCustomVariableInventoryAvailability.md)
 - [PublicPaymentLinkLineItemsItemCustomVariableMaxUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomVariableMaxUnitPriceMoney.md)
 - [PublicPaymentLinkLineItemsItemCustomVariableMinUnitPriceMoney](PublicPaymentLinkLineItemsItemCustomVariableMinUnitPriceMoney.md)
@@ -95,11 +102,4 @@
 - [RememberedBuyer](RememberedBuyer.md)
 - [PayOrderResult](PayOrderResult.md)
 - [PartnerAuthorizePreviewPermission](PartnerAuthorizePreviewPermission.md)
-- [PartnerAuthorizePreview](PartnerAuthorizePreview.md)
-- [ReturnProcessResult](ReturnProcessResult.md)
-- [LicenseKeyPoolKeyRemoval](LicenseKeyPoolKeyRemoval.md)
-- [LicenseKeyPoolRemovals](LicenseKeyPoolRemovals.md)
-- [BuyerSubscriptionRenewalResult](BuyerSubscriptionRenewalResult.md)
-- [SubscriptionRenewalResult](SubscriptionRenewalResult.md)
-- [ResolvedPaymentLinkCheckout](ResolvedPaymentLinkCheckout.md)
 

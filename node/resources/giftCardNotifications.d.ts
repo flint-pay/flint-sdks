@@ -1,7 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { GiftCardNotification, GiftCardNotificationListResponse, GiftCardNotificationResponse } from '../declarations/types-30.js';
+import type { GiftCardNotification, GiftCardNotificationListResponse } from '../declarations/types-30.js';
 import type {
+    GiftCardNotificationResponse,
     GiftCardNotificationsCancelParams,
     GiftCardNotificationsCreateParams,
     GiftCardNotificationsGetParams,
@@ -25,20 +26,20 @@ export type {
 } from '../runtime.js';
 export type {
     GiftCardNotificationsCancelParams,
+    GiftCardNotificationResponse,
     GiftCardNotificationsCreateParams,
     GiftCardNotificationsGetParams,
-    GiftCardNotificationsListParams
+    GiftCardNotificationsListParams,
+    GiftCardNotificationRecipientInput
 } from '../declarations/types-31.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type {
     GiftCardNotification,
-    GiftCardNotificationResponse,
     GiftCardNotificationListResponse,
     GiftCardNotificationDelivery,
     GiftCardNotificationDeliveryAttempt,
     GiftCardNotificationDeliveryEvent,
-    GiftCardNotificationRecipient,
-    GiftCardNotificationRecipientInput
+    GiftCardNotificationRecipient
 } from '../declarations/types-30.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';

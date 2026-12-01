@@ -2,7 +2,7 @@
 
 ## PaymentSettingsPatch
 
-Changes to the statement text for new payments.
+Changes to the statement text for new payments. When payments_account.owner is merchant, changing or clearing the descriptor returns 409 ACTION_NOT_ALLOWED with reason managed_externally.
 
 
 

@@ -1,13 +1,10 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { Dispute, DisputeListResponse } from '../declarations/types-26.js';
 import type {
-    Dispute,
-    DisputeListResponse,
     DisputeResponse,
     DisputeResponseSession,
-    DisputeResponseSessionResponse
-} from '../declarations/types-26.js';
-import type {
+    DisputeResponseSessionResponse,
     DisputesAcceptParams,
     DisputesCreateResponseSessionParams,
     DisputesGetParams,
@@ -32,26 +29,23 @@ export type {
 } from '../runtime.js';
 export type {
     DisputesAcceptParams,
+    DisputeResponse,
     DisputesCreateResponseSessionParams,
+    DisputeResponseSession,
+    DisputeResponseSessionResponse,
     DisputesGetParams,
     DisputesListParams,
     DisputesSimulateParams,
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
     ExpandedPaymentIntentSummary,
+    DisputeResponseSessionClientSession,
+    DisputeResponseSessionStripe,
     DisputeResponseSessionStripeAccountSession,
     DisputeResponseSessionStripeComponent
 } from '../declarations/types-27.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type {
-    Dispute,
-    DisputeResponse,
-    DisputeResponseSession,
-    DisputeResponseSessionResponse,
-    DisputeListResponse,
-    DisputeResponseSessionClientSession,
-    DisputeResponseSessionStripe
-} from '../declarations/types-26.js';
+export type { Dispute, DisputeListResponse } from '../declarations/types-26.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
@@ -68,9 +62,10 @@ export type {
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
 } from '../declarations/types-56.js';
-export type { SplitReversalReference, SimulateDisputeRequestInput } from '../declarations/types-71.js';
+export type { SplitReversalReference } from '../declarations/types-72.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { SimulateDisputeRequestInput } from '../declarations/types-71.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
 export { makeSimulateDisputeRequest } from '../declarations/types-96.js';
 export interface DisputesResource {

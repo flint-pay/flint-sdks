@@ -1,7 +1,12 @@
 [Model index](../MODELS.md)
 
-# DeliveryMethodOriginSelectorFixedLocationPreviousAttributes to DeliveryProfileArchivedMerchantEvent
+# DeliveryMethodListResponse to DeliveryPricingTierBand
 
+- [DeliveryMethodListResponse](DeliveryMethodListResponse.md)
+- [DeliveryMethodOriginSelector](DeliveryMethodOriginSelector.md)
+- [DeliveryMethodOriginSelectorAllocatedOriginGroup](DeliveryMethodOriginSelectorAllocatedOriginGroup.md)
+- [DeliveryMethodOriginSelectorAllocatedOriginGroupPreviousAttributes](DeliveryMethodOriginSelectorAllocatedOriginGroupPreviousAttributes.md)
+- [DeliveryMethodOriginSelectorFixedLocation](DeliveryMethodOriginSelectorFixedLocation.md)
 - [DeliveryMethodOriginSelectorFixedLocationPreviousAttributes](DeliveryMethodOriginSelectorFixedLocationPreviousAttributes.md)
 - [DeliveryMethodOriginSelectorInputAllocatedOriginGroup](DeliveryMethodOriginSelectorInputAllocatedOriginGroup.md)
 - [DeliveryMethodOriginSelectorInputAllocatedOriginGroupInput](DeliveryMethodOriginSelectorInputAllocatedOriginGroupInput.md)
@@ -97,9 +102,4 @@
 - [DeliveryPricingStrategyTiered](DeliveryPricingStrategyTiered.md)
 - [DeliveryPricingStrategyTieredPreviousAttributes](DeliveryPricingStrategyTieredPreviousAttributes.md)
 - [DeliveryPricingTierBand](DeliveryPricingTierBand.md)
-- [DeliveryPricingTierBandPreviousAttributes](DeliveryPricingTierBandPreviousAttributes.md)
-- [DeliveryPricingTierBandRequestInput](DeliveryPricingTierBandRequestInput.md)
-- [DeliveryProfile](DeliveryProfile.md)
-- [DeliveryProfileArchivedInstalledMerchantsEvent](DeliveryProfileArchivedInstalledMerchantsEvent.md)
-- [DeliveryProfileArchivedMerchantEvent](DeliveryProfileArchivedMerchantEvent.md)
 

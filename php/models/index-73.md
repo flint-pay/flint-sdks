@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# FraudWarningCreatedMerchantEventData to GiftCardRestrictionPreviousAttributes
+# DisputeWonMerchantEvent to GiftCardCreatedMerchantEventData
 
+- [DisputeWonMerchantEvent](DisputeWonMerchantEvent.md)
+- [DisputeWonInstalledMerchantsEventDataObject](DisputeWonInstalledMerchantsEventDataObject.md)
+- [DisputeWonInstalledMerchantsEventDataPreviousAttributes](DisputeWonInstalledMerchantsEventDataPreviousAttributes.md)
+- [DisputeWonInstalledMerchantsEventData](DisputeWonInstalledMerchantsEventData.md)
+- [DisputeWonInstalledMerchantsEventSource](DisputeWonInstalledMerchantsEventSource.md)
+- [DisputeWonInstalledMerchantsEvent](DisputeWonInstalledMerchantsEvent.md)
+- [WebhookSnapshotDispute](WebhookSnapshotDispute.md)
+- [FraudWarningCreatedMerchantEventDataObject](FraudWarningCreatedMerchantEventDataObject.md)
 - [FraudWarningCreatedMerchantEventData](FraudWarningCreatedMerchantEventData.md)
 - [FraudWarningCreatedMerchantEventRequest](FraudWarningCreatedMerchantEventRequest.md)
 - [FraudWarningCreatedMerchantEvent](FraudWarningCreatedMerchantEvent.md)
@@ -94,12 +102,4 @@
 - [FulfillmentEventCreatedInstalledMerchantsEvent](FulfillmentEventCreatedInstalledMerchantsEvent.md)
 - [GiftCardCreatedMerchantEventDataObject](GiftCardCreatedMerchantEventDataObject.md)
 - [GiftCardCreatedMerchantEventData](GiftCardCreatedMerchantEventData.md)
-- [GiftCardCreatedMerchantEventRequest](GiftCardCreatedMerchantEventRequest.md)
-- [GiftCardCreatedMerchantEvent](GiftCardCreatedMerchantEvent.md)
-- [GiftCardCreatedInstalledMerchantsEventDataObject](GiftCardCreatedInstalledMerchantsEventDataObject.md)
-- [GiftCardCreatedInstalledMerchantsEventData](GiftCardCreatedInstalledMerchantsEventData.md)
-- [GiftCardCreatedInstalledMerchantsEventSource](GiftCardCreatedInstalledMerchantsEventSource.md)
-- [GiftCardCreatedInstalledMerchantsEvent](GiftCardCreatedInstalledMerchantsEvent.md)
-- [GiftCardUpdatedMerchantEventDataObject](GiftCardUpdatedMerchantEventDataObject.md)
-- [GiftCardRestrictionPreviousAttributes](GiftCardRestrictionPreviousAttributes.md)
 

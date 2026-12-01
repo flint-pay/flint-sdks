@@ -16,9 +16,9 @@ import type {
     PriceListsGetPriceParams,
     PriceListsListParams,
     PriceListsListPricesParams,
-    PriceListsUpdateParams,
-    PriceListsUpdatePriceParams
+    PriceListsUpdateParams
 } from '../declarations/types-58.js';
+import type { PriceListsUpdatePriceParams } from '../declarations/types-59.js';
 import type { RequestOptions } from '../declarations/types-64.js';
 import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
@@ -51,7 +51,6 @@ export type {
     PriceListsListParams,
     PriceListListResponse,
     PriceListsUpdateParams,
-    PriceListsUpdatePriceParams,
     PriceListPriceRequestInput,
     PriceListPriceAddition
 } from '../declarations/types-58.js';
@@ -63,6 +62,7 @@ export type {
     CreatePriceListPricesRequestInput
 } from '../declarations/types-13.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { PriceListsUpdatePriceParams } from '../declarations/types-59.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
 export type { AuthMode } from '../declarations/types-1.js';

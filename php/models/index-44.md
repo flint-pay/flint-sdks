@@ -1,7 +1,14 @@
 [Model index](../MODELS.md)
 
-# SubscriptionDeliveryMethodSummary to BuyerSubscriptionScheduledPlanChange
+# TipPaymentIntentAllocation to BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItemUnitPriceMoney
 
+- [TipPaymentIntentAllocation](TipPaymentIntentAllocation.md)
+- [TipValueSettlementAllocation](TipValueSettlementAllocation.md)
+- [Tip](Tip.md)
+- [Order](Order.md)
+- [SubscriptionBillingHold](SubscriptionBillingHold.md)
+- [SubscriptionCancellationDetails](SubscriptionCancellationDetails.md)
+- [SubscriptionAddressVerification](SubscriptionAddressVerification.md)
 - [SubscriptionDeliveryMethodSummary](SubscriptionDeliveryMethodSummary.md)
 - [SubscriptionDeliveryDestination](SubscriptionDeliveryDestination.md)
 - [SubscriptionDelivery](SubscriptionDelivery.md)
@@ -95,11 +102,4 @@
 - [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItemImage](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItemImage.md)
 - [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItemSelectedOptionsItem](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItemSelectedOptionsItem.md)
 - [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItemUnitPriceMoney](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItemUnitPriceMoney.md)
-- [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItem](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomSwapVariantsItem.md)
-- [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomTax](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomTax.md)
-- [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomUnitPriceMoney](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustomUnitPriceMoney.md)
-- [BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustom](BuyerExpandedSubscriptionPlanSummaryLineItemsItemCustom.md)
-- [BuyerExpandedSubscriptionPlanSummary](BuyerExpandedSubscriptionPlanSummary.md)
-- [BuyerSubscriptionPlanChangeOption](BuyerSubscriptionPlanChangeOption.md)
-- [BuyerSubscriptionScheduledPlanChange](BuyerSubscriptionScheduledPlanChange.md)
 

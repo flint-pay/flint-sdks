@@ -1,10 +1,5 @@
-import type {
-    CreditNoteCorrectionRequestAmountRequestInput,
-    CreditNoteCorrectionRequestAmountPreviousAttributes,
-    CreditNoteCorrectionRequest,
-    CreditNote
-} from './types-15.js';
 import type { MoneyValueInput, MoneyValuePreviousAttributes, MoneyValue } from './types-46.js';
+import type { CreditNoteCorrectionRequestAmountPreviousAttributes, CreditNoteCorrectionRequest, CreditNote } from './types-15.js';
 import type { ExpandedInvoiceSummary, ExpandedInvoiceSummaryPreviousAttributes, DisputesAcceptParams } from './types-27.js';
 import type { MerchantWebhookEnvelope } from './types-45.js';
 import type { PartnerWebhookEnvelope } from './types-52.js';
@@ -24,13 +19,40 @@ import type {
     CreateCustomDomainRequestInput
 } from './types-9.js';
 import type { IssueCreditNoteRequestInput, InvoicesMarkUncollectibleParams } from './types-40.js';
-import type { UpdateCreditNoteRequestInput } from './types-78.js';
-import type {
-    CustomFieldAnswerText,
-    CustomFieldAnswerTextarea,
-    CustomFieldAnswerTextPreviousAttributes,
-    CustomFieldAnswerTextareaPreviousAttributes
-} from './types-17.js';
+import type { UpdateCreditNoteRequestInput } from './types-79.js';
+import type { CustomFieldAnswerText, CustomFieldAnswerTextarea } from './types-17.js';
+/** The `amount` variant of `CreditNoteCorrectionRequest`. */
+export type CreditNoteCorrectionRequestAmountRequestInput = ({
+    /**
+     * Positive billed value to credit in the invoice currency, no more than the frozen source
+     * line's remaining value. Consumes proportional remaining tax and discount without consuming
+     * quantity; later quantity corrections use the reduced remaining value. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValueInput;
+    /**
+     * quantity credits whole units and requires quantity. amount credits a named figure and
+     * requires amount_money. The two are mutually exclusive. Value enum: "amount".
+     */
+    "type": "amount";
+})
+    & (({
+    /**
+     * quantity credits whole units and requires quantity. amount credits a named figure and
+     * requires amount_money. The two are mutually exclusive. Value enum: "amount".
+     */
+    "type": "amount";
+    /**
+     * Positive billed value to credit in the invoice currency, no more than the frozen source
+     * line's remaining value. Consumes proportional remaining tax and discount without consuming
+     * quantity; later quantity corrections use the reduced remaining value. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValueInput;
+})
+    & ({
+    "quantity"?: never;
+}));
 /**
  * How much of an invoice line item a credit note line credits, by whole `quantity` or by `amount`,
  * chosen by `type`.
@@ -7941,43 +7963,3 @@ export type CustomFieldAnswerDropdownPreviousAttributes = ({
      */
     "value"?: ((string) | (null));
 });
-export type CustomFieldAnswerPreviousAttributes = ({
-    /**
-     * The kind of field answered, which determines the type of `value`. Value enum: "text",
-     * "textarea", "dropdown", "checkbox". anyOf[1] (Value): string. The kind of field answered,
-     * which determines the type of `value`. Value enum: "text", "textarea", "dropdown",
-     * "checkbox". anyOf[2] (Value): null.
-     */
-    "custom_field_type"?: (("text" | "textarea" | "dropdown" | "checkbox" | (string & {})) | (null));
-    /**
-     * The field's `key` when checkout started. anyOf[1] (Value): string. The field's `key` when
-     * checkout started. minLength: 1. maxLength: 243. anyOf[2] (Value): null.
-     */
-    "key"?: ((string) | (null));
-    /**
-     * The question the buyer saw: the field's `label` when checkout started. anyOf[1] (Value):
-     * string. The question the buyer saw: the field's `label` when checkout started. minLength: 1.
-     * maxLength: 255. anyOf[2] (Value): null.
-     */
-    "label"?: ((string) | (null));
-    /**
-     * Present for payment link answers. Identifies the payment link field the buyer answered, even
-     * if the link has since changed. anyOf[1] (Value): string. Present for payment link answers.
-     * Identifies the payment link field the buyer answered, even if the link has since changed.
-     * pattern: ^plcf_[0-9A-HJKMNP-TV-Z]{26}$. Example: "plcf_01KEZF7C00JBQMP98WBXZA3RHS". anyOf[2]
-     * (Value): null.
-     */
-    "payment_link_custom_field_id"?: ((string) | (null));
-    /**
-     * The buyer's answer: a string for `text`, `textarea`, and `dropdown`; a boolean for
-     * `checkbox`. anyOf[1] (Value): (string or boolean). The buyer's answer: a string for `text`,
-     * `textarea`, and `dropdown`; a boolean for `checkbox`. anyOf[1].anyOf[1] (Value): string.
-     * minLength: 1. maxLength: 4096. anyOf[1].anyOf[2] (Value): boolean. anyOf[2] (Value): null.
-     */
-    "value"?: (((((string) | (boolean) | (unknown)))) | (null) | (unknown));
-})
-    & (((Exclude<CustomFieldAnswerTextPreviousAttributes & object, readonly unknown[]>)
-    | (Exclude<CustomFieldAnswerTextareaPreviousAttributes & object, readonly unknown[]>)
-    | (Exclude<CustomFieldAnswerDropdownPreviousAttributes & object, readonly unknown[]>)
-    | (Exclude<CustomFieldAnswerCheckboxPreviousAttributes & object, readonly unknown[]>)
-    | (Record<string, unknown>)));

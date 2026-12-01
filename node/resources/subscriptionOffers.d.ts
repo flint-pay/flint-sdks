@@ -34,13 +34,14 @@ export type {
     SubscriptionOffersGetParams,
     SubscriptionOffersListParams,
     SubscriptionOfferListResponse,
-    SubscriptionOffersUpdateParams
+    SubscriptionOffersUpdateParams,
+    SubscriptionIntervalOptionRequestInput,
+    SubscriptionIntervalOption
 } from '../declarations/types-74.js';
 export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
 export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateSubscriptionOfferRequestInput, Credentials } from '../declarations/types-15.js';
-export type { SubscriptionIntervalOptionRequestInput, SubscriptionIntervalOption } from '../declarations/types-73.js';
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
@@ -51,7 +52,7 @@ export type { DisputesAcceptParams } from '../declarations/types-27.js';
 export { makeCreateSubscriptionOfferRequest } from '../declarations/types-88.js';
 export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
 export { makeSubscriptionIntervalOptionRequest } from '../declarations/types-97.js';
-export { makeUpdateSubscriptionOfferRequest } from '../declarations/types-98.js';
+export { makeUpdateSubscriptionOfferRequest } from '../declarations/types-99.js';
 export interface SubscriptionOffersResource {
     /**
  * Create subscription offer. Offer changes affect new signups only. Existing subscriptions keep

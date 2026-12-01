@@ -6,6 +6,16 @@ import type {
     WorkloadIdentityOptions
 } from '../runtime.js';
 import type {
+    UpdateSubscriptionLineItemRequestInput,
+    UpdateSubscriptionOfferRequestInput,
+    UpdateSubscriptionPlanLineItemInputBundleInput,
+    UpdateSubscriptionPlanLineItemInputCustomInput,
+    UpdateSubscriptionPlanLineItemInputVariantInput,
+    UpdateSubscriptionPlanLineItemRequestInput,
+    UpdateSubscriptionPlanRequestInput,
+    UpdateSubscriptionRequestInput,
+    UpdateTaxCalculationCallbackRequestInput,
+    UpdateTaxRegistrationRequestInput,
     UpdateTicketRequestInput,
     UpdateWebhookEndpointRequestInput,
     UpdateWorkloadIdentityRequestInput,
@@ -13,13 +23,25 @@ import type {
     VerifyMerchantSignupRequestInput,
     VerifyReturnReceiptLineItemRequestInput,
     VoidPackageRequestInput,
+    VerifiedWebhook
+} from './types-81.js';
+import type {
     VoidShipmentRequestInput,
     WaiveInvoiceLateFeeRequestInput,
     WaiveReturnLineInspectionRequestInput,
-    VerifiedWebhook
-} from './types-81.js';
-import type { WebhookSigningMethodInput } from './types-82.js';
+    WebhookSigningMethodInput
+} from './types-82.js';
 import type { WeightRequestInput, WorkloadIdentityClaimConditionRequestInput, WebhookVerificationOptions } from './types-83.js';
+export declare function makeUpdateSubscriptionLineItemRequest(value: InputValue<UpdateSubscriptionLineItemRequestInput>): Model<UpdateSubscriptionLineItemRequestInput>;
+export declare function makeUpdateSubscriptionOfferRequest(value: InputValue<UpdateSubscriptionOfferRequestInput>): Model<UpdateSubscriptionOfferRequestInput>;
+export declare function makeUpdateSubscriptionPlanLineItemInputBundle(value: InputValue<UpdateSubscriptionPlanLineItemInputBundleInput>): Model<UpdateSubscriptionPlanLineItemInputBundleInput>;
+export declare function makeUpdateSubscriptionPlanLineItemInputCustom(value: InputValue<UpdateSubscriptionPlanLineItemInputCustomInput>): Model<UpdateSubscriptionPlanLineItemInputCustomInput>;
+export declare function makeUpdateSubscriptionPlanLineItemInputVariant(value: InputValue<UpdateSubscriptionPlanLineItemInputVariantInput>): Model<UpdateSubscriptionPlanLineItemInputVariantInput>;
+export declare function makeUpdateSubscriptionPlanLineItemRequest(value: InputValue<UpdateSubscriptionPlanLineItemRequestInput>): Model<UpdateSubscriptionPlanLineItemRequestInput>;
+export declare function makeUpdateSubscriptionPlanRequest(value: InputValue<UpdateSubscriptionPlanRequestInput>): Model<UpdateSubscriptionPlanRequestInput>;
+export declare function makeUpdateSubscriptionRequest(value: InputValue<UpdateSubscriptionRequestInput>): Model<UpdateSubscriptionRequestInput>;
+export declare function makeUpdateTaxCalculationCallbackRequest(value: InputValue<UpdateTaxCalculationCallbackRequestInput>): Model<UpdateTaxCalculationCallbackRequestInput>;
+export declare function makeUpdateTaxRegistrationRequest(value: InputValue<UpdateTaxRegistrationRequestInput>): Model<UpdateTaxRegistrationRequestInput>;
 export declare function makeUpdateTicketRequest(value: InputValue<UpdateTicketRequestInput>): Model<UpdateTicketRequestInput>;
 export declare function makeUpdateWebhookEndpointRequest(value: InputValue<UpdateWebhookEndpointRequestInput>): Model<UpdateWebhookEndpointRequestInput>;
 export declare function makeUpdateWorkloadIdentityRequest(value: InputValue<UpdateWorkloadIdentityRequestInput>): Model<UpdateWorkloadIdentityRequestInput>;

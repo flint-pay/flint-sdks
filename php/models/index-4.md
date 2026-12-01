@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# CategoryResponseInput to CheckoutTipConfigPreviousAttributesInput
+# CategoryResponseInput to CheckoutTipConfigInput
 
 - [CategoryResponseInput](CategoryResponseInput.md)
 - [CategoryUpdatedInstalledMerchantsEventInput](CategoryUpdatedInstalledMerchantsEventInput.md)
@@ -35,6 +35,7 @@
 - [CheckoutMarketingOptInPatchRequestInput](CheckoutMarketingOptInPatchRequestInput.md)
 - [CheckoutMarketingOptInPreviousAttributesInput](CheckoutMarketingOptInPreviousAttributesInput.md)
 - [CheckoutMerchantSupportInput](CheckoutMerchantSupportInput.md)
+- [CheckoutOnAccountTermsInput](CheckoutOnAccountTermsInput.md)
 - [CheckoutPaymentConfigInput](CheckoutPaymentConfigInput.md)
 - [CheckoutPaymentConfigPreviousAttributesInput](CheckoutPaymentConfigPreviousAttributesInput.md)
 - [CheckoutPaymentConfigRequestInput](CheckoutPaymentConfigRequestInput.md)
@@ -101,5 +102,4 @@
 - [CheckoutThemeInput](CheckoutThemeInput.md)
 - [CheckoutThemePreviousAttributesInput](CheckoutThemePreviousAttributesInput.md)
 - [CheckoutTipConfigInput](CheckoutTipConfigInput.md)
-- [CheckoutTipConfigPreviousAttributesInput](CheckoutTipConfigPreviousAttributesInput.md)
 

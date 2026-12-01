@@ -1,5 +1,15 @@
 import type { InputValue, Model } from '../runtime.js';
 import type {
+    UpdateDeliveryRateCallbackRequestInput,
+    UpdateDeliveryZoneRequestInput,
+    UpdateDeviceRequestInput,
+    UpdateDigitalFulfillmentDetailsInput,
+    UpdateFulfillmentRequestInput,
+    UpdateGiftCardRequestInput,
+    UpdateInventoryAllocationPolicyRequestInput,
+    UpdateInventoryCountRequestInput,
+    UpdateInventoryItemRequestInput,
+    UpdateInventoryLevelRequestInput,
     UpdateInventoryReservationRequestInput,
     UpdateInventoryTransferRequestInput,
     UpdateInvoicePaymentTermRequestInput,
@@ -9,13 +19,13 @@ import type {
     UpdateLicenseKeyRequestInput,
     UpdateLineItemRequestInput,
     UpdateLocationRequestInput,
-    UpdateMeRequestInput,
+    UpdateMeRequestInput
+} from './types-79.js';
+import type {
     UpdateMeSubscriptionLineItemRequestInput,
     UpdateMeSubscriptionRequestInput,
     UpdateMerchantRequestInput,
-    UpdateModifierGroupRequestInput
-} from './types-79.js';
-import type {
+    UpdateModifierGroupRequestInput,
     UpdateModifierSetRequestInput,
     UpdateNotificationContactRequestInput,
     UpdateOrderChargeRequestInput,
@@ -42,13 +52,13 @@ import type {
     UpdateReturnLineItemRequestInput,
     UpdateReturnPolicyRequestInput,
     UpdateReturnReasonRequestInput,
-    UpdateReturnReplacementLineItemInputBundleInput,
+    UpdateReturnReplacementLineItemInputBundleInput
+} from './types-80.js';
+import type {
     UpdateReturnReplacementLineItemInputCustomInput,
     UpdateReturnReplacementLineItemInputVariantInput,
     UpdateReturnReplacementLineItemRequestInput,
-    UpdateReturnRequestInput
-} from './types-80.js';
-import type {
+    UpdateReturnRequestInput,
     UpdateReturnResolutionAdjustmentRequestInput,
     UpdateReturnResolutionLineItemRequestInput,
     UpdateReturnResolutionRequestInput,
@@ -57,18 +67,18 @@ import type {
     UpdateServiceFulfillmentDetailsInput,
     UpdateSettingsRequestInput,
     UpdateShipmentRequestInput,
-    UpdateShopRequestInput,
-    UpdateSubscriptionLineItemRequestInput,
-    UpdateSubscriptionOfferRequestInput,
-    UpdateSubscriptionPlanLineItemInputBundleInput,
-    UpdateSubscriptionPlanLineItemInputCustomInput,
-    UpdateSubscriptionPlanLineItemInputVariantInput,
-    UpdateSubscriptionPlanLineItemRequestInput,
-    UpdateSubscriptionPlanRequestInput,
-    UpdateSubscriptionRequestInput,
-    UpdateTaxCalculationCallbackRequestInput,
-    UpdateTaxRegistrationRequestInput
+    UpdateShopRequestInput
 } from './types-81.js';
+export declare function makeUpdateDeliveryRateCallbackRequest(value: InputValue<UpdateDeliveryRateCallbackRequestInput>): Model<UpdateDeliveryRateCallbackRequestInput>;
+export declare function makeUpdateDeliveryZoneRequest(value: InputValue<UpdateDeliveryZoneRequestInput>): Model<UpdateDeliveryZoneRequestInput>;
+export declare function makeUpdateDeviceRequest(value: InputValue<UpdateDeviceRequestInput>): Model<UpdateDeviceRequestInput>;
+export declare function makeUpdateDigitalFulfillmentDetails(value: InputValue<UpdateDigitalFulfillmentDetailsInput>): Model<UpdateDigitalFulfillmentDetailsInput>;
+export declare function makeUpdateFulfillmentRequest(value: InputValue<UpdateFulfillmentRequestInput>): Model<UpdateFulfillmentRequestInput>;
+export declare function makeUpdateGiftCardRequest(value: InputValue<UpdateGiftCardRequestInput>): Model<UpdateGiftCardRequestInput>;
+export declare function makeUpdateInventoryAllocationPolicyRequest(value: InputValue<UpdateInventoryAllocationPolicyRequestInput>): Model<UpdateInventoryAllocationPolicyRequestInput>;
+export declare function makeUpdateInventoryCountRequest(value: InputValue<UpdateInventoryCountRequestInput>): Model<UpdateInventoryCountRequestInput>;
+export declare function makeUpdateInventoryItemRequest(value: InputValue<UpdateInventoryItemRequestInput>): Model<UpdateInventoryItemRequestInput>;
+export declare function makeUpdateInventoryLevelRequest(value: InputValue<UpdateInventoryLevelRequestInput>): Model<UpdateInventoryLevelRequestInput>;
 export declare function makeUpdateInventoryReservationRequest(value: InputValue<UpdateInventoryReservationRequestInput>): Model<UpdateInventoryReservationRequestInput>;
 export declare function makeUpdateInventoryTransferRequest(value: InputValue<UpdateInventoryTransferRequestInput>): Model<UpdateInventoryTransferRequestInput>;
 export declare function makeUpdateInvoicePaymentTermRequest(value: InputValue<UpdateInvoicePaymentTermRequestInput>): Model<UpdateInvoicePaymentTermRequestInput>;
@@ -123,13 +133,3 @@ export declare function makeUpdateServiceFulfillmentDetails(value: InputValue<Up
 export declare function makeUpdateSettingsRequest(value: InputValue<UpdateSettingsRequestInput>): Model<UpdateSettingsRequestInput>;
 export declare function makeUpdateShipmentRequest(value: InputValue<UpdateShipmentRequestInput>): Model<UpdateShipmentRequestInput>;
 export declare function makeUpdateShopRequest(value: InputValue<UpdateShopRequestInput>): Model<UpdateShopRequestInput>;
-export declare function makeUpdateSubscriptionLineItemRequest(value: InputValue<UpdateSubscriptionLineItemRequestInput>): Model<UpdateSubscriptionLineItemRequestInput>;
-export declare function makeUpdateSubscriptionOfferRequest(value: InputValue<UpdateSubscriptionOfferRequestInput>): Model<UpdateSubscriptionOfferRequestInput>;
-export declare function makeUpdateSubscriptionPlanLineItemInputBundle(value: InputValue<UpdateSubscriptionPlanLineItemInputBundleInput>): Model<UpdateSubscriptionPlanLineItemInputBundleInput>;
-export declare function makeUpdateSubscriptionPlanLineItemInputCustom(value: InputValue<UpdateSubscriptionPlanLineItemInputCustomInput>): Model<UpdateSubscriptionPlanLineItemInputCustomInput>;
-export declare function makeUpdateSubscriptionPlanLineItemInputVariant(value: InputValue<UpdateSubscriptionPlanLineItemInputVariantInput>): Model<UpdateSubscriptionPlanLineItemInputVariantInput>;
-export declare function makeUpdateSubscriptionPlanLineItemRequest(value: InputValue<UpdateSubscriptionPlanLineItemRequestInput>): Model<UpdateSubscriptionPlanLineItemRequestInput>;
-export declare function makeUpdateSubscriptionPlanRequest(value: InputValue<UpdateSubscriptionPlanRequestInput>): Model<UpdateSubscriptionPlanRequestInput>;
-export declare function makeUpdateSubscriptionRequest(value: InputValue<UpdateSubscriptionRequestInput>): Model<UpdateSubscriptionRequestInput>;
-export declare function makeUpdateTaxCalculationCallbackRequest(value: InputValue<UpdateTaxCalculationCallbackRequestInput>): Model<UpdateTaxCalculationCallbackRequestInput>;
-export declare function makeUpdateTaxRegistrationRequest(value: InputValue<UpdateTaxRegistrationRequestInput>): Model<UpdateTaxRegistrationRequestInput>;

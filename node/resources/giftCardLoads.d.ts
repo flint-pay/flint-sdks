@@ -41,10 +41,13 @@ export type {
     GiftCardFundingSourceGiftCardRefundRequestInput,
     GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput,
     GiftCardFundingSourceStoreCreditRequestInput,
+    GiftCardFundingLossResolution,
+    GiftCardFundingSource,
     GiftCardFundingSourceExternalPayment,
     GiftCardFundingSourceFlintPayment,
     GiftCardFundingSourceFlintManualPayment,
     GiftCardFundingSourceImport,
+    GiftCardFundingSourceAdjustment,
     GiftCardFundingSourceGiftCardRefund,
     GiftCardFundingSourceGiftCardPurchaseRefundRecovery,
     GiftCardFundingSourceStoreCredit
@@ -56,13 +59,7 @@ export type { ClientOptions } from '../declarations/types-8.js';
 export type { MoneyValueInput, MoneyValue, NextAction } from '../declarations/types-46.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type {
-    GiftCard,
-    GiftCardFundingDispute,
-    GiftCardFundingLossResolution,
-    GiftCardFundingSource,
-    GiftCardFundingSourceAdjustment
-} from '../declarations/types-29.js';
+export type { GiftCard, GiftCardFundingDispute } from '../declarations/types-29.js';
 export type {
     GiftCardRestriction,
     GiftCardTransaction,

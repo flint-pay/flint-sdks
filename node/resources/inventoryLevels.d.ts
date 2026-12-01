@@ -44,7 +44,7 @@ export type { NextAction, MoneyValue } from '../declarations/types-46.js';
 export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
 export type { UpdateInventoryLevelRequestInput, UpdateInventoryLevelRequest } from '../declarations/types-79.js';
 export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateInventoryLevelRequest } from '../declarations/types-97.js';
+export { makeUpdateInventoryLevelRequest } from '../declarations/types-98.js';
 export interface InventoryLevelsResource {
     /**
  * Retrieve an inventory level's current quantities and version by ID.

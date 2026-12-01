@@ -1,6 +1,6 @@
 [Model index](../MODELS.md)
 
-# CancelPaymentIntentRequestInput to CheckoutSessionBuyerContactRequestInput
+# CancelPaymentIntentRequestInput to CheckoutSessionBuyerContactRequest
 
 - [CancelPaymentIntentRequestInput](CancelPaymentIntentRequestInput.md)
 - [CancelPayoutRequest](CancelPayoutRequest.md)
@@ -77,6 +77,7 @@
 - [CheckoutMarketingOptInPatchRequestInput](CheckoutMarketingOptInPatchRequestInput.md)
 - [CheckoutMarketingOptInPreviousAttributes](CheckoutMarketingOptInPreviousAttributes.md)
 - [CheckoutMerchantSupport](CheckoutMerchantSupport.md)
+- [CheckoutOnAccountTerms](CheckoutOnAccountTerms.md)
 - [CheckoutPaymentConfig](CheckoutPaymentConfig.md)
 - [CheckoutPaymentConfigPreviousAttributes](CheckoutPaymentConfigPreviousAttributes.md)
 - [CheckoutPaymentConfigRequestInput](CheckoutPaymentConfigRequestInput.md)
@@ -101,5 +102,4 @@
 - [CheckoutSavedPaymentDetailsSettingsRequestInput](CheckoutSavedPaymentDetailsSettingsRequestInput.md)
 - [CheckoutSession](CheckoutSession.md)
 - [CheckoutSessionBuyerContactRequest](CheckoutSessionBuyerContactRequest.md)
-- [CheckoutSessionBuyerContactRequestInput](CheckoutSessionBuyerContactRequestInput.md)
 

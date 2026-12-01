@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# PromotionRecurrenceRepeatingInput to RefundFailedInstalledMerchantsEventInput
+# PromotionRecurrenceOnceInput to RefundChargeAllocationPreviousAttributesInput
 
+- [PromotionRecurrenceOnceInput](PromotionRecurrenceOnceInput.md)
+- [PromotionRecurrenceOncePreviousAttributesInput](PromotionRecurrenceOncePreviousAttributesInput.md)
+- [PromotionRecurrenceOnceRequestInput](PromotionRecurrenceOnceRequestInput.md)
+- [PromotionRecurrencePreviousAttributesInput](PromotionRecurrencePreviousAttributesInput.md)
 - [PromotionRecurrenceRepeatingInput](PromotionRecurrenceRepeatingInput.md)
 - [PromotionRecurrenceRepeatingPreviousAttributesInput](PromotionRecurrenceRepeatingPreviousAttributesInput.md)
 - [PromotionRecurrenceRepeatingRequestInput](PromotionRecurrenceRepeatingRequestInput.md)
@@ -98,8 +102,4 @@
 - [RefundChargeInput](RefundChargeInput.md)
 - [RefundChargeAllocationInput](RefundChargeAllocationInput.md)
 - [RefundChargeAllocationPreviousAttributesInput](RefundChargeAllocationPreviousAttributesInput.md)
-- [RefundCreatedInstalledMerchantsEventInput](RefundCreatedInstalledMerchantsEventInput.md)
-- [RefundCreatedMerchantEventInput](RefundCreatedMerchantEventInput.md)
-- [RefundDestinationsInput](RefundDestinationsInput.md)
-- [RefundFailedInstalledMerchantsEventInput](RefundFailedInstalledMerchantsEventInput.md)
 

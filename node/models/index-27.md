@@ -1,7 +1,13 @@
 [Model index](../MODELS.md)
 
-# OrderTaxRequestInput to PaymentClientActionPreviousAttributes
+# OrderTaxLocationPostalAddressRequestInput to PaymentAddOnFee
 
+- [OrderTaxLocationPostalAddressRequestInput](OrderTaxLocationPostalAddressRequestInput.md)
+- [OrderTaxLocationPreviousAttributes](OrderTaxLocationPreviousAttributes.md)
+- [OrderTaxLocationRequest](OrderTaxLocationRequest.md)
+- [OrderTaxLocationRequestInput](OrderTaxLocationRequestInput.md)
+- [OrderTaxPreviousAttributes](OrderTaxPreviousAttributes.md)
+- [OrderTaxRequest](OrderTaxRequest.md)
 - [OrderTaxRequestInput](OrderTaxRequestInput.md)
 - [OrderTaxUpdateRequest](OrderTaxUpdateRequest.md)
 - [OrderTaxUpdateRequestInput](OrderTaxUpdateRequestInput.md)
@@ -96,10 +102,4 @@
 - [PauseSubscriptionRequestInput](PauseSubscriptionRequestInput.md)
 - [PaymentActivityActor](PaymentActivityActor.md)
 - [PaymentAddOnFee](PaymentAddOnFee.md)
-- [PaymentAttemptGiftCardRedemption](PaymentAttemptGiftCardRedemption.md)
-- [PaymentAttemptGiftCardRedemptionPreviousAttributes](PaymentAttemptGiftCardRedemptionPreviousAttributes.md)
-- [PaymentAttemptPaymentIntent](PaymentAttemptPaymentIntent.md)
-- [PaymentAttemptPaymentIntentPreviousAttributes](PaymentAttemptPaymentIntentPreviousAttributes.md)
-- [PaymentClientAction](PaymentClientAction.md)
-- [PaymentClientActionPreviousAttributes](PaymentClientActionPreviousAttributes.md)
 

@@ -51,7 +51,7 @@ Field definitions: [Shop.legal](../models/Shop.md#shoplegal).
 
 ### ShopArchivedInstalledMerchantsEvent.data.object.metadata
 
-Field definitions: [CancelOrderEditResult.order.metadata](../models/CancelOrderEditResult.md#cancelordereditresultordermetadata).
+Field definitions: [CheckoutSession.metadata](../models/CheckoutSession.md#checkoutsessionmetadata).
 
 ### ShopArchivedInstalledMerchantsEvent.data.object.payments
 

@@ -21,6 +21,7 @@ import type {
     CheckoutDerivedDeliveryResource,
     CheckoutGiftCardChallenge,
     CheckoutMerchantSupport,
+    CheckoutOnAccountTerms,
     CheckoutPaymentConfig,
     CheckoutPaymentMethodSave,
     CheckoutPrefill,
@@ -30,7 +31,8 @@ import type {
 import type { CheckoutSessionTax, CheckoutSubscriptionTerms, CheckoutTheme, CheckoutTipConfig } from './types-7.js';
 import type { CustomField, CreditNoteLineItem, CreditNoteTaxBreakdown } from './types-16.js';
 import type { Image } from './types-32.js';
-import type { LegalSettings, LicenseKeyInventoryAvailability } from './types-40.js';
+import type { LegalSettings, InvoiceTip } from './types-40.js';
+import type { LicenseKeyInventoryAvailability } from './types-41.js';
 import type { ResponseMeta } from './types-65.js';
 import type { CreateReturnEligibilityPreviewRequest, CreateReturnEligibilityPreviewRequestInput } from './types-13.js';
 import type { ReturnLineItemRequest, ReturnLineItemRequestInput } from './types-66.js';
@@ -44,17 +46,16 @@ import type { DeferredPromotion, DeferredPromotionPreviousAttributes } from './t
 import type { OrderSettlementAmounts, OrderSettlementAmountsPreviousAttributes } from './types-49.js';
 import type { PricingAmounts, PricingAmountsPreviousAttributes } from './types-59.js';
 import type { PaymentSourceSummary, PaymentSourceSummaryPreviousAttributes } from './types-56.js';
-import type { SubscriptionIntervalOption } from './types-73.js';
+import type { SubscriptionIntervalOption } from './types-74.js';
 import type { CardDetails } from './types-5.js';
 import type { StripeClientSetup } from './types-72.js';
 import type { FulfillmentChargeLink } from './types-28.js';
 import type { FulfillmentRecipient } from './types-29.js';
 import type { PickupFulfillmentDetails } from './types-57.js';
 import type { ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from './types-70.js';
-import type { InvoiceDocumentRow, InvoiceDiscount } from './types-36.js';
-import type { InvoicePaymentOptionCostComparison, InvoicePaymentTermsSnapshot } from './types-38.js';
-import type { InvoiceScheduleEntry, InvoiceSettlementAmounts, InvoiceTip } from './types-39.js';
-import type { InvoiceLateFeePolicy, InvoiceLineItem } from './types-37.js';
+import type { InvoiceDocumentRow, InvoiceLateFeePolicy, InvoiceDiscount, InvoiceLineItem } from './types-37.js';
+import type { InvoicePaymentOptionCostComparison } from './types-38.js';
+import type { InvoicePaymentTermsSnapshot, InvoiceScheduleEntry, InvoiceSettlementAmounts } from './types-39.js';
 import type { OrderCharge } from './types-47.js';
 import type { TaxBreakdown } from './types-76.js';
 /** A session in which a buyer completes an order's payment. */
@@ -103,6 +104,12 @@ export type BuyerCheckoutSession = {
      * payloads.
      */
     "can_identify_customer"?: boolean;
+    /**
+     * Whether this credential can place the order on account now. Present when
+     * payments.on_account_enabled is true. Returned only to the checkout credential; never in
+     * webhook payloads.
+     */
+    "can_place_on_account"?: boolean;
     /**
      * Whether checkout offers the buyer the option to save the card they type for faster checkout
      * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
@@ -255,6 +262,31 @@ export type BuyerCheckoutSession = {
      * set it.
      */
     "merchant_support"?: CheckoutMerchantSupport;
+    /**
+     * The invoice terms shown to the buyer. Present when can_place_on_account is true. Returned
+     * only to the checkout credential; never in webhook payloads. Invoice terms for an eligible
+     * on-account order.
+     */
+    "on_account_terms"?: CheckoutOnAccountTerms;
+    /**
+     * The first reason this credential cannot place the order on account. Null when
+     * can_place_on_account is true. Present when payments.on_account_enabled is true. Returned
+     * only to the checkout credential; never in webhook payloads. Value enum:
+     * "verification_required", "customer_not_approved", "payment_terms_missing",
+     * "order_not_eligible", "gift_card_applied", "currency_not_supported",
+     * "credit_limit_exceeded", "payment_in_progress", null.
+     */
+    "on_account_unavailable_reason"?: "verification_required"
+        | "customer_not_approved"
+        | "payment_terms_missing"
+        | "order_not_eligible"
+        | "gift_card_applied"
+        | "currency_not_supported"
+        | "credit_limit_exceeded"
+        | "payment_in_progress"
+        | null
+        | (string & {})
+        | null;
     /**
      * ID of the order the session collects payment for, fixed at creation. Absent when the session
      * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
@@ -538,6 +570,12 @@ export type BuyerCheckoutSessionLaunch = ({
      */
     "can_apply_promotion_code": boolean;
     /**
+     * Whether this credential can place the order on account now. Present when
+     * payments.on_account_enabled is true. Returned only to the checkout credential; never in
+     * webhook payloads.
+     */
+    "can_place_on_account"?: boolean;
+    /**
      * Whether checkout offers the buyer the option to save the card they type for faster checkout
      * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
      * collected card. False when the merchant turned checkout.saved_payment_details off, customer
@@ -689,6 +727,31 @@ export type BuyerCheckoutSessionLaunch = ({
      * set it.
      */
     "merchant_support"?: CheckoutMerchantSupport;
+    /**
+     * The invoice terms shown to the buyer. Present when can_place_on_account is true. Returned
+     * only to the checkout credential; never in webhook payloads. Invoice terms for an eligible
+     * on-account order.
+     */
+    "on_account_terms"?: CheckoutOnAccountTerms;
+    /**
+     * The first reason this credential cannot place the order on account. Null when
+     * can_place_on_account is true. Present when payments.on_account_enabled is true. Returned
+     * only to the checkout credential; never in webhook payloads. Value enum:
+     * "verification_required", "customer_not_approved", "payment_terms_missing",
+     * "order_not_eligible", "gift_card_applied", "currency_not_supported",
+     * "credit_limit_exceeded", "payment_in_progress", null.
+     */
+    "on_account_unavailable_reason"?: "verification_required"
+        | "customer_not_approved"
+        | "payment_terms_missing"
+        | "order_not_eligible"
+        | "gift_card_applied"
+        | "currency_not_supported"
+        | "credit_limit_exceeded"
+        | "payment_in_progress"
+        | null
+        | (string & {})
+        | null;
     /**
      * ID of the order the session collects payment for, fixed at creation. Absent when the session
      * has no order. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
@@ -1914,6 +1977,13 @@ export type BuyerExpandedOrderSummary = {
      * order. Example: "dsel_01KEZF7C00QC35XBXVXQSCEB2D".
      */
     "governing_delivery_selection_id": string | null;
+    /**
+     * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
+     * after the day it was issued. It follows the invoice, so it changes without advancing the
+     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
+     * invoice due on receipt, and an invoice that is paid, credited or written off.
+     */
+    "is_on_payment_terms"?: boolean;
     /** Stable identifier of the expanded order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
     "order_id": string;
     /** Human-readable order number for receipts and merchant reference. */
@@ -2039,6 +2109,18 @@ export type BuyerExpandedOrderSummaryPreviousAttributes = {
      * (Value): null.
      */
     "governing_delivery_selection_id"?: ((string) | (null));
+    /**
+     * Whether the order is on payment terms: its invoice is issued, has a balance, and was due
+     * after the day it was issued. It follows the invoice, so it changes without advancing the
+     * order's `version`. `false` for an order with no invoice, a draft or voided invoice, an
+     * invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[1]
+     * (Value): boolean. Whether the order is on payment terms: its invoice is issued, has a
+     * balance, and was due after the day it was issued. It follows the invoice, so it changes
+     * without advancing the order's `version`. `false` for an order with no invoice, a draft or
+     * voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written
+     * off. anyOf[2] (Value): null.
+     */
+    "is_on_payment_terms"?: ((boolean) | (null));
     /**
      * Stable identifier of the expanded order. anyOf[1] (Value): string. Stable identifier of the
      * expanded order. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.

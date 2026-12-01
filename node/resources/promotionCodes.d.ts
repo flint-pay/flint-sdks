@@ -39,11 +39,12 @@ export type {
     PromotionCodesUpdateParams,
     PromotionCodesSummary,
     PromotionCodesSummaryPreviousAttributes,
+    Promotion,
     PromotionApplicationMethod,
     PromotionPercentOffMethod,
     PromotionRecurrence,
-    PromotionRecurrenceOnce,
     PromotionRecurrenceForever,
+    PromotionAmountOffMethod,
     PromotionBuyXGetYMethod,
     PromotionCombinesWith,
     PromotionExclusivity
@@ -55,11 +56,11 @@ export type { CreatePromotionCodeRequestInput } from '../declarations/types-13.j
 export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
 export type { AuthMode } from '../declarations/types-1.js';
 export type { Credentials } from '../declarations/types-15.js';
-export type { Promotion, PromotionAmountOffMethod } from '../declarations/types-59.js';
 export type {
     PromotionRuleGroup,
     PromotionRule,
     PromotionRuleValue,
+    PromotionRecurrenceOnce,
     PromotionRecurrenceRepeating,
     PromotionSchedule
 } from '../declarations/types-61.js';

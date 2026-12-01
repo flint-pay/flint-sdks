@@ -1,7 +1,8 @@
 [Model index](../MODELS.md)
 
-# CreateEmailChangeRequestInput to CreateMerchantSignupRequest
+# CreateEmailChangeRequest to CreateMePricePreviewRequestInput
 
+- [CreateEmailChangeRequest](CreateEmailChangeRequest.md)
 - [CreateEmailChangeRequestInput](CreateEmailChangeRequestInput.md)
 - [CreateFileRequest](CreateFileRequest.md)
 - [CreateFileRequestInput](CreateFileRequestInput.md)
@@ -101,5 +102,4 @@
 - [CreateMeCheckoutSessionReturnResolutionInput](CreateMeCheckoutSessionReturnResolutionInput.md)
 - [CreateMePricePreviewRequest](CreateMePricePreviewRequest.md)
 - [CreateMePricePreviewRequestInput](CreateMePricePreviewRequestInput.md)
-- [CreateMerchantSignupRequest](CreateMerchantSignupRequest.md)
 

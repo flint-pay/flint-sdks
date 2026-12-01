@@ -1,7 +1,11 @@
 [Model index](../MODELS.md)
 
-# InvoicePaymentOptionLimitPreviousAttributesInput to LicenseKeyCreatedMerchantEventInput
+# InvoicePaymentDuePreviousAttributesInput to LicenseKeyConfigurationInput
 
+- [InvoicePaymentDuePreviousAttributesInput](InvoicePaymentDuePreviousAttributesInput.md)
+- [InvoicePaymentDueRequestInput](InvoicePaymentDueRequestInput.md)
+- [InvoicePaymentOptionCostComparisonInput](InvoicePaymentOptionCostComparisonInput.md)
+- [InvoicePaymentOptionLimitInput](InvoicePaymentOptionLimitInput.md)
 - [InvoicePaymentOptionLimitPreviousAttributesInput](InvoicePaymentOptionLimitPreviousAttributesInput.md)
 - [InvoicePaymentOptionLimitRequestInput](InvoicePaymentOptionLimitRequestInput.md)
 - [InvoicePaymentPolicyInput](InvoicePaymentPolicyInput.md)
@@ -98,8 +102,4 @@
 - [LicenseKeyActivationReleasedMerchantEventInput](LicenseKeyActivationReleasedMerchantEventInput.md)
 - [LicenseKeyActivationResponseInput](LicenseKeyActivationResponseInput.md)
 - [LicenseKeyConfigurationInput](LicenseKeyConfigurationInput.md)
-- [LicenseKeyConfigurationPreviousAttributesInput](LicenseKeyConfigurationPreviousAttributesInput.md)
-- [LicenseKeyConfigurationRequestInput](LicenseKeyConfigurationRequestInput.md)
-- [LicenseKeyCreatedInstalledMerchantsEventInput](LicenseKeyCreatedInstalledMerchantsEventInput.md)
-- [LicenseKeyCreatedMerchantEventInput](LicenseKeyCreatedMerchantEventInput.md)
 

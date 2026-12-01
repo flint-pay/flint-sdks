@@ -1,7 +1,15 @@
 [Model index](../MODELS.md)
 
-# UpdateCheckoutSessionRequest to UpdateProductOptionRequestInput
+# UpdateAPIKeyRequest to UpdatePayoutSettingsRequestInput
 
+- [UpdateAPIKeyRequest](UpdateAPIKeyRequest.md)
+- [UpdateAPIKeyRequestInput](UpdateAPIKeyRequestInput.md)
+- [UpdateBundleComponentRequest](UpdateBundleComponentRequest.md)
+- [UpdateBundleComponentRequestInput](UpdateBundleComponentRequestInput.md)
+- [UpdateBundleRequest](UpdateBundleRequest.md)
+- [UpdateBundleRequestInput](UpdateBundleRequestInput.md)
+- [UpdateCategoryRequest](UpdateCategoryRequest.md)
+- [UpdateCategoryRequestInput](UpdateCategoryRequestInput.md)
 - [UpdateCheckoutSessionRequest](UpdateCheckoutSessionRequest.md)
 - [UpdateCheckoutSessionRequestInput](UpdateCheckoutSessionRequestInput.md)
 - [UpdateCreditNoteRequest](UpdateCreditNoteRequest.md)
@@ -94,12 +102,4 @@
 - [UpdatePayoutDestinationRequestInput](UpdatePayoutDestinationRequestInput.md)
 - [UpdatePayoutSettingsRequest](UpdatePayoutSettingsRequest.md)
 - [UpdatePayoutSettingsRequestInput](UpdatePayoutSettingsRequestInput.md)
-- [UpdatePickupFulfillmentDetails](UpdatePickupFulfillmentDetails.md)
-- [UpdatePickupFulfillmentDetailsInput](UpdatePickupFulfillmentDetailsInput.md)
-- [UpdatePriceListPriceRequest](UpdatePriceListPriceRequest.md)
-- [UpdatePriceListPriceRequestInput](UpdatePriceListPriceRequestInput.md)
-- [UpdatePriceListRequest](UpdatePriceListRequest.md)
-- [UpdatePriceListRequestInput](UpdatePriceListRequestInput.md)
-- [UpdateProductOptionRequest](UpdateProductOptionRequest.md)
-- [UpdateProductOptionRequestInput](UpdateProductOptionRequestInput.md)
 

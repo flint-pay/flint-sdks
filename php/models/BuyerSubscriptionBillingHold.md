@@ -8,5 +8,5 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `reason` | Required | string | The reported cause of the billing hold. Values: `"payment_account_disconnected"`, `"other"`. |
+| `reason` | Required | string | The reported cause of the billing hold. Values: `"payment_account_disconnected"`, `"billing_address_required"`, `"other"`. |
 

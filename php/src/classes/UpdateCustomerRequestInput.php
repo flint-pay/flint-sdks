@@ -13,6 +13,7 @@ namespace Flint;
  * @property-read MarketingConsentRequestInput|array<array-key, mixed>|\stdClass $marketing_consent
  * @property-read array<array-key, string|null>|\stdClass|null $metadata
  * @property-read string|null $name
+ * @property-read CustomerOnAccountRequestInput|array<array-key, mixed>|\stdClass $on_account
  * @property-read string|null $phone
  * @property-read string|null $price_list_id
  * @property-read string|null $segment
@@ -20,7 +21,7 @@ namespace Flint;
  * @property-read array{'legal_name'?: string|null, 'registered_address'?: array{'city': string, 'country': string, 'line1': string, 'line2'?: string|null, 'postal_code'?: string|null, 'state'?: string|null}|object|null, 'tax_ids'?: list<DocumentTaxIDRequestInput|array<array-key, mixed>|\stdClass>}|object|null $tax_identity
  * Presence-aware input; omitted fields throw when accessed. */
 final class UpdateCustomerRequestInput extends Model {
-    /** @param array{'customer_since_at'?: string|\DateTimeInterface|null, 'default_invoice_payment_term_id'?: string|null, 'default_payment_method_id'?: string|null, 'email'?: string|null, 'expected_version'?: int, 'external_reference_id'?: string|null, 'internal_note'?: string|null, 'is_merchant_verified'?: bool, 'marketing_consent'?: MarketingConsentRequestInput|array<array-key, mixed>|\stdClass, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'name'?: string|null, 'phone'?: string|null, 'price_list_id'?: string|null, 'segment'?: string|null, 'tax_exempt'?: bool, 'tax_identity'?: array{'legal_name'?: string|null, 'registered_address'?: array{'city': string, 'country': string, 'line1': string, 'line2'?: string|null, 'postal_code'?: string|null, 'state'?: string|null}|object|null, 'tax_ids'?: list<DocumentTaxIDRequestInput|array<array-key, mixed>|\stdClass>}|object|null}|object $values */
+    /** @param array{'customer_since_at'?: string|\DateTimeInterface|null, 'default_invoice_payment_term_id'?: string|null, 'default_payment_method_id'?: string|null, 'email'?: string|null, 'expected_version'?: int, 'external_reference_id'?: string|null, 'internal_note'?: string|null, 'is_merchant_verified'?: bool, 'marketing_consent'?: MarketingConsentRequestInput|array<array-key, mixed>|\stdClass, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'name'?: string|null, 'on_account'?: CustomerOnAccountRequestInput|array<array-key, mixed>|\stdClass, 'phone'?: string|null, 'price_list_id'?: string|null, 'segment'?: string|null, 'tax_exempt'?: bool, 'tax_identity'?: array{'legal_name'?: string|null, 'registered_address'?: array{'city': string, 'country': string, 'line1': string, 'line2'?: string|null, 'postal_code'?: string|null, 'state'?: string|null}|object|null, 'tax_ids'?: list<DocumentTaxIDRequestInput|array<array-key, mixed>|\stdClass>}|object|null}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('UpdateCustomerRequestInput')); }
     /** When this person became your customer. Send an RFC 3339 timestamp at or before the current time. Flint stores the instant in UTC at second precision. Omit to leave it unchanged. Send null to clear it. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface|null
@@ -88,6 +89,12 @@ final class UpdateCustomerRequestInput extends Model {
      */
     public function getName(): string|null { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
+    /** Changes the customer’s approval or credit limit for orders placed on account. Patch object. Fields you send are applied. Fields you omit are unchanged.
+     * @return CustomerOnAccountRequestInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When on_account is omitted; use hasOnAccount() or valueOrDefault().
+     */
+    public function getOnAccount(): mixed { return $this->get('on_account'); }
+    public function hasOnAccount(): bool { return $this->has('on_account'); }
     /** Customer phone number in E.164 format: a leading `+`, then the country code and number as digits only, such as `+14155551234`, matching `^\+[1-9][0-9]{1,14}$`. Flint trims surrounding whitespace but rejects spaces, hyphens, dots, and parentheses inside the number, so send `+14155550100`, not `+1 (415) 555-0100`. Leave out a national trunk prefix: send `+442079460958`, not `+4402079460958`. Omit to leave unchanged; null clears it. minLength: 1. Example: "+14155551234".
      * @return string|null
      * @throws SdkError When phone is omitted; use hasPhone() or valueOrDefault().

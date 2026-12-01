@@ -1,1 +1,1 @@
-{"shared":"DeliveryRateEvaluationRequest","dependencies":["DeliveryRateEvaluationAllocation","DeliveryRateEvaluationCandidate","DeliveryRateEvaluationExecutionLeg","DeliveryRateEvaluationPricing","DeliveryRateEvaluationRequest","MoneyValue","SharedCodec1107","SharedCodec1108"]}
+{"shared":"DeliveryRateEvaluationRequest","dependencies":["DeliveryRateEvaluationAllocation","DeliveryRateEvaluationCandidate","DeliveryRateEvaluationExecutionLeg","DeliveryRateEvaluationPricing","DeliveryRateEvaluationRequest","MoneyValue","SharedCodec1110","SharedCodec1111"]}
