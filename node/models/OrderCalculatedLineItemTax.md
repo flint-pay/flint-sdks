@@ -10,9 +10,9 @@
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `calculation` | Optional | [TaxCalculationRequest](../models/TaxCalculationRequest.md#taxcalculationrequest) | The tax you supply for this line item. Used when the order's tax `mode` is `external`. `calculation`: [field definitions](../models/BuyerOrderLineItem.md#buyerorderlineitemtaxcalculation), [field definitions](../models/OrderCalculatedLineItemTax.md#ordercalculatedlineitemtax-variant-2calculation), [field definitions](../models/CreateOrderLineItem.md#createorderlineitem-variant-1taxcalculation), [field definitions](../models/CreateOrderLineItemInputBundle.md#createorderlineiteminputbundletaxcalculation). |
-| `line_item_tax_category` | Optional | string | Flint line-item tax category. Values: [12 declared values](#ordercalculatedlineitemtax-line_item_tax_category-values). |
-| `taxable` | Optional | boolean | Whether the line item is subject to tax. |
+| `calculation` | Optional | [TaxCalculationRequest](../models/TaxCalculationRequest.md#taxcalculationrequest) | `calculation`: [field definitions](../models/BuyerOrderLineItem.md#buyerorderlineitemtaxcalculation), [field definitions](../models/OrderCalculatedLineItemTax.md#ordercalculatedlineitemtax-variant-2calculation), [field definitions](../models/CreateOrderLineItem.md#createorderlineitem-variant-1taxcalculation), [field definitions](../models/CreateOrderLineItemInputBundle.md#createorderlineiteminputbundletaxcalculation), [field definitions](../models/OrderCalculatedLineItemTax.md#ordercalculatedlineitemtax-variant-5calculation). |
+| `line_item_tax_category` | Optional | string | Values: [12 declared values](#ordercalculatedlineitemtax-line_item_tax_category-values). |
+| `taxable` | Optional | boolean |  |
 
 #### OrderCalculatedLineItemTax line_item_tax_category values
 
@@ -33,25 +33,41 @@
 
 anyOf variant 1: Declared schema OrderCalculatedLineItemTax. Tax settings for an order line item calculated by Flint or supplied by you, including the line item tax category and whether it is taxable..
 
-No additional constraints.
+- Constraints for `calculation`: The tax you supply for this line item. Used when the order's tax `mode` is `external`.
+- Constraints for `line_item_tax_category`: Flint line-item tax category. Values: `"general"`, `"physical_goods"`, `"digital_goods"`, `"software"`, `"saas"`, `"services"`, `"professional_services"`, `"food"`, `"prepared_food"`, `"clothing"`, `"medical_goods"`, `"admission"`.
+- Constraints for `taxable`: Whether the line item is subject to tax.
 
 ### OrderCalculatedLineItemTax variant 2
 
 anyOf variant 2: Declared schema OrderCalculatedLineItemTaxRequest. Tax settings for an order line item calculated by Flint or supplied by you, including the line item tax category and whether it is taxable..
 
-No additional constraints.
+- Constraints for `calculation`: The tax you supply for this line item. Used when the order's tax `mode` is `external`.
+- Constraints for `line_item_tax_category`: Flint line-item tax category. Values: `"general"`, `"physical_goods"`, `"digital_goods"`, `"software"`, `"saas"`, `"services"`, `"professional_services"`, `"food"`, `"prepared_food"`, `"clothing"`, `"medical_goods"`, `"admission"`.
+- Constraints for `taxable`: Whether the line item is subject to tax.
 
 ### OrderCalculatedLineItemTax variant 3
 
 anyOf variant 3: Declared schema OrderDraftLineItemTaxRequest. Tax settings you supply for a draft order line item: its tax category, whether it is taxable, and an optional tax calculation..
 
-No additional constraints.
+- Constraints for `calculation`: The tax you supply for this line item. Used when the order's tax `mode` is `external`.
+- Constraints for `line_item_tax_category`: Flint line-item tax category. Values: `"general"`, `"physical_goods"`, `"digital_goods"`, `"software"`, `"saas"`, `"services"`, `"professional_services"`, `"food"`, `"prepared_food"`, `"clothing"`, `"medical_goods"`, `"admission"`.
+- Constraints for `taxable`: Whether the line item is subject to tax.
 
 ### OrderCalculatedLineItemTax variant 4
 
 anyOf variant 4: Declared schema OrderDraftLineItemTaxRequestModel. Tax settings you supply for a draft order line item: its tax category, whether it is taxable, and an optional tax calculation..
 
-No additional constraints.
+- Constraints for `calculation`: The tax you supply for this line item. Used when the order's tax `mode` is `external`.
+- Constraints for `line_item_tax_category`: Flint line-item tax category. Values: `"general"`, `"physical_goods"`, `"digital_goods"`, `"software"`, `"saas"`, `"services"`, `"professional_services"`, `"food"`, `"prepared_food"`, `"clothing"`, `"medical_goods"`, `"admission"`.
+- Constraints for `taxable`: Whether the line item is subject to tax.
+
+### OrderCalculatedLineItemTax variant 5
+
+anyOf variant 5: Declared schema ReturnReplacementTaxRequest. Tax inputs for replacement merchandise. Only merchants can supply these inputs..
+
+- Constraints for `calculation`: Percentage tax components and price mode. Required when supplying tax for an external-tax replacement.
+- Constraints for `line_item_tax_category`: Tax category for custom replacement merchandise on automatic-tax orders. Omit to use the order's default category. Values: `"general"`, `"physical_goods"`, `"digital_goods"`, `"software"`, `"saas"`, `"services"`, `"professional_services"`, `"food"`, `"prepared_food"`, `"clothing"`, `"medical_goods"`, `"admission"`.
+- Constraints for `taxable`: Whether custom replacement merchandise is taxable. Defaults to true with automatic tax or a supplied calculation. Catalog merchandise uses its catalog taxability.
 
 ### OrderCalculatedLineItemTax variant 1.calculation
 
@@ -96,4 +112,14 @@ Field definitions: [CreateOrderLineItem variant 1.tax.calculation](../models/Cre
 ### OrderCalculatedLineItemTax variant 4.calculation
 
 Field definitions: [CreateOrderLineItemInputBundle.tax.calculation](../models/CreateOrderLineItemInputBundle.md#createorderlineiteminputbundletaxcalculation).
+
+### OrderCalculatedLineItemTax variant 5.calculation
+
+Percentage tax components and price mode. Required when supplying tax for an external-tax replacement. A tax calculation you supply for a draft order line item, made of tax components and a price mode.
+
+Field definitions: [shared fields](CreateOrderLineItemInputBundle.md#createorderlineiteminputbundletaxcalculation).
+
+### OrderCalculatedLineItemTax variant 5.calculation.components[]
+
+Field definitions: [CreateOrderLineItemInputBundle.tax.calculation.components[]](../models/CreateOrderLineItemInputBundle.md#createorderlineiteminputbundletaxcalculationcomponents).
 

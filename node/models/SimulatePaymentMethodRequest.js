@@ -1,7 +1,7 @@
-import { d7780 as c0 } from '../descriptors/data/329.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d7780 as d7780 } from '../descriptors/data/329.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d8083 as c0 } from '../descriptors/data/340.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d8083 as d8083 } from '../descriptors/data/340.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d7780;
+const read = d8083;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["SimulatePaymentMethodRequest"]:c0()}); }
 export { codec as _validate };

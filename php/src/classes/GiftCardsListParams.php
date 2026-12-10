@@ -7,12 +7,13 @@ namespace Flint;
  * @property-read string $customer_id
  * @property-read string $external_reference_id
  * @property-read string $idempotency_key
+ * @property-read string $last4
  * @property-read int $page_size
  * @property-read string $page_token
  * @property-read list<string>|string $status
  * Presence-aware input; omitted fields throw when accessed. */
 final class GiftCardsListParams extends Model {
-    /** @param array{'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'customer_id'?: string, 'external_reference_id'?: string, 'idempotency_key'?: string, 'page_size'?: int, 'page_token'?: string, 'status'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'customer_id'?: string, 'external_reference_id'?: string, 'idempotency_key'?: string, 'last4'?: string, 'page_size'?: int, 'page_token'?: string, 'status'?: list<string>|string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('GiftCardsListParams')); }
     /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z".
      * @return string|\DateTimeInterface
@@ -44,6 +45,12 @@ final class GiftCardsListParams extends Model {
      */
     public function getIdempotencyKey(): string { return $this->get('idempotency_key'); }
     public function hasIdempotencyKey(): bool { return $this->has('idempotency_key'); }
+    /** Filter by the last four characters of the gift card code. Supply exactly four ASCII letters or digits. Matching ignores case. Flint returns all cards that match the literal suffix or the suffix with O mapped to 0 and I and L mapped to 1. minLength: 4. maxLength: 4. pattern: ^[A-Za-z0-9]{4}$.
+     * @return string
+     * @throws SdkError When last4 is omitted; use hasLast4() or valueOrDefault().
+     */
+    public function getLast4(): string { return $this->get('last4'); }
+    public function hasLast4(): bool { return $this->has('last4'); }
     /** Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum: 100. Default: 20.
      * @return int
      * @throws SdkError When page_size is omitted; use hasPageSize() or valueOrDefault().

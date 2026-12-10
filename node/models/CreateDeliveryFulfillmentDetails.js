@@ -1,7 +1,7 @@
-import { d9255 as c0 } from '../descriptors/data/422.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9255 as d9255 } from '../descriptors/data/422.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d9583 as c0 } from '../descriptors/data/438.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9583 as d9583 } from '../descriptors/data/438.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d9255;
+const read = d9583;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["CreateDeliveryFulfillmentDetails"]:c0()}); }
 export { codec as _validate };

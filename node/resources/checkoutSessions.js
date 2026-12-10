@@ -5,11 +5,11 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/checkoutSessions.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import r0 from '../descriptors/resources/checkoutSessions.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import settings from '../descriptors/settings.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 
-const _sdkDescriptors = new DescriptorSource(settings, {["closeCheckoutSession"]:r0,["confirmCheckoutSessionCustomerVerification"]:r0,["createCheckoutSession"]:r0,["createCheckoutSessionCustomerVerification"]:r0,["getCheckoutSession"]:r0,["getCheckoutSessionCustomerVerification"]:r0,["listCheckoutSessionCustomerVerifications"]:r0,["listCheckoutSessions"]:r0,["updateCheckoutSession"]:r0});
+const _sdkDescriptors = new DescriptorSource(settings, {["closeCheckoutSession"]:r0,["confirmCheckoutSessionCustomerVerification"]:r0,["createCheckoutSession"]:r0,["createCheckoutSessionCustomerVerification"]:r0,["getCheckoutSession"]:r0,["getCheckoutSessionCustomerVerification"]:r0,["listCheckoutSessionCustomerVerifications"]:r0,["listCheckoutSessions"]:r0,["placeCheckoutSessionOnAccount"]:r0,["updateCheckoutSession"]:r0});
 export class Client {
 #runtime;
 constructor(options = {}) {
@@ -185,6 +185,17 @@ this.checkoutSessions = Object.freeze({
   "Flint-Version",
   "X-Request-Id"
 ]), options),
+      placeOnAccount: async (checkout_session_id, params, options) => this.#runtime.request("placeCheckoutSessionOnAccount", _sdkRequestInput([
+  "checkout_session_id"
+], [checkout_session_id], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, false, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("placeCheckoutSessionOnAccount", result, path))),
       update: async (checkout_session_id, params, options) => this.#runtime.request("updateCheckoutSession", _sdkRequestInput([
   "checkout_session_id"
 ], [checkout_session_id], [
@@ -240,6 +251,7 @@ export { makeMetadataPatchRequest } from '../models/MetadataPatchRequest.js';
 export { makeMetadataRequest } from '../models/MetadataRequest.js';
 export { makeMoneyValue } from '../models/MoneyValue.js';
 export { makeOrderLineItemTaxRequest } from '../models/OrderLineItemTaxRequest.js';
+export { makePlaceCheckoutSessionOnAccountRequest } from '../models/PlaceCheckoutSessionOnAccountRequest.js';
 export { makePlatformFeeMoney } from '../models/PlatformFeeMoney.js';
 export { makePlatformFeeRequest } from '../models/PlatformFeeRequest.js';
 export { makePlatformFeeRuleRequest } from '../models/PlatformFeeRuleRequest.js';

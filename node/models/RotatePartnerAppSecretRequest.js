@@ -1,8 +1,7 @@
-import { d1943 as c0 } from '../descriptors/data/97.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d1945 as c1 } from '../descriptors/data/98.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d1943 as d1943 } from '../descriptors/data/97.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d2034 as c0, d2036 as c1 } from '../descriptors/data/102.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d2034 as d2034 } from '../descriptors/data/102.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1943;
+const read = d2034;
 let prepared;
 function codec() { return prepared ??= preparedCodec(read(), {["RotatePartnerAppSecretRequest"]:c0(),["RotateWebhookSecretRequest"]:c1()}); }
 export { codec as _validate };

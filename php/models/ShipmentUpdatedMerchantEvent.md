@@ -57,7 +57,7 @@ Declared alternatives: [ExpandedShipmentSummaryPreviousAttributes.delivered_at](
 
 ### ShipmentUpdatedMerchantEvent.data fields 1.previous_attributes.direction
 
-Declared alternatives: [ExpandedShipmentSummaryPreviousAttributes.direction](../models/ExpandedShipmentSummaryPreviousAttributes.md#expandedshipmentsummarypreviousattributesdirection).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.shipments variant 1.[] fields 1.direction](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1shipments-variant-1-fields-1direction).
 
 ### ShipmentUpdatedMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
@@ -81,7 +81,7 @@ Declared alternatives: [ShipmentUpdatedMerchantEventDataPreviousAttributes.metad
 
 ### ShipmentUpdatedMerchantEvent.data fields 1.previous_attributes.order
 
-Declared alternatives: [FulfillmentCanceledMerchantEventDataPreviousAttributes.order](../models/FulfillmentCanceledMerchantEventDataPreviousAttributes.md#fulfillmentcanceledmerchanteventdatapreviousattributesorder).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.order](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1order).
 
 ### ShipmentUpdatedMerchantEvent.data fields 1.previous_attributes.order_id
 
@@ -89,7 +89,7 @@ Declared alternatives: [ShipmentUpdatedMerchantEventDataPreviousAttributes.order
 
 ### ShipmentUpdatedMerchantEvent.data fields 1.previous_attributes.package_count
 
-Declared alternatives: [ExpandedShipmentSummaryPreviousAttributes.package_count](../models/ExpandedShipmentSummaryPreviousAttributes.md#expandedshipmentsummarypreviousattributespackage_count).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.shipments variant 1.[] fields 1.package_count](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1shipments-variant-1-fields-1package_count).
 
 ### ShipmentUpdatedMerchantEvent.data fields 1.previous_attributes.packages
 

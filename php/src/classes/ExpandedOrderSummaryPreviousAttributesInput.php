@@ -16,6 +16,7 @@ namespace Flint;
  * @property-read string|\DateTimeInterface|null $paid_at
  * @property-read list<string>|null $payment_intent_ids
  * @property-read string|null $payment_status
+ * @property-read string|\DateTimeInterface|null $placed_on_account_at
  * @property-read PricingAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null $pricing_amounts
  * @property-read string|null $refund_status
  * @property-read OrderSettlementAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null $settlement_amounts
@@ -24,7 +25,7 @@ namespace Flint;
  * @property-read string|\DateTimeInterface|null $updated_at
  * Presence-aware input; omitted fields throw when accessed. */
 final class ExpandedOrderSummaryPreviousAttributesInput extends Model {
-    /** @param array{'buyer_contact'?: CheckoutBuyerContactPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'closed_at'?: string|\DateTimeInterface|null, 'closed_reason'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'customer_id'?: string|null, 'deferred_promotions'?: list<DeferredPromotionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'fulfillment_status'?: string|null, 'governing_delivery_selection_id'?: string|null, 'is_on_payment_terms'?: bool|null, 'order_id'?: string|null, 'order_number'?: string|null, 'paid_at'?: string|\DateTimeInterface|null, 'payment_intent_ids'?: list<string>|null, 'payment_status'?: string|null, 'pricing_amounts'?: PricingAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'refund_status'?: string|null, 'settlement_amounts'?: OrderSettlementAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'status'?: string|null, 'supported_actions'?: list<string>|null, 'updated_at'?: string|\DateTimeInterface|null, ...}|object $values */
+    /** @param array{'buyer_contact'?: CheckoutBuyerContactPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'closed_at'?: string|\DateTimeInterface|null, 'closed_reason'?: string|null, 'created_at'?: string|\DateTimeInterface|null, 'customer_id'?: string|null, 'deferred_promotions'?: list<DeferredPromotionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'fulfillment_status'?: string|null, 'governing_delivery_selection_id'?: string|null, 'is_on_payment_terms'?: bool|null, 'order_id'?: string|null, 'order_number'?: string|null, 'paid_at'?: string|\DateTimeInterface|null, 'payment_intent_ids'?: list<string>|null, 'payment_status'?: string|null, 'placed_on_account_at'?: string|\DateTimeInterface|null, 'pricing_amounts'?: PricingAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'refund_status'?: string|null, 'settlement_amounts'?: OrderSettlementAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'status'?: string|null, 'supported_actions'?: list<string>|null, 'updated_at'?: string|\DateTimeInterface|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ExpandedOrderSummaryPreviousAttributesInput')); }
     /** Buyer contact recorded on the order, including guest contact when retained. Omitted when the order has no recorded contact. anyOf[1] (Value): {@see CheckoutBuyerContactPreviousAttributesInput}. anyOf[2] (Value): null.
      * @return CheckoutBuyerContactPreviousAttributesInput|array<array-key, mixed>|\stdClass|null
@@ -74,7 +75,7 @@ final class ExpandedOrderSummaryPreviousAttributesInput extends Model {
      */
     public function getGoverningDeliverySelectionId(): mixed { return $this->get('governing_delivery_selection_id'); }
     public function hasGoverningDeliverySelectionId(): bool { return $this->has('governing_delivery_selection_id'); }
-    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
      * @return bool|null
      * @throws SdkError When is_on_payment_terms is omitted; use hasIsOnPaymentTerms() or valueOrDefault().
      */
@@ -110,6 +111,12 @@ final class ExpandedOrderSummaryPreviousAttributesInput extends Model {
      */
     public function getPaymentStatus(): mixed { return $this->get('payment_status'); }
     public function hasPaymentStatus(): bool { return $this->has('payment_status'); }
+    /** When the buyer placed this order on account at checkout. Null when it was not placed on account. anyOf[1] (Value): string. When the buyer placed this order on account at checkout. Null when it was not placed on account. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     * @return string|\DateTimeInterface|null
+     * @throws SdkError When placed_on_account_at is omitted; use hasPlacedOnAccountAt() or valueOrDefault().
+     */
+    public function getPlacedOnAccountAt(): mixed { return $this->get('placed_on_account_at'); }
+    public function hasPlacedOnAccountAt(): bool { return $this->has('placed_on_account_at'); }
     /** Order totals before accounting for collected payments and refunds. anyOf[1] (Value): {@see PricingAmountsPreviousAttributesInput}. anyOf[2] (Value): null.
      * @return PricingAmountsPreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When pricing_amounts is omitted; use hasPricingAmounts() or valueOrDefault().

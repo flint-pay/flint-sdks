@@ -2,7 +2,7 @@
 
 ## ReadinessAction
 
-A step that moves a merchant capability or readiness axis forward, with the party that must do it (`owner`) and any required fields.
+A step to advance readiness or complete a recommendation, with the party who takes it (`owner`) and any required fields.
 
 
 

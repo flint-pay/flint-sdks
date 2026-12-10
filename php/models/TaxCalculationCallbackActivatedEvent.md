@@ -199,17 +199,7 @@ anyOf variant 2.
 
 ### TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id
 
-### TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id variant 1
-
-anyOf variant 1: Caller-owned identifier for this resource in an external system..
-
-- Value shape: string. Caller-owned identifier for this resource in an external system. Caller-owned identifier for this resource in an external system. maxLength: `255`. 
-
-### TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Caller-owned identifier for this resource in an external system. 
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.key_id
 

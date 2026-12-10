@@ -1,1 +1,1 @@
-{"shared":"PaymentLinkLineItemInputCustomFixed","dependencies":["MoneyValue","OrderLineItemTaxRequest","PaymentLinkLineItemInputCustomFixed","PlatformFeeMoney","SharedCodec2247","SharedCodec2252","SharedCodec2253"]}
+{"shared":"PaymentLinkLineItemInputCustomFixed","dependencies":["MoneyValue","OrderLineItemTaxRequest","PaymentLinkLineItemInputCustomFixed","PlatformFeeMoney","SharedCodec2373","SharedCodec2378","SharedCodec2379"]}

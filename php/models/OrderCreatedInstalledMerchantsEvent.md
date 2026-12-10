@@ -33,7 +33,7 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 ### OrderCreatedInstalledMerchantsEvent.data fields 1.object
 
-Field definitions: [OrderClosedMerchantEvent.data fields 1.object](../models/OrderClosedMerchantEvent.md#orderclosedmerchanteventdata-fields-1object).
+Field definitions: [OrderPlacedOnAccountEvent.data fields 1.object](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1object).
 
 ### OrderCreatedInstalledMerchantsEvent.source fields 1
 

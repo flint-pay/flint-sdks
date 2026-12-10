@@ -13,7 +13,7 @@ Response model.
 | `discount_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Discount on the replacement units. |
 | `name` | Optional | string or null | Name of the replacement item. `name`: [declared alternatives](../models/ReturnReplacementLineItemPreviousAttributes.md#returnreplacementlineitempreviousattributesname). |
 | `product_id` | Optional | string or null | The product this replacement variant belongs to. Present whenever variant_id is present; omitted for bundles and custom items. `product_id`: [declared alternatives](../models/ReturnReplacementLineItemPreviousAttributes.md#returnreplacementlineitempreviousattributesproduct_id). |
-| `quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
+| `quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
 | `return_replacement_line_item_id` | Optional | string or null | Unique identifier for this return replacement line item, prefixed `retrepli_`. `return_replacement_line_item_id`: [declared alternatives](../models/ReturnReplacementLineItemPreviousAttributes.md#returnreplacementlineitempreviousattributesreturn_replacement_line_item_id). |
 | `return_resolution_id` | Optional | string or null | ID of the resolution the line belongs to. `return_resolution_id`: [declared alternatives](../models/ReturnResolutionLineItemPreviousAttributes.md#returnresolutionlineitempreviousattributesreturn_resolution_id). |
 | `sku` | Optional | string or null | SKU of the replacement item. `sku`: [declared alternatives](../models/ReturnReplacementLineItemPreviousAttributes.md#returnreplacementlineitempreviousattributessku). |
@@ -81,7 +81,7 @@ anyOf variant 2.
 
 ### ReturnReplacementLineItemPreviousAttributes.quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### ReturnReplacementLineItemPreviousAttributes.return_replacement_line_item_id
 

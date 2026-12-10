@@ -101,7 +101,7 @@ Declared alternatives: [ReturnResolutionPreviousAttributes.execution_blockers](.
 
 ### ReturnResolutionUpdatedMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### ReturnResolutionUpdatedMerchantEvent.data fields 1.previous_attributes.failure_code
 
@@ -125,7 +125,7 @@ Declared alternatives: [ReturnResolutionPreviousAttributes.line_items](../models
 
 ### ReturnResolutionUpdatedMerchantEvent.data fields 1.previous_attributes.metadata
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.metadata](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.metadata](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata).
 
 ### ReturnResolutionUpdatedMerchantEvent.data fields 1.previous_attributes.payment_intent_ids
 

@@ -38,7 +38,7 @@ Declared alternatives: [ReturnDispositionPreviousAttributes.disposition_type](..
 
 ### ReturnDispositionUpdatedMerchantEventDataPreviousAttributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### ReturnDispositionUpdatedMerchantEventDataPreviousAttributes.failure_code
 
@@ -66,7 +66,7 @@ Declared alternatives: [ReturnDispositionPreviousAttributes.inventory_receipt_id
 
 ### ReturnDispositionUpdatedMerchantEventDataPreviousAttributes.metadata
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.metadata](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.metadata](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata).
 
 ### ReturnDispositionUpdatedMerchantEventDataPreviousAttributes.occurred_at
 
@@ -74,7 +74,7 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.cre
 
 ### ReturnDispositionUpdatedMerchantEventDataPreviousAttributes.quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### ReturnDispositionUpdatedMerchantEventDataPreviousAttributes.reason
 

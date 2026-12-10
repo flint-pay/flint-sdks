@@ -161,7 +161,7 @@ Replaces the whole platform profile, which Flint reviews before it approves the 
 | `merchant_description` | Conditional | string | The kinds of merchants the platform serves, in 1 to 500 characters. minLength: `1`. maxLength: `500`. |
 | `merchant_onboarding_description` | Conditional | string | How the platform onboards and monitors its merchants, in 1 to 2,000 characters. minLength: `1`. maxLength: `2000`. |
 | `product_description` | Conditional | string | What the platform's product does, in 1 to 1,000 characters. minLength: `1`. maxLength: `1000`. |
-| `support_email` | Conditional | string | Where the platform's merchants get support. The local part before @ must be at most 64 octets (UTF-8 bytes). Format: `email`. minLength: `1`. maxLength: `320`. Example: `"buyer@example.com"`. |
+| `support_email` | Conditional | string | Where the platform's merchants get support. Use your own support address. withflintpay.com and its subdomains are reserved for Flint. The local part before @ must be at most 64 octets (UTF-8 bytes). Format: `email`. minLength: `1`. maxLength: `320`. Example: `"buyer@example.com"`. |
 | `support_phone` | Conditional | string | Support phone number in E.164 format, such as +14155550123. Optional. minLength: `1`. pattern: `^\+[1-9][0-9]{1,14}$`. |
 | `website_url` | Conditional | string | The platform's website, as an https URL. Format: `uri`. minLength: `1`. maxLength: `2048`. Example: `"https://example.com/receipt"`. |
 

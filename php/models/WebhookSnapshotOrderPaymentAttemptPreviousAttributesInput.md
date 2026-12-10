@@ -19,6 +19,7 @@ Request input.
 | `order_payment_attempt_id` | Optional | string or null | Unique identifier for this order payment attempt, prefixed `opat_`. `order_payment_attempt_id`: [declared alternatives](../models/WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.md#webhooksnapshotorderpaymentattemptpreviousattributesinputorder_payment_attempt_id). |
 | `payment_intents` | Optional | Array of [PaymentAttemptPaymentIntentPreviousAttributesInput](../models/PaymentAttemptPaymentIntentPreviousAttributesInput.md#paymentattemptpaymentintentpreviousattributesinput) or null | The payment intents this attempt collects through, each with its amount, status, tip, and latest error. Empty for an attempt that collects no processor payment, such as a setup, or an order that gift cards or return credit settle alone. `payment_intents`: [declared alternatives](../models/WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.md#webhooksnapshotorderpaymentattemptpreviousattributesinputpayment_intents). |
 | `payment_method_save` | Optional | [OrderPaymentAttemptPaymentMethodSavePreviousAttributesInput](../models/OrderPaymentAttemptPaymentMethodSavePreviousAttributesInput.md#orderpaymentattemptpaymentmethodsavepreviousattributesinput) or null | Reports only a checkout buyer's skipped save when the pay request sent save_payment_method: true and the attempt paid without saving the payment method. A merchant save has no entry here; read payment_source.card.payment_method_id on the payment intent. A card typed into checkout and saved has no entry here; read payment_method_save on the checkout session for a card waiting for confirmation. |
+| `payment_return_status` | Optional | string or null | Current return outcome from Get order payment attempt. Absent when no return is known. Values: `"pending"`, `"refunded"`, `"authorization_released"`, `"needs_attention"`, `"not_charged"`. `payment_return_status`: [declared alternatives](../models/WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.md#webhooksnapshotorderpaymentattemptpreviousattributesinputpayment_return_status). |
 | `pending_actions` | Optional | Array of [PendingPaymentActionPreviousAttributesInput](../models/PendingPaymentActionPreviousAttributesInput.md#pendingpaymentactionpreviousattributesinput) or null | Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. `pending_actions`: [declared alternatives](../models/WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.md#webhooksnapshotorderpaymentattemptpreviousattributesinputpending_actions). |
 | `started_at` | Optional | string or null | RFC3339 timestamp. `started_at`: [declared alternatives](../models/ApiKeyRevokedEventInput.md#apikeyrevokedeventinputdataprevious_attributescreated_at). |
 | `status` | Optional | string or null | Where the attempt is in collecting payment or saving a payment method. `partially_succeeded`, `succeeded`, `failed`, `canceled`, and `expired` are final. Values: `"processing"`, `"requires_action"`, `"requires_capture"`, `"partially_succeeded"`, `"succeeded"`, `"failed"`, `"expired"`, `"canceled"`. `status`: [declared alternatives](../models/WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.md#webhooksnapshotorderpaymentattemptpreviousattributesinputstatus). |
@@ -116,6 +117,20 @@ anyOf variant 1: The payment intents this attempt collects through, each with it
 anyOf variant 2.
 
 - Value shape: null. The payment intents this attempt collects through, each with its amount, status, tip, and latest error. Empty for an attempt that collects no processor payment, such as a setup, or an order that gift cards or return credit settle alone. 
+
+### WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.payment_return_status
+
+### WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.payment_return_status variant 1
+
+anyOf variant 1: Current return outcome from Get order payment attempt. Absent when no return is known..
+
+- Value shape: string. Current return outcome from Get order payment attempt. Absent when no return is known. Values: `"pending"`, `"refunded"`, `"authorization_released"`, `"needs_attention"`, `"not_charged"`.
+
+### WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.payment_return_status variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Current return outcome from Get order payment attempt. Absent when no return is known. 
 
 ### WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput.pending_actions
 

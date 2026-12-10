@@ -18,7 +18,7 @@ Response model.
 | `source_gift_card_id` | Required | string | ID of the gift card the refunded value came from. |
 | `source_gift_card_redemption_id` | Required | string | ID of the redemption whose refund created this load. Empty when a failed gift card purchase refund created it. |
 | `source_purchase_refund_allocation_id` | Optional | string | ID of the gift card purchase refund allocation whose failure created this load. Present only then. |
-| `source_refund_id` | Optional | string | ID of the refund whose failure created this load. Present only when a failed gift card purchase refund created it. |
+| `source_refund_id` | Optional | string | ID of the refund that includes the failed refund to a payment. Present when that failure caused Flint to restore value onto this load. |
 
 ### GiftCardRefundProvenance.original_source
 

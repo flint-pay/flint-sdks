@@ -211,12 +211,7 @@ anyOf variant 2.
 
 The rule that priced this fee, as it stood when the payment was created.
 
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `fixed_fee_money` | Conditional | object and [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The fixed amount per payment. `fixed_fee_money`: [declared alternatives](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1fixed_fee_money). |
-| `maximum_fee_money` | Conditional | object and [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The maximum fee per payment, at least the fixed amount. `maximum_fee_money`: [declared alternatives](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1maximum_fee_money). |
-| `partner_app_id` | Conditional | string or null | The partner app whose install set the rule. `partner_app_id`: [declared alternatives](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1partner_app_id). |
-| `percent` | Conditional | number or null | Percent of the amount collected. Zero requires fixed_fee_money. `percent`: [declared alternatives](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1percent). |
+Field definitions: [shared fields](CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesplatform_fee_rule).
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1
 
@@ -233,128 +228,33 @@ anyOf variant 2.
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money
 
-The fixed amount per payment.
-
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `amount` | Conditional | (integer string or null) | Amount in the currency's minor unit, such as cents for USD. `amount`: [declared alternatives](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1fixed_fee_money-variant-1amount). |
-| `currency` | Conditional | string or null | Three-letter uppercase ISO 4217 currency code for this amount, such as USD. `currency`: [declared alternatives](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1fixed_fee_money-variant-1currency). |
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1
-
-anyOf variant 1.
-
-- Optional: `amount`, `currency`.
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 2
-
-anyOf variant 2.
-
-- Undeclared: `amount`, `currency`.
-- Value shape: null. The fixed amount per payment. 
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.amount
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.amount variant 1
-
-anyOf group 1 variant 1.
-
-- Value shape: integer string. Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a floating-point number. Format: `int64`. minimum: `1`. maximum: `1000000`. 
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.amount variant 2, 4
-
-anyOf group 1 variant 2; anyOf group 2 variant 2.
-
-- Value shape: null. Amount in the currency's minor unit, such as cents for USD. 
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.amount variant 3
-
-anyOf group 2 variant 1: Amount in the currency's minor unit, such as cents for USD..
-
-- Value shape: integer string. Amount in the currency's minor unit, such as cents for USD. Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a floating-point number. Format: `int64`. minimum: `0`. 
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.currency
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.currency variant 1
-
-anyOf variant 1: Three-letter uppercase ISO 4217 currency code for this amount, such as USD..
-
-- Value shape: string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD. Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. 
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.currency variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Three-letter uppercase ISO 4217 currency code for this amount, such as USD. 
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesplatform_fee_rule-variant-1fixed_fee_money).
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.maximum_fee_money
 
-The maximum fee per payment, at least the fixed amount.
-
-Field definitions: [shared fields](#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1fixed_fee_money).
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.maximum_fee_money variant 1
-
-anyOf variant 1.
-
-- Optional: `amount`, `currency`.
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.maximum_fee_money variant 2
-
-anyOf variant 2.
-
-- Undeclared: `amount`, `currency`.
-- Value shape: null. The maximum fee per payment, at least the fixed amount. 
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.maximum_fee_money variant 1.amount
-
-Declared alternatives: [PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.amount](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1fixed_fee_money-variant-1amount).
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.maximum_fee_money variant 1.currency
-
-Declared alternatives: [PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.fixed_fee_money variant 1.currency](../models/PlatformFeeCanceledEvent.md#platformfeecanceledeventdata-fields-1previous_attributesplatform_fee_rule-variant-1fixed_fee_money-variant-1currency).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.maximum_fee_money](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesplatform_fee_rule-variant-1maximum_fee_money).
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.partner_app_id
 
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.partner_app_id variant 1
-
-anyOf variant 1: The partner app whose install set the rule..
-
-- Value shape: string. The partner app whose install set the rule. The partner app whose install set the rule. Example: `"papp_01KEZF7C00Y8VMXYZ1GNPP3WHV"`. 
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.partner_app_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. The partner app whose install set the rule. 
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.partner_app_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesplatform_fee_rule-variant-1partner_app_id).
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.percent
 
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.percent variant 1
-
-anyOf variant 1: Percent of the amount collected. Zero requires fixed_fee_money..
-
-- Value shape: number. Percent of the amount collected. Zero requires fixed_fee_money. Percent of the amount collected. Zero requires fixed_fee_money. minimum: `0`. maximum: `25`. multipleOf: `0.0001`. 
-
-### PlatformFeeCanceledEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.percent variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Percent of the amount collected. Zero requires fixed_fee_money. 
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.platform_fee_rule variant 1.percent](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesplatform_fee_rule-variant-1percent).
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.reserve_available_at
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.reserve_available_at variant 1
 
-anyOf variant 1: The original scheduled release date of the held share. Refunds can release their proportional share early. Absent until the fee posts, and when nothing was held. Setting it sends no event..
+anyOf variant 1: The scheduled release time of the held share. In test mode, this is the later of one day after the collection day ends in UTC and the time the fee funds become available. Absent until the fee posts, when nothing was held, or in test mode until the funds availability time is known. Flint sends platform_fee.updated when the date appears. Refunds can release their proportional share early..
 
-- Value shape: string. The original scheduled release date of the held share. Refunds can release their proportional share early. Absent until the fee posts, and when nothing was held. Setting it sends no event. The original scheduled release date of the held share. Refunds can release their proportional share early. Absent until the fee posts, and when nothing was held. Setting it sends no event. Format: `date-time`. 
+- Value shape: string. The scheduled release time of the held share. In test mode, this is the later of one day after the collection day ends in UTC and the time the fee funds become available. Absent until the fee posts, when nothing was held, or in test mode until the funds availability time is known. Flint sends platform_fee.updated when the date appears. Refunds can release their proportional share early. The scheduled release time of the held share. In test mode, this is the later of one day after the collection day ends in UTC and the time the fee funds become available. Absent until the fee posts, when nothing was held, or in test mode until the funds availability time is known. Flint sends platform_fee.updated when the date appears. Refunds can release their proportional share early. Format: `date-time`. 
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.reserve_available_at variant 2
 
 anyOf variant 2.
 
-- Value shape: null. The original scheduled release date of the held share. Refunds can release their proportional share early. Absent until the fee posts, and when nothing was held. Setting it sends no event. 
+- Value shape: null. The scheduled release time of the held share. In test mode, this is the later of one day after the collection day ends in UTC and the time the fee funds become available. Absent until the fee posts, when nothing was held, or in test mode until the funds availability time is known. Flint sends platform_fee.updated when the date appears. Refunds can release their proportional share early. 
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.status
 
@@ -400,5 +300,5 @@ anyOf variant 2.
 
 ### PlatformFeeCanceledEvent.data fields 1.previous_attributes.version
 
-Declared alternatives: [PaymentSplitCanceledEvent.data fields 1.previous_attributes.version](../models/PaymentSplitCanceledEvent.md#paymentsplitcanceledeventdata-fields-1previous_attributesversion).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_intents variant 1.[] fields 1.version](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version).
 

@@ -1,1 +1,1 @@
-{"shared":"CreditNoteTaxBreakdownFlatAmount","dependencies":["CreditNoteTaxBreakdownFlatAmount","MoneyValue","SharedCodec689","TaxJurisdiction"]}
+{"shared":"CreditNoteTaxBreakdownFlatAmount","dependencies":["CreditNoteTaxBreakdownFlatAmount","MoneyValue","SharedCodec712","TaxJurisdiction"]}

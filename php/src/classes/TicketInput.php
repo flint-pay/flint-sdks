@@ -43,13 +43,13 @@ final class TicketInput extends Model {
      */
     public function getAttendeeName(): string|null { return $this->get('attendee_name'); }
     public function hasAttendeeName(): bool { return $this->has('attendee_name'); }
-    /** How the ticket was admitted. Null when the ticket is not checked in. Value enum: "admission_code", "manual". anyOf[1] (Value): string.  Value enum: "admission_code", "manual". anyOf[2] (Value): null.
+    /** How the ticket was admitted. Voiding a ticket preserves its check-in method. Null when there is no check-in on record. Value enum: "admission_code", "manual". anyOf[1] (Value): string.  Value enum: "admission_code", "manual". anyOf[2] (Value): null.
      * @return string|null
      * @throws SdkError When check_in_method is omitted; use hasCheckInMethod() or valueOrDefault().
      */
     public function getCheckInMethod(): mixed { return $this->get('check_in_method'); }
     public function hasCheckInMethod(): bool { return $this->has('check_in_method'); }
-    /** When the ticket was admitted. Null when the ticket is not checked in. Format: date-time. Example: "2026-08-02T16:00:00Z".
+    /** When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there is no check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface|null
      * @throws SdkError When checked_in_at is omitted; use hasCheckedInAt() or valueOrDefault().
      */

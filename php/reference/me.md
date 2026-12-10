@@ -664,6 +664,72 @@ $result = $client->me->createFlintWalletStoreSetup('fwc_EKAB7CMBXELKYMJUU2LYLJP5
 
 [Complete runnable example](../examples/me-createFlintWalletStoreSetup.php)
 
+### me.createLoyaltyAccount
+
+Enrolls the buyer in an active program. A buyer who left can rejoin. When the merchant closed the buyer's last account, only the merchant can enroll them again.
+
+`POST /v1/me/loyalty-accounts`
+
+Signature: `createLoyaltyAccount(array|Model $params, ?RequestOptions $options = null)`
+
+#### Request fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `body` | Required | [CreateMeLoyaltyAccountRequestInput](../models/CreateMeLoyaltyAccountRequestInput.md#createmeloyaltyaccountrequestinput) | The request body for: Join a loyalty program. |
+
+Body model: [CreateMeLoyaltyAccountRequestInput](../models/CreateMeLoyaltyAccountRequestInput.md#createmeloyaltyaccountrequestinput).
+
+#### me.createLoyaltyAccount body fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `loyalty_program_id` | Required | string | The Flint ID of the program. minLength: `1`. pattern: `^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+
+#### Response
+
+Returned payload: [BuyerLoyaltyAccount](../models/BuyerLoyaltyAccount.md#buyerloyaltyaccount).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 409 | ConflictError |
+| 413 | ApiError |
+| 415 | ApiError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Idempotent: key automatic, [At least 24 hours. A retry with the same key and request within that window returns the original result instead of repeating it; afterwards the key may run as a new request retention](../RUNTIME.md#idempotency).
+
+Authentication modes: `customer`. [Credential setup](../RUNTIME.md#authentication).
+
+#### Example
+
+```php
+// Persist this key with the action before sending; reuse it for every resubmission.
+$idempotencyKey = bin2hex(random_bytes(16));
+
+$result = $client->me->createLoyaltyAccount([
+  'loyalty_program_id' => 'lyp_01KEZF7C0083JRQXG1X4BTTXX3',
+], new RequestOptions(idempotencyKey: $idempotencyKey));
+```
+
+[Complete runnable example](../examples/me-createLoyaltyAccount.php)
+
 ### me.createPaymentMethod
 
 Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns Stripe.js collection configuration or confirms setup for a collected stripe_payment_method. Complete the handle_next_action action if Flint returns one. A declined card returns status failed with the failure in last_payment_error. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
@@ -1037,7 +1103,7 @@ $result = $client->me->createSubscriptionPaymentRetry('sub_01KEZF7C00BVRE8YDBXQB
 
 ### me.createSubscriptionPreview
 
-Estimates a buyer's next subscription renewal, an offered plan change, or a quantity change, or lists delivery methods and rates for a proposed destination, without changing the subscription. plan_change uses the selected plan_change_options entry's billing_starts and the same checks and pricing as change-plan, including unused paid item credit when billing starts now or prorated_now. quantity_change accepts the change-quantity inputs with billing_starts prorated_now and returns the charge change-quantity would collect now, with the same refusals: only adjustable lines within min_quantity and max_quantity, and only eligible digital lines. next_renewal includes recurring promotions, shipping, and tax for the next charged cycle. Its optional swap applies a proposed subscription_line_item_id and variant_id with the same eligibility and current pricing as the buyer line-item update, without saving it. The optional swap.expected_version fences the version. Omit delivery when proposing a swap. Tax is null when tax can't be calculated yet; a tax service failure returns 502 EXTERNAL_SERVICE_ERROR. Requires a full buyer session. In delivery_options, shipping_countries lists countries potentially served by the subscription shipping and local delivery methods; omit destination on the buyer preview to read coverage before entering an address. Other address, cart, customer and rate checks still apply. A preview does not reserve inventory or guarantee a future shipping rate.
+Estimates a buyer's next subscription renewal, an offered plan change, or a quantity change, or lists delivery methods and rates for a proposed destination, without changing the subscription. plan_change uses the selected plan_change_options entry's billing_starts and includes unused paid item credit when billing starts now or prorated_now. quantity_change accepts the change-quantity inputs with billing_starts prorated_now and estimates the charge for eligible digital lines with adjustable quantities within min_quantity and max_quantity. Flint checks the card minimum for the next renewal when you submit a plan or quantity change. next_renewal includes recurring promotions, shipping, and tax for the next charged cycle. Its optional swap applies a proposed subscription_line_item_id and variant_id with the same eligibility and current pricing as the buyer line-item update, without saving it. The optional swap.expected_version fences the version. Omit delivery when proposing a swap. Tax is null when tax can't be calculated yet; a tax service failure returns 502 EXTERNAL_SERVICE_ERROR. Requires a full buyer session. In delivery_options, shipping_countries lists countries potentially served by the subscription shipping and local delivery methods; omit destination on the buyer preview to read coverage before entering an address. Other address, cart, customer and rate checks still apply. A preview does not reserve inventory or guarantee a future shipping rate.
 
 `POST /v1/me/subscription-previews`
 
@@ -1235,6 +1301,61 @@ $result = $client->me->deleteAddress('caddr_01KEZF7C00K2Q127FBJAXWB0FP', [], new
 ```
 
 [Complete runnable example](../examples/me-deleteAddress.php)
+
+### me.deleteLoyaltyAccount
+
+Permanently closes the buyer's account and forfeits its available points. Points reserved for payments in progress stay held until those payments resolve.
+
+`DELETE /v1/me/loyalty-accounts/{loyalty_account_id}`
+
+Signature: `deleteLoyaltyAccount(string|Model $loyalty_account_id, array|Model|null $params = null, ?RequestOptions $options = null)`
+
+#### Request fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `loyalty_account_id` | Required | string | Flint loyalty resource ID. Must be a valid ID with prefix lya_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
+| `expected_version` | Optional | integer | Version last read by the caller. Format: `uint64`. minimum: `1`. maximum: `9007199254740991`. |
+
+#### Response
+
+Returned payload: [BuyerLoyaltyAccount](../models/BuyerLoyaltyAccount.md#buyerloyaltyaccount).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 409 | ConflictError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Idempotent: key automatic, [At least 24 hours. A retry with the same key and request within that window returns the original result instead of repeating it; afterwards the key may run as a new request retention](../RUNTIME.md#idempotency).
+
+Authentication modes: `customer`. [Credential setup](../RUNTIME.md#authentication).
+
+#### Example
+
+```php
+// Persist this key with the action before sending; reuse it for every resubmission.
+$idempotencyKey = bin2hex(random_bytes(16));
+
+$result = $client->me->deleteLoyaltyAccount('lya_01KEZF7C00RBTT7GJAWBT2GDH2', [], new RequestOptions(idempotencyKey: $idempotencyKey));
+```
+
+[Complete runnable example](../examples/me-deleteLoyaltyAccount.php)
 
 ### me.deletePaymentMethod
 
@@ -1447,7 +1568,7 @@ Signature: `getCreditNotePDF(string|Model $credit_note_id, array|Model|null $par
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-20).
+Field definitions: [shared fields](#request-fields-22).
 
 #### Response
 
@@ -1783,7 +1904,7 @@ Signature: `getInvoicePDF(string|Model $invoice_id, array|Model|null $params = n
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-27).
+Field definitions: [shared fields](#request-fields-29).
 
 #### Response
 
@@ -1820,7 +1941,7 @@ $result = $client->me->getInvoicePDF('inv_01KEZF7C00A5GEBMWHEAJFSAR4', [], new R
 
 ### me.getOrder
 
-Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns one of the buyer's orders.
+Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns one of the buyer's orders. The total in pricing_amounts.total_money includes any invoice late fees, itemized in pricing_amounts.invoice_late_fee_money.
 
 `GET /v1/me/orders/{order_id}`
 
@@ -1870,7 +1991,7 @@ $result = $client->me->getOrder('ord_01KEZF7C0054GQKJ142A8X367A', [], new Reques
 
 ### me.getOrderReceiptPDF
 
-Downloads a numbered receipt for an order with collected money, covering successful payment intents and gift card redemptions, including payments and refunds. Orders paid only by manual cash, check, or wire invoice payments return 409 ACTION_NOT_ALLOWED with reason unsupported_state; download the invoice PDF instead. Mixed orders list only successful payment intents and gift card redemptions. Available under either order_receipts email delivery mode. Buyer and seller identity is frozen on the first snapshot write; payments, refunds, and branding are current.
+Downloads a numbered receipt for an order with collected money, covering successful payment intents and gift card redemptions, including payments and refunds. Orders paid only by manual cash, check, or wire invoice payments return 409 ACTION_NOT_ALLOWED with reason unsupported_state; download the invoice PDF instead. When an invoice was paid online and offline, the PDF itemizes its recorded payments and shows applied credit notes separately. Available under either order_receipts email delivery mode. Buyer and seller identity is frozen on the first snapshot write; payments, refunds, and branding are current.
 
 `GET /v1/me/orders/{order_id}/receipt-pdf`
 
@@ -1878,7 +1999,7 @@ Signature: `getOrderReceiptPDF(string|Model $order_id, array|Model|null $params 
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-29).
+Field definitions: [shared fields](#request-fields-31).
 
 #### Response
 
@@ -2022,7 +2143,7 @@ Signature: `getPaymentMethod(string|Model $payment_method_id, array|Model|null $
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-17).
+Field definitions: [shared fields](#request-fields-19).
 
 #### Response
 
@@ -2535,7 +2656,7 @@ Signature: `listEmailChangeRequests(array|Model|null $params = null, ?RequestOpt
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-40).
+Field definitions: [shared fields](#request-fields-42).
 
 #### Response
 
@@ -3052,6 +3173,215 @@ $result = $client->me->listLicenseKeys([], new RequestOptions());
 
 [Complete runnable example](../examples/me-listLicenseKeys.php)
 
+### me.listLoyaltyAccounts
+
+Lists the buyer's active or inactive accounts in programs that are still open. Default order: created_at descending, then loyalty_account_id descending.
+
+`GET /v1/me/loyalty-accounts`
+
+Signature: `listLoyaltyAccounts(array|Model|null $params = null, ?RequestOptions $options = null)`
+
+#### Request fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
+| `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
+| `loyalty_program_id` | Optional | string | Exact loyalty program ID. pattern: `^lyp_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+
+#### Response
+
+Returned payload: [BuyerLoyaltyAccountListResponse](../models/BuyerLoyaltyAccountListResponse.md#buyerloyaltyaccountlistresponse).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 413 | ApiError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Authentication modes: `customer`. [Credential setup](../RUNTIME.md#authentication).
+
+Pagination: `listLoyaltyAccountsItems`, `listLoyaltyAccountsPages`. [Canonical pagination example](../RUNTIME.md#pagination-and-polling).
+
+#### Example
+
+```php
+$result = $client->me->listLoyaltyAccounts([], new RequestOptions());
+```
+
+[Complete runnable example](../examples/me-listLoyaltyAccounts.php)
+
+### me.listLoyaltyPrograms
+
+Lists the store's active programs and any paused program where the buyer has an active or inactive loyalty account. Archived programs are excluded. Default order: created_at descending, then loyalty_program_id descending.
+
+`GET /v1/me/loyalty-programs`
+
+Signature: `listLoyaltyPrograms(array|Model|null $params = null, ?RequestOptions $options = null)`
+
+#### Request fields
+
+Field definitions: [shared fields](#request-fields-42).
+
+#### Response
+
+Returned payload: [BuyerLoyaltyProgramListResponse](../models/BuyerLoyaltyProgramListResponse.md#buyerloyaltyprogramlistresponse).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 413 | ApiError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Authentication modes: `customer`. [Credential setup](../RUNTIME.md#authentication).
+
+Pagination: `listLoyaltyProgramsItems`, `listLoyaltyProgramsPages`. [Canonical pagination example](../RUNTIME.md#pagination-and-polling).
+
+#### Example
+
+```php
+$result = $client->me->listLoyaltyPrograms([], new RequestOptions());
+```
+
+[Complete runnable example](../examples/me-listLoyaltyPrograms.php)
+
+### me.listLoyaltyRewards
+
+Lists the active rewards in the store's active programs. Default order: created_at descending, then loyalty_reward_id descending.
+
+`GET /v1/me/loyalty-rewards`
+
+Signature: `listLoyaltyRewards(array|Model|null $params = null, ?RequestOptions $options = null)`
+
+#### Request fields
+
+Field definitions: [shared fields](#request-fields-54).
+
+#### Response
+
+Returned payload: [BuyerLoyaltyRewardListResponse](../models/BuyerLoyaltyRewardListResponse.md#buyerloyaltyrewardlistresponse).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 413 | ApiError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Authentication modes: `customer`. [Credential setup](../RUNTIME.md#authentication).
+
+Pagination: `listLoyaltyRewardsItems`, `listLoyaltyRewardsPages`. [Canonical pagination example](../RUNTIME.md#pagination-and-polling).
+
+#### Example
+
+```php
+$result = $client->me->listLoyaltyRewards([], new RequestOptions());
+```
+
+[Complete runnable example](../examples/me-listLoyaltyRewards.php)
+
+### me.listLoyaltyTransactions
+
+Lists the buyer's points history across programs that are still open, including transactions from accounts the buyer or merchant closed. Default order: created_at descending, then loyalty_transaction_id descending.
+
+`GET /v1/me/loyalty-transactions`
+
+Signature: `listLoyaltyTransactions(array|Model|null $params = null, ?RequestOptions $options = null)`
+
+#### Request fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
+| `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
+| `loyalty_account_id` | Optional | string | Exact loyalty account ID. pattern: `^lya_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `order_id` | Optional | string | Exact order ID. pattern: `^ord_[0-7][0-9A-HJKMNP-TV-Z]{25}$`. |
+| `transaction_type` | Optional | Array of string or string | Match any supplied transaction type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"earn"`, `"earn_reversal"`, `"redeem"`, `"redeem_reversal"`, `"adjustment"`, `"forfeiture"`. Values: `"earn"`, `"earn_reversal"`, `"redeem"`, `"redeem_reversal"`, `"adjustment"`, `"forfeiture"`. |
+| `origin` | Optional | Array of string or string | Match any supplied transaction origin. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"program"`, `"api"`. Values: `"program"`, `"api"`. |
+| `created_after` | Optional | string | Inclusive lower bound on created_at. Format: `date-time`. |
+| `created_before` | Optional | string | Exclusive upper bound on created_at. Format: `date-time`. |
+
+#### Response
+
+Returned payload: [BuyerLoyaltyTransactionListResponse](../models/BuyerLoyaltyTransactionListResponse.md#buyerloyaltytransactionlistresponse).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 413 | ApiError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Authentication modes: `customer`. [Credential setup](../RUNTIME.md#authentication).
+
+Pagination: `listLoyaltyTransactionsItems`, `listLoyaltyTransactionsPages`. [Canonical pagination example](../RUNTIME.md#pagination-and-polling).
+
+#### Example
+
+```php
+$result = $client->me->listLoyaltyTransactions([], new RequestOptions());
+```
+
+[Complete runnable example](../examples/me-listLoyaltyTransactions.php)
+
 ### me.listOrderActivities
 
 Uses the customer identity fixed by the customer session. The request cannot select a customer_id. Returns a read-only, human-readable history log for an order. Use it to render timelines and debug what happened, not as a source of truth, ledger, or webhook replacement. Read the owning resource for authoritative state: the order for balances and status, the payment for payment state, the refund for refund outcomes, and the checkout session for checkout state. Do not sum balance_delta_money to compute an order balance. Informational rows such as payment_failed, refund_failed, and checkout_session_expired have a zero balance delta. The default order is newest first. Use sort_direction=asc for chronological timeline rendering. A typical chronological log might show created, payment_failed, payment, refund, then refund_failed; each row gives one reference to click through for the authoritative resource. Default order: created_at descending, then order_activity_id descending.
@@ -3068,7 +3398,7 @@ Signature: `listOrderActivities(string|Model $order_id, array|Model|null $params
 | `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
 | `sort_direction` | Optional | string | Sort direction. Defaults to desc. Default: `"desc"`. Values: `"asc"`, `"desc"`. |
-| `activity_type` | Optional | Array of string or string | Filter by activity type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [33 declared values](../models/OrderActivityInput.md#orderactivityinput-activity_type-values). Values: [33 declared values](../models/OrderActivityInput.md#orderactivityinput-activity_type-values). |
+| `activity_type` | Optional | Array of string or string | Filter by activity type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [34 declared values](../models/OrderActivityInput.md#orderactivityinput-activity_type-values). Values: [34 declared values](../models/OrderActivityInput.md#orderactivityinput-activity_type-values). |
 
 #### Response
 
@@ -3920,7 +4250,7 @@ Signature: `removeGiftCard(string|Model $gift_card_id, array|Model|null $params 
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-26).
+Field definitions: [shared fields](#request-fields-28).
 
 #### Response
 
@@ -4336,7 +4666,7 @@ Signature: `sendOrderReceipt(string|Model $order_id, array|Model|null $params = 
 
 #### Request fields
 
-Field definitions: [shared fields](#request-fields-29).
+Field definitions: [shared fields](#request-fields-31).
 
 #### Response
 
@@ -4465,7 +4795,7 @@ Body model: [UpdateMeRequestInput](../models/UpdateMeRequestInput.md#updatemereq
 | `default_payment_method_id` | Optional | string or null | The active off_session payment method to use by default. Omit to leave unchanged; null clears it. minLength: `1`. |
 | `expected_version` | Optional | integer | The customer version you read. A different version refuses the update. Format: `uint64`. minimum: `1`. |
 | `marketing_consent` | Optional | [MarketingConsentWithdrawalRequestInput](../models/MarketingConsentWithdrawalRequestInput.md#marketingconsentwithdrawalrequestinput) | Replaced as a whole: send every field you want to keep. Send status withdrawn to stop marketing email from this merchant. A withdrawal keeps the original grant evidence. Records or withdraws consent for marketing email. |
-| `name` | Optional | string or null | Send null to clear it. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. |
+| `name` | Optional | string or null | Customer name, up to 255 characters (Unicode code points) after trimming surrounding whitespace. Use one line without line breaks, control characters, or Unicode bidirectional embedding, override, or isolate characters. Joiners and left-to-right and right-to-left marks are allowed. Send null to clear it. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: `1`. |
 | `phone` | Optional | string or null | E.164 phone number. Send null to remove it. minLength: `1`. |
 
 #### Response

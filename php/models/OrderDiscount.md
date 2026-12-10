@@ -12,12 +12,15 @@ Response model.
 | `applied_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Amount the discount took off. It is less than `amount_money` when a limit applies, such as a discount that would take the order below zero. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `customer_facing_name` | Optional | string | Name the buyer sees for the discount. |
 | `discount_class` | Optional | string | Which part of the order the discount reduces. Values: `"order"`, `"line_item"`, `"service_charge"`. |
+| `loyalty_account_id` | Required | string or null | The loyalty account charged for the reward. Null when another discount source was used. |
+| `loyalty_points` | Required | integer or null | The reward's points cost when it was applied. Null when another discount source was used. Format: `int64`. |
+| `loyalty_reward_id` | Required | string or null | The applied reward. Null when another discount source was used. |
 | `order_charge_ids` | Required | Array of string | IDs of the charges this discount reduces. |
 | `order_discount_id` | Required | string | Order discount ID. It starts with ad_. Pass it to POST /v1/orders/{order_id}/discounts/remove to remove the discount. |
 | `order_id` | Required | string | ID of the order the discount applies to. |
 | `order_line_item_ids` | Required | Array of string | IDs of the order line items this discount applies to. |
 | `promotion_code` | Optional | string | Promotion code used to create this discount. Present only when source is promotion and a code was used. |
 | `promotion_id` | Optional | string | Promotion that created this discount. Present only when source is promotion. |
-| `source` | Optional | string | Where the discount came from. Values: `"manual"`, `"promotion"`, `"plan_change_credit"`, `"proration"`, `"prepaid_delivery"`. |
+| `source` | Optional | string | Where the discount came from. Values: `"manual"`, `"promotion"`, `"plan_change_credit"`, `"proration"`, `"prepaid_delivery"`, `"loyalty_reward"`. |
 | `status` | Required | string | Redemption state of the discount. Values: `"pending"`, `"redeemed"`, `"canceled"`. |
 

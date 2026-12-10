@@ -10,12 +10,12 @@ Response model.
 | --- | --- | --- | --- |
 | `allow_quantities` | Optional | boolean or null | Whether buyers can select more than one unit of a list modifier. `allow_quantities`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesallow_quantities). |
 | `created_at` | Optional | string or null | When the modifier group was created, as an RFC3339 timestamp. `created_at`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributescreated_at). |
-| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id). |
+| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id). |
 | `max_quantity` | Optional | integer or null | Maximum whole-number quantity for each selected list modifier when allow_quantities is true; fractional quantities are not supported. `max_quantity`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmax_quantity). |
 | `max_selected` | Optional | integer or null | Maximum number of distinct modifiers buyers can select from a list group. Omit it for no limit. A modifier set can override this value. `max_selected`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmax_selected). |
 | `max_total_quantity` | Optional | integer or null | Maximum combined whole-number quantity across selected list modifiers; fractional quantities are not supported. `max_total_quantity`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmax_total_quantity). |
 | `merchant_id` | Optional | string or null | Identifier of the merchant that owns this modifier group. `merchant_id`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmerchant_id). |
-| `metadata` | Optional | Map of string or null | Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. `metadata`: [declared alternatives](../models/OrderLineItemModifierPreviousAttributes.md#orderlineitemmodifierpreviousattributesmetadata). |
+| `metadata` | Optional | Map of string or null | Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. `metadata`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1line_items-variant-1-fields-1modifiers-variant-1-fields-1metadata). |
 | `min_quantity` | Optional | integer or null | Minimum whole-number quantity for each selected list modifier when allow_quantities is true; fractional quantities are not supported. `min_quantity`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmin_quantity). |
 | `min_selected` | Optional | integer or null | Minimum number of distinct modifiers buyers must select from a list group. Omit it to require no selections. A modifier set can override this value. `min_selected`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmin_selected). |
 | `modifier_group_id` | Optional | string or null | Stable identifier of the modifier group. For a group a modifier set owns (`source: inline`), read it through `GET /v1/modifier-sets/{modifier_set_id}`; `/v1/modifier-groups` doesn't return it. `modifier_group_id`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmodifier_group_id). |
@@ -59,7 +59,7 @@ anyOf variant 2.
 
 ### ModifierGroupArchivedMerchantEventDataPreviousAttributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### ModifierGroupArchivedMerchantEventDataPreviousAttributes.max_quantity
 
@@ -119,7 +119,7 @@ anyOf variant 2.
 
 ### ModifierGroupArchivedMerchantEventDataPreviousAttributes.metadata
 
-Declared alternatives: [OrderLineItemModifierPreviousAttributes.metadata](../models/OrderLineItemModifierPreviousAttributes.md#orderlineitemmodifierpreviousattributesmetadata).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.line_items variant 1.[] fields 1.modifiers variant 1.[] fields 1.metadata](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1line_items-variant-1-fields-1modifiers-variant-1-fields-1metadata).
 
 ### ModifierGroupArchivedMerchantEventDataPreviousAttributes.min_quantity
 
@@ -197,8 +197,8 @@ anyOf variant 2.
 | --- | --- | --- | --- |
 | `created_at` | Optional | string or null | When the modifier was created, as an RFC3339 timestamp. `created_at`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmodifiers-variant-1-fields-1created_at). |
 | `default_quantity` | Optional | integer or null | Whole-number quantity selected by default. Used only when the choice is available and selected_by_default is true. A modifier set can override this value; fractional quantities are not supported. `default_quantity`: [declared alternatives](../models/ModifierPreviousAttributes.md#modifierpreviousattributesdefault_quantity). |
-| `line_item_tax_category` | Optional | string or null | Flint line-item tax category. Values: [12 declared values](#modifiergrouparchivedmerchanteventdatapreviousattributesmodifiers-variant-1-fields-1-line_item_tax_category-values). `line_item_tax_category`: [declared alternatives](../models/ModifierPreviousAttributes.md#modifierpreviousattributesline_item_tax_category). |
-| `metadata` | Optional | Map of string or null | Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. `metadata`: [declared alternatives](../models/OrderLineItemModifierPreviousAttributes.md#orderlineitemmodifierpreviousattributesmetadata). |
+| `line_item_tax_category` | Optional | string or null | Flint line-item tax category. Values: [12 declared values](#modifiergrouparchivedmerchanteventdatapreviousattributesmodifiers-variant-1-fields-1-line_item_tax_category-values). `line_item_tax_category`: [declared alternatives](../models/OrderCalculatedLineItemTaxPreviousAttributes.md#ordercalculatedlineitemtaxpreviousattributesline_item_tax_category). |
+| `metadata` | Optional | Map of string or null | Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. `metadata`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1line_items-variant-1-fields-1modifiers-variant-1-fields-1metadata). |
 | `modifier_group_id` | Optional | string or null | Identifier of the group that owns this modifier. For an inline group, read the group through its modifier set. `modifier_group_id`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmodifiers-variant-1-fields-1modifier_group_id). |
 | `modifier_id` | Optional | string or null | Stable identifier of the modifier. In a replacement request, include it to retain a modifier or omit it to create one. `modifier_id`: [declared alternatives](../models/ModifierGroupArchivedMerchantEventDataPreviousAttributes.md#modifiergrouparchivedmerchanteventdatapreviousattributesmodifiers-variant-1-fields-1modifier_id). |
 | `name` | Optional | string or null | Name of the choice shown to buyers. `name`: [declared alternatives](../models/ModifierPreviousAttributes.md#modifierpreviousattributesname). |
@@ -246,11 +246,11 @@ Declared alternatives: [ModifierPreviousAttributes.default_quantity](../models/M
 
 ### ModifierGroupArchivedMerchantEventDataPreviousAttributes.modifiers variant 1.[] fields 1.line_item_tax_category
 
-Declared alternatives: [ModifierPreviousAttributes.line_item_tax_category](../models/ModifierPreviousAttributes.md#modifierpreviousattributesline_item_tax_category).
+Declared alternatives: [OrderCalculatedLineItemTaxPreviousAttributes.line_item_tax_category](../models/OrderCalculatedLineItemTaxPreviousAttributes.md#ordercalculatedlineitemtaxpreviousattributesline_item_tax_category).
 
 ### ModifierGroupArchivedMerchantEventDataPreviousAttributes.modifiers variant 1.[] fields 1.metadata
 
-Declared alternatives: [OrderLineItemModifierPreviousAttributes.metadata](../models/OrderLineItemModifierPreviousAttributes.md#orderlineitemmodifierpreviousattributesmetadata).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.line_items variant 1.[] fields 1.modifiers variant 1.[] fields 1.metadata](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1line_items-variant-1-fields-1modifiers-variant-1-fields-1metadata).
 
 ### ModifierGroupArchivedMerchantEventDataPreviousAttributes.modifiers variant 1.[] fields 1.modifier_group_id
 

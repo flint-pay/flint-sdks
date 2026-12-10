@@ -8,14 +8,14 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `action_type` | Required | string | Action to take next. Use its target resource and required_fields to prepare the request. Values: [176 declared values](#nextactioninput-action_type-values). |
+| `action_type` | Required | string | Action to take next. Use its target resource and required_fields to prepare the request. Values: [182 declared values](#nextactioninput-action_type-values). |
 | `expires_at` | Optional | string | When this suggested action expires, in RFC3339 format. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `merchant_account_session` | Optional | [ReadinessMerchantAccountSessionInput](../models/ReadinessMerchantAccountSessionInput.md#readinessmerchantaccountsessioninput) | Request body to send unchanged to POST /v1/merchant-account-sessions when action_type is create_merchant_account_session. When absent, GET merchant readiness and use its recommended session body. Shared request body for `create_merchant_account_session` next actions in readiness, onboarding, errors, and warnings. Send unchanged to POST /v1/merchant-account-sessions; components and collection policy describe which requirements to collect. |
 | `method` | Optional | string | HTTP method for the recovery read. Values: `"GET"`. |
 | `reason_code` | Optional | string | Machine-readable reason this action is suggested. |
 | `reason_message` | Optional | string | Explanation of why this action is suggested. |
 | `required_fields` | Optional | Array of string | Field names that must be supplied to perform this action. |
-| `required_scope` | Optional | string | API key scope required to call the public endpoint in url, when the action points at another Flint API endpoint. Values: [105 declared values](APIKeyInput.md#apikeyinput-scopes--values). |
+| `required_scope` | Optional | string | API key scope required to call the public endpoint in url, when the action points at another Flint API endpoint. Values: [108 declared values](APIKeyInput.md#apikeyinput-scopes--values). |
 | `requires_human_confirmation` | Optional | boolean | Whether a person must approve the action before it is performed. |
 | `suggested_delay_milliseconds` | Optional | integer | Suggested wait before performing the action, in milliseconds. Format: `int32`. |
 | `target_resource` | Optional | [ResourceReferenceInput](../models/ResourceReferenceInput.md#resourcereferenceinput) | Resource whose ID to send in the target request field named {resource_type}_id when url cannot carry the target. A reference to another resource by `resource_type` and `resource_id`. |
@@ -33,6 +33,8 @@ Request input.
 - `"complete_gift_card_challenge"`
 - `"confirm_payment_intent"`
 - `"create_checkout_session_customer_verification"`
+- `"create_credit_note"`
+- `"create_delivery_method"`
 - `"create_delivery_selection"`
 - `"create_dispute_response_session"`
 - `"create_merchant_account_session"`
@@ -74,6 +76,9 @@ Request input.
 - `"get_license_key"`
 - `"get_license_key_pool"`
 - `"get_location"`
+- `"get_loyalty_account"`
+- `"get_loyalty_program"`
+- `"get_loyalty_reward"`
 - `"get_me"`
 - `"get_me_address"`
 - `"get_me_email_preferences"`
@@ -157,6 +162,7 @@ Request input.
 - `"list_invoices"`
 - `"list_license_key_pool_keys"`
 - `"list_me_gift_cards"`
+- `"list_me_loyalty_accounts"`
 - `"list_me_remembered_buyers"`
 - `"list_me_returns"`
 - `"list_me_subscription_payment_retries"`

@@ -38,10 +38,7 @@ Field definitions: [CreatePaymentLinkRequestInput.donation_suggested_amount_mone
 
 Which line items receive the discount. Required for service_charge promotions, and for line_item promotions whose eligibility_rules include any non-line-item condition (for example order.subtotal or a customer condition). It is optional only when eligibility_rules consist entirely of line_item.* conditions (plus matched_items.subtotal), in which case the matched items are used as the target. Omitting it otherwise returns `400 INVALID_REQUEST` with `param` naming this field.
 
-| Field | Presence | Type | Description |
-| --- | --- | --- | --- |
-| `all` | Conditional | Array of ([PromotionRuleRequestInput](../models/PromotionRuleRequestInput.md#promotionrulerequestinput) or [PromotionRuleGroupRequestInput](../models/PromotionRuleGroupRequestInput.md#promotionrulegrouprequestinput)) | Rules and nested groups that must all match. minItems: `1`. |
-| `any` | Conditional | Array of ([PromotionRuleRequestInput](../models/PromotionRuleRequestInput.md#promotionrulerequestinput) or [PromotionRuleGroupRequestInput](../models/PromotionRuleGroupRequestInput.md#promotionrulegrouprequestinput)) | Rules and nested groups of which at least one must match. minItems: `1`. |
+Field definitions: [shared fields](LoyaltyEarningRuleCreateRequestInput.md#loyaltyearningrulecreaterequestinput-variant-1eligibility_rules).
 
 ### PromotionApplicationMethodPatchInput.discounted_item_rules variant 1
 

@@ -9,10 +9,10 @@ Response model.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `completed_at` | Optional | string or null | When the service was completed, in RFC3339 format. `completed_at`: [declared alternatives](../models/ServiceFulfillmentDetailsPreviousAttributes.md#servicefulfillmentdetailspreviousattributescompleted_at). |
-| `notes` | Optional | string or null | Additional instructions or notes for performing the service. `notes`: [declared alternatives](../models/ServiceFulfillmentDetailsPreviousAttributes.md#servicefulfillmentdetailspreviousattributesnotes). |
+| `notes` | Optional | string or null | Additional instructions or notes for performing the service. `notes`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1service_details-variant-1notes). |
 | `scheduled_end_at` | Optional | string or null | Scheduled end of the service, in RFC3339 format. `scheduled_end_at`: [declared alternatives](../models/ServiceFulfillmentDetailsPreviousAttributes.md#servicefulfillmentdetailspreviousattributesscheduled_end_at). |
 | `scheduled_start_at` | Optional | string or null | Scheduled start of the service, in RFC3339 format. `scheduled_start_at`: [declared alternatives](../models/ServiceFulfillmentDetailsPreviousAttributes.md#servicefulfillmentdetailspreviousattributesscheduled_start_at). |
-| `timezone` | Optional | string or null | Timezone used to display the service appointment. Uses an IANA time zone name. `timezone`: [declared alternatives](../models/ServiceFulfillmentDetailsPreviousAttributes.md#servicefulfillmentdetailspreviousattributestimezone). |
+| `timezone` | Optional | string or null | Timezone used to display the service appointment. Uses an IANA time zone name. `timezone`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1service_details-variant-1timezone). |
 
 ### ServiceFulfillmentDetailsPreviousAttributes.completed_at
 
@@ -30,17 +30,7 @@ anyOf variant 2.
 
 ### ServiceFulfillmentDetailsPreviousAttributes.notes
 
-### ServiceFulfillmentDetailsPreviousAttributes.notes variant 1
-
-anyOf variant 1: Additional instructions or notes for performing the service..
-
-- Value shape: string. Additional instructions or notes for performing the service. 
-
-### ServiceFulfillmentDetailsPreviousAttributes.notes variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Additional instructions or notes for performing the service. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.service_details variant 1.notes](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1service_details-variant-1notes).
 
 ### ServiceFulfillmentDetailsPreviousAttributes.scheduled_end_at
 
@@ -72,15 +62,5 @@ anyOf variant 2.
 
 ### ServiceFulfillmentDetailsPreviousAttributes.timezone
 
-### ServiceFulfillmentDetailsPreviousAttributes.timezone variant 1
-
-anyOf variant 1: Timezone used to display the service appointment. Uses an IANA time zone name..
-
-- Value shape: string. Timezone used to display the service appointment. Uses an IANA time zone name. 
-
-### ServiceFulfillmentDetailsPreviousAttributes.timezone variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Timezone used to display the service appointment. Uses an IANA time zone name. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.service_details variant 1.timezone](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1service_details-variant-1timezone).
 

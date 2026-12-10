@@ -9,7 +9,7 @@ Response model.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `shipped_at` | Optional | string or null | When the shipment was handed to the carrier. `shipped_at`: [declared alternatives](../models/ShipmentFulfillmentDetailsPreviousAttributes.md#shipmentfulfillmentdetailspreviousattributesshipped_at). |
-| `timezone` | Optional | string or null | IANA zone the shipping window was entered in, used for display. window_start_at and window_end_at are absolute timestamps, so this does not change the window. `timezone`: [declared alternatives](../models/ShipmentFulfillmentDetailsPreviousAttributes.md#shipmentfulfillmentdetailspreviousattributestimezone). |
+| `timezone` | Optional | string or null | IANA zone the shipping window was entered in, used for display. window_start_at and window_end_at are absolute timestamps, so this does not change the window. `timezone`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1shipment_details-variant-1timezone). |
 | `window_end_at` | Optional | string or null | End of the scheduled shipping window. `window_end_at`: [declared alternatives](../models/ShipmentFulfillmentDetailsPreviousAttributes.md#shipmentfulfillmentdetailspreviousattributeswindow_end_at). |
 | `window_start_at` | Optional | string or null | Start of the scheduled shipping window. `window_start_at`: [declared alternatives](../models/ShipmentFulfillmentDetailsPreviousAttributes.md#shipmentfulfillmentdetailspreviousattributeswindow_start_at). |
 
@@ -29,17 +29,7 @@ anyOf variant 2.
 
 ### ShipmentFulfillmentDetailsPreviousAttributes.timezone
 
-### ShipmentFulfillmentDetailsPreviousAttributes.timezone variant 1
-
-anyOf variant 1: IANA zone the shipping window was entered in, used for display. window_start_at and window_end_at are absolute timestamps, so this does not change the window..
-
-- Value shape: string. IANA zone the shipping window was entered in, used for display. window_start_at and window_end_at are absolute timestamps, so this does not change the window. IANA zone the shipping window was entered in, used for display. window_start_at and window_end_at are absolute timestamps, so this does not change the window. maxLength: `255`. 
-
-### ShipmentFulfillmentDetailsPreviousAttributes.timezone variant 2
-
-anyOf variant 2.
-
-- Value shape: null. IANA zone the shipping window was entered in, used for display. window_start_at and window_end_at are absolute timestamps, so this does not change the window. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.shipment_details variant 1.timezone](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1shipment_details-variant-1timezone).
 
 ### ShipmentFulfillmentDetailsPreviousAttributes.window_end_at
 

@@ -18,11 +18,11 @@ Request input.
 | `max_quantity` | Optional | integer or null | Maximum buyer quantity, defaulting to 9999 when no bound was recorded. Merchants may set any quantity from 1 to 9999. Whole-number quantity; fractional quantities are not supported. `max_quantity`: [declared alternatives](../models/SubscriptionLineItemPreviousAttributesInput.md#subscriptionlineitempreviousattributesinputmax_quantity). |
 | `min_quantity` | Optional | integer or null | Minimum buyer quantity, defaulting to 1 when no bound was recorded. Whole-number quantity; fractional quantities are not supported. `min_quantity`: [declared alternatives](../models/SubscriptionLineItemPreviousAttributesInput.md#subscriptionlineitempreviousattributesinputmin_quantity). |
 | `modifier_total_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | Sum of the line's modifier totals. |
-| `modifiers` | Optional | Array of [OrderLineItemModifierPreviousAttributesInput](../models/OrderLineItemModifierPreviousAttributesInput.md#orderlineitemmodifierpreviousattributesinput) or null | Modifiers selected on the line, with their prices. `modifiers`: [declared alternatives](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputmodifiers). |
+| `modifiers` | Optional | Array of [OrderLineItemModifierPreviousAttributesInput](../models/OrderLineItemModifierPreviousAttributesInput.md#orderlineitemmodifierpreviousattributesinput) or null | Modifiers selected on the line, with their prices. `modifiers`: [declared alternatives](../models/SubscriptionLineItemPreviousAttributesInput.md#subscriptionlineitempreviousattributesinputmodifiers). |
 | `name` | Optional | string or null | Name of the item, recorded when the line joined the subscription. Later catalog edits don't change it. `name`: [declared alternatives](../models/SubscriptionLineItemPreviousAttributesInput.md#subscriptionlineitempreviousattributesinputname). |
-| `product_id` | Optional | string or null | ID of the catalog product the item was sold from. Required whenever variant_id is present. Absent on bundle and custom lines, which have no parent product. `product_id`: [declared alternatives](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputproduct_id). |
+| `product_id` | Optional | string or null | ID of the catalog product the item was sold from. Required whenever variant_id is present. Absent on bundle and custom lines, which have no parent product. `product_id`: [declared alternatives](../models/SubscriptionLineItemPreviousAttributesInput.md#subscriptionlineitempreviousattributesinputproduct_id). |
 | `quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `quantity`: [declared alternatives](../models/BundleComponentPreviousAttributesInput.md#bundlecomponentpreviousattributesinputquantity). |
-| `selected_options` | Optional | Array of [SelectedProductOptionPreviousAttributesInput](../models/SelectedProductOptionPreviousAttributesInput.md#selectedproductoptionpreviousattributesinput) or null | Variant options selected for the item, such as size and color. `selected_options`: [declared alternatives](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputselected_options). |
+| `selected_options` | Optional | Array of [SelectedProductOptionPreviousAttributesInput](../models/SelectedProductOptionPreviousAttributesInput.md#selectedproductoptionpreviousattributesinput) or null | Variant options selected for the item, such as size and color. `selected_options`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributesInput.md#refundlineitemallocationpreviousattributesinputselected_options). |
 | `sku` | Optional | string or null | SKU of the item, recorded when the line joined the subscription. Omitted when the item has none. `sku`: [declared alternatives](../models/SubscriptionLineItemPreviousAttributesInput.md#subscriptionlineitempreviousattributesinputsku). |
 | `subscription_id` | Optional | string or null | Subscription that owns this line, including frozen lines in a scheduled plan change. `subscription_id`: [declared alternatives](../models/SubscriptionLineItemPreviousAttributesInput.md#subscriptionlineitempreviousattributesinputsubscription_id). |
 | `subscription_line_item_id` | Optional | string or null | Unique identifier for this subscription line item, prefixed `sli_`. `subscription_line_item_id`: [declared alternatives](../models/SubscriptionLineItemPreviousAttributesInput.md#subscriptionlineitempreviousattributesinputsubscription_line_item_id). |
@@ -133,7 +133,17 @@ anyOf variant 2.
 
 ### SubscriptionLineItemPreviousAttributesInput.modifiers
 
-Declared alternatives: [OrderLineItemPreviousAttributesInput.modifiers](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputmodifiers).
+### SubscriptionLineItemPreviousAttributesInput.modifiers variant 1
+
+anyOf variant 1: Modifiers selected on the line, with their prices..
+
+- Value shape: Array of [OrderLineItemModifierPreviousAttributesInput](../models/OrderLineItemModifierPreviousAttributesInput.md#orderlineitemmodifierpreviousattributesinput). Modifiers selected on the line, with their prices. 
+
+### SubscriptionLineItemPreviousAttributesInput.modifiers variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Modifiers selected on the line, with their prices. 
 
 ### SubscriptionLineItemPreviousAttributesInput.name
 
@@ -151,7 +161,17 @@ anyOf variant 2.
 
 ### SubscriptionLineItemPreviousAttributesInput.product_id
 
-Declared alternatives: [OrderLineItemPreviousAttributesInput.product_id](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputproduct_id).
+### SubscriptionLineItemPreviousAttributesInput.product_id variant 1
+
+anyOf variant 1: ID of the catalog product the item was sold from. Required whenever variant_id is present. Absent on bundle and custom lines, which have no parent product..
+
+- Value shape: string. ID of the catalog product the item was sold from. Required whenever variant_id is present. Absent on bundle and custom lines, which have no parent product. ID of the catalog product the item was sold from. Required whenever variant_id is present. Absent on bundle and custom lines, which have no parent product. Example: `"prod_01KEZF7C00BVSHCNWVH528HB66"`. 
+
+### SubscriptionLineItemPreviousAttributesInput.product_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. ID of the catalog product the item was sold from. Required whenever variant_id is present. Absent on bundle and custom lines, which have no parent product. 
 
 ### SubscriptionLineItemPreviousAttributesInput.quantity
 
@@ -159,7 +179,7 @@ Declared alternatives: [BundleComponentPreviousAttributesInput.quantity](../mode
 
 ### SubscriptionLineItemPreviousAttributesInput.selected_options
 
-Declared alternatives: [OrderLineItemPreviousAttributesInput.selected_options](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputselected_options).
+Declared alternatives: [RefundLineItemAllocationPreviousAttributesInput.selected_options](../models/RefundLineItemAllocationPreviousAttributesInput.md#refundlineitemallocationpreviousattributesinputselected_options).
 
 ### SubscriptionLineItemPreviousAttributesInput.sku
 

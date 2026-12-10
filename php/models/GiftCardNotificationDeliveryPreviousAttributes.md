@@ -32,9 +32,9 @@ anyOf variant 2.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `attempt_number` | Optional | integer or null | Which attempt this is for the notification, starting at 1. `attempt_number`: [declared alternatives](../models/GiftCardNotificationDeliveryAttemptPreviousAttributes.md#giftcardnotificationdeliveryattemptpreviousattributesattempt_number). |
-| `completed_at` | Optional | string or null | RFC3339 timestamp. `completed_at`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at). |
+| `completed_at` | Optional | string or null | RFC3339 timestamp. `completed_at`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at). |
 | `delivery_attempt_id` | Optional | string or null | ID of this delivery attempt. `delivery_attempt_id`: [declared alternatives](../models/GiftCardNotificationDeliveryPreviousAttributes.md#giftcardnotificationdeliverypreviousattributesattempts-variant-1-fields-1delivery_attempt_id). |
-| `started_at` | Optional | string or null | RFC3339 timestamp. `started_at`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at). |
+| `started_at` | Optional | string or null | RFC3339 timestamp. `started_at`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at). |
 | `status` | Optional | string or null | Where this delivery attempt stands. Values: `"pending"`, `"sent"`, `"failed"`, `"unconfirmed"`. `status`: [declared alternatives](../models/GiftCardNotificationDeliveryAttemptPreviousAttributes.md#giftcardnotificationdeliveryattemptpreviousattributesstatus). |
 
 ### GiftCardNotificationDeliveryPreviousAttributes.attempts variant 1.[] fields 1.attempt_number
@@ -43,7 +43,7 @@ Declared alternatives: [GiftCardNotificationDeliveryAttemptPreviousAttributes.at
 
 ### GiftCardNotificationDeliveryPreviousAttributes.attempts variant 1.[] fields 1.completed_at
 
-Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.created_at](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.completed_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at).
 
 ### GiftCardNotificationDeliveryPreviousAttributes.attempts variant 1.[] fields 1.delivery_attempt_id
 
@@ -61,7 +61,7 @@ anyOf variant 2.
 
 ### GiftCardNotificationDeliveryPreviousAttributes.attempts variant 1.[] fields 1.started_at
 
-Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.created_at](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.completed_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at).
 
 ### GiftCardNotificationDeliveryPreviousAttributes.attempts variant 1.[] fields 1.status
 
@@ -86,8 +86,8 @@ anyOf variant 2.
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `delivery_attempt_id` | Optional | string or null | ID of the delivery attempt the event belongs to. `delivery_attempt_id`: [declared alternatives](../models/GiftCardNotificationDeliveryPreviousAttributes.md#giftcardnotificationdeliverypreviousattributesevents-variant-1-fields-1delivery_attempt_id). |
-| `occurred_at` | Optional | string or null | RFC3339 timestamp. `occurred_at`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at). |
-| `received_at` | Optional | string or null | RFC3339 timestamp. `received_at`: [declared alternatives](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at). |
+| `occurred_at` | Optional | string or null | RFC3339 timestamp. `occurred_at`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at). |
+| `received_at` | Optional | string or null | RFC3339 timestamp. `received_at`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at). |
 | `type` | Optional | string or null | accepted means Flint's email service accepted the message for delivery; delivered means it reached the recipient's mail server; bounced means delivery failed; dropped means the message was not sent. Values: `"accepted"`, `"delivered"`, `"bounced"`, `"dropped"`. `type`: [declared alternatives](../models/GiftCardNotificationDeliveryEventPreviousAttributes.md#giftcardnotificationdeliveryeventpreviousattributestype). |
 
 ### GiftCardNotificationDeliveryPreviousAttributes.events variant 1.[] fields 1.delivery_attempt_id
@@ -106,11 +106,11 @@ anyOf variant 2.
 
 ### GiftCardNotificationDeliveryPreviousAttributes.events variant 1.[] fields 1.occurred_at
 
-Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.created_at](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.completed_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at).
 
 ### GiftCardNotificationDeliveryPreviousAttributes.events variant 1.[] fields 1.received_at
 
-Declared alternatives: [PartnerAppInstallPermissionsUpdatedEvent.data fields 1.previous_attributes.environment_grants variant 1.[] fields 1.created_at](../models/PartnerAppInstallPermissionsUpdatedEvent.md#partnerappinstallpermissionsupdatedeventdata-fields-1previous_attributesenvironment_grants-variant-1-fields-1created_at).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.completed_at](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1completed_at).
 
 ### GiftCardNotificationDeliveryPreviousAttributes.events variant 1.[] fields 1.type
 

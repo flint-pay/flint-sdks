@@ -66,7 +66,7 @@ $result = $client->giftCardNotifications->cancel('gcn_01KEZF7C0023FN0HF9GH34RZA1
 
 ### giftCardNotifications.create
 
-Creates a recipient email notification, immediately or up to 90 days from now. A resend creates a new resource with resend_of_notification_id. An unconfirmed send must be resolved before another send is requested. Sending does not change gift card value or order fulfillment.
+Creates a recipient email notification, immediately or up to 90 days from now. A resend creates a new resource with resend_of_notification_id. An unconfirmed send must be resolved before another send is requested. Sending does not change gift card value or order fulfillment. In live mode, a notification due now fails with 409 MERCHANT_NOT_READY until the merchant's account can accept payments. A scheduled notification that is still blocked when due is canceled with status_reason merchant_not_ready.
 
 `POST /v1/gift-card-notifications`
 

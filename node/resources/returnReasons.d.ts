@@ -1,10 +1,10 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { CreateReturnReasonResponse } from '../declarations/types-14.js';
-import type { DeleteReturnReasonResponse } from '../declarations/types-18.js';
-import type { GetReturnReasonResponse } from '../declarations/types-29.js';
+import type { DeleteReturnReasonResponse } from '../declarations/types-19.js';
+import type { GetReturnReasonResponse } from '../declarations/types-30.js';
 import type { ListReturnReasonsResponse } from '../declarations/types-42.js';
-import type { RequestOptions } from '../declarations/types-64.js';
+import type { RequestOptions } from '../declarations/types-67.js';
 import type {
     ReturnReason,
     ReturnReasonsCreateParams,
@@ -12,9 +12,9 @@ import type {
     ReturnReasonsGetParams,
     ReturnReasonsListParams,
     ReturnReasonsUpdateParams
-} from '../declarations/types-67.js';
-import type { UpdateReturnReasonResponse } from '../declarations/types-80.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-70.js';
+import type { UpdateReturnReasonResponse } from '../declarations/types-83.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -36,24 +36,25 @@ export type {
     ReturnReasonsGetParams,
     ReturnReasonsListParams,
     ReturnReasonsUpdateParams
-} from '../declarations/types-67.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+} from '../declarations/types-70.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
 export type { CreateReturnReasonResponse, CreateReturnReasonRequestInput, CreateReturnReasonRequest } from '../declarations/types-14.js';
-export type { DeleteReturnReasonResponse } from '../declarations/types-18.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { GetReturnReasonResponse } from '../declarations/types-29.js';
+export type { DeleteReturnReasonResponse } from '../declarations/types-19.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { GetReturnReasonResponse } from '../declarations/types-30.js';
 export type { ListReturnReasonsResponse } from '../declarations/types-42.js';
-export type { UpdateReturnReasonResponse, UpdateReturnReasonRequestInput } from '../declarations/types-80.js';
+export type { UpdateReturnReasonResponse, UpdateReturnReasonRequestInput } from '../declarations/types-83.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue } from '../declarations/types-48.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateReturnReasonRequest } from '../declarations/types-88.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateReturnReasonRequest } from '../declarations/types-98.js';
+export { makeCreateReturnReasonRequest } from '../declarations/types-91.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
+export { makeUpdateReturnReasonRequest } from '../declarations/types-102.js';
 export interface ReturnReasonsResource {
     /**
  * Create a merchant Return reason buyers can select. Buyer reasons are distinct from inspection

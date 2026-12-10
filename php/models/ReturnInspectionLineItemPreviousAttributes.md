@@ -13,11 +13,11 @@ Response model.
 | `acceptance_decision_reason` | Optional | string or null | Why the units were accepted or rejected after review. Values: `"inspection_result"`, `"return_policy"`, `"manual_review"`, `"other"`. `acceptance_decision_reason`: [declared alternatives](../models/ReturnInspectionLineItemPreviousAttributes.md#returninspectionlineitempreviousattributesacceptance_decision_reason). |
 | `acceptance_decision_reason_message` | Optional | string or null | Detail about `acceptance_decision_reason`. `acceptance_decision_reason_message`: [declared alternatives](../models/ReturnInspectionLineItemPreviousAttributes.md#returninspectionlineitempreviousattributesacceptance_decision_reason_message). |
 | `acceptance_status` | Optional | string or null | Whether the inspected units were accepted, rejected, or need a merchant's decision. Values: `"accepted"`, `"rejected"`, `"review_required"`. `acceptance_status`: [declared alternatives](../models/ReturnInspectionLineItemPreviousAttributes.md#returninspectionlineitempreviousattributesacceptance_status). |
-| `available_disposition_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `available_disposition_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
+| `available_disposition_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `available_disposition_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
 | `condition` | Optional | string or null | `undetermined`: The item's condition could not be assessed. Values: `"new"`, `"unopened"`, `"opened"`, `"used"`, `"damaged"`, `"defective"`, `"incomplete"`, `"undetermined"`. `condition`: [declared alternatives](../models/ReturnInspectionLineItemPreviousAttributes.md#returninspectionlineitempreviousattributescondition). |
 | `finding_codes` | Optional | Array of string or null | What the inspection found. Up to 50 values, none repeated. Items values: `"matches_expected_item"`, `"wrong_item"`, `"damaged"`, `"defective"`, `"used"`, `"missing_parts"`, `"empty_package"`, `"counterfeit_suspected"`, `"other"`. `finding_codes`: [declared alternatives](../models/ReturnInspectionLineItemPreviousAttributes.md#returninspectionlineitempreviousattributesfinding_codes). |
 | `internal_note` | Optional | string or null | Note for your own team about this line. `internal_note`: [declared alternatives](../models/ReturnInspectionLineItemPreviousAttributes.md#returninspectionlineitempreviousattributesinternal_note). |
-| `quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
+| `quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
 | `return_id` | Optional | string or null | Return that owns return_line_item_id. `null` when return_line_item_id is null. `return_id`: [declared alternatives](../models/ReturnCompletionBlockerPreviousAttributes.md#returncompletionblockerpreviousattributesreturn_id). |
 | `return_inspection_id` | Optional | string or null | ID of the inspection the line belongs to. `return_inspection_id`: [declared alternatives](../models/ReturnInspectionLineItemPreviousAttributes.md#returninspectionlineitempreviousattributesreturn_inspection_id). |
 | `return_inspection_line_item_id` | Optional | string or null | Unique identifier for this return inspection line item, prefixed `retinli_`. `return_inspection_line_item_id`: [declared alternatives](../models/ReturnInspectionLineItemPreviousAttributes.md#returninspectionlineitempreviousattributesreturn_inspection_line_item_id). |
@@ -101,7 +101,7 @@ anyOf variant 2.
 
 ### ReturnInspectionLineItemPreviousAttributes.available_disposition_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### ReturnInspectionLineItemPreviousAttributes.condition
 
@@ -147,7 +147,7 @@ anyOf variant 2.
 
 ### ReturnInspectionLineItemPreviousAttributes.quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### ReturnInspectionLineItemPreviousAttributes.return_id
 

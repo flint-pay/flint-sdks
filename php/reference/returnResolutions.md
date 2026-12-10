@@ -4,7 +4,7 @@
 
 ### returnResolutions.cancel
 
-Cancel a resolution and release the line value it reserved. A failed resolution can be canceled only when it never created a Refund, PaymentIntent, or Order, or when it is an unpaid exchange or replacement. Effects that already succeeded are undone with a compensating correction instead.
+Cancel a resolution and release the line value it reserved. A failed resolution can be canceled only when it never created a Refund, PaymentIntent, or Order, or when it is an unpaid exchange or replacement. Effects that already succeeded are undone with a compensating correction instead. Canceling a resolution that would release a payout on another resolution requires commerce.refunds.write.
 
 `POST /v1/return-resolutions/{return_resolution_id}/cancel`
 
@@ -73,7 +73,7 @@ $result = $client->returnResolutions->cancel('retres_01KEZF7C00C7RZJN31W9SGMEQ3'
 
 ### returnResolutions.confirm
 
-Confirm a proposed resolution and freeze its economic facts. Execution can remain pending behind line-qualified execution blockers.
+Confirm a proposed resolution and freeze its economic facts. Execution can remain pending behind line-qualified execution blockers. Confirming a refund or store_credit resolution, or any resolution that pays out to the buyer, requires commerce.refunds.write.
 
 `POST /v1/return-resolutions/{return_resolution_id}/confirm`
 
@@ -359,7 +359,7 @@ $result = $client->returnResolutions->list([], new RequestOptions());
 
 ### returnResolutions.release
 
-Release a confirmed resolution that is waiting on a manual release. Available only while action_reason is manual_release.
+Release a confirmed resolution that is waiting on a manual release. Available only while action_reason is manual_release. Releasing a payout requires commerce.refunds.write, including legacy payouts that require authorization.
 
 `POST /v1/return-resolutions/{return_resolution_id}/release`
 
@@ -428,7 +428,7 @@ $result = $client->returnResolutions->release('retres_01KEZF7C00C7RZJN31W9SGMEQ3
 
 ### returnResolutions.retry
 
-Retry a failed resolution. For gift_card_refund_destination_required, send gift_card_refund_destination: new_gift_card to persist the destination before starting the new attempt. The override is accepted for refund, exchange, and corrections of resolutions other than store_credit. A new attempt starts, historical payment and refund IDs stay on the resolution, and a late event from an earlier attempt cannot settle the new attempt. Fails with ACTION_NOT_ALLOWED, with the line's current_status, when a Return line the resolution covers is no longer approved, such as after it was canceled, and with `LIMIT_EXCEEDED` when an approved line no longer has the quantity the resolution covers. Retry is available only when failure_code allows it, and supported_actions includes retry in that case. A failure that retry cannot fix fails with `ACTION_NOT_ALLOWED`; cancel the resolution instead.
+Retry a failed resolution. For gift_card_refund_destination_required, send gift_card_refund_destination: new_gift_card to persist the destination before starting the new attempt. The override is accepted for refund, exchange, and corrections of resolutions other than store_credit. A new attempt starts, historical payment and refund IDs stay on the resolution, and a late event from an earlier attempt cannot settle the new attempt. Fails with ACTION_NOT_ALLOWED, with the line's current_status, when a Return line the resolution covers is no longer approved, such as after it was canceled, and with `LIMIT_EXCEEDED` when an approved line no longer has the quantity the resolution covers. Retry is available only when failure_code allows it, and supported_actions includes retry in that case. A failure that retry cannot fix fails with `ACTION_NOT_ALLOWED`; cancel the resolution instead. Retrying a payout or changing a failed refund's destination requires commerce.refunds.write.
 
 `POST /v1/return-resolutions/{return_resolution_id}/retry`
 

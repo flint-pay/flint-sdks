@@ -9,10 +9,11 @@ namespace Flint;
  * @property-read string $page_token
  * @property-read list<string>|string $status
  * @property-read list<string>|string $outcome
+ * @property-read list<string>|string $removal_status
  * @property-read string $key
  * Presence-aware input; omitted fields throw when accessed. */
 final class ImportsListEntriesInput extends Model {
-    /** @param array{'import_id': string, 'page_size'?: int, 'page_token'?: string, 'status'?: list<string>|string, 'outcome'?: list<string>|string, 'key'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'import_id': string, 'page_size'?: int, 'page_token'?: string, 'status'?: list<string>|string, 'outcome'?: list<string>|string, 'removal_status'?: list<string>|string, 'key'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ImportsListEntriesInput')); }
     /** Flint import ID. Must be a valid ID with prefix imp_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. Example: "imp_01KEZF7C001SNC628JC5FXZ3KT".
      * @return string
@@ -44,6 +45,12 @@ final class ImportsListEntriesInput extends Model {
      */
     public function getOutcome(): mixed { return $this->get('outcome'); }
     public function hasOutcome(): bool { return $this->has('outcome'); }
+    /** Return entries with any of these removal results. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "removed", "kept". Value enum: "removed", "kept". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "removed", "kept". anyOf[1][] (Value): string.  Value enum: "removed", "kept". anyOf[2] (Value): string.  Value enum: "removed", "kept".
+     * @return list<string>|string
+     * @throws SdkError When removal_status is omitted; use hasRemovalStatus() or valueOrDefault().
+     */
+    public function getRemovalStatus(): mixed { return $this->get('removal_status'); }
+    public function hasRemovalStatus(): bool { return $this->has('removal_status'); }
     /** Match the source key byte for byte. minLength: 1. maxLength: 255.
      * @return string
      * @throws SdkError When key is omitted; use hasKey() or valueOrDefault().

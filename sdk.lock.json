@@ -5,9 +5,9 @@
   },
   "api": {
     "repository": "https://github.com/flint-pay/flint",
-    "revision": "e62dc03df3c4ea0d290eb490c844e7901e3aa4c8",
+    "revision": "43374ef1dbb79d19fa1a202c1d0e254f15d6fa34",
     "path": "web/apps/developers/src/generated/openapi.json",
-    "sha256": "435930d690f2ff262ed2c4cb9ba1d9b9261706792c52403ee3e0b4325001c5c8",
+    "sha256": "2eb17d8579295a9434abf034acd7f5f2f81a7bbcc64b1867ef843e3b362051d5",
     "version": "2026-09-07"
   }
 }

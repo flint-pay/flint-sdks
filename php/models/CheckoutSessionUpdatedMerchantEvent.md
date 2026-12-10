@@ -27,7 +27,7 @@ Response model.
 
 The resource snapshot recorded for this event and rendered at the delivery API version.
 
-Field definitions: [shared fields](CheckoutSessionClosedMerchantEvent.md#checkoutsessionclosedmerchanteventdata-fields-1).
+Field definitions: [shared fields](CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1).
 
 ### CheckoutSessionUpdatedMerchantEvent.data fields 1.actor
 
@@ -35,9 +35,9 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 ### CheckoutSessionUpdatedMerchantEvent.data fields 1.object
 
-Field definitions: [CheckoutSessionClosedMerchantEvent.data fields 1.object](../models/CheckoutSessionClosedMerchantEvent.md#checkoutsessionclosedmerchanteventdata-fields-1object).
+Field definitions: [CheckoutSessionPlacedEvent.data fields 1.object](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1object).
 
 ### CheckoutSessionUpdatedMerchantEvent.data fields 1.previous_attributes
 
-Field definitions: [CheckoutSessionClosedMerchantEvent.data fields 1.previous_attributes](../models/CheckoutSessionClosedMerchantEvent.md#checkoutsessionclosedmerchanteventdata-fields-1previous_attributes).
+Field definitions: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributes).
 

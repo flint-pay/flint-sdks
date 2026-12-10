@@ -1,1263 +1,1700 @@
-import type { GetReturnResolutionResponse, GetReturnResponse } from './types-29.js';
 import type {
-    ResponseMeta,
-    ResourceTimelineEntry,
-    ResourceTimelineLicenseKeyRestrictionChangeEntry,
-    ResourceTimelinePoolAttestationEntry
-} from './types-65.js';
-import type { InputValue, RequestOptions as RuntimeRequestOptions, CredentialProvider } from '../runtime.js';
-import type { ConfigurationVersionRequestInput } from './types-8.js';
-import type {
-    PublicDownload,
-    PublicDownloadPreviousAttributes,
-    PublicCatalogModifierRequest,
-    PublicCatalogModifierRequestInput
-} from './types-61.js';
-import type { MerchantWebhookEnvelope } from './types-45.js';
-import type { InventoryProvenanceRequest, InventoryProvenanceRequestInput } from './types-34.js';
-import type { CreateReportRequestInput } from './types-13.js';
-import type { AuthMode, BuyerCheckoutProblemResource } from './types-1.js';
-import type { Credentials } from './types-15.js';
-import type { CreateDemoSessionRequestInput } from './types-10.js';
-import type {
-    CheckoutSubscriptionTermsRequest,
-    CheckoutSubscriptionTermsRequestInput,
-    CheckoutSessionTax,
-    CheckoutSubscriptionTerms,
-    CheckoutTheme,
-    CheckoutTipConfig
-} from './types-7.js';
-import type { SendOrderReceiptRequest } from './types-70.js';
-import type { PaymentLinkResolvePrefillRequestInput } from './types-55.js';
-import type { BuyerCheckoutSessionWithSecret } from './types-2.js';
-import type { BuyerOrder, BuyerOrderPaymentAttempt, BuyerPaymentCollection, BuyerRefund } from './types-3.js';
-import type { BuyerSetupCollection } from './types-4.js';
-import type {
-    CheckoutBuyerContact,
-    CheckoutBuyerFields,
-    CheckoutCustomTextConfig,
-    CheckoutCustomerPrefill,
-    CheckoutDerivedDeliveryResource,
-    CheckoutGiftCardChallenge,
-    CheckoutMerchantSupport,
-    CheckoutOnAccountTerms,
-    CheckoutPaymentConfig,
-    CheckoutPaymentMethodSave,
-    CheckoutPrefill,
-    CheckoutPromotionConfig,
-    CheckoutRedirects
-} from './types-6.js';
-import type { CustomField } from './types-16.js';
+    PromotionRecurrenceForeverRequestInput,
+    PromotionRecurrenceOnceRequestInput,
+    PromotionApplicationMethodPreviousAttributes,
+    PromotionCodesSummaryPreviousAttributes,
+    PromotionCombinesWithPreviousAttributes,
+    PromotionExclusivityPreviousAttributes
+} from './types-63.js';
+import type { Promotion, ProductPriceRange } from './types-62.js';
+import type { ResponseMeta } from './types-68.js';
+import type { MoneyValue, MoneyValuePreviousAttributes, MoneyValueInput, MerchantWebhookEnvelope, MetadataMap } from './types-48.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+import type { WebhookPromotion } from './types-85.js';
+import type { InputValue } from '../runtime.js';
+import type { CreatePromotionRequestInput } from './types-14.js';
+import type { CategoriesDeleteParams, CatalogSalePrice, CheckoutCustomTextConfig } from './types-6.js';
+import type { DisputesAcceptParams } from './types-27.js';
+import type { UpdatePromotionRequestInput } from './types-83.js';
+import type { TextModifierRequest, ThemeConfig, TextModifierConfigRequest } from './types-81.js';
 import type { Image } from './types-32.js';
-import type { LegalSettings } from './types-40.js';
-import type { LicenseKeyInventoryAvailability } from './types-41.js';
-/** The request body for: Release a license key activation. */
-export type ReleaseLicenseKeyActivationRequest = {
+import type { InventoryAvailability } from './types-34.js';
+import type { QuantityPriceBreak } from './types-65.js';
+import type { SelectedProductOption } from './types-73.js';
+import type { CheckoutPaymentConfig, CheckoutMerchantSupport } from './types-7.js';
+import type { LegalSettings } from './types-41.js';
+import type { PaymentLinkCustomField, PaymentLinkEventConfig, PaymentLinkLineItem } from './types-57.js';
+import type { CheckoutTheme } from './types-8.js';
+import type { PaymentLinkSubscriptionPreview } from './types-58.js';
+import type { BundleComponentVariantSummary } from './types-1.js';
+import type { ReturnPolicyRevisionRequest, ReturnPolicyRevisionRequestInput } from './types-69.js';
+import type { GetReturnPolicyResponse } from './types-30.js';
+/** The `repeating` variant of `PromotionRecurrence`. */
+export type PromotionRecurrenceRepeatingRequestInput = ({
     /**
-     * The activation's full license key. Without a merchant credential, send it with product_ids.
-     * minLength: 1.
+     * Number of charged payments for repeating recurrence. Omit for once and forever. minimum: 1.
      */
-    "key"?: string;
+    "period_count": number;
     /**
-     * The products this app accepts. Without a merchant credential, send this array with key to
-     * prove you hold the license. minItems: 1. maxItems: 20. uniqueItems: true. [] (Value):
-     * string. minLength: 1. pattern: ^prod_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum:
+     * "repeating".
      */
-    "product_ids"?: Array<string>;
-};
-/** The request body for: Release a license key activation. */
-export type ReleaseLicenseKeyActivationRequestInput = ReleaseLicenseKeyActivationRequest;
-/** The request body for: Release return resolution. */
-export type ReleaseReturnResolutionRequest = {
+    "type": "repeating";
+})
+    & ({
     /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: int64. minimum: 1.
+     * Apply the promotion to period_count charged subscription payments. Value enum: "repeating".
      */
-    "expected_version"?: number;
+    "type": ("repeating") & ("repeating");
     /**
-     * Why the resolution is being released. Value enum: "merchant_approved", "exception_resolved",
-     * "other".
+     * Number of charged payments for repeating recurrence. Omit for once and forever. minimum: 1.
      */
-    "reason": "merchant_approved" | "exception_resolved" | "other" | (string & {});
-    /** Optional detail about `reason`, kept with the record. minLength: 1. */
-    "reason_message"?: string;
-};
-/** The request body for: Release return resolution. */
-export type ReleaseReturnResolutionRequestInput = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Why the resolution is being released. Value enum: "merchant_approved", "exception_resolved",
-     * "other".
-     */
-    "reason": "merchant_approved" | "exception_resolved" | "other";
-    /** Optional detail about `reason`, kept with the record. minLength: 1. */
-    "reason_message"?: string;
-};
-export type ReleaseReturnResolutionResponse = GetReturnResolutionResponse;
+    "period_count": number;
+});
 /**
- * An email remembered after a checkout code. This identity never opens saved cards; the buyer must
- * confirm another code. Ended identities are not found. Tokens work only at the business and in
- * the live or sandbox environment that received them.
+ * How often a promotion's discount repeats on a subscription: once, for a number of charged
+ * payments, or forever.
  */
-export type RememberedBuyer = {
+export type PromotionRecurrenceRequestInput = ({
     /**
-     * Lookup only: how recognition would send a code at this checkout, without considering caps.
-     * Null when the checkout cannot request a code or has nothing saved to open. Value enum:
-     * "email", "sms", null.
+     * Number of charged payments for repeating recurrence. Omit for once and forever. minimum: 1.
      */
-    "code_channel": "email" | "sms" | null | (string & {}) | null;
+    "period_count"?: number;
     /**
-     * When the buyer was first remembered on this device. Format: date-time. Example:
+     * Use once for the first charged payment, repeating for a fixed number of charged payments, or
+     * forever for every payment. period_count is required only for repeating. Value enum: "once",
+     * "repeating", "forever".
+     */
+    "type": "once" | "repeating" | "forever";
+})
+    & ((Exclude<PromotionRecurrenceOnceRequestInput & object, readonly unknown[]>)
+    | (Exclude<PromotionRecurrenceRepeatingRequestInput & object, readonly unknown[]>)
+    | (Exclude<PromotionRecurrenceForeverRequestInput & object, readonly unknown[]>));
+/** The `Promotion code` variant of `PromotionRefInput`. */
+export type PromotionRefInputPromotionCode = ({
+    /** Human-entered promotion code to apply. minLength: 1. */
+    "promotion_code": string;
+    /**
+     * Promotion to apply by ID, including a code-gated promotion applied without a code. Counts
+     * only toward the promotion's `max_uses`. Checkout credentials must use `promotion_code`.
+     * minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "promotion_id"?: string;
+});
+/** The `Promotion code` variant of `PromotionRefInput`. */
+export type PromotionRefInputPromotionCodeInput = ({
+    /** Human-entered promotion code to apply. minLength: 1. */
+    "promotion_code": string;
+    /**
+     * Promotion to apply by ID, including a code-gated promotion applied without a code. Counts
+     * only toward the promotion's `max_uses`. Checkout credentials must use `promotion_code`.
+     * minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "promotion_id"?: string;
+})
+    & (({
+    "promotion_id"?: never;
+}));
+/** The `Promotion ID` variant of `PromotionRefInput`. */
+export type PromotionRefInputPromotionID = ({
+    /** Human-entered promotion code to apply. minLength: 1. */
+    "promotion_code"?: string;
+    /**
+     * Promotion to apply by ID, including a code-gated promotion applied without a code. Counts
+     * only toward the promotion's `max_uses`. Checkout credentials must use `promotion_code`.
+     * minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "promotion_id": string;
+});
+/** The `Promotion ID` variant of `PromotionRefInput`. */
+export type PromotionRefInputPromotionIDInput = ({
+    /** Human-entered promotion code to apply. minLength: 1. */
+    "promotion_code"?: string;
+    /**
+     * Promotion to apply by ID, including a code-gated promotion applied without a code. Counts
+     * only toward the promotion's `max_uses`. Checkout credentials must use `promotion_code`.
+     * minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "promotion_id": string;
+})
+    & (({
+    "promotion_code"?: never;
+}));
+/** Identifies the promotion to apply, by promotion code or by promotion ID. */
+export type PromotionRefRequest = ({
+    /** Human-entered promotion code to apply. minLength: 1. */
+    "promotion_code"?: string;
+    /**
+     * Promotion to apply by ID, including a code-gated promotion applied without a code. Counts
+     * only toward the promotion's `max_uses`. Checkout credentials must use `promotion_code`.
+     * minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "promotion_id"?: string;
+})
+    & ((Exclude<PromotionRefInputPromotionID & object, readonly unknown[]>)
+    | (Exclude<PromotionRefInputPromotionCode & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** Identifies the promotion to apply, by promotion code or by promotion ID. */
+export type PromotionRefRequestInput = ({
+    /** Human-entered promotion code to apply. minLength: 1. */
+    "promotion_code"?: string;
+    /**
+     * Promotion to apply by ID, including a code-gated promotion applied without a code. Counts
+     * only toward the promotion's `max_uses`. Checkout credentials must use `promotion_code`.
+     * minLength: 1. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     */
+    "promotion_id"?: string;
+})
+    & ((Exclude<PromotionRefInputPromotionIDInput & object, readonly unknown[]>)
+    | (Exclude<PromotionRefInputPromotionCodeInput & object, readonly unknown[]>));
+/** A response containing `Promotion` data. */
+export type PromotionResponse = {
+    /**
+     * The requested promotion. Promotion evaluation order: manual discounts stay, do not count
+     * toward the cap, and are ignored by combines_with. Frozen subscription-term promotions are
+     * admitted first and are exempt from exclusivity, combines_with, and the cap. Candidates
+     * include codes being applied, existing promotion discounts, and qualifying automatic
+     * promotions. Each exclusivity group keeps its highest-priority member, then the larger
+     * standalone discount, earlier created_at, and lower promotion_id. Remaining candidates rank
+     * by standalone discount, then earlier created_at and lower promotion_id; each is admitted
+     * unless max_promotions_per_order is reached or both promotions do not allow each other's
+     * discount class. Admitted promotions price line item first, then order, then service charge.
+     * A zero-value promotion is dropped and selection runs again.
+     */
+    "data": Promotion;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
+     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * One condition in a promotion rule group, which tests an attribute with an operator and values.
+ */
+export type PromotionRule = {
+    /**
+     * Field the rule tests. The attribute fixes the value type and the operators that are legal
+     * for it: money attributes accept comparison operators but not eq or in, booleans accept eq
+     * only, and so on. The full attribute/type/operator matrix is machine-readable in
+     * x-flint-rule-attributes on this schema. metadata.<key> reads a string from the customer's
+     * metadata and accepts the string operators. A disallowed operator returns `400
+     * INVALID_REQUEST` naming the operator, and the message lists the operators the attribute
+     * allows. customer.paid_order_count counts the customer's other orders in the same merchant
+     * and environment, with live and test mode counted separately, that have at least one
+     * successfully settled payment above zero, including partial payments, or are completed
+     * zero-total orders, including orders completed with a 100% promotion or gift card. Later
+     * refunds and disputes do not remove an order. The current order, failed, canceled, or expired
+     * attempts, unpaid drafts, and unpaid open invoices do not count. Guest purchases linked
+     * through link_guest_purchases count; unlinked guest orders are never matched by email. The
+     * order's customer takes precedence over a checkout session's merchant-named or email-verified
+     * customer; typed email alone does not identify a customer. Without an identified customer the
+     * promotion is declined with customer_required. Combine eq 0 with max_uses_per_customer: 1 for
+     * a first-order guarantee across concurrent checkouts.
+     */
+    "attribute": string;
+    /**
+     * Alternative thresholds for money-valued rules, keyed by currency code. Each Money currency
+     * must match its key. * (Value): {@link MoneyValue}. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "currency_options"?: Record<string, MoneyValue>;
+    /**
+     * Comparison to apply to the attribute. The attribute determines which operators are allowed.
+     * Value enum: "eq", "ne", "gt", "gte", "lt", "lte", "in", "contains", "is_defined".
+     */
+    "operator": "eq" | "ne" | "gt" | "gte" | "lt" | "lte" | "in" | "contains" | "is_defined" | (string & {});
+    /**
+     * Comparison values with the type required by the attribute. Omit for is_defined, which tests
+     * whether the attribute is present. [] (Value): {@link PromotionRuleValue}. Rule comparison
+     * value. Use a primitive string, number, boolean, or a money object.
+     */
+    "values"?: Array<PromotionRuleValue>;
+};
+/**
+ * A rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+ * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules,
+ * or send null where the field is clearable. Responses list rules before nested groups. Under any,
+ * a nested group containing only one rule reads back as that rule. Under all, nested groups keep
+ * their boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+ * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+ * line_item.* rules in the same all group, including its nested groups.
+ */
+export type PromotionRuleGroup = (({
+    /**
+     * Rules and nested groups that must all match. minItems: 1. [] (Value): {@link PromotionRule}
+     * or {@link PromotionRuleGroup}. [].oneOf[1] (Value): {@link PromotionRule}. One condition in
+     * a promotion rule group, which tests an attribute with an operator and values. [].oneOf[2]
+     * (Value): {@link PromotionRuleGroup}. A rule group is an object with exactly one nonempty all
+     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
+     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
+     * list rules before nested groups. Under any, a nested group containing only one rule reads
+     * back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups.
+     */
+    "all": Array<((PromotionRule) | (PromotionRuleGroup) | (unknown))>;
+})
+    | ({
+    /**
+     * Rules and nested groups of which at least one must match. minItems: 1. [] (Value): {@link
+     * PromotionRule} or {@link PromotionRuleGroup}. [].oneOf[1] (Value): {@link PromotionRule}.
+     * One condition in a promotion rule group, which tests an attribute with an operator and
+     * values. [].oneOf[2] (Value): {@link PromotionRuleGroup}. A rule group is an object with
+     * exactly one nonempty all (AND) or any (OR) array of rules or nested groups. Arrays, empty
+     * groups, and a rules key are invalid. Omit the field for no rules, or send null where the
+     * field is clearable. Responses list rules before nested groups. Under any, a nested group
+     * containing only one rule reads back as that rule. Under all, nested groups keep their
+     * boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+     * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+     * line_item.* rules in the same all group, including its nested groups.
+     */
+    "any": Array<((PromotionRule) | (PromotionRuleGroup) | (unknown))>;
+})
+    | (Record<string, unknown>));
+/**
+ * A rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+ * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules,
+ * or send null where the field is clearable. Responses list rules before nested groups. Under any,
+ * a nested group containing only one rule reads back as that rule. Under all, nested groups keep
+ * their boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+ * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+ * line_item.* rules in the same all group, including its nested groups.
+ */
+export type PromotionRuleGroupPreviousAttributes = ((({
+    /**
+     * Rules and nested groups that must all match. anyOf[1] (Value): Array of (({@link
+     * PromotionRulePreviousAttributes} or {@link PromotionRuleGroupPreviousAttributes})). Rules
+     * and nested groups that must all match. minItems: 1. anyOf[1][] (Value): ({@link
+     * PromotionRulePreviousAttributes} or {@link PromotionRuleGroupPreviousAttributes}).
+     * anyOf[1][].anyOf[1] (Value): {@link PromotionRulePreviousAttributes}. anyOf[1][].anyOf[2]
+     * (Value): {@link PromotionRuleGroupPreviousAttributes}. A rule group is an object with
+     * exactly one nonempty all (AND) or any (OR) array of rules or nested groups. Arrays, empty
+     * groups, and a rules key are invalid. Omit the field for no rules, or send null where the
+     * field is clearable. Responses list rules before nested groups. Under any, a nested group
+     * containing only one rule reads back as that rule. Under all, nested groups keep their
+     * boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+     * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+     * line_item.* rules in the same all group, including its nested groups. anyOf[2] (Value):
+     * null.
+     */
+    "all"?: ((Array<(((PromotionRulePreviousAttributes) | (PromotionRuleGroupPreviousAttributes) | (unknown)))>)
+        | (null));
+})
+    | ({
+    /**
+     * Rules and nested groups of which at least one must match. anyOf[1] (Value): Array of
+     * (({@link PromotionRulePreviousAttributes} or {@link PromotionRuleGroupPreviousAttributes})).
+     * Rules and nested groups of which at least one must match. minItems: 1. anyOf[1][] (Value):
+     * ({@link PromotionRulePreviousAttributes} or {@link PromotionRuleGroupPreviousAttributes}).
+     * anyOf[1][].anyOf[1] (Value): {@link PromotionRulePreviousAttributes}. anyOf[1][].anyOf[2]
+     * (Value): {@link PromotionRuleGroupPreviousAttributes}. A rule group is an object with
+     * exactly one nonempty all (AND) or any (OR) array of rules or nested groups. Arrays, empty
+     * groups, and a rules key are invalid. Omit the field for no rules, or send null where the
+     * field is clearable. Responses list rules before nested groups. Under any, a nested group
+     * containing only one rule reads back as that rule. Under all, nested groups keep their
+     * boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+     * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+     * line_item.* rules in the same all group, including its nested groups. anyOf[2] (Value):
+     * null.
+     */
+    "any"?: ((Array<(((PromotionRulePreviousAttributes) | (PromotionRuleGroupPreviousAttributes) | (unknown)))>)
+        | (null));
+})
+    | (Record<string, unknown>)));
+/**
+ * A rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+ * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules,
+ * or send null where the field is clearable. Responses list rules before nested groups. Under any,
+ * a nested group containing only one rule reads back as that rule. Under all, nested groups keep
+ * their boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+ * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+ * line_item.* rules in the same all group, including its nested groups.
+ */
+export type PromotionRuleGroupRequest = (({
+    /**
+     * Rules and nested groups that must all match. minItems: 1. [] (Value): {@link PromotionRule}
+     * or {@link PromotionRuleGroupRequest}. [].oneOf[1] (Value): {@link PromotionRule}. One
+     * condition you set in a promotion rule group, which tests an attribute with an operator and
+     * values. [].oneOf[2] (Value): {@link PromotionRuleGroupRequest}. A rule group is an object
+     * with exactly one nonempty all (AND) or any (OR) array of rules or nested groups. Arrays,
+     * empty groups, and a rules key are invalid. Omit the field for no rules, or send null where
+     * the field is clearable. Responses list rules before nested groups. Under any, a nested group
+     * containing only one rule reads back as that rule. Under all, nested groups keep their
+     * boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+     * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+     * line_item.* rules in the same all group, including its nested groups.
+     */
+    "all": Array<((PromotionRule) | (PromotionRuleGroupRequest) | (unknown))>;
+})
+    | ({
+    /**
+     * Rules and nested groups of which at least one must match. minItems: 1. [] (Value): {@link
+     * PromotionRule} or {@link PromotionRuleGroupRequest}. [].oneOf[1] (Value): {@link
+     * PromotionRule}. One condition you set in a promotion rule group, which tests an attribute
+     * with an operator and values. [].oneOf[2] (Value): {@link PromotionRuleGroupRequest}. A rule
+     * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or nested
+     * groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules, or
+     * send null where the field is clearable. Responses list rules before nested groups. Under
+     * any, a nested group containing only one rule reads back as that rule. Under all, nested
+     * groups keep their boundaries to preserve matched_items.subtotal scope. These deterministic
+     * normalizations stabilize after one round trip. matched_items.subtotal sums the line items
+     * matched by the line_item.* rules in the same all group, including its nested groups.
+     */
+    "any": Array<((PromotionRule) | (PromotionRuleGroupRequest) | (unknown))>;
+})
+    | (Record<string, unknown>));
+/**
+ * A rule group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+ * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no rules,
+ * or send null where the field is clearable. Responses list rules before nested groups. Under any,
+ * a nested group containing only one rule reads back as that rule. Under all, nested groups keep
+ * their boundaries to preserve matched_items.subtotal scope. These deterministic normalizations
+ * stabilize after one round trip. matched_items.subtotal sums the line items matched by the
+ * line_item.* rules in the same all group, including its nested groups.
+ */
+export type PromotionRuleGroupRequestInput = (({
+    /**
+     * Rules and nested groups that must all match. minItems: 1. [] (Value): {@link
+     * PromotionRuleRequestInput} or {@link PromotionRuleGroupRequestInput}. [].oneOf[1] (Value):
+     * {@link PromotionRuleRequestInput}. One condition you set in a promotion rule group, which
+     * tests an attribute with an operator and values. [].oneOf[2] (Value): {@link
+     * PromotionRuleGroupRequestInput}. A rule group is an object with exactly one nonempty all
+     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
+     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
+     * list rules before nested groups. Under any, a nested group containing only one rule reads
+     * back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups.
+     */
+    "all": Array<((PromotionRuleRequestInput) | (PromotionRuleGroupRequestInput))>;
+})
+    | ({
+    /**
+     * Rules and nested groups of which at least one must match. minItems: 1. [] (Value): {@link
+     * PromotionRuleRequestInput} or {@link PromotionRuleGroupRequestInput}. [].oneOf[1] (Value):
+     * {@link PromotionRuleRequestInput}. One condition you set in a promotion rule group, which
+     * tests an attribute with an operator and values. [].oneOf[2] (Value): {@link
+     * PromotionRuleGroupRequestInput}. A rule group is an object with exactly one nonempty all
+     * (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key are
+     * invalid. Omit the field for no rules, or send null where the field is clearable. Responses
+     * list rules before nested groups. Under any, a nested group containing only one rule reads
+     * back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups.
+     */
+    "any": Array<((PromotionRuleRequestInput) | (PromotionRuleGroupRequestInput))>;
+}));
+export type PromotionRulePreviousAttributes = {
+    /**
+     * Field the rule tests. The attribute fixes the value type and the operators that are legal
+     * for it: money attributes accept comparison operators but not eq or in, booleans accept eq
+     * only, and so on. The full attribute/type/operator matrix is machine-readable in
+     * x-flint-rule-attributes on this schema. metadata.<key> reads a string from the customer's
+     * metadata and accepts the string operators. A disallowed operator returns `400
+     * INVALID_REQUEST` naming the operator, and the message lists the operators the attribute
+     * allows. customer.paid_order_count counts the customer's other orders in the same merchant
+     * and environment, with live and test mode counted separately, that have at least one
+     * successfully settled payment above zero, including partial payments, or are completed
+     * zero-total orders, including orders completed with a 100% promotion or gift card. Later
+     * refunds and disputes do not remove an order. The current order, failed, canceled, or expired
+     * attempts, unpaid drafts, and unpaid open invoices do not count. Guest purchases linked
+     * through link_guest_purchases count; unlinked guest orders are never matched by email. The
+     * order's customer takes precedence over a checkout session's merchant-named or email-verified
+     * customer; typed email alone does not identify a customer. Without an identified customer the
+     * promotion is declined with customer_required. Combine eq 0 with max_uses_per_customer: 1 for
+     * a first-order guarantee across concurrent checkouts. anyOf[1] (Value): string. Field the
+     * rule tests. The attribute fixes the value type and the operators that are legal for it:
+     * money attributes accept comparison operators but not eq or in, booleans accept eq only, and
+     * so on. The full attribute/type/operator matrix is machine-readable in
+     * x-flint-rule-attributes on this schema. metadata.<key> reads a string from the customer's
+     * metadata and accepts the string operators. A disallowed operator returns `400
+     * INVALID_REQUEST` naming the operator, and the message lists the operators the attribute
+     * allows. customer.paid_order_count counts the customer's other orders in the same merchant
+     * and environment, with live and test mode counted separately, that have at least one
+     * successfully settled payment above zero, including partial payments, or are completed
+     * zero-total orders, including orders completed with a 100% promotion or gift card. Later
+     * refunds and disputes do not remove an order. The current order, failed, canceled, or expired
+     * attempts, unpaid drafts, and unpaid open invoices do not count. Guest purchases linked
+     * through link_guest_purchases count; unlinked guest orders are never matched by email. The
+     * order's customer takes precedence over a checkout session's merchant-named or email-verified
+     * customer; typed email alone does not identify a customer. Without an identified customer the
+     * promotion is declined with customer_required. Combine eq 0 with max_uses_per_customer: 1 for
+     * a first-order guarantee across concurrent checkouts. anyOf[2] (Value): null.
+     */
+    "attribute"?: ((string) | (null));
+    /**
+     * Alternative thresholds for money-valued rules, keyed by currency code. Each Money currency
+     * must match its key. anyOf[1] (Value): Map of {@link MoneyValuePreviousAttributes}.
+     * anyOf[1].* (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "currency_options"?: ((Record<string, MoneyValuePreviousAttributes>) | (null));
+    /**
+     * Comparison to apply to the attribute. The attribute determines which operators are allowed.
+     * Value enum: "eq", "ne", "gt", "gte", "lt", "lte", "in", "contains", "is_defined". anyOf[1]
+     * (Value): string. Comparison to apply to the attribute. The attribute determines which
+     * operators are allowed. Value enum: "eq", "ne", "gt", "gte", "lt", "lte", "in", "contains",
+     * "is_defined". anyOf[2] (Value): null.
+     */
+    "operator"?: (("eq" | "ne" | "gt" | "gte" | "lt" | "lte" | "in" | "contains" | "is_defined" | (string & {}))
+        | (null));
+    /**
+     * Comparison values with the type required by the attribute. Omit for is_defined, which tests
+     * whether the attribute is present. anyOf[1] (Value): Array of {@link
+     * PromotionRuleValuePreviousAttributes}. Comparison values with the type required by the
+     * attribute. Omit for is_defined, which tests whether the attribute is present. anyOf[1][]
+     * (Value): {@link PromotionRuleValuePreviousAttributes}. Rule comparison value. Use a
+     * primitive string, number, boolean, or a money object. anyOf[2] (Value): null.
+     */
+    "values"?: ((Array<PromotionRuleValuePreviousAttributes>) | (null));
+};
+/**
+ * One condition you set in a promotion rule group, which tests an attribute with an operator and
+ * values.
+ */
+export type PromotionRuleRequestInput = {
+    /**
+     * Field the rule tests. The attribute fixes the value type and the operators that are legal
+     * for it: money attributes accept comparison operators but not eq or in, booleans accept eq
+     * only, and so on. The full attribute/type/operator matrix is machine-readable in
+     * x-flint-rule-attributes on this schema. metadata.<key> reads a string from the customer's
+     * metadata and accepts the string operators. A disallowed operator returns `400
+     * INVALID_REQUEST` naming the operator, and the message lists the operators the attribute
+     * allows. customer.paid_order_count counts the customer's other orders in the same merchant
+     * and environment, with live and test mode counted separately, that have at least one
+     * successfully settled payment above zero, including partial payments, or are completed
+     * zero-total orders, including orders completed with a 100% promotion or gift card. Later
+     * refunds and disputes do not remove an order. The current order, failed, canceled, or expired
+     * attempts, unpaid drafts, and unpaid open invoices do not count. Guest purchases linked
+     * through link_guest_purchases count; unlinked guest orders are never matched by email. The
+     * order's customer takes precedence over a checkout session's merchant-named or email-verified
+     * customer; typed email alone does not identify a customer. Without an identified customer the
+     * promotion is declined with customer_required. Combine eq 0 with max_uses_per_customer: 1 for
+     * a first-order guarantee across concurrent checkouts. minLength: 1.
+     */
+    "attribute": string;
+    /**
+     * Alternative thresholds for money-valued rules, keyed by currency code. Each Money currency
+     * must match its key. * (Value): {@link MoneyValueInput}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "currency_options"?: Record<string, MoneyValueInput>;
+    /**
+     * Comparison to apply to the attribute. The attribute determines which operators are allowed.
+     * Value enum: "eq", "ne", "gt", "gte", "lt", "lte", "in", "contains", "is_defined".
+     */
+    "operator": "eq" | "ne" | "gt" | "gte" | "lt" | "lte" | "in" | "contains" | "is_defined";
+    /**
+     * Comparison values with the type required by the attribute. Omit for is_defined, which tests
+     * whether the attribute is present. [] (Value): {@link PromotionRuleValueRequestInput}. Rule
+     * comparison value. Use a primitive string, number, boolean, or a money object.
+     */
+    "values"?: Array<PromotionRuleValueRequestInput>;
+};
+/** Rule comparison value. Use a primitive string, number, boolean, or a money object. */
+export type PromotionRuleValue = ((string) | (number) | (boolean) | (MoneyValue) | (unknown));
+/** Rule comparison value. Use a primitive string, number, boolean, or a money object. */
+export type PromotionRuleValuePreviousAttributes = (((string) | (number) | (boolean) | (MoneyValuePreviousAttributes) | (unknown)));
+/** Rule comparison value. Use a primitive string, number, boolean, or a money object. */
+export type PromotionRuleValueRequestInput = ((string) | (number) | (boolean) | (MoneyValueInput));
+/**
+ * When a promotion is active, with a start time, an end time, and the time zone it was entered in.
+ */
+export type PromotionSchedule = {
+    /**
+     * Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp.
+     * Omitted when it has no end time. Format: date-time. minLength: 1. Example:
      * "2026-08-02T16:00:00Z".
      */
-    "created_at": string;
-    /** Always masked to the first character and domain, such as m•••@gmail.com. */
-    "email": string;
+    "ends_at"?: string;
     /**
-     * 90 days after the last confirmed code. Lookups and code requests do not renew it. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
+     * Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has
+     * no start time. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
      */
-    "expires_at": string;
+    "starts_at"?: string;
     /**
-     * When a code was last confirmed on the device or requested from it. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z".
+     * IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute
+     * timestamps, so this does not change when the promotion starts or ends. minLength: 1.
+     * maxLength: 255.
      */
-    "last_used_at": string;
-    /**
-     * ID of the remembered identity. Token replacement keeps this ID. Example:
-     * "rbuy_01KEZF7C006G3NNTKE2C2ZTVM0".
-     */
-    "remembered_buyer_id": string;
-    /**
-     * Contains revoke while the identity works; empty in a revoke response. [] enum: "revoke". []
-     * (Value): string. Value enum: "revoke".
-     */
-    "supported_actions": Array<"revoke" | (string & {})>;
-};
-/** A response containing `RememberedBuyer` data. */
-export type RememberedBuyerResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. An email remembered
-     * after a checkout code. This identity never opens saved cards; the buyer must confirm another
-     * code. Ended identities are not found. Tokens work only at the business and in the live or
-     * sandbox environment that received them.
-     */
-    "data": RememberedBuyer;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
+    "timezone"?: string;
 };
 /**
- * An identity token held by this checkout's backend. A token identifies the buyer and never
- * authorizes saved cards.
+ * Send only fields to change. Omitted fields keep their stored values. null clears nullable
+ * subfields. An empty object is invalid. minProperties: 1.
  */
-export type RememberedBuyerTokenRequest = {
+export type PromotionSchedulePatch = {
     /**
-     * Token returned by a successful confirmation with remember_buyer. Send it only in the body.
-     * minLength: 47. maxLength: 47. pattern: ^rbt_[A-Za-z0-9_-]{43}$.
+     * Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp.
+     * Omission keeps the stored value; null clears it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
      */
-    "remembered_buyer_token": string;
+    "ends_at"?: string | null;
+    /**
+     * Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omission keeps the
+     * stored value; null clears it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "starts_at"?: string | null;
+    /**
+     * IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute
+     * timestamps, so this does not change when the promotion starts or ends. Send null to clear
+     * it. minLength: 1. maxLength: 255.
+     */
+    "timezone"?: string | null;
 };
 /**
- * An identity token held by this checkout's backend. A token identifies the buyer and never
- * authorizes saved cards.
+ * Send only fields to change. Omitted fields keep their stored values. null clears nullable
+ * subfields. An empty object is invalid. minProperties: 1.
  */
-export type RememberedBuyerTokenRequestInput = RememberedBuyerTokenRequest;
-export type RememberedBuyersLookupParams = (InputValue<RememberedBuyerTokenRequestInput>);
-export type RememberedBuyersRevokeParams = RememberedBuyersLookupParams;
+export type PromotionSchedulePatchInput = {
+    /**
+     * Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp.
+     * Omission keeps the stored value; null clears it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "ends_at"?: string | globalThis.Date | null;
+    /**
+     * Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omission keeps the
+     * stored value; null clears it. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "starts_at"?: string | globalThis.Date | null;
+    /**
+     * IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute
+     * timestamps, so this does not change when the promotion starts or ends. Send null to clear
+     * it. minLength: 1. maxLength: 255.
+     */
+    "timezone"?: string | null;
+};
+export type PromotionSchedulePreviousAttributes = {
+    /**
+     * Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp.
+     * Omitted when it has no end time. anyOf[1] (Value): string. Time after which the promotion
+     * can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time.
+     * Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "ends_at"?: ((string) | (null));
+    /**
+     * Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has
+     * no start time. anyOf[1] (Value): string. Earliest time the promotion can apply, as an
+     * absolute RFC3339 timestamp. Omitted when it has no start time. Format: date-time. minLength:
+     * 1. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "starts_at"?: ((string) | (null));
+    /**
+     * IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute
+     * timestamps, so this does not change when the promotion starts or ends. anyOf[1] (Value):
+     * string. IANA zone the schedule was entered in, used for display. starts_at and ends_at are
+     * absolute timestamps, so this does not change when the promotion starts or ends. minLength:
+     * 1. maxLength: 255. anyOf[2] (Value): null.
+     */
+    "timezone"?: ((string) | (null));
+};
 /**
- * Removes pending order discounts or promotions deferred to subscription billing. Send at least
- * one ID across order_discount_ids and deferred_promotion_ids.
+ * When a promotion is active, with a start time, an end time, and the time zone it was entered in.
  */
-export type RemoveDiscountsRequest = ({
+export type PromotionScheduleRequestInput = {
     /**
-     * IDs from the order's deferred_promotions to remove before payment. May be omitted or empty
-     * when order_discount_ids contains an ID. [] (Value): string. minLength: 1. Example:
-     * "dp_01KEZF7C00KR2DPPXEHRHG12N7".
+     * Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp.
+     * Omitted when it has no end time. Format: date-time. minLength: 1. Example:
+     * "2026-08-02T16:00:00Z".
      */
-    "deferred_promotion_ids"?: Array<string>;
+    "ends_at"?: string | globalThis.Date;
     /**
-     * Optional order version from the last order read. The mutation fails if the order changed.
-     * Format: int64. minimum: 1.
+     * Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has
+     * no start time. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
      */
-    "expected_version"?: number;
+    "starts_at"?: string | globalThis.Date;
     /**
-     * IDs from the order's discounts to remove. May be omitted or empty when
-     * deferred_promotion_ids contains an ID. [] (Value): string. minLength: 1. Example:
-     * "ad_01KEZF7C00T30DH97GR0A9BF31".
+     * IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute
+     * timestamps, so this does not change when the promotion starts or ends. minLength: 1.
+     * maxLength: 255.
      */
-    "order_discount_ids"?: Array<string>;
-})
-    & (({
-    /** IDs of the order discounts to remove. minItems: 1. */
-    "order_discount_ids": unknown;
-})
-    | ({
-    /**
-     * IDs from the order's deferred_promotions to remove before payment. May be omitted or empty
-     * when order_discount_ids contains an ID. minItems: 1.
-     */
-    "deferred_promotion_ids": unknown;
-})
-    | (Record<string, unknown>));
+    "timezone"?: string;
+};
 /**
- * Removes pending order discounts or promotions deferred to subscription billing. Send at least
- * one ID across order_discount_ids and deferred_promotion_ids.
+ * Merchant promotion settings: whether automatic promotions and codes are enabled, and how many
+ * promotions can apply to one order.
  */
-export type RemoveDiscountsRequestInput = ({
+export type PromotionSettings = {
     /**
-     * IDs from the order's deferred_promotions to remove before payment. May be omitted or empty
-     * when order_discount_ids contains an ID. [] (Value): string. minLength: 1. Example:
-     * "dp_01KEZF7C00KR2DPPXEHRHG12N7".
+     * Whether automatic promotions apply to this merchant's orders, checkout sessions and payment
+     * links. Omitted means true. Explicit false stops them everywhere, and a checkout session or
+     * payment link can't turn them back on.
      */
-    "deferred_promotion_ids"?: Array<string>;
+    "automatic_enabled"?: boolean;
     /**
-     * Optional order version from the last order read. The mutation fails if the order changed.
-     * Format: int64. minimum: 1.
+     * Merchant promotion code redemption policy. Explicit false rejects promotion-code application
+     * even when a checkout or payment link asks to show code entry.
      */
-    "expected_version"?: number;
+    "codes_enabled"?: boolean;
     /**
-     * IDs from the order's discounts to remove. May be omitted or empty when
-     * deferred_promotion_ids contains an ID. [] (Value): string. minLength: 1. Example:
-     * "ad_01KEZF7C00T30DH97GR0A9BF31".
+     * Maximum promotion discounts on an order, from 1 to 10, default 2. Manual discounts do not
+     * count. See Promotion for the evaluation order. Format: int32. minimum: 1. maximum: 10.
+     * Default: 2.
      */
-    "order_discount_ids"?: Array<string>;
-})
-    & (({
-    /** IDs of the order discounts to remove. minItems: 1. */
-    "order_discount_ids": unknown;
-})
-    | ({
-    /**
-     * IDs from the order's deferred_promotions to remove before payment. May be omitted or empty
-     * when order_discount_ids contains an ID. minItems: 1.
-     */
-    "deferred_promotion_ids": unknown;
-}));
-/** The request body for: Remove keys from a license key pool. */
-export type RemoveLicenseKeyPoolKeysRequest = (({
-    /** Full key values from the recall list, in request order. minItems: 1. maxItems: 1000. [] (Value): string. A full key. After trimming surrounding whitespace, it must have 8 to 255 printable ASCII characters. minLength: 1. pattern: ^[	      -
-    
-       ]*[!-~][ -~]{6,253}[!-~][	      -
-    
-       ]*$. */
-    "keys": Array<string>;
-})
-    | ({
-    /**
-     * Pool key IDs from the masked key list, in request order. minItems: 1. maxItems: 1000. []
-     * (Value): string. minLength: 1. pattern: ^lkpk_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "lkpk_01KEZF7C004XWT0EAW2ZQGG93S".
-     */
-    "license_key_pool_key_ids": Array<string>;
-})
-    | (Record<string, unknown>));
-/** The request body for: Remove keys from a license key pool. */
-export type RemoveLicenseKeyPoolKeysRequestInput = (({
-    /** Full key values from the recall list, in request order. minItems: 1. maxItems: 1000. [] (Value): string. A full key. After trimming surrounding whitespace, it must have 8 to 255 printable ASCII characters. minLength: 1. pattern: ^[	      -
-    
-       ]*[!-~][ -~]{6,253}[!-~][	      -
-    
-       ]*$. */
-    "keys": Array<string>;
-})
-    | ({
-    /**
-     * Pool key IDs from the masked key list, in request order. minItems: 1. maxItems: 1000. []
-     * (Value): string. minLength: 1. pattern: ^lkpk_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example:
-     * "lkpk_01KEZF7C004XWT0EAW2ZQGG93S".
-     */
-    "license_key_pool_key_ids": Array<string>;
-}));
-/** The request body for: Remove subscription promotions. */
-export type RemoveSubscriptionPromotionsRequest = {
-    /**
-     * Remove only if this matches the subscription's current version. Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Active or scheduled promotions to remove. Renewal orders created after removal omit them;
-     * paid orders and the unpaid past_due order keep their discounts. Consumed cycles are kept for
-     * reattachment. minItems: 1. maxItems: 5. uniqueItems: true. [] (Value): string. minLength: 1.
-     * pattern: ^promo_[0-9A-HJKMNP-TV-Z]{26}$. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
-     */
-    "promotion_ids": Array<string>;
+    "max_promotions_per_order"?: number;
 };
-/** The request body for: Remove subscription promotions. */
-export type RemoveSubscriptionPromotionsRequestInput = RemoveSubscriptionPromotionsRequest;
-/** The request body for: Renew subscription now. */
-export type RenewSubscriptionRequestInput = ConfigurationVersionRequestInput;
-/** The request body for: Reopen return. */
-export type ReopenReturnRequest = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Why the Return is being reopened. Value enum: "linked_effect_changed",
-     * "correction_required", "additional_merchandise_received", "merchant_request", "other".
-     */
-    "reason": "linked_effect_changed"
-        | "correction_required"
-        | "additional_merchandise_received"
-        | "merchant_request"
-        | "other"
-        | (string & {});
-    /** Optional detail about `reason`, kept with the record. minLength: 1. */
-    "reason_message"?: string;
-};
-/** The request body for: Reopen return. */
-export type ReopenReturnRequestInput = {
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Why the Return is being reopened. Value enum: "linked_effect_changed",
-     * "correction_required", "additional_merchandise_received", "merchant_request", "other".
-     */
-    "reason": "linked_effect_changed"
-        | "correction_required"
-        | "additional_merchandise_received"
-        | "merchant_request"
-        | "other";
-    /** Optional detail about `reason`, kept with the record. minLength: 1. */
-    "reason_message"?: string;
-};
-export type ReopenReturnResponse = GetReturnResponse;
-/** A report generated from the merchant's activity. */
-export type Report = ({
-    /**
-     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
-     * reported. Format: date. Example: "2026-08-02".
-     */
-    "as_of_date"?: string;
-    /** When the report was requested. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
-     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-    /**
-     * Link to download the generated report. Present only when status is succeeded. A temporary
-     * link for downloading a generated report.
-     */
-    "download"?: PublicDownload;
-    /**
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
-     */
-    "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
-    /**
-     * Exclusive interval end instant. Each report type matches its own occurrence time. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_end_at": string;
-    /**
-     * Inclusive interval start instant. Each report type matches its own occurrence time. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_start_at": string;
-    /**
-     * Stable identifier of the report. pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "rep_01KEZF7C00M947R0GYFMT8VXKJ".
-     */
-    "report_id": string;
-    /**
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
-     */
-    "report_type": "receivables_aging_v1"
-        | "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2"
-        | (string & {});
-    /**
-     * pending while Flint generates the report, then succeeded with a download or failed with a
-     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
-     * "pending", "succeeded", "failed".
-     */
-    "status": "pending" | "succeeded" | "failed" | (string & {});
-    /**
-     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
-     * arrival_date in this timezone.
-     */
-    "timezone": string;
-})
-    & ((Exclude<ReportPending & object, readonly unknown[]>)
-    | (Exclude<ReportSucceeded & object, readonly unknown[]>)
-    | (Exclude<ReportFailed & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-export type ReportDownloadsGetParams = {};
-export type ReportDownloadsGetResponse = {
-    location?: string;
-};
-/** A report generated from the merchant's activity. */
-export type ReportFailed = ({
-    /**
-     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
-     * reported. Format: date. Example: "2026-08-02".
-     */
-    "as_of_date"?: string;
-    /** When the report was requested. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
-     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-    /**
-     * Link to download the generated report. Present only when status is succeeded. A temporary
-     * link for downloading a generated report.
-     */
-    "download"?: PublicDownload;
-    /**
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
-     */
-    "failure_reason": "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
-    /**
-     * Exclusive interval end instant. Each report type matches its own occurrence time. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_end_at": string;
-    /**
-     * Inclusive interval start instant. Each report type matches its own occurrence time. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_start_at": string;
-    /**
-     * Stable identifier of the report. pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "rep_01KEZF7C00M947R0GYFMT8VXKJ".
-     */
-    "report_id": string;
-    /**
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
-     */
-    "report_type": "receivables_aging_v1"
-        | "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2"
-        | (string & {});
-    /**
-     * pending while Flint generates the report, then succeeded with a download or failed with a
-     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
-     * "failed".
-     */
-    "status": "failed" | (string & {});
-    /**
-     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
-     * arrival_date in this timezone.
-     */
-    "timezone": string;
-})
-    & (({
-    /** Value enum: "failed". */
-    "status"?: "failed" | (string & {});
-    /**
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
-     */
-    "failure_reason": "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
-}));
-export type ReportFailedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+/**
+ * Merchant promotion settings: whether automatic promotions and codes are enabled, and how many
+ * promotions can apply to one order.
+ */
+export type PromotionSettingsRequestInput = PromotionSettings;
+export type PromotionUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
-        "object": ({
-            "as_of_date"?: string;
-            "created_at": string;
-            "currency": string;
-            "download"?: PublicDownload;
-            "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
-            "interval_end_at": string;
-            "interval_start_at": string;
-            "report_id": string;
-            "report_type": "receivables_aging_v1"
-                | "invoices_itemized_v1"
-                | "gift_card_liability_v1"
-                | "orders_itemized_v1"
-                | "orders_itemized_v2"
-                | "payments_itemized_v1"
-                | "balance_transactions_itemized_v1"
-                | "payouts_itemized_v1"
-                | "tax_itemized_v1"
-                | "tax_summarized_v1"
-                | "merchant_billing_itemized_v1"
-                | "tax_transactions_itemized_v1"
-                | "tax_transactions_itemized_v2"
-                | "tax_transactions_summarized_v2"
-                | (string & {});
-            "status": "pending" | "succeeded" | "failed" | (string & {});
-            "timezone": string;
-        })
-            & ((Exclude<ReportPending & object, readonly unknown[]>)
-            | (Exclude<ReportSucceeded & object, readonly unknown[]>)
-            | (Exclude<ReportFailed & object, readonly unknown[]>)
-            | (Record<string, unknown>));
+        "object": WebhookPromotion;
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
-            & (({
-            "as_of_date"?: ((string) | (null));
+            & ({
+            "application_method"?: ((PromotionApplicationMethodPreviousAttributes) | (null) | (unknown));
+            "available"?: ((boolean) | (null));
+            "codes_summary"?: ((PromotionCodesSummaryPreviousAttributes) | (null));
+            "combines_with"?: ((PromotionCombinesWithPreviousAttributes) | (null));
             "created_at"?: ((string) | (null));
-            "currency"?: ((string) | (null));
-            "download"?: ((PublicDownloadPreviousAttributes) | (null));
-            "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
-            "interval_end_at"?: ((string) | (null));
-            "interval_start_at"?: ((string) | (null));
-            "report_id"?: ((string) | (null));
-            "report_type"?: (("receivables_aging_v1"
-                | "invoices_itemized_v1"
-                | "gift_card_liability_v1"
-                | "orders_itemized_v1"
-                | "orders_itemized_v2"
-                | "payments_itemized_v1"
-                | "balance_transactions_itemized_v1"
-                | "payouts_itemized_v1"
-                | "tax_itemized_v1"
-                | "tax_summarized_v1"
-                | "merchant_billing_itemized_v1"
-                | "tax_transactions_itemized_v1"
-                | "tax_transactions_itemized_v2"
-                | "tax_transactions_summarized_v2"
+            "description"?: ((string) | (null));
+            "discount_class"?: (("order" | "line_item" | "service_charge" | (string & {})) | (null));
+            "display_name"?: ((string) | (null));
+            "eligibility_rules"?: ((PromotionRuleGroupPreviousAttributes) | (null) | (unknown));
+            "exclusivity"?: ((PromotionExclusivityPreviousAttributes) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "max_uses"?: ((number) | (null));
+            "max_uses_per_customer"?: ((number) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "promotion_id"?: ((string) | (null));
+            "redemption_type"?: (("automatic" | "code" | (string & {})) | (null));
+            "schedule"?: ((PromotionSchedulePreviousAttributes) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "unavailable_reason"?: (("inactive"
+                | "archived"
+                | "not_yet_started"
+                | "expired"
+                | "exhausted"
+                | "no_active_codes"
                 | (string & {}))
                 | (null));
-            "status"?: (("pending" | "succeeded" | "failed" | (string & {})) | (null));
-            "timezone"?: ((string) | (null));
-        })
-            & (((Exclude<ReportPendingPreviousAttributes & object, readonly unknown[]>)
-            | (Exclude<ReportSucceededPreviousAttributes & object, readonly unknown[]>)
-            | (Exclude<ReportFailedPreviousAttributes & object, readonly unknown[]>)
-            | (Record<string, unknown>))));
+            "updated_at"?: ((string) | (null));
+            "uses_count"?: ((number) | (null));
+            "version"?: ((number) | (null));
+        });
     };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "report.failed";
-})
-    & {
-    "event_type": "report.failed";
-});
-export type ReportFailedPreviousAttributes = ({
-    /**
-     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
-     * reported. anyOf[1] (Value): string. Present only for receivables_aging_v1. The calendar date
-     * in timezone whose receivables are reported. Format: date. Example: "2026-08-02". anyOf[2]
-     * (Value): null.
-     */
-    "as_of_date"?: ((string) | (null));
-    /**
-     * When the report was requested. anyOf[1] (Value): string. When the report was requested.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
-     * codes. anyOf[1] (Value): string. Currency the report covers. A report never combines
-     * currencies. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * Example: "USD". anyOf[2] (Value): null.
-     */
-    "currency"?: ((string) | (null));
-    /**
-     * Link to download the generated report. Present only when status is succeeded. anyOf[1]
-     * (Value): {@link PublicDownloadPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "download"?: ((PublicDownloadPreviousAttributes) | (null));
-    /**
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[1] (Value): string.
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[2] (Value): null.
-     */
-    "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
-    /**
-     * Exclusive interval end instant. Each report type matches its own occurrence time. anyOf[1]
-     * (Value): string. Exclusive interval end instant. Each report type matches its own occurrence
-     * time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "interval_end_at"?: ((string) | (null));
-    /**
-     * Inclusive interval start instant. Each report type matches its own occurrence time. anyOf[1]
-     * (Value): string. Inclusive interval start instant. Each report type matches its own
-     * occurrence time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "interval_start_at"?: ((string) | (null));
-    /**
-     * Stable identifier of the report. anyOf[1] (Value): string. Stable identifier of the report.
-     * pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example: "rep_01KEZF7C00M947R0GYFMT8VXKJ". anyOf[2]
-     * (Value): null.
-     */
-    "report_id"?: ((string) | (null));
-    /**
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[1] (Value): string.
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[2] (Value): null.
-     */
-    "report_type"?: (("receivables_aging_v1"
-        | "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2"
-        | (string & {}))
-        | (null));
-    /**
-     * pending while Flint generates the report, then succeeded with a download or failed with a
-     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
-     * "failed". anyOf[1] (Value): string. pending while Flint generates the report, then succeeded
-     * with a download or failed with a failure_reason. Flint sends report.succeeded or
-     * report.failed when it finishes. Value enum: "failed". anyOf[2] (Value): null.
-     */
-    "status"?: (("failed" | (string & {})) | (null));
-    /**
-     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
-     * arrival_date in this timezone. anyOf[1] (Value): string. IANA timezone used for timestamps
-     * and date bucketing. A payout occurs at the start of its arrival_date in this timezone.
-     * anyOf[2] (Value): null.
-     */
-    "timezone"?: ((string) | (null));
-})
-    & ({
-    /**
-     * Value enum: "failed". anyOf[1] (Value): string. Value enum: "failed". anyOf[2] (Value):
-     * null.
-     */
-    "status"?: (("failed" | (string & {})) | (null));
-});
-/** Records in-transit stock as lost. */
-export type ReportInventoryTransferLossRequest = {
-    /** Transfer version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
-     * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
-     * Transfer line this action changes. minLength: 1. Example:
-     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_lost_quantity (Required): integer.
-     * Cumulative quantity that should be recorded as lost in transit. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "lines": Array<{
-        /**
-         * Transfer line this action changes. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id": string;
-        /**
-         * Cumulative quantity that should be recorded as lost in transit. Whole-number quantity;
-         * fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_lost_quantity": number;
-    }>;
-    /**
-     * When and where the stock moved. Optional; when omitted, the movements record the time Flint
-     * received the command as occurred_at and a null source_system. Where and when an inventory
-     * event happened: the source system, external actor, and time.
-     */
-    "provenance"?: InventoryProvenanceRequest;
-};
-/** Records in-transit stock as lost. */
-export type ReportInventoryTransferLossRequestInput = {
-    /** Transfer version the caller last read. Format: uint64. minimum: 1. */
-    "expected_version"?: number;
-    /**
-     * Transfer lines this action changes, each with a cumulative target. 1 to 100 lines. minItems:
-     * 1. maxItems: 100. [] (Value): object. [].inventory_transfer_line_id (Required): string.
-     * Transfer line this action changes. minLength: 1. Example:
-     * "invtrln_01KEZF7C00CK297J6QVV5J0PFV". [].target_lost_quantity (Required): integer.
-     * Cumulative quantity that should be recorded as lost in transit. Whole-number quantity;
-     * fractional quantities are not supported. Format: int64. minimum: 0.
-     */
-    "lines": Array<{
-        /**
-         * Transfer line this action changes. minLength: 1. Example:
-         * "invtrln_01KEZF7C00CK297J6QVV5J0PFV".
-         */
-        "inventory_transfer_line_id": string;
-        /**
-         * Cumulative quantity that should be recorded as lost in transit. Whole-number quantity;
-         * fractional quantities are not supported. Format: int64. minimum: 0.
-         */
-        "target_lost_quantity": number;
-    }>;
-    /**
-     * When and where the stock moved. Optional; when omitted, the movements record the time Flint
-     * received the command as occurred_at and a null source_system. Where and when an inventory
-     * event happened: the source system, external actor, and time.
-     */
-    "provenance"?: InventoryProvenanceRequestInput;
-};
-/** A page of `Report` objects. */
-export type ReportListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * Report}. A report generated from the merchant's activity.
-     */
-    "data": Array<Report>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A report generated from the merchant's activity. */
-export type ReportPending = ({
-    /**
-     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
-     * reported. Format: date. Example: "2026-08-02".
-     */
-    "as_of_date"?: string;
-    /** When the report was requested. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
-     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-    /**
-     * Link to download the generated report. Present only when status is succeeded. A temporary
-     * link for downloading a generated report.
-     */
-    "download"?: PublicDownload;
-    /**
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
-     */
-    "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
-    /**
-     * Exclusive interval end instant. Each report type matches its own occurrence time. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_end_at": string;
-    /**
-     * Inclusive interval start instant. Each report type matches its own occurrence time. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_start_at": string;
-    /**
-     * Stable identifier of the report. pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "rep_01KEZF7C00M947R0GYFMT8VXKJ".
-     */
-    "report_id": string;
-    /**
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
-     */
-    "report_type": "receivables_aging_v1"
-        | "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2"
-        | (string & {});
-    /**
-     * pending while Flint generates the report, then succeeded with a download or failed with a
-     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
-     * "pending".
-     */
-    "status": "pending" | (string & {});
-    /**
-     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
-     * arrival_date in this timezone.
-     */
-    "timezone": string;
-})
-    & (({
-    /** Value enum: "pending". */
-    "status"?: "pending" | (string & {});
-}));
-export type ReportPendingPreviousAttributes = ({
-    /**
-     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
-     * reported. anyOf[1] (Value): string. Present only for receivables_aging_v1. The calendar date
-     * in timezone whose receivables are reported. Format: date. Example: "2026-08-02". anyOf[2]
-     * (Value): null.
-     */
-    "as_of_date"?: ((string) | (null));
-    /**
-     * When the report was requested. anyOf[1] (Value): string. When the report was requested.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
-     * codes. anyOf[1] (Value): string. Currency the report covers. A report never combines
-     * currencies. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * Example: "USD". anyOf[2] (Value): null.
-     */
-    "currency"?: ((string) | (null));
-    /**
-     * Link to download the generated report. Present only when status is succeeded. anyOf[1]
-     * (Value): {@link PublicDownloadPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "download"?: ((PublicDownloadPreviousAttributes) | (null));
-    /**
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[1] (Value): string.
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[2] (Value): null.
-     */
-    "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
-    /**
-     * Exclusive interval end instant. Each report type matches its own occurrence time. anyOf[1]
-     * (Value): string. Exclusive interval end instant. Each report type matches its own occurrence
-     * time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "interval_end_at"?: ((string) | (null));
-    /**
-     * Inclusive interval start instant. Each report type matches its own occurrence time. anyOf[1]
-     * (Value): string. Inclusive interval start instant. Each report type matches its own
-     * occurrence time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "interval_start_at"?: ((string) | (null));
-    /**
-     * Stable identifier of the report. anyOf[1] (Value): string. Stable identifier of the report.
-     * pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example: "rep_01KEZF7C00M947R0GYFMT8VXKJ". anyOf[2]
-     * (Value): null.
-     */
-    "report_id"?: ((string) | (null));
-    /**
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[1] (Value): string.
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[2] (Value): null.
-     */
-    "report_type"?: (("receivables_aging_v1"
-        | "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2"
-        | (string & {}))
-        | (null));
-    /**
-     * pending while Flint generates the report, then succeeded with a download or failed with a
-     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
-     * "pending". anyOf[1] (Value): string. pending while Flint generates the report, then
-     * succeeded with a download or failed with a failure_reason. Flint sends report.succeeded or
-     * report.failed when it finishes. Value enum: "pending". anyOf[2] (Value): null.
-     */
-    "status"?: (("pending" | (string & {})) | (null));
-    /**
-     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
-     * arrival_date in this timezone. anyOf[1] (Value): string. IANA timezone used for timestamps
-     * and date bucketing. A payout occurs at the start of its arrival_date in this timezone.
-     * anyOf[2] (Value): null.
-     */
-    "timezone"?: ((string) | (null));
-})
-    & ({
-    /**
-     * Value enum: "pending". anyOf[1] (Value): string. Value enum: "pending". anyOf[2] (Value):
-     * null.
-     */
-    "status"?: (("pending" | (string & {})) | (null));
-});
-/** A response containing `Report` data. */
-export type ReportResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. A report generated from
-     * the merchant's activity.
-     */
-    "data": Report;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A report generated from the merchant's activity. */
-export type ReportSucceeded = ({
-    /**
-     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
-     * reported. Format: date. Example: "2026-08-02".
-     */
-    "as_of_date"?: string;
-    /** When the report was requested. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /**
-     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
-     * codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "currency": string;
-    /**
-     * Link to download the generated report. Present only when status is succeeded. A temporary
-     * link for downloading a generated report.
-     */
-    "download": PublicDownload;
-    /**
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded".
-     */
-    "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
-    /**
-     * Exclusive interval end instant. Each report type matches its own occurrence time. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_end_at": string;
-    /**
-     * Inclusive interval start instant. Each report type matches its own occurrence time. Format:
-     * date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "interval_start_at": string;
-    /**
-     * Stable identifier of the report. pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "rep_01KEZF7C00M947R0GYFMT8VXKJ".
-     */
-    "report_id": string;
-    /**
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
-     */
-    "report_type": "receivables_aging_v1"
-        | "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2"
-        | (string & {});
-    /**
-     * pending while Flint generates the report, then succeeded with a download or failed with a
-     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
-     * "succeeded".
-     */
-    "status": "succeeded" | (string & {});
-    /**
-     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
-     * arrival_date in this timezone.
-     */
-    "timezone": string;
-})
-    & (({
-    /** Value enum: "succeeded". */
-    "status"?: "succeeded" | (string & {});
-    /**
-     * Link to download the generated report. Present only when status is succeeded. A temporary
-     * link for downloading a generated report.
-     */
-    "download": PublicDownload;
-}));
-export type ReportSucceededEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "promotion.updated";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     "data"?: {
-        "object": ({
-            "as_of_date"?: string;
-            "created_at": string;
-            "currency": string;
-            "download"?: PublicDownload;
-            "failure_reason"?: "generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {});
-            "interval_end_at": string;
-            "interval_start_at": string;
-            "report_id": string;
-            "report_type": "receivables_aging_v1"
-                | "invoices_itemized_v1"
-                | "gift_card_liability_v1"
-                | "orders_itemized_v1"
-                | "orders_itemized_v2"
-                | "payments_itemized_v1"
-                | "balance_transactions_itemized_v1"
-                | "payouts_itemized_v1"
-                | "tax_itemized_v1"
-                | "tax_summarized_v1"
-                | "merchant_billing_itemized_v1"
-                | "tax_transactions_itemized_v1"
-                | "tax_transactions_itemized_v2"
-                | "tax_transactions_summarized_v2"
-                | (string & {});
-            "status": "pending" | "succeeded" | "failed" | (string & {});
-            "timezone": string;
-        })
-            & ((Exclude<ReportPending & object, readonly unknown[]>)
-            | (Exclude<ReportSucceeded & object, readonly unknown[]>)
-            | (Exclude<ReportFailed & object, readonly unknown[]>)
-            | (Record<string, unknown>));
+        "object": WebhookPromotion;
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
-            & (({
-            "as_of_date"?: ((string) | (null));
+            & ({
+            "application_method"?: ((PromotionApplicationMethodPreviousAttributes) | (null) | (unknown));
+            "available"?: ((boolean) | (null));
+            "codes_summary"?: ((PromotionCodesSummaryPreviousAttributes) | (null));
+            "combines_with"?: ((PromotionCombinesWithPreviousAttributes) | (null));
             "created_at"?: ((string) | (null));
-            "currency"?: ((string) | (null));
-            "download"?: ((PublicDownloadPreviousAttributes) | (null));
-            "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
-            "interval_end_at"?: ((string) | (null));
-            "interval_start_at"?: ((string) | (null));
-            "report_id"?: ((string) | (null));
-            "report_type"?: (("receivables_aging_v1"
-                | "invoices_itemized_v1"
-                | "gift_card_liability_v1"
-                | "orders_itemized_v1"
-                | "orders_itemized_v2"
-                | "payments_itemized_v1"
-                | "balance_transactions_itemized_v1"
-                | "payouts_itemized_v1"
-                | "tax_itemized_v1"
-                | "tax_summarized_v1"
-                | "merchant_billing_itemized_v1"
-                | "tax_transactions_itemized_v1"
-                | "tax_transactions_itemized_v2"
-                | "tax_transactions_summarized_v2"
+            "description"?: ((string) | (null));
+            "discount_class"?: (("order" | "line_item" | "service_charge" | (string & {})) | (null));
+            "display_name"?: ((string) | (null));
+            "eligibility_rules"?: ((PromotionRuleGroupPreviousAttributes) | (null) | (unknown));
+            "exclusivity"?: ((PromotionExclusivityPreviousAttributes) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "max_uses"?: ((number) | (null));
+            "max_uses_per_customer"?: ((number) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "name"?: ((string) | (null));
+            "promotion_id"?: ((string) | (null));
+            "redemption_type"?: (("automatic" | "code" | (string & {})) | (null));
+            "schedule"?: ((PromotionSchedulePreviousAttributes) | (null));
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            "unavailable_reason"?: (("inactive"
+                | "archived"
+                | "not_yet_started"
+                | "expired"
+                | "exhausted"
+                | "no_active_codes"
                 | (string & {}))
                 | (null));
-            "status"?: (("pending" | "succeeded" | "failed" | (string & {})) | (null));
-            "timezone"?: ((string) | (null));
-        })
-            & (((Exclude<ReportPendingPreviousAttributes & object, readonly unknown[]>)
-            | (Exclude<ReportSucceededPreviousAttributes & object, readonly unknown[]>)
-            | (Exclude<ReportFailedPreviousAttributes & object, readonly unknown[]>)
-            | (Record<string, unknown>))));
+            "updated_at"?: ((string) | (null));
+            "uses_count"?: ((number) | (null));
+            "version"?: ((number) | (null));
+        });
     };
-    "event_source"?: "merchant" | (string & {});
-    "event_type"?: "report.succeeded";
-})
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "promotion.updated";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
     & {
-    "event_type": "report.succeeded";
+    "event_type": "promotion.updated";
 });
-export type ReportSucceededPreviousAttributes = ({
-    /**
-     * Present only for receivables_aging_v1. The calendar date in timezone whose receivables are
-     * reported. anyOf[1] (Value): string. Present only for receivables_aging_v1. The calendar date
-     * in timezone whose receivables are reported. Format: date. Example: "2026-08-02". anyOf[2]
-     * (Value): null.
-     */
-    "as_of_date"?: ((string) | (null));
-    /**
-     * When the report was requested. anyOf[1] (Value): string. When the report was requested.
-     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Currency the report covers. A report never combines currencies. Uses ISO 4217 currency
-     * codes. anyOf[1] (Value): string. Currency the report covers. A report never combines
-     * currencies. Uses ISO 4217 currency codes. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * Example: "USD". anyOf[2] (Value): null.
-     */
-    "currency"?: ((string) | (null));
-    /**
-     * Link to download the generated report. Present only when status is succeeded. anyOf[1]
-     * (Value): {@link PublicDownloadPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "download"?: ((PublicDownloadPreviousAttributes) | (null));
-    /**
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[1] (Value): string.
-     * Why the report failed. Present only when status is failed: limit_exceeded when the report
-     * hit a size or time limit, data_unavailable when data it needs wasn't available yet, and
-     * generation_failed for other errors. Treat an unknown value like generation_failed. Value
-     * enum: "generation_failed", "data_unavailable", "limit_exceeded". anyOf[2] (Value): null.
-     */
-    "failure_reason"?: (("generation_failed" | "data_unavailable" | "limit_exceeded" | (string & {})) | (null));
-    /**
-     * Exclusive interval end instant. Each report type matches its own occurrence time. anyOf[1]
-     * (Value): string. Exclusive interval end instant. Each report type matches its own occurrence
-     * time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "interval_end_at"?: ((string) | (null));
-    /**
-     * Inclusive interval start instant. Each report type matches its own occurrence time. anyOf[1]
-     * (Value): string. Inclusive interval start instant. Each report type matches its own
-     * occurrence time. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "interval_start_at"?: ((string) | (null));
-    /**
-     * Stable identifier of the report. anyOf[1] (Value): string. Stable identifier of the report.
-     * pattern: ^rep_[0-9A-HJKMNP-TV-Z]{26}$. Example: "rep_01KEZF7C00M947R0GYFMT8VXKJ". anyOf[2]
-     * (Value): null.
-     */
-    "report_id"?: ((string) | (null));
-    /**
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[1] (Value): string.
-     * The report's type and column version. See the Reports guide for its columns. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[2] (Value): null.
-     */
-    "report_type"?: (("receivables_aging_v1"
-        | "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2"
-        | (string & {}))
-        | (null));
-    /**
-     * pending while Flint generates the report, then succeeded with a download or failed with a
-     * failure_reason. Flint sends report.succeeded or report.failed when it finishes. Value enum:
-     * "succeeded". anyOf[1] (Value): string. pending while Flint generates the report, then
-     * succeeded with a download or failed with a failure_reason. Flint sends report.succeeded or
-     * report.failed when it finishes. Value enum: "succeeded". anyOf[2] (Value): null.
-     */
-    "status"?: (("succeeded" | (string & {})) | (null));
-    /**
-     * IANA timezone used for timestamps and date bucketing. A payout occurs at the start of its
-     * arrival_date in this timezone. anyOf[1] (Value): string. IANA timezone used for timestamps
-     * and date bucketing. A payout occurs at the start of its arrival_date in this timezone.
-     * anyOf[2] (Value): null.
-     */
-    "timezone"?: ((string) | (null));
-})
+/**
+ * The `promotion.updated` webhook payload for the `installed_merchants` event source. Fields
+ * shared by partner webhook payloads.
+ */
+export type PromotionUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
     & ({
     /**
-     * Value enum: "succeeded". anyOf[1] (Value): string. Value enum: "succeeded". anyOf[2]
-     * (Value): null.
+     *  object (Required): {@link WebhookPromotion}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `codes`. previous_attributes (Optional): object. Previous values
+     * of changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.application_method (Optional): {@link
+     * PromotionApplicationMethodPreviousAttributes} or null. Discount effect and how it applies to
+     * eligible items or charges. previous_attributes.application_method.anyOf[1] (Value): {@link
+     * PromotionApplicationMethodPreviousAttributes}. A flat application method whose type selects
+     * its effect fields. previous_attributes.application_method.anyOf[2] (Value): null.
+     * previous_attributes.available (Optional): boolean or null. Whether the promotion can apply
+     * right now: it is active, inside its schedule, under its max_uses, and, when code-gated, has
+     * at least one redeemable code. previous_attributes.available.anyOf[1] (Value): boolean.
+     * Whether the promotion can apply right now: it is active, inside its schedule, under its
+     * max_uses, and, when code-gated, has at least one redeemable code.
+     * previous_attributes.available.anyOf[2] (Value): null. previous_attributes.codes_summary
+     * (Optional): {@link PromotionCodesSummaryPreviousAttributes} or null. Read-only rollup of
+     * this promotion's codes. Present only on code-gated promotions; automatic promotions omit it.
+     * previous_attributes.codes_summary.anyOf[1] (Value): {@link
+     * PromotionCodesSummaryPreviousAttributes}. previous_attributes.codes_summary.anyOf[2]
+     * (Value): null. previous_attributes.combines_with (Optional): {@link
+     * PromotionCombinesWithPreviousAttributes} or null. Which promotion discount classes this
+     * promotion may share an order with. Both promotions must allow each other's class. Manual
+     * discounts are ignored. See Promotion for the evaluation order.
+     * previous_attributes.combines_with.anyOf[1] (Value): {@link
+     * PromotionCombinesWithPreviousAttributes}. previous_attributes.combines_with.anyOf[2]
+     * (Value): null. previous_attributes.created_at (Optional): string or null. When the promotion
+     * was created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value):
+     * string. When the promotion was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.description (Optional): string or null. Optional description of the
+     * promotion for your own records. previous_attributes.description.anyOf[1] (Value): string.
+     * Optional description of the promotion for your own records.
+     * previous_attributes.description.anyOf[2] (Value): null. previous_attributes.discount_class
+     * (Optional): string or null. Whether the promotion discounts the order, individual line
+     * items, or service charges. Value enum: "order", "line_item", "service_charge".
+     * previous_attributes.discount_class.anyOf[1] (Value): string. Whether the promotion discounts
+     * the order, individual line items, or service charges. Value enum: "order", "line_item",
+     * "service_charge". previous_attributes.discount_class.anyOf[2] (Value): null.
+     * previous_attributes.display_name (Optional): string or null. Buyer-facing promotion name
+     * shown in checkout and order discount surfaces. previous_attributes.display_name.anyOf[1]
+     * (Value): string. Buyer-facing promotion name shown in checkout and order discount surfaces.
+     * previous_attributes.display_name.anyOf[2] (Value): null.
+     * previous_attributes.eligibility_rules (Optional): {@link
+     * PromotionRuleGroupPreviousAttributes} or null. Conditions an order must satisfy for the
+     * promotion to apply. Omitted when the promotion has no eligibility conditions.
+     * previous_attributes.eligibility_rules.anyOf[1] (Value): {@link
+     * PromotionRuleGroupPreviousAttributes}. A rule group is an object with exactly one nonempty
+     * all (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key
+     * are invalid. Omit the field for no rules, or send null where the field is clearable.
+     * Responses list rules before nested groups. Under any, a nested group containing only one
+     * rule reads back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups. previous_attributes.eligibility_rules.anyOf[2]
+     * (Value): null. previous_attributes.exclusivity (Optional): {@link
+     * PromotionExclusivityPreviousAttributes} or null. Optional group and priority used to choose
+     * one promotion from competing promotions in the same group. See Promotion for the evaluation
+     * order. previous_attributes.exclusivity.anyOf[1] (Value): {@link
+     * PromotionExclusivityPreviousAttributes}. previous_attributes.exclusivity.anyOf[2] (Value):
+     * null. previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.max_uses (Optional): integer or null. Maximum number of redemptions
+     * across all codes and automatic applications. Omitted when there is no redemption limit.
+     * previous_attributes.max_uses.anyOf[1] (Value): integer. Maximum number of redemptions across
+     * all codes and automatic applications. Omitted when there is no redemption limit. Format:
+     * int64. previous_attributes.max_uses.anyOf[2] (Value): null.
+     * previous_attributes.max_uses_per_customer (Optional): integer or null. Maximum reserved and
+     * redeemed uses per identified customer across every code and automatic or ID-based
+     * application. Checked atomically when payment starts. Failed, canceled, or expired attempts
+     * release their reservation; refunds do not restore uses. Counts only within the same merchant
+     * and environment; live and test mode are separate. Without an identified customer, returns
+     * 409 PROMOTION_DECLINED with reason customer_required. Null when there is no per-customer
+     * limit. previous_attributes.max_uses_per_customer.anyOf[1] (Value): integer. Maximum reserved
+     * and redeemed uses per identified customer across every code and automatic or ID-based
+     * application. Checked atomically when payment starts. Failed, canceled, or expired attempts
+     * release their reservation; refunds do not restore uses. Counts only within the same merchant
+     * and environment; live and test mode are separate. Without an identified customer, returns
+     * 409 PROMOTION_DECLINED with reason customer_required. Null when there is no per-customer
+     * limit. Format: int64. minimum: 1. previous_attributes.max_uses_per_customer.anyOf[2]
+     * (Value): null. previous_attributes.merchant_id (Optional): string or null. Identifier of the
+     * merchant that owns the promotion. previous_attributes.merchant_id.anyOf[1] (Value): string.
+     * Identifier of the merchant that owns the promotion. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.metadata (Optional): {@link MetadataMap} or null. Key-value data you
+     * attach to the promotion. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
+     * string or null. Internal promotion name for dashboards, searching, and reporting.
+     * previous_attributes.name.anyOf[1] (Value): string. Internal promotion name for dashboards,
+     * searching, and reporting. previous_attributes.name.anyOf[2] (Value): null.
+     * previous_attributes.promotion_id (Optional): string or null. Unique identifier for the
+     * promotion. previous_attributes.promotion_id.anyOf[1] (Value): string. Unique identifier for
+     * the promotion. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     * previous_attributes.promotion_id.anyOf[2] (Value): null. previous_attributes.redemption_type
+     * (Optional): string or null. Whether the promotion applies automatically when its rules match
+     * or requires a promotion code. Value enum: "automatic", "code".
+     * previous_attributes.redemption_type.anyOf[1] (Value): string. Whether the promotion applies
+     * automatically when its rules match or requires a promotion code. Value enum: "automatic",
+     * "code". previous_attributes.redemption_type.anyOf[2] (Value): null.
+     * previous_attributes.schedule (Optional): {@link PromotionSchedulePreviousAttributes} or
+     * null. Optional start and end times that limit when the promotion can apply.
+     * previous_attributes.schedule.anyOf[1] (Value): {@link PromotionSchedulePreviousAttributes}.
+     * previous_attributes.schedule.anyOf[2] (Value): null. previous_attributes.status (Optional):
+     * string or null. Lifecycle status. Set active or inactive with PATCH; DELETE sets archived.
+     * An active promotion can still be unavailable: read available. Value enum: "active",
+     * "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string. Lifecycle
+     * status. Set active or inactive with PATCH; DELETE sets archived. An active promotion can
+     * still be unavailable: read available. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.unavailable_reason
+     * (Optional): string or null. Why available is false. Present only when available is false.
+     * Value enum: "inactive", "archived", "not_yet_started", "expired", "exhausted",
+     * "no_active_codes". previous_attributes.unavailable_reason.anyOf[1] (Value): string. Why
+     * available is false. Present only when available is false. Value enum: "inactive",
+     * "archived", "not_yet_started", "expired", "exhausted", "no_active_codes".
+     * previous_attributes.unavailable_reason.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the promotion was last
+     * updated, as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string.
+     * When the promotion was last updated, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
+     * previous_attributes.uses_count (Optional): integer or null. Number of times the promotion
+     * has been redeemed. previous_attributes.uses_count.anyOf[1] (Value): integer. Number of times
+     * the promotion has been redeemed. Format: int64. previous_attributes.uses_count.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Persisted
+     * owned-state version. Clock-based availability and expanded resources do not advance this
+     * counter. previous_attributes.version.anyOf[1] (Value): integer. Persisted owned-state
+     * version. Clock-based availability and expanded resources do not advance this counter.
+     * Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
      */
-    "status"?: (("succeeded" | (string & {})) | (null));
+    "data"?: {
+        /** The resource snapshot, without expansions. Webhooks omit these fields: `codes`. */
+        "object": WebhookPromotion;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. application_method (Optional): {@link
+         * PromotionApplicationMethodPreviousAttributes} or null. Discount effect and how it
+         * applies to eligible items or charges. application_method.anyOf[1] (Value): {@link
+         * PromotionApplicationMethodPreviousAttributes}. A flat application method whose type
+         * selects its effect fields. application_method.anyOf[2] (Value): null. available
+         * (Optional): boolean or null. Whether the promotion can apply right now: it is active,
+         * inside its schedule, under its max_uses, and, when code-gated, has at least one
+         * redeemable code. available.anyOf[1] (Value): boolean. Whether the promotion can apply
+         * right now: it is active, inside its schedule, under its max_uses, and, when code-gated,
+         * has at least one redeemable code. available.anyOf[2] (Value): null. codes_summary
+         * (Optional): {@link PromotionCodesSummaryPreviousAttributes} or null. Read-only rollup of
+         * this promotion's codes. Present only on code-gated promotions; automatic promotions omit
+         * it. codes_summary.anyOf[1] (Value): {@link PromotionCodesSummaryPreviousAttributes}.
+         * codes_summary.anyOf[2] (Value): null. combines_with (Optional): {@link
+         * PromotionCombinesWithPreviousAttributes} or null. Which promotion discount classes this
+         * promotion may share an order with. Both promotions must allow each other's class. Manual
+         * discounts are ignored. See Promotion for the evaluation order. combines_with.anyOf[1]
+         * (Value): {@link PromotionCombinesWithPreviousAttributes}. combines_with.anyOf[2]
+         * (Value): null. created_at (Optional): string or null. When the promotion was created, as
+         * an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When the promotion was
+         * created, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. description (Optional): string or null. Optional
+         * description of the promotion for your own records. description.anyOf[1] (Value): string.
+         * Optional description of the promotion for your own records. description.anyOf[2]
+         * (Value): null. discount_class (Optional): string or null. Whether the promotion
+         * discounts the order, individual line items, or service charges. Value enum: "order",
+         * "line_item", "service_charge". discount_class.anyOf[1] (Value): string. Whether the
+         * promotion discounts the order, individual line items, or service charges. Value enum:
+         * "order", "line_item", "service_charge". discount_class.anyOf[2] (Value): null.
+         * display_name (Optional): string or null. Buyer-facing promotion name shown in checkout
+         * and order discount surfaces. display_name.anyOf[1] (Value): string. Buyer-facing
+         * promotion name shown in checkout and order discount surfaces. display_name.anyOf[2]
+         * (Value): null. eligibility_rules (Optional): {@link
+         * PromotionRuleGroupPreviousAttributes} or null. Conditions an order must satisfy for the
+         * promotion to apply. Omitted when the promotion has no eligibility conditions.
+         * eligibility_rules.anyOf[1] (Value): {@link PromotionRuleGroupPreviousAttributes}. A rule
+         * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+         * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
+         * rules, or send null where the field is clearable. Responses list rules before nested
+         * groups. Under any, a nested group containing only one rule reads back as that rule.
+         * Under all, nested groups keep their boundaries to preserve matched_items.subtotal scope.
+         * These deterministic normalizations stabilize after one round trip.
+         * matched_items.subtotal sums the line items matched by the line_item.* rules in the same
+         * all group, including its nested groups. eligibility_rules.anyOf[2] (Value): null.
+         * exclusivity (Optional): {@link PromotionExclusivityPreviousAttributes} or null. Optional
+         * group and priority used to choose one promotion from competing promotions in the same
+         * group. See Promotion for the evaluation order. exclusivity.anyOf[1] (Value): {@link
+         * PromotionExclusivityPreviousAttributes}. exclusivity.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. max_uses
+         * (Optional): integer or null. Maximum number of redemptions across all codes and
+         * automatic applications. Omitted when there is no redemption limit. max_uses.anyOf[1]
+         * (Value): integer. Maximum number of redemptions across all codes and automatic
+         * applications. Omitted when there is no redemption limit. Format: int64.
+         * max_uses.anyOf[2] (Value): null. max_uses_per_customer (Optional): integer or null.
+         * Maximum reserved and redeemed uses per identified customer across every code and
+         * automatic or ID-based application. Checked atomically when payment starts. Failed,
+         * canceled, or expired attempts release their reservation; refunds do not restore uses.
+         * Counts only within the same merchant and environment; live and test mode are separate.
+         * Without an identified customer, returns 409 PROMOTION_DECLINED with reason
+         * customer_required. Null when there is no per-customer limit.
+         * max_uses_per_customer.anyOf[1] (Value): integer. Maximum reserved and redeemed uses per
+         * identified customer across every code and automatic or ID-based application. Checked
+         * atomically when payment starts. Failed, canceled, or expired attempts release their
+         * reservation; refunds do not restore uses. Counts only within the same merchant and
+         * environment; live and test mode are separate. Without an identified customer, returns
+         * 409 PROMOTION_DECLINED with reason customer_required. Null when there is no per-customer
+         * limit. Format: int64. minimum: 1. max_uses_per_customer.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. Identifier of the merchant that owns the
+         * promotion. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
+         * the promotion. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
+         * null. metadata (Optional): {@link MetadataMap} or null. Key-value data you attach to the
+         * promotion. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
+         * null. name (Optional): string or null. Internal promotion name for dashboards,
+         * searching, and reporting. name.anyOf[1] (Value): string. Internal promotion name for
+         * dashboards, searching, and reporting. name.anyOf[2] (Value): null. promotion_id
+         * (Optional): string or null. Unique identifier for the promotion. promotion_id.anyOf[1]
+         * (Value): string. Unique identifier for the promotion. Example:
+         * "promo_01KEZF7C00QQ8EZ74BDYSZ315V". promotion_id.anyOf[2] (Value): null. redemption_type
+         * (Optional): string or null. Whether the promotion applies automatically when its rules
+         * match or requires a promotion code. Value enum: "automatic", "code".
+         * redemption_type.anyOf[1] (Value): string. Whether the promotion applies automatically
+         * when its rules match or requires a promotion code. Value enum: "automatic", "code".
+         * redemption_type.anyOf[2] (Value): null. schedule (Optional): {@link
+         * PromotionSchedulePreviousAttributes} or null. Optional start and end times that limit
+         * when the promotion can apply. schedule.anyOf[1] (Value): {@link
+         * PromotionSchedulePreviousAttributes}. schedule.anyOf[2] (Value): null. status
+         * (Optional): string or null. Lifecycle status. Set active or inactive with PATCH; DELETE
+         * sets archived. An active promotion can still be unavailable: read available. Value enum:
+         * "active", "inactive", "archived". status.anyOf[1] (Value): string. Lifecycle status. Set
+         * active or inactive with PATCH; DELETE sets archived. An active promotion can still be
+         * unavailable: read available. Value enum: "active", "inactive", "archived".
+         * status.anyOf[2] (Value): null. unavailable_reason (Optional): string or null. Why
+         * available is false. Present only when available is false. Value enum: "inactive",
+         * "archived", "not_yet_started", "expired", "exhausted", "no_active_codes".
+         * unavailable_reason.anyOf[1] (Value): string. Why available is false. Present only when
+         * available is false. Value enum: "inactive", "archived", "not_yet_started", "expired",
+         * "exhausted", "no_active_codes". unavailable_reason.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. When the promotion was last updated, as an RFC3339
+         * timestamp. updated_at.anyOf[1] (Value): string. When the promotion was last updated, as
+         * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. uses_count (Optional): integer or null. Number of
+         * times the promotion has been redeemed. uses_count.anyOf[1] (Value): integer. Number of
+         * times the promotion has been redeemed. Format: int64. uses_count.anyOf[2] (Value): null.
+         * version (Optional): integer or null. Persisted owned-state version. Clock-based
+         * availability and expanded resources do not advance this counter. version.anyOf[1]
+         * (Value): integer. Persisted owned-state version. Clock-based availability and expanded
+         * resources do not advance this counter. Format: uint64. minimum: 1. version.anyOf[2]
+         * (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Discount effect and how it applies to eligible items or charges. anyOf[1] (Value):
+             * {@link PromotionApplicationMethodPreviousAttributes}. A flat application method
+             * whose type selects its effect fields. anyOf[2] (Value): null.
+             */
+            "application_method"?: ((PromotionApplicationMethodPreviousAttributes) | (null) | (unknown));
+            /**
+             * Whether the promotion can apply right now: it is active, inside its schedule, under
+             * its max_uses, and, when code-gated, has at least one redeemable code. anyOf[1]
+             * (Value): boolean. Whether the promotion can apply right now: it is active, inside
+             * its schedule, under its max_uses, and, when code-gated, has at least one redeemable
+             * code. anyOf[2] (Value): null.
+             */
+            "available"?: ((boolean) | (null));
+            /**
+             * Read-only rollup of this promotion's codes. Present only on code-gated promotions;
+             * automatic promotions omit it. anyOf[1] (Value): {@link
+             * PromotionCodesSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "codes_summary"?: ((PromotionCodesSummaryPreviousAttributes) | (null));
+            /**
+             * Which promotion discount classes this promotion may share an order with. Both
+             * promotions must allow each other's class. Manual discounts are ignored. See
+             * Promotion for the evaluation order. anyOf[1] (Value): {@link
+             * PromotionCombinesWithPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "combines_with"?: ((PromotionCombinesWithPreviousAttributes) | (null));
+            /**
+             * When the promotion was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When the promotion was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Optional description of the promotion for your own records. anyOf[1] (Value):
+             * string. Optional description of the promotion for your own records. anyOf[2]
+             * (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Whether the promotion discounts the order, individual line items, or service
+             * charges. Value enum: "order", "line_item", "service_charge". anyOf[1] (Value):
+             * string. Whether the promotion discounts the order, individual line items, or service
+             * charges. Value enum: "order", "line_item", "service_charge". anyOf[2] (Value): null.
+             */
+            "discount_class"?: (("order" | "line_item" | "service_charge" | (string & {})) | (null));
+            /**
+             * Buyer-facing promotion name shown in checkout and order discount surfaces. anyOf[1]
+             * (Value): string. Buyer-facing promotion name shown in checkout and order discount
+             * surfaces. anyOf[2] (Value): null.
+             */
+            "display_name"?: ((string) | (null));
+            /**
+             * Conditions an order must satisfy for the promotion to apply. Omitted when the
+             * promotion has no eligibility conditions. anyOf[1] (Value): {@link
+             * PromotionRuleGroupPreviousAttributes}. A rule group is an object with exactly one
+             * nonempty all (AND) or any (OR) array of rules or nested groups. Arrays, empty
+             * groups, and a rules key are invalid. Omit the field for no rules, or send null where
+             * the field is clearable. Responses list rules before nested groups. Under any, a
+             * nested group containing only one rule reads back as that rule. Under all, nested
+             * groups keep their boundaries to preserve matched_items.subtotal scope. These
+             * deterministic normalizations stabilize after one round trip. matched_items.subtotal
+             * sums the line items matched by the line_item.* rules in the same all group,
+             * including its nested groups. anyOf[2] (Value): null.
+             */
+            "eligibility_rules"?: ((PromotionRuleGroupPreviousAttributes) | (null) | (unknown));
+            /**
+             * Optional group and priority used to choose one promotion from competing promotions
+             * in the same group. See Promotion for the evaluation order. anyOf[1] (Value): {@link
+             * PromotionExclusivityPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "exclusivity"?: ((PromotionExclusivityPreviousAttributes) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Maximum number of redemptions across all codes and automatic applications. Omitted
+             * when there is no redemption limit. anyOf[1] (Value): integer. Maximum number of
+             * redemptions across all codes and automatic applications. Omitted when there is no
+             * redemption limit. Format: int64. anyOf[2] (Value): null.
+             */
+            "max_uses"?: ((number) | (null));
+            /**
+             * Maximum reserved and redeemed uses per identified customer across every code and
+             * automatic or ID-based application. Checked atomically when payment starts. Failed,
+             * canceled, or expired attempts release their reservation; refunds do not restore
+             * uses. Counts only within the same merchant and environment; live and test mode are
+             * separate. Without an identified customer, returns 409 PROMOTION_DECLINED with reason
+             * customer_required. Null when there is no per-customer limit. anyOf[1] (Value):
+             * integer. Maximum reserved and redeemed uses per identified customer across every
+             * code and automatic or ID-based application. Checked atomically when payment starts.
+             * Failed, canceled, or expired attempts release their reservation; refunds do not
+             * restore uses. Counts only within the same merchant and environment; live and test
+             * mode are separate. Without an identified customer, returns 409 PROMOTION_DECLINED
+             * with reason customer_required. Null when there is no per-customer limit. Format:
+             * int64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "max_uses_per_customer"?: ((number) | (null));
+            /**
+             * Identifier of the merchant that owns the promotion. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns the promotion. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Key-value data you attach to the promotion. anyOf[1] (Value): {@link MetadataMap}.
+             * anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Internal promotion name for dashboards, searching, and reporting. anyOf[1] (Value):
+             * string. Internal promotion name for dashboards, searching, and reporting. anyOf[2]
+             * (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Unique identifier for the promotion. anyOf[1] (Value): string. Unique identifier for
+             * the promotion. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V". anyOf[2] (Value): null.
+             */
+            "promotion_id"?: ((string) | (null));
+            /**
+             * Whether the promotion applies automatically when its rules match or requires a
+             * promotion code. Value enum: "automatic", "code". anyOf[1] (Value): string. Whether
+             * the promotion applies automatically when its rules match or requires a promotion
+             * code. Value enum: "automatic", "code". anyOf[2] (Value): null.
+             */
+            "redemption_type"?: (("automatic" | "code" | (string & {})) | (null));
+            /**
+             * Optional start and end times that limit when the promotion can apply. anyOf[1]
+             * (Value): {@link PromotionSchedulePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "schedule"?: ((PromotionSchedulePreviousAttributes) | (null));
+            /**
+             * Lifecycle status. Set active or inactive with PATCH; DELETE sets archived. An active
+             * promotion can still be unavailable: read available. Value enum: "active",
+             * "inactive", "archived". anyOf[1] (Value): string. Lifecycle status. Set active or
+             * inactive with PATCH; DELETE sets archived. An active promotion can still be
+             * unavailable: read available. Value enum: "active", "inactive", "archived". anyOf[2]
+             * (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * Why available is false. Present only when available is false. Value enum:
+             * "inactive", "archived", "not_yet_started", "expired", "exhausted",
+             * "no_active_codes". anyOf[1] (Value): string. Why available is false. Present only
+             * when available is false. Value enum: "inactive", "archived", "not_yet_started",
+             * "expired", "exhausted", "no_active_codes". anyOf[2] (Value): null.
+             */
+            "unavailable_reason"?: (("inactive"
+                | "archived"
+                | "not_yet_started"
+                | "expired"
+                | "exhausted"
+                | "no_active_codes"
+                | (string & {}))
+                | (null));
+            /**
+             * When the promotion was last updated, as an RFC3339 timestamp. anyOf[1] (Value):
+             * string. When the promotion was last updated, as an RFC3339 timestamp. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Number of times the promotion has been redeemed. anyOf[1] (Value): integer. Number
+             * of times the promotion has been redeemed. Format: int64. anyOf[2] (Value): null.
+             */
+            "uses_count"?: ((number) | (null));
+            /**
+             * Persisted owned-state version. Clock-based availability and expanded resources do
+             * not advance this counter. anyOf[1] (Value): integer. Persisted owned-state version.
+             * Clock-based availability and expanded resources do not advance this counter. Format:
+             * uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "promotion.updated". */
+    "event_type"?: "promotion.updated";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
 });
-export type ReportsCreateParams = (CreateReportRequestInput);
-export type ReportsGetParams = {};
-export type ReportsListParams = {
+/**
+ * The `promotion.updated` webhook payload for the `merchant` event source. Fields shared by
+ * merchant webhook payloads.
+ */
+export type PromotionUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): {@link WebhookPromotion}. The resource snapshot, without expansions.
+     * Webhooks omit these fields: `codes`. previous_attributes (Optional): object. Previous values
+     * of changed top-level fields in data.object, at this delivery's API version. Nested changes
+     * include the whole previous top-level value. A value is null when the field was absent before
+     * the change. Omitted when Flint did not record the previous state, including synthetic test
+     * events. previous_attributes.application_method (Optional): {@link
+     * PromotionApplicationMethodPreviousAttributes} or null. Discount effect and how it applies to
+     * eligible items or charges. previous_attributes.application_method.anyOf[1] (Value): {@link
+     * PromotionApplicationMethodPreviousAttributes}. A flat application method whose type selects
+     * its effect fields. previous_attributes.application_method.anyOf[2] (Value): null.
+     * previous_attributes.available (Optional): boolean or null. Whether the promotion can apply
+     * right now: it is active, inside its schedule, under its max_uses, and, when code-gated, has
+     * at least one redeemable code. previous_attributes.available.anyOf[1] (Value): boolean.
+     * Whether the promotion can apply right now: it is active, inside its schedule, under its
+     * max_uses, and, when code-gated, has at least one redeemable code.
+     * previous_attributes.available.anyOf[2] (Value): null. previous_attributes.codes_summary
+     * (Optional): {@link PromotionCodesSummaryPreviousAttributes} or null. Read-only rollup of
+     * this promotion's codes. Present only on code-gated promotions; automatic promotions omit it.
+     * previous_attributes.codes_summary.anyOf[1] (Value): {@link
+     * PromotionCodesSummaryPreviousAttributes}. previous_attributes.codes_summary.anyOf[2]
+     * (Value): null. previous_attributes.combines_with (Optional): {@link
+     * PromotionCombinesWithPreviousAttributes} or null. Which promotion discount classes this
+     * promotion may share an order with. Both promotions must allow each other's class. Manual
+     * discounts are ignored. See Promotion for the evaluation order.
+     * previous_attributes.combines_with.anyOf[1] (Value): {@link
+     * PromotionCombinesWithPreviousAttributes}. previous_attributes.combines_with.anyOf[2]
+     * (Value): null. previous_attributes.created_at (Optional): string or null. When the promotion
+     * was created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value):
+     * string. When the promotion was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
+     * previous_attributes.description (Optional): string or null. Optional description of the
+     * promotion for your own records. previous_attributes.description.anyOf[1] (Value): string.
+     * Optional description of the promotion for your own records.
+     * previous_attributes.description.anyOf[2] (Value): null. previous_attributes.discount_class
+     * (Optional): string or null. Whether the promotion discounts the order, individual line
+     * items, or service charges. Value enum: "order", "line_item", "service_charge".
+     * previous_attributes.discount_class.anyOf[1] (Value): string. Whether the promotion discounts
+     * the order, individual line items, or service charges. Value enum: "order", "line_item",
+     * "service_charge". previous_attributes.discount_class.anyOf[2] (Value): null.
+     * previous_attributes.display_name (Optional): string or null. Buyer-facing promotion name
+     * shown in checkout and order discount surfaces. previous_attributes.display_name.anyOf[1]
+     * (Value): string. Buyer-facing promotion name shown in checkout and order discount surfaces.
+     * previous_attributes.display_name.anyOf[2] (Value): null.
+     * previous_attributes.eligibility_rules (Optional): {@link
+     * PromotionRuleGroupPreviousAttributes} or null. Conditions an order must satisfy for the
+     * promotion to apply. Omitted when the promotion has no eligibility conditions.
+     * previous_attributes.eligibility_rules.anyOf[1] (Value): {@link
+     * PromotionRuleGroupPreviousAttributes}. A rule group is an object with exactly one nonempty
+     * all (AND) or any (OR) array of rules or nested groups. Arrays, empty groups, and a rules key
+     * are invalid. Omit the field for no rules, or send null where the field is clearable.
+     * Responses list rules before nested groups. Under any, a nested group containing only one
+     * rule reads back as that rule. Under all, nested groups keep their boundaries to preserve
+     * matched_items.subtotal scope. These deterministic normalizations stabilize after one round
+     * trip. matched_items.subtotal sums the line items matched by the line_item.* rules in the
+     * same all group, including its nested groups. previous_attributes.eligibility_rules.anyOf[2]
+     * (Value): null. previous_attributes.exclusivity (Optional): {@link
+     * PromotionExclusivityPreviousAttributes} or null. Optional group and priority used to choose
+     * one promotion from competing promotions in the same group. See Promotion for the evaluation
+     * order. previous_attributes.exclusivity.anyOf[1] (Value): {@link
+     * PromotionExclusivityPreviousAttributes}. previous_attributes.exclusivity.anyOf[2] (Value):
+     * null. previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.max_uses (Optional): integer or null. Maximum number of redemptions
+     * across all codes and automatic applications. Omitted when there is no redemption limit.
+     * previous_attributes.max_uses.anyOf[1] (Value): integer. Maximum number of redemptions across
+     * all codes and automatic applications. Omitted when there is no redemption limit. Format:
+     * int64. previous_attributes.max_uses.anyOf[2] (Value): null.
+     * previous_attributes.max_uses_per_customer (Optional): integer or null. Maximum reserved and
+     * redeemed uses per identified customer across every code and automatic or ID-based
+     * application. Checked atomically when payment starts. Failed, canceled, or expired attempts
+     * release their reservation; refunds do not restore uses. Counts only within the same merchant
+     * and environment; live and test mode are separate. Without an identified customer, returns
+     * 409 PROMOTION_DECLINED with reason customer_required. Null when there is no per-customer
+     * limit. previous_attributes.max_uses_per_customer.anyOf[1] (Value): integer. Maximum reserved
+     * and redeemed uses per identified customer across every code and automatic or ID-based
+     * application. Checked atomically when payment starts. Failed, canceled, or expired attempts
+     * release their reservation; refunds do not restore uses. Counts only within the same merchant
+     * and environment; live and test mode are separate. Without an identified customer, returns
+     * 409 PROMOTION_DECLINED with reason customer_required. Null when there is no per-customer
+     * limit. Format: int64. minimum: 1. previous_attributes.max_uses_per_customer.anyOf[2]
+     * (Value): null. previous_attributes.merchant_id (Optional): string or null. Identifier of the
+     * merchant that owns the promotion. previous_attributes.merchant_id.anyOf[1] (Value): string.
+     * Identifier of the merchant that owns the promotion. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". previous_attributes.merchant_id.anyOf[2] (Value): null.
+     * previous_attributes.metadata (Optional): {@link MetadataMap} or null. Key-value data you
+     * attach to the promotion. previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
+     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.name (Optional):
+     * string or null. Internal promotion name for dashboards, searching, and reporting.
+     * previous_attributes.name.anyOf[1] (Value): string. Internal promotion name for dashboards,
+     * searching, and reporting. previous_attributes.name.anyOf[2] (Value): null.
+     * previous_attributes.promotion_id (Optional): string or null. Unique identifier for the
+     * promotion. previous_attributes.promotion_id.anyOf[1] (Value): string. Unique identifier for
+     * the promotion. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V".
+     * previous_attributes.promotion_id.anyOf[2] (Value): null. previous_attributes.redemption_type
+     * (Optional): string or null. Whether the promotion applies automatically when its rules match
+     * or requires a promotion code. Value enum: "automatic", "code".
+     * previous_attributes.redemption_type.anyOf[1] (Value): string. Whether the promotion applies
+     * automatically when its rules match or requires a promotion code. Value enum: "automatic",
+     * "code". previous_attributes.redemption_type.anyOf[2] (Value): null.
+     * previous_attributes.schedule (Optional): {@link PromotionSchedulePreviousAttributes} or
+     * null. Optional start and end times that limit when the promotion can apply.
+     * previous_attributes.schedule.anyOf[1] (Value): {@link PromotionSchedulePreviousAttributes}.
+     * previous_attributes.schedule.anyOf[2] (Value): null. previous_attributes.status (Optional):
+     * string or null. Lifecycle status. Set active or inactive with PATCH; DELETE sets archived.
+     * An active promotion can still be unavailable: read available. Value enum: "active",
+     * "inactive", "archived". previous_attributes.status.anyOf[1] (Value): string. Lifecycle
+     * status. Set active or inactive with PATCH; DELETE sets archived. An active promotion can
+     * still be unavailable: read available. Value enum: "active", "inactive", "archived".
+     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.unavailable_reason
+     * (Optional): string or null. Why available is false. Present only when available is false.
+     * Value enum: "inactive", "archived", "not_yet_started", "expired", "exhausted",
+     * "no_active_codes". previous_attributes.unavailable_reason.anyOf[1] (Value): string. Why
+     * available is false. Present only when available is false. Value enum: "inactive",
+     * "archived", "not_yet_started", "expired", "exhausted", "no_active_codes".
+     * previous_attributes.unavailable_reason.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the promotion was last
+     * updated, as an RFC3339 timestamp. previous_attributes.updated_at.anyOf[1] (Value): string.
+     * When the promotion was last updated, as an RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
+     * previous_attributes.uses_count (Optional): integer or null. Number of times the promotion
+     * has been redeemed. previous_attributes.uses_count.anyOf[1] (Value): integer. Number of times
+     * the promotion has been redeemed. Format: int64. previous_attributes.uses_count.anyOf[2]
+     * (Value): null. previous_attributes.version (Optional): integer or null. Persisted
+     * owned-state version. Clock-based availability and expanded resources do not advance this
+     * counter. previous_attributes.version.anyOf[1] (Value): integer. Persisted owned-state
+     * version. Clock-based availability and expanded resources do not advance this counter.
+     * Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value): null.
+     */
+    "data"?: {
+        /** The resource snapshot, without expansions. Webhooks omit these fields: `codes`. */
+        "object": WebhookPromotion;
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. application_method (Optional): {@link
+         * PromotionApplicationMethodPreviousAttributes} or null. Discount effect and how it
+         * applies to eligible items or charges. application_method.anyOf[1] (Value): {@link
+         * PromotionApplicationMethodPreviousAttributes}. A flat application method whose type
+         * selects its effect fields. application_method.anyOf[2] (Value): null. available
+         * (Optional): boolean or null. Whether the promotion can apply right now: it is active,
+         * inside its schedule, under its max_uses, and, when code-gated, has at least one
+         * redeemable code. available.anyOf[1] (Value): boolean. Whether the promotion can apply
+         * right now: it is active, inside its schedule, under its max_uses, and, when code-gated,
+         * has at least one redeemable code. available.anyOf[2] (Value): null. codes_summary
+         * (Optional): {@link PromotionCodesSummaryPreviousAttributes} or null. Read-only rollup of
+         * this promotion's codes. Present only on code-gated promotions; automatic promotions omit
+         * it. codes_summary.anyOf[1] (Value): {@link PromotionCodesSummaryPreviousAttributes}.
+         * codes_summary.anyOf[2] (Value): null. combines_with (Optional): {@link
+         * PromotionCombinesWithPreviousAttributes} or null. Which promotion discount classes this
+         * promotion may share an order with. Both promotions must allow each other's class. Manual
+         * discounts are ignored. See Promotion for the evaluation order. combines_with.anyOf[1]
+         * (Value): {@link PromotionCombinesWithPreviousAttributes}. combines_with.anyOf[2]
+         * (Value): null. created_at (Optional): string or null. When the promotion was created, as
+         * an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When the promotion was
+         * created, as an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. description (Optional): string or null. Optional
+         * description of the promotion for your own records. description.anyOf[1] (Value): string.
+         * Optional description of the promotion for your own records. description.anyOf[2]
+         * (Value): null. discount_class (Optional): string or null. Whether the promotion
+         * discounts the order, individual line items, or service charges. Value enum: "order",
+         * "line_item", "service_charge". discount_class.anyOf[1] (Value): string. Whether the
+         * promotion discounts the order, individual line items, or service charges. Value enum:
+         * "order", "line_item", "service_charge". discount_class.anyOf[2] (Value): null.
+         * display_name (Optional): string or null. Buyer-facing promotion name shown in checkout
+         * and order discount surfaces. display_name.anyOf[1] (Value): string. Buyer-facing
+         * promotion name shown in checkout and order discount surfaces. display_name.anyOf[2]
+         * (Value): null. eligibility_rules (Optional): {@link
+         * PromotionRuleGroupPreviousAttributes} or null. Conditions an order must satisfy for the
+         * promotion to apply. Omitted when the promotion has no eligibility conditions.
+         * eligibility_rules.anyOf[1] (Value): {@link PromotionRuleGroupPreviousAttributes}. A rule
+         * group is an object with exactly one nonempty all (AND) or any (OR) array of rules or
+         * nested groups. Arrays, empty groups, and a rules key are invalid. Omit the field for no
+         * rules, or send null where the field is clearable. Responses list rules before nested
+         * groups. Under any, a nested group containing only one rule reads back as that rule.
+         * Under all, nested groups keep their boundaries to preserve matched_items.subtotal scope.
+         * These deterministic normalizations stabilize after one round trip.
+         * matched_items.subtotal sums the line items matched by the line_item.* rules in the same
+         * all group, including its nested groups. eligibility_rules.anyOf[2] (Value): null.
+         * exclusivity (Optional): {@link PromotionExclusivityPreviousAttributes} or null. Optional
+         * group and priority used to choose one promotion from competing promotions in the same
+         * group. See Promotion for the evaluation order. exclusivity.anyOf[1] (Value): {@link
+         * PromotionExclusivityPreviousAttributes}. exclusivity.anyOf[2] (Value): null.
+         * external_reference_id (Optional): string or null. Caller-owned identifier for this
+         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. max_uses
+         * (Optional): integer or null. Maximum number of redemptions across all codes and
+         * automatic applications. Omitted when there is no redemption limit. max_uses.anyOf[1]
+         * (Value): integer. Maximum number of redemptions across all codes and automatic
+         * applications. Omitted when there is no redemption limit. Format: int64.
+         * max_uses.anyOf[2] (Value): null. max_uses_per_customer (Optional): integer or null.
+         * Maximum reserved and redeemed uses per identified customer across every code and
+         * automatic or ID-based application. Checked atomically when payment starts. Failed,
+         * canceled, or expired attempts release their reservation; refunds do not restore uses.
+         * Counts only within the same merchant and environment; live and test mode are separate.
+         * Without an identified customer, returns 409 PROMOTION_DECLINED with reason
+         * customer_required. Null when there is no per-customer limit.
+         * max_uses_per_customer.anyOf[1] (Value): integer. Maximum reserved and redeemed uses per
+         * identified customer across every code and automatic or ID-based application. Checked
+         * atomically when payment starts. Failed, canceled, or expired attempts release their
+         * reservation; refunds do not restore uses. Counts only within the same merchant and
+         * environment; live and test mode are separate. Without an identified customer, returns
+         * 409 PROMOTION_DECLINED with reason customer_required. Null when there is no per-customer
+         * limit. Format: int64. minimum: 1. max_uses_per_customer.anyOf[2] (Value): null.
+         * merchant_id (Optional): string or null. Identifier of the merchant that owns the
+         * promotion. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
+         * the promotion. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
+         * null. metadata (Optional): {@link MetadataMap} or null. Key-value data you attach to the
+         * promotion. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
+         * null. name (Optional): string or null. Internal promotion name for dashboards,
+         * searching, and reporting. name.anyOf[1] (Value): string. Internal promotion name for
+         * dashboards, searching, and reporting. name.anyOf[2] (Value): null. promotion_id
+         * (Optional): string or null. Unique identifier for the promotion. promotion_id.anyOf[1]
+         * (Value): string. Unique identifier for the promotion. Example:
+         * "promo_01KEZF7C00QQ8EZ74BDYSZ315V". promotion_id.anyOf[2] (Value): null. redemption_type
+         * (Optional): string or null. Whether the promotion applies automatically when its rules
+         * match or requires a promotion code. Value enum: "automatic", "code".
+         * redemption_type.anyOf[1] (Value): string. Whether the promotion applies automatically
+         * when its rules match or requires a promotion code. Value enum: "automatic", "code".
+         * redemption_type.anyOf[2] (Value): null. schedule (Optional): {@link
+         * PromotionSchedulePreviousAttributes} or null. Optional start and end times that limit
+         * when the promotion can apply. schedule.anyOf[1] (Value): {@link
+         * PromotionSchedulePreviousAttributes}. schedule.anyOf[2] (Value): null. status
+         * (Optional): string or null. Lifecycle status. Set active or inactive with PATCH; DELETE
+         * sets archived. An active promotion can still be unavailable: read available. Value enum:
+         * "active", "inactive", "archived". status.anyOf[1] (Value): string. Lifecycle status. Set
+         * active or inactive with PATCH; DELETE sets archived. An active promotion can still be
+         * unavailable: read available. Value enum: "active", "inactive", "archived".
+         * status.anyOf[2] (Value): null. unavailable_reason (Optional): string or null. Why
+         * available is false. Present only when available is false. Value enum: "inactive",
+         * "archived", "not_yet_started", "expired", "exhausted", "no_active_codes".
+         * unavailable_reason.anyOf[1] (Value): string. Why available is false. Present only when
+         * available is false. Value enum: "inactive", "archived", "not_yet_started", "expired",
+         * "exhausted", "no_active_codes". unavailable_reason.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. When the promotion was last updated, as an RFC3339
+         * timestamp. updated_at.anyOf[1] (Value): string. When the promotion was last updated, as
+         * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * updated_at.anyOf[2] (Value): null. uses_count (Optional): integer or null. Number of
+         * times the promotion has been redeemed. uses_count.anyOf[1] (Value): integer. Number of
+         * times the promotion has been redeemed. Format: int64. uses_count.anyOf[2] (Value): null.
+         * version (Optional): integer or null. Persisted owned-state version. Clock-based
+         * availability and expanded resources do not advance this counter. version.anyOf[1]
+         * (Value): integer. Persisted owned-state version. Clock-based availability and expanded
+         * resources do not advance this counter. Format: uint64. minimum: 1. version.anyOf[2]
+         * (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Discount effect and how it applies to eligible items or charges. anyOf[1] (Value):
+             * {@link PromotionApplicationMethodPreviousAttributes}. A flat application method
+             * whose type selects its effect fields. anyOf[2] (Value): null.
+             */
+            "application_method"?: ((PromotionApplicationMethodPreviousAttributes) | (null) | (unknown));
+            /**
+             * Whether the promotion can apply right now: it is active, inside its schedule, under
+             * its max_uses, and, when code-gated, has at least one redeemable code. anyOf[1]
+             * (Value): boolean. Whether the promotion can apply right now: it is active, inside
+             * its schedule, under its max_uses, and, when code-gated, has at least one redeemable
+             * code. anyOf[2] (Value): null.
+             */
+            "available"?: ((boolean) | (null));
+            /**
+             * Read-only rollup of this promotion's codes. Present only on code-gated promotions;
+             * automatic promotions omit it. anyOf[1] (Value): {@link
+             * PromotionCodesSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "codes_summary"?: ((PromotionCodesSummaryPreviousAttributes) | (null));
+            /**
+             * Which promotion discount classes this promotion may share an order with. Both
+             * promotions must allow each other's class. Manual discounts are ignored. See
+             * Promotion for the evaluation order. anyOf[1] (Value): {@link
+             * PromotionCombinesWithPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "combines_with"?: ((PromotionCombinesWithPreviousAttributes) | (null));
+            /**
+             * When the promotion was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
+             * When the promotion was created, as an RFC3339 timestamp. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * Optional description of the promotion for your own records. anyOf[1] (Value):
+             * string. Optional description of the promotion for your own records. anyOf[2]
+             * (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Whether the promotion discounts the order, individual line items, or service
+             * charges. Value enum: "order", "line_item", "service_charge". anyOf[1] (Value):
+             * string. Whether the promotion discounts the order, individual line items, or service
+             * charges. Value enum: "order", "line_item", "service_charge". anyOf[2] (Value): null.
+             */
+            "discount_class"?: (("order" | "line_item" | "service_charge" | (string & {})) | (null));
+            /**
+             * Buyer-facing promotion name shown in checkout and order discount surfaces. anyOf[1]
+             * (Value): string. Buyer-facing promotion name shown in checkout and order discount
+             * surfaces. anyOf[2] (Value): null.
+             */
+            "display_name"?: ((string) | (null));
+            /**
+             * Conditions an order must satisfy for the promotion to apply. Omitted when the
+             * promotion has no eligibility conditions. anyOf[1] (Value): {@link
+             * PromotionRuleGroupPreviousAttributes}. A rule group is an object with exactly one
+             * nonempty all (AND) or any (OR) array of rules or nested groups. Arrays, empty
+             * groups, and a rules key are invalid. Omit the field for no rules, or send null where
+             * the field is clearable. Responses list rules before nested groups. Under any, a
+             * nested group containing only one rule reads back as that rule. Under all, nested
+             * groups keep their boundaries to preserve matched_items.subtotal scope. These
+             * deterministic normalizations stabilize after one round trip. matched_items.subtotal
+             * sums the line items matched by the line_item.* rules in the same all group,
+             * including its nested groups. anyOf[2] (Value): null.
+             */
+            "eligibility_rules"?: ((PromotionRuleGroupPreviousAttributes) | (null) | (unknown));
+            /**
+             * Optional group and priority used to choose one promotion from competing promotions
+             * in the same group. See Promotion for the evaluation order. anyOf[1] (Value): {@link
+             * PromotionExclusivityPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "exclusivity"?: ((PromotionExclusivityPreviousAttributes) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Maximum number of redemptions across all codes and automatic applications. Omitted
+             * when there is no redemption limit. anyOf[1] (Value): integer. Maximum number of
+             * redemptions across all codes and automatic applications. Omitted when there is no
+             * redemption limit. Format: int64. anyOf[2] (Value): null.
+             */
+            "max_uses"?: ((number) | (null));
+            /**
+             * Maximum reserved and redeemed uses per identified customer across every code and
+             * automatic or ID-based application. Checked atomically when payment starts. Failed,
+             * canceled, or expired attempts release their reservation; refunds do not restore
+             * uses. Counts only within the same merchant and environment; live and test mode are
+             * separate. Without an identified customer, returns 409 PROMOTION_DECLINED with reason
+             * customer_required. Null when there is no per-customer limit. anyOf[1] (Value):
+             * integer. Maximum reserved and redeemed uses per identified customer across every
+             * code and automatic or ID-based application. Checked atomically when payment starts.
+             * Failed, canceled, or expired attempts release their reservation; refunds do not
+             * restore uses. Counts only within the same merchant and environment; live and test
+             * mode are separate. Without an identified customer, returns 409 PROMOTION_DECLINED
+             * with reason customer_required. Null when there is no per-customer limit. Format:
+             * int64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "max_uses_per_customer"?: ((number) | (null));
+            /**
+             * Identifier of the merchant that owns the promotion. anyOf[1] (Value): string.
+             * Identifier of the merchant that owns the promotion. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Key-value data you attach to the promotion. anyOf[1] (Value): {@link MetadataMap}.
+             * anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Internal promotion name for dashboards, searching, and reporting. anyOf[1] (Value):
+             * string. Internal promotion name for dashboards, searching, and reporting. anyOf[2]
+             * (Value): null.
+             */
+            "name"?: ((string) | (null));
+            /**
+             * Unique identifier for the promotion. anyOf[1] (Value): string. Unique identifier for
+             * the promotion. Example: "promo_01KEZF7C00QQ8EZ74BDYSZ315V". anyOf[2] (Value): null.
+             */
+            "promotion_id"?: ((string) | (null));
+            /**
+             * Whether the promotion applies automatically when its rules match or requires a
+             * promotion code. Value enum: "automatic", "code". anyOf[1] (Value): string. Whether
+             * the promotion applies automatically when its rules match or requires a promotion
+             * code. Value enum: "automatic", "code". anyOf[2] (Value): null.
+             */
+            "redemption_type"?: (("automatic" | "code" | (string & {})) | (null));
+            /**
+             * Optional start and end times that limit when the promotion can apply. anyOf[1]
+             * (Value): {@link PromotionSchedulePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "schedule"?: ((PromotionSchedulePreviousAttributes) | (null));
+            /**
+             * Lifecycle status. Set active or inactive with PATCH; DELETE sets archived. An active
+             * promotion can still be unavailable: read available. Value enum: "active",
+             * "inactive", "archived". anyOf[1] (Value): string. Lifecycle status. Set active or
+             * inactive with PATCH; DELETE sets archived. An active promotion can still be
+             * unavailable: read available. Value enum: "active", "inactive", "archived". anyOf[2]
+             * (Value): null.
+             */
+            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
+            /**
+             * Why available is false. Present only when available is false. Value enum:
+             * "inactive", "archived", "not_yet_started", "expired", "exhausted",
+             * "no_active_codes". anyOf[1] (Value): string. Why available is false. Present only
+             * when available is false. Value enum: "inactive", "archived", "not_yet_started",
+             * "expired", "exhausted", "no_active_codes". anyOf[2] (Value): null.
+             */
+            "unavailable_reason"?: (("inactive"
+                | "archived"
+                | "not_yet_started"
+                | "expired"
+                | "exhausted"
+                | "no_active_codes"
+                | (string & {}))
+                | (null));
+            /**
+             * When the promotion was last updated, as an RFC3339 timestamp. anyOf[1] (Value):
+             * string. When the promotion was last updated, as an RFC3339 timestamp. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Number of times the promotion has been redeemed. anyOf[1] (Value): integer. Number
+             * of times the promotion has been redeemed. Format: int64. anyOf[2] (Value): null.
+             */
+            "uses_count"?: ((number) | (null));
+            /**
+             * Persisted owned-state version. Clock-based availability and expanded resources do
+             * not advance this counter. anyOf[1] (Value): integer. Persisted owned-state version.
+             * Clock-based availability and expanded resources do not advance this counter. Format:
+             * uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "promotion.updated". */
+    "event_type"?: "promotion.updated";
+});
+export type PromotionsCreateParams = (InputValue<CreatePromotionRequestInput>)
+    & {
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PromotionsDeleteParams = CategoriesDeleteParams;
+export type PromotionsGetParams = DisputesAcceptParams;
+export type PromotionsListParams = {
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
      * 100. Default: 20.
@@ -1271,1696 +1708,1211 @@ export type ReportsListParams = {
      */
     "page_token"?: InputValue<string>;
     /**
-     * Return reports with any of these report types. Values are trimmed and deduplicated in
+     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
+     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
+     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
+     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
+     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
+     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
+     * "active", "inactive", "archived".
+     */
+    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
+    /**
+     * Filter by whether a promotion can apply now or why it cannot. available matches available:
+     * true; every other value matches unavailable_reason. This filter is ANDed with status.
+     * Archived promotions still require status=archived. Values are trimmed and deduplicated in
      * first-seen order; empty or unknown entries are rejected. Values within this filter are ORed;
-     * separate filters are ANDed. [] enum: "receivables_aging_v1", "invoices_itemized_v1",
-     * "gift_card_liability_v1", "orders_itemized_v1", "orders_itemized_v2",
-     * "payments_itemized_v1", "balance_transactions_itemized_v1", "payouts_itemized_v1",
-     * "tax_itemized_v1", "tax_summarized_v1", "merchant_billing_itemized_v1",
-     * "tax_transactions_itemized_v1", "tax_transactions_itemized_v2",
-     * "tax_transactions_summarized_v2". Value enum: "receivables_aging_v1",
-     * "invoices_itemized_v1", "gift_card_liability_v1", "orders_itemized_v1",
-     * "orders_itemized_v2", "payments_itemized_v1", "balance_transactions_itemized_v1",
-     * "payouts_itemized_v1", "tax_itemized_v1", "tax_summarized_v1",
-     * "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[1] (Value): Array of
-     * string. minItems: 1. [] enum: "receivables_aging_v1", "invoices_itemized_v1",
-     * "gift_card_liability_v1", "orders_itemized_v1", "orders_itemized_v2",
-     * "payments_itemized_v1", "balance_transactions_itemized_v1", "payouts_itemized_v1",
-     * "tax_itemized_v1", "tax_summarized_v1", "merchant_billing_itemized_v1",
-     * "tax_transactions_itemized_v1", "tax_transactions_itemized_v2",
-     * "tax_transactions_summarized_v2". anyOf[1][] (Value): string. Value enum:
-     * "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2". anyOf[2] (Value): string.
-     * Value enum: "receivables_aging_v1", "invoices_itemized_v1", "gift_card_liability_v1",
-     * "orders_itemized_v1", "orders_itemized_v2", "payments_itemized_v1",
-     * "balance_transactions_itemized_v1", "payouts_itemized_v1", "tax_itemized_v1",
-     * "tax_summarized_v1", "merchant_billing_itemized_v1", "tax_transactions_itemized_v1",
-     * "tax_transactions_itemized_v2", "tax_transactions_summarized_v2".
+     * separate filters are ANDed. [] enum: "available", "inactive", "archived", "not_yet_started",
+     * "expired", "exhausted", "no_active_codes". Value enum: "available", "inactive", "archived",
+     * "not_yet_started", "expired", "exhausted", "no_active_codes". anyOf[1] (Value): Array of
+     * string. minItems: 1. [] enum: "available", "inactive", "archived", "not_yet_started",
+     * "expired", "exhausted", "no_active_codes". anyOf[1][] (Value): string. Value enum:
+     * "available", "inactive", "archived", "not_yet_started", "expired", "exhausted",
+     * "no_active_codes". anyOf[2] (Value): string. Value enum: "available", "inactive",
+     * "archived", "not_yet_started", "expired", "exhausted", "no_active_codes".
      */
-    "report_type"?: InputValue<("receivables_aging_v1"
-        | "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2")
-        | readonly ("receivables_aging_v1"
-        | "invoices_itemized_v1"
-        | "gift_card_liability_v1"
-        | "orders_itemized_v1"
-        | "orders_itemized_v2"
-        | "payments_itemized_v1"
-        | "balance_transactions_itemized_v1"
-        | "payouts_itemized_v1"
-        | "tax_itemized_v1"
-        | "tax_summarized_v1"
-        | "merchant_billing_itemized_v1"
-        | "tax_transactions_itemized_v1"
-        | "tax_transactions_itemized_v2"
-        | "tax_transactions_summarized_v2")[]>;
+    "availability"?: InputValue<("available"
+        | "inactive"
+        | "archived"
+        | "not_yet_started"
+        | "expired"
+        | "exhausted"
+        | "no_active_codes")
+        | readonly ("available"
+        | "inactive"
+        | "archived"
+        | "not_yet_started"
+        | "expired"
+        | "exhausted"
+        | "no_active_codes")[]>;
     /**
-     * Return reports in any of these statuses. Values are trimmed and deduplicated in first-seen
+     * Exact-match filter on the caller-owned external reference ID. minLength: 1. maxLength: 255.
+     * Example: "warehouse-1842".
+     */
+    "external_reference_id"?: InputValue<string>;
+    /**
+     * Search across promotion ID, external reference ID, name, display name, description, and
+     * promotion codes. Text fields match any part of the value, and %, _ and \ are ordinary
+     * characters, not wildcards. IDs match from the start and need the type prefix, such as
+     * promo_01.
+     */
+    "query"?: InputValue<string>;
+    /**
+     * Filter to promotions with an explicit product target rule. Universal promotions are not
+     * included by catalog target filters. pattern: ^prod_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: InputValue<string>;
+    /**
+     * Filter to promotions with an explicit variant target rule. Universal promotions are not
+     * included by catalog target filters. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: InputValue<string>;
+    /**
+     * Filter to promotions with an explicit bundle target rule. Universal promotions are not
+     * included by catalog target filters. pattern: ^bun_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "bun_01KEZF7C00TQ6S76Z6CVQF5SVN".
+     */
+    "bundle_id"?: InputValue<string>;
+    /**
+     * Filter to promotions with an explicit category target rule. Universal promotions are not
+     * included by catalog target filters. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$.
+     */
+    "category_handle"?: InputValue<string>;
+    /**
+     * Filter by promotion redemption type. Values are trimmed and deduplicated in first-seen
      * order; empty or unknown entries are rejected. Values within this filter are ORed; separate
-     * filters are ANDed. [] enum: "pending", "succeeded", "failed". Value enum: "pending",
-     * "succeeded", "failed". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "pending",
-     * "succeeded", "failed". anyOf[1][] (Value): string. Value enum: "pending", "succeeded",
-     * "failed". anyOf[2] (Value): string. Value enum: "pending", "succeeded", "failed".
+     * filters are ANDed. [] enum: "automatic", "code". Value enum: "automatic", "code". anyOf[1]
+     * (Value): Array of string. minItems: 1. [] enum: "automatic", "code". anyOf[1][] (Value):
+     * string. Value enum: "automatic", "code". anyOf[2] (Value): string. Value enum: "automatic",
+     * "code".
      */
-    "status"?: InputValue<("pending" | "succeeded" | "failed") | readonly ("pending" | "succeeded" | "failed")[]>;
-};
-/** The request body for: Reprice discounts. */
-export type RepriceDiscountsRequestInput = {
+    "redemption_type"?: InputValue<("automatic" | "code") | readonly ("automatic" | "code")[]>;
     /**
-     * Optional order version from the last order read. The mutation fails if the order changed.
-     * Format: int64. minimum: 1.
+     * Filter by promotion discount class. Values are trimmed and deduplicated in first-seen order;
+     * empty or unknown entries are rejected. Values within this filter are ORed; separate filters
+     * are ANDed. [] enum: "order", "line_item", "service_charge". Value enum: "order",
+     * "line_item", "service_charge". anyOf[1] (Value): Array of string. minItems: 1. [] enum:
+     * "order", "line_item", "service_charge". anyOf[1][] (Value): string. Value enum: "order",
+     * "line_item", "service_charge". anyOf[2] (Value): string. Value enum: "order", "line_item",
+     * "service_charge".
      */
-    "expected_version"?: number;
+    "discount_class"?: InputValue<("order" | "line_item" | "service_charge") | readonly ("order" | "line_item" | "service_charge")[]>;
+    /**
+     * Field to sort by. Defaults to created_at; ties are broken by promotion_id. Default:
+     * "created_at". Value enum: "name", "created_at", "updated_at".
+     */
+    "sort_by"?: InputValue<"name" | "created_at" | "updated_at">;
+    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
+    "sort_direction"?: InputValue<"asc" | "desc">;
+    /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "created_before"?: InputValue<string | globalThis.Date>;
+    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "updated_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
 };
-/** Per-call authentication and request overrides. See RUNTIME.md#requestoptions. */
-export type RequestOptions<M extends AuthMode = AuthMode> = Omit<RuntimeRequestOptions, 'authMode' | 'credentials'>
+export type PromotionsUpdateParams = (InputValue<UpdatePromotionRequestInput>)
     & {
-    "apiKey"?: "merchant" extends M ? (string | CredentialProvider) : never;
-    "checkoutToken"?: "checkout" extends M ? (string | CredentialProvider) : never;
-    "customerToken"?: "customer" extends M ? (string | CredentialProvider) : never;
-    "invoiceToken"?: "invoice" extends M ? (string | CredentialProvider) : never;
-    "onboardingToken"?: "onboarding" extends M ? (string | CredentialProvider) : never;
-    "token"?: "merchant" extends M ? (string | CredentialProvider) : never;
-}
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+/** The `catalog` variant of `PublicCatalogModifierInput`. */
+export type PublicCatalogModifierInputCatalog = ({
+    /**
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
+     */
+    "modifier_id": string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity"?: number;
+    /**
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
+     */
+    "text"?: TextModifierRequest;
+    /** Selects a catalog modifier or a text modifier. Value enum: "catalog". */
+    "type": "catalog" | (string & {});
+})
+    & (({
+    /** Selects a catalog modifier or a text modifier. Value enum: "catalog". */
+    "type": "catalog" | (string & {});
+    /**
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
+     */
+    "modifier_id": string;
+}));
+/** The `catalog` variant of `PublicCatalogModifierInput`. */
+export type PublicCatalogModifierInputCatalogInput = ({
+    /**
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
+     */
+    "modifier_id": string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity"?: number;
+    /**
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
+     */
+    "text"?: PublicCatalogTextModifierRequestInput;
+    /** Selects a catalog modifier or a text modifier. Value enum: "catalog". */
+    "type": "catalog";
+})
+    & (({
+    /** Selects a catalog modifier or a text modifier. Value enum: "catalog". */
+    "type": ("catalog") & ("catalog");
+    /**
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
+     */
+    "modifier_id": string;
+})
     & ({
-    authMode?: undefined;
-    credentials?: Credentials[M];
-}
-    | {
-    [K in M]: {
-        authMode: K;
-        credentials?: Credentials[K];
-    };
-}[M]);
-/** The request body for: Resend a license key. */
-export type ResendLicenseKeyRequestInput = {};
-/** The request body for: Resend webhook delivery. */
-export type ResendWebhookDeliveryRequest = {
-    /** Your note explaining this action. minLength: 1. maxLength: 500. */
-    "reason_message"?: string;
-};
-/** The request body for: Resend webhook delivery. */
-export type ResendWebhookDeliveryRequestInput = ResendWebhookDeliveryRequest;
-/** The request body for: Reset demo session. */
-export type ResetDemoSessionRequest = {
+    "text"?: never;
+}));
+/** The `text` variant of `PublicCatalogModifierInput`. */
+export type PublicCatalogModifierInputText = ({
     /**
-     * Omit to use quickstart. An explicit empty or unsupported template is invalid. Default:
-     * "quickstart". Value enum: "quickstart".
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
      */
-    "template"?: "quickstart" | (string & {});
-};
-/** The request body for: Reset demo session. */
-export type ResetDemoSessionRequestInput = CreateDemoSessionRequestInput;
-/** The request body for: Resolve a customer deletion request. */
-export type ResolveCustomerDeletionRequest = {
-    /**
-     * When decision is approve, cancel every non-canceled subscription immediately before erasure.
-     * Defaults to false. Saved on first approval; omit on retries or send the original value.
-     */
-    "cancel_subscriptions"?: boolean;
-    /**
-     * Whether to erase the customer's personal data or keep the customer as is. Value enum:
-     * "approve", "reject".
-     */
-    "decision": "approve" | "reject" | (string & {});
-    /**
-     * Optional plain-text explanation visible to the buyer. Only allowed when decision is reject.
-     * Trimmed before storage; must contain 1 to 500 characters after trimming. `null` is not
-     * allowed. Reasons are erased if the customer is later deleted. minLength: 1.
-     */
-    "decision_reason"?: string;
-    /**
-     * When decision is approve, archive active and pending saved payment methods before erasure.
-     * Defaults to false. Subscriptions are canceled first when both options are selected. Saved on
-     * first approval; omit on retries or send the original value.
-     */
-    "remove_payment_methods"?: boolean;
-};
-/** The request body for: Resolve a customer deletion request. */
-export type ResolveCustomerDeletionRequestInput = {
-    /**
-     * When decision is approve, cancel every non-canceled subscription immediately before erasure.
-     * Defaults to false. Saved on first approval; omit on retries or send the original value.
-     */
-    "cancel_subscriptions"?: boolean;
-    /**
-     * Whether to erase the customer's personal data or keep the customer as is. Value enum:
-     * "approve", "reject".
-     */
-    "decision": "approve" | "reject";
-    /**
-     * Optional plain-text explanation visible to the buyer. Only allowed when decision is reject.
-     * Trimmed before storage; must contain 1 to 500 characters after trimming. `null` is not
-     * allowed. Reasons are erased if the customer is later deleted. minLength: 1.
-     */
-    "decision_reason"?: string;
-    /**
-     * When decision is approve, archive active and pending saved payment methods before erasure.
-     * Defaults to false. Subscriptions are canceled first when both options are selected. Saved on
-     * first approval; omit on retries or send the original value.
-     */
-    "remove_payment_methods"?: boolean;
-};
-/** The request body for: Resolve order inventory exception. */
-export type ResolveOrderInventoryExceptionRequestInput = {
-    /**
-     * Your note explaining this action. Leading and trailing whitespace is removed; the remaining
-     * note can contain at most 500 characters. minLength: 1.
-     */
-    "reason_message"?: string;
-};
-/** The modifier selections for one payment link line item when resolving a payment link. */
-export type ResolvePaymentLinkLineItemModifiers = {
-    /**
-     * The buyer's modifier selections for the line item. Required, and `null` is not accepted.
-     * Send an empty array when the buyer chose none. [] (Value): {@link
-     * PublicCatalogModifierRequest}. A buyer's modifier choice for one line of a checkout started
-     * without an API key.
-     */
-    "modifiers"?: Array<PublicCatalogModifierRequest>;
-};
-/** The modifier selections for one payment link line item when resolving a payment link. */
-export type ResolvePaymentLinkLineItemModifiersInput = {
-    /**
-     * The buyer's modifier selections for the line item. Required, and `null` is not accepted.
-     * Send an empty array when the buyer chose none. [] (Value): {@link
-     * PublicCatalogModifierRequestInput}. A buyer's modifier choice for one line of a checkout
-     * started without an API key.
-     */
-    "modifiers"?: Array<PublicCatalogModifierRequestInput>;
-};
-/** The request body for: Resolve payment link. */
-export type ResolvePaymentLinkRequest = {
-    /**
-     * One attendee name per ticket on an event payment link, in line_items order: each tier's
-     * tickets in turn, skipping tiers with quantity 0. The count must equal the tickets being
-     * bought. Required when event_config.collect_attendee_names is true, and optional otherwise.
-     * Flint trims each name, which must then be 1 to 200 characters. Duplicate names are allowed.
-     * Flint copies the names onto the tickets when the order is paid, as each ticket's
-     * attendee_name, and never stores them in metadata. minItems: 1. [] (Value): string.
-     * minLength: 1.
-     */
-    "attendee_names"?: Array<string>;
-    /**
-     * Your reference for the buyer or cart this checkout is for, such as your user ID. It cannot
-     * contain the NUL character. Copied to the checkout session and order, preserving all
-     * characters exactly. Anyone with the link can change it, so do not use it as proof of who
-     * paid. minLength: 1. maxLength: 255.
-     */
-    "client_reference"?: string;
-    /**
-     * Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as
-     * strings, and a required checkbox must be true. Text and textarea answers containing card
-     * numbers return INVALID_REQUEST. Flint records the answers on the order and checkout session
-     * in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. *
-     * (Value): string. minLength: 1.
-     */
-    "custom_field_values"?: Record<string, string>;
-    /**
-     * Modifier choices keyed by line item key, for catalog items. * (Value): {@link
-     * ResolvePaymentLinkLineItemModifiers}. The modifier selections for one payment link line item
-     * when resolving a payment link.
-     */
-    "modifiers"?: Record<string, ResolvePaymentLinkLineItemModifiers>;
-    /**
-     * Email to fill in on the next checkout step. The buyer can change it; it never links an
-     * existing customer. Buyer-editable email prefill for payment-link checkout. It never
-     * identifies a customer.
-     */
-    "prefill"?: SendOrderReceiptRequest;
-    /**
-     * Quantities keyed by line item key (line_items[].key), each within that item's min_quantity
-     * and max_quantity. Event tiers accept 0. Whole-number quantities; fractional quantities are
-     * not supported. * (Value): integer. Whole-number quantity value; fractional quantities are
-     * not supported. Format: int32.
-     */
-    "quantity_overrides"?: Record<string, number>;
-    /**
-     * Private resolution context returned by GET /v1/payment-links/{payment_link_id}/public. Send
-     * it unchanged when resolving the same link; read the link again after checkout_start_due_at.
-     * minLength: 1.
-     */
-    "resolution_context": string;
-    /**
-     * Buyer choices for a subscription plan link. Line quantities must obey the plan line
-     * adjustment policy exposed by subscription_preview.line_items. Subscription choices for a
-     * checkout session: billing interval, interval count, line quantities, and gift recipient.
-     */
-    "subscription_terms"?: CheckoutSubscriptionTermsRequest;
-    /**
-     * Positive prices keyed by line item key, for items with allow_unit_price_adjustment, between
-     * min_unit_price_money and max_unit_price_money. A donation link has one line item, keyed
-     * donation. * (Value): object. *.amount (Required): integer string. Positive amount in the
-     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 1. *.currency (Required): string.
-     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_overrides"?: Record<string, {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    }>;
-    /**
-     * Variant IDs keyed by line item key (line_items[].key), for lines with variant_ids. Each
-     * selection must be offered by that line and priced in its current currency. Omit a key to use
-     * default_variant_id; a line without a default requires a selection. Null is not accepted. *
-     * (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "variant_selections"?: Record<string, string>;
-};
-/** The request body for: Resolve payment link. */
-export type ResolvePaymentLinkRequestInput = {
-    /**
-     * One attendee name per ticket on an event payment link, in line_items order: each tier's
-     * tickets in turn, skipping tiers with quantity 0. The count must equal the tickets being
-     * bought. Required when event_config.collect_attendee_names is true, and optional otherwise.
-     * Flint trims each name, which must then be 1 to 200 characters. Duplicate names are allowed.
-     * Flint copies the names onto the tickets when the order is paid, as each ticket's
-     * attendee_name, and never stores them in metadata. minItems: 1. [] (Value): string.
-     * minLength: 1.
-     */
-    "attendee_names"?: Array<string>;
-    /**
-     * Your reference for the buyer or cart this checkout is for, such as your user ID. It cannot
-     * contain the NUL character. Copied to the checkout session and order, preserving all
-     * characters exactly. Anyone with the link can change it, so do not use it as proof of who
-     * paid. minLength: 1. maxLength: 255.
-     */
-    "client_reference"?: string;
-    /**
-     * Buyer answers keyed by custom field key. Checkbox answers must be exactly true or false as
-     * strings, and a required checkbox must be true. Text and textarea answers containing card
-     * numbers return INVALID_REQUEST. Flint records the answers on the order and checkout session
-     * in `custom_field_answers`; omitted and empty answers to optional fields are not recorded. *
-     * (Value): string. minLength: 1.
-     */
-    "custom_field_values"?: Record<string, string>;
-    /**
-     * Modifier choices keyed by line item key, for catalog items. * (Value): {@link
-     * ResolvePaymentLinkLineItemModifiersInput}. The modifier selections for one payment link line
-     * item when resolving a payment link.
-     */
-    "modifiers"?: Record<string, ResolvePaymentLinkLineItemModifiersInput>;
-    /**
-     * Email to fill in on the next checkout step. The buyer can change it; it never links an
-     * existing customer. Buyer-editable email prefill for payment-link checkout. It never
-     * identifies a customer.
-     */
-    "prefill"?: PaymentLinkResolvePrefillRequestInput;
-    /**
-     * Quantities keyed by line item key (line_items[].key), each within that item's min_quantity
-     * and max_quantity. Event tiers accept 0. Whole-number quantities; fractional quantities are
-     * not supported. * (Value): integer. Whole-number quantity value; fractional quantities are
-     * not supported. Format: int32.
-     */
-    "quantity_overrides"?: Record<string, number>;
-    /**
-     * Private resolution context returned by GET /v1/payment-links/{payment_link_id}/public. Send
-     * it unchanged when resolving the same link; read the link again after checkout_start_due_at.
-     * minLength: 1.
-     */
-    "resolution_context": string;
-    /**
-     * Buyer choices for a subscription plan link. Line quantities must obey the plan line
-     * adjustment policy exposed by subscription_preview.line_items. Subscription choices for a
-     * checkout session: billing interval, interval count, line quantities, and gift recipient.
-     */
-    "subscription_terms"?: CheckoutSubscriptionTermsRequestInput;
-    /**
-     * Positive prices keyed by line item key, for items with allow_unit_price_adjustment, between
-     * min_unit_price_money and max_unit_price_money. A donation link has one line item, keyed
-     * donation. * (Value): object. *.amount (Required): integer string. Positive amount in the
-     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
-     * floating-point number. Format: int64. minimum: 1. *.currency (Required): string.
-     * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3.
-     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-     */
-    "unit_price_overrides"?: Record<string, {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    }>;
-    /**
-     * Variant IDs keyed by line item key (line_items[].key), for lines with variant_ids. Each
-     * selection must be offered by that line and priced in its current currency. Omit a key to use
-     * default_variant_id; a line without a default requires a selection. Null is not accepted. *
-     * (Value): string. minLength: 1. pattern: ^var_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "variant_selections"?: Record<string, string>;
-};
-/** A response containing `ResolvedPaymentLinkCheckout` data. */
-export type ResolvePaymentLinkResponse = {
-    /**
-     * The buyer checkout session and its checkout credential, created from the payment link. The
-     * buyer checkout session created from the payment link, with its launch credential and
-     * optional buyer order. The checkout session with any newly issued checkout credential. Hosted
-     * launches return url without checkout_auth_token. Headless launches return
-     * checkout_auth_token without url. Customer binding confirmation returns its newly issued
-     * credential for either surface. A session in which a buyer completes an order's payment.
-     */
-    "data": ResolvedPaymentLinkCheckout;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A listing, quantity, and optional selections for one cart line. */
-export type ResolveShopLineItemRequest = {
-    /**
-     * Omit to apply defaults. Send an array to select exactly those modifiers. [] (Value): {@link
-     * PublicCatalogModifierRequest}. A buyer's modifier choice for one line of a checkout started
-     * without an API key.
-     */
-    "modifiers"?: Array<PublicCatalogModifierRequest>;
-    /**
-     * Quantity for this line. Defaults to 1, and fractional quantities are not supported. minimum:
-     * 1. maximum: 9999. Default: 1.
-     */
+    "modifier_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
     "quantity"?: number;
-    /** Listing on this shop. minLength: 1. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA". */
-    "shop_listing_id": string;
     /**
-     * Required when the listing has several sellable variants. Omit for bundles. minLength: 1.
-     * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
      */
-    "variant_id"?: string;
-};
-/** A listing, quantity, and optional selections for one cart line. */
-export type ResolveShopLineItemRequestInput = {
+    "text": TextModifierRequest;
+    /** Selects a catalog modifier or a text modifier. Value enum: "text". */
+    "type": "text" | (string & {});
+})
+    & (({
+    /** Selects a catalog modifier or a text modifier. Value enum: "text". */
+    "type": "text" | (string & {});
     /**
-     * Omit to apply defaults. Send an array to select exactly those modifiers. [] (Value): {@link
-     * PublicCatalogModifierRequestInput}. A buyer's modifier choice for one line of a checkout
-     * started without an API key.
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
      */
-    "modifiers"?: Array<PublicCatalogModifierRequestInput>;
+    "text": TextModifierRequest;
+}));
+/** The `text` variant of `PublicCatalogModifierInput`. */
+export type PublicCatalogModifierInputTextInput = ({
     /**
-     * Quantity for this line. Defaults to 1, and fractional quantities are not supported. minimum:
-     * 1. maximum: 9999. Default: 1.
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
      */
+    "modifier_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
     "quantity"?: number;
-    /** Listing on this shop. minLength: 1. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA". */
-    "shop_listing_id": string;
     /**
-     * Required when the listing has several sellable variants. Omit for bundles. minLength: 1.
-     * Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
      */
-    "variant_id"?: string;
+    "text": PublicCatalogTextModifierRequestInput;
+    /** Selects a catalog modifier or a text modifier. Value enum: "text". */
+    "type": "text";
+})
+    & (({
+    /** Selects a catalog modifier or a text modifier. Value enum: "text". */
+    "type": ("text") & ("text");
+    /**
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
+     */
+    "text": PublicCatalogTextModifierRequestInput;
+})
+    & (({
+    "modifier_id"?: never;
+}) & ({
+    "quantity"?: never;
+})));
+/** A buyer's modifier choice for one line of a checkout started without an API key. */
+export type PublicCatalogModifierRequest = ({
+    /**
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
+     */
+    "modifier_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity"?: number;
+    /**
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
+     */
+    "text"?: TextModifierRequest;
+    /** Selects a catalog modifier or a text modifier. Value enum: "catalog", "text". */
+    "type": "catalog" | "text" | (string & {});
+})
+    & ((Exclude<PublicCatalogModifierInputCatalog & object, readonly unknown[]>)
+    | (Exclude<PublicCatalogModifierInputText & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** A buyer's modifier choice for one line of a checkout started without an API key. */
+export type PublicCatalogModifierRequestInput = ({
+    /**
+     * ID of the modifier option the buyer chose. Required for `type: catalog`; omit for `type:
+     * text`. minLength: 1. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S".
+     */
+    "modifier_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity"?: number;
+    /**
+     * The text the buyer entered for a text modifier group. Required for `type: text`; omit for
+     * `type: catalog`. The text a buyer entered for a text modifier group.
+     */
+    "text"?: PublicCatalogTextModifierRequestInput;
+    /** Selects a catalog modifier or a text modifier. Value enum: "catalog", "text". */
+    "type": "catalog" | "text";
+})
+    & ((Exclude<PublicCatalogModifierInputCatalogInput & object, readonly unknown[]>)
+    | (Exclude<PublicCatalogModifierInputTextInput & object, readonly unknown[]>));
+/** An active product option, with the values its available variants use. */
+export type PublicCatalogOption = {
+    /** Product option name, such as Size or Color. */
+    "name": string;
+    /** ID of the product option. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8". */
+    "option_id": string;
+    /**
+     * Values used by at least one available variant, in product option value position order. []
+     * (Value): {@link PublicCatalogOptionValue}. A product option value used by an available
+     * variant.
+     */
+    "values": Array<PublicCatalogOptionValue>;
 };
-/** A cart to turn into a hosted checkout. */
-export type ResolveShopRequest = {
-    /**
-     * Buyer or cart reference copied to the order and checkout session. minLength: 1. maxLength:
-     * 255.
-     */
-    "client_reference"?: string;
-    /**
-     * Cart lines in order. Lines may repeat a listing. minItems: 1. maxItems: 50. [] (Value):
-     * {@link ResolveShopLineItemRequest}. A listing, quantity, and optional selections for one
-     * cart line.
-     */
-    "line_items": Array<ResolveShopLineItemRequest>;
-    /**
-     * Buyer-editable email prefill. Buyer-editable email prefill for payment-link checkout. It
-     * never identifies a customer.
-     */
-    "prefill"?: SendOrderReceiptRequest;
-    /** Private resolution context from the public shop read. minLength: 1. */
-    "resolution_context": string;
+/** A product option value used by an available variant. */
+export type PublicCatalogOptionValue = {
+    /** ID of the product option value. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F". */
+    "option_value_id": string;
+    /** Product option value shown to the buyer, such as M or Blue. */
+    "value": string;
 };
-/** A cart to turn into a hosted checkout. */
-export type ResolveShopRequestInput = {
+/** The text a buyer entered for a text modifier group. */
+export type PublicCatalogTextModifierRequestInput = {
     /**
-     * Buyer or cart reference copied to the order and checkout session. minLength: 1. maxLength:
-     * 255.
+     * ID of the text modifier group the buyer answered. minLength: 1. Example:
+     * "mg_01KEZF7C00XKJJATARG7KDBYM9".
      */
-    "client_reference"?: string;
-    /**
-     * Cart lines in order. Lines may repeat a listing. minItems: 1. maxItems: 50. [] (Value):
-     * {@link ResolveShopLineItemRequestInput}. A listing, quantity, and optional selections for
-     * one cart line.
-     */
-    "line_items": Array<ResolveShopLineItemRequestInput>;
-    /**
-     * Buyer-editable email prefill. Buyer-editable email prefill for payment-link checkout. It
-     * never identifies a customer.
-     */
-    "prefill"?: PaymentLinkResolvePrefillRequestInput;
-    /** Private resolution context from the public shop read. minLength: 1. */
-    "resolution_context": string;
-};
-/** A response containing `ResolvedShopCheckout` data. */
-export type ResolveShopResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The hosted checkout
-     * launch with optional buyer checkout details and order.
-     */
-    "data": ResolvedShopCheckout;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
+    "modifier_group_id": string;
+    /** The text the buyer entered. minLength: 1. */
+    "value": string;
 };
 /**
- * The buyer checkout session created from the payment link, with its launch credential and
- * optional buyer order. The checkout session with any newly issued checkout credential. Hosted
- * launches return url without checkout_auth_token. Headless launches return checkout_auth_token
- * without url. Customer binding confirmation returns its newly issued credential for either
- * surface. A session in which a buyer completes an order's payment.
+ * A variant that can be sold now, with its current price, options, image, modifiers, and advisory
+ * stock state.
  */
-export type ResolvedPaymentLinkCheckout = (Exclude<BuyerCheckoutSessionWithSecret & object, readonly unknown[]>)
-    & ({
+export type PublicCatalogVariant = {
     /**
-     * The buyer order included when a payment link creates a new hosted checkout with
-     * include_checkout=true. A customer's purchase and its payment and fulfillment progress.
+     * Modifier groups available for this variant's effective modifier set. Omitted when the
+     * variant has none. [] (Value): {@link PublicResolvedModifierGroup}. A modifier group as
+     * resolved for a payment link line item, with its selection limits, display flags, and options
+     * or text settings.
      */
-    "checkout_order"?: BuyerOrder;
-});
-/** The hosted checkout launch with optional buyer checkout details and order. */
-export type ResolvedShopCheckout = {
+    "available_modifiers"?: Array<PublicResolvedModifierGroup>;
     /**
-     * The payment attempt now collecting this checkout's order, the same attempt as the order's
-     * active_payment_attempt. Read it to recover after losing a pay response, and resume it only
-     * when is_resumable is true. Omitted when no attempt is active. Pending actions that open a
-     * URL are left out; the pay response carries them. An attempt to pay an order.
+     * Current catalog reference unit price for sale display. Null when no variant compare-at price
+     * is set. Does not affect the amount charged. anyOf[1] (Value): {@link MoneyValue}. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value):
+     * null.
      */
-    "active_payment_attempt"?: BuyerOrderPaymentAttempt;
+    "compare_at_price_money": ((MoneyValue) | (null));
     /**
-     * Contact the buyer entered in checkout before paying, saved with the session's checkout
-     * credential. Separate from merchant-supplied prefill and customer_prefill from the customer
-     * record. Omitted until the buyer saves or clears a field. When a checkout session payment
-     * omits buyer_contact.email or buyer_contact.phone, Flint uses these values. Flint clears the
-     * contact 30 days after the session ends, and when a customer linked to the session is
-     * deleted. Buyer contact supplied with payment or saved during checkout.
+     * Effective primary variant image, inherited from the product when the variant has none.
+     * Omitted when neither has an image. An image with its URL, size, and alt text.
      */
-    "buyer_contact"?: CheckoutBuyerContact;
+    "image"?: Image;
     /**
-     * What checkout asks the buyer for. Address and contact requirements use your checkout
-     * settings when omitted. Company name collection and marketing opt-in are off unless
-     * configured here.
+     * Current stock in purchase units for this variant. Use `is_sold_out` to check the line's
+     * minimum quantity. Routed inventory and license key stock for one order line, computed at
+     * read time. Reads hold no stock.
      */
-    "buyer_fields"?: CheckoutBuyerFields;
+    "inventory_availability"?: InventoryAvailability;
     /**
-     * Whether the order is eligible for repricing and the merchant has an active price list with
-     * at least one price. This flag is independent of the buyer's email. Returned only to the
-     * checkout credential. Returned only to the checkout credential; never in webhook payloads.
+     * True when tracked inventory or the license key pool cannot supply the starting quantity.
+     * Uses the minimum quantity when the buyer can adjust the quantity. For a tracked variant that
+     * needs a delivery quote, the configured inventory routing source must supply that quantity
+     * for at least one offered delivery method. For a variant that needs no quote, stock alone
+     * decides. Shipping can use remaining backorder capacity. Pickup requires physical stock.
+     * Availability is advisory. Reads and checkout resolution do not hold stock.
      */
-    "can_apply_customer_prices"?: boolean;
+    "is_sold_out": boolean;
+    /** Order line name for this variant: the product name plus the variant label. */
+    "name": string;
     /**
-     * Whether to offer promotion-code entry now. True only while the session is open, is not in
-     * recovery, and merchant promotion policy allows codes. An explicit
-     * promotion_config.codes_enabled wins; null offers entry only when this merchant has an active
-     * code promotion whose schedule includes now, in the session's environment. Recomputed on each
-     * read. This hint does not change code admission: checkout lifecycle, promotion_config, and
-     * merchant policy still apply.
+     * Identifier of the product the offered variant belongs to. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
      */
-    "can_apply_promotion_code"?: boolean;
+    "product_id": string;
     /**
-     * Whether this open checkout can request an identify_customer email code. The order and the
-     * calling credential have no customer, and email verification is available. Returned only to
-     * the checkout credential. Returned only to the checkout credential; never in webhook
-     * payloads.
+     * Default quantity breaks for this variant. Use the largest `minimum_quantity` at or below the
+     * quantity on the order line. An empty array uses the base price. [] (Value): {@link
+     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
+     * minimum_quantity.
      */
-    "can_identify_customer"?: boolean;
+    "quantity_price_breaks": Array<QuantityPriceBreak>;
     /**
-     * Whether this credential can place the order on account now. Present when
-     * payments.on_account_enabled is true. Returned only to the checkout credential; never in
-     * webhook payloads.
+     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+     * evaluates eligibility and totals for the full order. [] (Value): {@link CatalogSalePrice}.
+     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+     * evaluates eligibility and totals for the full order.
      */
-    "can_place_on_account"?: boolean;
+    "sale_prices"?: Array<CatalogSalePrice>;
     /**
-     * Whether checkout offers the buyer the option to save the card they type for faster checkout
-     * at this merchant. When true, PayOrder accepts save_payment_method: true for one newly
-     * collected card. False when the merchant turned checkout.saved_payment_details off, customer
-     * accounts are merchant hosted, card is not an available payment option, the checkout collects
-     * an invoice, a subscription, or a return, or the checkout acts for no customer and Flint
-     * cannot email the buyer a verification code. Returned only to the checkout credential; never
-     * in webhook payloads.
+     * The variant's product option values, in product option position order. Empty when the
+     * product has no options. [] (Value): {@link SelectedProductOption}. An option and value
+     * chosen for a product variant, such as size Large.
      */
-    "can_save_payment_method"?: boolean;
+    "selected_options": Array<SelectedProductOption>;
     /**
-     * Whether the buyer can save the card they type by giving a US or Canadian mobile phone number
-     * with the payment, in save_payment_method_phone on POST /v1/orders/{order_id}/pay, and
-     * confirming it with a texted code after paying. True while Flint can send texts and either
-     * save_payment_method_requires_verification is true, so the number replaces confirming an
-     * email before paying, or the checkout acts for the customer whose email the buyer confirmed
-     * with this credential, so the number joins that customer's saved details once the buyer
-     * confirms it. Returned only to the checkout credential; never in webhook payloads.
+     * Current catalog base unit price. Monetary amount represented as integer minor units plus an
+     * ISO 4217 currency code.
      */
-    "can_save_payment_method_with_phone"?: boolean;
+    "unit_price_money": MoneyValue;
+    /** ID of the offered product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id": string;
+};
+/** A temporary link for downloading a generated report. */
+export type PublicDownload = {
     /**
-     * The buyer order included when the shop creates a new hosted checkout with
-     * include_checkout=true. A customer's purchase and its payment and fulfillment progress.
+     * When the download stops working: 24 hours after the report succeeded. The report keeps
+     * status succeeded and this download object afterward; create a new report to get the file
+     * again. Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "checkout_order"?: BuyerOrder;
-    /** Checkout session ID. Example: "cs_01KEZF7C004JRWFW43H037MQRN". */
-    "checkout_session_id": string;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at"?: string;
+    "expires_at": string;
     /**
-     * Questions defined for this session, in display order. Returns an empty list when there are
-     * no session questions. Older stored responses and webhook payloads may omit this field.
-     * maxItems: 20. [] (Value): {@link CustomField}. A question for the buyer during checkout. The
-     * key identifies the answer and the array determines display order.
+     * Identifier of this download, the last segment of url. pattern: ^rdl_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Example: "rdl_01KEZF7C003GGGDW1N5QT46JDZ".
      */
-    "custom_fields"?: Array<CustomField>;
+    "report_download_id": string;
     /**
-     * The custom text this session shows in checkout. Custom text shown in checkout: an order
+     * Flint API URL for the file, not the file itself. Call it with the same API key; Flint
+     * answers 307 with a redirect to a private file URL that works for a few minutes. Request url
+     * again each time you need the file.
+     */
+    "url": string;
+};
+export type PublicDownloadPreviousAttributes = {
+    /**
+     * When the download stops working: 24 hours after the report succeeded. The report keeps
+     * status succeeded and this download object afterward; create a new report to get the file
+     * again. anyOf[1] (Value): string. When the download stops working: 24 hours after the report
+     * succeeded. The report keeps status succeeded and this download object afterward; create a
+     * new report to get the file again. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * anyOf[2] (Value): null.
+     */
+    "expires_at"?: ((string) | (null));
+    /**
+     * Identifier of this download, the last segment of url. anyOf[1] (Value): string. Identifier
+     * of this download, the last segment of url. pattern: ^rdl_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "rdl_01KEZF7C003GGGDW1N5QT46JDZ". anyOf[2] (Value): null.
+     */
+    "report_download_id"?: ((string) | (null));
+    /**
+     * Flint API URL for the file, not the file itself. Call it with the same API key; Flint
+     * answers 307 with a redirect to a private file URL that works for a few minutes. Request url
+     * again each time you need the file. anyOf[1] (Value): string. Flint API URL for the file, not
+     * the file itself. Call it with the same API key; Flint answers 307 with a redirect to a
+     * private file URL that works for a few minutes. Request url again each time you need the
+     * file. anyOf[2] (Value): null.
+     */
+    "url"?: ((string) | (null));
+};
+/**
+ * The buyer-facing view of a payment link, with its line items, custom fields, legal and payment
+ * settings, and status.
+ */
+export type PublicPaymentLink = {
+    /** Number of paid checkout sessions started from this link. Format: int32. */
+    "completed_count": number;
+    /**
+     * Questions buyers answer before paying. Answers are recorded on the order and checkout
+     * session in `custom_field_answers`. [] (Value): {@link PaymentLinkCustomField}. A custom
+     * field on a payment link that collects an answer from the buyer.
+     */
+    "custom_fields"?: Array<PaymentLinkCustomField>;
+    /**
+     * Custom text for checkouts started from this link. Custom text shown in checkout: an order
      * summary message and a shipping address label.
      */
     "custom_text"?: CheckoutCustomTextConfig;
+    /** Text about what the link sells, returned to buyers when they open it. */
+    "description"?: string;
     /**
-     * The store's customer account, where the buyer can see this purchase and manage a
-     * subscription it starts. A stable link that opens the account wherever the merchant's
-     * `customer_account` settings put it; the buyer signs in there if needed. Pass it as Apple
-     * Pay's `managementURL` for a subscription. Omitted from webhooks, and when the account can't
-     * be resolved. Format: uri. Example: "https://example.com/receipt".
+     * Largest amount a buyer can give on a donation link. Must be greater than zero and greater
+     * than or equal to donation_min_amount_money. Omit on create for no maximum. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
      */
-    "customer_account_url"?: string;
+    "donation_max_amount_money"?: MoneyValue;
     /**
-     * The customer of the session's order. Omitted when the order has none. A checkout credential
-     * issued for this session acts for this customer. Example: "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * Smallest amount a buyer can give on a donation link. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
      */
-    "customer_id"?: string;
+    "donation_min_amount_money"?: MoneyValue;
     /**
-     * Contact and default addresses of the customer the checkout acts for, with the recipient name
-     * on its default shipping address: the customer the merchant created the session for, or the
-     * customer whose email the buyer confirmed in it. Present on GET and PATCH responses while the
-     * session is open and acts for a customer. Separate from merchant-supplied prefill and
-     * buyer_contact saved by the buyer. Returned only to the checkout credential; never in webhook
-     * payloads. Details the buyer's checkout can prefill from the customer it acts for.
+     * Amounts a donation link offers as one-tap choices. Use the same currency for all suggested
+     * amounts and both bounds. [] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
      */
-    "customer_prefill"?: CheckoutCustomerPrefill;
+    "donation_suggested_amount_money_options"?: Array<MoneyValue>;
     /**
-     * Current delivery choices for Flint-owned pricing. External pricing reports
-     * requires_explicit_quote; reading this field does not request a delivery quote. Omitted when
-     * the session is not open, has no order, or Flint cannot read its delivery. The delivery
-     * options Flint derived for a checkout as a buyer sees them: choice groups, input
-     * requirements, and evaluation status.
+     * Event details for an `event` link: when and where it takes place and how many tickets it
+     * sells. Event settings on an event payment link, such as its date, venue, ticket limit, and
+     * ticket emails.
      */
-    "delivery"?: CheckoutDerivedDeliveryResource;
+    "event_config"?: PaymentLinkEventConfig;
+    /** Image shown to buyers with the link. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /** Message to show the buyer when the link is inactive. */
+    "inactive_message"?: string;
     /**
-     * Immutable delivery method assignment captured when the checkout was created. [] (Value):
-     * string. Example: "dmet_01KEZF7C00YSG3X2D1TZJ36TM0".
-     */
-    "delivery_method_ids"?: Array<string>;
-    /**
-     * Whether the order has at least one remaining quote-resolved fulfillment choice that must be
-     * selected before payment.
-     */
-    "delivery_selection_required"?: boolean;
-    /** Session expiry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "expires_at": string;
-    /**
-     * The lifetime the session got. expires_at is its deadline. Omitted for invoice sessions,
-     * which take their deadline from the invoice. Format: int64.
-     */
-    "expires_in_seconds"?: number;
-    /**
-     * Where the buyer completes a gift card challenge for this checkout. Returned on
-     * single-session reads, session create and update responses, checkout launch results, and
-     * customer verification confirmation results while the session is open and can show the
-     * challenge. Omitted from lists, webhooks, expanded resources, and delivery selection results.
-     * A URL to load in an iframe when applying a gift card returns `GIFT_CARD_CHALLENGE_REQUIRED`.
-     */
-    "gift_card_challenge"?: CheckoutGiftCardChallenge;
-    /**
-     * Stock for order lines that use imported license keys. Returned when reading an open or
-     * partially paid checkout session or launching an open session, while the order remains open
-     * and has not been paid in full. Keys held for the order count as available. For each pool,
-     * Flint divides available keys by the most keys any one line needs per unit, then rounds down.
-     * Components of a bundle that use the same pool count together. Flint checks each pool against
-     * the order's total demand. It reports the pool with the fewest purchase units within the
-     * highest-priority status, in order of out_of_stock, low_stock, then in_stock. This check
-     * holds no stock. Current stock of imported license keys for a purchase. Generated keys have
-     * no pool stock limit.
-     */
-    "inventory_availability"?: LicenseKeyInventoryAvailability;
-    /**
-     * ID of the invoice a session of type `invoice` collects payment for. Absent for other types.
-     * Example: "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id"?: string;
-    /**
-     * Whether the checkout is in its payment recovery window after its deadline. The checkout
-     * credential can recover only an attempt it started. Merchant reads can also report a
-     * merchant-started attempt.
-     */
-    "is_in_recovery"?: boolean;
-    /**
-     * The terms and policy links this session shows the buyer, and whether the buyer must accept
-     * the terms. Legal settings for a checkout: whether buyers must accept terms, and links to the
-     * terms, refund policy, shipping policy, and contract.
+     * The terms and policy links checkouts started from this link show the buyer. Legal settings
+     * for a checkout: whether buyers must accept terms, and links to the terms, refund policy,
+     * shipping policy, and contract.
      */
     "legal"?: LegalSettings;
     /**
-     * The merchant's square icon, shown in browser tabs and compact headers. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}` when the merchant has one; other responses and
-     * webhooks omit it. An image with its URL, size, and alt text.
+     * What the link sells. [] (Value): {@link PaymentLinkLineItem}. A line item on a payment link.
      */
-    "merchant_icon"?: Image;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id"?: string;
+    "line_items"?: Array<PaymentLinkLineItem>;
     /**
-     * The merchant's logo. Returned by `GET /v1/checkout-sessions/{checkout_session_id}` when the
-     * merchant has one; other responses and webhooks omit it. An image with its URL, size, and alt
-     * text.
+     * Most payments the link accepts, counted by `completed_count`. Absent means no limit. Once
+     * the limit is reached, resolving the link fails with a request error. It can't be set below
+     * `completed_count`. Format: int32.
      */
-    "merchant_logo"?: Image;
+    "max_completions"?: number;
+    /** Name of the payment link. */
+    "name": string;
+    /** ID of the payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM". */
+    "payment_link_id": string;
+    /** What kind of link this is. Value enum: "standard", "donation", "event". */
+    "payment_link_type"?: "standard" | "donation" | "event" | (string & {});
     /**
-     * The merchant's business name, which hosted checkout shows when `theme.title` is unset. Reads
-     * `Merchant` when the merchant has not set a business name. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
-     */
-    "merchant_name"?: string;
-    /**
-     * How the buyer can reach the merchant for help: the support email, phone, and URL the
-     * merchant set. Present on GET and PATCH responses when the merchant set at least one of them.
-     * Show it where your checkout tells the buyer to contact the merchant, such as an expired or
-     * closed checkout, or your receipt. Returned only to the checkout credential; never in webhook
-     * payloads. The merchant's support contact. Each field is omitted when the merchant has not
-     * set it.
-     */
-    "merchant_support"?: CheckoutMerchantSupport;
-    /**
-     * The invoice terms shown to the buyer. Present when can_place_on_account is true. Returned
-     * only to the checkout credential; never in webhook payloads. Invoice terms for an eligible
-     * on-account order.
-     */
-    "on_account_terms"?: CheckoutOnAccountTerms;
-    /**
-     * The first reason this credential cannot place the order on account. Null when
-     * can_place_on_account is true. Present when payments.on_account_enabled is true. Returned
-     * only to the checkout credential; never in webhook payloads. Value enum:
-     * "verification_required", "customer_not_approved", "payment_terms_missing",
-     * "order_not_eligible", "gift_card_applied", "currency_not_supported",
-     * "credit_limit_exceeded", "payment_in_progress", null.
-     */
-    "on_account_unavailable_reason"?: "verification_required"
-        | "customer_not_approved"
-        | "payment_terms_missing"
-        | "order_not_eligible"
-        | "gift_card_applied"
-        | "currency_not_supported"
-        | "credit_limit_exceeded"
-        | "payment_in_progress"
-        | null
-        | (string & {})
-        | null;
-    /** ID of the order created from the cart. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "order_id": string;
-    /**
-     * Whether at least one saved card this checkout lists would be refused for the current
-     * delivery destination because the paying credential last confirmed a code more than 15
-     * minutes ago. Request a code with purpose pay_to_new_address, without email or channel, and
-     * confirm it with this credential before paying. A Flint wallet card can still pay to an
-     * address in that wallet while this is true for a store saved card. Pickup and orders that
-     * ship nothing never require this verification. Returned only to the checkout credential.
-     * Returned only to the checkout credential; never in webhook payloads.
-     */
-    "pay_to_new_address_requires_verification"?: boolean;
-    /**
-     * Guidance for collecting a payment source. Checkout-credential reads include it only while
-     * the session is open. Returned only to the checkout credential; never in webhook payloads.
-     * What a client needs to collect payment for a buyer's order. The `stripe` field holds the
-     * Stripe values.
-     */
-    "payment_collection"?: BuyerPaymentCollection;
-    /**
-     * IDs of the payment intents for the session's order. Absent when the order has none. []
-     * (Value): string. Example: "pi_01KEZF7C00G8H9D509YEV22P7R".
-     */
-    "payment_intent_ids"?: Array<string>;
-    /**
-     * ID of the payment link the session was started from. Absent when it was not started from a
-     * payment link. Example: "pl_01KEZF7C007WDMA5P9BPZ8J2AM".
-     */
-    "payment_link_id"?: string;
-    /**
-     * The current image of the payment link that opened this session. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}` when that link has an image; other responses
-     * and webhooks omit it. An image with its URL, size, and alt text.
-     */
-    "payment_link_image"?: Image;
-    /**
-     * The card the buyer saved pending with this checkout's payment, and whether they confirmed
-     * it. Present on GET and PATCH responses after a payment that paid the order in full, or that
-     * was approved for the merchant to capture later, and saved a card this way. Without a number,
-     * confirmation requires an emailed code. A checkout whose payment is approved stays open until
-     * the capture. Returned only to the checkout credential; never in webhook payloads. A card the
-     * buyer saved with this checkout's payment that waits for a code. It works for nothing until
-     * the buyer confirms it with a code: request one with POST
-     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications and purpose
-     * confirm_saved_payment_method.
-     */
-    "payment_method_save"?: CheckoutPaymentMethodSave;
-    /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "payment_return_url"?: string;
-    /**
-     * Configured payment options for merchant credentials; currently available payment options for
-     * the checkout credential. Payment settings for a checkout: the enabled payment options and a
-     * note shown with payment.
+     * Payment options for checkouts started from this link. Payment settings for a checkout: the
+     * enabled payment options and a note shown with payment.
      */
     "payments"?: CheckoutPaymentConfig;
     /**
-     * Contact details and addresses to fill in for the buyer, who can change them. For a customer
-     * with saved addresses, Flint fills in any address you leave out, and reads include it. With
-     * quick_pay or subscription_plan and automatic tax on, a prefilled address sets the order's
-     * tax location. Not changed by what the buyer types; for that, read buyer_contact.
-     * customer_prefill is what the checkout credential reads from the customer record.
+     * RFC3339 timestamp after which the link stops starting checkouts and resolve fails with
+     * `ACTION_NOT_ALLOWED` and reason `not_offered`. Unset means sales do not end on their own,
+     * except that an event link without sales_end_at stops selling at event_config.event_at. A
+     * checkout opened before the end can still start payment for up to 15 minutes after it.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "prefill"?: CheckoutPrefill;
+    "sales_end_at"?: string;
     /**
-     * Named conditions that affect checkout completion. Follow each problem's remediation action
-     * instead of reconstructing delivery lifecycle rules in the client. payment_in_progress means
-     * another payment for the order must finish before this checkout can complete. When Flint
-     * cannot read the checkout's delivery, the read still succeeds and reports
-     * delivery_unreadable; its remediation says whether reading the session again can succeed, and
-     * its next action's reason_code names the error. [] (Value): {@link
-     * BuyerCheckoutProblemResource}. A checkout problem shown to the buyer, including whether it
-     * blocks completion and how to resolve it.
+     * RFC3339 timestamp when buyers can first start a checkout from this link. Stored to
+     * nanosecond precision. Before it, resolve fails with ACTION_NOT_ALLOWED and reason
+     * sales_not_started. Must be earlier than the link’s sales end, including the event start when
+     * no explicit end is set. Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "problems"?: Array<BuyerCheckoutProblemResource>;
-    /**
-     * Whether automatic promotions apply to this session and whether the buyer can enter promotion
-     * codes. Promotion settings for a checkout: whether automatic promotions apply and whether the
-     * buyer can apply promotion codes.
-     */
-    "promotion_config"?: CheckoutPromotionConfig;
-    /**
-     * When the restricted payment-attempt recovery window ends. `null` when the session has no
-     * recovery window. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     */
-    "recovery_expires_at"?: string | null;
-    /**
-     * The payment attempt in the recovery window. Only merchant reads report a merchant-started
-     * attempt. Example: "opat_01KEZF7C00B5PW9F2R8A4YSH5D".
-     */
-    "recovery_payment_attempt_id"?: string;
-    /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
-     */
-    "redirects"?: CheckoutRedirects;
-    /**
-     * All buyer-visible refunds on this session’s order, including refunds made by the store. Uses
-     * the same buyer projection as /v1/me/refunds. Included on GET single-session reads as an
-     * array, with [] when there are none, and omitted from other responses and webhooks. A failed
-     * refund with failure_reason refund_abandoned could not be completed: tell the buyer to
-     * contact the store to get their money back. [] (Value): {@link BuyerRefund}. Money returned
-     * against a collected payment.
-     */
-    "refunds"?: Array<BuyerRefund>;
-    /**
-     * Whether saving a new card or using saved cards needs the buyer to confirm their email with a
-     * code. A new card can be saved pending with the payment and confirmed on the receipt; using
-     * saved cards still needs the code before paying. True when can_save_payment_method is true
-     * and the checkout acts for no customer for this credential: the merchant created it without
-     * one, and either the buyer has not confirmed an email with this credential, or the customer
-     * whose email they confirmed has since changed that email or been deleted. A credential other
-     * than the one a confirmation returned, such as the hosted checkout link opened on another
-     * device, reads true. Send the code with POST
-     * /v1/checkout-sessions/{checkout_session_id}/customer-verifications. False while the checkout
-     * acts for a customer, and whenever can_save_payment_method is false. Returned only to the
-     * checkout credential; never in webhook payloads.
-     */
-    "save_payment_method_requires_verification"?: boolean;
-    /**
-     * What save_payment_method keeps, present when can_save_payment_method is true: card, a card
-     * the buyer types into checkout. Show the save option with that payment method only. A pay
-     * request that sends save_payment_method: true with Apple Pay, Google Pay, a bank account, or
-     * Affirm, through a confirmation token created with setup_future_usage none, still pays, and
-     * its payment attempt's payment_method_save reports not_saved. The values can grow. Returned
-     * only to the checkout credential; never in webhook payloads. [] enum: "card". [] (Value):
-     * string. Value enum: "card".
-     */
-    "save_payment_method_types"?: Array<"card" | (string & {})>;
-    /**
-     * Guidance for collecting a payment method to save. Checkout-credential reads include it only
-     * while the session is open. Returned only to the checkout credential; never in webhook
-     * payloads. Client guidance for saving a payment method on the merchant's connected account.
-     */
-    "setup_collection"?: BuyerSetupCollection;
-    /** ID of the shop. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
-    "shop_id": string;
-    /**
-     * Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when
-     * the merchant's agreement with Flint removes it. Returned by `GET
-     * /v1/checkout-sessions/{checkout_session_id}`; other responses and webhooks omit it.
-     */
-    "show_flint_mark"?: boolean;
-    /**
-     * Checkout session status. Resolve succeeds only while the session is open. Value enum:
-     * "open", "paid", "partially_paid", "expired", "closed", "invalidated".
-     */
-    "status": "open" | "paid" | "partially_paid" | "expired" | "closed" | "invalidated" | (string & {});
-    /**
-     * ID of the subscription plan a session of type `subscription_plan` signs the buyer up for.
-     * Absent for other types. Example: "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
+    "sales_start_at"?: string;
+    /** Whether the link can start new checkouts. Value enum: "active", "inactive". */
+    "status": "active" | "inactive" | (string & {});
+    /** ID of the subscription plan the link sells. Example: "plan_01KEZF7C004CY5ZR33XST2AASV". */
     "subscription_plan_id"?: string;
     /**
-     * Renewal terms a subscription checkout commits the buyer to. Frozen when the session's order
-     * was created, so later plan changes do not alter them. Absent when the checkout starts no
-     * subscription. Renewal terms a subscription checkout commits the buyer to. Frozen when the
-     * session's order was created, so later plan changes do not alter them.
+     * The title and colors for checkouts started from this link, over your branding settings.
+     * Colors and title applied to a payment link's checkout page.
      */
-    "subscription_terms"?: CheckoutSubscriptionTerms;
+    "theme"?: ThemeConfig;
     /**
-     * ID of the session that replaced this one. Present when `terminal_reason` is `superseded`.
-     * Example: "cs_01KEZF7C004JRWFW43H037MQRN".
+     * Current version of this resource's owned state. Send it as `expected_version` when changing
+     * the resource to reject a stale write. Format: int64.
      */
-    "superseding_checkout_session_id"?: string;
-    /**
-     * How the session is presented to the buyer. A hosted session has a `url` on Flint's checkout
-     * page; a headless one is rendered on your own page. Value enum: "hosted", "headless".
-     */
-    "surface"?: "hosted" | "headless" | (string & {});
-    /**
-     * The session's tax settings. Omitted when the session sets none. Tax settings of a checkout
-     * session: whether it collects tax and any tax location the merchant fixed.
-     */
-    "tax"?: CheckoutSessionTax;
-    /**
-     * Why the session ended. The checkout credential can still read its own closed or expired
-     * session; every other call is refused because the session is not open. order_paid_elsewhere
-     * applies only to invalidated sessions when payment succeeds or partially succeeds outside the
-     * session. order_mutated applies when an edit closes or completes its order, or ends an
-     * invoice, return-resolution, or subscription-plan session. Other merchant edits keep hosted
-     * and headless sessions open. A session already past expires_at ends with expired before the
-     * edit is applied. Value enum: "payment_succeeded", "payment_partially_succeeded", "expired",
-     * "closed_by_merchant", "order_mutated", "superseded", "order_paid_elsewhere",
-     * "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible",
-     * "invoice_balance_changed".
-     */
-    "terminal_reason"?: "payment_succeeded"
-        | "payment_partially_succeeded"
-        | "expired"
-        | "closed_by_merchant"
-        | "order_mutated"
-        | "superseded"
-        | "order_paid_elsewhere"
-        | "invoice_paid_elsewhere"
-        | "invoice_voided"
-        | "invoice_uncollectible"
-        | "invoice_balance_changed"
-        | (string & {});
-    /**
-     * The theme checkout renders with: your branding settings, with the session's `title`,
-     * `primary_color`, and `accent_color` over them. A session sets only those three; the other
-     * fields come from branding settings. Omitted when neither sets a value. Colors, corner
-     * radius, font family, and title that style a checkout, taken from the session or link theme
-     * or the merchant's branding settings.
-     */
-    "theme"?: CheckoutTheme;
-    /**
-     * The tip options this session offers the buyer. Tip settings for a checkout: whether tips are
-     * enabled, the percent or fixed amount options, the default tip, and custom tips.
-     */
-    "tip"?: CheckoutTipConfig;
-    /**
-     * How checkout started. Value enum: "order", "quick_pay", "subscription_plan", "invoice",
-     * "payment_link", "shop".
-     */
-    "type": "order" | "quick_pay" | "subscription_plan" | "invoice" | "payment_link" | "shop" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at"?: string;
-    /**
-     * Hosted checkout launch URL containing a private token. Format: uri. Example:
-     * "https://example.com/receipt".
-     */
-    "url": string;
-    /**
-     * Persisted version of this resource's owned state. Expanded resources and external
-     * observations can change independently. Format: uint64. minimum: 1.
-     */
-    "version"?: number;
+    "version": number;
 };
-/** A reference to another resource by `resource_type` and `resource_id`. */
-export type ResourceReference = {
-    /** Public Flint ID of the referenced resource. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "resource_id": string;
+/** A response containing `PublicPaymentLinkResult` data. */
+export type PublicPaymentLinkResponse = {
     /**
-     * Public resource kind identified by resource_id, such as payment_intent for a payment.
-     * Example: "order". Value enum: "api_key", "api_request_log", "balance",
-     * "balance_transaction", "bundle", "bundle_component", "category", "checkout_session",
-     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
-     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
-     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
-     * "customer_verification", "delivery_choice_group", "delivery_location_set",
-     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
-     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
-     * "demo_session", "device", "discount", "dispute", "email_change_request",
-     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
-     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
-     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
-     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
-     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
-     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
-     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
-     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
-     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
-     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
-     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
-     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
-     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
-     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
-     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
-     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
-     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
-     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
-     * "product_option_value", "product_variant", "promotion", "promotion_code",
-     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
-     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
-     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
-     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
-     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
-     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
-     * "subscription", "subscription_delivery_migration", "subscription_line_item",
-     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
-     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
-     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
-     * "webhook_event", "workload_identity".
+     * Resource, collection, or operation result returned by this request. The result of resolving
+     * a public payment link: the link, merchant branding, availability, resolved line items, and a
+     * resolution context for starting checkout.
      */
-    "resource_type": "api_key"
-        | "api_request_log"
-        | "balance"
-        | "balance_transaction"
-        | "bundle"
-        | "bundle_component"
-        | "category"
-        | "checkout_session"
-        | "checkout_session_customer_verification"
-        | "credit_note"
-        | "credit_note_allocation"
-        | "custom_domain"
-        | "customer"
-        | "customer_address"
-        | "customer_deletion_request"
-        | "customer_email_preferences"
-        | "customer_session"
-        | "customer_tax_exemption"
-        | "customer_verification"
-        | "delivery_choice_group"
-        | "delivery_location_set"
-        | "delivery_method"
-        | "delivery_profile"
-        | "delivery_quote"
-        | "delivery_rate"
-        | "delivery_rate_callback"
-        | "delivery_revocation"
-        | "delivery_selection"
-        | "delivery_zone"
-        | "demo_session"
-        | "device"
-        | "discount"
-        | "dispute"
-        | "email_change_request"
-        | "environment_grant"
-        | "file"
-        | "flint_wallet"
-        | "flint_wallet_card"
-        | "fraud_warning"
-        | "fulfillment"
-        | "fulfillment_event"
-        | "fulfillment_notification"
-        | "gift_card"
-        | "gift_card_funding_disposition"
-        | "gift_card_import_allowance"
-        | "gift_card_load"
-        | "gift_card_notification"
-        | "gift_card_redemption"
-        | "gift_card_transaction"
-        | "image"
-        | "import"
-        | "import_entry"
-        | "inventory_adjustment"
-        | "inventory_allocation_policy"
-        | "inventory_allocation_policy_revision"
-        | "inventory_count"
-        | "inventory_item"
-        | "inventory_level"
-        | "inventory_movement"
-        | "inventory_receipt"
-        | "inventory_reservation"
-        | "inventory_reservation_line"
-        | "inventory_transfer"
-        | "inventory_transfer_line"
-        | "invoice"
-        | "invoice_delivery_attempt"
-        | "invoice_late_fee"
-        | "invoice_line_item"
-        | "invoice_manual_payment"
-        | "invoice_payment_attempt"
-        | "invoice_payment_term"
-        | "license_key"
-        | "license_key_activation"
-        | "license_key_pool"
-        | "license_key_pool_key"
-        | "location"
-        | "merchant"
-        | "merchant_billing_balance"
-        | "merchant_billing_entry"
-        | "merchant_billing_invoice"
-        | "merchant_signup"
-        | "modifier"
-        | "modifier_group"
-        | "modifier_set"
-        | "notification_contact"
-        | "order"
-        | "order_charge"
-        | "order_edit"
-        | "order_line_item"
-        | "order_line_item_modifier"
-        | "order_payment_attempt"
-        | "package"
-        | "package_item"
-        | "partner_app"
-        | "partner_app_credential"
-        | "partner_app_install"
-        | "payment_attempt"
-        | "payment_intent"
-        | "payment_link"
-        | "payment_link_custom_field"
-        | "payment_link_line_item"
-        | "payment_method"
-        | "payment_method_domain"
-        | "payment_review"
-        | "payment_split"
-        | "payout"
-        | "payout_destination"
-        | "payout_settings"
-        | "platform_fee"
-        | "platform_fee_balance_transaction"
-        | "platform_fee_payout"
-        | "price_list"
-        | "price_list_price"
-        | "product"
-        | "product_option"
-        | "product_option_value"
-        | "product_variant"
-        | "promotion"
-        | "promotion_code"
-        | "purchase_refund_allocation"
-        | "reader"
-        | "refund"
-        | "refund_allocation"
-        | "refund_line_item_adjustment"
-        | "remembered_buyer"
-        | "report"
-        | "report_download"
-        | "return"
-        | "return_activity"
-        | "return_disposition"
-        | "return_inspection"
-        | "return_inspection_line_item"
-        | "return_line_item"
-        | "return_policy"
-        | "return_policy_revision"
-        | "return_reason"
-        | "return_receipt"
-        | "return_receipt_line_item"
-        | "return_resolution"
-        | "risk_list"
-        | "risk_list_item"
-        | "risk_rule"
-        | "sandbox"
-        | "settings"
-        | "shipment"
-        | "shop"
-        | "shop_listing"
-        | "subscription"
-        | "subscription_delivery_migration"
-        | "subscription_line_item"
-        | "subscription_offer"
-        | "subscription_payment_retry"
-        | "subscription_plan"
-        | "subscription_plan_line_item"
-        | "tax_calculation_callback"
-        | "tax_connection"
-        | "tax_registration"
-        | "test_clock"
-        | "ticket"
-        | "user"
-        | "webhook_delivery"
-        | "webhook_endpoint"
-        | "webhook_event"
-        | "workload_identity"
-        | (string & {});
-};
-export type ResourceReferencePreviousAttributes = {
+    "data": PublicPaymentLinkResult;
     /**
-     * Public Flint ID of the referenced resource. anyOf[1] (Value): string. Public Flint ID of the
-     * referenced resource. Example: "ord_01KEZF7C0054GQKJ142A8X367A". anyOf[2] (Value): null.
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
-    "resource_id"?: ((string) | (null));
+    "meta"?: ResponseMeta;
     /**
-     * Public resource kind identified by resource_id, such as payment_intent for a payment. Value
-     * enum: "api_key", "api_request_log", "balance", "balance_transaction", "bundle",
-     * "bundle_component", "category", "checkout_session",
-     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
-     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
-     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
-     * "customer_verification", "delivery_choice_group", "delivery_location_set",
-     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
-     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
-     * "demo_session", "device", "discount", "dispute", "email_change_request",
-     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
-     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
-     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
-     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
-     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
-     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
-     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
-     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
-     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
-     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
-     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
-     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
-     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
-     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
-     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
-     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
-     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
-     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
-     * "product_option_value", "product_variant", "promotion", "promotion_code",
-     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
-     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
-     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
-     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
-     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
-     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
-     * "subscription", "subscription_delivery_migration", "subscription_line_item",
-     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
-     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
-     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
-     * "webhook_event", "workload_identity". anyOf[1] (Value): string. Public resource kind
-     * identified by resource_id, such as payment_intent for a payment. Example: "order". Value
-     * enum: "api_key", "api_request_log", "balance", "balance_transaction", "bundle",
-     * "bundle_component", "category", "checkout_session",
-     * "checkout_session_customer_verification", "credit_note", "credit_note_allocation",
-     * "custom_domain", "customer", "customer_address", "customer_deletion_request",
-     * "customer_email_preferences", "customer_session", "customer_tax_exemption",
-     * "customer_verification", "delivery_choice_group", "delivery_location_set",
-     * "delivery_method", "delivery_profile", "delivery_quote", "delivery_rate",
-     * "delivery_rate_callback", "delivery_revocation", "delivery_selection", "delivery_zone",
-     * "demo_session", "device", "discount", "dispute", "email_change_request",
-     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
-     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
-     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
-     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
-     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
-     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
-     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
-     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
-     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
-     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
-     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
-     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
-     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
-     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
-     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
-     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
-     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
-     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
-     * "product_option_value", "product_variant", "promotion", "promotion_code",
-     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
-     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
-     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
-     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
-     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
-     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
-     * "subscription", "subscription_delivery_migration", "subscription_line_item",
-     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
-     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
-     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
-     * "webhook_event", "workload_identity". anyOf[2] (Value): null.
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
-    "resource_type"?: (("api_key"
-        | "api_request_log"
-        | "balance"
-        | "balance_transaction"
-        | "bundle"
-        | "bundle_component"
-        | "category"
-        | "checkout_session"
-        | "checkout_session_customer_verification"
-        | "credit_note"
-        | "credit_note_allocation"
-        | "custom_domain"
-        | "customer"
-        | "customer_address"
-        | "customer_deletion_request"
-        | "customer_email_preferences"
-        | "customer_session"
-        | "customer_tax_exemption"
-        | "customer_verification"
-        | "delivery_choice_group"
-        | "delivery_location_set"
-        | "delivery_method"
-        | "delivery_profile"
-        | "delivery_quote"
-        | "delivery_rate"
-        | "delivery_rate_callback"
-        | "delivery_revocation"
-        | "delivery_selection"
-        | "delivery_zone"
-        | "demo_session"
-        | "device"
-        | "discount"
-        | "dispute"
-        | "email_change_request"
-        | "environment_grant"
-        | "file"
-        | "flint_wallet"
-        | "flint_wallet_card"
-        | "fraud_warning"
-        | "fulfillment"
-        | "fulfillment_event"
-        | "fulfillment_notification"
-        | "gift_card"
-        | "gift_card_funding_disposition"
-        | "gift_card_import_allowance"
-        | "gift_card_load"
-        | "gift_card_notification"
-        | "gift_card_redemption"
-        | "gift_card_transaction"
-        | "image"
-        | "import"
-        | "import_entry"
-        | "inventory_adjustment"
-        | "inventory_allocation_policy"
-        | "inventory_allocation_policy_revision"
-        | "inventory_count"
-        | "inventory_item"
-        | "inventory_level"
-        | "inventory_movement"
-        | "inventory_receipt"
-        | "inventory_reservation"
-        | "inventory_reservation_line"
-        | "inventory_transfer"
-        | "inventory_transfer_line"
-        | "invoice"
-        | "invoice_delivery_attempt"
-        | "invoice_late_fee"
-        | "invoice_line_item"
-        | "invoice_manual_payment"
-        | "invoice_payment_attempt"
-        | "invoice_payment_term"
-        | "license_key"
-        | "license_key_activation"
-        | "license_key_pool"
-        | "license_key_pool_key"
-        | "location"
-        | "merchant"
-        | "merchant_billing_balance"
-        | "merchant_billing_entry"
-        | "merchant_billing_invoice"
-        | "merchant_signup"
-        | "modifier"
-        | "modifier_group"
-        | "modifier_set"
-        | "notification_contact"
-        | "order"
-        | "order_charge"
-        | "order_edit"
-        | "order_line_item"
-        | "order_line_item_modifier"
-        | "order_payment_attempt"
-        | "package"
-        | "package_item"
-        | "partner_app"
-        | "partner_app_credential"
-        | "partner_app_install"
-        | "payment_attempt"
-        | "payment_intent"
-        | "payment_link"
-        | "payment_link_custom_field"
-        | "payment_link_line_item"
-        | "payment_method"
-        | "payment_method_domain"
-        | "payment_review"
-        | "payment_split"
-        | "payout"
-        | "payout_destination"
-        | "payout_settings"
-        | "platform_fee"
-        | "platform_fee_balance_transaction"
-        | "platform_fee_payout"
-        | "price_list"
-        | "price_list_price"
-        | "product"
-        | "product_option"
-        | "product_option_value"
-        | "product_variant"
-        | "promotion"
-        | "promotion_code"
-        | "purchase_refund_allocation"
-        | "reader"
-        | "refund"
-        | "refund_allocation"
-        | "refund_line_item_adjustment"
-        | "remembered_buyer"
-        | "report"
-        | "report_download"
-        | "return"
-        | "return_activity"
-        | "return_disposition"
-        | "return_inspection"
-        | "return_inspection_line_item"
-        | "return_line_item"
-        | "return_policy"
-        | "return_policy_revision"
-        | "return_reason"
-        | "return_receipt"
-        | "return_receipt_line_item"
-        | "return_resolution"
-        | "risk_list"
-        | "risk_list_item"
-        | "risk_rule"
-        | "sandbox"
-        | "settings"
-        | "shipment"
-        | "shop"
-        | "shop_listing"
-        | "subscription"
-        | "subscription_delivery_migration"
-        | "subscription_line_item"
-        | "subscription_offer"
-        | "subscription_payment_retry"
-        | "subscription_plan"
-        | "subscription_plan_line_item"
-        | "tax_calculation_callback"
-        | "tax_connection"
-        | "tax_registration"
-        | "test_clock"
-        | "ticket"
-        | "user"
-        | "webhook_delivery"
-        | "webhook_endpoint"
-        | "webhook_event"
-        | "workload_identity"
-        | (string & {}))
-        | (null));
+    "request_id": string;
 };
 /**
- * The activity timeline for one resource, such as API requests, webhook events and deliveries, and
- * image changes. Request entries include the resource itself and one level of directly owned
- * resources, resolved when the timeline is read: orders include their payment intents, public
- * refunds, fulfillments, returns, invoices, and disputes; payment intents include their public
- * refunds and disputes. Included requests require the caller's read access to each owned resource
- * type. Types the caller cannot read are excluded before pagination. Ownership follows the child
- * resource's order_id or payment_intent_id. Other resource types include only directly attributed
- * requests. Internal payment-refund children are excluded. attributed_resource always names the
- * resource the request log is attributed to. Webhook and image entries remain scoped to the
- * timeline resource. Page sizes and ordering are unchanged.
+ * The result of resolving a public payment link: the link, merchant branding, availability,
+ * resolved line items, and a resolution context for starting checkout.
  */
-export type ResourceTimeline = {
+export type PublicPaymentLinkResult = {
     /**
-     * Timeline entries for the resource, each tagged by `entry_type`. Narrowed by `include`,
-     * `occurred_after`, and `occurred_before`. [] (Value): {@link ResourceTimelineEntry}. One
-     * entry in a resource timeline. The `entry_type` selects which of the request, webhook, or
-     * image fields are present.
+     * Start a new checkout before this instant. At or after it, read the public payment link again
+     * for a new resolution_context; its credential expiry is resolution_context_expires_at.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "entries": Array<ResourceTimelineEntry>;
+    "checkout_start_due_at": string;
     /**
-     * Seller authorizations on this page, present for license key pools when any confirmations
-     * match the selected filters. [] (Value): {@link ResourceTimelinePoolAttestationEntry}. A
-     * recorded confirmation of the seller's authorization to sell an uploaded batch of license
-     * keys.
+     * The theme a checkout opened from this link uses: your checkout branding settings, with the
+     * link's own `theme` over them. Use it to style a page that leads to the checkout.
+     * `payment_link.theme` is the link's own theme alone. Omitted when neither sets a value. It
+     * includes the branding settings' `background_color`, `text_color`, `font_family`, and
+     * `corner_radius`. Colors, corner radius, font family, and title that style a checkout, taken
+     * from the session or link theme or the merchant's branding settings.
      */
-    "license_key_pool_attestations"?: Array<ResourceTimelinePoolAttestationEntry>;
+    "checkout_theme"?: CheckoutTheme;
+    /** True before the payment link’s scheduled sales start. Omitted otherwise. */
+    "is_before_sales_start"?: boolean;
     /**
-     * Restriction changes on this page. Present for license keys when the include filter selects
-     * restriction changes. [] (Value): {@link ResourceTimelineLicenseKeyRestrictionChangeEntry}.
-     * One restriction taking effect or being lifted on a license key.
+     * True when the link's sales end has passed: payment_link.sales_end_at, or
+     * event_config.event_at for an event link without sales_end_at. Resolve then fails with
+     * `ACTION_NOT_ALLOWED` and reason `not_offered`.
      */
-    "license_key_restriction_changes"?: Array<ResourceTimelineLicenseKeyRestrictionChangeEntry>;
-    /** ID of the resource this timeline is for. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
-    "resource_id": string;
+    "is_past_sales_end": boolean;
     /**
-     * Type of the resource this timeline is for. Example: "order". Value enum: "api_key",
-     * "api_request_log", "balance", "balance_transaction", "bundle", "bundle_component",
-     * "category", "checkout_session", "checkout_session_customer_verification", "credit_note",
-     * "credit_note_allocation", "custom_domain", "customer", "customer_address",
-     * "customer_deletion_request", "customer_email_preferences", "customer_session",
-     * "customer_tax_exemption", "customer_verification", "delivery_choice_group",
-     * "delivery_location_set", "delivery_method", "delivery_profile", "delivery_quote",
-     * "delivery_rate", "delivery_rate_callback", "delivery_revocation", "delivery_selection",
-     * "delivery_zone", "demo_session", "device", "discount", "dispute", "email_change_request",
-     * "environment_grant", "file", "flint_wallet", "flint_wallet_card", "fraud_warning",
-     * "fulfillment", "fulfillment_event", "fulfillment_notification", "gift_card",
-     * "gift_card_funding_disposition", "gift_card_import_allowance", "gift_card_load",
-     * "gift_card_notification", "gift_card_redemption", "gift_card_transaction", "image",
-     * "import", "import_entry", "inventory_adjustment", "inventory_allocation_policy",
-     * "inventory_allocation_policy_revision", "inventory_count", "inventory_item",
-     * "inventory_level", "inventory_movement", "inventory_receipt", "inventory_reservation",
-     * "inventory_reservation_line", "inventory_transfer", "inventory_transfer_line", "invoice",
-     * "invoice_delivery_attempt", "invoice_late_fee", "invoice_line_item",
-     * "invoice_manual_payment", "invoice_payment_attempt", "invoice_payment_term", "license_key",
-     * "license_key_activation", "license_key_pool", "license_key_pool_key", "location",
-     * "merchant", "merchant_billing_balance", "merchant_billing_entry",
-     * "merchant_billing_invoice", "merchant_signup", "modifier", "modifier_group", "modifier_set",
-     * "notification_contact", "order", "order_charge", "order_edit", "order_line_item",
-     * "order_line_item_modifier", "order_payment_attempt", "package", "package_item",
-     * "partner_app", "partner_app_credential", "partner_app_install", "payment_attempt",
-     * "payment_intent", "payment_link", "payment_link_custom_field", "payment_link_line_item",
-     * "payment_method", "payment_method_domain", "payment_review", "payment_split", "payout",
-     * "payout_destination", "payout_settings", "platform_fee", "platform_fee_balance_transaction",
-     * "platform_fee_payout", "price_list", "price_list_price", "product", "product_option",
-     * "product_option_value", "product_variant", "promotion", "promotion_code",
-     * "purchase_refund_allocation", "reader", "refund", "refund_allocation",
-     * "refund_line_item_adjustment", "remembered_buyer", "report", "report_download", "return",
-     * "return_activity", "return_disposition", "return_inspection", "return_inspection_line_item",
-     * "return_line_item", "return_policy", "return_policy_revision", "return_reason",
-     * "return_receipt", "return_receipt_line_item", "return_resolution", "risk_list",
-     * "risk_list_item", "risk_rule", "sandbox", "settings", "shipment", "shop", "shop_listing",
-     * "subscription", "subscription_delivery_migration", "subscription_line_item",
-     * "subscription_offer", "subscription_payment_retry", "subscription_plan",
-     * "subscription_plan_line_item", "tax_calculation_callback", "tax_connection",
-     * "tax_registration", "test_clock", "ticket", "user", "webhook_delivery", "webhook_endpoint",
-     * "webhook_event", "workload_identity".
+     * True for an event when its overall capacity is exhausted or every tier is sold out. For
+     * other active links, true when any catalog line cannot be bought at its minimum quantity.
+     * Flint checks tracked inventory from the effective routing source and available keys from the
+     * license key pool. A choice line counts only when every offered variant is sold out. This
+     * read holds no stock.
      */
-    "resource_type": "api_key"
-        | "api_request_log"
-        | "balance"
-        | "balance_transaction"
-        | "bundle"
-        | "bundle_component"
-        | "category"
-        | "checkout_session"
-        | "checkout_session_customer_verification"
-        | "credit_note"
-        | "credit_note_allocation"
-        | "custom_domain"
-        | "customer"
-        | "customer_address"
-        | "customer_deletion_request"
-        | "customer_email_preferences"
-        | "customer_session"
-        | "customer_tax_exemption"
-        | "customer_verification"
-        | "delivery_choice_group"
-        | "delivery_location_set"
-        | "delivery_method"
-        | "delivery_profile"
-        | "delivery_quote"
-        | "delivery_rate"
-        | "delivery_rate_callback"
-        | "delivery_revocation"
-        | "delivery_selection"
-        | "delivery_zone"
-        | "demo_session"
-        | "device"
-        | "discount"
-        | "dispute"
-        | "email_change_request"
-        | "environment_grant"
-        | "file"
-        | "flint_wallet"
-        | "flint_wallet_card"
-        | "fraud_warning"
-        | "fulfillment"
-        | "fulfillment_event"
-        | "fulfillment_notification"
-        | "gift_card"
-        | "gift_card_funding_disposition"
-        | "gift_card_import_allowance"
-        | "gift_card_load"
-        | "gift_card_notification"
-        | "gift_card_redemption"
-        | "gift_card_transaction"
-        | "image"
-        | "import"
-        | "import_entry"
-        | "inventory_adjustment"
-        | "inventory_allocation_policy"
-        | "inventory_allocation_policy_revision"
-        | "inventory_count"
-        | "inventory_item"
-        | "inventory_level"
-        | "inventory_movement"
-        | "inventory_receipt"
-        | "inventory_reservation"
-        | "inventory_reservation_line"
-        | "inventory_transfer"
-        | "inventory_transfer_line"
-        | "invoice"
-        | "invoice_delivery_attempt"
-        | "invoice_late_fee"
-        | "invoice_line_item"
-        | "invoice_manual_payment"
-        | "invoice_payment_attempt"
-        | "invoice_payment_term"
-        | "license_key"
-        | "license_key_activation"
-        | "license_key_pool"
-        | "license_key_pool_key"
-        | "location"
-        | "merchant"
-        | "merchant_billing_balance"
-        | "merchant_billing_entry"
-        | "merchant_billing_invoice"
-        | "merchant_signup"
-        | "modifier"
-        | "modifier_group"
-        | "modifier_set"
-        | "notification_contact"
-        | "order"
-        | "order_charge"
-        | "order_edit"
-        | "order_line_item"
-        | "order_line_item_modifier"
-        | "order_payment_attempt"
-        | "package"
-        | "package_item"
-        | "partner_app"
-        | "partner_app_credential"
-        | "partner_app_install"
-        | "payment_attempt"
-        | "payment_intent"
-        | "payment_link"
-        | "payment_link_custom_field"
-        | "payment_link_line_item"
-        | "payment_method"
-        | "payment_method_domain"
-        | "payment_review"
-        | "payment_split"
-        | "payout"
-        | "payout_destination"
-        | "payout_settings"
-        | "platform_fee"
-        | "platform_fee_balance_transaction"
-        | "platform_fee_payout"
-        | "price_list"
-        | "price_list_price"
-        | "product"
-        | "product_option"
-        | "product_option_value"
-        | "product_variant"
-        | "promotion"
-        | "promotion_code"
-        | "purchase_refund_allocation"
-        | "reader"
-        | "refund"
-        | "refund_allocation"
-        | "refund_line_item_adjustment"
-        | "remembered_buyer"
-        | "report"
-        | "report_download"
-        | "return"
-        | "return_activity"
-        | "return_disposition"
-        | "return_inspection"
-        | "return_inspection_line_item"
-        | "return_line_item"
-        | "return_policy"
-        | "return_policy_revision"
-        | "return_reason"
-        | "return_receipt"
-        | "return_receipt_line_item"
-        | "return_resolution"
-        | "risk_list"
-        | "risk_list_item"
-        | "risk_rule"
-        | "sandbox"
-        | "settings"
-        | "shipment"
-        | "shop"
-        | "shop_listing"
-        | "subscription"
-        | "subscription_delivery_migration"
-        | "subscription_line_item"
-        | "subscription_offer"
-        | "subscription_payment_retry"
-        | "subscription_plan"
-        | "subscription_plan_line_item"
-        | "tax_calculation_callback"
-        | "tax_connection"
-        | "tax_registration"
-        | "test_clock"
-        | "ticket"
-        | "user"
-        | "webhook_delivery"
-        | "webhook_endpoint"
-        | "webhook_event"
-        | "workload_identity"
+    "is_sold_out": boolean;
+    /** The merchant's icon. An image with its URL, size, and alt text. */
+    "merchant_icon"?: Image;
+    /** The merchant's logo. An image with its URL, size, and alt text. */
+    "merchant_logo"?: Image;
+    /** The merchant's name. */
+    "merchant_name"?: string;
+    /**
+     * How the buyer can reach the merchant for help: the support email, phone, and URL the
+     * merchant set. Omitted when the merchant set none. The merchant's support contact. Each field
+     * is omitted when the merchant has not set it.
+     */
+    "merchant_support"?: CheckoutMerchantSupport;
+    /**
+     * The payment link that was resolved. The buyer-facing view of a payment link, with its line
+     * items, custom fields, legal and payment settings, and status.
+     */
+    "payment_link": PublicPaymentLink;
+    /**
+     * Event links with a ticket limit: tickets left after tickets sold and tickets held by
+     * payments in progress. Absent when the event has no ticket limit. Whole-number quantity;
+     * fractional quantities are not supported. Format: int32.
+     */
+    "remaining_quantity"?: number;
+    /**
+     * Private resolution context for this payment link. Send it unchanged to resolve the same link
+     * before checkout_start_due_at. The credential expires at resolution_context_expires_at. Keep
+     * the context private and do not cache this response; it is returned with Cache-Control:
+     * private, no-store.
+     */
+    "resolution_context": string;
+    /**
+     * RFC3339 timestamp when the resolution_context credential expires. The earlier
+     * checkout_start_due_at governs starting new checkouts; committed replay remains available
+     * until this expiry. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "resolution_context_expires_at": string;
+    /**
+     * The link's line items with their current catalog values. [] (Value): {@link
+     * PublicResolvedLineItemInfo}. Current catalog details for a payment link line item, such as
+     * its name, price, image, available modifiers, and bundle components.
+     */
+    "resolved_line_items"?: Array<PublicResolvedLineItemInfo>;
+    /**
+     * When to reread this page for the next scheduled automatic line promotion start or end.
+     * Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "sale_prices_refresh_at"?: string;
+    /**
+     * Whether Flint's hosted pages show the Powered by Flint mark for this merchant. `false` when
+     * the merchant's agreement with Flint removes it.
+     */
+    "show_flint_mark": boolean;
+    /**
+     * Present for active plan-backed payment links when authoritative subscription terms are
+     * available. Subscription terms shown before an active plan-backed payment link creates a
+     * checkout session.
+     */
+    "subscription_preview"?: PaymentLinkSubscriptionPreview;
+};
+/**
+ * One component of a bundle on a resolved payment link line item, with its variant and quantity.
+ */
+export type PublicResolvedBundleComponent = {
+    /** Position of the component within the bundle. Format: int32. */
+    "position": number;
+    /**
+     * ID of the product the component's variant belongs to. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int32. */
+    "quantity": number;
+    /**
+     * Summary of the component's variant. A summary of a bundle component's variant, with its
+     * product name, variant name, SKU, selected options, and whether it is available for sale.
+     */
+    "variant"?: BundleComponentVariantSummary;
+    /** ID of the component's variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id": string;
+};
+/**
+ * Current catalog details for a payment link line item, such as its name, price, image, available
+ * modifiers, and bundle components.
+ */
+export type PublicResolvedLineItemInfo = {
+    /**
+     * Modifier groups the buyer can choose from for this item. [] (Value): {@link
+     * PublicResolvedModifierGroup}. A modifier group as resolved for a payment link line item,
+     * with its selection limits, display flags, and options or text settings.
+     */
+    "available_modifiers"?: Array<PublicResolvedModifierGroup>;
+    /**
+     * Listed variants that can currently be sold in the line currency, in variant_ids order.
+     * Inactive, archived, unsellable, and other-currency variants are omitted. Each variant
+     * includes its advisory sold-out state and its own modifiers. Present only on variant_ids
+     * lines. [] (Value): {@link PublicCatalogVariant}. A variant that can be sold now, with its
+     * current price, options, image, modifiers, and advisory stock state.
+     */
+    "available_variants"?: Array<PublicCatalogVariant>;
+    /**
+     * The components of the bundle. Present for a bundle line item. [] (Value): {@link
+     * PublicResolvedBundleComponent}. One component of a bundle on a resolved payment link line
+     * item, with its variant and quantity.
+     */
+    "bundle_components"?: Array<PublicResolvedBundleComponent>;
+    /** ID of the bundle this line item sells. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id"?: string;
+    /** What the line item sells. Value enum: "variant", "bundle". */
+    "catalog_object_type"?: "variant" | "bundle" | (string & {});
+    /**
+     * Current catalog reference unit price for sale display. Null when no variant compare-at price
+     * is set. Does not affect the amount charged. anyOf[1] (Value): {@link MoneyValue}. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value):
+     * null.
+     */
+    "compare_at_price_money": ((MoneyValue) | (null));
+    /** Image of the variant or bundle. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /**
+     * Current stock in purchase units for a fixed variant or bundle. Variant choice lines report
+     * stock on each offered variant. Use `is_sold_out` to check the line's minimum quantity.
+     * Routed inventory and license key stock for one order line, computed at read time. Reads hold
+     * no stock.
+     */
+    "inventory_availability"?: InventoryAvailability;
+    /** Whether Flint tracks stock for the item. */
+    "is_inventory_tracked"?: boolean;
+    /**
+     * True when the link's inventory routing source cannot supply the fixed variant or bundle
+     * components at the line minimum quantity, or when the license key pool cannot supply the
+     * required keys. Offered delivery methods affect availability for items that need a delivery
+     * quote. If no quote is needed, stock alone decides. Separate bundle components can use
+     * different fulfillment methods. Shipping can use remaining backorder capacity for a fixed
+     * variant. Pickup requires physical stock. The minimum is `min_quantity` when quantity
+     * adjustment is enabled, otherwise `quantity`. For variant choice lines, true only when every
+     * `available_variants` entry is sold out. Always false for ad hoc lines. This read reserves no
+     * stock.
+     */
+    "is_sold_out": boolean;
+    /** Key of the payment link line item this entry describes. */
+    "key": string;
+    /** ID of the product the variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
+    "product_id"?: string;
+    /**
+     * Active product options for a variant_ids line, in option position order. Values include only
+     * those used by available_variants and retain value position order. Empty when the product has
+     * no options; omitted on fixed variant and bundle lines. [] (Value): {@link
+     * PublicCatalogOption}. An active product option, with the values its available variants use.
+     */
+    "product_options"?: Array<PublicCatalogOption>;
+    /**
+     * Default quantity breaks for a fixed variant. Empty for bundles, variant choice lines, and ad
+     * hoc lines. Each offered variant on a variant choice line has its own schedule in
+     * available_variants. [] (Value): {@link QuantityPriceBreak}. A net unit price that applies
+     * when one catalog line reaches minimum_quantity.
+     */
+    "quantity_price_breaks": Array<QuantityPriceBreak>;
+    /** Current catalog description of the variant or bundle, as of this read. */
+    "resolved_description"?: string;
+    /** Current catalog name of the variant or bundle, as of this read. */
+    "resolved_name"?: string;
+    /**
+     * Current catalog unit price of the variant or bundle, as of this read. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "resolved_unit_price_money"?: MoneyValue;
+    /**
+     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+     * evaluates eligibility and totals for the full order. [] (Value): {@link CatalogSalePrice}.
+     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+     * evaluates eligibility and totals for the full order.
+     */
+    "sale_prices"?: Array<CatalogSalePrice>;
+    /**
+     * The product options the variant selects, such as size or color. [] (Value): {@link
+     * SelectedProductOption}. An option and value chosen for a product variant, such as size
+     * Large.
+     */
+    "selected_options"?: Array<SelectedProductOption>;
+    /** ID of the variant this line item sells. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
+    "variant_id"?: string;
+};
+/**
+ * A modifier group as resolved for a payment link line item, with its selection limits, display
+ * flags, and options or text settings.
+ */
+export type PublicResolvedModifierGroup = {
+    /** Whether the buyer can select more than one unit of an option. Omitted when they can't. */
+    "allow_quantities"?: boolean;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "max_quantity"?: number;
+    /**
+     * Most options the buyer can select from a list group. Omitted when the group sets no limit.
+     * Format: int32.
+     */
+    "max_selected"?: number;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "max_total_quantity"?: number;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "min_quantity"?: number;
+    /**
+     * Fewest options the buyer must select from a list group. Omitted when the group sets no
+     * minimum. Format: int32.
+     */
+    "min_selected"?: number;
+    /** ID of the modifier group. Example: "mg_01KEZF7C00XKJJATARG7KDBYM9". */
+    "modifier_group_id": string;
+    /**
+     * Whether the buyer chooses from a list of options or enters text. Value enum: "list", "text".
+     */
+    "modifier_group_type": "list" | "text" | (string & {});
+    /** Name of the group shown to the buyer. */
+    "name": string;
+    /**
+     * Options the buyer can choose from in a list group. Empty for a text group. [] (Value):
+     * {@link PublicResolvedModifierOption}. One selectable option in a resolved modifier group,
+     * with its price change, tax category, and whether it is available.
+     */
+    "options"?: Array<PublicResolvedModifierOption>;
+    /**
+     * Position of the group among the groups offered for the line item. Lower values appear first.
+     * Format: int32.
+     */
+    "position"?: number;
+    /**
+     * How the price of a selected option scales with the line item's quantity. Value enum:
+     * "per_item", "per_line".
+     */
+    "pricing_scope"?: "per_item" | "per_line" | (string & {});
+    /**
+     * Whether the buyer's selections from this group appear in fulfillment details. Omitted when
+     * they don't.
+     */
+    "show_on_fulfillment"?: boolean;
+    /**
+     * Whether the buyer's selections from this group appear on receipts. Omitted when they don't.
+     */
+    "show_on_receipt"?: boolean;
+    /**
+     * Entry rules for a text group. Omitted for a list group. Input rules for a free-text modifier
+     * group on a payment link line item: required, multiline, and length limits.
+     */
+    "text"?: TextModifierConfigRequest;
+};
+/**
+ * One selectable option in a resolved modifier group, with its price change, tax category, and
+ * whether it is available.
+ */
+export type PublicResolvedModifierOption = {
+    /** Whether the choice can be selected now. */
+    "available": boolean;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "default_quantity"?: number;
+    /**
+     * Flint line-item tax category. Value enum: "general", "physical_goods", "digital_goods",
+     * "software", "saas", "services", "professional_services", "food", "prepared_food",
+     * "clothing", "medical_goods", "admission".
+     */
+    "line_item_tax_category"?: "general"
+        | "physical_goods"
+        | "digital_goods"
+        | "software"
+        | "saas"
+        | "services"
+        | "professional_services"
+        | "food"
+        | "prepared_food"
+        | "clothing"
+        | "medical_goods"
+        | "admission"
         | (string & {});
-    /** `true` when the timeline is for test mode data and `false` for live data. */
-    "test": boolean;
+    /** ID of the modifier this choice selects. Example: "mod_01KEZF7C00SAWDZBQJX5H0XW1S". */
+    "modifier_id": string;
+    /** Name of the choice. */
+    "name": string;
+    /** Position of the choice within its group. Format: int32. */
+    "position"?: number;
+    /** Whether the choice is selected when the buyer adds the item without choosing modifiers. */
+    "selected_by_default"?: boolean;
+    /** Whether the choice appears on fulfillment documents. */
+    "show_on_fulfillment"?: boolean;
+    /** Whether the choice appears on receipts. */
+    "show_on_receipt"?: boolean;
+    /** Whether the choice's price is subject to tax. */
+    "taxable"?: boolean;
+    /**
+     * The amount the choice adds to the item's unit price. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_delta_money": MoneyValue;
+};
+/** Buyer-facing shop. */
+export type PublicShop = {
+    /**
+     * Shop currency. Null when the shop has no listings. Uses ISO 4217 currency codes. minLength:
+     * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency": string | null;
+    /** Shop description. */
+    "description"?: string;
+    /** Shop cover image. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /** Message shown when the shop is closed. */
+    "inactive_message"?: string;
+    /** Shop name. */
+    "name": string;
+    /** Shop ID. Example: "shop_01KEZF7C005VQBPV4FZHDZPAHE". */
+    "shop_id": string;
+    /** Shop status. Value enum: "active", "inactive", "archived". */
+    "status": "active" | "inactive" | "archived" | (string & {});
+    /** Hosted shop URL. */
+    "url": string;
+    /** Shop version. Format: int64. */
+    "version": number;
+};
+/** Category shown on the shop. */
+export type PublicShopCategory = {
+    /** Category ID. Example: "ctg_01KEZF7C001T4WWBPVGWRZD88Q". */
+    "category_id": string;
+    /** Category handle. */
+    "handle": string;
+    /** Category name. */
+    "name": string;
+};
+/** Public listing details. */
+export type PublicShopListing = {
+    /**
+     * Modifier choices for a bundle. [] (Value): {@link PublicResolvedModifierGroup}. A modifier
+     * group as resolved for a payment link line item, with its selection limits, display flags,
+     * and options or text settings.
+     */
+    "available_modifiers"?: Array<PublicResolvedModifierGroup>;
+    /**
+     * Available variants priced in the shop currency. [] (Value): {@link PublicCatalogVariant}. A
+     * variant that can be sold now, with its current price, options, image, modifiers, and
+     * advisory stock state.
+     */
+    "available_variants"?: Array<PublicCatalogVariant>;
+    /**
+     * Components of a listed bundle. [] (Value): {@link PublicResolvedBundleComponent}. One
+     * component of a bundle on a resolved payment link line item, with its variant and quantity.
+     */
+    "bundle_components"?: Array<PublicResolvedBundleComponent>;
+    /** Listed bundle ID. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id"?: string;
+    /** Active category handles for this listing. [] (Value): string. */
+    "category_handles": Array<string>;
+    /**
+     * Compare-at price for a single variant. Null when the listing has no single variant
+     * compare-at price. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+     */
+    "compare_at_price_money": ((MoneyValue) | (null));
+    /** Listed item description. */
+    "description"?: string;
+    /** First listed item image. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /**
+     * Listing images in display order. [] (Value): {@link Image}. An image with its URL, size, and
+     * alt text.
+     */
+    "images": Array<Image>;
+    /**
+     * Current stock in whole bundles for a bundle listing. A product listing reports backorder
+     * here when all sellable variants are on backorder. See listing details for each variant's
+     * stock. Routed inventory and license key stock for one order line, computed at read time.
+     * Reads hold no stock.
+     */
+    "inventory_availability"?: InventoryAvailability;
+    /** Whether all sellable choices are sold out. */
+    "is_sold_out": boolean;
+    /** Listed item name. */
+    "name": string;
+    /**
+     * Current price range in the shop currency. The lowest and highest unit prices across a
+     * product's variants.
+     */
+    "price_range": ProductPriceRange;
+    /** Listed product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
+    "product_id"?: string;
+    /**
+     * Product options used by available variants. [] (Value): {@link PublicCatalogOption}. An
+     * active product option, with the values its available variants use.
+     */
+    "product_options"?: Array<PublicCatalogOption>;
+    /** Whether a variant or required modifier must be selected. */
+    "requires_selection": boolean;
+    /**
+     * Unit price range after eligible automatic line promotions. Omitted when no choice is on
+     * sale. The lowest and highest unit prices across a product's variants.
+     */
+    "sale_price_range"?: ProductPriceRange;
+    /**
+     * Automatic line promotion price previews for a bundle, before modifiers and tax. Checkout
+     * evaluates eligibility and totals for the full order. [] (Value): {@link CatalogSalePrice}.
+     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+     * evaluates eligibility and totals for the full order.
+     */
+    "sale_prices"?: Array<CatalogSalePrice>;
+    /** Shop listing ID. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA". */
+    "shop_listing_id": string;
+    /** Listing type. Value enum: "product", "bundle". */
+    "type": "product" | "bundle" | (string & {});
+};
+/** A response containing `PublicShopListing` data. */
+export type PublicShopListingResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Public listing details.
+     */
+    "data": PublicShopListing;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** Summary of a public listing. */
+export type PublicShopListingSummary = {
+    /** Listed bundle ID. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id"?: string;
+    /** Active category handles for this listing. [] (Value): string. */
+    "category_handles": Array<string>;
+    /**
+     * Compare-at price for a single variant. Null when the listing has no single variant
+     * compare-at price. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+     */
+    "compare_at_price_money": ((MoneyValue) | (null));
+    /** First listed item image. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /**
+     * Current stock in whole bundles for a bundle listing. A product listing reports backorder
+     * here when all sellable variants are on backorder. See listing details for each variant's
+     * stock. Routed inventory and license key stock for one order line, computed at read time.
+     * Reads hold no stock.
+     */
+    "inventory_availability"?: InventoryAvailability;
+    /** Whether all sellable choices are sold out. */
+    "is_sold_out": boolean;
+    /** Listed item name. */
+    "name": string;
+    /**
+     * Current price range in the shop currency. The lowest and highest unit prices across a
+     * product's variants.
+     */
+    "price_range": ProductPriceRange;
+    /** Listed product ID. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
+    "product_id"?: string;
+    /** Whether a variant or required modifier must be selected. */
+    "requires_selection": boolean;
+    /**
+     * Unit price range after eligible automatic line promotions. Omitted when no choice is on
+     * sale. The lowest and highest unit prices across a product's variants.
+     */
+    "sale_price_range"?: ProductPriceRange;
+    /**
+     * Automatic line promotion price previews for a bundle, before modifiers and tax. Checkout
+     * evaluates eligibility and totals for the full order. [] (Value): {@link CatalogSalePrice}.
+     * Pre-tax price previews for current automatic promotions that apply to this line on its own,
+     * before modifiers and other cart adjustments. Omitted when there is no preview. Checkout
+     * evaluates eligibility and totals for the full order.
+     */
+    "sale_prices"?: Array<CatalogSalePrice>;
+    /** Shop listing ID. Example: "shl_01KEZF7C005YZXRPWEH31ZXGKA". */
+    "shop_listing_id": string;
+    /** Listing type. Value enum: "product", "bundle". */
+    "type": "product" | "bundle" | (string & {});
+};
+/** A response containing `PublicShopResult` data. */
+export type PublicShopResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. Public shop and
+     * resolution context.
+     */
+    "data": PublicShopResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** Public shop and resolution context. */
+export type PublicShopResult = {
+    /**
+     * Active categories of the returned listings, sorted by name. [] (Value): {@link
+     * PublicShopCategory}. Category shown on the shop.
+     */
+    "categories": Array<PublicShopCategory>;
+    /** Deadline for starting checkout. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "checkout_start_due_at": string;
+    /**
+     * Merchant checkout theme. Colors, corner radius, font family, and title that style a
+     * checkout, taken from the session or link theme or the merchant's branding settings.
+     */
+    "checkout_theme"?: CheckoutTheme;
+    /**
+     * Checkout policy links and terms acceptance settings. Legal settings for a checkout: whether
+     * buyers must accept terms, and links to the terms, refund policy, shipping policy, and
+     * contract.
+     */
+    "legal"?: LegalSettings;
+    /**
+     * Sellable listings in display order. [] (Value): {@link PublicShopListingSummary}. Summary of
+     * a public listing.
+     */
+    "listings": Array<PublicShopListingSummary>;
+    /** Merchant icon. An image with its URL, size, and alt text. */
+    "merchant_icon"?: Image;
+    /** Merchant logo. An image with its URL, size, and alt text. */
+    "merchant_logo"?: Image;
+    /** Merchant display name. */
+    "merchant_name"?: string;
+    /**
+     * Merchant support contact information. The merchant's support contact. Each field is omitted
+     * when the merchant has not set it.
+     */
+    "merchant_support"?: CheckoutMerchantSupport;
+    /** Private context for starting checkout from this shop. */
+    "resolution_context": string;
+    /** Resolution context expiry. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "resolution_context_expires_at": string;
+    /**
+     * When to reread this page for the next scheduled automatic line promotion start or end.
+     * Omitted when no change is scheduled. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "sale_prices_refresh_at"?: string;
+    /** Shop details. Buyer-facing shop. */
+    "shop": PublicShop;
+    /** Whether the hosted shop shows the Flint mark. */
+    "show_flint_mark": boolean;
+};
+/** The request body for: Publish return policy revision. */
+export type PublishReturnPolicyRevisionRequest = {
+    /**
+     * Required current version of the Return policy. A stale value returns VERSION_CONFLICT.
+     * Publishing increments the policy version. Format: int64. minimum: 1.
+     */
+    "expected_return_policy_version": number;
+    /**
+     * The revision with the complete rules. A field you leave out doesn't carry over from the
+     * previous revision. The rules for a return policy revision: scope, eligibility, return
+     * window, approval and resolution modes, shipping, and restocking fee.
+     */
+    "revision": ReturnPolicyRevisionRequest;
+};
+/** The request body for: Publish return policy revision. */
+export type PublishReturnPolicyRevisionRequestInput = {
+    /**
+     * Required current version of the Return policy. A stale value returns VERSION_CONFLICT.
+     * Publishing increments the policy version. Format: int64. minimum: 1.
+     */
+    "expected_return_policy_version": number;
+    /**
+     * The revision with the complete rules. A field you leave out doesn't carry over from the
+     * previous revision. The rules for a return policy revision: scope, eligibility, return
+     * window, approval and resolution modes, shipping, and restocking fee.
+     */
+    "revision": ReturnPolicyRevisionRequestInput;
+};
+export type PublishReturnPolicyRevisionResponse = GetReturnPolicyResponse;
+/**
+ * A gift card issued for one unit of a purchased order line item, with its last four code
+ * characters and any card it replaced.
+ */
+export type PurchasedGiftCard = {
+    /**
+     * ID of the gift card issued for the purchased unit. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /** Last four characters of the card's current code. */
+    "last4": string;
+    /**
+     * ID of the card that this card replaces. Set when restoring reversed value needed a
+     * replacement card. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "original_gift_card_id"?: string;
+    /**
+     * What restored the reversed value onto a replacement card. Value enum: "manual_recollection",
+     * "processor_recollection".
+     */
+    "restoration_reason"?: "manual_recollection" | "processor_recollection" | (string & {});
+    /**
+     * Which unit of the line item's quantity this card was issued for, starting at 1. Format:
+     * int64. minimum: 1.
+     */
+    "unit_ordinal": number;
 };

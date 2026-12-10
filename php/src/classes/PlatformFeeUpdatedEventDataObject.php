@@ -102,7 +102,7 @@ final class PlatformFeeUpdatedEventDataObject extends Model {
      */
     public function getRequestedAmountMoney(): MoneyValue { return $this->get('requested_amount_money'); }
     public function hasRequestedAmountMoney(): bool { return $this->has('requested_amount_money'); }
-    /** The original scheduled release date of the held share. Refunds can release their proportional share early. Absent until the fee posts, and when nothing was held. Setting it sends no event. Format: date-time.
+    /** The scheduled release time of the held share. In test mode, this is the later of one day after the collection day ends in UTC and the time the fee funds become available. Absent until the fee posts, when nothing was held, or in test mode until the funds availability time is known. Flint sends platform_fee.updated when the date appears. Refunds can release their proportional share early. Format: date-time.
      * @return ?string
      */
     public function getReserveAvailableAt(): ?string { return $this->get('reserve_available_at'); }

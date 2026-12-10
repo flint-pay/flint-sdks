@@ -118,7 +118,7 @@ anyOf variant 2.
 
 How Flint chooses the Locations that serve the reservation: one fixed Location, an allocation policy, or a specific policy revision.
 
-Field definitions: [shared fields](LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source).
+Field definitions: [shared fields](OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1
 
@@ -135,19 +135,19 @@ anyOf variant 2.
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_id
 
-Declared alternatives: [LicenseKeyInventoryAvailabilityPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_id](../models/LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source-variant-1inventory_allocation_policy_id).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.inventory_routing_source variant 1.inventory_allocation_policy_id](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1inventory_allocation_policy_id).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id
 
-Declared alternatives: [LicenseKeyInventoryAvailabilityPreviousAttributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id](../models/LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source-variant-1inventory_allocation_policy_revision_id).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.inventory_routing_source variant 1.inventory_allocation_policy_revision_id](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1inventory_allocation_policy_revision_id).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.location_id
 
-Declared alternatives: [LicenseKeyInventoryAvailabilityPreviousAttributes.inventory_routing_source variant 1.location_id](../models/LicenseKeyInventoryAvailabilityPreviousAttributes.md#licensekeyinventoryavailabilitypreviousattributesinventory_routing_source-variant-1location_id).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.inventory_routing_source variant 1.location_id](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1location_id).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.inventory_routing_source variant 1.type
 
-Declared alternatives: [InventoryRoutingSourcePreviousAttributes.type](../models/InventoryRoutingSourcePreviousAttributes.md#inventoryroutingsourcepreviousattributestype).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.inventory_routing_source variant 1.type](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesinventory_routing_source-variant-1type).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines
 
@@ -167,36 +167,36 @@ anyOf variant 2.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `allocated_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `allocated_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
-| `at_risk_committed_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `at_risk_committed_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
-| `at_risk_held_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `at_risk_held_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
+| `allocated_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `allocated_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
+| `at_risk_committed_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `at_risk_committed_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
+| `at_risk_held_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `at_risk_held_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
 | `backordered_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `backordered_quantity`: [declared alternatives](../models/InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.md#inventorylevelshortagedetectedmerchanteventdatapreviousattributesbackordered_quantity). |
 | `bundle_component_id` | Optional | string or null | ID of the bundle component this line covers. Absent when the line isn't for a bundle component. `bundle_component_id`: [declared alternatives](../models/InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.md#inventoryreservationactionrequiredmerchanteventdatapreviousattributeslines-variant-1-fields-1bundle_component_id). |
-| `committed_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `committed_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
-| `consumed_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `consumed_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
+| `committed_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `committed_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
+| `consumed_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `consumed_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
 | `demand_key` | Optional | string or null | Key of the demand this line serves. Matches the `demand_key` you sent, or the inventory item ID when you sent none. `demand_key`: [declared alternatives](../models/InventoryReservationLinePreviousAttributes.md#inventoryreservationlinepreviousattributesdemand_key). |
-| `held_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `held_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
+| `held_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `held_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
 | `inventory_item_id` | Optional | string or null | ID of the inventory item to reserve. `inventory_item_id`: [declared alternatives](../models/InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.md#inventoryreservationactionrequiredmerchanteventdatapreviousattributeslines-variant-1-fields-1inventory_item_id). |
 | `inventory_reservation_line_id` | Optional | string or null | Unique identifier for this inventory reservation line, prefixed `invrln_`. `inventory_reservation_line_id`: [declared alternatives](../models/InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.md#inventoryreservationactionrequiredmerchanteventdatapreviousattributeslines-variant-1-fields-1inventory_reservation_line_id). |
 | `location_id` | Optional | string or null | ID of the Location the stock is allocated from. `location_id`: [declared alternatives](../models/InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.md#inventoryreservationactionrequiredmerchanteventdatapreviousattributeslines-variant-1-fields-1location_id). |
-| `order_id` | Optional | string or null | Order that owns this record or its referenced line item and charge. `order_id`: [declared alternatives](../models/InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.md#inventoryreservationactionrequiredmerchanteventdatapreviousattributeslines-variant-1-fields-1order_id). |
+| `order_id` | Optional | string or null | Order that owns this record or its referenced line item and charge. `order_id`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesline_items-variant-1-fields-1order_id). |
 | `order_line_item_id` | Optional | string or null | ID of the order line item this line covers. Absent unless an order holds the reservation. `order_line_item_id`: [declared alternatives](../models/InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.md#inventoryreservationactionrequiredmerchanteventdatapreviousattributeslines-variant-1-fields-1order_line_item_id). |
-| `reallocated_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `reallocated_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
+| `reallocated_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `reallocated_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
 | `released_from_backordered_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `released_from_backordered_quantity`: [declared alternatives](../models/InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.md#inventorylevelshortagedetectedmerchanteventdatapreviousattributesbackordered_quantity). |
-| `released_from_committed_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `released_from_committed_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
-| `released_from_held_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `released_from_held_quantity`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
+| `released_from_committed_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `released_from_committed_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
+| `released_from_held_quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `released_from_held_quantity`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.allocated_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.at_risk_committed_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.at_risk_held_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.backordered_quantity
 
@@ -218,11 +218,11 @@ anyOf variant 2.
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.committed_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.consumed_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.demand_key
 
@@ -230,7 +230,7 @@ Declared alternatives: [InventoryReservationLinePreviousAttributes.demand_key](.
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.held_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.inventory_item_id
 
@@ -276,17 +276,7 @@ anyOf variant 2.
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.order_id
 
-### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.order_id variant 1
-
-anyOf variant 1: Order that owns this record or its referenced line item and charge..
-
-- Value shape: string. Order that owns this record or its referenced line item and charge. Order that owns this record or its referenced line item and charge. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. 
-
-### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.order_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Order that owns this record or its referenced line item and charge. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.order_id](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesline_items-variant-1-fields-1order_id).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.order_line_item_id
 
@@ -304,7 +294,7 @@ anyOf variant 2.
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.reallocated_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.released_from_backordered_quantity
 
@@ -312,11 +302,11 @@ Declared alternatives: [InventoryLevelShortageDetectedMerchantEventDataPreviousA
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.released_from_committed_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.lines variant 1.[] fields 1.released_from_held_quantity
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### InventoryReservationActionRequiredMerchantEventDataPreviousAttributes.owner
 

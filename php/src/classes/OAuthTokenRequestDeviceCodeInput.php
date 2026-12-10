@@ -109,7 +109,7 @@ final class OAuthTokenRequestDeviceCodeInput extends Model {
      */
     public function getRequestedTokenType(): string { return $this->get('requested_token_type'); }
     public function hasRequestedTokenType(): bool { return $this->has('requested_token_type'); }
-    /** The Flint MCP resource URL. Required for assistant authorization codes and optional for assistant refresh. A trailing slash is accepted.
+    /** The Flint MCP resource URL. Optional for assistant clients: when omitted, Flint uses the MCP URL. A trailing slash is accepted.
      * @return string
      * @throws SdkError When resource is omitted; use hasResource() or valueOrDefault().
      */

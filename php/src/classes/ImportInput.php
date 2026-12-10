@@ -12,10 +12,13 @@ namespace Flint;
  * @property-read int $failed_count
  * @property-read string $import_id
  * @property-read string $import_type
+ * @property-read int $kept_count
  * @property-read string|null $name
  * @property-read int $pending_count
  * @property-read string $pending_reason
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $pending_value_money
+ * @property-read string|null $removal_status
+ * @property-read int $removed_count
  * @property-read bool $send_webhook_events
  * @property-read string|\DateTimeInterface $started_at
  * @property-read string $status
@@ -24,7 +27,7 @@ namespace Flint;
  * @property-read string|\DateTimeInterface $updated_at
  * Presence-aware input; omitted fields throw when accessed. */
 final class ImportInput extends Model {
-    /** @param array{'canceled_at'?: string|\DateTimeInterface, 'canceled_count': int, 'completed_at'?: string|\DateTimeInterface, 'created_at': string|\DateTimeInterface, 'created_count': int, 'existing_count': int, 'expires_at'?: string|\DateTimeInterface, 'failed_count': int, 'import_id': string, 'import_type': string, 'name': string|null, 'pending_count': int, 'pending_reason'?: string, 'pending_value_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'send_webhook_events': bool, 'started_at'?: string|\DateTimeInterface, 'status': string, 'supported_actions': list<string>, 'total_count': int, 'updated_at': string|\DateTimeInterface, ...}|object $values */
+    /** @param array{'canceled_at'?: string|\DateTimeInterface, 'canceled_count': int, 'completed_at'?: string|\DateTimeInterface, 'created_at': string|\DateTimeInterface, 'created_count': int, 'existing_count': int, 'expires_at'?: string|\DateTimeInterface, 'failed_count': int, 'import_id': string, 'import_type': string, 'kept_count': int, 'name': string|null, 'pending_count': int, 'pending_reason'?: string, 'pending_value_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'removal_status': string|null, 'removed_count': int, 'send_webhook_events': bool, 'started_at'?: string|\DateTimeInterface, 'status': string, 'supported_actions': list<string>, 'total_count': int, 'updated_at': string|\DateTimeInterface, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ImportInput')); }
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
@@ -86,6 +89,12 @@ final class ImportInput extends Model {
      */
     public function getImportType(): string { return $this->get('import_type'); }
     public function hasImportType(): bool { return $this->has('import_type'); }
+    /** The number of records kept in the current or most recent removal run. Zero until removal runs. Format: int32.
+     * @return int
+     * @throws SdkError When kept_count is omitted; use hasKeptCount() or valueOrDefault().
+     */
+    public function getKeptCount(): int { return $this->get('kept_count'); }
+    public function hasKeptCount(): bool { return $this->has('kept_count'); }
     /** The label supplied when this import was created. Null when the caller omitted the label.
      * @return string|null
      * @throws SdkError When name is omitted; use hasName() or valueOrDefault().
@@ -110,7 +119,19 @@ final class ImportInput extends Model {
      */
     public function getPendingValueMoney(): mixed { return $this->get('pending_value_money'); }
     public function hasPendingValueMoney(): bool { return $this->has('pending_value_money'); }
-    /** Whether to send ordinary events for records created by this import.
+    /** The state of record removal. Null when removal has not been requested. Value enum: "processing", "completed", null.
+     * @return string|null
+     * @throws SdkError When removal_status is omitted; use hasRemovalStatus() or valueOrDefault().
+     */
+    public function getRemovalStatus(): string|null { return $this->get('removal_status'); }
+    public function hasRemovalStatus(): bool { return $this->has('removal_status'); }
+    /** The number of records removed across removal runs. Zero until removal runs. Format: int32.
+     * @return int
+     * @throws SdkError When removed_count is omitted; use hasRemovedCount() or valueOrDefault().
+     */
+    public function getRemovedCount(): int { return $this->get('removed_count'); }
+    public function hasRemovedCount(): bool { return $this->has('removed_count'); }
+    /** Whether Flint sends ordinary events for records created or removed by this import.
      * @return bool
      * @throws SdkError When send_webhook_events is omitted; use hasSendWebhookEvents() or valueOrDefault().
      */
@@ -128,7 +149,7 @@ final class ImportInput extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
-    /** Actions the current import can take. [] enum: "cancel", "start". [] (Value): string.  Value enum: "cancel", "start".
+    /** Actions the current import can take. [] enum: "cancel", "remove_records", "start". [] (Value): string.  Value enum: "cancel", "remove_records", "start".
      * @return list<string>
      * @throws SdkError When supported_actions is omitted; use hasSupportedActions() or valueOrDefault().
      */

@@ -21,7 +21,7 @@ namespace Flint;
  * @property-read list<DeferredPromotionPreviousAttributes>|null $deferred_promotions
  * @property-read OrderDeliverySummaryPreviousAttributes|null $delivery
  * @property-read OrderDeliveryDestinationPreviousAttributes|null $delivery_destination
- * @property-read list<OrderDiscountPreviousAttributes>|null $discounts
+ * @property-read list<WebhookSnapshotOrderDiscountPreviousAttributes>|null $discounts
  * @property-read string|null $dispute_status
  * @property-read string|null $external_reference_id
  * @property-read string|null $fulfillment_status
@@ -31,7 +31,8 @@ namespace Flint;
  * @property-read bool|null $gift_card_tender_enabled
  * @property-read list<OrderGiftCardSelectionPreviousAttributes>|null $gift_cards
  * @property-read string|null $governing_delivery_selection_id
- * @property-read OrderHandoverPreviousAttributes|null $handover
+ * @property-read mixed $handover
+ * @property-read bool|null $has_unshipped_quantity
  * @property-read string|null $internal_note
  * @property-read string|null $inventory_exception_reason
  * @property-read string|null $inventory_exception_resolution_message
@@ -40,7 +41,7 @@ namespace Flint;
  * @property-read InventoryRoutingSourcePreviousAttributes|null $inventory_routing_source
  * @property-read string|null $invoice_id
  * @property-read bool|null $is_on_payment_terms
- * @property-read list<OrderLineItemPreviousAttributes>|null $line_items
+ * @property-read list<WebhookSnapshotOrderLineItemPreviousAttributes>|null $line_items
  * @property-read string|null $merchant_id
  * @property-read array<array-key, string>|null $metadata
  * @property-read string|null $order_id
@@ -52,6 +53,7 @@ namespace Flint;
  * @property-read string|null $payment_link_id
  * @property-read string|null $payment_status
  * @property-read string|null $pending_order_edit_id
+ * @property-read string|null $placed_on_account_at
  * @property-read string|null $prepayment_order_id
  * @property-read PricingAmountsPreviousAttributes|null $pricing_amounts
  * @property-read list<string>|null $refund_ids
@@ -76,7 +78,7 @@ namespace Flint;
  * @property-read int|null $version
  * Presence-aware response; omitted optional fields return null. */
 final class OrderPaidInstalledMerchantsEventDataPreviousAttributes extends Model {
-    /** @param array{'active_payment_review_id'?: mixed, 'authorization_amounts'?: mixed, 'available_store_credit'?: mixed, 'buyer_contact'?: mixed, 'buyer_note'?: mixed, 'charges'?: mixed, 'checkout_billing_contact'?: mixed, 'checkout_session_ids'?: mixed, 'client_reference'?: mixed, 'closed_at'?: mixed, 'closed_reason'?: mixed, 'closed_reason_message'?: mixed, 'created_at'?: mixed, 'custom_field_answers'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'deferred_promotions'?: mixed, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts'?: mixed, 'dispute_status'?: mixed, 'external_reference_id'?: mixed, 'fulfillment_status'?: mixed, 'fulfillments'?: mixed, 'gift_card_estimate'?: mixed, 'gift_card_settlements'?: mixed, 'gift_card_tender_enabled'?: mixed, 'gift_cards'?: mixed, 'governing_delivery_selection_id'?: mixed, 'handover'?: mixed, 'internal_note'?: mixed, 'inventory_exception_reason'?: mixed, 'inventory_exception_resolution_message'?: mixed, 'inventory_exception_status'?: mixed, 'inventory_reservation_id'?: mixed, 'inventory_routing_source'?: mixed, 'invoice_id'?: mixed, 'is_on_payment_terms'?: mixed, 'line_items'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'order_id'?: mixed, 'order_number'?: mixed, 'origin'?: mixed, 'paid_at'?: mixed, 'payment_intent_ids'?: mixed, 'payment_intents'?: mixed, 'payment_link_id'?: mixed, 'payment_status'?: mixed, 'pending_order_edit_id'?: mixed, 'prepayment_order_id'?: mixed, 'pricing_amounts'?: mixed, 'refund_ids'?: mixed, 'refund_status'?: mixed, 'return_credit_settlements'?: mixed, 'return_resolution_id'?: mixed, 'settlement_amounts'?: mixed, 'shop_id'?: mixed, 'status'?: mixed, 'subscription'?: mixed, 'subscription_cycle'?: mixed, 'subscription_delivery_changed_at'?: mixed, 'subscription_delivery_number'?: mixed, 'subscription_id'?: mixed, 'subscription_plan'?: mixed, 'subscription_plan_id'?: mixed, 'supported_actions'?: mixed, 'tax'?: mixed, 'ticketed_event'?: mixed, 'tips'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
+    /** @param array{'active_payment_review_id'?: mixed, 'authorization_amounts'?: mixed, 'available_store_credit'?: mixed, 'buyer_contact'?: mixed, 'buyer_note'?: mixed, 'charges'?: mixed, 'checkout_billing_contact'?: mixed, 'checkout_session_ids'?: mixed, 'client_reference'?: mixed, 'closed_at'?: mixed, 'closed_reason'?: mixed, 'closed_reason_message'?: mixed, 'created_at'?: mixed, 'custom_field_answers'?: mixed, 'customer'?: mixed, 'customer_id'?: mixed, 'deferred_promotions'?: mixed, 'delivery'?: mixed, 'delivery_destination'?: mixed, 'discounts'?: mixed, 'dispute_status'?: mixed, 'external_reference_id'?: mixed, 'fulfillment_status'?: mixed, 'fulfillments'?: mixed, 'gift_card_estimate'?: mixed, 'gift_card_settlements'?: mixed, 'gift_card_tender_enabled'?: mixed, 'gift_cards'?: mixed, 'governing_delivery_selection_id'?: mixed, 'handover'?: mixed, 'has_unshipped_quantity'?: mixed, 'internal_note'?: mixed, 'inventory_exception_reason'?: mixed, 'inventory_exception_resolution_message'?: mixed, 'inventory_exception_status'?: mixed, 'inventory_reservation_id'?: mixed, 'inventory_routing_source'?: mixed, 'invoice_id'?: mixed, 'is_on_payment_terms'?: mixed, 'line_items'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'order_id'?: mixed, 'order_number'?: mixed, 'origin'?: mixed, 'paid_at'?: mixed, 'payment_intent_ids'?: mixed, 'payment_intents'?: mixed, 'payment_link_id'?: mixed, 'payment_status'?: mixed, 'pending_order_edit_id'?: mixed, 'placed_on_account_at'?: mixed, 'prepayment_order_id'?: mixed, 'pricing_amounts'?: mixed, 'refund_ids'?: mixed, 'refund_status'?: mixed, 'return_credit_settlements'?: mixed, 'return_resolution_id'?: mixed, 'settlement_amounts'?: mixed, 'shop_id'?: mixed, 'status'?: mixed, 'subscription'?: mixed, 'subscription_cycle'?: mixed, 'subscription_delivery_changed_at'?: mixed, 'subscription_delivery_number'?: mixed, 'subscription_id'?: mixed, 'subscription_plan'?: mixed, 'subscription_plan_id'?: mixed, 'supported_actions'?: mixed, 'tax'?: mixed, 'ticketed_event'?: mixed, 'tips'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderPaidInstalledMerchantsEventDataPreviousAttributes')); }
     /** The earliest open or resolving payment review on this order's counted payments. `null` when no review is open or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present with merchant credentials. anyOf[1] (Value): string. The earliest open or resolving payment review on this order's counted payments. `null` when no review is open or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present with merchant credentials. anyOf[2] (Value): null.
      * @return string|null
@@ -88,12 +90,12 @@ final class OrderPaidInstalledMerchantsEventDataPreviousAttributes extends Model
      */
     public function getAuthorizationAmounts(): OrderAuthorizationAmountsPreviousAttributes|null { return $this->get('authorization_amounts'); }
     public function hasAuthorizationAmounts(): bool { return $this->has('authorization_amounts'); }
-    /** Spendable cards directly linked to the buyer whose email this checkout credential confirmed. Omitted when no credit is available. anyOf[1] (Value): Array of {@see OrderGiftCardSelectionPreviousAttributes}. Spendable cards directly linked to the buyer whose email this checkout credential confirmed. Omitted when no credit is available. anyOf[1][] (Value): {@see OrderGiftCardSelectionPreviousAttributes}. anyOf[2] (Value): null.
+    /** Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. anyOf[1] (Value): Array of {@see OrderGiftCardSelectionPreviousAttributes}. Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. anyOf[1][] (Value): {@see OrderGiftCardSelectionPreviousAttributes}. anyOf[2] (Value): null.
      * @return list<OrderGiftCardSelectionPreviousAttributes>|null
      */
     public function getAvailableStoreCredit(): array|null { return $this->get('available_store_credit'); }
     public function hasAvailableStoreCredit(): bool { return $this->has('available_store_credit'); }
-    /** Email and phone saved when payment started, from the pay request's buyer_contact or the paying checkout session's saved contact. It does not change the linked customer. anyOf[1] (Value): {@see CheckoutBuyerContactPreviousAttributes}. anyOf[2] (Value): null.
+    /** Email and phone saved when payment started, from the pay request or checkout session. After payment, Flint can fill an empty phone field on the linked customer and can also fill an empty email field for checkout sessions. anyOf[1] (Value): {@see CheckoutBuyerContactPreviousAttributes}. anyOf[2] (Value): null.
      * @return CheckoutBuyerContactPreviousAttributes|null
      */
     public function getBuyerContact(): CheckoutBuyerContactPreviousAttributes|null { return $this->get('buyer_contact'); }
@@ -108,7 +110,7 @@ final class OrderPaidInstalledMerchantsEventDataPreviousAttributes extends Model
      */
     public function getCharges(): array|null { return $this->get('charges'); }
     public function hasCharges(): bool { return $this->has('charges'); }
-    /** Billing name and address collected in Checkout for a successful payment. Omitted for buyer credentials and when Checkout did not collect the details. anyOf[1] (Value): {@see CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
+    /** Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. anyOf[1] (Value): {@see CheckoutBillingContactPreviousAttributes}. anyOf[2] (Value): null.
      * @return CheckoutBillingContactPreviousAttributes|null
      */
     public function getCheckoutBillingContact(): CheckoutBillingContactPreviousAttributes|null { return $this->get('checkout_billing_contact'); }
@@ -173,8 +175,8 @@ final class OrderPaidInstalledMerchantsEventDataPreviousAttributes extends Model
      */
     public function getDeliveryDestination(): OrderDeliveryDestinationPreviousAttributes|null { return $this->get('delivery_destination'); }
     public function hasDeliveryDestination(): bool { return $this->has('delivery_destination'); }
-    /** Discounts applied to the order, each with its amount, status, and the line items and charges it covers. anyOf[1] (Value): Array of {@see OrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@see OrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
-     * @return list<OrderDiscountPreviousAttributes>|null
+    /** Discounts applied to the order, each with its amount, status, and the line items and charges it covers. anyOf[1] (Value): Array of {@see WebhookSnapshotOrderDiscountPreviousAttributes}. Discounts applied to the order, each with its amount, status, and the line items and charges it covers. anyOf[1][] (Value): {@see WebhookSnapshotOrderDiscountPreviousAttributes}. anyOf[2] (Value): null.
+     * @return list<WebhookSnapshotOrderDiscountPreviousAttributes>|null
      */
     public function getDiscounts(): array|null { return $this->get('discounts'); }
     public function hasDiscounts(): bool { return $this->has('discounts'); }
@@ -223,11 +225,16 @@ final class OrderPaidInstalledMerchantsEventDataPreviousAttributes extends Model
      */
     public function getGoverningDeliverySelectionId(): string|null { return $this->get('governing_delivery_selection_id'); }
     public function hasGoverningDeliverySelectionId(): bool { return $this->has('governing_delivery_selection_id'); }
-    /** Carry-out handover: every physical item is handed to the buyer at this location when the order is paid, in place of a delivery selection. Payment then creates one completed `handover` fulfillment. Absent without a handover. anyOf[1] (Value): {@see OrderHandoverPreviousAttributes}. anyOf[2] (Value): null.
-     * @return OrderHandoverPreviousAttributes|null
+    /** How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. anyOf[1] (Value): Alternative shapes (see declared variants). How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. anyOf[1].anyOf[1] (Value): {@see OrderHandoverPreviousAttributes}. anyOf[1].anyOf[2] (Value): object. anyOf[1].anyOf[2].location_id (Optional): string or null. Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location. anyOf[1].anyOf[2].location_id.anyOf[1] (Value): string. Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location. anyOf[1].anyOf[2].location_id.anyOf[2] (Value): null. anyOf[2] (Value): null.
+     * @return mixed
      */
-    public function getHandover(): OrderHandoverPreviousAttributes|null { return $this->get('handover'); }
+    public function getHandover(): mixed { return $this->get('handover'); }
     public function hasHandover(): bool { return $this->has('handover'); }
+    /** Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status. anyOf[1] (Value): boolean. Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status. anyOf[2] (Value): null.
+     * @return bool|null
+     */
+    public function getHasUnshippedQuantity(): bool|null { return $this->get('has_unshipped_quantity'); }
+    public function hasHasUnshippedQuantity(): bool { return $this->has('has_unshipped_quantity'); }
     /** A note for your team. Buyer reads leave it out. anyOf[1] (Value): string. A note for your team. Buyer reads leave it out. anyOf[2] (Value): null.
      * @return string|null
      */
@@ -263,13 +270,13 @@ final class OrderPaidInstalledMerchantsEventDataPreviousAttributes extends Model
      */
     public function getInvoiceId(): string|null { return $this->get('invoice_id'); }
     public function hasInvoiceId(): bool { return $this->has('invoice_id'); }
-    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
+    /** Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[1] (Value): boolean. Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. anyOf[2] (Value): null.
      * @return bool|null
      */
     public function getIsOnPaymentTerms(): bool|null { return $this->get('is_on_payment_terms'); }
     public function hasIsOnPaymentTerms(): bool { return $this->has('is_on_payment_terms'); }
-    /** Items the order sells, each with its pricing, tax, and fulfillment quantities. anyOf[1] (Value): Array of {@see OrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value): {@see OrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
-     * @return list<OrderLineItemPreviousAttributes>|null
+    /** Items the order sells, each with its pricing, tax, and fulfillment quantities. anyOf[1] (Value): Array of {@see WebhookSnapshotOrderLineItemPreviousAttributes}. Items the order sells, each with its pricing, tax, and fulfillment quantities. anyOf[1][] (Value): {@see WebhookSnapshotOrderLineItemPreviousAttributes}. anyOf[2] (Value): null.
+     * @return list<WebhookSnapshotOrderLineItemPreviousAttributes>|null
      */
     public function getLineItems(): array|null { return $this->get('line_items'); }
     public function hasLineItems(): bool { return $this->has('line_items'); }
@@ -328,6 +335,11 @@ final class OrderPaidInstalledMerchantsEventDataPreviousAttributes extends Model
      */
     public function getPendingOrderEditId(): string|null { return $this->get('pending_order_edit_id'); }
     public function hasPendingOrderEditId(): bool { return $this->has('pending_order_edit_id'); }
+    /** When the buyer placed this order on account at checkout. Null when it was not placed on account. anyOf[1] (Value): string. When the buyer placed this order on account at checkout. Null when it was not placed on account. Format: date-time. anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getPlacedOnAccountAt(): string|null { return $this->get('placed_on_account_at'); }
+    public function hasPlacedOnAccountAt(): bool { return $this->has('placed_on_account_at'); }
     /** Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order. anyOf[1] (Value): string. Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order. anyOf[2] (Value): null.
      * @return string|null
      */

@@ -18,7 +18,7 @@ namespace Flint;
 final class TaxConnectionUpdatedEventDataPreviousAttributes extends Model {
     /** @param array{'coverage'?: mixed, 'created_at'?: mixed, 'disclosure'?: mixed, 'legal_address'?: mixed, 'legal_business_name'?: mixed, 'seller_attestation'?: mixed, 'status'?: mixed, 'status_reason'?: mixed, 'supported_actions'?: mixed, 'tax_connection_id'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('TaxConnectionUpdatedEventDataPreviousAttributes')); }
-    /** Current automatic-tax coverage, independent of the seller's registrations. Sorted by country. Unsupported countries or categories require external tax. anyOf[1] (Value): Array of {@see TaxCountryCoveragePreviousAttributes}. Current automatic-tax coverage, independent of the seller's registrations. Sorted by country. Unsupported countries or categories require external tax. anyOf[1][] (Value): {@see TaxCountryCoveragePreviousAttributes}. anyOf[2] (Value): null.
+    /** Countries and categories where automatic tax calculates tax, independent of your registrations. Outside it, automatic tax records zero tax, or refuses the sale when you hold a registration in effect for the destination. anyOf[1] (Value): Array of {@see TaxCountryCoveragePreviousAttributes}. Countries and categories where automatic tax calculates tax, independent of your registrations. Outside it, automatic tax records zero tax, or refuses the sale when you hold a registration in effect for the destination. anyOf[1][] (Value): {@see TaxCountryCoveragePreviousAttributes}. anyOf[2] (Value): null.
      * @return list<TaxCountryCoveragePreviousAttributes>|null
      */
     public function getCoverage(): array|null { return $this->get('coverage'); }
@@ -33,7 +33,7 @@ final class TaxConnectionUpdatedEventDataPreviousAttributes extends Model {
      */
     public function getDisclosure(): TaxConnectionDisclosurePreviousAttributes|null { return $this->get('disclosure'); }
     public function hasDisclosure(): bool { return $this->has('disclosure'); }
-    /** Legal business address used as the tax origin. In live mode, comes from processor-verified onboarding details before connect and the tax account snapshot once connected. In sandboxes, uses an explicit legal_address supplied at connect, otherwise verified live details or the merchant profile, and retains the attested snapshot for retries and reconnects. `null` when no legal address is available. anyOf[1] (Value): {@see AddressPreviousAttributes}. anyOf[2] (Value): null.
+    /** Business address used as the tax origin. Before live connect, Flint uses processor-verified onboarding details. If Stripe does not share the legal address, Flint can use a Stripe customer support address with a city, state, and postal code in the account's country. After live connect, it uses the tax account snapshot. In sandboxes, uses an explicit legal_address supplied at connect, otherwise verified live details or the merchant profile, and retains the attested snapshot for retries and reconnects. `null` when no address is available. anyOf[1] (Value): {@see AddressPreviousAttributes}. anyOf[2] (Value): null.
      * @return AddressPreviousAttributes|null
      */
     public function getLegalAddress(): AddressPreviousAttributes|null { return $this->get('legal_address'); }

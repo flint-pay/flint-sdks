@@ -10,7 +10,7 @@ Response model.
 | --- | --- | --- | --- |
 | `admission_code` | Optional | string | The 16-character Crockford base32 admission code to show as a QR code and print as XXXX-XXXX-XXXX-XXXX. A bearer secret. Absent when the ticket is voided, on orders whose buyer_email differs from the email Flint verified, and for sessions Flint didn't verify: merchant access links, customer sessions created with an API key, links emailed to another address, and checkout links a merchant reads or requests after payment. minLength: `16`. maxLength: `16`. |
 | `attendee_name` | Required | string or null | Attendee name. Null when none was given. minLength: `1`. maxLength: `200`. |
-| `checked_in_at` | Required | string or null | When the ticket was admitted. Null when the ticket is not checked in. Format: `date-time`. |
+| `checked_in_at` | Required | string or null | When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there is no check-in on record. Format: `date-time`. |
 | `created_at` | Required | string | When the ticket was issued. Format: `date-time`. |
 | `event` | Optional | [BuyerTicketEvent](../models/BuyerTicketEvent.md#buyerticketevent) | The event details the order captured at checkout. Absent when the order didn't record them. Event details captured when the ticket's order was placed. `event`: [field definitions](../models/BuyerTicketListResponse.md#buyerticketlistresponsedataevent). |
 | `order_id` | Required | string | The buyer's order that purchased this ticket. |

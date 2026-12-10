@@ -41,6 +41,10 @@ Field definitions: [shared fields](WebhookSnapshotPayout.md#webhooksnapshotpayou
 
 Field definitions: [ExpandedPayoutSummary.amount_money](../models/ExpandedPayoutSummary.md#expandedpayoutsummaryamount_money).
 
+### PayoutCanceledInstalledMerchantsEvent.data.object.created_by
+
+Field definitions: [Payout.created_by](../models/Payout.md#payoutcreated_by).
+
 ### PayoutCanceledInstalledMerchantsEvent.data.object.fee_money
 
 Declared alternatives: [Payout.fee_money](../models/Payout.md#payoutfee_money).
@@ -63,6 +67,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `arrival_date` | Optional | string or null | Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. `arrival_date`: [declared alternatives](../models/ExpandedPayoutSummaryPreviousAttributes.md#expandedpayoutsummarypreviousattributesarrival_date). |
 | `balance_source_type` | Optional | string or null | Balance source this payout draws from. Flint chooses the source when balance_source_type is omitted at create. Clients must accept source types added in future releases. Values: `"card"`, `"bank_account"`. `balance_source_type`: [declared alternatives](../models/ExpandedPayoutSummaryPreviousAttributes.md#expandedpayoutsummarypreviousattributesbalance_source_type). |
 | `created_at` | Optional | string or null | When the payout was created. `created_at`: [declared alternatives](../models/PayoutCanceledInstalledMerchantsEvent.md#payoutcanceledinstalledmerchantseventdataprevious_attributescreated_at). |
+| `created_by` | Optional | [ResourceReferencePreviousAttributes](../models/ResourceReferencePreviousAttributes.md#resourcereferencepreviousattributes) or null | The user, API key, partner app, or other credential that created this payout through Flint. Absent for scheduled and platform-initiated payouts, payouts created outside Flint, and payouts created before Flint recorded creators. |
 | `currency` | Optional | string or null | ISO 4217 currency code. `currency`: [declared alternatives](../models/BalanceTransactionUpdatedInstalledMerchantsEvent.md#balancetransactionupdatedinstalledmerchantseventdataprevious_attributescurrency). |
 | `description` | Optional | string or null | Description sent when the payout was created. Absent when there is none. `description`: [declared alternatives](../models/PayoutCanceledInstalledMerchantsEvent.md#payoutcanceledinstalledmerchantseventdataprevious_attributesdescription). |
 | `direction` | Optional | string or null | Direction of the money movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a negative Flint balance. Values: `"outbound"`, `"inbound"`. `direction`: [declared alternatives](../models/PayoutCanceledInstalledMerchantsEvent.md#payoutcanceledinstalledmerchantseventdataprevious_attributesdirection). |

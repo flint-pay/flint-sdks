@@ -8,54 +8,15 @@ Response model.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `address` | Optional | [AddressPreviousAttributes](../models/AddressPreviousAttributes.md#addresspreviousattributes) or null | Address the order's items are delivered to. `address`: [declared alternatives](../models/OrderDeliveryDestinationPreviousAttributes.md#orderdeliverydestinationpreviousattributesaddress). |
+| `address` | Optional | [AddressPreviousAttributes](../models/AddressPreviousAttributes.md#addresspreviousattributes) or null | Address the order's items are delivered to. `address`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address). |
 | `delivery_selection_id` | Optional | string or null | Delivery selection that controls this destination, when checkout collected it. `delivery_selection_id`: [declared alternatives](../models/OrderDeliveryDestinationPreviousAttributes.md#orderdeliverydestinationpreviousattributesdelivery_selection_id). |
 | `frozen_at` | Optional | string or null | Time payment froze this destination. `frozen_at`: [declared alternatives](../models/OrderDeliveryDestinationPreviousAttributes.md#orderdeliverydestinationpreviousattributesfrozen_at). |
 | `recipient` | Optional | [OrderDeliveryDestinationRecipientPreviousAttributes](../models/OrderDeliveryDestinationRecipientPreviousAttributes.md#orderdeliverydestinationrecipientpreviousattributes) or null | Who receives the order. Omitted when no recipient was saved. |
-| `source` | Optional | string or null | Where the destination came from. Values: `"delivery_selection"`, `"api"`, `"dashboard"`. `source`: [declared alternatives](../models/OrderDeliveryDestinationPreviousAttributes.md#orderdeliverydestinationpreviousattributessource). |
+| `source` | Optional | string or null | Where the destination came from. Values: `"delivery_selection"`, `"api"`, `"dashboard"`. `source`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1source). |
 
 ### OrderDeliveryDestinationPreviousAttributes.address
 
-Address the order's items are delivered to.
-
-Field definitions: [shared fields](TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address).
-
-### OrderDeliveryDestinationPreviousAttributes.address variant 1
-
-anyOf AddressPreviousAttributes.
-
-- Optional: `city`, `country`, `line1`, `line2`, `postal_code`, `state`.
-
-### OrderDeliveryDestinationPreviousAttributes.address variant 2
-
-anyOf variant 2.
-
-- Undeclared: `city`, `country`, `line1`, `line2`, `postal_code`, `state`.
-- Value shape: null. Address the order's items are delivered to. 
-
-### OrderDeliveryDestinationPreviousAttributes.address variant 1.city
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.city](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1city).
-
-### OrderDeliveryDestinationPreviousAttributes.address variant 1.country
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.country](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1country).
-
-### OrderDeliveryDestinationPreviousAttributes.address variant 1.line1
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line1](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1line1).
-
-### OrderDeliveryDestinationPreviousAttributes.address variant 1.line2
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.line2](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1line2).
-
-### OrderDeliveryDestinationPreviousAttributes.address variant 1.postal_code
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.postal_code](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1postal_code).
-
-### OrderDeliveryDestinationPreviousAttributes.address variant 1.state
-
-Declared alternatives: [TaxConnectionUpdatedEvent.data fields 1.previous_attributes.legal_address variant 1.state](../models/TaxConnectionUpdatedEvent.md#taxconnectionupdatedeventdata-fields-1previous_attributeslegal_address-variant-1state).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.address](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1address).
 
 ### OrderDeliveryDestinationPreviousAttributes.delivery_selection_id
 
@@ -87,15 +48,5 @@ anyOf variant 2.
 
 ### OrderDeliveryDestinationPreviousAttributes.source
 
-### OrderDeliveryDestinationPreviousAttributes.source variant 1
-
-anyOf variant 1: Where the destination came from..
-
-- Value shape: string. Where the destination came from. Values: `"delivery_selection"`, `"api"`, `"dashboard"`.
-
-### OrderDeliveryDestinationPreviousAttributes.source variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Where the destination came from. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery_destination variant 1.source](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery_destination-variant-1source).
 

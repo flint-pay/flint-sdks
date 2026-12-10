@@ -1,1 +1,1 @@
-{"shared":"PayoutSettings","dependencies":["MoneyMovementBlockedReason","MoneyValue","NextAction","PayoutSettings","ReadinessMerchantAccountSession","ResourceReference","ResourceType","SharedCodec1885","SharedCodec1944","SharedCodec2636","SharedCodec5"]}
+{"shared":"PayoutSettings","dependencies":["MoneyMovementBlockedReason","MoneyValue","NextAction","PayoutSettings","PayoutSettingsAutomaticIntervalChange","ReadinessMerchantAccountSession","ResourceReference","ResourceType","SharedCodec2011","SharedCodec2071","SharedCodec2748","SharedCodec5"]}

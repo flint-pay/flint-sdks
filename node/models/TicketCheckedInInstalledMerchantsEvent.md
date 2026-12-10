@@ -50,8 +50,8 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `admission_code` | Optional | string or null | The ticket's 16-character Crockford base32 admission code, the value its QR code holds. A bearer secret: only the paid checkout session's own paying credential receives it, on its own order's tickets that aren't voided. A checkout credential from a launch URL a merchant reads or requests after payment never does. Returned only to the checkout credential; never in webhook payloads. `admission_code`: [declared alternatives](../models/TicketCheckedInInstalledMerchantsEvent.md#ticketcheckedininstalledmerchantseventdataprevious_attributesadmission_code). |
 | `admission_code_last4` | Optional | string or null | Last four characters of the current admission code. `admission_code_last4`: [declared alternatives](../models/TicketCheckedInInstalledMerchantsEvent.md#ticketcheckedininstalledmerchantseventdataprevious_attributesadmission_code_last4). |
 | `attendee_name` | Optional | string or null | Optional attendee name. Null when not supplied. `attendee_name`: [declared alternatives](../models/TicketCheckedInInstalledMerchantsEvent.md#ticketcheckedininstalledmerchantseventdataprevious_attributesattendee_name). |
-| `check_in_method` | Optional | string or null | How the ticket was admitted. Null when the ticket is not checked in. Values: `"admission_code"`, `"manual"`. `check_in_method`: [declared alternatives](../models/Ticket.md#ticketcheck_in_method). |
-| `checked_in_at` | Optional | string or null | When the ticket was admitted. Null when the ticket is not checked in. `checked_in_at`: [declared alternatives](../models/TicketCheckedInInstalledMerchantsEvent.md#ticketcheckedininstalledmerchantseventdataprevious_attributeschecked_in_at). |
+| `check_in_method` | Optional | string or null | How the ticket was admitted. Voiding a ticket preserves its check-in method. Null when there is no check-in on record. Values: `"admission_code"`, `"manual"`. `check_in_method`: [declared alternatives](../models/Ticket.md#ticketcheck_in_method). |
+| `checked_in_at` | Optional | string or null | When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there is no check-in on record. `checked_in_at`: [declared alternatives](../models/TicketCheckedInInstalledMerchantsEvent.md#ticketcheckedininstalledmerchantseventdataprevious_attributeschecked_in_at). |
 | `created_at` | Optional | string or null | When the ticket was issued. `created_at`: [declared alternatives](../models/TicketCheckedInInstalledMerchantsEvent.md#ticketcheckedininstalledmerchantseventdataprevious_attributescreated_at). |
 | `order` | Optional | [ExpandedOrderSummaryPreviousAttributes](../models/ExpandedOrderSummaryPreviousAttributes.md#expandedordersummarypreviousattributes) or null | Order summary, present only with expand=order. Requires commerce.orders.read. |
 | `order_id` | Optional | string or null | The order that purchased this ticket. `order_id`: [declared alternatives](../models/TicketCheckedInInstalledMerchantsEvent.md#ticketcheckedininstalledmerchantseventdataprevious_attributesorder_id). |
@@ -117,15 +117,15 @@ Declared alternatives: [Ticket.check_in_method](../models/Ticket.md#ticketcheck_
 
 ### TicketCheckedInInstalledMerchantsEvent.data.previous_attributes.checked_in_at variant 1
 
-anyOf variant 1: When the ticket was admitted. Null when the ticket is not checked in..
+anyOf variant 1: When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there is no check-in on record..
 
-- Value shape: string. When the ticket was admitted. Null when the ticket is not checked in. When the ticket was admitted. Null when the ticket is not checked in. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
+- Value shape: string. When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there is no check-in on record. When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there is no check-in on record. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
 
 ### TicketCheckedInInstalledMerchantsEvent.data.previous_attributes.checked_in_at variant 2
 
 anyOf variant 2.
 
-- Value shape: null. When the ticket was admitted. Null when the ticket is not checked in. 
+- Value shape: null. When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there is no check-in on record. 
 
 ### TicketCheckedInInstalledMerchantsEvent.data.previous_attributes.created_at
 

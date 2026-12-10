@@ -10,7 +10,7 @@ Response model.
 | --- | --- | --- | --- |
 | `delivery_method_id` | Optional | string or null | Method used by governing_delivery_selection_id. `delivery_method_id`: [declared alternatives](../models/OrderDeliverySummaryPreviousAttributes.md#orderdeliverysummarypreviousattributesdelivery_method_id). |
 | `recipient` | Optional | [DeliveryRecipientResourcePreviousAttributes](../models/DeliveryRecipientResourcePreviousAttributes.md#deliveryrecipientresourcepreviousattributes) or null | Name, email and phone of the recipient recorded by the governing selection. |
-| `type` | Optional | string or null | How the governing selection delivers this order. Values: `"shipment"`, `"local_delivery"`. `type`: [declared alternatives](../models/OrderDeliverySummaryPreviousAttributes.md#orderdeliverysummarypreviousattributestype). |
+| `type` | Optional | string or null | How the governing selection delivers this order. Values: `"shipment"`, `"local_delivery"`. `type`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery-variant-1type). |
 
 ### OrderDeliverySummaryPreviousAttributes.delivery_method_id
 
@@ -28,15 +28,5 @@ anyOf variant 2.
 
 ### OrderDeliverySummaryPreviousAttributes.type
 
-### OrderDeliverySummaryPreviousAttributes.type variant 1
-
-anyOf variant 1: How the governing selection delivers this order..
-
-- Value shape: string. How the governing selection delivers this order. Values: `"shipment"`, `"local_delivery"`.
-
-### OrderDeliverySummaryPreviousAttributes.type variant 2
-
-anyOf variant 2.
-
-- Value shape: null. How the governing selection delivers this order. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.delivery variant 1.type](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdelivery-variant-1type).
 

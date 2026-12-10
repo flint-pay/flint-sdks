@@ -11,7 +11,7 @@ Response model.
 | `category_handles` | Optional | Array of string or null | Catalog category handles this reason applies to. A reason with categories is suggested, and accepted from a customer session, only for order lines whose product is in one of them. A reason with no categories applies to every line. Not product types or tags: use handles from GET /v1/categories. `category_handles`: [declared alternatives](../models/ReturnReasonPreviousAttributes.md#returnreasonpreviousattributescategory_handles). |
 | `created_at` | Optional | string or null | When the reason was created. Built-in Flint reasons use their release time, 2026-07-27T00:00:00Z. Their updated_at is the merchant availability change time, or the same release time if unchanged. `created_at`: [declared alternatives](../models/ReturnReasonPreviousAttributes.md#returnreasonpreviousattributescreated_at). |
 | `description` | Optional | string or null | Longer explanation of when to use the reason. `description`: [declared alternatives](../models/ReturnReasonPreviousAttributes.md#returnreasonpreviousattributesdescription). |
-| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id). |
+| `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id). |
 | `handle` | Optional | string or null | Lowercase snake_case identifier, unique among your reasons. Flint's own reasons have fixed handles. Can't be changed after create, and an archived reason keeps its handle reserved. `handle`: [declared alternatives](../models/ReturnReasonPreviousAttributes.md#returnreasonpreviousattributeshandle). |
 | `is_note_required` | Optional | boolean or null | Whether a Return line with this reason needs a buyer_note. `is_note_required`: [declared alternatives](../models/ReturnReasonPreviousAttributes.md#returnreasonpreviousattributesis_note_required). |
 | `name` | Optional | string or null | Name buyers and staff see. `name`: [declared alternatives](../models/ReturnReasonPreviousAttributes.md#returnreasonpreviousattributesname). |
@@ -65,7 +65,7 @@ anyOf variant 2.
 
 ### ReturnReasonPreviousAttributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### ReturnReasonPreviousAttributes.handle
 

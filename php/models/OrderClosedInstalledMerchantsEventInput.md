@@ -28,22 +28,22 @@ The resource snapshot recorded for this event and rendered at the delivery API v
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `actor` | Optional | [ReturnActorInput](../models/ReturnActorInput.md#returnactorinput) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. |
-| `object` | Required | object and [WebhookOrderInput](../models/WebhookOrderInput.md#webhookorderinput) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`. `object`: [field definitions](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataobject). |
+| `object` | Required | object and [WebhookOrderInput](../models/WebhookOrderInput.md#webhookorderinput) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`, `loyalty`. `object`: [field definitions](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataobject). |
 | `previous_attributes` | Optional | object | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. `previous_attributes`: [field definitions](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributes). |
 
 ### OrderClosedInstalledMerchantsEventInput.data.object
 
-The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
+The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`, `loyalty`.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `active_payment_review_id` | Optional | string or null | The earliest open or resolving payment review on this order's counted payments. `null` when no review is open or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present with merchant credentials. Example: `"rev_01KEZF7C00BVBQ00XDFNKB1EF6"`. |
 | `authorization_amounts` | Optional | [OrderAuthorizationAmountsInput](../models/OrderAuthorizationAmountsInput.md#orderauthorizationamountsinput) | The amounts authorized and still capturable on the order's payments. The amounts authorized and still capturable on an order's payments, with the authorization expiry. |
-| `available_store_credit` | Optional | Array of [OrderGiftCardSelectionInput](../models/OrderGiftCardSelectionInput.md#ordergiftcardselectioninput) | Spendable cards directly linked to the buyer whose email this checkout credential confirmed. Omitted when no credit is available. |
-| `buyer_contact` | Optional | [CheckoutBuyerContactInput](../models/CheckoutBuyerContactInput.md#checkoutbuyercontactinput) | Email and phone saved when payment started, from the pay request's buyer_contact or the paying checkout session's saved contact. It does not change the linked customer. Buyer contact supplied with payment or saved during checkout. |
+| `available_store_credit` | Optional | Array of [OrderGiftCardSelectionInput](../models/OrderGiftCardSelectionInput.md#ordergiftcardselectioninput) | Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. |
+| `buyer_contact` | Optional | [CheckoutBuyerContactInput](../models/CheckoutBuyerContactInput.md#checkoutbuyercontactinput) | Email and phone saved when payment started, from the pay request or checkout session. After payment, Flint can fill an empty phone field on the linked customer and can also fill an empty email field for checkout sessions. Buyer contact supplied with payment or saved during checkout. |
 | `buyer_note` | Optional | string | A note to the buyer. |
 | `charges` | Required | Array of [OrderChargeInput](../models/OrderChargeInput.md#orderchargeinput) | Charges added to the order, such as delivery or service fees, each with its applied amount, tax, and refunded amount. |
-| `checkout_billing_contact` | Optional | [CheckoutBillingContactInput](../models/CheckoutBillingContactInput.md#checkoutbillingcontactinput) | Billing name and address collected in Checkout for a successful payment. Omitted for buyer credentials and when Checkout did not collect the details. Billing details collected in Checkout for a successful payment. |
+| `checkout_billing_contact` | Optional | [CheckoutBillingContactInput](../models/CheckoutBillingContactInput.md#checkoutbillingcontactinput) | Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. Billing details from the payment credential in Checkout or an embedded order payment. |
 | `checkout_session_ids` | Required | Array of string | IDs of the checkout sessions opened for this order. Items: Example: `"cs_01KEZF7C004JRWFW43H037MQRN"`. |
 | `client_reference` | Optional | string or null | The reference the payment link URL or resolve request carried, such as your user ID. `null` when none was sent or checkout did not start from a payment link. Returned only to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity. Always present with merchant credentials. minLength: `1`. maxLength: `255`. |
 | `closed_at` | Optional | string | When the order last closed. Present exactly when status is closed. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
@@ -56,7 +56,7 @@ The affected public resource without expansions, client authority fields, or fie
 | `deferred_promotions` | Required | Array of [DeferredPromotionInput](../models/DeferredPromotionInput.md#deferredpromotioninput) | Promotions accepted at subscription signup. They attach when the subscription is provisioned and first discount its first charged cycle. They do not discount this order and are separate from discounts and order totals. Always present; empty when no promotions are deferred. |
 | `delivery` | Optional | [OrderDeliverySummaryInput](../models/OrderDeliverySummaryInput.md#orderdeliverysummaryinput) | Method, type and recipient of governing_delivery_selection_id. The address remains in delivery_destination. Omitted when no shipment or local-delivery selection governs the order. Method, type and recipient of governing_delivery_selection_id. delivery_destination contains the resolved address. These values describe the same selection. |
 | `delivery_destination` | Optional | [OrderDeliveryDestinationInput](../models/OrderDeliveryDestinationInput.md#orderdeliverydestinationinput) | The shipment or local-delivery destination committed for this order. Payment freezes this value; fulfillment recipient changes do not replace it. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. Where an order is delivered: the address, the recipient, and where the destination came from. |
-| `discounts` | Required | Array of [OrderDiscountInput](../models/OrderDiscountInput.md#orderdiscountinput) | Discounts applied to the order, each with its amount, status, and the line items and charges it covers. |
+| `discounts` | Required | Array of [WebhookSnapshotOrderDiscountInput](../models/WebhookSnapshotOrderDiscountInput.md#webhooksnapshotorderdiscountinput) | Discounts applied to the order, each with its amount, status, and the line items and charges it covers. |
 | `dispute_status` | Optional | string | Aggregate dispute state across the order's counted payment intents, excluding payment_returned. Always returned to merchant credentials and omitted from buyer reads. Open states take precedence in this order: needs_response, under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present with merchant credentials. Values: [10 declared values](#orderclosedinstalledmerchantseventinputdataobject-dispute_status-values). |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. maxLength: `255`. Example: `"warehouse-1842"`. |
 | `fulfillment_status` | Optional | string | Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required. Values: `"not_fulfilled"`, `"partially_fulfilled"`, `"fulfilled"`, `"canceled"`, `"not_applicable"`, `"closed"`. |
@@ -66,7 +66,8 @@ The affected public resource without expansions, client authority fields, or fie
 | `gift_card_tender_enabled` | Required | boolean | Whether gift cards can pay for this order now. Gift cards pay only USD orders that still accept changes, are not subscription purchases, and whose merchant has at least one gift card that is not closed in this environment. Gift cards cannot fund gift card purchases; this is false when those purchases leave no amount eligible for gift card tender. Recomputed on each read; a spent but open card still counts. |
 | `gift_cards` | Required | Array of [OrderGiftCardSelectionInput](../models/OrderGiftCardSelectionInput.md#ordergiftcardselectioninput) | Gift cards available to pay the order, with each card's available balance. |
 | `governing_delivery_selection_id` | Required | string or null | ID of the delivery selection that governs this order, including pickup choices without a delivery destination: the checkout's provisional selection before payment, and the selection a payment committed after. Read it with GET /v1/delivery-selections/{delivery_selection_id}. Null when no selection governs the order. While set, change the destination through the delivery selection. Example: `"dsel_01KEZF7C00QC35XBXVXQSCEB2D"`. |
-| `handover` | Optional | [OrderHandoverInput](../models/OrderHandoverInput.md#orderhandoverinput) | Carry-out handover: every physical item is handed to the buyer at this location when the order is paid, in place of a delivery selection. Payment then creates one completed `handover` fulfillment. Absent without a handover. Every physical item is handed to the buyer at this location when the order is paid. Replaces a delivery selection. |
+| `handover` | Optional | Alternative shapes (see declared variants) | How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. `handover`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataobjecthandover). |
+| `has_unshipped_quantity` | Optional | boolean | Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status. |
 | `internal_note` | Optional | string | A note for your team. Buyer reads leave it out. |
 | `inventory_exception_reason` | Optional | string | Why inventory could not be committed after payment. The cause remains after resolution. Omitted when no reason was recorded. Unrecognized reasons are returned as other; new values may be added. Values: `"inventory_deduction_failed"`, `"inventory_handoff_failed"`, `"auto_refund_required"`, `"auto_refund_failed"`, `"policy_resolution_failed"`, `"other"`. |
 | `inventory_exception_resolution_message` | Optional | string | The merchant note supplied when resolving the inventory exception. It is not shown to the buyer. |
@@ -74,8 +75,8 @@ The affected public resource without expansions, client authority fields, or fie
 | `inventory_reservation_id` | Optional | string | The reservation holding stock for this order, when one exists. Example: `"invr_01KEZF7C0041ENRR0C2NF3AP12"`. |
 | `inventory_routing_source` | Optional | [InventoryRoutingSourceInput](../models/InventoryRoutingSourceInput.md#inventoryroutingsourceinput) | Where this order's tracked demand is routed. Required before an order containing tracked variants can hold stock. Where an order, payment link, or reservation routes inventory from: a fixed Location, an inventory allocation policy, or one policy revision. |
 | `invoice_id` | Required | string or null | The invoice associated with this order. Null when the order has no linked invoice. A replacement invoice updates this ID. Voiding an invoice preserves the link except when a subscription renewal resumes payment on its order after stock becomes available. Example: `"inv_01KEZF7C00A5GEBMWHEAJFSAR4"`. |
-| `is_on_payment_terms` | Optional | boolean | Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. |
-| `line_items` | Required | Array of [OrderLineItemInput](../models/OrderLineItemInput.md#orderlineiteminput) | Items the order sells, each with its pricing, tax, and fulfillment quantities. |
+| `is_on_payment_terms` | Optional | boolean | Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. |
+| `line_items` | Required | Array of [WebhookSnapshotOrderLineItemInput](../models/WebhookSnapshotOrderLineItemInput.md#webhooksnapshotorderlineiteminput) | Items the order sells, each with its pricing, tax, and fulfillment quantities. |
 | `merchant_id` | Required | string | ID of the merchant this resource belongs to. Example: `"mer_01KEZF7C00KPYH1DDFPCCX3B6E"`. |
 | `metadata` | Optional | [MetadataMapInput](../models/MetadataMapInput.md#metadatamapinput) | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. Caller-owned key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits may not satisfy them. Map values: maxLength: `4096`. |
 | `order_id` | Required | string | Unique identifier for this order, prefixed `ord_`. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |
@@ -87,6 +88,7 @@ The affected public resource without expansions, client authority fields, or fie
 | `payment_link_id` | Optional | string | Payment link that created this order or started the subscription it renews. Absent for other orders. Filter GET /v1/orders by payment_link_id to list a link's orders. Example: `"pl_01KEZF7C007WDMA5P9BPZ8J2AM"`. |
 | `payment_status` | Required | string | Collection progress. Reversing a recorded invoice payment can move this back to unpaid or partially_paid. An invoice write-off also completes collection without receiving the written-off amount. Values: `"unpaid"`, `"partially_paid"`, `"paid"`. |
 | `pending_order_edit_id` | Optional | string or null | The order edit waiting for its balance payment. While it is set, the units that edit removes can't join a fulfillment and the order refuses another edit. `null` when there is none. Omitted for buyer credentials. Always present with merchant credentials. Example: `"oed_01KEZF7C00A6BQ4TBGWFDJ944A"`. |
+| `placed_on_account_at` | Optional | string or null | When the buyer placed this order on account at checkout. Null when it was not placed on account. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `prepayment_order_id` | Required | string or null | Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |
 | `pricing_amounts` | Required | [PricingAmountsInput](../models/PricingAmountsInput.md#pricingamountsinput) | The order's money totals: subtotal, discounts, charges, tax, requested tip, and total. The money totals for an order or invoice: subtotal, discounts, charges, tax, requested tip, and total. |
 | `refund_ids` | Required | Array of string | IDs of the refunds that name this order. This includes refunds Flint makes to return a payment it couldn't accept (`reason` `payment_returned`), which never count toward `refund_status` or the order's refunded amounts. Items: Example: `"ref_01KEZF7C003DTD59WKYHEXYQ1K"`. |
@@ -123,6 +125,40 @@ The affected public resource without expansions, client authority fields, or fie
 - `"prevented"`
 - `"other"`
 
+### OrderClosedInstalledMerchantsEventInput.data.object.handover
+
+How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `location_id` | Required | string | Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location. Example: `"loc_01KEZF7C00CMHRRYA3MV996JB2"`. |
+| `timezone` | Conditional | string | IANA timezone for displaying the pickup window. Defaults to the location timezone, then the merchant timezone, then UTC. minLength: `1`. maxLength: `255`. |
+| `type` | Conditional | string | Selects whether goods are handed over at payment or held for pickup. Values: `"carry_out"`, `"pickup"`. |
+| `window_end_at` | Conditional | string | End of the pickup window, as an RFC 3339 timestamp. Requires window_start_at and must be after it and at most 24 hours later. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `window_start_at` | Conditional | string | Promised pickup time, as an RFC 3339 timestamp. Past times are accepted. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+
+### OrderClosedInstalledMerchantsEventInput.data.object.handover variant 1: `type` = `"carry_out"`
+
+anyOf OrderHandover: How the buyer receives goods at a location in place of a delivery selection.; oneOf with type: "carry_out": How the buyer receives goods at a location in place of a delivery selection..
+
+- Required: `type`.
+- Optional: `timezone`, `window_end_at`, `window_start_at`.
+- Constraints for `type`: Values: `"carry_out"`.
+
+### OrderClosedInstalledMerchantsEventInput.data.object.handover variant 2: `type` = `"pickup"`
+
+anyOf OrderHandover: How the buyer receives goods at a location in place of a delivery selection.; oneOf with type: "pickup": How the buyer receives goods at a location in place of a delivery selection..
+
+- Required: `type`.
+- Optional: `timezone`, `window_end_at`, `window_start_at`.
+- Constraints for `type`: Values: `"pickup"`.
+
+### OrderClosedInstalledMerchantsEventInput.data.object.handover variant 3
+
+anyOf variant 2.
+
+- Undeclared: `timezone`, `type`, `window_end_at`, `window_start_at`.
+
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes
 
 Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events.
@@ -131,11 +167,11 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | --- | --- | --- | --- |
 | `active_payment_review_id` | Optional | string or null | The earliest open or resolving payment review on this order's counted payments. `null` when no review is open or resolving. List reviews with GET /v1/payment-reviews?order_id=&status=open. Omitted for buyer credentials. Always present with merchant credentials. `active_payment_review_id`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesactive_payment_review_id). |
 | `authorization_amounts` | Optional | [OrderAuthorizationAmountsPreviousAttributesInput](../models/OrderAuthorizationAmountsPreviousAttributesInput.md#orderauthorizationamountspreviousattributesinput) or null | The amounts authorized and still capturable on the order's payments. |
-| `available_store_credit` | Optional | Array of [OrderGiftCardSelectionPreviousAttributesInput](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinput) or null | Spendable cards directly linked to the buyer whose email this checkout credential confirmed. Omitted when no credit is available. `available_store_credit`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesavailable_store_credit). |
-| `buyer_contact` | Optional | [CheckoutBuyerContactPreviousAttributesInput](../models/CheckoutBuyerContactPreviousAttributesInput.md#checkoutbuyercontactpreviousattributesinput) or null | Email and phone saved when payment started, from the pay request's buyer_contact or the paying checkout session's saved contact. It does not change the linked customer. |
+| `available_store_credit` | Optional | Array of [OrderGiftCardSelectionPreviousAttributesInput](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinput) or null | Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. `available_store_credit`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesavailable_store_credit). |
+| `buyer_contact` | Optional | [CheckoutBuyerContactPreviousAttributesInput](../models/CheckoutBuyerContactPreviousAttributesInput.md#checkoutbuyercontactpreviousattributesinput) or null | Email and phone saved when payment started, from the pay request or checkout session. After payment, Flint can fill an empty phone field on the linked customer and can also fill an empty email field for checkout sessions. |
 | `buyer_note` | Optional | string or null | A note to the buyer. `buyer_note`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesbuyer_note). |
 | `charges` | Optional | Array of [OrderChargePreviousAttributesInput](../models/OrderChargePreviousAttributesInput.md#orderchargepreviousattributesinput) or null | Charges added to the order, such as delivery or service fees, each with its applied amount, tax, and refunded amount. `charges`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributescharges). |
-| `checkout_billing_contact` | Optional | [CheckoutBillingContactPreviousAttributesInput](../models/CheckoutBillingContactPreviousAttributesInput.md#checkoutbillingcontactpreviousattributesinput) or null | Billing name and address collected in Checkout for a successful payment. Omitted for buyer credentials and when Checkout did not collect the details. |
+| `checkout_billing_contact` | Optional | [CheckoutBillingContactPreviousAttributesInput](../models/CheckoutBillingContactPreviousAttributesInput.md#checkoutbillingcontactpreviousattributesinput) or null | Read the order after payment settles for billing details supplied by its Checkout or embedded payment credential. Omitted for buyer credentials and when no billing details were recorded. |
 | `checkout_session_ids` | Optional | Array of string or null | IDs of the checkout sessions opened for this order. `checkout_session_ids`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributescheckout_session_ids). |
 | `client_reference` | Optional | string or null | The reference the payment link URL or resolve request carried, such as your user ID. `null` when none was sent or checkout did not start from a payment link. Returned only to merchant credentials; omitted for buyer credentials. Set by the buyer's browser, so treat it as a claim, not proof of identity. Always present with merchant credentials. `client_reference`: [declared alternatives](../models/CheckoutSessionClosedInstalledMerchantsEventInput.md#checkoutsessionclosedinstalledmerchantseventinputdataprevious_attributesclient_reference). |
 | `closed_at` | Optional | string or null | When the order last closed. Present exactly when status is closed. `closed_at`: [declared alternatives](../models/BuyerExpandedOrderSummaryPreviousAttributesInput.md#buyerexpandedordersummarypreviousattributesinputclosed_at). |
@@ -148,7 +184,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `deferred_promotions` | Optional | Array of [DeferredPromotionPreviousAttributesInput](../models/DeferredPromotionPreviousAttributesInput.md#deferredpromotionpreviousattributesinput) or null | Promotions accepted at subscription signup. They attach when the subscription is provisioned and first discount its first charged cycle. They do not discount this order and are separate from discounts and order totals. Always present; empty when no promotions are deferred. `deferred_promotions`: [declared alternatives](../models/BuyerExpandedOrderSummaryPreviousAttributesInput.md#buyerexpandedordersummarypreviousattributesinputdeferred_promotions). |
 | `delivery` | Optional | [OrderDeliverySummaryPreviousAttributesInput](../models/OrderDeliverySummaryPreviousAttributesInput.md#orderdeliverysummarypreviousattributesinput) or null | Method, type and recipient of governing_delivery_selection_id. The address remains in delivery_destination. Omitted when no shipment or local-delivery selection governs the order. |
 | `delivery_destination` | Optional | [OrderDeliveryDestinationPreviousAttributesInput](../models/OrderDeliveryDestinationPreviousAttributesInput.md#orderdeliverydestinationpreviousattributesinput) or null | The shipment or local-delivery destination committed for this order. Payment freezes this value; fulfillment recipient changes do not replace it. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. |
-| `discounts` | Optional | Array of [OrderDiscountPreviousAttributesInput](../models/OrderDiscountPreviousAttributesInput.md#orderdiscountpreviousattributesinput) or null | Discounts applied to the order, each with its amount, status, and the line items and charges it covers. `discounts`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesdiscounts). |
+| `discounts` | Optional | Array of [WebhookSnapshotOrderDiscountPreviousAttributesInput](../models/WebhookSnapshotOrderDiscountPreviousAttributesInput.md#webhooksnapshotorderdiscountpreviousattributesinput) or null | Discounts applied to the order, each with its amount, status, and the line items and charges it covers. `discounts`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesdiscounts). |
 | `dispute_status` | Optional | string or null | Aggregate dispute state across the order's counted payment intents, excluding payment_returned. Always returned to merchant credentials and omitted from buyer reads. Open states take precedence in this order: needs_response, under_review, inquiry_needs_response, inquiry_under_review, other. Otherwise the most severe closed state wins: lost, won, prevented, inquiry_closed; none when no disputes count. List individual cases with GET /v1/disputes?order_id={order_id}. Always present with merchant credentials. Values: [10 declared values](#orderclosedinstalledmerchantseventinputdataprevious_attributes-dispute_status-values). `dispute_status`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesdispute_status). |
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/BundleArchivedInstalledMerchantsEventInput.md#bundlearchivedinstalledmerchantseventinputdataprevious_attributesexternal_reference_id). |
 | `fulfillment_status` | Optional | string or null | Aggregate progress across the order's fulfillment quantities. Units refunded before handoff are no longer required. Values: `"not_fulfilled"`, `"partially_fulfilled"`, `"fulfilled"`, `"canceled"`, `"not_applicable"`, `"closed"`. `fulfillment_status`: [declared alternatives](../models/BuyerExpandedOrderSummaryPreviousAttributesInput.md#buyerexpandedordersummarypreviousattributesinputfulfillment_status). |
@@ -158,7 +194,8 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `gift_card_tender_enabled` | Optional | boolean or null | Whether gift cards can pay for this order now. Gift cards pay only USD orders that still accept changes, are not subscription purchases, and whose merchant has at least one gift card that is not closed in this environment. Gift cards cannot fund gift card purchases; this is false when those purchases leave no amount eligible for gift card tender. Recomputed on each read; a spent but open card still counts. `gift_card_tender_enabled`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesgift_card_tender_enabled). |
 | `gift_cards` | Optional | Array of [OrderGiftCardSelectionPreviousAttributesInput](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinput) or null | Gift cards available to pay the order, with each card's available balance. `gift_cards`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesgift_cards). |
 | `governing_delivery_selection_id` | Optional | string or null | ID of the delivery selection that governs this order, including pickup choices without a delivery destination: the checkout's provisional selection before payment, and the selection a payment committed after. Read it with GET /v1/delivery-selections/{delivery_selection_id}. Null when no selection governs the order. While set, change the destination through the delivery selection. `governing_delivery_selection_id`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesgoverning_delivery_selection_id). |
-| `handover` | Optional | [OrderHandoverPreviousAttributesInput](../models/OrderHandoverPreviousAttributesInput.md#orderhandoverpreviousattributesinput) or null | Carry-out handover: every physical item is handed to the buyer at this location when the order is paid, in place of a delivery selection. Payment then creates one completed `handover` fulfillment. Absent without a handover. |
+| `handover` | Optional | Alternative shapes (see declared variants) or null | How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. `handover`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover). |
+| `has_unshipped_quantity` | Optional | boolean or null | Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status. `has_unshipped_quantity`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshas_unshipped_quantity). |
 | `internal_note` | Optional | string or null | A note for your team. Buyer reads leave it out. `internal_note`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesinternal_note). |
 | `inventory_exception_reason` | Optional | string or null | Why inventory could not be committed after payment. The cause remains after resolution. Omitted when no reason was recorded. Unrecognized reasons are returned as other; new values may be added. Values: `"inventory_deduction_failed"`, `"inventory_handoff_failed"`, `"auto_refund_required"`, `"auto_refund_failed"`, `"policy_resolution_failed"`, `"other"`. `inventory_exception_reason`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesinventory_exception_reason). |
 | `inventory_exception_resolution_message` | Optional | string or null | The merchant note supplied when resolving the inventory exception. It is not shown to the buyer. `inventory_exception_resolution_message`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesinventory_exception_resolution_message). |
@@ -166,8 +203,8 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `inventory_reservation_id` | Optional | string or null | The reservation holding stock for this order, when one exists. `inventory_reservation_id`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesinventory_reservation_id). |
 | `inventory_routing_source` | Optional | [InventoryRoutingSourcePreviousAttributesInput](../models/InventoryRoutingSourcePreviousAttributesInput.md#inventoryroutingsourcepreviousattributesinput) or null | Where this order's tracked demand is routed. Required before an order containing tracked variants can hold stock. |
 | `invoice_id` | Optional | string or null | The invoice associated with this order. Null when the order has no linked invoice. A replacement invoice updates this ID. Voiding an invoice preserves the link except when a subscription renewal resumes payment on its order after stock becomes available. `invoice_id`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesinvoice_id). |
-| `is_on_payment_terms` | Optional | boolean or null | Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. `is_on_payment_terms`: [declared alternatives](../models/BuyerExpandedOrderSummaryPreviousAttributesInput.md#buyerexpandedordersummarypreviousattributesinputis_on_payment_terms). |
-| `line_items` | Optional | Array of [OrderLineItemPreviousAttributesInput](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinput) or null | Items the order sells, each with its pricing, tax, and fulfillment quantities. `line_items`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesline_items). |
+| `is_on_payment_terms` | Optional | boolean or null | Whether the order is on payment terms: its invoice is issued, has a balance, and was due after the day it was issued. Fulfillment does not wait for payment while this is true. It follows the invoice, so it changes without advancing the order's `version`. `false` for an order with no invoice, a draft or voided invoice, an invoice due on receipt, and an invoice that is paid, credited or written off. `is_on_payment_terms`: [declared alternatives](../models/BuyerExpandedOrderSummaryPreviousAttributesInput.md#buyerexpandedordersummarypreviousattributesinputis_on_payment_terms). |
+| `line_items` | Optional | Array of [WebhookSnapshotOrderLineItemPreviousAttributesInput](../models/WebhookSnapshotOrderLineItemPreviousAttributesInput.md#webhooksnapshotorderlineitempreviousattributesinput) or null | Items the order sells, each with its pricing, tax, and fulfillment quantities. `line_items`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesline_items). |
 | `merchant_id` | Optional | string or null | ID of the merchant this resource belongs to. `merchant_id`: [declared alternatives](../models/ApiKeyRevokedEventInput.md#apikeyrevokedeventinputdataprevious_attributesmerchant_id). |
 | `metadata` | Optional | [MetadataMapPreviousAttributesInput](../models/MetadataMapPreviousAttributesInput.md#metadatamappreviousattributesinput) or null | Stored caller-owned key-value data. See `MetadataInput` for key, value, and size rules. |
 | `order_id` | Optional | string or null | Unique identifier for this order, prefixed `ord_`. `order_id`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesorder_id). |
@@ -179,6 +216,7 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `payment_link_id` | Optional | string or null | Payment link that created this order or started the subscription it renews. Absent for other orders. Filter GET /v1/orders by payment_link_id to list a link's orders. `payment_link_id`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributespayment_link_id). |
 | `payment_status` | Optional | string or null | Collection progress. Reversing a recorded invoice payment can move this back to unpaid or partially_paid. An invoice write-off also completes collection without receiving the written-off amount. Values: `"unpaid"`, `"partially_paid"`, `"paid"`. `payment_status`: [declared alternatives](../models/BuyerExpandedOrderSummaryPreviousAttributesInput.md#buyerexpandedordersummarypreviousattributesinputpayment_status). |
 | `pending_order_edit_id` | Optional | string or null | The order edit waiting for its balance payment. While it is set, the units that edit removes can't join a fulfillment and the order refuses another edit. `null` when there is none. Omitted for buyer credentials. Always present with merchant credentials. `pending_order_edit_id`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributespending_order_edit_id). |
+| `placed_on_account_at` | Optional | string or null | When the buyer placed this order on account at checkout. Null when it was not placed on account. `placed_on_account_at`: [declared alternatives](../models/BuyerExpandedOrderSummaryPreviousAttributesInput.md#buyerexpandedordersummarypreviousattributesinputplaced_on_account_at). |
 | `prepayment_order_id` | Optional | string or null | Order that paid for this prepaid delivery. Null when this is not a prepaid delivery order. `prepayment_order_id`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesprepayment_order_id). |
 | `pricing_amounts` | Optional | [PricingAmountsPreviousAttributesInput](../models/PricingAmountsPreviousAttributesInput.md#pricingamountspreviousattributesinput) or null | The order's money totals: subtotal, discounts, charges, tax, requested tip, and total. |
 | `refund_ids` | Optional | Array of string or null | IDs of the refunds that name this order. This includes refunds Flint makes to return a payment it couldn't accept (`reason` `payment_returned`), which never count toward `refund_status` or the order's refunded amounts. `refund_ids`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributesrefund_ids). |
@@ -233,15 +271,15 @@ anyOf variant 2.
 
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.available_store_credit variant 1
 
-anyOf variant 1: Spendable cards directly linked to the buyer whose email this checkout credential confirmed. Omitted when no credit is available..
+anyOf variant 1: Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available..
 
-- Value shape: Array of [OrderGiftCardSelectionPreviousAttributesInput](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinput). Spendable cards directly linked to the buyer whose email this checkout credential confirmed. Omitted when no credit is available. 
+- Value shape: Array of [OrderGiftCardSelectionPreviousAttributesInput](../models/OrderGiftCardSelectionPreviousAttributesInput.md#ordergiftcardselectionpreviousattributesinput). Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. 
 
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.available_store_credit variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Spendable cards directly linked to the buyer whose email this checkout credential confirmed. Omitted when no credit is available. 
+- Value shape: null. Spendable cards linked to the customer authorized to use store credit in this checkout. Available with the headless checkout token for a merchant-named customer or a credential issued by checkout email confirmation. Omitted when no credit is available. 
 
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.buyer_note
 
@@ -353,7 +391,7 @@ Declared alternatives: [BuyerExpandedOrderSummaryPreviousAttributesInput.deferre
 
 anyOf variant 1: Discounts applied to the order, each with its amount, status, and the line items and charges it covers..
 
-- Value shape: Array of [OrderDiscountPreviousAttributesInput](../models/OrderDiscountPreviousAttributesInput.md#orderdiscountpreviousattributesinput). Discounts applied to the order, each with its amount, status, and the line items and charges it covers. 
+- Value shape: Array of [WebhookSnapshotOrderDiscountPreviousAttributesInput](../models/WebhookSnapshotOrderDiscountPreviousAttributesInput.md#webhooksnapshotorderdiscountpreviousattributesinput). Discounts applied to the order, each with its amount, status, and the line items and charges it covers. 
 
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.discounts variant 2
 
@@ -453,6 +491,176 @@ anyOf variant 2.
 
 - Value shape: null. ID of the delivery selection that governs this order, including pickup choices without a delivery destination: the checkout's provisional selection before payment, and the selection a payment committed after. Read it with GET /v1/delivery-selections/{delivery_selection_id}. Null when no selection governs the order. While set, change the destination through the delivery selection. 
 
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover
+
+How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `location_id` | Conditional | string or null | Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location. `location_id`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1location_id). |
+| `timezone` | Conditional | string or null | IANA timezone for displaying the pickup window. Defaults to the location timezone, then the merchant timezone, then UTC. `timezone`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1timezone). |
+| `type` | Conditional | (string or null) | Selects whether goods are handed over at payment or held for pickup. Values: `"carry_out"`, `"pickup"`. `type`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1type), [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-2type). |
+| `window_end_at` | Conditional | string or null | End of the pickup window, as an RFC 3339 timestamp. Requires window_start_at and must be after it and at most 24 hours later. `window_end_at`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1window_end_at). |
+| `window_start_at` | Conditional | string or null | Promised pickup time, as an RFC 3339 timestamp. Past times are accepted. `window_start_at`: [declared alternatives](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1window_start_at). |
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1: `type` = `"carry_out"`
+
+anyOf variant 1: How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover.; anyOf OrderHandoverPreviousAttributes; anyOf OrderHandoverCarryOutPreviousAttributes.
+
+- Optional: `location_id`, `timezone`, `type`, `window_end_at`, `window_start_at`.
+- Constraints for `type`: Values: `"carry_out"`.
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 2: `type` = `"pickup"`
+
+anyOf variant 1: How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover.; anyOf OrderHandoverPreviousAttributes; anyOf OrderHandoverPickupPreviousAttributes.
+
+- Optional: `location_id`, `timezone`, `type`, `window_end_at`, `window_start_at`.
+- Constraints for `type`: Values: `"pickup"`.
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 3
+
+anyOf variant 1: How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover.; anyOf variant 2.
+
+- Optional: `location_id`.
+- Undeclared: `timezone`, `type`, `window_end_at`, `window_start_at`.
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 4
+
+anyOf variant 2.
+
+- Undeclared: `location_id`, `timezone`, `type`, `window_end_at`, `window_start_at`.
+- Value shape: null. How the buyer receives goods at a location in place of a delivery selection. Payment records a completed carry-out or creates an open pickup. Absent without a handover. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.location_id
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.location_id variant 1
+
+anyOf variant 1: Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location..
+
+- Value shape: string. Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location. Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location. Example: `"loc_01KEZF7C00CMHRRYA3MV996JB2"`. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.location_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Active location with a complete address where the buyer receives the goods. Inventory and automatic tax use this location. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.timezone
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.timezone variant 1
+
+anyOf variant 1: IANA timezone for displaying the pickup window. Defaults to the location timezone, then the merchant timezone, then UTC..
+
+- Value shape: string. IANA timezone for displaying the pickup window. Defaults to the location timezone, then the merchant timezone, then UTC. IANA timezone for displaying the pickup window. Defaults to the location timezone, then the merchant timezone, then UTC. minLength: `1`. maxLength: `255`. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.timezone variant 2
+
+anyOf variant 2.
+
+- Value shape: null. IANA timezone for displaying the pickup window. Defaults to the location timezone, then the merchant timezone, then UTC. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.type
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.type variant 1
+
+anyOf group 1 variant 1: Selects whether goods are handed over at payment or held for pickup..
+
+- Value shape: string. Selects whether goods are handed over at payment or held for pickup. Values: `"carry_out"`, `"pickup"`.
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.type variant 2, 4
+
+anyOf group 1 variant 2; anyOf group 2 variant 2.
+
+- Value shape: null. Selects whether goods are handed over at payment or held for pickup. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.type variant 3
+
+anyOf group 2 variant 1: Selects whether goods are handed over at payment or held for pickup..
+
+- Value shape: string. Selects whether goods are handed over at payment or held for pickup. Values: `"carry_out"`.
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.window_end_at
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.window_end_at variant 1
+
+anyOf variant 1: End of the pickup window, as an RFC 3339 timestamp. Requires window_start_at and must be after it and at most 24 hours later..
+
+- Value shape: string. End of the pickup window, as an RFC 3339 timestamp. Requires window_start_at and must be after it and at most 24 hours later. End of the pickup window, as an RFC 3339 timestamp. Requires window_start_at and must be after it and at most 24 hours later. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.window_end_at variant 2
+
+anyOf variant 2.
+
+- Value shape: null. End of the pickup window, as an RFC 3339 timestamp. Requires window_start_at and must be after it and at most 24 hours later. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.window_start_at
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.window_start_at variant 1
+
+anyOf variant 1: Promised pickup time, as an RFC 3339 timestamp. Past times are accepted..
+
+- Value shape: string. Promised pickup time, as an RFC 3339 timestamp. Past times are accepted. Promised pickup time, as an RFC 3339 timestamp. Past times are accepted. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.window_start_at variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Promised pickup time, as an RFC 3339 timestamp. Past times are accepted. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 2.location_id
+
+Declared alternatives: [OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.location_id](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1location_id).
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 2.timezone
+
+Declared alternatives: [OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.timezone](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1timezone).
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 2.type
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 2.type variant 1
+
+anyOf group 1 variant 1: Selects whether goods are handed over at payment or held for pickup..
+
+- Value shape: string. Selects whether goods are handed over at payment or held for pickup. Values: `"carry_out"`, `"pickup"`.
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 2.type variant 2, 4
+
+anyOf group 1 variant 2; anyOf group 2 variant 2.
+
+- Value shape: null. Selects whether goods are handed over at payment or held for pickup. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 2.type variant 3
+
+anyOf group 2 variant 1: Selects whether goods are handed over at payment or held for pickup..
+
+- Value shape: string. Selects whether goods are handed over at payment or held for pickup. Values: `"pickup"`.
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 2.window_end_at
+
+Declared alternatives: [OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.window_end_at](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1window_end_at).
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 2.window_start_at
+
+Declared alternatives: [OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.window_start_at](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1window_start_at).
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 3.location_id
+
+Declared alternatives: [OrderClosedInstalledMerchantsEventInput.data.previous_attributes.handover variant 1.location_id](../models/OrderClosedInstalledMerchantsEventInput.md#orderclosedinstalledmerchantseventinputdataprevious_attributeshandover-variant-1location_id).
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.has_unshipped_quantity
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.has_unshipped_quantity variant 1
+
+anyOf variant 1: Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status..
+
+- Value shape: boolean. Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.has_unshipped_quantity variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Whether any quantity is still waiting for handoff. True when fulfillment_status is not_fulfilled or partially_fulfilled and the order has unassigned quantity or a shipment, pickup, or local delivery in pending, accepted, scheduled, in_progress, preparing, picked, packed, or on_hold. Ready shipments and local deliveries still count. Ready pickups, dispatched fulfillments, and completed fulfillments count as handed over. Failed and no-show fulfillments count only through quantity they release. This field is computed at read time and is independent of payment status. 
+
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.internal_note
 
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.internal_note variant 1
@@ -547,7 +755,7 @@ Declared alternatives: [BuyerExpandedOrderSummaryPreviousAttributesInput.is_on_p
 
 anyOf variant 1: Items the order sells, each with its pricing, tax, and fulfillment quantities..
 
-- Value shape: Array of [OrderLineItemPreviousAttributesInput](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinput). Items the order sells, each with its pricing, tax, and fulfillment quantities. 
+- Value shape: Array of [WebhookSnapshotOrderLineItemPreviousAttributesInput](../models/WebhookSnapshotOrderLineItemPreviousAttributesInput.md#webhooksnapshotorderlineitempreviousattributesinput). Items the order sells, each with its pricing, tax, and fulfillment quantities. 
 
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.line_items variant 2
 
@@ -654,6 +862,10 @@ anyOf variant 1: The order edit waiting for its balance payment. While it is set
 anyOf variant 2.
 
 - Value shape: null. The order edit waiting for its balance payment. While it is set, the units that edit removes can't join a fulfillment and the order refuses another edit. `null` when there is none. Omitted for buyer credentials. Always present with merchant credentials. 
+
+### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.placed_on_account_at
+
+Declared alternatives: [BuyerExpandedOrderSummaryPreviousAttributesInput.placed_on_account_at](../models/BuyerExpandedOrderSummaryPreviousAttributesInput.md#buyerexpandedordersummarypreviousattributesinputplaced_on_account_at).
 
 ### OrderClosedInstalledMerchantsEventInput.data.previous_attributes.prepayment_order_id
 

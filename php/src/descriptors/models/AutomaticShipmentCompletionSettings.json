@@ -1,0 +1,1 @@
+{"shared":"AutomaticShipmentCompletionSettings","phpRepresentation":{"kind":"record","fields":{"enabled":{"kind":"value","type":"bool"},"grace_period_days":{"kind":"value","type":"int"}}},"dependencies":["AutomaticShipmentCompletionSettings"]}

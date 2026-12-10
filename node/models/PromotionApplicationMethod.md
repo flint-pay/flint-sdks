@@ -17,7 +17,7 @@ A flat application method whose type selects its effect fields.
 | `percent_off` | Conditional | number | Percentage to discount, from 1 to 100. minimum: `1`. maximum: `100`. multipleOf: `0.0001`. |
 | `recurrence` | Optional | [PromotionRecurrence](../models/PromotionRecurrence.md#promotionrecurrence) | Optional recurrence for subscription payments: once applies to the first charged payment, repeating applies for period_count charged payments, and forever applies to every payment. One-time orders apply the promotion once. How often a promotion's discount repeats on a subscription: once, for a number of charged payments, or forever. `recurrence`: [declared alternatives](../models/PromotionAmountOffMethod.md#promotionamountoffmethodrecurrence). |
 | `type` | Required | string |  |
-| `amount_off_money` | Conditional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Positive fixed discount in the primary currency. allocation determines whether it applies to each matched item or once across the matched set. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `amount_off_money`: [field definitions](../models/PromotionAmountOffMethod.md#promotionamountoffmethodamount_off_money). |
+| `amount_off_money` | Conditional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Positive fixed discount in the primary currency. allocation determines whether it applies to each matched item or once across the matched set. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `amount_off_money`: [field definitions](../models/LoyaltyRewardAmountOffMethod.md#loyaltyrewardamountoffmethodamount_off_money). |
 | `currency_options` | Conditional | Map of [MoneyValue](../models/MoneyValue.md#moneyvalue) | Alternative positive fixed discounts, keyed by currency code. Each Money currency must match its key. `currency_options{}`: [field definitions](../models/BuyerCheckoutSession.md#buyercheckoutsessiontipsmart_tip_money_options). |
 | `buy_min_quantity` | Conditional | integer | Number of qualifying units needed for one application of a buy_x_get_y promotion. Whole-number quantity; fractional quantities are not supported. Format: `int32`. minimum: `1`. |
 | `get_percent_off` | Conditional | number | Percentage to discount from reward items, from 1 to 100. Use 100 to make the reward items free. minimum: `1`. maximum: `100`. multipleOf: `0.0001`. |
@@ -59,7 +59,7 @@ Declared alternatives: [PromotionAmountOffMethod.recurrence](../models/Promotion
 
 ### PromotionApplicationMethod variant 2.amount_off_money
 
-Field definitions: [PromotionAmountOffMethod.amount_off_money](../models/PromotionAmountOffMethod.md#promotionamountoffmethodamount_off_money).
+Field definitions: [LoyaltyRewardAmountOffMethod.amount_off_money](../models/LoyaltyRewardAmountOffMethod.md#loyaltyrewardamountoffmethodamount_off_money).
 
 ### PromotionApplicationMethod variant 2.currency_options{}
 

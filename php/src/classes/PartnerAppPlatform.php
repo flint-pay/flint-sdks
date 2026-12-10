@@ -13,7 +13,7 @@ namespace Flint;
 final class PartnerAppPlatform extends Model {
     /** @param array{'capabilities': list<mixed>, 'current_terms': mixed, 'limits'?: mixed, 'requirements': list<string>, 'reserve'?: mixed, 'status': string, 'terms_acceptance': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PartnerAppPlatform')); }
-    /** One entry per platform capability, in the same order for every app. [] (Value): {@see PartnerAppPlatformCapability}. One platform capability and whether the app can use it in live mode.
+    /** One entry per platform capability in the published order. payment_splits appears only when the app declares it. [] (Value): {@see PartnerAppPlatformCapability}. One platform capability and whether the app can use it in live mode.
      * @return list<PartnerAppPlatformCapability>
      */
     public function getCapabilities(): array { return $this->get('capabilities'); }

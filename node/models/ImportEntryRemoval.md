@@ -1,0 +1,16 @@
+[Model index](../MODELS.md) · [Runtime guide](../RUNTIME.md)
+
+## ImportEntryRemoval
+
+The result of checking a record for removal.
+
+
+
+
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `error` | Optional | [ImportEntryError](../models/ImportEntryError.md#importentryerror) | The rule or error that kept this record. Present for in_use and failed. The error for a failed import entry or a record kept during removal. |
+| `reason` | Optional | string | Why the record stayed. Present when the status is kept. Values: `"has_orders"`, `"has_payment_profile"`, `"in_use"`, `"failed"`. |
+| `status` | Required | string | Whether Flint removed or kept the record. Values: `"removed"`, `"kept"`. |
+

@@ -3,7 +3,16 @@ import { join } from "node:path";
 
 const prefix = "#/components/schemas/";
 const key = "idempotency_key";
-const webhookOnly = new Set(["WebhookCheckoutSession", "WebhookInvoice", "WebhookMerchant", "WebhookOrder", "WebhookPaymentIntent"]);
+const webhookOnly = new Set([
+  "WebhookCheckoutSession",
+  "WebhookFulfillment",
+  "WebhookInvoice",
+  "WebhookMerchant",
+  "WebhookOrder",
+  "WebhookPaymentIntent",
+  "WebhookProduct",
+  "WebhookProductVariant",
+]);
 const historicalOptionalKeys = new Set([
   "Fulfillment",
   "GiftCard",
@@ -32,9 +41,16 @@ const historicalOptionalFields = {
   Dispute: ["origin"],
   FulfillmentLineItem: ["refunded_quantity"],
   LicenseKey: ["bundle_component_id"],
+  OrderDiscount: ["loyalty_account_id", "loyalty_points", "loyalty_reward_id"],
+  OrderLineItem: ["digital_delivery_url"],
+  PaymentLinkSalesSummary: ["dispute_lost_totals"],
+  ProductVariant: ["digital_delivery_url"],
   Refund: ["origin"],
+  WebhookInvoice: ["placing_checkout_session_id"],
   WebhookMerchant: ["payments_account"],
+  WebhookOrder: ["has_unshipped_quantity", "placed_on_account_at"],
   WebhookPaymentIntent: ["origin"],
+  WebhookProductVariant: ["digital_delivery_url"],
 };
 
 function reference(value) {
@@ -94,11 +110,30 @@ export function projectWebhookSnapshots(schemas) {
   const projection = (name) => projected.has(name) && !webhookOnly.has(name)
     ? `WebhookSnapshot${name}` : name;
   const result = { ...schemas };
+  // Retained carry-out deliveries predate the handover type discriminator.
+  const handover = schemas.WebhookOrder?.properties?.handover;
+  const handoverSchema = schemas.OrderHandover;
+  if (reference(handover) === "OrderHandover" && handoverSchema.discriminator?.propertyName === "type") {
+    const { $ref: current, ...annotations } = handover;
+    result.WebhookOrder = { ...schemas.WebhookOrder, properties: {
+      ...schemas.WebhookOrder.properties,
+      handover: { ...annotations, anyOf: [
+        { $ref: current },
+        {
+          type: "object",
+          additionalProperties: false,
+          properties: { location_id: handoverSchema.properties.location_id },
+          required: ["location_id"],
+        },
+      ] },
+    } };
+  }
   for (const name of projected) {
     const target = projection(name);
     if (target !== name && Object.hasOwn(schemas, target))
       throw new Error(`Webhook snapshot name already exists: ${target}`);
-    result[target] = mapSchema(schemas[name], projection);
+    const schema = target === name ? result[name] : schemas[name];
+    result[target] = mapSchema(schema, projection);
     const omitted = optional.get(name);
     if (omitted) result[target].required = schemas[name].required.filter((field) => !omitted.includes(field));
   }

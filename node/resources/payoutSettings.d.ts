@@ -2,14 +2,15 @@ import type { WithResponseInfo } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type {
     PayoutSettings,
+    PayoutSettingsAutomaticIntervalChange,
     PayoutSettingsGetParams,
     PayoutSettingsResponse,
     PayoutSettingsUpdateParams,
     PayoutSettingsUpdatedInstalledMerchantsEvent,
     PayoutSettingsUpdatedMerchantEvent
-} from '../declarations/types-57.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-60.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -29,32 +30,32 @@ export type {
     PayoutSettings,
     PayoutSettingsResponse,
     PayoutSettingsUpdateParams,
+    PayoutSettingsAutomaticIntervalChange,
     PayoutSettingsUpdatedInstalledMerchantsEvent,
     PayoutSettingsUpdatedMerchantEvent
-} from '../declarations/types-57.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { RequestOptions, ResourceReference, ResourceReferencePreviousAttributes } from '../declarations/types-64.js';
+} from '../declarations/types-60.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions, ResourceReference, ResourceReferencePreviousAttributes } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
+export type { Credentials } from '../declarations/types-16.js';
 export type {
     MoneyMovementBlockedReason,
     MoneyValue,
-    NextAction,
     MoneyValueInput,
     MoneyMovementBlockedReasonPreviousAttributes,
     MoneyValuePreviousAttributes,
-    NextActionPreviousAttributes
-} from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession, ReadinessMerchantAccountSessionPreviousAttributes } from '../declarations/types-62.js';
-export type { ResponseMeta, ResponseWarning, ReturnActor } from '../declarations/types-65.js';
-export type { UpdatePayoutSettingsRequestInput } from '../declarations/types-80.js';
-export type { PartnerWebhookEnvelope } from '../declarations/types-52.js';
-export type { WebhookEventSource } from '../declarations/types-82.js';
-export type { MerchantWebhookEnvelope } from '../declarations/types-45.js';
+    MerchantWebhookEnvelope
+} from '../declarations/types-48.js';
+export type { NextAction, NextActionPreviousAttributes } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession, ReadinessMerchantAccountSessionPreviousAttributes } from '../declarations/types-65.js';
+export type { ResponseMeta, ResponseWarning, ReturnActor } from '../declarations/types-68.js';
+export type { UpdatePayoutSettingsRequestInput } from '../declarations/types-83.js';
+export type { PartnerWebhookEnvelope } from '../declarations/types-55.js';
+export type { WebhookEventSource, WebhookPayoutSettings } from '../declarations/types-85.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdatePayoutSettingsRequest } from '../declarations/types-98.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
+export { makeUpdatePayoutSettingsRequest } from '../declarations/types-102.js';
 export interface PayoutSettingsResource {
     /**
  * Returns payout settings that control default payout behavior for the authenticated merchant.
@@ -71,9 +72,11 @@ export interface PayoutSettingsResource {
     /**
  * Updates mutable payout settings for the authenticated merchant, including the default payout
  * destination for each currency. Changing defaults requires expected_version, and each new default
- * must be an active destination in its currency. Safe to retry with the same idempotency key. When
- * payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason
- * managed_externally. Manage it in the payment provider's dashboard.
+ * must be an active destination in its currency. Safe to retry with the same idempotency key. New
+ * live accounts created by Flint start with weekly payouts and move to daily automatically after
+ * $2,000 USD in payments over 30 days. If you set the schedule yourself, Flint keeps it as you set
+ * it. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with
+ * reason managed_externally. Manage it in the payment provider's dashboard.
  *
  * `PATCH /v1/payout-settings`
  * @see https://developers.withflintpay.com/docs/api/money-movement#updatePayoutSettings

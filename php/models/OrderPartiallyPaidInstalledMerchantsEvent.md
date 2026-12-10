@@ -25,7 +25,7 @@ Response model.
 
 The resource snapshot recorded for this event and rendered at the delivery API version.
 
-Field definitions: [shared fields](OrderClosedMerchantEvent.md#orderclosedmerchanteventdata-fields-1).
+Field definitions: [shared fields](OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1).
 
 ### OrderPartiallyPaidInstalledMerchantsEvent.data fields 1.actor
 
@@ -33,11 +33,11 @@ Field definitions: [ApiKeyCreatedEvent.data fields 1.actor](../models/ApiKeyCrea
 
 ### OrderPartiallyPaidInstalledMerchantsEvent.data fields 1.object
 
-Field definitions: [OrderClosedMerchantEvent.data fields 1.object](../models/OrderClosedMerchantEvent.md#orderclosedmerchanteventdata-fields-1object).
+Field definitions: [OrderPlacedOnAccountEvent.data fields 1.object](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1object).
 
 ### OrderPartiallyPaidInstalledMerchantsEvent.data fields 1.previous_attributes
 
-Field definitions: [OrderClosedMerchantEvent.data fields 1.previous_attributes](../models/OrderClosedMerchantEvent.md#orderclosedmerchanteventdata-fields-1previous_attributes).
+Field definitions: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributes).
 
 ### OrderPartiallyPaidInstalledMerchantsEvent.source fields 1
 

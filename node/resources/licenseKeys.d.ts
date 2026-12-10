@@ -1,9 +1,8 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { CheckoutLicenseKey } from '../declarations/types-6.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { LicenseKey } from '../declarations/types-40.js';
+import type { LicenseKey, LicenseKeyListResponse } from '../declarations/types-41.js';
 import type {
-    LicenseKeyListResponse,
     LicenseKeyResponse,
     LicenseKeyValidation,
     LicenseKeyValidationResponse,
@@ -19,9 +18,9 @@ import type {
     LicenseKeysRotateKeyParams,
     LicenseKeysUpdateParams,
     LicenseKeysValidateParams
-} from '../declarations/types-41.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-42.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -41,7 +40,6 @@ export type {
     LicenseKeyResponse,
     LicenseKeysGetParams,
     LicenseKeysListParams,
-    LicenseKeyListResponse,
     LicenseKeysLookupParams,
     LicenseKeysReinstateParams,
     LicenseKeysResendParams,
@@ -55,39 +53,34 @@ export type {
     LicenseKeyValidationResponse,
     LicenseKeyRestriction,
     LicenseKeyVersionRequestInput
-} from '../declarations/types-41.js';
-export type { RequestOptions, ResourceReference, ResendLicenseKeyRequestInput } from '../declarations/types-64.js';
-export type { LicenseKey, LicenseKeyActivation } from '../declarations/types-40.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-42.js';
+export type { RequestOptions, ResourceReference, ResendLicenseKeyRequestInput } from '../declarations/types-67.js';
+export type { LicenseKey, LicenseKeyListResponse, LicenseKeyActivation } from '../declarations/types-41.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { CheckoutLicenseKey, CheckoutBuyerContact } from '../declarations/types-6.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { DisableLicenseKeyRequestInput } from '../declarations/types-26.js';
+export type { DisableLicenseKeyRequestInput } from '../declarations/types-27.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ExpandedCustomerSummary, ExpandedOrderSummary } from '../declarations/types-27.js';
-export type { MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
-export type { DeferredPromotion } from '../declarations/types-18.js';
-export type { PricingAmounts } from '../declarations/types-59.js';
-export type { MoneyValue, NextAction } from '../declarations/types-46.js';
-export type { OrderSettlementAmounts } from '../declarations/types-49.js';
-export type { SettlementAmounts } from '../declarations/types-70.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { LookupLicenseKeyRequestInput, LookupLicenseKeyRequest } from '../declarations/types-42.js';
-export type { RevealLicenseKeyRequestInput } from '../declarations/types-69.js';
-export type { UpdateLicenseKeyRequestInput } from '../declarations/types-79.js';
-export type { ValidateLicenseKeyRequestInput, ValidateLicenseKeyRequest } from '../declarations/types-81.js';
-export { makeDisableLicenseKeyRequest } from '../declarations/types-90.js';
-export {
-    makeLicenseKeyVersionRequest,
-    makeLookupLicenseKeyRequest,
-    makeMetadataPatchRequest,
-    makeMoneyValue
-} from '../declarations/types-92.js';
-export { makeResendLicenseKeyRequest } from '../declarations/types-95.js';
-export { makeRevealLicenseKeyRequest } from '../declarations/types-96.js';
-export { makeUpdateLicenseKeyRequest } from '../declarations/types-98.js';
-export { makeValidateLicenseKeyRequest } from '../declarations/types-99.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ExpandedCustomerSummary, ExpandedOrderSummary } from '../declarations/types-28.js';
+export type { MetadataMap, MoneyValue, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
+export type { DeferredPromotion } from '../declarations/types-19.js';
+export type { PricingAmounts } from '../declarations/types-61.js';
+export type { OrderSettlementAmounts } from '../declarations/types-52.js';
+export type { SettlementAmounts } from '../declarations/types-73.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { LookupLicenseKeyRequestInput, LookupLicenseKeyRequest } from '../declarations/types-43.js';
+export type { RevealLicenseKeyRequestInput } from '../declarations/types-71.js';
+export type { UpdateLicenseKeyRequestInput } from '../declarations/types-82.js';
+export type { ValidateLicenseKeyRequestInput, ValidateLicenseKeyRequest } from '../declarations/types-84.js';
+export { makeDisableLicenseKeyRequest } from '../declarations/types-93.js';
+export { makeLicenseKeyVersionRequest, makeLookupLicenseKeyRequest } from '../declarations/types-95.js';
+export { makeMetadataPatchRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeResendLicenseKeyRequest, makeRevealLicenseKeyRequest } from '../declarations/types-99.js';
+export { makeUpdateLicenseKeyRequest } from '../declarations/types-101.js';
+export { makeValidateLicenseKeyRequest } from '../declarations/types-102.js';
 export interface LicenseKeysResource {
     /**
  * Adds a merchant restriction, including when another cause already disables the key. A second

@@ -14,7 +14,7 @@ Request input.
 | `automatic_resolution_type` | Optional | string or null | The refund, store_credit, or no_monetary_action resolution Flint creates and confirms automatically. Absent when the merchant resolves manually. Values: `"refund"`, `"store_credit"`, `"no_monetary_action"`. `automatic_resolution_type`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputautomatic_resolution_type). |
 | `available_resolution_quantity` | Optional | integer or null | Approved quantity that can still be assigned to a new resolution. Every non-canceled resolution reserves its line quantity, including proposed, pending, action-required, failed, and completed resolutions. Whole-number quantity; fractional quantities are not supported. `available_resolution_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputavailable_resolution_quantity). |
 | `bundle_components` | Optional | Array of [BundleComponentPreviousAttributesInput](../models/BundleComponentPreviousAttributesInput.md#bundlecomponentpreviousattributesinput) or null | Components of the bundle the line was sold from. `bundle_components`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputbundle_components). |
-| `bundle_id` | Optional | string or null | ID of the bundle the line was sold from. `bundle_id`: [declared alternatives](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputbundle_id). |
+| `bundle_id` | Optional | string or null | ID of the bundle the line was sold from. `bundle_id`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributesInput.md#refundlineitemallocationpreviousattributesinputbundle_id). |
 | `buyer_note` | Optional | string or null | Note the buyer gave about this line. Some return reasons require one. `buyer_note`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputbuyer_note). |
 | `canceled_quantity` | Optional | integer or null | Approved units canceled later. Whole-number quantity; fractional quantities are not supported. `canceled_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputcanceled_quantity). |
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEventInput.md#apikeyrevokedeventinputdataprevious_attributescreated_at). |
@@ -23,7 +23,7 @@ Request input.
 | `decline_reason` | Optional | string or null | Why the line's declined quantity was declined. Values: `"not_eligible"`, `"quantity_unavailable"`, `"evidence_missing"`, `"suspected_abuse"`, `"merchant_discretion"`, `"other"`. `decline_reason`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputdecline_reason). |
 | `decline_reason_message` | Optional | string or null | Detail sent with the decline. `decline_reason_message`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputdecline_reason_message). |
 | `declined_quantity` | Optional | integer or null | Units the decision declined. Whole-number quantity; fractional quantities are not supported. `declined_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputdeclined_quantity). |
-| `description` | Optional | string or null | Description of the item as sold. `description`: [declared alternatives](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputdescription). |
+| `description` | Optional | string or null | Description of the item as sold. `description`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputdescription). |
 | `dispositioned_quantity` | Optional | integer or null | Units with a successful disposition. Whole-number quantity; fractional quantities are not supported. `dispositioned_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputdispositioned_quantity). |
 | `eligibility` | Optional | [ReturnLineItemEligibilityPreviousAttributesInput](../models/ReturnLineItemEligibilityPreviousAttributesInput.md#returnlineitemeligibilitypreviousattributesinput) or null | How the pinned return policy judged this line when the Return was created, with the policy revision it used. |
 | `fulfillment` | Optional | [FulfillmentPreviousAttributesInput](../models/FulfillmentPreviousAttributesInput.md#fulfillmentpreviousattributesinput) or null | Present only when `expand` includes `line_items.fulfillment`; `null` when expanded and there is no related fulfillment. |
@@ -39,7 +39,7 @@ Request input.
 | `is_policy_overridden` | Optional | boolean or null | Whether the decision overrode the pinned return policy's proposal. `override_reason` says why. `is_policy_overridden`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputis_policy_overridden). |
 | `merchandise_status` | Optional | string or null | Where this line's merchandise stands, from handoff through disposition. Values: [9 declared values](#returnlineitempreviousattributesinput-merchandise_status-values). `merchandise_status`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputmerchandise_status). |
 | `modifiers` | Optional | Array of [OrderLineItemModifierPreviousAttributesInput](../models/OrderLineItemModifierPreviousAttributesInput.md#orderlineitemmodifierpreviousattributesinput) or null | Modifiers selected on the order line, with their prices. `modifiers`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputmodifiers). |
-| `name` | Optional | string or null | Name of the item as sold. `name`: [declared alternatives](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputname). |
+| `name` | Optional | string or null | Name of the item as sold. `name`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputname). |
 | `order_id` | Optional | string or null | Order that owns order_line_item_id. `order_id`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputorder_id). |
 | `order_line_item_id` | Optional | string or null | ID of the order line item the units come from. `order_line_item_id`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputorder_line_item_id). |
 | `overridden_at` | Optional | string or null | RFC3339 timestamp. `overridden_at`: [declared alternatives](../models/ApiKeyRevokedEventInput.md#apikeyrevokedeventinputdataprevious_attributescreated_at). |
@@ -67,12 +67,12 @@ Request input.
 | `return_resolution_ids` | Optional | Array of string or null | IDs of the resolutions that include this line, oldest first, including failed and canceled resolutions. `return_resolution_ids`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputreturn_resolution_ids). |
 | `return_value` | Optional | [ReturnLineItemValuePreviousAttributesInput](../models/ReturnLineItemValuePreviousAttributesInput.md#returnlineitemvaluepreviousattributesinput) or null | Value of the line's units, fixed when the line was created: what the buyer paid for them, less what was already refunded or returned. |
 | `review_required_quantity` | Optional | integer or null | Inspected units still waiting for an acceptance decision. Whole-number quantity; fractional quantities are not supported. `review_required_quantity`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputreview_required_quantity). |
-| `selected_options` | Optional | Array of [SelectedProductOptionPreviousAttributesInput](../models/SelectedProductOptionPreviousAttributesInput.md#selectedproductoptionpreviousattributesinput) or null | Variant options selected for the item, such as size and color. `selected_options`: [declared alternatives](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputselected_options). |
-| `sku` | Optional | string or null | SKU of the item as sold. `sku`: [declared alternatives](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputsku). |
+| `selected_options` | Optional | Array of [SelectedProductOptionPreviousAttributesInput](../models/SelectedProductOptionPreviousAttributesInput.md#selectedproductoptionpreviousattributesinput) or null | Variant options selected for the item, such as size and color. `selected_options`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributesInput.md#refundlineitemallocationpreviousattributesinputselected_options). |
+| `sku` | Optional | string or null | SKU of the item as sold. `sku`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributesInput.md#refundlineitemallocationpreviousattributesinputsku). |
 | `status` | Optional | string or null | Where this line stands. Same values and meanings as the Return's `status`, applied to the line. Values: `"requested"`, `"open"`, `"completed"`, `"declined"`, `"canceled"`. `status`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputstatus). |
 | `supported_actions` | Optional | Array of string or null | Actions that can succeed now. Actions the API key or token doesn't have the scope for are left out. For an open line with uncanceled approved quantity, `cancel` is listed while approved quantity remains after accounting for handoff, receipt, inspection, disposition, non-canceled resolutions, and non-voided return shipment allocations. `waive_inspection` is listed while inspection is required and no unit has been inspected. Items values: `"cancel"`, `"waive_inspection"`. `supported_actions`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputsupported_actions). |
 | `updated_at` | Optional | string or null | RFC3339 timestamp. `updated_at`: [declared alternatives](../models/ApiKeyRevokedEventInput.md#apikeyrevokedeventinputdataprevious_attributescreated_at). |
-| `variant_id` | Optional | string or null | ID of the catalog variant the item was sold from. `variant_id`: [declared alternatives](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputvariant_id). |
+| `variant_id` | Optional | string or null | ID of the catalog variant the item was sold from. `variant_id`: [declared alternatives](../models/ReturnLineItemPreviousAttributesInput.md#returnlineitempreviousattributesinputvariant_id). |
 
 #### ReturnLineItemPreviousAttributesInput merchandise_status values
 
@@ -172,7 +172,7 @@ anyOf variant 2.
 
 ### ReturnLineItemPreviousAttributesInput.bundle_id
 
-Declared alternatives: [OrderLineItemPreviousAttributesInput.bundle_id](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputbundle_id).
+Declared alternatives: [RefundLineItemAllocationPreviousAttributesInput.bundle_id](../models/RefundLineItemAllocationPreviousAttributesInput.md#refundlineitemallocationpreviousattributesinputbundle_id).
 
 ### ReturnLineItemPreviousAttributesInput.buyer_note
 
@@ -254,7 +254,17 @@ anyOf variant 2.
 
 ### ReturnLineItemPreviousAttributesInput.description
 
-Declared alternatives: [OrderLineItemPreviousAttributesInput.description](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputdescription).
+### ReturnLineItemPreviousAttributesInput.description variant 1
+
+anyOf variant 1: Description of the item as sold..
+
+- Value shape: string. Description of the item as sold. 
+
+### ReturnLineItemPreviousAttributesInput.description variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Description of the item as sold. 
 
 ### ReturnLineItemPreviousAttributesInput.dispositioned_quantity
 
@@ -402,7 +412,17 @@ anyOf variant 2.
 
 ### ReturnLineItemPreviousAttributesInput.name
 
-Declared alternatives: [OrderLineItemPreviousAttributesInput.name](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputname).
+### ReturnLineItemPreviousAttributesInput.name variant 1
+
+anyOf variant 1: Name of the item as sold..
+
+- Value shape: string. Name of the item as sold. 
+
+### ReturnLineItemPreviousAttributesInput.name variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Name of the item as sold. 
 
 ### ReturnLineItemPreviousAttributesInput.order_id
 
@@ -732,11 +752,11 @@ anyOf variant 2.
 
 ### ReturnLineItemPreviousAttributesInput.selected_options
 
-Declared alternatives: [OrderLineItemPreviousAttributesInput.selected_options](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputselected_options).
+Declared alternatives: [RefundLineItemAllocationPreviousAttributesInput.selected_options](../models/RefundLineItemAllocationPreviousAttributesInput.md#refundlineitemallocationpreviousattributesinputselected_options).
 
 ### ReturnLineItemPreviousAttributesInput.sku
 
-Declared alternatives: [OrderLineItemPreviousAttributesInput.sku](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputsku).
+Declared alternatives: [RefundLineItemAllocationPreviousAttributesInput.sku](../models/RefundLineItemAllocationPreviousAttributesInput.md#refundlineitemallocationpreviousattributesinputsku).
 
 ### ReturnLineItemPreviousAttributesInput.status
 
@@ -772,5 +792,15 @@ Declared alternatives: [ApiKeyRevokedEventInput.data.previous_attributes.created
 
 ### ReturnLineItemPreviousAttributesInput.variant_id
 
-Declared alternatives: [OrderLineItemPreviousAttributesInput.variant_id](../models/OrderLineItemPreviousAttributesInput.md#orderlineitempreviousattributesinputvariant_id).
+### ReturnLineItemPreviousAttributesInput.variant_id variant 1
+
+anyOf variant 1: ID of the catalog variant the item was sold from..
+
+- Value shape: string. ID of the catalog variant the item was sold from. ID of the catalog variant the item was sold from. Example: `"var_01KEZF7C004GSH2KT8CNYVMHGX"`. 
+
+### ReturnLineItemPreviousAttributesInput.variant_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. ID of the catalog variant the item was sold from. 
 

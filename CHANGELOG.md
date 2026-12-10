@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.0.0-beta.17
+
+Node and PHP target API date `2026-09-07` with Flint commit `43374ef1dbb79d19fa1a202c1d0e254f15d6fa34` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.17` in Composer.
+
+- Manage loyalty programs, accounts, rewards, and points transactions with a server API key. Use a customer token to list programs, rewards, accounts, and transactions, or to join and leave a program.
+- Preview rewards with `loyaltyRewardPreviews.create`. Apply a reward to an open, unpaid order with `orders.applyDiscount` by passing `{ loyalty_reward: { loyalty_reward_id } }`. Use the same discount object in `orders.create`. Order reads include a `loyalty` block, and loyalty webhooks report program, account, reward, and points changes.
+- List product sales with `analytics.listProductSales`, place a checkout on account with `checkoutSessions.placeOnAccount`, and remove imported records with `imports.removeRecords`.
+
+See the [beta.17 migration notes](MIGRATION.md#changes-in-800-beta17) before upgrading from beta.16.
+
 ## 8.0.0-beta.16
 
 Node and PHP target API date `2026-09-07` with Flint commit `e62dc03df3c4ea0d290eb490c844e7901e3aa4c8` and SDK generator commit `f8f3367d7e4f6fb9fe4c9bcdea3fc0a348b82558`. Install this prerelease from npm `next` or request `8.0.0-beta.16` in Composer.

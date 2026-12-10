@@ -8,12 +8,12 @@ namespace Flint;
 final class CheckoutBillingContactPreviousAttributes extends Model {
     /** @param array{'address'?: mixed, 'name'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutBillingContactPreviousAttributes')); }
-    /** Billing address entered by the buyer. Null when no billing address was collected. anyOf[1] (Value): {@see AddressPreviousAttributes}. anyOf[2] (Value): null.
+    /** Billing address from the payment credential. Null when unavailable. anyOf[1] (Value): {@see AddressPreviousAttributes}. anyOf[2] (Value): null.
      * @return AddressPreviousAttributes|null
      */
     public function getAddress(): AddressPreviousAttributes|null { return $this->get('address'); }
     public function hasAddress(): bool { return $this->has('address'); }
-    /** Billing name entered by the buyer. anyOf[1] (Value): string. Billing name entered by the buyer. anyOf[2] (Value): null.
+    /** Billing name from the payment credential. Empty when unavailable. anyOf[1] (Value): string. Billing name from the payment credential. Empty when unavailable. anyOf[2] (Value): null.
      * @return string|null
      */
     public function getName(): string|null { return $this->get('name'); }

@@ -43,6 +43,10 @@ The affected public resource without expansions, client authority fields, or fie
 
 Field definitions: [shared fields](PayoutCanceledMerchantEventDataObject.md#payoutcanceledmerchanteventdataobject).
 
+### PayoutCanceledMerchantEvent.data fields 1.object.created_by
+
+Field definitions: [PayoutResponse.data.created_by](../models/PayoutResponse.md#payoutresponsedatacreated_by).
+
 ### PayoutCanceledMerchantEvent.data fields 1.object.metadata
 
 Field definitions: [FulfillmentResponse.data.line_items[].modifiers[].metadata](../models/FulfillmentResponse.md#fulfillmentresponsedataline_itemsmodifiersmetadata).
@@ -65,6 +69,10 @@ Declared alternatives: [ExpandedPayoutSummaryPreviousAttributes.balance_source_t
 
 Declared alternatives: [PayoutCanceledMerchantEventDataPreviousAttributes.created_at](../models/PayoutCanceledMerchantEventDataPreviousAttributes.md#payoutcanceledmerchanteventdatapreviousattributescreated_at).
 
+### PayoutCanceledMerchantEvent.data fields 1.previous_attributes.created_by
+
+Declared alternatives: [PayoutCanceledMerchantEventDataPreviousAttributes.created_by](../models/PayoutCanceledMerchantEventDataPreviousAttributes.md#payoutcanceledmerchanteventdatapreviousattributescreated_by).
+
 ### PayoutCanceledMerchantEvent.data fields 1.previous_attributes.currency
 
 Declared alternatives: [MerchantBillingBalanceUpdatedEvent.data fields 1.previous_attributes.currency](../models/MerchantBillingBalanceUpdatedEvent.md#merchantbillingbalanceupdatedeventdata-fields-1previous_attributescurrency).
@@ -79,7 +87,7 @@ Declared alternatives: [PayoutCanceledMerchantEventDataPreviousAttributes.direct
 
 ### PayoutCanceledMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### PayoutCanceledMerchantEvent.data fields 1.previous_attributes.failure_code
 
@@ -107,7 +115,7 @@ Declared alternatives: [PayoutCanceledMerchantEventDataPreviousAttributes.mercha
 
 ### PayoutCanceledMerchantEvent.data fields 1.previous_attributes.metadata
 
-Declared alternatives: [OrderLineItemModifierPreviousAttributes.metadata](../models/OrderLineItemModifierPreviousAttributes.md#orderlineitemmodifierpreviousattributesmetadata).
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.line_items variant 1.[] fields 1.modifiers variant 1.[] fields 1.metadata](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1line_items-variant-1-fields-1modifiers-variant-1-fields-1metadata).
 
 ### PayoutCanceledMerchantEvent.data fields 1.previous_attributes.method
 

@@ -1,1 +1,1 @@
-{"shared":"CustomerDeletionRequestCreatedEvent","dependencies":["CustomerDeletionRequest","CustomerDeletionRequestCreatedEvent","ErrorResourceReference","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec736","SharedCodec737","SharedCodec8","SharedCodec9"]}
+{"shared":"CustomerDeletionRequestCreatedEvent","dependencies":["CustomerDeletionRequest","CustomerDeletionRequestCreatedEvent","ErrorResourceReference","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec760","SharedCodec761","SharedCodec8","SharedCodec9"]}

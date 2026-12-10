@@ -24,7 +24,7 @@ The calculated removal and its refund. A calculation against an order version. P
 | `based_on_order_version` | Required | integer | The order version this calculation read. Eligibility and the refundable amount can change afterward, so calculate again before relying on it. Format: `int64`. |
 | `calculated_at` | Required | string | When this preview was calculated. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
 | `charge_refunds` | Required | Array of [OrderEditChargeRefund](../models/OrderEditChargeRefund.md#ordereditchargerefund) | The charges that would be released, with the value and refund for each. Empty when the request lists no charges. `charge_refunds[]`: [field definitions](../models/OrderEditPreviewResponse.md#ordereditpreviewresponsedatacharge_refunds). |
-| `order_id` | Required | string | The order whose unassigned units were evaluated. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |
+| `order_id` | Required | string | The order evaluated by the preview. Example: `"ord_01KEZF7C0054GQKJ142A8X367A"`. |
 | `refund_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Money that would go back to the buyer. The removed value and released charges pay for added lines first, removals in request order and then charges, and the rest is refunded. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 | `remove_line_items` | Required | Array of [OrderEditRemoval](../models/OrderEditRemoval.md#ordereditremoval) | The requested removals, in request order, each with its value and refund. `remove_line_items[]`: [field definitions](../models/OrderEditPreviewResponse.md#ordereditpreviewresponsedataremove_line_items). |
 | `removed_total_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The value of the removed units: the sum of remove_line_items[].total_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
@@ -68,7 +68,7 @@ The units of one order line that the preview would remove, with their refund.
 | `order_line_item_id` | Required | string | The order line the units come off. Example: `"li_01KEZF7C008YPRCK7VDKTGWR31"`. |
 | `quantity` | Required | integer | Whole-number quantity; fractional quantities are not supported. Whole line units requested for removal, including all components of a bundle unit. Format: `int64`. |
 | `refund_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The part of total_money that would be refunded to the buyer. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
-| `removable_quantity` | Required | integer | Whole-number quantity; fractional quantities are not supported. Whole line units currently unassigned across every fulfillment component, before this requested removal. Format: `int64`. |
+| `removable_quantity` | Required | integer | Line units available to remove before this edit, in whole units because fractional quantities are not supported. Includes unassigned units and units in pending fulfillments with no active shipment. Every component must be available for a bundle unit. Format: `int64`. |
 | `total_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The value of these units at the price the buyer paid, including their share of discounts and tax. Original quantity and pricing remain unchanged. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 
 ### OrderEditPreviewResponse.meta

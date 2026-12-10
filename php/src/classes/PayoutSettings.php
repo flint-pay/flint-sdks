@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read ?PayoutSettingsAutomaticIntervalChange $automatic_interval_change
  * @property-read list<MoneyMovementBlockedReason> $blocked_reasons
  * @property-read string|null $created_at
  * @property-read array<array-key, string> $default_payout_destinations
@@ -20,8 +21,13 @@ namespace Flint;
  * @property-read list<string> $weekly_payout_days
  * Presence-aware response; omitted optional fields return null. */
 final class PayoutSettings extends Model {
-    /** @param array{'blocked_reasons': list<mixed>, 'created_at': string|null, 'default_payout_destinations': \stdClass, 'delay_days': int, 'delay_days_override'?: int, 'interval': string, 'merchant_id': string, 'minimum_balance_currency_options'?: \stdClass, 'monthly_payout_days': list<int>, 'next_actions': list<mixed>, 'payout_settings_id': string, 'statement_descriptor'?: string, 'status': string, 'updated_at': string|null, 'version': int, 'weekly_payout_days': list<string>, ...}|object $values */
+    /** @param array{'automatic_interval_change'?: mixed, 'blocked_reasons': list<mixed>, 'created_at': string|null, 'default_payout_destinations': \stdClass, 'delay_days': int, 'delay_days_override'?: int, 'interval': string, 'merchant_id': string, 'minimum_balance_currency_options'?: \stdClass, 'monthly_payout_days': list<int>, 'next_actions': list<mixed>, 'payout_settings_id': string, 'statement_descriptor'?: string, 'status': string, 'updated_at': string|null, 'version': int, 'weekly_payout_days': list<string>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PayoutSettings')); }
+    /** Present while Flint will change your payout schedule on its own. New live accounts start on weekly payouts every Monday. Once live payments captured in USD reach volume_threshold_money within volume_window_days, Flint switches the schedule to interval. Changing interval, weekly_payout_days, or monthly_payout_days yourself keeps your schedule and removes this field. Other changes don't. Absent when Flint won't change your schedule. Webhooks omit this field. Read it with GET /v1/payout-settings. The payout interval Flint will switch to automatically and the payment volume required for the switch.
+     * @return ?PayoutSettingsAutomaticIntervalChange
+     */
+    public function getAutomaticIntervalChange(): ?PayoutSettingsAutomaticIntervalChange { return $this->get('automatic_interval_change'); }
+    public function hasAutomaticIntervalChange(): bool { return $this->has('automatic_interval_change'); }
     /** Why payouts can't run. Empty when nothing blocks them. [] (Value): {@see MoneyMovementBlockedReason}. Why a money movement action is blocked, with an error code, a message, next steps, and who can resolve it.
      * @return list<MoneyMovementBlockedReason>
      */

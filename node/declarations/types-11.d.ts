@@ -1,67 +1,980 @@
+import type { CreateDeliveryFulfillmentDetailsInput, CreateDigitalFulfillmentDetailsInput } from './types-10.js';
 import type {
-    CreateModifierRequestInput,
-    CreateOrderDiscount,
+    CreatePickupFulfillmentDetailsInput,
+    CreateProductImportEntriesRequest,
+    CreateProductImportEntriesRequestInput,
     CreateOrderLineItemRequest,
     CreateOrderTip,
-    CreateOrderDiscountInput,
     CreateOrderLineItemRequestInput,
-    CreateOrderTipInput,
-    CreateMeSubscriptionPreviewRequestQuantityChangeInput
-} from './types-12.js';
-import type { MetadataRequestInput, MetadataMap } from './types-45.js';
-import type { TextModifierConfigRequestInput } from './types-78.js';
+    CreateOrderTipInput
+} from './types-13.js';
+import type { CreateServiceFulfillmentDetailsInput } from './types-15.js';
 import type {
+    FulfillmentLineItemRequestInput,
+    FulfillmentPackagingRequestInput,
+    FulfillmentRecipientRequestInput
+} from './types-29.js';
+import type { MetadataRequestInput, MoneyValue, MoneyValueInput, MetadataMap } from './types-48.js';
+import type {
+    GiftCardImportEntryRequest,
+    GiftCardImportEntryRequestInput,
+    GiftCardFundingSourceRequestInput,
+    GiftCardLoad,
+    GiftCardNotificationRecipient,
+    GiftCardNotificationRecipientInput,
+    GiftCardNotification
+} from './types-31.js';
+import type { GiftCardFundingSource, GiftCard } from './types-30.js';
+import type { GiftCardTransaction } from './types-32.js';
+import type { ResponseMeta } from './types-68.js';
+import type {
+    InitialGiftCardFunding,
+    InitialGiftCardFundingInput,
+    Import,
+    ImportEntry,
     InventoryAdjustmentConditionChangeLineRequest,
     InventoryAdjustmentConditionChangeLineRequestInput,
     InventoryAdjustmentSetLineRequest,
     InventoryAdjustmentSetLineRequestInput,
     InventoryAdjustmentQuantityLineRequest,
     InventoryAdjustmentQuantityLineRequestInput,
-    InventoryAllocationConfigurationValue,
-    InventoryAllocationPolicyConfigurationRequestInput,
-    InventoryBackorderPolicyRequest
+    InventoryAllocationConfigurationValue
 } from './types-33.js';
+import type { CreateCustomerImportEntriesRequest, CreateCustomerImportEntriesRequestInput } from './types-9.js';
+import type {
+    CreateModifierRequestInput,
+    CreateInvoiceRequestQuickPay,
+    CreateInvoiceRequestOrderInput,
+    CreateInvoiceRequestQuickPayInput
+} from './types-12.js';
+import type { TextModifierConfigRequestInput } from './types-81.js';
 import type {
     InventorySourceSystemRequest,
     InventorySourceSystemRequestInput,
     InventoryRoutingDemand,
     InventoryRoutingSourceRequest,
-    InventoryReservationOwnerRequestInput,
     InventoryRoutingDemandInput,
     InventoryRoutingSourceRequestInput,
     InventoryTransferLineRequest,
     InventoryTransferLineRequestInput
+} from './types-36.js';
+import type { InventoryAllocationPolicyConfigurationRequestInput, InventoryBackorderPolicyRequest } from './types-34.js';
+import type {
+    InventoryReceiptLineRequest,
+    InventoryReceiptLineRequestInput,
+    InventoryReservationOwnerRequestInput
 } from './types-35.js';
-import type { InventoryReceiptLineRequest, InventoryReceiptLineRequestInput } from './types-34.js';
-import type { LookupLicenseKeyRequest, LocationCoordinate, LocationCoordinateRequestInput } from './types-42.js';
-import type { MoneyValue, MoneyValueInput } from './types-46.js';
-import type { InvoiceLateFeePolicy, InvoiceLateFeePolicyRequestInput } from './types-37.js';
+import type { LookupLicenseKeyRequest } from './types-43.js';
+import type { InvoiceLateFeePolicy, InvoiceCollectionRequest, InvoiceCollectionRequestInput } from './types-37.js';
 import type {
     InvoicePaymentTermCalculation,
     InvoicePaymentTermCalculationRequestInput,
     InvoicePaymentDueRequest,
     InvoicePaymentDueRequestInput
-} from './types-38.js';
-import type { OrderDeliveryDestinationRequest, OrderDeliveryDestinationRequestInput } from './types-47.js';
-import type { OrderTaxRequest, OrderTaxRequestInput } from './types-50.js';
+} from './types-39.js';
+import type { InvoiceLateFeePolicyRequestInput, InvoiceOrderDiscount, InvoiceOrderDiscountInput } from './types-38.js';
+import type { OrderDeliveryDestinationRequest, OrderDeliveryDestinationRequestInput } from './types-50.js';
+import type { OrderTaxRequest, OrderTaxRequestInput } from './types-53.js';
 import type { AddressRequest, AddressRequestInput } from './types-0.js';
-import type { InvoiceCollectionRequest, InvoiceCollectionRequestInput } from './types-36.js';
-import type { InvoiceScheduleEntryWrite, InvoiceScheduleEntryWriteInput } from './types-39.js';
-import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-58.js';
-import type { CheckoutRedirects, CheckoutRedirectsRequestInput } from './types-6.js';
-import type { PricePreviewLineRequest, PricePreviewLineRequestInput } from './types-59.js';
-import type { CreateSubscriptionPreviewRequestQuantityChange } from './types-15.js';
-import type {
-    SubscriptionServiceLocationRequest,
-    SubscriptionQuantityChangeLineItemRequest,
-    SubscriptionQuantityChangeLineItemRequestInput
-} from './types-75.js';
-import type {
-    SubscriptionDeliveryDestinationRequestInput,
-    SubscriptionDeliveryRequest,
-    SubscriptionDeliveryRequestInput
-} from './types-73.js';
-import type { SubscriptionSwapPreviewRequest, SubscriptionSwapPreviewRequestInput } from './types-76.js';
+import type { InvoiceScheduleEntryWrite, InvoiceScheduleEntryWriteInput } from './types-40.js';
+import type { PlatformFeeRuleRequest, PlatformFeeRuleRequestInput } from './types-61.js';
+/**
+ * Provide at most one fulfillment details object: pickup_details, local_delivery_details,
+ * digital_details, or service_details. Shipment execution details belong to shipments and
+ * packages.
+ */
+export type CreateFulfillmentRequestShipmentInput = ({
+    /**
+     * Customer receiving this fulfillment, when one is set. minLength: 1. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Device used for this fulfillment. It must be active. When location_id is also set, the
+     * device must belong to that Location. minLength: 1. Example:
+     * "dev_01KEZF7C0051ZP8MZSGHP989F6".
+     */
+    "device_id"?: string;
+    /**
+     * Details of a `digital` fulfillment, such as the download link. Digital fulfillment details
+     * you supply when creating a fulfillment: the delivery URL.
+     */
+    "digital_details"?: CreateDigitalFulfillmentDetailsInput;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Order line items, with the quantity of each, that this fulfillment covers. minItems: 1. []
+     * (Value): {@link FulfillmentLineItemRequestInput}. An order line item and quantity to include
+     * when creating a fulfillment.
+     */
+    "line_items": Array<FulfillmentLineItemRequestInput>;
+    /**
+     * Details of a `local_delivery` fulfillment, such as the courier's tracking link. Local
+     * delivery details you supply when creating a fulfillment: courier, timing window,
+     * instructions, and tracking.
+     */
+    "local_delivery_details"?: CreateDeliveryFulfillmentDetailsInput;
+    /**
+     * Merchant location responsible for this fulfillment. minLength: 1. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "location_id"?: string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
+     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
+     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
+     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     */
+    "metadata"?: MetadataRequestInput;
+    /**
+     * Order whose quantities this fulfillment delivers. minLength: 1. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
+     */
+    "order_id": string;
+    /**
+     * Details of a `pickup` fulfillment. Pickup details you supply when creating a fulfillment:
+     * the pickup address, location, window, instructions, and curbside details.
+     */
+    "pickup_details"?: CreatePickupFulfillmentDetailsInput;
+    /**
+     * Who receives the fulfillment. Recipient details you supply when creating or updating a
+     * fulfillment: name, email, phone, address, and handling instructions.
+     */
+    "recipient"?: FulfillmentRecipientRequestInput;
+    /**
+     * Details of a `service` fulfillment. Service details you supply when creating a fulfillment:
+     * the scheduled start and end, timezone, and notes.
+     */
+    "service_details"?: CreateServiceFulfillmentDetailsInput;
+    /**
+     * Creates an outbound shipment and packages atomically with a shipment fulfillment.
+     * single_package assigns every submitted line quantity to package; itemized requires explicit
+     * items in each of 1 to 20 packages. Set a package's status to shipped to report handoff in
+     * the same call. Creates an outbound shipment with one package using `packaging:
+     * single_package`, or 1 to 20 packages with explicit items using `packaging: itemized`.
+     * External reference and metadata are optional.
+     */
+    "shipment"?: FulfillmentPackagingRequestInput;
+    /** The kind of fulfillment. Value enum: "shipment". */
+    "type": "shipment";
+})
+    & (({
+    "pickup_details"?: never;
+}))
+    & (({
+    "local_delivery_details"?: never;
+}))
+    & (({
+    "digital_details"?: never;
+}))
+    & (({
+    "service_details"?: never;
+}));
+/** The request body for: Create a gift card funding disposition. */
+export type CreateGiftCardFundingDispositionRequest = {
+    /**
+     * What the merchant decided about the card's value after the funding payment lost a dispute.
+     * Default: "honor_value". Value enum: "honor_value".
+     */
+    "disposition"?: "honor_value" | (string & {});
+    /**
+     * The lost dispute on the payment that funded the gift card value. minLength: 1. pattern:
+     * ^du_[0-9A-HJKMNP-TV-Z]{26}$. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     */
+    "dispute_id": string;
+    /**
+     * Your reason for honoring the gift card value despite the confirmed funding loss. minLength:
+     * 1. maxLength: 200.
+     */
+    "reason_message": string;
+};
+/** The request body for: Create a gift card funding disposition. */
+export type CreateGiftCardFundingDispositionRequestInput = {
+    /**
+     * What the merchant decided about the card's value after the funding payment lost a dispute.
+     * Default: "honor_value". Value enum: "honor_value".
+     */
+    "disposition"?: "honor_value";
+    /**
+     * The lost dispute on the payment that funded the gift card value. minLength: 1. pattern:
+     * ^du_[0-9A-HJKMNP-TV-Z]{26}$. Example: "du_01KEZF7C00DEJSF1KTXRT4BBQD".
+     */
+    "dispute_id": string;
+    /**
+     * Your reason for honoring the gift card value despite the confirmed funding loss. minLength:
+     * 1. maxLength: 200.
+     */
+    "reason_message": string;
+};
+/** The `gift_cards` variant of `CreateImportEntriesRequest`. */
+export type CreateGiftCardImportEntriesRequest = {
+    /**
+     * The gift card entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
+     * {@link GiftCardImportEntryRequest}. A gift card to import or a row the caller rejected.
+     */
+    "entries": Array<GiftCardImportEntryRequest>;
+    /** The type of records in this batch. Must match the import. Value enum: "gift_cards". */
+    "import_type": "gift_cards" | (string & {});
+};
+/** The `gift_cards` variant of `CreateImportEntriesRequest`. */
+export type CreateGiftCardImportEntriesRequestInput = {
+    /**
+     * The gift card entries to add in submission order. minItems: 1. maxItems: 1000. [] (Value):
+     * {@link GiftCardImportEntryRequestInput}. A gift card to import or a row the caller rejected.
+     */
+    "entries": Array<GiftCardImportEntryRequestInput>;
+    /** The type of records in this batch. Must match the import. Value enum: "gift_cards". */
+    "import_type": ("gift_cards") & ("gift_cards");
+};
+/** The request body for: Load a gift card. */
+export type CreateGiftCardLoadRequest = ({
+    /**
+     * What the buyer paid for the value, separate from `value_money`. `null` when no payment
+     * amount is recorded. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. anyOf[1].amount (Required): integer
+     * string. Use an integer string (decimal digits), not a floating-point number. Format: int64.
+     * minimum: 0. Amount in the currency's minor unit, such as cents for USD. Use an integer
+     * string (decimal digits), not a floating-point number. Format: int64. minimum: 0.
+     * anyOf[1].currency (Required): string. Three-letter uppercase ISO 4217 currency code for this
+     * amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2] (Value):
+     * null.
+     */
+    "consideration_money"?: ((({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 0.
+         */
+        "amount"?: `${bigint}`;
+    })
+        & (Exclude<MoneyValue & object, readonly unknown[]>))
+        | (null)
+        | (unknown));
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_gift_card_version"?: number;
+    /** The gift card to load. minLength: 1. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". */
+    "gift_card_id": string;
+    /**
+     * Where the value came from, with your reference for it. Where the value of a gift card load
+     * came from, such as an external payment, a Flint payment, an import, or an adjustment, with
+     * your reference for it. funding_source_type (Required): string. Where the value came from.
+     * Value enum: "external_payment", "flint_payment", "import". customer_id (Optional): string.
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string. Your reference
+     * for the payment or import record that funded this value, such as a POS sale ID. Required; 1
+     * to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". order_id
+     * (Optional): string. ID of the order that funded the value. Required for
+     * `flint_manual_payment` and `store_credit`; not accepted for `external_payment` or `import`.
+     * minLength: 1. maxLength: 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A".
+     * order_manual_payment_id (Optional): string. ID of the manual payment on the order that
+     * funded the value. Required for `flint_manual_payment`. minLength: 1. maxLength: 255.
+     * Example: "omp_01KEZF7C007J18203RBJKB9TYE". payment_intent_id (Optional): string. The
+     * original payment for flint_payment or store_credit value. For standalone paid funding, use a
+     * captured payment intent without an order_id. Order-linked payments fund purchased cards or
+     * store credit through their order. minLength: 1. maxLength: 255. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R". refund_id (Optional): string. Refund that issued this
+     * value. Present only when funding_source_type is store_credit. minLength: 1. Example:
+     * "ref_01KEZF7C003DTD59WKYHEXYQ1K". oneOf[1] (Value): {@link
+     * GiftCardFundingSourceExternalPayment}. The `external_payment` variant of
+     * `GiftCardFundingSource`. oneOf[2] (Value): {@link GiftCardFundingSourceFlintPayment}. The
+     * `flint_payment` variant of `GiftCardFundingSource`. oneOf[3] (Value): {@link
+     * GiftCardFundingSourceFlintManualPayment}. The `flint_manual_payment` variant of
+     * `GiftCardFundingSource`. oneOf[4] (Value): {@link GiftCardFundingSourceImport}. The `import`
+     * variant of `GiftCardFundingSource`. oneOf[5] (Value): {@link
+     * GiftCardFundingSourceAdjustment}. The `adjustment` variant of `GiftCardFundingSource`.
+     * oneOf[6] (Value): {@link GiftCardFundingSourceGiftCardRefund}. The `gift_card_refund`
+     * variant of `GiftCardFundingSource`. oneOf[7] (Value): {@link
+     * GiftCardFundingSourceGiftCardPurchaseRefundRecovery}. The
+     * `gift_card_purchase_refund_recovery` variant of `GiftCardFundingSource`. oneOf[8] (Value):
+     * {@link GiftCardFundingSourceStoreCredit}. The `store_credit` variant of
+     * `GiftCardFundingSource`.
+     */
+    "source": ({
+        /** Value enum: "external_payment", "flint_payment", "import". */
+        "funding_source_type"?: unknown;
+    })
+        & (Exclude<GiftCardFundingSource & object, readonly unknown[]>);
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "source_created_at"?: string;
+    /**
+     * The face value the load adds to the card. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. amount (Required): integer string. Use an integer string
+     * (decimal digits), not a floating-point number. Format: int64. minimum: 1. Amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$.
+     */
+    "value_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}`;
+    })
+        & (Exclude<MoneyValue & object, readonly unknown[]>);
+});
+/** The request body for: Load a gift card. */
+export type CreateGiftCardLoadRequestInput = ({
+    /**
+     * What the buyer paid for the value, separate from `value_money`. `null` when no payment
+     * amount is recorded. anyOf[1] (Value): {@link MoneyValueInput}. Monetary amount represented
+     * as integer minor units plus an ISO 4217 currency code. anyOf[1].amount (Required): integer
+     * string. Use an integer string (decimal digits), not a floating-point number. Format: int64.
+     * minimum: 0. Amount in the currency's minor unit, such as cents for USD. Use an integer
+     * string (decimal digits), not a floating-point number. Format: int64. minimum: 0.
+     * anyOf[1].currency (Required): string. Three-letter uppercase ISO 4217 currency code for this
+     * amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. anyOf[2] (Value):
+     * null.
+     */
+    "consideration_money"?: ((({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 0.
+         */
+        "amount"?: `${bigint}` | bigint;
+    })
+        & (Exclude<MoneyValueInput & object, readonly unknown[]>))
+        | (null));
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_gift_card_version"?: number;
+    /** The gift card to load. minLength: 1. Example: "gc_01KEZF7C00RT1618WYBM1Y94CG". */
+    "gift_card_id": string;
+    /**
+     * Where the value came from, with your reference for it. Where the value of a gift card load
+     * came from, such as an external payment, a Flint payment, an import, or an adjustment, with
+     * your reference for it. funding_source_type (Required): string. Where the value came from.
+     * Value enum: "external_payment", "flint_payment", "import". customer_id (Optional): string.
+     * ID of the customer the funding is attributed to. Required for `external_payment` and
+     * `flint_manual_payment`; optional for `import`. minLength: 1. maxLength: 255. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD". external_reference_id (Required): string. Your reference
+     * for the payment or import record that funded this value, such as a POS sale ID. Required; 1
+     * to 255 characters. minLength: 1. maxLength: 255. Example: "warehouse-1842". order_id
+     * (Optional): string. ID of the order that funded the value. Required for
+     * `flint_manual_payment` and `store_credit`; not accepted for `external_payment` or `import`.
+     * minLength: 1. maxLength: 255. Example: "ord_01KEZF7C0054GQKJ142A8X367A". payment_intent_id
+     * (Optional): string. The original payment for flint_payment or store_credit value. For
+     * standalone paid funding, use a captured payment intent without an order_id. Order-linked
+     * payments fund purchased cards or store credit through their order. minLength: 1. maxLength:
+     * 255. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". oneOf[1] (Value): {@link
+     * GiftCardFundingSourceExternalPaymentRequestInput}. The `external_payment` variant of
+     * `GiftCardFundingSource`. oneOf[2] (Value): {@link
+     * GiftCardFundingSourceFlintPaymentRequestInput}. The `flint_payment` variant of
+     * `GiftCardFundingSource`. oneOf[3] (Value): {@link
+     * GiftCardFundingSourceFlintManualPaymentRequestInput}. The `flint_manual_payment` variant of
+     * `GiftCardFundingSource`. oneOf[4] (Value): {@link GiftCardFundingSourceImportRequestInput}.
+     * The `import` variant of `GiftCardFundingSource`. oneOf[5] (Value): {@link
+     * GiftCardFundingSourceAdjustmentRequestInput}. The `adjustment` variant of
+     * `GiftCardFundingSource`. oneOf[6] (Value): {@link
+     * GiftCardFundingSourceGiftCardRefundRequestInput}. The `gift_card_refund` variant of
+     * `GiftCardFundingSource`. oneOf[7] (Value): {@link
+     * GiftCardFundingSourceGiftCardPurchaseRefundRecoveryRequestInput}. The
+     * `gift_card_purchase_refund_recovery` variant of `GiftCardFundingSource`. oneOf[8] (Value):
+     * {@link GiftCardFundingSourceStoreCreditRequestInput}. The `store_credit` variant of
+     * `GiftCardFundingSource`.
+     */
+    "source": ({
+        /** Value enum: "external_payment", "flint_payment", "import". */
+        "funding_source_type"?: "external_payment" | "flint_payment" | "import";
+    })
+        & (Exclude<GiftCardFundingSourceRequestInput & object, readonly unknown[]>)
+        & ({
+        "order_manual_payment_id"?: never;
+    });
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "source_created_at"?: string | globalThis.Date;
+    /**
+     * The face value the load adds to the card. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. amount (Required): integer string. Use an integer string
+     * (decimal digits), not a floating-point number. Format: int64. minimum: 1. Amount in the
+     * currency's minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$.
+     */
+    "value_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}` | bigint;
+    })
+        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
+});
+/**
+ * The result of loading a gift card: the updated gift card, the gift card load, and the
+ * transactions it created.
+ */
+export type CreateGiftCardLoadResult = {
+    /**
+     * The gift card after the command. Merchant-issued purchased gift card. Posted balance
+     * includes reserved value; available value is balance minus reservations. Frozen value remains
+     * part of outstanding liability. Gift cards are independent resources and cannot be
+     * transferred across merchants or currencies.
+     */
+    "gift_card": GiftCard;
+    /**
+     * The load the command created. Top-level child of a gift card. Value and consideration are
+     * separate. External funding and import provenance are merchant-attested; no payment is
+     * collected by recording them. Replacement refund lots retain original funding provenance and
+     * do not represent new paid funding.
+     */
+    "gift_card_load": GiftCardLoad;
+    /**
+     * The transactions the command posted to the card. [] (Value): {@link GiftCardTransaction}.
+     * Immutable posted financial movement with signed amount, per-card sequence, merchant sequence
+     * and balance snapshots. Corrections create new transactions.
+     */
+    "gift_card_transactions": Array<GiftCardTransaction>;
+};
+/** A response containing `CreateGiftCardLoadResult` data. */
+export type CreateGiftCardLoadResultResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The result of loading a
+     * gift card: the updated gift card, the gift card load, and the transactions it created.
+     */
+    "data": CreateGiftCardLoadResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The request body for: Send a gift card notification. */
+export type CreateGiftCardNotificationRequest = {
+    /**
+     * ID of the gift card the notification is about. minLength: 1. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /**
+     * Who the notification is sent to. Who receives a gift card notification: their `email`,
+     * optional `name` and `message`, and an optional `send_at` time.
+     */
+    "recipient": GiftCardNotificationRecipient;
+    /**
+     * ID of the earlier notification this one sends again. minLength: 1. Example:
+     * "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
+     */
+    "resend_of_notification_id"?: string;
+};
+/** The request body for: Send a gift card notification. */
+export type CreateGiftCardNotificationRequestInput = {
+    /**
+     * ID of the gift card the notification is about. minLength: 1. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /**
+     * Who the notification is sent to. Who receives a gift card notification: their `email`,
+     * optional `name` and `message`, and an optional `send_at` time.
+     */
+    "recipient": GiftCardNotificationRecipientInput;
+    /**
+     * ID of the earlier notification this one sends again. minLength: 1. Example:
+     * "ntf_01KEZF7C00X0DP9KT950FYXHQ1".
+     */
+    "resend_of_notification_id"?: string;
+};
+/** The request body for: Redeem gift card value. */
+export type CreateGiftCardRedemptionRequest = ({
+    /**
+     * The amount to redeem from the card. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code. amount (Required): integer string. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
+     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$.
+     */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}`;
+    })
+        & (Exclude<MoneyValue & object, readonly unknown[]>);
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "automatic", "manual".
+     */
+    "capture_mode": "automatic" | "manual" | (string & {});
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_gift_card_version"?: number;
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /**
+     * ID of the gift card the value is spent from. minLength: 1. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /**
+     * Your reference for the sale the redemption pays for. Required; 1 to 255 characters. The
+     * value is preserved exactly as sent. minLength: 1. maxLength: 255.
+     */
+    "sale_reference": string;
+})
+    & ((Exclude<CreateGiftCardRedemptionRequestAutomatic & object, readonly unknown[]>)
+    | (Exclude<CreateGiftCardRedemptionRequestManual & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The `automatic` variant of `CreateGiftCardRedemptionRequest`. */
+export type CreateGiftCardRedemptionRequestAutomatic = ({
+    /**
+     * The amount to redeem from the card. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code. amount (Required): integer string. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
+     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$.
+     */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}`;
+    })
+        & (Exclude<MoneyValue & object, readonly unknown[]>);
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "automatic".
+     */
+    "capture_mode": "automatic" | (string & {});
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_gift_card_version"?: number;
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /**
+     * ID of the gift card the value is spent from. minLength: 1. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /**
+     * Your reference for the sale the redemption pays for. Required; 1 to 255 characters. The
+     * value is preserved exactly as sent. minLength: 1. maxLength: 255.
+     */
+    "sale_reference": string;
+})
+    & (({
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "automatic".
+     */
+    "capture_mode": unknown;
+}));
+/** The `automatic` variant of `CreateGiftCardRedemptionRequest`. */
+export type CreateGiftCardRedemptionRequestAutomaticInput = ({
+    /**
+     * The amount to redeem from the card. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code. amount (Required): integer string. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
+     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$.
+     */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}` | bigint;
+    })
+        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "automatic".
+     */
+    "capture_mode": "automatic";
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_gift_card_version"?: number;
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string | globalThis.Date;
+    /**
+     * ID of the gift card the value is spent from. minLength: 1. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /**
+     * Your reference for the sale the redemption pays for. Required; 1 to 255 characters. The
+     * value is preserved exactly as sent. minLength: 1. maxLength: 255.
+     */
+    "sale_reference": string;
+})
+    & (({
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "automatic".
+     */
+    "capture_mode": ("automatic") & ("automatic");
+})
+    & ({
+    "expires_at"?: never;
+}));
+/** The request body for: Redeem gift card value. */
+export type CreateGiftCardRedemptionRequestInput = ({
+    /**
+     * The amount to redeem from the card. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code. amount (Required): integer string. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
+     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$.
+     */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}` | bigint;
+    })
+        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "automatic", "manual".
+     */
+    "capture_mode": "automatic" | "manual";
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_gift_card_version"?: number;
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string | globalThis.Date;
+    /**
+     * ID of the gift card the value is spent from. minLength: 1. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /**
+     * Your reference for the sale the redemption pays for. Required; 1 to 255 characters. The
+     * value is preserved exactly as sent. minLength: 1. maxLength: 255.
+     */
+    "sale_reference": string;
+})
+    & ((Exclude<CreateGiftCardRedemptionRequestAutomaticInput & object, readonly unknown[]>)
+    | (Exclude<CreateGiftCardRedemptionRequestManualInput & object, readonly unknown[]>));
+/** The `manual` variant of `CreateGiftCardRedemptionRequest`. */
+export type CreateGiftCardRedemptionRequestManual = ({
+    /**
+     * The amount to redeem from the card. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code. amount (Required): integer string. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
+     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$.
+     */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}`;
+    })
+        & (Exclude<MoneyValue & object, readonly unknown[]>);
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "manual".
+     */
+    "capture_mode": "manual" | (string & {});
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_gift_card_version"?: number;
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /**
+     * ID of the gift card the value is spent from. minLength: 1. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /**
+     * Your reference for the sale the redemption pays for. Required; 1 to 255 characters. The
+     * value is preserved exactly as sent. minLength: 1. maxLength: 255.
+     */
+    "sale_reference": string;
+})
+    & ({
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "manual".
+     */
+    "capture_mode": unknown;
+});
+/** The `manual` variant of `CreateGiftCardRedemptionRequest`. */
+export type CreateGiftCardRedemptionRequestManualInput = ({
+    /**
+     * The amount to redeem from the card. Monetary amount represented as integer minor units plus
+     * an ISO 4217 currency code. amount (Required): integer string. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 1. Amount in the currency's
+     * minor unit, such as cents for USD. Use an integer string (decimal digits), not a
+     * floating-point number. Format: int64. minimum: 0. currency (Required): string. Three-letter
+     * uppercase ISO 4217 currency code for this amount, such as USD. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$.
+     */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}` | bigint;
+    })
+        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "manual".
+     */
+    "capture_mode": "manual";
+    /**
+     * The gift card version last read. The command changes this card only when its current version
+     * matches. Format: int64. minimum: 1.
+     */
+    "expected_gift_card_version"?: number;
+    /** RFC3339 timestamp. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string | globalThis.Date;
+    /**
+     * ID of the gift card the value is spent from. minLength: 1. Example:
+     * "gc_01KEZF7C00RT1618WYBM1Y94CG".
+     */
+    "gift_card_id": string;
+    /**
+     * Your reference for the sale the redemption pays for. Required; 1 to 255 characters. The
+     * value is preserved exactly as sent. minLength: 1. maxLength: 255.
+     */
+    "sale_reference": string;
+})
+    & ({
+    /**
+     * Whether the redemption spends the value now or reserves it to capture later. Value enum:
+     * "manual".
+     */
+    "capture_mode": ("manual") & ("manual");
+});
+/** The request body for: Create a gift card. */
+export type CreateGiftCardRequest = {
+    /**
+     * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * Value enum: "USD".
+     */
+    "currency": "USD" | (string & {});
+    /**
+     * ID of the customer to associate with the card. minLength: 1. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * The card's initial value and where it came from. Omit it to create an unfunded `pending`
+     * card. anyOf[1] (Value): {@link InitialGiftCardFunding}. The initial funding for a new gift
+     * card: the `source` of the value, the `value_money`, and optional consideration and source
+     * time. anyOf[2] (Value): null.
+     */
+    "funding"?: ((InitialGiftCardFunding) | (null));
+    /**
+     * Optional recipient notification recorded with issuance. Requires
+     * commerce.gift_cards.secrets.write in addition to issuance authority. Who receives a gift
+     * card notification: their `email`, optional `name` and `message`, and an optional `send_at`
+     * time.
+     */
+    "notification"?: GiftCardNotificationRecipient;
+};
+/** The request body for: Create a gift card. */
+export type CreateGiftCardRequestInput = {
+    /**
+     * Existing gift card code, accepted only with funding.source.funding_source_type import. Must
+     * contain 8 to 32 letters and digits after removing spaces and hyphens, and at least 12 when
+     * it has only digits. Matching ignores case. A 16-character code in Flint's own alphabet also
+     * reads O as 0 and I or L as 1. The supplied code is never returned. minLength: 1. maxLength:
+     * 64.
+     */
+    "code"?: string;
+    /**
+     * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * Value enum: "USD".
+     */
+    "currency": "USD";
+    /**
+     * ID of the customer to associate with the card. minLength: 1. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
+     * 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * The card's initial value and where it came from. Omit it to create an unfunded `pending`
+     * card. anyOf[1] (Value): {@link InitialGiftCardFundingInput}. The initial funding for a new
+     * gift card: the `source` of the value, the `value_money`, and optional consideration and
+     * source time. anyOf[2] (Value): null.
+     */
+    "funding"?: ((InitialGiftCardFundingInput) | (null));
+    /**
+     * Optional recipient notification recorded with issuance. Requires
+     * commerce.gift_cards.secrets.write in addition to issuance authority. Who receives a gift
+     * card notification: their `email`, optional `name` and `message`, and an optional `send_at`
+     * time.
+     */
+    "notification"?: GiftCardNotificationRecipientInput;
+};
+/**
+ * The result of creating a gift card: the card, its transactions, any load and notification, and
+ * the code while it can still be recovered.
+ */
+export type CreateGiftCardResult = {
+    /**
+     * The full current code. Omitted after the 24-hour recovery window or when this code has been
+     * replaced.
+     */
+    "code"?: string;
+    /**
+     * When recovery of this code expires. Omitted when the code cannot be recovered. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "code_recovery_expires_at"?: string;
+    /**
+     * The gift card after the command. Merchant-issued purchased gift card. Posted balance
+     * includes reserved value; available value is balance minus reservations. Frozen value remains
+     * part of outstanding liability. Gift cards are independent resources and cannot be
+     * transferred across merchants or currencies.
+     */
+    "gift_card": GiftCard;
+    /**
+     * The load the command created. Top-level child of a gift card. Value and consideration are
+     * separate. External funding and import provenance are merchant-attested; no payment is
+     * collected by recording them. Replacement refund lots retain original funding provenance and
+     * do not represent new paid funding.
+     */
+    "gift_card_load"?: GiftCardLoad;
+    /**
+     * The notification the command created because the request included `notification`. Omitted
+     * otherwise. A message sent to a gift card recipient.
+     */
+    "gift_card_notification"?: GiftCardNotification;
+    /**
+     * The transactions the command posted to the card. [] (Value): {@link GiftCardTransaction}.
+     * Immutable posted financial movement with signed amount, per-card sequence, merchant sequence
+     * and balance snapshots. Corrections create new transactions.
+     */
+    "gift_card_transactions": Array<GiftCardTransaction>;
+};
+/** A response containing `CreateGiftCardResult` data. */
+export type CreateGiftCardResultResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The result of creating a
+     * gift card: the card, its transactions, any load and notification, and the code while it can
+     * still be recovered.
+     */
+    "data": CreateGiftCardResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** A batch of entries to add to a draft import. */
+export type CreateImportEntriesRequest = ((CreateCustomerImportEntriesRequest)
+    | (CreateProductImportEntriesRequest)
+    | (CreateGiftCardImportEntriesRequest)
+    | (Record<string, unknown>));
+/** A batch of entries to add to a draft import. */
+export type CreateImportEntriesRequestInput = ((CreateCustomerImportEntriesRequestInput)
+    | (CreateProductImportEntriesRequestInput)
+    | (CreateGiftCardImportEntriesRequestInput));
+/** A response containing `CreateImportEntriesResult` data. */
+export type CreateImportEntriesResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The updated import and
+     * the results for the submitted entries.
+     */
+    "data": CreateImportEntriesResult;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The updated import and the results for the submitted entries. */
+export type CreateImportEntriesResult = {
+    /** The import after adding the batch. A job that creates records from staged entries. */
+    "import": Import;
+    /**
+     * The entries added by this request in submission order. [] (Value): {@link ImportEntry}. The
+     * current result for one record submitted to an import.
+     */
+    "import_entries": Array<ImportEntry>;
+};
+/** The request body for: Create an import. */
+export type CreateImportRequest = {
+    /** The type of records to create. Value enum: "customers", "products", "gift_cards". */
+    "import_type": "customers" | "products" | "gift_cards" | (string & {});
+    /**
+     * A label for the import, such as the source file name. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /** Send ordinary events for records created or removed by this import. Default: true. */
+    "send_webhook_events"?: boolean;
+};
+/** The request body for: Create an import. */
+export type CreateImportRequestInput = {
+    /** The type of records to create. Value enum: "customers", "products", "gift_cards". */
+    "import_type": "customers" | "products" | "gift_cards";
+    /**
+     * A label for the import, such as the source file name. Surrounding whitespace is trimmed
+     * before length validation. A supplied value cannot be blank; use null where clearing is
+     * supported. minLength: 1. maxLength: 255.
+     */
+    "name"?: string;
+    /** Send ordinary events for records created or removed by this import. Default: true. */
+    "send_webhook_events"?: boolean;
+};
 /**
  * A modifier group defined inline when creating a modifier set, with its selection limits,
  * modifiers or text rules, and display flags.
@@ -1156,10 +2069,9 @@ export type CreateInvoiceQuickPayRequest = {
     "delivery_destination"?: OrderDeliveryDestinationRequest;
     /**
      * Discounts to apply to the backing order, in the shape order creation accepts. [] (Value):
-     * {@link CreateOrderDiscount}. A discount to apply when creating an order: either a manual
-     * discount or a reference to a promotion.
+     * {@link InvoiceOrderDiscount}. A promotion or manual discount applied to the invoice's order.
      */
-    "discounts"?: Array<CreateOrderDiscount>;
+    "discounts"?: Array<InvoiceOrderDiscount>;
     /**
      * A note for your team on the backing order. Buyer reads leave it out. Surrounding whitespace
      * is trimmed before length validation. A supplied value cannot be blank; use null where
@@ -1216,10 +2128,10 @@ export type CreateInvoiceQuickPayRequestInput = {
     "delivery_destination"?: OrderDeliveryDestinationRequestInput;
     /**
      * Discounts to apply to the backing order, in the shape order creation accepts. [] (Value):
-     * {@link CreateOrderDiscountInput}. A discount to apply when creating an order: either a
-     * manual discount or a reference to a promotion.
+     * {@link InvoiceOrderDiscountInput}. A promotion or manual discount applied to the invoice's
+     * order.
      */
-    "discounts"?: Array<CreateOrderDiscountInput>;
+    "discounts"?: Array<InvoiceOrderDiscountInput>;
     /**
      * A note for your team on the backing order. Buyer reads leave it out. Surrounding whitespace
      * is trimmed before length validation. A supplied value cannot be blank; use null where
@@ -1347,14 +2259,16 @@ export type CreateInvoiceRequest = ({
      */
     "remit_to_address"?: AddressRequest;
     /**
-     * Complete draft payment schedule with at most 14 entries. Validation errors identify the
-     * entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must
-     * not contain surrounding whitespace. Omission preserves the current or default schedule; []
-     * clears the authored schedule. Null is not accepted. On PATCH, include
-     * invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent
-     * edits. maxItems: 14. [] (Value): {@link InvoiceScheduleEntryWrite}. One payment schedule
-     * entry you supply when creating or updating an invoice. Set its kind, how much it collects,
-     * and when it is due.
+     * Complete draft payment schedule with at most 14 entries. With buyer_initiated or automatic
+     * collection, each schedule entry, including the final balance, must resolve to at least the
+     * card payment minimum for the invoice currency (USD 0.50 for USD invoices). External
+     * collection allows smaller positive entries. Validation errors identify the entry by index,
+     * such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain
+     * surrounding whitespace. Omission preserves the current or default schedule; [] clears the
+     * authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to
+     * retain an entry and expected_version to detect concurrent edits. maxItems: 14. [] (Value):
+     * {@link InvoiceScheduleEntryWrite}. One payment schedule entry you supply when creating or
+     * updating an invoice. Set its kind, how much it collects, and when it is due.
      */
     "schedule_entries"?: Array<InvoiceScheduleEntryWrite>;
     /**
@@ -1470,14 +2384,16 @@ export type CreateInvoiceRequestInput = ({
      */
     "remit_to_address"?: AddressRequestInput;
     /**
-     * Complete draft payment schedule with at most 14 entries. Validation errors identify the
-     * entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must
-     * not contain surrounding whitespace. Omission preserves the current or default schedule; []
-     * clears the authored schedule. Null is not accepted. On PATCH, include
-     * invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent
-     * edits. maxItems: 14. [] (Value): {@link InvoiceScheduleEntryWriteInput}. One payment
-     * schedule entry you supply when creating or updating an invoice. Set its kind, how much it
-     * collects, and when it is due.
+     * Complete draft payment schedule with at most 14 entries. With buyer_initiated or automatic
+     * collection, each schedule entry, including the final balance, must resolve to at least the
+     * card payment minimum for the invoice currency (USD 0.50 for USD invoices). External
+     * collection allows smaller positive entries. Validation errors identify the entry by index,
+     * such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain
+     * surrounding whitespace. Omission preserves the current or default schedule; [] clears the
+     * authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to
+     * retain an entry and expected_version to detect concurrent edits. maxItems: 14. [] (Value):
+     * {@link InvoiceScheduleEntryWriteInput}. One payment schedule entry you supply when creating
+     * or updating an invoice. Set its kind, how much it collects, and when it is due.
      */
     "schedule_entries"?: Array<InvoiceScheduleEntryWriteInput>;
     /**
@@ -1589,14 +2505,16 @@ export type CreateInvoiceRequestOrder = ({
      */
     "remit_to_address"?: AddressRequest;
     /**
-     * Complete draft payment schedule with at most 14 entries. Validation errors identify the
-     * entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must
-     * not contain surrounding whitespace. Omission preserves the current or default schedule; []
-     * clears the authored schedule. Null is not accepted. On PATCH, include
-     * invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent
-     * edits. maxItems: 14. [] (Value): {@link InvoiceScheduleEntryWrite}. One payment schedule
-     * entry you supply when creating or updating an invoice. Set its kind, how much it collects,
-     * and when it is due.
+     * Complete draft payment schedule with at most 14 entries. With buyer_initiated or automatic
+     * collection, each schedule entry, including the final balance, must resolve to at least the
+     * card payment minimum for the invoice currency (USD 0.50 for USD invoices). External
+     * collection allows smaller positive entries. Validation errors identify the entry by index,
+     * such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain
+     * surrounding whitespace. Omission preserves the current or default schedule; [] clears the
+     * authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to
+     * retain an entry and expected_version to detect concurrent edits. maxItems: 14. [] (Value):
+     * {@link InvoiceScheduleEntryWrite}. One payment schedule entry you supply when creating or
+     * updating an invoice. Set its kind, how much it collects, and when it is due.
      */
     "schedule_entries"?: Array<InvoiceScheduleEntryWrite>;
     /**
@@ -1624,1327 +2542,3 @@ export type CreateInvoiceRequestOrder = ({
      */
     "order_id": string;
 }));
-/** The `order` variant of `CreateInvoiceRequest`. */
-export type CreateInvoiceRequestOrderInput = ({
-    /**
-     * Additional addresses copied on the invoice email and every reminder. [] (Value): string.
-     * minLength: 1.
-     */
-    "cc_emails"?: Array<string>;
-    /**
-     * How the invoice is collected. Omit it to use merchant_default. The invoice's collection
-     * object returns the resolved mode, and you can send it back unchanged on update. How an
-     * invoice is collected, used when creating or updating an invoice: a `mode`, an optional saved
-     * payment method, and a payment policy.
-     */
-    "collection"?: InvoiceCollectionRequestInput;
-    /**
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice, and GET /v1/invoices filters on it by exact match. minLength:
-     * 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Fine print at the bottom of the invoice and PDF. Omit it to use the invoice settings
-     * default_footer. minLength: 1.
-     */
-    "footer"?: string;
-    /**
-     * Issue the invoice immediately after creating it. An empty object uses merchant_default
-     * delivery. Cannot be combined with a scheduled_issue_at timestamp. Options for issuing an
-     * invoice as you create it. `delivery_mode` chooses how the invoice reaches its recipient.
-     */
-    "issue"?: CreateInvoiceIssueRequestInput;
-    /**
-     * Message to the customer, printed on the invoice and PDF. Omit it to use the invoice settings
-     * default_memo. minLength: 1.
-     */
-    "memo"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * The open order to bill. It must have no payments, refunds, or other active invoice. Send
-     * exactly one of order_id or quick_pay. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-    /**
-     * When the invoice is due. Omit it to use merchant_default. The invoice's payment_due object
-     * returns the resolved type, and you can send it back unchanged on update. Default:
-     * {"type":"merchant_default"}. When an invoice is due, used when creating or updating an
-     * invoice: no due date, a calendar date, payment terms, or a default.
-     */
-    "payment_due"?: InvoicePaymentDueRequestInput;
-    /**
-     * Sets the platform fee for each payment Flint collects for this invoice. Only a partner app
-     * install token can set or remove a platform fee rule. Replaced as a whole: send every field
-     * you want to keep.
-     */
-    "platform_fee_rule"?: PlatformFeeRuleRequestInput;
-    /** The buyer's purchase order number, printed on the invoice and PDF. minLength: 1. */
-    "po_number"?: string;
-    /**
-     * Order details for an invoice with no existing order. Flint creates the backing order from
-     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
-     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
-     */
-    "quick_pay"?: CreateInvoiceQuickPayRequestInput;
-    /**
-     * Where Flint emails the invoice and its reminders. Defaults to the linked customer's email
-     * when omitted at creation. Send null to leave it unset at creation; PATCH null clears it.
-     * Required at issue when delivery resolves to email, and when you schedule the issue.
-     * minLength: 1.
-     */
-    "recipient_email"?: string | null;
-    /**
-     * Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase
-     * order number in po_number instead. minLength: 1.
-     */
-    "reference"?: string;
-    /**
-     * Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice
-     * settings remit-to address. A complete postal address. State and postal_code are required for
-     * US addresses and optional for other countries. Send null or omit line2, state, and
-     * postal_code when the address has none.
-     */
-    "remit_to_address"?: AddressRequestInput;
-    /**
-     * Complete draft payment schedule with at most 14 entries. Validation errors identify the
-     * entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must
-     * not contain surrounding whitespace. Omission preserves the current or default schedule; []
-     * clears the authored schedule. Null is not accepted. On PATCH, include
-     * invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent
-     * edits. maxItems: 14. [] (Value): {@link InvoiceScheduleEntryWriteInput}. One payment
-     * schedule entry you supply when creating or updating an invoice. Set its kind, how much it
-     * collects, and when it is due.
-     */
-    "schedule_entries"?: Array<InvoiceScheduleEntryWriteInput>;
-    /**
-     * When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A
-     * scheduled issue delivers by email, so the draft needs recipient_email. Cannot be combined
-     * with issue. null is the same as omitting it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "scheduled_issue_at"?: string | globalThis.Date | null;
-    /**
-     * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it
-     * as written, without timezone conversion. Format: date. minLength: 1. Example: "2026-08-02".
-     */
-    "service_date"?: string;
-    /** Selects the type branch. Value enum: "order". */
-    "type": "order";
-})
-    & (({
-    /** Value enum: "order". */
-    "type": ("order") & ("order");
-    /**
-     * The open order to bill. It must have no payments, refunds, or other active invoice. Send
-     * exactly one of order_id or quick_pay. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id": string;
-})
-    & (({
-    "quick_pay"?: never;
-})));
-/** The `quick_pay` variant of `CreateInvoiceRequest`. */
-export type CreateInvoiceRequestQuickPay = ({
-    /**
-     * Additional addresses copied on the invoice email and every reminder. [] (Value): string.
-     * minLength: 1.
-     */
-    "cc_emails"?: Array<string>;
-    /**
-     * How the invoice is collected. Omit it to use merchant_default. The invoice's collection
-     * object returns the resolved mode, and you can send it back unchanged on update. How an
-     * invoice is collected, used when creating or updating an invoice: a `mode`, an optional saved
-     * payment method, and a payment policy.
-     */
-    "collection"?: InvoiceCollectionRequest;
-    /**
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice, and GET /v1/invoices filters on it by exact match. minLength:
-     * 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Fine print at the bottom of the invoice and PDF. Omit it to use the invoice settings
-     * default_footer. minLength: 1.
-     */
-    "footer"?: string;
-    /**
-     * Issue the invoice immediately after creating it. An empty object uses merchant_default
-     * delivery. Cannot be combined with a scheduled_issue_at timestamp. Options for issuing an
-     * invoice as you create it. `delivery_mode` chooses how the invoice reaches its recipient.
-     */
-    "issue"?: CreateInvoiceIssueRequest;
-    /**
-     * Message to the customer, printed on the invoice and PDF. Omit it to use the invoice settings
-     * default_memo. minLength: 1.
-     */
-    "memo"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * The open order to bill. It must have no payments, refunds, or other active invoice. Send
-     * exactly one of order_id or quick_pay. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: string;
-    /**
-     * When the invoice is due. Omit it to use merchant_default. The invoice's payment_due object
-     * returns the resolved type, and you can send it back unchanged on update. Default:
-     * {"type":"merchant_default"}. When an invoice is due, used when creating or updating an
-     * invoice: no due date, a calendar date, payment terms, or a default.
-     */
-    "payment_due"?: InvoicePaymentDueRequest;
-    /**
-     * Sets the platform fee for each payment Flint collects for this invoice. Only a partner app
-     * install token can set or remove a platform fee rule. Replaced as a whole: send every field
-     * you want to keep.
-     */
-    "platform_fee_rule"?: PlatformFeeRuleRequest;
-    /** The buyer's purchase order number, printed on the invoice and PDF. minLength: 1. */
-    "po_number"?: string;
-    /**
-     * Order details for an invoice with no existing order. Flint creates the backing order from
-     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
-     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
-     */
-    "quick_pay": CreateInvoiceQuickPayRequest;
-    /**
-     * Where Flint emails the invoice and its reminders. Defaults to the linked customer's email
-     * when omitted at creation. Send null to leave it unset at creation; PATCH null clears it.
-     * Required at issue when delivery resolves to email, and when you schedule the issue.
-     * minLength: 1.
-     */
-    "recipient_email"?: string | null;
-    /**
-     * Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase
-     * order number in po_number instead. minLength: 1.
-     */
-    "reference"?: string;
-    /**
-     * Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice
-     * settings remit-to address. A complete postal address. State and postal_code are required for
-     * US addresses and optional for other countries. Send null or omit line2, state, and
-     * postal_code when the address has none.
-     */
-    "remit_to_address"?: AddressRequest;
-    /**
-     * Complete draft payment schedule with at most 14 entries. Validation errors identify the
-     * entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must
-     * not contain surrounding whitespace. Omission preserves the current or default schedule; []
-     * clears the authored schedule. Null is not accepted. On PATCH, include
-     * invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent
-     * edits. maxItems: 14. [] (Value): {@link InvoiceScheduleEntryWrite}. One payment schedule
-     * entry you supply when creating or updating an invoice. Set its kind, how much it collects,
-     * and when it is due.
-     */
-    "schedule_entries"?: Array<InvoiceScheduleEntryWrite>;
-    /**
-     * When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A
-     * scheduled issue delivers by email, so the draft needs recipient_email. Cannot be combined
-     * with issue. null is the same as omitting it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "scheduled_issue_at"?: string | null;
-    /**
-     * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it
-     * as written, without timezone conversion. Format: date. minLength: 1. Example: "2026-08-02".
-     */
-    "service_date"?: string;
-    /** Selects the type branch. Value enum: "quick_pay". */
-    "type": "quick_pay" | (string & {});
-})
-    & (({
-    /** Value enum: "quick_pay". */
-    "type": "quick_pay" | (string & {});
-    /**
-     * Order details for an invoice with no existing order. Flint creates the backing order from
-     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
-     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
-     */
-    "quick_pay": CreateInvoiceQuickPayRequest;
-}));
-/** The `quick_pay` variant of `CreateInvoiceRequest`. */
-export type CreateInvoiceRequestQuickPayInput = ({
-    /**
-     * Additional addresses copied on the invoice email and every reminder. [] (Value): string.
-     * minLength: 1.
-     */
-    "cc_emails"?: Array<string>;
-    /**
-     * How the invoice is collected. Omit it to use merchant_default. The invoice's collection
-     * object returns the resolved mode, and you can send it back unchanged on update. How an
-     * invoice is collected, used when creating or updating an invoice: a `mode`, an optional saved
-     * payment method, and a payment policy.
-     */
-    "collection"?: InvoiceCollectionRequestInput;
-    /**
-     * Caller-owned identifier for this resource in an external system. Use it as your sync key: it
-     * isn't printed on the invoice, and GET /v1/invoices filters on it by exact match. minLength:
-     * 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Fine print at the bottom of the invoice and PDF. Omit it to use the invoice settings
-     * default_footer. minLength: 1.
-     */
-    "footer"?: string;
-    /**
-     * Issue the invoice immediately after creating it. An empty object uses merchant_default
-     * delivery. Cannot be combined with a scheduled_issue_at timestamp. Options for issuing an
-     * invoice as you create it. `delivery_mode` chooses how the invoice reaches its recipient.
-     */
-    "issue"?: CreateInvoiceIssueRequestInput;
-    /**
-     * Message to the customer, printed on the invoice and PDF. Omit it to use the invoice settings
-     * default_memo. minLength: 1.
-     */
-    "memo"?: string;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * The open order to bill. It must have no payments, refunds, or other active invoice. Send
-     * exactly one of order_id or quick_pay. minLength: 1. Example:
-     * "ord_01KEZF7C0054GQKJ142A8X367A".
-     */
-    "order_id"?: string;
-    /**
-     * When the invoice is due. Omit it to use merchant_default. The invoice's payment_due object
-     * returns the resolved type, and you can send it back unchanged on update. Default:
-     * {"type":"merchant_default"}. When an invoice is due, used when creating or updating an
-     * invoice: no due date, a calendar date, payment terms, or a default.
-     */
-    "payment_due"?: InvoicePaymentDueRequestInput;
-    /**
-     * Sets the platform fee for each payment Flint collects for this invoice. Only a partner app
-     * install token can set or remove a platform fee rule. Replaced as a whole: send every field
-     * you want to keep.
-     */
-    "platform_fee_rule"?: PlatformFeeRuleRequestInput;
-    /** The buyer's purchase order number, printed on the invoice and PDF. minLength: 1. */
-    "po_number"?: string;
-    /**
-     * Order details for an invoice with no existing order. Flint creates the backing order from
-     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
-     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
-     */
-    "quick_pay": CreateInvoiceQuickPayRequestInput;
-    /**
-     * Where Flint emails the invoice and its reminders. Defaults to the linked customer's email
-     * when omitted at creation. Send null to leave it unset at creation; PATCH null clears it.
-     * Required at issue when delivery resolves to email, and when you schedule the issue.
-     * minLength: 1.
-     */
-    "recipient_email"?: string | null;
-    /**
-     * Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase
-     * order number in po_number instead. minLength: 1.
-     */
-    "reference"?: string;
-    /**
-     * Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice
-     * settings remit-to address. A complete postal address. State and postal_code are required for
-     * US addresses and optional for other countries. Send null or omit line2, state, and
-     * postal_code when the address has none.
-     */
-    "remit_to_address"?: AddressRequestInput;
-    /**
-     * Complete draft payment schedule with at most 14 entries. Validation errors identify the
-     * entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must
-     * not contain surrounding whitespace. Omission preserves the current or default schedule; []
-     * clears the authored schedule. Null is not accepted. On PATCH, include
-     * invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent
-     * edits. maxItems: 14. [] (Value): {@link InvoiceScheduleEntryWriteInput}. One payment
-     * schedule entry you supply when creating or updating an invoice. Set its kind, how much it
-     * collects, and when it is due.
-     */
-    "schedule_entries"?: Array<InvoiceScheduleEntryWriteInput>;
-    /**
-     * When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A
-     * scheduled issue delivers by email, so the draft needs recipient_email. Cannot be combined
-     * with issue. null is the same as omitting it. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "scheduled_issue_at"?: string | globalThis.Date | null;
-    /**
-     * The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it
-     * as written, without timezone conversion. Format: date. minLength: 1. Example: "2026-08-02".
-     */
-    "service_date"?: string;
-    /** Selects the type branch. Value enum: "quick_pay". */
-    "type": "quick_pay";
-})
-    & (({
-    /** Value enum: "quick_pay". */
-    "type": ("quick_pay") & ("quick_pay");
-    /**
-     * Order details for an invoice with no existing order. Flint creates the backing order from
-     * them. Send exactly one of order_id or quick_pay. Inline order details for creating an
-     * invoice as `quick_pay`: line items, discounts, notes, customer, tip, and inventory routing.
-     */
-    "quick_pay": CreateInvoiceQuickPayRequestInput;
-})
-    & (({
-    "order_id"?: never;
-})));
-/** The request body for: Activate a license key. */
-export type CreateLicenseKeyActivationRequest = {
-    /**
-     * An identifier for this installation. An active installation with the same fingerprint is
-     * reused. minLength: 1. maxLength: 255.
-     */
-    "fingerprint"?: string;
-    /**
-     * The full license key. Generated keys match on the last 25 normalized characters. Pool keys
-     * match exactly after surrounding whitespace is trimmed. minLength: 1.
-     */
-    "key": string;
-    /**
-     * Device name shown to the buyer and merchant. Surrounding whitespace is trimmed before length
-     * validation. A supplied value cannot be blank; use null where clearing is supported.
-     * minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * The products this app accepts. Every ID must belong to the same merchant and environment.
-     * Without an API key, the first product sets the merchant and environment. minItems: 1.
-     * maxItems: 20. uniqueItems: true. [] (Value): string. minLength: 1. pattern:
-     * ^prod_[0-7][0-9A-HJKMNP-TV-Z]{25}$. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_ids": Array<string>;
-};
-/** The request body for: Activate a license key. */
-export type CreateLicenseKeyActivationRequestInput = CreateLicenseKeyActivationRequest;
-/** The request body for: Add keys to a license key pool. */
-export type CreateLicenseKeyPoolKeysRequest = {
-    /**
-     * The full keys to upload, in order. Use at least 16 characters per key if public validation
-     * is enabled. minItems: 1. maxItems: 1000. uniqueItems: true. [] (Value): string. minLength:
-     * 8. maxLength: 255. pattern: ^[!-~][ -~]{6,253}[!-~]$.
-     */
-    "keys": Array<string>;
-    /** Confirms that you are authorized by the rights holder to sell the keys. Value enum: true. */
-    "seller_authorization_confirmed": boolean;
-};
-/** The request body for: Add keys to a license key pool. */
-export type CreateLicenseKeyPoolKeysRequestInput = {
-    /**
-     * The full keys to upload, in order. Use at least 16 characters per key if public validation
-     * is enabled. minItems: 1. maxItems: 1000. uniqueItems: true. [] (Value): string. minLength:
-     * 8. maxLength: 255. pattern: ^[!-~][ -~]{6,253}[!-~]$.
-     */
-    "keys": Array<string>;
-    /** Confirms that you are authorized by the rights holder to sell the keys. Value enum: true. */
-    "seller_authorization_confirmed": (true) & (true);
-};
-/** The request body for: Create a license key pool. */
-export type CreateLicenseKeyPoolRequest = {
-    /**
-     * Available quantity at or below which the pool is low on stock. Null when no threshold is
-     * set. Format: int64. minimum: 1. maximum: 9007199254740991.
-     */
-    "low_stock_threshold"?: number | null;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * The name of the pool. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Whether the pool permits validation without a credential. All keys that have not been
-     * removed must have at least 16 characters. Default: false.
-     */
-    "public_validation_enabled"?: boolean;
-};
-/** The request body for: Create a license key pool. */
-export type CreateLicenseKeyPoolRequestInput = {
-    /**
-     * Available quantity at or below which the pool is low on stock. Null when no threshold is
-     * set. Format: int64. minimum: 1. maximum: 9007199254740991.
-     */
-    "low_stock_threshold"?: number | null;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * The name of the pool. Surrounding whitespace is trimmed before length validation. A supplied
-     * value cannot be blank; use null where clearing is supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Whether the pool permits validation without a credential. All keys that have not been
-     * removed must have at least 16 characters. Default: false.
-     */
-    "public_validation_enabled"?: boolean;
-};
-/** The request body for: Create location. */
-export type CreateLocationRequest = {
-    /**
-     * Postal address of the Location. A complete postal address. State and postal_code are
-     * required for US addresses and optional for other countries. Send null or omit line2, state,
-     * and postal_code when the address has none.
-     */
-    "address": AddressRequest;
-    /**
-     * Latitude and longitude of the Location. Send it with `coordinate_source`. A latitude and
-     * longitude for a merchant location.
-     */
-    "coordinate"?: LocationCoordinate;
-    /**
-     * Where `coordinate` came from: `merchant_supplied` if you chose or measured it, `geocoded` if
-     * you got it by geocoding the address. Send it with `coordinate`: it is required when
-     * `coordinate` is present and rejected when `coordinate` is absent. `null` counts as omitted,
-     * so it is accepted only when `coordinate` is also omitted. Value enum: "merchant_supplied",
-     * "geocoded", null.
-     */
-    "coordinate_source"?: "merchant_supplied" | "geocoded" | null | (string & {}) | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Whether this Location accepts inventory allocation. Sending this field requires
-     * commerce.inventory.allocation.write in addition to the route scope. Default: false.
-     */
-    "inventory_allocation_enabled"?: boolean;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Merchant-facing Location name, from 1 to 255 characters. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Status the Location starts in. Defaults to `active`. Default: "active". Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /**
-     * IANA time zone for the Location's local schedules, such as `America/New_York`. Defaults to
-     * the merchant's timezone, a zone inferred from the Location address, then UTC. An explicit
-     * time zone on a live Location also sets an unset business time zone. minLength: 1.
-     */
-    "timezone"?: string;
-};
-/** The request body for: Create location. */
-export type CreateLocationRequestInput = {
-    /**
-     * Postal address of the Location. A complete postal address. State and postal_code are
-     * required for US addresses and optional for other countries. Send null or omit line2, state,
-     * and postal_code when the address has none.
-     */
-    "address": AddressRequestInput;
-    /**
-     * Latitude and longitude of the Location. Send it with `coordinate_source`. A latitude and
-     * longitude for a merchant location.
-     */
-    "coordinate"?: LocationCoordinateRequestInput;
-    /**
-     * Where `coordinate` came from: `merchant_supplied` if you chose or measured it, `geocoded` if
-     * you got it by geocoding the address. Send it with `coordinate`: it is required when
-     * `coordinate` is present and rejected when `coordinate` is absent. `null` counts as omitted,
-     * so it is accepted only when `coordinate` is also omitted. Value enum: "merchant_supplied",
-     * "geocoded", null.
-     */
-    "coordinate_source"?: "merchant_supplied" | "geocoded" | null;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Whether this Location accepts inventory allocation. Sending this field requires
-     * commerce.inventory.allocation.write in addition to the route scope. Default: false.
-     */
-    "inventory_allocation_enabled"?: boolean;
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Merchant-facing Location name, from 1 to 255 characters. Surrounding whitespace is trimmed
-     * before length validation. A supplied value cannot be blank; use null where clearing is
-     * supported. minLength: 1. maxLength: 255.
-     */
-    "name": string;
-    /**
-     * Status the Location starts in. Defaults to `active`. Default: "active". Value enum:
-     * "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /**
-     * IANA time zone for the Location's local schedules, such as `America/New_York`. Defaults to
-     * the merchant's timezone, a zone inferred from the Location address, then UTC. An explicit
-     * time zone on a live Location also sets an unset business time zone. minLength: 1.
-     */
-    "timezone"?: string;
-};
-/** The `invoice` variant of `CreateMeCheckoutSessionRequest`. */
-export type CreateMeCheckoutSessionInvoice = ({
-    /**
-     * The open invoice whose balance due now this checkout collects. An open session for the
-     * invoice's current collection is reused and returned with 200. With an invoice access token,
-     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
-     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
-     * it must be one of the buyer's invoices. minLength: 1. Example:
-     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id": string;
-    /**
-     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
-     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
-     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
-     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
-     */
-    "page_origin"?: string;
-    /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "payment_return_url"?: string;
-    /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
-     */
-    "redirects"?: CheckoutRedirects;
-    /**
-     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
-     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
-     * session with the same surface is reused and returned with 200. minLength: 1. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id"?: string;
-    /**
-     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
-     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
-     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
-     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
-     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
-     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
-     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
-     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
-     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
-     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "return_url"?: string;
-    /**
-     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
-     * it only while no payment is in progress; otherwise the request returns 409
-     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
-     * "headless".
-     */
-    "surface"?: "hosted" | "headless" | (string & {});
-    /**
-     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
-     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
-     * buyer's invoices; send invoice_id. Value enum: "invoice".
-     */
-    "type": "invoice" | (string & {});
-})
-    & (({
-    /** Value enum: "invoice". */
-    "type": "invoice" | (string & {});
-    /**
-     * The open invoice whose balance due now this checkout collects. An open session for the
-     * invoice's current collection is reused and returned with 200. With an invoice access token,
-     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
-     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
-     * it must be one of the buyer's invoices. minLength: 1. Example:
-     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id": string;
-}));
-/** The `invoice` variant of `CreateMeCheckoutSessionRequest`. */
-export type CreateMeCheckoutSessionInvoiceInput = ({
-    /**
-     * The open invoice whose balance due now this checkout collects. An open session for the
-     * invoice's current collection is reused and returned with 200. With an invoice access token,
-     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
-     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
-     * it must be one of the buyer's invoices. minLength: 1. Example:
-     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id": string;
-    /**
-     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
-     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
-     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
-     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
-     */
-    "page_origin"?: string;
-    /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "payment_return_url"?: string;
-    /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
-     */
-    "redirects"?: CheckoutRedirectsRequestInput;
-    /**
-     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
-     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
-     * session with the same surface is reused and returned with 200. minLength: 1. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id"?: string;
-    /**
-     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
-     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
-     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
-     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
-     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
-     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
-     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
-     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
-     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
-     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "return_url"?: string;
-    /**
-     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
-     * it only while no payment is in progress; otherwise the request returns 409
-     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
-     * "headless".
-     */
-    "surface"?: "hosted" | "headless";
-    /**
-     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
-     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
-     * buyer's invoices; send invoice_id. Value enum: "invoice".
-     */
-    "type": "invoice";
-})
-    & (({
-    /** Value enum: "invoice". */
-    "type": "invoice";
-    /**
-     * The open invoice whose balance due now this checkout collects. An open session for the
-     * invoice's current collection is reused and returned with 200. With an invoice access token,
-     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
-     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
-     * it must be one of the buyer's invoices. minLength: 1. Example:
-     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id": string;
-})
-    & (({
-    "return_resolution_id"?: never;
-})));
-/** The request body for: Create a checkout session for the current buyer. */
-export type CreateMeCheckoutSessionRequest = ({
-    /**
-     * The open invoice whose balance due now this checkout collects. An open session for the
-     * invoice's current collection is reused and returned with 200. With an invoice access token,
-     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
-     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
-     * it must be one of the buyer's invoices. minLength: 1. Example:
-     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id"?: string;
-    /**
-     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
-     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
-     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
-     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
-     */
-    "page_origin"?: string;
-    /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "payment_return_url"?: string;
-    /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
-     */
-    "redirects"?: CheckoutRedirects;
-    /**
-     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
-     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
-     * session with the same surface is reused and returned with 200. minLength: 1. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id"?: string;
-    /**
-     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
-     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
-     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
-     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
-     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
-     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
-     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
-     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
-     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
-     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "return_url"?: string;
-    /**
-     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
-     * it only while no payment is in progress; otherwise the request returns 409
-     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
-     * "headless".
-     */
-    "surface"?: "hosted" | "headless" | (string & {});
-    /**
-     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
-     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
-     * buyer's invoices; send invoice_id. Value enum: "return_resolution", "invoice".
-     */
-    "type": "return_resolution" | "invoice" | (string & {});
-})
-    & ((Exclude<CreateMeCheckoutSessionReturnResolution & object, readonly unknown[]>)
-    | (Exclude<CreateMeCheckoutSessionInvoice & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The request body for: Create a checkout session for the current buyer. */
-export type CreateMeCheckoutSessionRequestInput = ({
-    /**
-     * The open invoice whose balance due now this checkout collects. An open session for the
-     * invoice's current collection is reused and returned with 200. With an invoice access token,
-     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
-     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
-     * it must be one of the buyer's invoices. minLength: 1. Example:
-     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id"?: string;
-    /**
-     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
-     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
-     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
-     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
-     */
-    "page_origin"?: string;
-    /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "payment_return_url"?: string;
-    /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
-     */
-    "redirects"?: CheckoutRedirectsRequestInput;
-    /**
-     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
-     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
-     * session with the same surface is reused and returned with 200. minLength: 1. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id"?: string;
-    /**
-     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
-     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
-     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
-     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
-     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
-     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
-     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
-     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
-     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
-     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "return_url"?: string;
-    /**
-     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
-     * it only while no payment is in progress; otherwise the request returns 409
-     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
-     * "headless".
-     */
-    "surface"?: "hosted" | "headless";
-    /**
-     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
-     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
-     * buyer's invoices; send invoice_id. Value enum: "return_resolution", "invoice".
-     */
-    "type": "return_resolution" | "invoice";
-})
-    & ((Exclude<CreateMeCheckoutSessionReturnResolutionInput & object, readonly unknown[]>)
-    | (Exclude<CreateMeCheckoutSessionInvoiceInput & object, readonly unknown[]>));
-/** The `return_resolution` variant of `CreateMeCheckoutSessionRequest`. */
-export type CreateMeCheckoutSessionReturnResolution = ({
-    /**
-     * The open invoice whose balance due now this checkout collects. An open session for the
-     * invoice's current collection is reused and returned with 200. With an invoice access token,
-     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
-     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
-     * it must be one of the buyer's invoices. minLength: 1. Example:
-     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id"?: string;
-    /**
-     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
-     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
-     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
-     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
-     */
-    "page_origin"?: string;
-    /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "payment_return_url"?: string;
-    /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
-     */
-    "redirects"?: CheckoutRedirects;
-    /**
-     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
-     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
-     * session with the same surface is reused and returned with 200. minLength: 1. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id": string;
-    /**
-     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
-     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
-     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
-     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
-     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
-     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
-     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
-     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
-     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
-     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "return_url"?: string;
-    /**
-     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
-     * it only while no payment is in progress; otherwise the request returns 409
-     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
-     * "headless".
-     */
-    "surface"?: "hosted" | "headless" | (string & {});
-    /**
-     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
-     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
-     * buyer's invoices; send invoice_id. Value enum: "return_resolution".
-     */
-    "type": "return_resolution" | (string & {});
-})
-    & (({
-    /** Value enum: "return_resolution". */
-    "type": "return_resolution" | (string & {});
-    /**
-     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
-     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
-     * session with the same surface is reused and returned with 200. minLength: 1. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id": string;
-}));
-/** The `return_resolution` variant of `CreateMeCheckoutSessionRequest`. */
-export type CreateMeCheckoutSessionReturnResolutionInput = ({
-    /**
-     * The open invoice whose balance due now this checkout collects. An open session for the
-     * invoice's current collection is reused and returned with 200. With an invoice access token,
-     * it must be the token's invoice; another invoice returns 404 RESOURCE_NOT_FOUND, and an
-     * invalid, expired or revoked token returns 401 INVALID_CREDENTIAL. With a customer session,
-     * it must be one of the buyer's invoices. minLength: 1. Example:
-     * "inv_01KEZF7C00A5GEBMWHEAJFSAR4".
-     */
-    "invoice_id"?: string;
-    /**
-     * Optional. The schedule entry to collect. Only the earliest entry that is due and still has
-     * an outstanding balance can be collected; omit it to collect that entry. Not allowed on an
-     * invoice without a schedule. minLength: 1. Example: "invse_01KEZF7C006JCPQBD8VZ0RNT6R".
-     */
-    "invoice_schedule_entry_id"?: string;
-    /**
-     * Origin of the page where you render this headless checkout, such as
-     * https://shop.example.com. Only this origin can show the checkout's gift card challenge and
-     * receive its result. It does not let the browser call the Flint API. Accepted only when
-     * surface is headless. Use HTTPS and a lowercase DNS hostname. Do not include a path, query,
-     * fragment, or default port. In test mode, localhost, names ending in .localhost, and
-     * 127.0.0.1 also work over HTTP or HTTPS. minLength: 1. maxLength: 255.
-     */
-    "page_origin"?: string;
-    /**
-     * Headless sessions only. Absolute HTTPS URL on your site where Flint sends the buyer after a
-     * redirect payment such as Affirm, whatever the outcome; read the session there to show the
-     * result. Required when the session offers affirm. It can't contain credentials, a query
-     * string, or a fragment. Query strings are deliberately excluded so credentials and provider
-     * state cannot cross Flint's payment relay. Put merchant identifiers in the URL path, such as
-     * https://shop.example/return/sub_123. Test mode also accepts http loopback URLs. Up to 2,048
-     * characters. Format: uri. minLength: 1. maxLength: 2048. Example:
-     * "https://example.com/receipt".
-     */
-    "payment_return_url"?: string;
-    /**
-     * Where hosted checkout sends the buyer. Not allowed when surface is headless; use
-     * payment_return_url.
-     */
-    "redirects"?: CheckoutRedirectsRequestInput;
-    /**
-     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
-     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
-     * session with the same surface is reused and returned with 200. minLength: 1. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id": string;
-    /**
-     * Where the checkout sends the buyer after paying, such as the invoice's or Return's page in
-     * the customer account. Limited to 2048 characters (Unicode code points) before trimming
-     * surrounding whitespace. It must be an HTTPS address of the merchant's customer account:
-     * /{merchant_id} on Flint's account host, the merchant's active custom account domain, or the
-     * host of customer_account.merchant_account_url when the merchant hosts the account. In test
-     * mode, any URL on localhost or a loopback IP address (such as 127.0.0.1 or [::1]) is also
-     * accepted, over HTTP or HTTPS and on any port. Anything else returns 400 INVALID_REQUEST with
-     * an INVALID_VALUE detail on return_url. An alias for redirects.success_url on hosted checkout
-     * or payment_return_url on headless checkout; keep them consistent when sending both. Format:
-     * uri. minLength: 1. maxLength: 2048. Example: "https://example.com/receipt".
-     */
-    "return_url"?: string;
-    /**
-     * Defaults to hosted. The same surface reuses the open checkout. A different surface replaces
-     * it only while no payment is in progress; otherwise the request returns 409
-     * ACTION_NOT_ALLOWED with reason in_progress. Default: "hosted". Value enum: "hosted",
-     * "headless".
-     */
-    "surface"?: "hosted" | "headless";
-    /**
-     * What the checkout collects payment for. return_resolution: the buyer's balance on one of
-     * their return resolutions; send return_resolution_id. invoice: what is due now on one of the
-     * buyer's invoices; send invoice_id. Value enum: "return_resolution".
-     */
-    "type": "return_resolution";
-})
-    & (({
-    /** Value enum: "return_resolution". */
-    "type": "return_resolution";
-    /**
-     * One of the buyer's return resolutions with a buyer payment pending on its replacement order.
-     * Another buyer's resolution, or an unknown one, returns 404 RESOURCE_NOT_FOUND. An open
-     * session with the same surface is reused and returned with 200. minLength: 1. Example:
-     * "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
-     */
-    "return_resolution_id": string;
-})
-    & (({
-    "invoice_id"?: never;
-}) & ({
-    "invoice_schedule_entry_id"?: never;
-})));
-/** Catalog lines to price for the customer named by the session. */
-export type CreateMePricePreviewRequest = {
-    /**
-     * Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: 1.
-     * maxItems: 100. [] (Value): {@link PricePreviewLineRequest}. One variant and quantity to
-     * price.
-     */
-    "line_items": Array<PricePreviewLineRequest>;
-};
-/** Catalog lines to price for the customer named by the session. */
-export type CreateMePricePreviewRequestInput = {
-    /**
-     * Catalog variant lines to price independently. Repeated variant IDs are allowed. minItems: 1.
-     * maxItems: 100. [] (Value): {@link PricePreviewLineRequestInput}. One variant and quantity to
-     * price.
-     */
-    "line_items": Array<PricePreviewLineRequestInput>;
-};
-/** The request body for: Preview subscription. */
-export type CreateMeSubscriptionPreviewRequest = ((CreateMeSubscriptionPreviewRequestDeliveryOptions)
-    | (CreateMeSubscriptionPreviewRequestNextRenewal)
-    | (CreateMeSubscriptionPreviewRequestPlanChange)
-    | (CreateSubscriptionPreviewRequestQuantityChange)
-    | (Record<string, unknown>));
-/** The `delivery_options` variant of `CreateMeSubscriptionPreviewRequest`. */
-export type CreateMeSubscriptionPreviewRequestDeliveryOptions = {
-    /**
-     * Address to evaluate each method against: one of the customer's saved addresses or a new
-     * address. Where to deliver a subscription: a saved customer address by ID, or a new address.
-     */
-    "destination"?: SubscriptionServiceLocationRequest;
-    /** Selects the delivery options preview. Value enum: "delivery_options". */
-    "mode": "delivery_options" | (string & {});
-    /**
-     * ID of the subscription to list delivery methods for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-};
-/** The `delivery_options` variant of `CreateMeSubscriptionPreviewRequest`. */
-export type CreateMeSubscriptionPreviewRequestDeliveryOptionsInput = {
-    /**
-     * Address to evaluate each method against: one of the customer's saved addresses or a new
-     * address. Where to deliver a subscription: a saved customer address by ID, or a new address.
-     */
-    "destination"?: SubscriptionDeliveryDestinationRequestInput;
-    /** Selects the delivery options preview. Value enum: "delivery_options". */
-    "mode": "delivery_options";
-    /**
-     * ID of the subscription to list delivery methods for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-};
-/** The request body for: Preview subscription. */
-export type CreateMeSubscriptionPreviewRequestInput = ((CreateMeSubscriptionPreviewRequestDeliveryOptionsInput)
-    | (CreateMeSubscriptionPreviewRequestNextRenewalInput)
-    | (CreateMeSubscriptionPreviewRequestPlanChangeInput)
-    | (CreateMeSubscriptionPreviewRequestQuantityChangeInput));
-/** The `next_renewal` variant of `CreateMeSubscriptionPreviewRequest`. */
-export type CreateMeSubscriptionPreviewRequestNextRenewal = ({
-    /**
-     * Proposed complete delivery preference, as accepted by subscription PATCH. Prices the next
-     * paid renewal as if this delivery were saved. A held delivery with
-     * remaining_prepaid_deliveries greater than zero is already paid: fixing it charges nothing,
-     * while this preview still prices the next paid cycle. Nothing is saved, no stock is reserved,
-     * and no rate is guaranteed. Refusals match PATCH. The delivery preference to set on a
-     * subscription: delivery method, type, destination, and recipient.
-     */
-    "delivery"?: SubscriptionDeliveryRequest;
-    /**
-     * Reject the quantity estimate if the subscription version has changed. Requires line_items.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Proposed quantities at the next renewal. Send line_items as in change-quantity. Omitted
-     * lines keep their quantities. minItems: 1. maxItems: 50. [] (Value): {@link
-     * SubscriptionQuantityChangeLineItemRequest}. Quantity for an existing subscription line.
-     */
-    "line_items"?: Array<SubscriptionQuantityChangeLineItemRequest>;
-    /** Selects the next renewal preview. Value enum: "next_renewal". */
-    "mode": "next_renewal" | (string & {});
-    /**
-     * ID of the subscription to preview the next renewal for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-    /**
-     * A proposed variant swap for one line item. The preview prices the next renewal as if the
-     * swap were saved, using the same checks and current price as a buyer line item update.
-     * Nothing is saved. Can't be combined with `delivery`. A proposed item swap for a buyer
-     * renewal preview: the subscription line item and the variant to price in its place.
-     */
-    "swap"?: SubscriptionSwapPreviewRequest;
-});
-/** The `next_renewal` variant of `CreateMeSubscriptionPreviewRequest`. */
-export type CreateMeSubscriptionPreviewRequestNextRenewalInput = ({
-    /**
-     * Proposed complete delivery preference, as accepted by subscription PATCH. Prices the next
-     * paid renewal as if this delivery were saved. A held delivery with
-     * remaining_prepaid_deliveries greater than zero is already paid: fixing it charges nothing,
-     * while this preview still prices the next paid cycle. Nothing is saved, no stock is reserved,
-     * and no rate is guaranteed. Refusals match PATCH. The delivery preference to set on a
-     * subscription: delivery method, type, destination, and recipient.
-     */
-    "delivery"?: SubscriptionDeliveryRequestInput;
-    /**
-     * Reject the quantity estimate if the subscription version has changed. Requires line_items.
-     * Format: uint64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * Proposed quantities at the next renewal. Send line_items as in change-quantity. Omitted
-     * lines keep their quantities. minItems: 1. maxItems: 50. [] (Value): {@link
-     * SubscriptionQuantityChangeLineItemRequestInput}. Quantity for an existing subscription line.
-     */
-    "line_items"?: Array<SubscriptionQuantityChangeLineItemRequestInput>;
-    /** Selects the next renewal preview. Value enum: "next_renewal". */
-    "mode": "next_renewal";
-    /**
-     * ID of the subscription to preview the next renewal for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-    /**
-     * A proposed variant swap for one line item. The preview prices the next renewal as if the
-     * swap were saved, using the same checks and current price as a buyer line item update.
-     * Nothing is saved. Can't be combined with `delivery`. A proposed item swap for a buyer
-     * renewal preview: the subscription line item and the variant to price in its place.
-     */
-    "swap"?: SubscriptionSwapPreviewRequestInput;
-})
-    & (({
-    "delivery"?: never;
-} | {
-    "line_items"?: never;
-})
-    & ({
-    "swap"?: never;
-} | {
-    "delivery"?: never;
-})
-    & ({
-    "swap"?: never;
-} | {
-    "line_items"?: never;
-}));
-/** The `plan_change` variant of `CreateMeSubscriptionPreviewRequest`. */
-export type CreateMeSubscriptionPreviewRequestPlanChange = ({
-    /**
-     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
-     * current interval if the target offers that pair, otherwise use the target plan's default
-     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly" | (string & {});
-    /**
-     * Required when billing_interval is sent; billing_interval is required when this field is
-     * sent. minimum: 1. maximum: 365.
-     */
-    "billing_interval_count"?: number;
-    /** The subscription change to preview. Value enum: "plan_change". */
-    "mode": "plan_change" | (string & {});
-    /**
-     * The buyer's subscription to preview a plan change for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-    /**
-     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id": string;
-});
-/** The `plan_change` variant of `CreateMeSubscriptionPreviewRequest`. */
-export type CreateMeSubscriptionPreviewRequestPlanChangeInput = ({
-    /**
-     * Send with billing_interval_count to choose a target plan option. Omit both to keep the
-     * current interval if the target offers that pair, otherwise use the target plan's default
-     * interval and count. Value enum: "daily", "weekly", "monthly", "yearly".
-     */
-    "billing_interval"?: "daily" | "weekly" | "monthly" | "yearly";
-    /**
-     * Required when billing_interval is sent; billing_interval is required when this field is
-     * sent. minimum: 1. maximum: 365.
-     */
-    "billing_interval_count"?: number;
-    /** The subscription change to preview. Value enum: "plan_change". */
-    "mode": "plan_change";
-    /**
-     * The buyer's subscription to preview a plan change for. minLength: 1. pattern:
-     * ^sub_[0-9A-HJKMNP-TV-Z]{26}$. Example: "sub_01KEZF7C00BVRE8YDBXQB74BBM".
-     */
-    "subscription_id": string;
-    /**
-     * The target subscription plan. minLength: 1. pattern: ^plan_[0-9A-HJKMNP-TV-Z]{26}$. Example:
-     * "plan_01KEZF7C004CY5ZR33XST2AASV".
-     */
-    "subscription_plan_id": string;
-});

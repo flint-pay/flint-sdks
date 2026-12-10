@@ -10,7 +10,7 @@ Response model.
 | --- | --- | --- | --- |
 | `amount_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Discount amount before limits apply, such as 20% of $100 resolving to $20. |
 | `applied_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Amount the discount took off. It is less than `amount_money` when a limit applies, such as a discount that would take the order below zero. |
-| `customer_facing_name` | Optional | string or null | Name the buyer sees for the discount. `customer_facing_name`: [declared alternatives](../models/InvoiceDiscountPreviousAttributes.md#invoicediscountpreviousattributescustomer_facing_name). |
+| `customer_facing_name` | Optional | string or null | Name the buyer sees for the discount. `customer_facing_name`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdiscounts-variant-1-fields-1customer_facing_name). |
 | `discount_class` | Optional | string or null | Which part of the order the discount reduces. Values: `"order"`, `"line_item"`. `discount_class`: [declared alternatives](../models/InvoiceDiscountPreviousAttributes.md#invoicediscountpreviousattributesdiscount_class). |
 | `promotion_code` | Optional | string or null | Promotion code used to create this discount. Present only when `source` is `promotion` and a code was used. `promotion_code`: [declared alternatives](../models/InvoiceDiscountPreviousAttributes.md#invoicediscountpreviousattributespromotion_code). |
 | `promotion_id` | Optional | string or null | ID of the promotion that supplied this discount. Absent for a manual discount. `promotion_id`: [declared alternatives](../models/InvoiceDiscountPreviousAttributes.md#invoicediscountpreviousattributespromotion_id). |
@@ -18,17 +18,7 @@ Response model.
 
 ### InvoiceDiscountPreviousAttributes.customer_facing_name
 
-### InvoiceDiscountPreviousAttributes.customer_facing_name variant 1
-
-anyOf variant 1: Name the buyer sees for the discount..
-
-- Value shape: string. Name the buyer sees for the discount. 
-
-### InvoiceDiscountPreviousAttributes.customer_facing_name variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Name the buyer sees for the discount. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.discounts variant 1.[] fields 1.customer_facing_name](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesdiscounts-variant-1-fields-1customer_facing_name).
 
 ### InvoiceDiscountPreviousAttributes.discount_class
 

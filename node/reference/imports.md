@@ -208,7 +208,7 @@ const result = await client.imports.createEntries("imp_01KEZF7C001SNC628JC5FXZ3K
 
 ### imports.get
 
-Returns the current status and counts. Queued and processing imports include Retry-After with a value of 2.
+Returns the current status and counts. Queued imports, processing imports, and imports with removal in progress include Retry-After with a value of 2.
 
 `GET /v1/imports/{import_id}`
 
@@ -334,6 +334,7 @@ Signature: `listEntries(import_id: InputValue<string>, params?: ImportsListEntri
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
 | `status` | Optional | Array of string or string | Return entries in any of these statuses. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"pending"`, `"succeeded"`, `"failed"`, `"canceled"`. Values: `"pending"`, `"succeeded"`, `"failed"`, `"canceled"`. |
 | `outcome` | Optional | Array of string or string | Return entries with any of these outcomes. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"created"`, `"existing"`. Values: `"created"`, `"existing"`. |
+| `removal_status` | Optional | Array of string or string | Return entries with any of these removal results. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"removed"`, `"kept"`. Values: `"removed"`, `"kept"`. |
 | `key` | Optional | string | Match the source key byte for byte. minLength: `1`. maxLength: `255`. |
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
@@ -375,6 +376,60 @@ const result = await client.imports.listEntries("imp_01KEZF7C001SNC628JC5FXZ3KT"
 ```
 
 [Complete runnable example](../examples/imports-listEntries.mjs)
+
+### imports.removeRecords
+
+Starts removal from a completed or canceled product or customer import. Flint archives eligible products and approves eligible customers for erasure without emailing buyers. Customers with payment profiles and records with commerce history or other blockers stay. Poll GET /v1/imports/{import_id} until removal_status is completed, then filter the entries by removal_status to inspect the results. Calling during removal returns the current progress. Call again after it completes to recheck kept records.
+
+`POST /v1/imports/{import_id}/remove-records`
+
+Signature: `removeRecords(import_id: InputValue<string>, params?: ImportsRemoveRecordsParams, options?: RequestOptions<"merchant">)`
+
+#### Request fields
+
+Field definitions: [shared fields](#request-fields).
+
+Body shape: object.
+
+#### Response
+
+Returned payload: [Import](../models/Import.md#import).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 409 | ConflictError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 503 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Idempotent: key automatic, [At least 24 hours. A retry with the same key and request within that window returns the original result instead of repeating it; afterwards the key may run as a new request retention](../RUNTIME.md#idempotency).
+
+Authentication modes: `merchant`. [Credential setup](../RUNTIME.md#authentication).
+
+#### Example
+
+```typescript
+// Persist this key with the action before sending; reuse it for every resubmission.
+const idempotencyKey = crypto.randomUUID();
+
+const result = await client.imports.removeRecords("imp_01KEZF7C001SNC628JC5FXZ3KT", undefined, { idempotencyKey: idempotencyKey });
+```
+
+[Complete runnable example](../examples/imports-removeRecords.mjs)
 
 ### imports.start
 

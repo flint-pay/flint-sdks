@@ -32,7 +32,7 @@ anyOf variant 2.
 | `bundle_component_id` | Optional | string or null | ID of the bundle component this demand comes from. Present only on a line item that sells a bundle. `bundle_component_id`: [declared alternatives](../models/LineItemInventorySnapshotPreviousAttributes.md#lineiteminventorysnapshotpreviousattributesdemands-variant-1-fields-1bundle_component_id). |
 | `component_snapshot_id` | Optional | string or null | Identifier of the bundle component as it was frozen on the line item. Present only when the bundle component has one. Inventory reservations for the demand use it in place of `bundle_component_id`. `component_snapshot_id`: [declared alternatives](../models/LineItemInventorySnapshotPreviousAttributes.md#lineiteminventorysnapshotpreviousattributesdemands-variant-1-fields-1component_snapshot_id). |
 | `inventory_item_id` | Optional | string or null | ID of the inventory item each unit of the line item uses. `inventory_item_id`: [declared alternatives](../models/LineItemInventorySnapshotPreviousAttributes.md#lineiteminventorysnapshotpreviousattributesdemands-variant-1-fields-1inventory_item_id). |
-| `quantity_per_line_item_unit` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `quantity_per_line_item_unit`: [declared alternatives](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity). |
+| `quantity_per_line_item_unit` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `quantity_per_line_item_unit`: [declared alternatives](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity). |
 
 ### LineItemInventorySnapshotPreviousAttributes.demands variant 1.[] fields 1.bundle_component_id
 
@@ -78,7 +78,7 @@ anyOf variant 2.
 
 ### LineItemInventorySnapshotPreviousAttributes.demands variant 1.[] fields 1.quantity_per_line_item_unit
 
-Declared alternatives: [MerchantBillingInvoiceIssuedEvent.data fields 1.previous_attributes.line_items variant 1.[] fields 1.quantity](../models/MerchantBillingInvoiceIssuedEvent.md#merchantbillinginvoiceissuedeventdata-fields-1previous_attributesline_items-variant-1-fields-1quantity).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.delivery variant 1.choice_groups variant 1.[] fields 1.line_items variant 1.[] fields 1.quantity](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesdelivery-variant-1choice_groups-variant-1-fields-1line_items-variant-1-fields-1quantity).
 
 ### LineItemInventorySnapshotPreviousAttributes.inventory_tracking
 

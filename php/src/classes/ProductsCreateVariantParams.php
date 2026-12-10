@@ -5,6 +5,7 @@ namespace Flint;
  * @property-read string $barcode
  * @property-read array{'amount': string, 'currency': string}|object|null $compare_at_price_money
  * @property-read string $delivery_profile_id
+ * @property-read string|null $digital_delivery_url
  * @property-read string $external_reference_id
  * @property-read GiftCardProductConfigurationRequestInput|array<array-key, mixed>|\stdClass $gift_card_configuration
  * @property-read list<ImageRequestInput|array<array-key, mixed>|\stdClass> $images
@@ -27,7 +28,7 @@ namespace Flint;
  * @property-read WeightRequestInput|array<array-key, mixed>|\stdClass $unit_weight
  * Presence-aware input; omitted fields throw when accessed. */
 final class ProductsCreateVariantParams extends Model {
-    /** @param array{'barcode'?: string, 'compare_at_price_money'?: array{'amount': string, 'currency': string}|object|null, 'delivery_profile_id'?: string, 'external_reference_id'?: string, 'gift_card_configuration'?: GiftCardProductConfigurationRequestInput|array<array-key, mixed>|\stdClass, 'images'?: list<ImageRequestInput|array<array-key, mixed>|\stdClass>, 'inventory_item'?: InventoryItemCreateRequestInput|array<array-key, mixed>|\stdClass, 'inventory_item_id'?: string, 'license_key_configuration'?: array{'activation_limit'?: int|null, 'email_delivery_enabled'?: bool, 'key_prefix'?: string, 'source': string, 'validity_period_days'?: int|null}|object|array{'activation_limit'?: int|null, 'email_delivery_enabled'?: bool, 'license_key_pool_id': string, 'source': string, 'validity_period_days'?: int|null}|object|null, 'line_item_tax_category'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'modifier_set_id'?: string|null, 'name'?: string, 'position'?: int, 'quantity_price_breaks'?: list<QuantityPriceBreakRequestInput|array<array-key, mixed>|\stdClass>, 'release_date'?: string|null, 'selected_options'?: list<ProductVariantSelectedOptionRequestInput|array<array-key, mixed>|\stdClass>, 'sku'?: string, 'status'?: string, 'taxable'?: bool, 'unit_dimensions'?: DimensionsRequestInput|array<array-key, mixed>|\stdClass, 'unit_price_money': array{'amount': string, 'currency': string}|object, 'unit_weight'?: WeightRequestInput|array<array-key, mixed>|\stdClass, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'barcode'?: string, 'compare_at_price_money'?: array{'amount': string, 'currency': string}|object|null, 'delivery_profile_id'?: string, 'digital_delivery_url'?: string|null, 'external_reference_id'?: string, 'gift_card_configuration'?: GiftCardProductConfigurationRequestInput|array<array-key, mixed>|\stdClass, 'images'?: list<ImageRequestInput|array<array-key, mixed>|\stdClass>, 'inventory_item'?: InventoryItemCreateRequestInput|array<array-key, mixed>|\stdClass, 'inventory_item_id'?: string, 'license_key_configuration'?: array{'activation_limit'?: int|null, 'email_delivery_enabled'?: bool, 'key_prefix'?: string, 'source': string, 'validity_period_days'?: int|null}|object|array{'activation_limit'?: int|null, 'email_delivery_enabled'?: bool, 'license_key_pool_id': string, 'source': string, 'validity_period_days'?: int|null}|object|null, 'line_item_tax_category'?: string, 'metadata'?: MetadataRequestInput|array<array-key, mixed>|\stdClass, 'modifier_set_id'?: string|null, 'name'?: string, 'position'?: int, 'quantity_price_breaks'?: list<QuantityPriceBreakRequestInput|array<array-key, mixed>|\stdClass>, 'release_date'?: string|null, 'selected_options'?: list<ProductVariantSelectedOptionRequestInput|array<array-key, mixed>|\stdClass>, 'sku'?: string, 'status'?: string, 'taxable'?: bool, 'unit_dimensions'?: DimensionsRequestInput|array<array-key, mixed>|\stdClass, 'unit_price_money': array{'amount': string, 'currency': string}|object, 'unit_weight'?: WeightRequestInput|array<array-key, mixed>|\stdClass, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ProductsCreateVariantParams')); }
     /** Barcode assigned to this sellable item. minLength: 1. maxLength: 100.
      * @return string
@@ -47,6 +48,12 @@ final class ProductsCreateVariantParams extends Model {
      */
     public function getDeliveryProfileId(): string { return $this->get('delivery_profile_id'); }
     public function hasDeliveryProfileId(): bool { return $this->has('delivery_profile_id'); }
+    /** HTTPS link buyers receive once their order is paid. Omit or send null for no link. Format: uri. minLength: 1. maxLength: 2048. Example: "https://downloads.example.com/guide.pdf".
+     * @return string|null
+     * @throws SdkError When digital_delivery_url is omitted; use hasDigitalDeliveryUrl() or valueOrDefault().
+     */
+    public function getDigitalDeliveryUrl(): string|null { return $this->get('digital_delivery_url'); }
+    public function hasDigitalDeliveryUrl(): bool { return $this->has('digital_delivery_url'); }
     /** Caller-owned identifier for this resource in an external system. minLength: 1. maxLength: 255. Example: "warehouse-1842".
      * @return string
      * @throws SdkError When external_reference_id is omitted; use hasExternalReferenceId() or valueOrDefault().

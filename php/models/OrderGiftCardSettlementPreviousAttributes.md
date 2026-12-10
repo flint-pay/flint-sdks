@@ -12,7 +12,7 @@ Response model.
 | `created_at` | Optional | string or null | RFC3339 timestamp. `created_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `gift_card_id` | Optional | string or null | ID of the gift card the redemption spent. `gift_card_id`: [declared alternatives](../models/OrderGiftCardSettlementPreviousAttributes.md#ordergiftcardsettlementpreviousattributesgift_card_id). |
 | `gift_card_redemption_id` | Optional | string or null | ID of the redemption that posted the spend. `gift_card_redemption_id`: [declared alternatives](../models/OrderGiftCardSettlementPreviousAttributes.md#ordergiftcardsettlementpreviousattributesgift_card_redemption_id). |
-| `last4` | Optional | string or null | Last four characters of the code that paid. It stays the same if the gift card's code is later replaced. `last4`: [declared alternatives](../models/OrderGiftCardSettlementPreviousAttributes.md#ordergiftcardsettlementpreviousattributeslast4). |
+| `last4` | Optional | string or null | Last four characters of the code that paid. It stays the same if the gift card's code is later replaced. `last4`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesgift_card_settlements-variant-1-fields-1last4). |
 | `tip_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The part of the redemption that paid a tip. |
 
 ### OrderGiftCardSettlementPreviousAttributes.created_at
@@ -49,15 +49,5 @@ anyOf variant 2.
 
 ### OrderGiftCardSettlementPreviousAttributes.last4
 
-### OrderGiftCardSettlementPreviousAttributes.last4 variant 1
-
-anyOf variant 1: Last four characters of the code that paid. It stays the same if the gift card's code is later replaced..
-
-- Value shape: string. Last four characters of the code that paid. It stays the same if the gift card's code is later replaced. 
-
-### OrderGiftCardSettlementPreviousAttributes.last4 variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Last four characters of the code that paid. It stays the same if the gift card's code is later replaced. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.gift_card_settlements variant 1.[] fields 1.last4](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesgift_card_settlements-variant-1-fields-1last4).
 

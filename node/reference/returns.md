@@ -210,7 +210,7 @@ const result = await client.returns.complete("ret_01KEZF7C00PG93650ZKVQNGF7X", u
 
 ### returns.create
 
-Create a requested Return. Every line needs the return_reason_id of an active reason. With an API key, a Return that no policy matches stays available for merchant review rather than failing creation.
+Create a requested Return. Every line needs the return_reason_id of an active reason. With an API key, a Return that no policy matches stays available for merchant review rather than failing creation. Triggering a policy's automatic refund or store credit requires commerce.refunds.write.
 
 `POST /v1/returns`
 
@@ -340,7 +340,7 @@ const result = await client.returns.createAccessLink("ret_01KEZF7C00PG93650ZKVQN
 
 ### returns.createLineItem
 
-Add a line item to a requested Return. The response is the updated Return, not the new line.
+Add a line item to a requested Return. The response is the updated Return, not the new line. Triggering a policy's automatic refund or store credit requires commerce.refunds.write.
 
 `POST /v1/returns/{return_id}/line-items`
 
@@ -409,7 +409,7 @@ const result = await client.returns.createLineItem("ret_01KEZF7C00PG93650ZKVQNGF
 
 ### returns.decide
 
-Record one decision for every requested line atomically, then open the Return. To defer a line, decline its quantity or remove it with DELETE /v1/returns/{return_id}/line-items/{return_line_item_id} and open a separate Return for it. Omit completion_mode to use the shared pinned policy mode, or automatic when none sets a mode; disagreeing policies require an explicit completion_mode. completion_blockers reports uncovered approved quantity as resolution_not_selected alongside blockers for unfinished resolutions. Start from each buildable pinned policy proposal or the no-policy defaults, replace every supplied decision field, fill release_timing, and validate the result. When an automatic refund can no longer run through the original payment's provider, the request fails with `ACTION_NOT_ALLOWED`; send automatic_resolution_type as null to resolve manually, or choose no_monetary_action.
+Record one decision for every requested line atomically, then open the Return. To defer a line, decline its quantity or remove it with DELETE /v1/returns/{return_id}/line-items/{return_line_item_id} and open a separate Return for it. Omit completion_mode to use the shared pinned policy mode, or automatic when none sets a mode; disagreeing policies require an explicit completion_mode. completion_blockers reports uncovered approved quantity as resolution_not_selected alongside blockers for unfinished resolutions. Start from each buildable pinned policy proposal or the no-policy defaults, replace every supplied decision field, fill release_timing, and validate the result. An approved line with an automatic refund or store_credit outcome also requires commerce.refunds.write, including an outcome inherited from a pinned policy. When an automatic refund can no longer run through the original payment's provider, the request fails with `ACTION_NOT_ALLOWED`; send automatic_resolution_type as null to resolve manually, or choose no_monetary_action.
 
 `POST /v1/returns/{return_id}/decide`
 
@@ -479,7 +479,7 @@ const result = await client.returns.decide("ret_00000000000000000000000000", {li
 
 ### returns.deleteLineItem
 
-Remove a line item from a requested Return. Send optional expected_version as one query parameter to fence against the parent Return version. The response is the updated Return.
+Remove a line item from a requested Return. Send optional expected_version as one query parameter to fence against the parent Return version. The response is the updated Return. Triggering a policy's automatic refund or store credit requires commerce.refunds.write.
 
 `DELETE /v1/returns/{return_id}/line-items/{return_line_item_id}`
 
@@ -713,7 +713,7 @@ Signature: `list(params?: ReturnsListParams, options?: _SdkWithoutIdempotency<Re
 | `status` | Optional | Array of string or string | Filter by status. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"requested"`, `"open"`, `"completed"`, `"declined"`, `"canceled"`. Values: `"requested"`, `"open"`, `"completed"`, `"declined"`, `"canceled"`. |
 | `updated_after` | Optional | string | Inclusive lower bound on updated_at. Format: `date-time`. |
 | `updated_before` | Optional | string | Exclusive upper bound on updated_at. Format: `date-time`. |
-| `work_type` | Optional | Array of string or string | Filter by work type. Matches only returns that are still requested or open. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"decision"`, `"handoff"`, `"receipt"`, `"inspection"`, `"disposition"`, `"resolution"`, `"exception"`. Values: `"decision"`, `"handoff"`, `"receipt"`, `"inspection"`, `"disposition"`, `"resolution"`, `"exception"`. |
+| `work_type` | Optional | Array of string or string | Filter by work type. Matches only returns that are still requested or open. The resolution filter excludes a return with unfinished resolutions when every approved, uncanceled unit is allocated and each unfinished resolution is confirmed and can proceed after handoff, receipt, or inspection alone. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"decision"`, `"handoff"`, `"receipt"`, `"inspection"`, `"disposition"`, `"resolution"`, `"exception"`. Values: `"decision"`, `"handoff"`, `"receipt"`, `"inspection"`, `"disposition"`, `"resolution"`, `"exception"`. |
 | `expand` | Optional | Array of string or string | Include related objects in the response. Supported expansions: customer, order. Include the requested related resources using scoped batch reads for this page. Each relationship requires its existing target read scopes. Expansion changes the representation without changing pagination tokens. Limits: at most 10 unique expand paths per request. Items values: `"customer"`, `"order"`. Values: `"customer"`, `"order"`. |
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
@@ -941,7 +941,7 @@ const result = await client.returns.listLineItems("ret_01KEZF7C00PG93650ZKVQNGF7
 
 ### returns.process
 
-Record decisions, receipts, inspections, dispositions, and resolutions for an existing requested or open Return in one request. On a requested Return, send one decision for every requested line; missing decisions fail with `ACTION_NOT_ALLOWED` and reason `status_not_reached`. Omit completion_mode to use the shared pinned policy mode, or automatic when none sets a mode; disagreeing policies require an explicit completion_mode. On an open Return, omit decision and completion_mode to keep committed values, or send those values unchanged; changed values fail with `ACTION_NOT_ALLOWED` and reason `field_locked`. completion_blockers includes resolution_not_selected for any uncovered approved quantity alongside blockers for unfinished resolutions. A line can be processed here only while it has no receipt, inspection, disposition, or resolution; otherwise ACTION_NOT_ALLOWED has reason unsupported_state and param line_items[i].return_line_item_id. A receipt location that differs from a line's committed location fails with ACTION_NOT_ALLOWED, reason field_locked, and param receipt.receiving_location_id. Missing receipt or receipt.receiving_location_id fails with INVALID_REQUEST and detail REQUIRED. For each line, received_quantity must equal its committed return_required_quantity. Send inspection exactly when the line requires inspection, with acceptance_status accepted. Refunds, payments, replacement orders, and inventory updates complete asynchronously. expected_version is optional and checked only when sent. If the Return has changed since that version, the request fails with VERSION_CONFLICT. When an automatic refund can no longer run through the original payment's provider, the request fails with `ACTION_NOT_ALLOWED`; on a decision, send automatic_resolution_type as null to resolve manually; on a resolution, choose another resolution_type, such as no_monetary_action, and reimburse the buyer another way. Requires an idempotency key and all three scopes: commerce.returns.write, commerce.returns.operations.write, and commerce.returns.resolutions.write.
+Record decisions, receipts, inspections, dispositions, and resolutions for an existing requested or open Return in one request. On a requested Return, send one decision for every requested line; missing decisions fail with `ACTION_NOT_ALLOWED` and reason `status_not_reached`. Omit completion_mode to use the shared pinned policy mode, or automatic when none sets a mode; disagreeing policies require an explicit completion_mode. On an open Return, omit decision and completion_mode to keep committed values, or send those values unchanged; changed values fail with `ACTION_NOT_ALLOWED` and reason `field_locked`. completion_blockers includes resolution_not_selected for any uncovered approved quantity alongside blockers for unfinished resolutions. A line can be processed here only while it has no receipt, inspection, disposition, or resolution; otherwise ACTION_NOT_ALLOWED has reason unsupported_state and param line_items[i].return_line_item_id. A receipt location that differs from a line's committed location fails with ACTION_NOT_ALLOWED, reason field_locked, and param receipt.receiving_location_id. Missing receipt or receipt.receiving_location_id fails with INVALID_REQUEST and detail REQUIRED. For each line, received_quantity must equal its committed return_required_quantity. Send inspection exactly when the line requires inspection, with acceptance_status accepted. Refunds, payments, replacement orders, and inventory updates complete asynchronously. expected_version is optional and checked only when sent. If the Return has changed since that version, the request fails with VERSION_CONFLICT. When an automatic refund can no longer run through the original payment's provider, the request fails with `ACTION_NOT_ALLOWED`; on a decision, send automatic_resolution_type as null to resolve manually; on a resolution, choose another resolution_type, such as no_monetary_action, and reimburse the buyer another way. Requires an idempotency key and all three scopes: commerce.returns.write, commerce.returns.operations.write, and commerce.returns.resolutions.write. An automatic refund or store_credit outcome in a new decision, including one inherited from a pinned policy, or an inline resolution that is a refund, store_credit, or pays out to the buyer, also requires commerce.refunds.write.
 
 `POST /v1/returns/{return_id}/process`
 
@@ -1148,7 +1148,7 @@ const result = await client.returns.update("ret_01ARZ3NDEKTSV4RRFFQ69G5FAV", {ex
 
 ### returns.updateLineItem
 
-Update a requested Return line item. Send null to clear buyer_note, requested_resolution_type, or requested_variant. Send requested_variant as null when changing the requested outcome away from exchange on a line with a requested variant. The response is the updated Return.
+Update a requested Return line item. Send null to clear buyer_note, requested_resolution_type, or requested_variant. Send requested_variant as null when changing the requested outcome away from exchange on a line with a requested variant. The response is the updated Return. Triggering a policy's automatic refund or store credit requires commerce.refunds.write.
 
 `PATCH /v1/returns/{return_id}/line-items/{return_line_item_id}`
 
@@ -1229,7 +1229,7 @@ const result = await client.returns.updateLineItem("ret_01ARZ3NDEKTSV4RRFFQ69G5F
 
 ### returns.waiveLineItemInspection
 
-Waive the inspection requirement on a Return line item so received quantity can be dispositioned and resolved without an inspection observation. Received quantity on a waived line satisfies after_inspection release timing.
+Waive the inspection requirement on a Return line item so received quantity can be dispositioned and resolved without an inspection observation. Received quantity on a waived line satisfies after_inspection release timing. Waiving inspection that gates a payout requires commerce.refunds.write.
 
 `POST /v1/returns/{return_id}/line-items/{return_line_item_id}/waive-inspection`
 

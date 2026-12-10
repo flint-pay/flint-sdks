@@ -9,6 +9,8 @@ namespace Flint;
  * @property-read string $customer_id
  * @property-read string|null $decided_at
  * @property-read string|null $decision_reason
+ * @property-read ?string $failure_code
+ * @property-read ?string $failure_message
  * @property-read list<string> $removed_payment_method_ids
  * @property-read string $requested_at
  * @property-read string|null $requested_by
@@ -19,14 +21,14 @@ namespace Flint;
  * @property-read list<string> $supported_actions
  * Presence-aware response; omitted optional fields return null. */
 final class CustomerDeletionRequest extends Model {
-    /** @param array{'blocking_resource_count'?: int, 'blocking_resources'?: list<mixed>, 'canceled_subscription_ids': list<string>, 'customer_deletion_request_id': string, 'customer_id': string, 'decided_at': string|null, 'decision_reason': string|null, 'removed_payment_method_ids': list<string>, 'requested_at': string, 'requested_by': string|null, 'resolved_at'?: string, 'response_due_at': string, 'retention_policy': string, 'status': string, 'supported_actions': list<string>, ...}|object $values */
+    /** @param array{'blocking_resource_count'?: int, 'blocking_resources'?: list<mixed>, 'canceled_subscription_ids': list<string>, 'customer_deletion_request_id': string, 'customer_id': string, 'decided_at': string|null, 'decision_reason': string|null, 'failure_code'?: string, 'failure_message'?: string, 'removed_payment_method_ids': list<string>, 'requested_at': string, 'requested_by': string|null, 'resolved_at'?: string, 'response_due_at': string, 'retention_policy': string, 'status': string, 'supported_actions': list<string>, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CustomerDeletionRequest')); }
-    /** Total resources currently preventing approval, including resources beyond the blocking_resources cap. Present only for pending_review, including zero when nothing blocks approval. Computed at read time using the same rule as approval. Format: int64. minimum: 0.
+    /** Total resources currently blocking deletion, including resources beyond the blocking_resources cap. Included when reading a pending_review or failed request, with zero when there are no blockers. Format: int64. minimum: 0.
      * @return ?int
      */
     public function getBlockingResourceCount(): ?int { return $this->get('blocking_resource_count'); }
     public function hasBlockingResourceCount(): bool { return $this->has('blocking_resource_count'); }
-    /** Resources currently preventing approval, computed when the request is read. Present only for pending_review, including an empty array when nothing blocks approval. Uses the same references as RESOURCE_IN_USE: non-canceled subscriptions and active or pending payment methods, ordered by resource_type then resource_id, capped at 25 of each type. List the customer's subscriptions and payment methods for the remaining resources when blocking_resource_count exceeds this array's length. Approval rechecks the blockers; cancel_subscriptions and remove_payment_methods can clear the matching resources before erasure. [] (Value): {@see ErrorResourceReference}. A reference to a public resource named in an error, with its type, ID, and current status when available.
+    /** Current non-canceled subscriptions and active or pending payment methods, ordered by resource_type then resource_id and capped at 25 of each type. Included when reading a pending_review or failed request, with an empty array when there are no blockers. List the customer's subscriptions and payment methods to find the remaining resources when blocking_resource_count exceeds this array's length. Approval rechecks the blockers. Saved cascade options can clear matching resources before erasure. [] (Value): {@see ErrorResourceReference}. A reference to a public resource named in an error, with its type, ID, and current status when available.
      * @return ?list<ErrorResourceReference>
      */
     public function getBlockingResources(): ?array { return $this->get('blocking_resources'); }
@@ -56,6 +58,16 @@ final class CustomerDeletionRequest extends Model {
      */
     public function getDecisionReason(): string|null { return $this->get('decision_reason'); }
     public function hasDecisionReason(): bool { return $this->has('decision_reason'); }
+    /** Machine-readable reason the deletion failed. Present only when status is failed. A failure without a more specific reason uses processing_failed. Value enum: "blocking_resources_added", "payment_method_removal_failed", "payment_provider_deletion_failed", "processing_failed", "subscription_cancellation_failed".
+     * @return ?string
+     */
+    public function getFailureCode(): ?string { return $this->get('failure_code'); }
+    public function hasFailureCode(): bool { return $this->has('failure_code'); }
+    /** Flint's explanation and recovery instructions for failure_code. Present only when status is failed.
+     * @return ?string
+     */
+    public function getFailureMessage(): ?string { return $this->get('failure_message'); }
+    public function hasFailureMessage(): bool { return $this->has('failure_message'); }
     /** Payment method IDs whose archival completed for this request, sorted by ID. Empty when none have completed. Read the request again while processing to see progress. [] (Value): string.
      * @return list<string>
      */
@@ -66,7 +78,7 @@ final class CustomerDeletionRequest extends Model {
      */
     public function getRequestedAt(): string { return $this->get('requested_at'); }
     public function hasRequestedAt(): bool { return $this->has('requested_at'); }
-    /** Who opened the request: buyer from the buyer account, or merchant on the buyer's behalf. `null` when the source of a pre-existing request cannot be determined. Value enum: "buyer", "merchant", null.
+    /** Who opened the request. Import removal opens a request with requested_by set to import. `null` when the source of a pre-existing request cannot be determined. Value enum: "buyer", "merchant", "import", null.
      * @return string|null
      */
     public function getRequestedBy(): string|null { return $this->get('requested_by'); }

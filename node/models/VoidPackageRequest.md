@@ -21,7 +21,7 @@ anyOf AcceptFulfillmentRequest: Declared schema AcceptFulfillmentRequest. Accept
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
+- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
 ### VoidPackageRequest variant 2
@@ -30,7 +30,7 @@ anyOf CancelFulfillmentRequest: Declared schema CancelFulfillmentRequest. Cancel
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
+- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
 ### VoidPackageRequest variant 3
@@ -39,7 +39,7 @@ anyOf MarkFulfillmentPackedRequest: Declared schema MarkFulfillmentPackedRequest
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
+- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
 ### VoidPackageRequest variant 4
@@ -48,7 +48,7 @@ anyOf MarkFulfillmentPickedRequest: Declared schema MarkFulfillmentPickedRequest
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
+- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
 ### VoidPackageRequest variant 5
@@ -57,7 +57,7 @@ anyOf MarkFulfillmentPreparingRequest: Declared schema MarkFulfillmentPreparingR
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
+- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
 ### VoidPackageRequest variant 6
@@ -66,7 +66,7 @@ anyOf MarkFulfillmentReadyRequest: Declared schema MarkFulfillmentReadyRequest. 
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
+- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
 ### VoidPackageRequest variant 7
@@ -75,7 +75,7 @@ anyOf MarkPackageExceptionRequest: Declared schema MarkPackageExceptionRequest. 
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
+- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp on or after the order's creation time.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
 ### VoidPackageRequest variant 8
@@ -84,7 +84,7 @@ anyOf MarkPackagePackedRequest: Declared schema MarkPackagePackedRequest. Record
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp.
+- Constraints for `occurred_at`: When the carrier scan or package action occurred, as an RFC 3339 timestamp on or after the order's creation time.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
 ### VoidPackageRequest variant 9
@@ -93,7 +93,7 @@ anyOf StartFulfillmentRequest: Declared schema StartFulfillmentRequest. Starts f
 
 - Constraints for `buyer_notification_behavior`: Whether to send or suppress the buyer notification for this action. Values: `"send"`, `"suppress"`.
 - Constraints for `expected_version`: Resource version the caller last read.
-- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence.
+- Constraints for `occurred_at`: When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation.
 - Constraints for `reason_message`: Your internal note explaining this transition. Not included in buyer emails. minLength: `1`. maxLength: `500`.
 
 ### VoidPackageRequest variant 10

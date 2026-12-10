@@ -77,7 +77,7 @@ Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.defau
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.email
 
-Declared alternatives: [ExpandedCustomerSummaryPreviousAttributes.email](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributesemail).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.customer variant 1.email](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributescustomer-variant-1email).
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
@@ -101,11 +101,11 @@ Declared alternatives: [ApiKeyRevokedEvent.data fields 1.previous_attributes.mer
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.metadata
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.metadata](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.metadata](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata).
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.name
 
-Declared alternatives: [ExpandedCustomerSummaryPreviousAttributes.name](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributesname).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.customer variant 1.name](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributescustomer-variant-1name).
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.origin
 
@@ -113,11 +113,15 @@ Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.origi
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.phone
 
-Declared alternatives: [ExpandedCustomerSummaryPreviousAttributes.phone](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributesphone).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.customer variant 1.phone](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributescustomer-variant-1phone).
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.price_list_id
 
 Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.price_list_id](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributesprice_list_id).
+
+### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.purchases
+
+Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.purchases](../models/CustomerUpdatedMerchantEventDataPreviousAttributes.md#customerupdatedmerchanteventdatapreviousattributespurchases).
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.receivables
 
@@ -133,7 +137,7 @@ Declared alternatives: [CustomerUpdatedMerchantEventDataPreviousAttributes.shipp
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.status
 
-Declared alternatives: [ExpandedCustomerSummaryPreviousAttributes.status](../models/ExpandedCustomerSummaryPreviousAttributes.md#expandedcustomersummarypreviousattributesstatus).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.customer variant 1.status](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributescustomer-variant-1status).
 
 ### CustomerUpdatedMerchantEvent.data fields 1.previous_attributes.tax_exempt
 

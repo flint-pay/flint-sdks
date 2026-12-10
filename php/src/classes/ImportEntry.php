@@ -9,14 +9,15 @@ namespace Flint;
  * @property-read ?string $outcome
  * @property-read int $position
  * @property-read ?string $processed_at
+ * @property-read ImportEntryRemoval|null $removal
  * @property-read ?ImportEntryResource $resource
  * @property-read string|null $source_reference
  * @property-read string $status
  * Presence-aware response; omitted optional fields return null. */
 final class ImportEntry extends Model {
-    /** @param array{'error'?: mixed, 'import_entry_id': string, 'import_id': string, 'key': string, 'outcome'?: string, 'position': int, 'processed_at'?: string, 'resource'?: mixed, 'source_reference': string|null, 'status': string, ...}|object $values */
+    /** @param array{'error'?: mixed, 'import_entry_id': string, 'import_id': string, 'key': string, 'outcome'?: string, 'position': int, 'processed_at'?: string, 'removal': mixed, 'resource'?: mixed, 'source_reference': string|null, 'status': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ImportEntry')); }
-    /** The error that prevented this entry from succeeding. The public error for one failed import entry.
+    /** The error that prevented this entry from succeeding. The error for a failed import entry or a record kept during removal.
      * @return ?ImportEntryError
      */
     public function getError(): ?ImportEntryError { return $this->get('error'); }
@@ -51,6 +52,11 @@ final class ImportEntry extends Model {
      */
     public function getProcessedAt(): ?string { return $this->get('processed_at'); }
     public function hasProcessedAt(): bool { return $this->has('processed_at'); }
+    /** The record removal result. Null when Flint has yet to check the entry. anyOf[1] (Value): {@see ImportEntryRemoval}. The result of checking a record for removal. anyOf[2] (Value): null.
+     * @return ImportEntryRemoval|null
+     */
+    public function getRemoval(): ImportEntryRemoval|null { return $this->get('removal'); }
+    public function hasRemoval(): bool { return $this->has('removal'); }
     /** The record this entry created or matched. Can also be present when a product was created but its opening stock failed. A reference to the record associated with an import entry.
      * @return ?ImportEntryResource
      */

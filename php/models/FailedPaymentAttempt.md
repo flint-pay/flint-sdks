@@ -15,7 +15,7 @@ Response model.
 | `card_fingerprint` | Optional | string | Merchant/environment-scoped fingerprint used by risk card-fingerprint lists. Never a raw provider fingerprint. |
 | `card_last4` | Optional | string | Last four card digits recorded before authorization. Not a unique card identity. |
 | `created_at` | Required | string | UTC time the attempt was created. Format: `date-time`. |
-| `decline_code` | Required | string | Stable decline code recorded for this attempt. |
+| `decline_code` | Required | string | Stable decline code recorded for this attempt, from the same vocabulary as last_payment_error.code. merchant_not_accepting_payments means Flint returned the payment because your account couldn't accept payments when it completed; the buyer's payment method was fine, so it is no reason to block the buyer. |
 | `payment_attempt_id` | Required | string | Identity of the failed attempt. |
 | `shop_id` | Optional | string | Shop that created the order, when present. |
 

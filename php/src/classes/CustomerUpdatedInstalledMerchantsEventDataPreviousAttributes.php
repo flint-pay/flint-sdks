@@ -21,6 +21,7 @@ namespace Flint;
  * @property-read string|null $origin
  * @property-read string|null $phone
  * @property-read string|null $price_list_id
+ * @property-read CustomerPurchasesPreviousAttributes|null $purchases
  * @property-read CustomerReceivablesPreviousAttributes|null $receivables
  * @property-read string|null $segment
  * @property-read AddressPreviousAttributes|null $shipping_address
@@ -32,7 +33,7 @@ namespace Flint;
  * @property-read int|null $version
  * Presence-aware response; omitted optional fields return null. */
 final class CustomerUpdatedInstalledMerchantsEventDataPreviousAttributes extends Model {
-    /** @param array{'billing_address'?: mixed, 'created_at'?: mixed, 'customer_id'?: mixed, 'customer_since_at'?: mixed, 'default_invoice_payment_term_id'?: mixed, 'default_payment_method'?: mixed, 'default_payment_method_id'?: mixed, 'email'?: mixed, 'external_reference_id'?: mixed, 'internal_note'?: mixed, 'is_merchant_verified'?: mixed, 'marketing_consent'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'name'?: mixed, 'on_account'?: mixed, 'origin'?: mixed, 'phone'?: mixed, 'price_list_id'?: mixed, 'receivables'?: mixed, 'segment'?: mixed, 'shipping_address'?: mixed, 'status'?: mixed, 'tax_exempt'?: mixed, 'tax_identity'?: mixed, 'test_clock_id'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
+    /** @param array{'billing_address'?: mixed, 'created_at'?: mixed, 'customer_id'?: mixed, 'customer_since_at'?: mixed, 'default_invoice_payment_term_id'?: mixed, 'default_payment_method'?: mixed, 'default_payment_method_id'?: mixed, 'email'?: mixed, 'external_reference_id'?: mixed, 'internal_note'?: mixed, 'is_merchant_verified'?: mixed, 'marketing_consent'?: mixed, 'merchant_id'?: mixed, 'metadata'?: mixed, 'name'?: mixed, 'on_account'?: mixed, 'origin'?: mixed, 'phone'?: mixed, 'price_list_id'?: mixed, 'purchases'?: mixed, 'receivables'?: mixed, 'segment'?: mixed, 'shipping_address'?: mixed, 'status'?: mixed, 'tax_exempt'?: mixed, 'tax_identity'?: mixed, 'test_clock_id'?: mixed, 'updated_at'?: mixed, 'version'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CustomerUpdatedInstalledMerchantsEventDataPreviousAttributes')); }
     /** The customer's default billing address: a copy of the address of the saved address marked is_default_billing. Read-only; change it through /v1/customers/{customer_id}/addresses. Flint taxes orders with no other tax location at this address. `null` when no saved address is the billing default. anyOf[1] (Value): {@see AddressPreviousAttributes}. anyOf[2] (Value): null.
      * @return AddressPreviousAttributes|null
@@ -129,6 +130,11 @@ final class CustomerUpdatedInstalledMerchantsEventDataPreviousAttributes extends
      */
     public function getPriceListId(): string|null { return $this->get('price_list_id'); }
     public function hasPriceListId(): bool { return $this->has('price_list_id'); }
+    /** Paid order counts, most recent purchase, and settlement totals computed when read. Present when expand includes purchases. anyOf[1] (Value): {@see CustomerPurchasesPreviousAttributes}. anyOf[2] (Value): null.
+     * @return CustomerPurchasesPreviousAttributes|null
+     */
+    public function getPurchases(): CustomerPurchasesPreviousAttributes|null { return $this->get('purchases'); }
+    public function hasPurchases(): bool { return $this->has('purchases'); }
     /** What this customer owes you on invoices: the outstanding and overdue amounts, one balance per currency. Present only when `expand` includes `receivables`. anyOf[1] (Value): {@see CustomerReceivablesPreviousAttributes}. anyOf[2] (Value): null.
      * @return CustomerReceivablesPreviousAttributes|null
      */

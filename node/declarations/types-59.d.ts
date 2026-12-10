@@ -1,448 +1,40 @@
+import type { PaymentReview } from './types-58.js';
+import type { ResponseMeta } from './types-68.js';
 import type { InputValue } from '../runtime.js';
-import type { UpdatePriceListPriceRequestInput } from './types-80.js';
-import type { CatalogPricing, CategoryReference, CategoryReferencePreviousAttributes } from './types-5.js';
-import type { MoneyValue, MoneyValuePreviousAttributes, ModifierSetPreviousAttributes, MoneyValueInput } from './types-46.js';
-import type { ResponseMeta } from './types-65.js';
-import type { QuantityPriceBreak, QuantityPriceBreakPreviousAttributes, QuantityPriceBreakRequestInput } from './types-62.js';
-import type { CreatePricePreviewRequestInput, CreateProductRequestInput } from './types-13.js';
-import type {
-    ReturnProcessDecision,
-    ReturnProcessDispositionRequest,
-    ReturnProcessInspectionRequest,
-    ReturnProcessResolutionRequest,
-    ReturnProcessDecisionInput,
-    ReturnProcessDispositionRequestInput,
-    ReturnProcessInspectionRequestInput,
-    ReturnProcessResolutionRequestInput,
-    ReturnProcessReceiptRequest,
-    ReturnProcessReceiptRequestInput,
-    ReturnProcessResult
-} from './types-67.js';
-import type {
-    ImageAttachment,
-    ImageAttachmentPreviousAttributes,
-    ImportEntryRejection,
-    ImportProductRequest,
-    ImportEntryRejectionInput,
-    ImportProductRequestInput,
-    ImageRequest,
-    ImageRequestInput
-} from './types-32.js';
-import type { MetadataMap, ModifierSet, MerchantWebhookEnvelope, MetadataRequestInput } from './types-45.js';
-import type { PartnerWebhookEnvelope } from './types-52.js';
-import type { WebhookProduct, WebhookProductVariant } from './types-82.js';
-import type { Dimensions, DimensionsPreviousAttributes, DimensionsRequestInput } from './types-26.js';
-import type {
-    GiftCardProductConfiguration,
-    GiftCardProductConfigurationPreviousAttributes,
-    GiftCardProductConfigurationRequestInput
-} from './types-31.js';
-import type {
-    InventoryAvailability,
-    InventoryAvailabilityPreviousAttributes,
-    InventoryItemCreateRequest,
-    InventoryItemCreateRequestInput
-} from './types-33.js';
-import type {
-    LicenseKeyConfiguration,
-    LicenseKeyConfigurationPreviousAttributes,
-    LicenseKeyConfigurationRequest,
-    LicenseKeyConfigurationRequestInput
-} from './types-40.js';
-import type { SelectedProductOption, SelectedProductOptionPreviousAttributes } from './types-70.js';
-import type { Weight, WeightPreviousAttributes, WeightRequestInput } from './types-83.js';
 import type { DisputesAcceptParams } from './types-27.js';
-import type { BundlesGetParams } from './types-1.js';
-export type PriceListsUpdatePriceParams = (InputValue<UpdatePriceListPriceRequestInput>)
-    & {
+import type { DeclinePaymentReviewRequestInput } from './types-19.js';
+import type { StatementDescriptorStatus } from './types-74.js';
+import type { ReaderPaymentSourceTip, ReaderPaymentSourceTipInput } from './types-65.js';
+import type { MoneyValue, MerchantWebhookEnvelope, MoneyValuePreviousAttributes, MoneyValueInput, MetadataMap } from './types-48.js';
+import type { ResourceReference, ResourceReferencePreviousAttributes } from './types-67.js';
+import type {
+    ExpandedPayoutDestinationSummary,
+    ExpandedPayoutSummary,
+    ExpandedPayoutDestinationSummaryPreviousAttributes,
+    ExpandedPayoutSummaryPreviousAttributes
+} from './types-28.js';
+import type { PayoutTraceID, PayoutTraceIDPreviousAttributes } from './types-60.js';
+import type { PartnerWebhookEnvelope } from './types-55.js';
+export type PaymentReviewResolutionFailurePreviousAttributes = {
     /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      */
-    "Flint-Merchant-Id"?: InputValue<string>;
+    "failed_at"?: ((string) | (null));
     /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
+     * ID of the refund that failed and reopened the review. anyOf[1] (Value): string. ID of the
+     * refund that failed and reopened the review. Example: "ref_01KEZF7C003DTD59WKYHEXYQ1K".
+     * anyOf[2] (Value): null.
      */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
+    "refund_id"?: ((string) | (null));
 };
-/** The requested catalog lines and their prices. */
-export type PricePreview = {
+/** A response containing `PaymentReview` data. */
+export type PaymentReviewResponse = {
     /**
-     * The requested customer ID. Null when the request omits it. Example:
-     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     * Resource, collection, or operation result returned by this request. A payment review
+     * requiring a merchant decision.
      */
-    "customer_id": string | null;
-    /**
-     * The priced lines in request order. [] (Value): {@link PricePreviewLine}. The price and
-     * source for one catalog line.
-     */
-    "line_items": Array<PricePreviewLine>;
-};
-/** The price and source for one catalog line. */
-export type PricePreviewLine = {
-    /**
-     * The source of the selected schedule and the applied quantity break. The source of a catalog
-     * variant line's selected net unit price.
-     */
-    "catalog_pricing": CatalogPricing;
-    /**
-     * Base price and quantity breaks used to select this unit price. The schedule used to select
-     * the line's net unit price.
-     */
-    "price_schedule": PricePreviewSchedule;
-    /**
-     * The requested whole-number quantity, since fractional quantities are not supported. Format:
-     * int64.
-     */
-    "quantity": number;
-    /**
-     * Net unit price for the requested quantity, before modifiers, promotions, tax, and delivery.
-     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /** The requested variant ID. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "variant_id": string;
-};
-/** One variant and quantity to price. */
-export type PricePreviewLineRequest = {
-    /**
-     * The quantity to price on this line must be a whole number because fractional quantities are
-     * not supported. Format: int64. minimum: 1. maximum: 9999.
-     */
-    "quantity": number;
-    /**
-     * Flint catalog variant ID. Gift card variants are refused. minLength: 1. pattern:
-     * ^var_[0-9A-HJKMNP-TV-Z]{26}$. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "variant_id": string;
-};
-/** One variant and quantity to price. */
-export type PricePreviewLineRequestInput = PricePreviewLineRequest;
-/** The result of a catalog price preview. */
-export type PricePreviewResponse = {
-    /** The previewed prices. The requested catalog lines and their prices. */
-    "data": PricePreview;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** The schedule used to select the line's net unit price. */
-export type PricePreviewSchedule = {
-    /**
-     * Quantity breaks from smallest to largest minimum. An empty array means the base price
-     * applies at every quantity. [] (Value): {@link QuantityPriceBreak}. A net unit price that
-     * applies when one catalog line reaches minimum_quantity.
-     */
-    "quantity_price_breaks": Array<QuantityPriceBreak>;
-    /**
-     * Base net unit price, in the currency's smallest unit. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-};
-export type PricePreviewsCreateParams = (InputValue<CreatePricePreviewRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-/**
- * The money totals for an order or invoice: subtotal, discounts, charges, tax, requested tip, and
- * total.
- */
-export type PricingAmounts = {
-    /**
-     * Tax added on top of prices, included in total_money. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "additive_tax_money": MoneyValue;
-    /**
-     * Total of the order's service charges after service-charge discounts. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "charge_money": MoneyValue;
-    /**
-     * Total of order and line-item discounts. Service-charge discounts, such as free shipping, are
-     * not included; they reduce charge_money. Monetary amount represented as integer minor units
-     * plus an ISO 4217 currency code.
-     */
-    "discount_money": MoneyValue;
-    /**
-     * Tax already included in subtotal_money and charge_money. Informational; it is not added
-     * again to total_money. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "inclusive_tax_money": MoneyValue;
-    /**
-     * Tip money included in the price. After payment, it includes the original settled tip. Each
-     * tip reports any refund in its refunded_money field. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "requested_tip_money": MoneyValue;
-    /**
-     * Sum of the line items' subtotal_money: prices with modifiers, before discounts. Lines with
-     * tax-inclusive prices include their tax here. Monetary amount represented as integer minor
-     * units plus an ISO 4217 currency code.
-     */
-    "subtotal_money": MoneyValue;
-    /**
-     * Total tax, equal to additive_tax_money + inclusive_tax_money. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "tax_money": MoneyValue;
-    /**
-     * subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money,
-     * never below zero. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code.
-     */
-    "total_money": MoneyValue;
-};
-export type PricingAmountsPreviousAttributes = {
-    /**
-     * Tax added on top of prices, included in total_money. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "additive_tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Total of the order's service charges after service-charge discounts. anyOf[1] (Value):
-     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "charge_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Total of order and line-item discounts. Service-charge discounts, such as free shipping, are
-     * not included; they reduce charge_money. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "discount_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Tax already included in subtotal_money and charge_money. Informational; it is not added
-     * again to total_money. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
-     * (Value): null.
-     */
-    "inclusive_tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Tip money included in the price. After payment, it includes the original settled tip. Each
-     * tip reports any refund in its refunded_money field. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "requested_tip_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Sum of the line items' subtotal_money: prices with modifiers, before discounts. Lines with
-     * tax-inclusive prices include their tax here. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "subtotal_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Total tax, equal to additive_tax_money + inclusive_tax_money. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "tax_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * subtotal_money - discount_money + charge_money + additive_tax_money + requested_tip_money,
-     * never below zero. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "total_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/**
- * How to process one line of an existing return: the received quantity, inspection, decision,
- * disposition, and resolution.
- */
-export type ProcessExistingReturnLineItemRequest = {
-    /**
-     * The decision for this line, as an assertion about the committed terms. Example:
-     * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}. Start from
-     * the pinned policy proposal recomputed for approved_quantity when the line has a policy
-     * evaluation and the proposal can be built. Otherwise start with return_required_quantity
-     * equal to approved_quantity, allowed_resolution_types containing refund, exchange,
-     * replacement, no_monetary_action, and store_credit in that order regardless of whether the
-     * original payment is refundable, no automatic_resolution_type, is_inspection_required false,
-     * and no receiving_location_id. Each supplied field replaces its starting value;
-     * allowed_resolution_types replaces the whole list. Omit automatic_resolution_type to keep its
-     * starting value, or send null to resolve manually. Then fill an omitted release_timing with
-     * after_inspection when merchandise is required and inspection is required, after_receipt when
-     * merchandise is required without inspection, or after_approval when no merchandise is
-     * required. Validate the merged decision for quantity bounds, allowed resolution types, and
-     * reachable timing and inspection requirements. A pinned policy always requires
-     * override_reason when approved_quantity exceeds evaluated eligible_quantity, even when no
-     * proposal can be built. With a pinned policy but no proposal, other decision fields use these
-     * defaults and override_reason is otherwise optional. Example:
-     * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}.
-     */
-    "decision"?: ReturnProcessDecision;
-    /**
-     * A disposition to record for this line's units. What was done with a returned item, such as
-     * restocked as sellable or sent for repair, supplied when processing an existing return.
-     */
-    "disposition"?: ReturnProcessDispositionRequest;
-    /**
-     * An inspection to record for this line's units. An inspection result for a returned item,
-     * supplied when processing an existing return.
-     */
-    "inspection"?: ReturnProcessInspectionRequest;
-    /**
-     * Whole number of units received. It must equal the line's committed return_required_quantity;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "received_quantity"?: number;
-    /**
-     * A resolution to create and confirm for this line. The resolution to apply to a returned
-     * item, such as refund or exchange, with the quantity and any replacement items.
-     */
-    "resolution"?: ReturnProcessResolutionRequest;
-    /**
-     * ID of the Return line to act on. minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id": string;
-};
-/**
- * How to process one line of an existing return: the received quantity, inspection, decision,
- * disposition, and resolution.
- */
-export type ProcessExistingReturnLineItemRequestInput = {
-    /**
-     * The decision for this line, as an assertion about the committed terms. Example:
-     * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}. Start from
-     * the pinned policy proposal recomputed for approved_quantity when the line has a policy
-     * evaluation and the proposal can be built. Otherwise start with return_required_quantity
-     * equal to approved_quantity, allowed_resolution_types containing refund, exchange,
-     * replacement, no_monetary_action, and store_credit in that order regardless of whether the
-     * original payment is refundable, no automatic_resolution_type, is_inspection_required false,
-     * and no receiving_location_id. Each supplied field replaces its starting value;
-     * allowed_resolution_types replaces the whole list. Omit automatic_resolution_type to keep its
-     * starting value, or send null to resolve manually. Then fill an omitted release_timing with
-     * after_inspection when merchandise is required and inspection is required, after_receipt when
-     * merchandise is required without inspection, or after_approval when no merchandise is
-     * required. Validate the merged decision for quantity bounds, allowed resolution types, and
-     * reachable timing and inspection requirements. A pinned policy always requires
-     * override_reason when approved_quantity exceeds evaluated eligible_quantity, even when no
-     * proposal can be built. With a pinned policy but no proposal, other decision fields use these
-     * defaults and override_reason is otherwise optional. Example:
-     * {"approved_quantity":1,"receiving_location_id":"loc_01KEZF7C005QW6QDMVP0P473FZ"}.
-     */
-    "decision"?: ReturnProcessDecisionInput;
-    /**
-     * A disposition to record for this line's units. What was done with a returned item, such as
-     * restocked as sellable or sent for repair, supplied when processing an existing return.
-     */
-    "disposition"?: ReturnProcessDispositionRequestInput;
-    /**
-     * An inspection to record for this line's units. An inspection result for a returned item,
-     * supplied when processing an existing return.
-     */
-    "inspection"?: ReturnProcessInspectionRequestInput;
-    /**
-     * Whole number of units received. It must equal the line's committed return_required_quantity;
-     * fractional quantities are not supported. Format: int64.
-     */
-    "received_quantity"?: number;
-    /**
-     * A resolution to create and confirm for this line. The resolution to apply to a returned
-     * item, such as refund or exchange, with the quantity and any replacement items.
-     */
-    "resolution"?: ReturnProcessResolutionRequestInput;
-    /**
-     * ID of the Return line to act on. minLength: 1. Example: "retli_01KEZF7C00R813VR7ECXS062QG".
-     */
-    "return_line_item_id": string;
-};
-/** The request body for: Process existing return. */
-export type ProcessExistingReturnRequest = {
-    /**
-     * Omit to use the mode shared by all pinned policies that set completion_mode, or automatic
-     * when no pinned policy sets one. Conflicting pinned policy modes return 400 naming
-     * completion_mode only when completion_mode is omitted. An explicit manual or automatic value
-     * is used as sent. On an open Return, omit to keep its committed mode. Sending that mode is
-     * accepted; a different mode returns 409 ACTION_NOT_ALLOWED with reason field_locked and param
-     * completion_mode. Value enum: "manual", "automatic".
-     */
-    "completion_mode"?: "manual" | "automatic" | (string & {});
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * One decision for each line. minItems: 1. [] (Value): {@link
-     * ProcessExistingReturnLineItemRequest}. How to process one line of an existing return: the
-     * received quantity, inspection, decision, disposition, and resolution.
-     */
-    "line_items": Array<ProcessExistingReturnLineItemRequest>;
-    /**
-     * A receipt to record for the Return. The receipt of returned merchandise, with when and where
-     * it was received, supplied when processing an existing return.
-     */
-    "receipt"?: ReturnProcessReceiptRequest;
-};
-/** The request body for: Process existing return. */
-export type ProcessExistingReturnRequestInput = {
-    /**
-     * Omit to use the mode shared by all pinned policies that set completion_mode, or automatic
-     * when no pinned policy sets one. Conflicting pinned policy modes return 400 naming
-     * completion_mode only when completion_mode is omitted. An explicit manual or automatic value
-     * is used as sent. On an open Return, omit to keep its committed mode. Sending that mode is
-     * accepted; a different mode returns 409 ACTION_NOT_ALLOWED with reason field_locked and param
-     * completion_mode. Value enum: "manual", "automatic".
-     */
-    "completion_mode"?: "manual" | "automatic";
-    /**
-     * Version last read from the resource returned in `data` (the primary resource for a result
-     * object). The write fails with `VERSION_CONFLICT` if it has changed. Requiredness depends on
-     * the operation and fields being changed. Format: int64. minimum: 1.
-     */
-    "expected_version"?: number;
-    /**
-     * One decision for each line. minItems: 1. [] (Value): {@link
-     * ProcessExistingReturnLineItemRequestInput}. How to process one line of an existing return:
-     * the received quantity, inspection, decision, disposition, and resolution.
-     */
-    "line_items": Array<ProcessExistingReturnLineItemRequestInput>;
-    /**
-     * A receipt to record for the Return. The receipt of returned merchandise, with when and where
-     * it was received, supplied when processing an existing return.
-     */
-    "receipt"?: ReturnProcessReceiptRequestInput;
-};
-/** A response containing `ReturnProcessResult` data. */
-export type ProcessExistingReturnResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. The return is the
-     * primary resource and expected_version target; the other resources report the processing
-     * effects.
-     */
-    "data": ReturnProcessResult;
+    "data": PaymentReview;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
@@ -454,6356 +46,1479 @@ export type ProcessExistingReturnResponse = {
      */
     "request_id": string;
 };
-/** An item offered in the merchant's catalog. */
-export type Product = {
-    /** Number of active variants belonging to the product. Format: int32. */
-    "active_variant_count"?: number;
+/** The risk assessment shown on a review: a `level` and, when available, a numeric `score`. */
+export type PaymentReviewRisk = {
     /**
-     * Always present. Empty collections are returned as []. [] (Value): {@link CategoryReference}.
-     * A reference to a product category by ID, handle, and name.
+     * Fraud risk level from the card processor's screening, recorded when the review opened. Value
+     * enum: "normal", "elevated", "highest", "not_assessed".
      */
-    "categories": Array<CategoryReference>;
+    "level": "normal" | "elevated" | "highest" | "not_assessed" | (string & {});
     /**
-     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
+     * Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent
+     * when no score is available, which isn't a score of 0. Format: int32. minimum: 0. maximum:
+     * 99.
      */
-    "created_at"?: string;
-    /**
-     * The product's default variant, when one is set. A specific purchasable version of a product.
-     */
-    "default_variant"?: ProductVariant;
-    /**
-     * Identifier of the variant chosen as this product's default, when one is set. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
-     */
-    "default_variant_id"?: string;
-    /**
-     * Delivery readiness aggregated across the product's non-archived variants. Value enum:
-     * "configured", "action_required", "not_applicable".
-     */
-    "delivery_configuration_status": "configured" | "action_required" | "not_applicable" | (string & {});
-    /** Description of the product shown to buyers. */
-    "description"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Images attached to this resource, in display order. The first image is primary. [] (Value):
-     * {@link ImageAttachment}. An image attached to a resource, with its display properties and
-     * attachment metadata.
-     */
-    "images": Array<ImageAttachment>;
-    /** Whether the product is active and has at least one active variant. */
-    "is_available_for_sale"?: boolean;
-    /**
-     * On product list rows, the first non-archived variant by position, then variant_id, that
-     * matches all exact variant filters. Without exact variant filters, identifies a variant whose
-     * full ID matches query, or the first variant whose SKU or barcode matches query. Omitted when
-     * no variant matches; a product name or description match alone does not set it. Page the
-     * product's variants to find all matches. A single variant witness on product list rows only.
-     * With exact variant filters, the first variant by position, then variant_id, satisfying every
-     * exact predicate. Otherwise, the first variant in that order whose SKU matches query. Use the
-     * paginated nested variant list to enumerate every match.
-     */
-    "matched_variant"?: ProductVariantMatch;
-    /**
-     * Identifier of the merchant that owns this resource. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     */
-    "merchant_id"?: string;
-    /**
-     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Attached modifier set, included when expand=modifier_set is requested. Requires
-     * commerce.catalog.read in addition to the resource's read scope. Present only when `expand`
-     * includes `modifier_set`; `null` when expanded and there is no related modifier set. anyOf[1]
-     * (Value): {@link ModifierSet}. A reusable collection of customization groups. anyOf[2]
-     * (Value): null.
-     */
-    "modifier_set"?: ((ModifierSet) | (null));
-    /**
-     * ID of the modifier set attached to the product. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id": string | null;
-    /** Product name shown to buyers. */
-    "name": string;
-    /** Number of active options belonging to the product. Format: int32. */
-    "option_count"?: number;
-    /**
-     * Product options and their non-archived values. Empty when the product has no options. []
-     * (Value): {@link ProductOption}. A choice that defines a product's variants.
-     */
-    "options": Array<ProductOption>;
-    /**
-     * Lowest and highest base unit prices among active variants, before any quantity price breaks.
-     * Omitted when there are no active variants or their currencies differ. The lowest and highest
-     * unit prices across a product's variants.
-     */
-    "price_range"?: ProductPriceRange;
-    /** Stable identifier of the product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". */
-    "product_id": string;
-    /**
-     * Kind of goods or service this product represents. New variants of digital products store
-     * digital_goods when line_item_tax_category is omitted; explicit categories are preserved.
-     * Value enum: "physical", "service", "fee", "digital", "gift_card".
-     */
-    "product_type": "physical" | "service" | "fee" | "digital" | "gift_card" | (string & {});
-    /**
-     * Product lifecycle status. Archived products remain readable and cannot be edited. Value
-     * enum: "active", "inactive", "archived".
-     */
-    "status": "active" | "inactive" | "archived" | (string & {});
-    /**
-     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at"?: string;
-    /** Number of non-archived variants belonging to the product. Format: int32. */
-    "variant_count"?: number;
-    /**
-     * The product's complete non-archived variants, ordered by `position` and then `variant_id`.
-     * Present when `expand=variants` is requested, and on the `POST /v1/products` response. An
-     * archived product returns an empty array. [] (Value): {@link ProductVariant}. A specific
-     * purchasable version of a product.
-     */
-    "variants"?: Array<ProductVariant>;
-    /**
-     * Current resource version. Send it as expected_version to reject a write if the resource has
-     * changed. Format: uint64. minimum: 0.
-     */
-    "version": number;
+    "score"?: number;
 };
-export type ProductArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProduct;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "active_variant_count"?: ((number) | (null));
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            "created_at"?: ((string) | (null));
-            "default_variant"?: ((ProductVariantPreviousAttributes) | (null));
-            "default_variant_id"?: ((string) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "option_count"?: ((number) | (null));
-            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
-            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
-            "product_id"?: ((string) | (null));
-            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_count"?: ((number) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "product.archived";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProduct;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "active_variant_count"?: ((number) | (null));
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            "created_at"?: ((string) | (null));
-            "default_variant"?: ((ProductVariantPreviousAttributes) | (null));
-            "default_variant_id"?: ((string) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "option_count"?: ((number) | (null));
-            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
-            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
-            "product_id"?: ((string) | (null));
-            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_count"?: ((number) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "product.archived";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "product.archived";
-});
-/**
- * The `product.archived` webhook payload for the `installed_merchants` event source. Fields shared
- * by partner webhook payloads.
- */
-export type ProductArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+export type PaymentReviewRiskPreviousAttributes = {
     /**
-     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_variant_count (Optional): integer or null. Number of active
-     * variants belonging to the product. previous_attributes.active_variant_count.anyOf[1]
-     * (Value): integer. Number of active variants belonging to the product. Format: int32.
-     * previous_attributes.active_variant_count.anyOf[2] (Value): null.
-     * previous_attributes.categories (Optional): Array of {@link
-     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
-     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
-     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
-     * previous_attributes.categories.anyOf[1][] (Value): {@link
-     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When this resource was created,
-     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.default_variant (Optional): {@link ProductVariantPreviousAttributes} or
-     * null. The product's default variant, when one is set.
-     * previous_attributes.default_variant.anyOf[1] (Value): {@link
-     * ProductVariantPreviousAttributes}. previous_attributes.default_variant.anyOf[2] (Value):
-     * null. previous_attributes.default_variant_id (Optional): string or null. Identifier of the
-     * variant chosen as this product's default, when one is set.
-     * previous_attributes.default_variant_id.anyOf[1] (Value): string. Identifier of the variant
-     * chosen as this product's default, when one is set. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.default_variant_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
-     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
-     * "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
-     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
-     * "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.description (Optional): string or null. Description of the product shown
-     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
-     * product shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
-     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
-     * this resource, in display order. The first image is primary.
-     * previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
-     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the product
-     * is active and has at least one active variant.
-     * previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is
-     * active and has at least one active variant.
-     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the product. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the product. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Product name shown to
-     * buyers. previous_attributes.name.anyOf[1] (Value): string. Product name shown to buyers.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.option_count
-     * (Optional): integer or null. Number of active options belonging to the product.
-     * previous_attributes.option_count.anyOf[1] (Value): integer. Number of active options
-     * belonging to the product. Format: int32. previous_attributes.option_count.anyOf[2] (Value):
-     * null. previous_attributes.options (Optional): Array of {@link
-     * ProductOptionPreviousAttributes} or null. Product options and their non-archived values.
-     * Empty when the product has no options. previous_attributes.options.anyOf[1] (Value): Array
-     * of {@link ProductOptionPreviousAttributes}. Product options and their non-archived values.
-     * Empty when the product has no options. previous_attributes.options.anyOf[1][] (Value):
-     * {@link ProductOptionPreviousAttributes}. previous_attributes.options.anyOf[2] (Value): null.
-     * previous_attributes.price_range (Optional): {@link ProductPriceRangePreviousAttributes} or
-     * null. Lowest and highest base unit prices among active variants, before any quantity price
-     * breaks. Omitted when there are no active variants or their currencies differ.
-     * previous_attributes.price_range.anyOf[1] (Value): {@link
-     * ProductPriceRangePreviousAttributes}. previous_attributes.price_range.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. Stable identifier of the
-     * product. previous_attributes.product_id.anyOf[1] (Value): string. Stable identifier of the
-     * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
-     * (Value): null. previous_attributes.product_type (Optional): string or null. Kind of goods or
-     * service this product represents. New variants of digital products store digital_goods when
-     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-     * "physical", "service", "fee", "digital", "gift_card".
-     * previous_attributes.product_type.anyOf[1] (Value): string. Kind of goods or service this
-     * product represents. New variants of digital products store digital_goods when
-     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-     * "physical", "service", "fee", "digital", "gift_card".
-     * previous_attributes.product_type.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Product lifecycle status. Archived products remain readable and
-     * cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[1] (Value): string. Product lifecycle status. Archived
-     * products remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_count
-     * (Optional): integer or null. Number of non-archived variants belonging to the product.
-     * previous_attributes.variant_count.anyOf[1] (Value): integer. Number of non-archived variants
-     * belonging to the product. Format: int32. previous_attributes.variant_count.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Current resource version.
-     * Send it as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * Fraud risk level from the card processor's screening, recorded when the review opened. Value
+     * enum: "normal", "elevated", "highest", "not_assessed". anyOf[1] (Value): string. Fraud risk
+     * level from the card processor's screening, recorded when the review opened. Value enum:
+     * "normal", "elevated", "highest", "not_assessed". anyOf[2] (Value): null.
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
-         * `matched_variant`, `modifier_set`.
-         */
-        "object": WebhookProduct;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. active_variant_count (Optional): integer or
-         * null. Number of active variants belonging to the product. active_variant_count.anyOf[1]
-         * (Value): integer. Number of active variants belonging to the product. Format: int32.
-         * active_variant_count.anyOf[2] (Value): null. categories (Optional): Array of {@link
-         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
-         * returned as []. categories.anyOf[1] (Value): Array of {@link
-         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
-         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-         * categories.anyOf[2] (Value): null. created_at (Optional): string or null. When this
-         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
-         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. default_variant (Optional):
-         * {@link ProductVariantPreviousAttributes} or null. The product's default variant, when
-         * one is set. default_variant.anyOf[1] (Value): {@link ProductVariantPreviousAttributes}.
-         * default_variant.anyOf[2] (Value): null. default_variant_id (Optional): string or null.
-         * Identifier of the variant chosen as this product's default, when one is set.
-         * default_variant_id.anyOf[1] (Value): string. Identifier of the variant chosen as this
-         * product's default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * default_variant_id.anyOf[2] (Value): null. delivery_configuration_status (Optional):
-         * string or null. Delivery readiness aggregated across the product's non-archived
-         * variants. Value enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[1] (Value): string. Delivery readiness aggregated
-         * across the product's non-archived variants. Value enum: "configured", "action_required",
-         * "not_applicable". delivery_configuration_status.anyOf[2] (Value): null. description
-         * (Optional): string or null. Description of the product shown to buyers.
-         * description.anyOf[1] (Value): string. Description of the product shown to buyers.
-         * description.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
-         * Caller-owned identifier for this resource in an external system.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. images (Optional): Array of {@link
-         * ImageAttachmentPreviousAttributes} or null. Images attached to this resource, in display
-         * order. The first image is primary. images.anyOf[1] (Value): Array of {@link
-         * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order.
-         * The first image is primary. images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
-         * (Optional): boolean or null. Whether the product is active and has at least one active
-         * variant. is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is active
-         * and has at least one active variant. is_available_for_sale.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Identifier of the merchant that owns this
-         * resource. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
-         * this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
-         * null. metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on
-         * this resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
-         * (Value): null. modifier_set_id (Optional): string or null. ID of the modifier set
-         * attached to the product. `null` when no modifier set is attached.
-         * modifier_set_id.anyOf[1] (Value): string. ID of the modifier set attached to the
-         * product. `null` when no modifier set is attached. Example:
-         * "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value): null. name
-         * (Optional): string or null. Product name shown to buyers. name.anyOf[1] (Value): string.
-         * Product name shown to buyers. name.anyOf[2] (Value): null. option_count (Optional):
-         * integer or null. Number of active options belonging to the product.
-         * option_count.anyOf[1] (Value): integer. Number of active options belonging to the
-         * product. Format: int32. option_count.anyOf[2] (Value): null. options (Optional): Array
-         * of {@link ProductOptionPreviousAttributes} or null. Product options and their
-         * non-archived values. Empty when the product has no options. options.anyOf[1] (Value):
-         * Array of {@link ProductOptionPreviousAttributes}. Product options and their non-archived
-         * values. Empty when the product has no options. options.anyOf[1][] (Value): {@link
-         * ProductOptionPreviousAttributes}. options.anyOf[2] (Value): null. price_range
-         * (Optional): {@link ProductPriceRangePreviousAttributes} or null. Lowest and highest base
-         * unit prices among active variants, before any quantity price breaks. Omitted when there
-         * are no active variants or their currencies differ. price_range.anyOf[1] (Value): {@link
-         * ProductPriceRangePreviousAttributes}. price_range.anyOf[2] (Value): null. product_id
-         * (Optional): string or null. Stable identifier of the product. product_id.anyOf[1]
-         * (Value): string. Stable identifier of the product. Example:
-         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. product_type
-         * (Optional): string or null. Kind of goods or service this product represents. New
-         * variants of digital products store digital_goods when line_item_tax_category is omitted;
-         * explicit categories are preserved. Value enum: "physical", "service", "fee", "digital",
-         * "gift_card". product_type.anyOf[1] (Value): string. Kind of goods or service this
-         * product represents. New variants of digital products store digital_goods when
-         * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-         * "physical", "service", "fee", "digital", "gift_card". product_type.anyOf[2] (Value):
-         * null. status (Optional): string or null. Product lifecycle status. Archived products
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Product lifecycle status. Archived products remain
-         * readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When this resource
-         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
-         * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_count (Optional):
-         * integer or null. Number of non-archived variants belonging to the product.
-         * variant_count.anyOf[1] (Value): integer. Number of non-archived variants belonging to
-         * the product. Format: int32. variant_count.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current resource version. Send it as expected_version to reject a write
-         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Number of active variants belonging to the product. anyOf[1] (Value): integer.
-             * Number of active variants belonging to the product. Format: int32. anyOf[2] (Value):
-             * null.
-             */
-            "active_variant_count"?: ((number) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
-             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The product's default variant, when one is set. anyOf[1] (Value): {@link
-             * ProductVariantPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "default_variant"?: ((ProductVariantPreviousAttributes) | (null));
-            /**
-             * Identifier of the variant chosen as this product's default, when one is set.
-             * anyOf[1] (Value): string. Identifier of the variant chosen as this product's
-             * default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
-             * (Value): null.
-             */
-            "default_variant_id"?: ((string) | (null));
-            /**
-             * Delivery readiness aggregated across the product's non-archived variants. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
-             * Delivery readiness aggregated across the product's non-archived variants. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Description of the product shown to buyers. anyOf[1] (Value): string. Description of
-             * the product shown to buyers. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Images attached to this resource, in display order. The first image is primary.
-             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
-             * attached to this resource, in display order. The first image is primary. anyOf[1][]
-             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Whether the product is active and has at least one active variant. anyOf[1] (Value):
-             * boolean. Whether the product is active and has at least one active variant. anyOf[2]
-             * (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the product. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the product.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Product name shown to buyers. anyOf[1] (Value): string. Product name shown to
-             * buyers. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Number of active options belonging to the product. anyOf[1] (Value): integer. Number
-             * of active options belonging to the product. Format: int32. anyOf[2] (Value): null.
-             */
-            "option_count"?: ((number) | (null));
-            /**
-             * Product options and their non-archived values. Empty when the product has no
-             * options. anyOf[1] (Value): Array of {@link ProductOptionPreviousAttributes}. Product
-             * options and their non-archived values. Empty when the product has no options.
-             * anyOf[1][] (Value): {@link ProductOptionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
-            /**
-             * Lowest and highest base unit prices among active variants, before any quantity price
-             * breaks. Omitted when there are no active variants or their currencies differ.
-             * anyOf[1] (Value): {@link ProductPriceRangePreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
-            /**
-             * Stable identifier of the product. anyOf[1] (Value): string. Stable identifier of the
-             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
-             */
-            "product_id"?: ((string) | (null));
-            /**
-             * Kind of goods or service this product represents. New variants of digital products
-             * store digital_goods when line_item_tax_category is omitted; explicit categories are
-             * preserved. Value enum: "physical", "service", "fee", "digital", "gift_card".
-             * anyOf[1] (Value): string. Kind of goods or service this product represents. New
-             * variants of digital products store digital_goods when line_item_tax_category is
-             * omitted; explicit categories are preserved. Value enum: "physical", "service",
-             * "fee", "digital", "gift_card". anyOf[2] (Value): null.
-             */
-            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
-            /**
-             * Product lifecycle status. Archived products remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Product
-             * lifecycle status. Archived products remain readable and cannot be edited. Value
-             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Number of non-archived variants belonging to the product. anyOf[1] (Value): integer.
-             * Number of non-archived variants belonging to the product. Format: int32. anyOf[2]
-             * (Value): null.
-             */
-            "variant_count"?: ((number) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "product.archived". */
-    "event_type"?: "product.archived";
+    "level"?: (("normal" | "elevated" | "highest" | "not_assessed" | (string & {})) | (null));
     /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `product.archived` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type ProductArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_variant_count (Optional): integer or null. Number of active
-     * variants belonging to the product. previous_attributes.active_variant_count.anyOf[1]
-     * (Value): integer. Number of active variants belonging to the product. Format: int32.
-     * previous_attributes.active_variant_count.anyOf[2] (Value): null.
-     * previous_attributes.categories (Optional): Array of {@link
-     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
-     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
-     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
-     * previous_attributes.categories.anyOf[1][] (Value): {@link
-     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When this resource was created,
-     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.default_variant (Optional): {@link ProductVariantPreviousAttributes} or
-     * null. The product's default variant, when one is set.
-     * previous_attributes.default_variant.anyOf[1] (Value): {@link
-     * ProductVariantPreviousAttributes}. previous_attributes.default_variant.anyOf[2] (Value):
-     * null. previous_attributes.default_variant_id (Optional): string or null. Identifier of the
-     * variant chosen as this product's default, when one is set.
-     * previous_attributes.default_variant_id.anyOf[1] (Value): string. Identifier of the variant
-     * chosen as this product's default, when one is set. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.default_variant_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
-     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
-     * "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
-     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
-     * "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.description (Optional): string or null. Description of the product shown
-     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
-     * product shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
-     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
-     * this resource, in display order. The first image is primary.
-     * previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
-     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the product
-     * is active and has at least one active variant.
-     * previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is
-     * active and has at least one active variant.
-     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the product. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the product. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Product name shown to
-     * buyers. previous_attributes.name.anyOf[1] (Value): string. Product name shown to buyers.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.option_count
-     * (Optional): integer or null. Number of active options belonging to the product.
-     * previous_attributes.option_count.anyOf[1] (Value): integer. Number of active options
-     * belonging to the product. Format: int32. previous_attributes.option_count.anyOf[2] (Value):
-     * null. previous_attributes.options (Optional): Array of {@link
-     * ProductOptionPreviousAttributes} or null. Product options and their non-archived values.
-     * Empty when the product has no options. previous_attributes.options.anyOf[1] (Value): Array
-     * of {@link ProductOptionPreviousAttributes}. Product options and their non-archived values.
-     * Empty when the product has no options. previous_attributes.options.anyOf[1][] (Value):
-     * {@link ProductOptionPreviousAttributes}. previous_attributes.options.anyOf[2] (Value): null.
-     * previous_attributes.price_range (Optional): {@link ProductPriceRangePreviousAttributes} or
-     * null. Lowest and highest base unit prices among active variants, before any quantity price
-     * breaks. Omitted when there are no active variants or their currencies differ.
-     * previous_attributes.price_range.anyOf[1] (Value): {@link
-     * ProductPriceRangePreviousAttributes}. previous_attributes.price_range.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. Stable identifier of the
-     * product. previous_attributes.product_id.anyOf[1] (Value): string. Stable identifier of the
-     * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
-     * (Value): null. previous_attributes.product_type (Optional): string or null. Kind of goods or
-     * service this product represents. New variants of digital products store digital_goods when
-     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-     * "physical", "service", "fee", "digital", "gift_card".
-     * previous_attributes.product_type.anyOf[1] (Value): string. Kind of goods or service this
-     * product represents. New variants of digital products store digital_goods when
-     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-     * "physical", "service", "fee", "digital", "gift_card".
-     * previous_attributes.product_type.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Product lifecycle status. Archived products remain readable and
-     * cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[1] (Value): string. Product lifecycle status. Archived
-     * products remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_count
-     * (Optional): integer or null. Number of non-archived variants belonging to the product.
-     * previous_attributes.variant_count.anyOf[1] (Value): integer. Number of non-archived variants
-     * belonging to the product. Format: int32. previous_attributes.variant_count.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Current resource version.
-     * Send it as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
-         * `matched_variant`, `modifier_set`.
-         */
-        "object": WebhookProduct;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. active_variant_count (Optional): integer or
-         * null. Number of active variants belonging to the product. active_variant_count.anyOf[1]
-         * (Value): integer. Number of active variants belonging to the product. Format: int32.
-         * active_variant_count.anyOf[2] (Value): null. categories (Optional): Array of {@link
-         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
-         * returned as []. categories.anyOf[1] (Value): Array of {@link
-         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
-         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-         * categories.anyOf[2] (Value): null. created_at (Optional): string or null. When this
-         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
-         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. default_variant (Optional):
-         * {@link ProductVariantPreviousAttributes} or null. The product's default variant, when
-         * one is set. default_variant.anyOf[1] (Value): {@link ProductVariantPreviousAttributes}.
-         * default_variant.anyOf[2] (Value): null. default_variant_id (Optional): string or null.
-         * Identifier of the variant chosen as this product's default, when one is set.
-         * default_variant_id.anyOf[1] (Value): string. Identifier of the variant chosen as this
-         * product's default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * default_variant_id.anyOf[2] (Value): null. delivery_configuration_status (Optional):
-         * string or null. Delivery readiness aggregated across the product's non-archived
-         * variants. Value enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[1] (Value): string. Delivery readiness aggregated
-         * across the product's non-archived variants. Value enum: "configured", "action_required",
-         * "not_applicable". delivery_configuration_status.anyOf[2] (Value): null. description
-         * (Optional): string or null. Description of the product shown to buyers.
-         * description.anyOf[1] (Value): string. Description of the product shown to buyers.
-         * description.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
-         * Caller-owned identifier for this resource in an external system.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. images (Optional): Array of {@link
-         * ImageAttachmentPreviousAttributes} or null. Images attached to this resource, in display
-         * order. The first image is primary. images.anyOf[1] (Value): Array of {@link
-         * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order.
-         * The first image is primary. images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
-         * (Optional): boolean or null. Whether the product is active and has at least one active
-         * variant. is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is active
-         * and has at least one active variant. is_available_for_sale.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Identifier of the merchant that owns this
-         * resource. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
-         * this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
-         * null. metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on
-         * this resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
-         * (Value): null. modifier_set_id (Optional): string or null. ID of the modifier set
-         * attached to the product. `null` when no modifier set is attached.
-         * modifier_set_id.anyOf[1] (Value): string. ID of the modifier set attached to the
-         * product. `null` when no modifier set is attached. Example:
-         * "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value): null. name
-         * (Optional): string or null. Product name shown to buyers. name.anyOf[1] (Value): string.
-         * Product name shown to buyers. name.anyOf[2] (Value): null. option_count (Optional):
-         * integer or null. Number of active options belonging to the product.
-         * option_count.anyOf[1] (Value): integer. Number of active options belonging to the
-         * product. Format: int32. option_count.anyOf[2] (Value): null. options (Optional): Array
-         * of {@link ProductOptionPreviousAttributes} or null. Product options and their
-         * non-archived values. Empty when the product has no options. options.anyOf[1] (Value):
-         * Array of {@link ProductOptionPreviousAttributes}. Product options and their non-archived
-         * values. Empty when the product has no options. options.anyOf[1][] (Value): {@link
-         * ProductOptionPreviousAttributes}. options.anyOf[2] (Value): null. price_range
-         * (Optional): {@link ProductPriceRangePreviousAttributes} or null. Lowest and highest base
-         * unit prices among active variants, before any quantity price breaks. Omitted when there
-         * are no active variants or their currencies differ. price_range.anyOf[1] (Value): {@link
-         * ProductPriceRangePreviousAttributes}. price_range.anyOf[2] (Value): null. product_id
-         * (Optional): string or null. Stable identifier of the product. product_id.anyOf[1]
-         * (Value): string. Stable identifier of the product. Example:
-         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. product_type
-         * (Optional): string or null. Kind of goods or service this product represents. New
-         * variants of digital products store digital_goods when line_item_tax_category is omitted;
-         * explicit categories are preserved. Value enum: "physical", "service", "fee", "digital",
-         * "gift_card". product_type.anyOf[1] (Value): string. Kind of goods or service this
-         * product represents. New variants of digital products store digital_goods when
-         * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-         * "physical", "service", "fee", "digital", "gift_card". product_type.anyOf[2] (Value):
-         * null. status (Optional): string or null. Product lifecycle status. Archived products
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Product lifecycle status. Archived products remain
-         * readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When this resource
-         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
-         * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_count (Optional):
-         * integer or null. Number of non-archived variants belonging to the product.
-         * variant_count.anyOf[1] (Value): integer. Number of non-archived variants belonging to
-         * the product. Format: int32. variant_count.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current resource version. Send it as expected_version to reject a write
-         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Number of active variants belonging to the product. anyOf[1] (Value): integer.
-             * Number of active variants belonging to the product. Format: int32. anyOf[2] (Value):
-             * null.
-             */
-            "active_variant_count"?: ((number) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
-             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The product's default variant, when one is set. anyOf[1] (Value): {@link
-             * ProductVariantPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "default_variant"?: ((ProductVariantPreviousAttributes) | (null));
-            /**
-             * Identifier of the variant chosen as this product's default, when one is set.
-             * anyOf[1] (Value): string. Identifier of the variant chosen as this product's
-             * default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
-             * (Value): null.
-             */
-            "default_variant_id"?: ((string) | (null));
-            /**
-             * Delivery readiness aggregated across the product's non-archived variants. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
-             * Delivery readiness aggregated across the product's non-archived variants. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Description of the product shown to buyers. anyOf[1] (Value): string. Description of
-             * the product shown to buyers. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Images attached to this resource, in display order. The first image is primary.
-             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
-             * attached to this resource, in display order. The first image is primary. anyOf[1][]
-             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Whether the product is active and has at least one active variant. anyOf[1] (Value):
-             * boolean. Whether the product is active and has at least one active variant. anyOf[2]
-             * (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the product. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the product.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Product name shown to buyers. anyOf[1] (Value): string. Product name shown to
-             * buyers. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Number of active options belonging to the product. anyOf[1] (Value): integer. Number
-             * of active options belonging to the product. Format: int32. anyOf[2] (Value): null.
-             */
-            "option_count"?: ((number) | (null));
-            /**
-             * Product options and their non-archived values. Empty when the product has no
-             * options. anyOf[1] (Value): Array of {@link ProductOptionPreviousAttributes}. Product
-             * options and their non-archived values. Empty when the product has no options.
-             * anyOf[1][] (Value): {@link ProductOptionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
-            /**
-             * Lowest and highest base unit prices among active variants, before any quantity price
-             * breaks. Omitted when there are no active variants or their currencies differ.
-             * anyOf[1] (Value): {@link ProductPriceRangePreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
-            /**
-             * Stable identifier of the product. anyOf[1] (Value): string. Stable identifier of the
-             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
-             */
-            "product_id"?: ((string) | (null));
-            /**
-             * Kind of goods or service this product represents. New variants of digital products
-             * store digital_goods when line_item_tax_category is omitted; explicit categories are
-             * preserved. Value enum: "physical", "service", "fee", "digital", "gift_card".
-             * anyOf[1] (Value): string. Kind of goods or service this product represents. New
-             * variants of digital products store digital_goods when line_item_tax_category is
-             * omitted; explicit categories are preserved. Value enum: "physical", "service",
-             * "fee", "digital", "gift_card". anyOf[2] (Value): null.
-             */
-            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
-            /**
-             * Product lifecycle status. Archived products remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Product
-             * lifecycle status. Archived products remain readable and cannot be edited. Value
-             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Number of non-archived variants belonging to the product. anyOf[1] (Value): integer.
-             * Number of non-archived variants belonging to the product. Format: int32. anyOf[2]
-             * (Value): null.
-             */
-            "variant_count"?: ((number) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "product.archived". */
-    "event_type"?: "product.archived";
-});
-export type ProductCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProduct;
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "product.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProduct;
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "product.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "product.created";
-});
-/**
- * The `product.created` webhook payload for the `installed_merchants` event source. Fields shared
- * by partner webhook payloads.
- */
-export type ProductCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
-         * `matched_variant`, `modifier_set`.
-         */
-        "object": WebhookProduct;
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "product.created". */
-    "event_type"?: "product.created";
-    /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `product.created` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type ProductCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    /**
-     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
-     */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
-         * `matched_variant`, `modifier_set`.
-         */
-        "object": WebhookProduct;
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "product.created". */
-    "event_type"?: "product.created";
-});
-/** A product to import or a row the caller rejected. */
-export type ProductImportEntryRequest = ({
-    /**
-     * The source product key. Matching is byte for byte. Keep personal data out of this field.
-     * minLength: 1. maxLength: 255.
-     */
-    "key": string;
-    /** The product to create with its variants. A product to create during an import. */
-    "product"?: ImportProductRequest;
-    /**
-     * Why the caller rejected the row before importing it. Why the caller rejected a row before
-     * importing it.
-     */
-    "rejection"?: ImportEntryRejection;
-    /** Where the entry came from, such as a range of file lines. minLength: 1. maxLength: 255. */
-    "source_reference"?: string;
-})
-    & ((({
-    /** The product to create with its variants. A product to create during an import. */
-    "product": ImportProductRequest;
-}))
-    | (({
-    /**
-     * Why the caller rejected the row before importing it. Why the caller rejected a row before
-     * importing it.
-     */
-    "rejection": ImportEntryRejection;
-}))
-    | (Record<string, unknown>));
-/** A product to import or a row the caller rejected. */
-export type ProductImportEntryRequestInput = ({
-    /**
-     * The source product key. Matching is byte for byte. Keep personal data out of this field.
-     * minLength: 1. maxLength: 255.
-     */
-    "key": string;
-    /** The product to create with its variants. A product to create during an import. */
-    "product"?: ImportProductRequestInput;
-    /**
-     * Why the caller rejected the row before importing it. Why the caller rejected a row before
-     * importing it.
-     */
-    "rejection"?: ImportEntryRejectionInput;
-    /** Where the entry came from, such as a range of file lines. minLength: 1. maxLength: 255. */
-    "source_reference"?: string;
-})
-    & ((({
-    /** The product to create with its variants. A product to create during an import. */
-    "product": ImportProductRequestInput;
-})
-    & ({
-    "rejection"?: never;
-}))
-    | (({
-    /**
-     * Why the caller rejected the row before importing it. Why the caller rejected a row before
-     * importing it.
-     */
-    "rejection": ImportEntryRejectionInput;
-})
-    & ({
-    "product"?: never;
-})));
-/** A page of `Product` objects. */
-export type ProductListResponse = {
-    /**
-     * The requested product data. [] (Value): {@link Product}. An item offered in the merchant's
-     * catalog.
-     */
-    "data": Array<Product>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /** Token for the next page. Omitted when there are no more results. */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** A choice that defines a product's variants. */
-export type ProductOption = {
-    /**
-     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "created_at"?: string;
-    /**
-     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /** Option name, such as Size or Color. */
-    "name": string;
-    /** Stable identifier of the product option. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8". */
-    "option_id": string;
-    /** Display order among the product's options, starting at zero. Format: int32. */
-    "position": number;
-    /**
-     * Identifier of the product this option belongs to. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /**
-     * Option lifecycle status. Every active variant must select an active value for each active
-     * option. Value enum: "active", "inactive", "archived".
-     */
-    "status": "active" | "inactive" | "archived" | (string & {});
-    /**
-     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at"?: string;
-    /**
-     * Values offered for this option, such as Small, Medium, and Large for Size. [] (Value):
-     * {@link ProductOptionValue}. One value of a product option, such as a size or color.
-     */
-    "values"?: Array<ProductOptionValue>;
-};
-/** A page of `ProductOption` objects. */
-export type ProductOptionListResponse = {
-    /**
-     * The requested product option data. [] (Value): {@link ProductOption}. A choice that defines
-     * a product's variants.
-     */
-    "data": Array<ProductOption>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /** Token for the next page. Omitted when there are no more results. */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type ProductOptionPreviousAttributes = {
-    /**
-     * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link MetadataMap}.
+     * Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent
+     * when no score is available, which isn't a score of 0. anyOf[1] (Value): integer. Fraud score
+     * from the card processor's screening, from 0 to 99. Higher means riskier. Absent when no
+     * score is available, which isn't a score of 0. Format: int32. minimum: 0. maximum: 99.
      * anyOf[2] (Value): null.
      */
-    "metadata"?: ((MetadataMap) | (null));
-    /**
-     * Option name, such as Size or Color. anyOf[1] (Value): string. Option name, such as Size or
-     * Color. anyOf[2] (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Stable identifier of the product option. anyOf[1] (Value): string. Stable identifier of the
-     * product option. Example: "opt_01KEZF7C008R5Q9BG9B4B4KQH8". anyOf[2] (Value): null.
-     */
-    "option_id"?: ((string) | (null));
-    /**
-     * Display order among the product's options, starting at zero. anyOf[1] (Value): integer.
-     * Display order among the product's options, starting at zero. Format: int32. anyOf[2]
-     * (Value): null.
-     */
-    "position"?: ((number) | (null));
-    /**
-     * Identifier of the product this option belongs to. anyOf[1] (Value): string. Identifier of
-     * the product this option belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2]
-     * (Value): null.
-     */
-    "product_id"?: ((string) | (null));
-    /**
-     * Option lifecycle status. Every active variant must select an active value for each active
-     * option. Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Option
-     * lifecycle status. Every active variant must select an active value for each active option.
-     * Value enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-     */
-    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-    /**
-     * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string. When
-     * this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Values offered for this option, such as Small, Medium, and Large for Size. anyOf[1] (Value):
-     * Array of {@link ProductOptionValuePreviousAttributes}. Values offered for this option, such
-     * as Small, Medium, and Large for Size. anyOf[1][] (Value): {@link
-     * ProductOptionValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "values"?: ((Array<ProductOptionValuePreviousAttributes>) | (null));
+    "score"?: ((number) | (null));
 };
-/** A response containing `ProductOption` data. */
-export type ProductOptionResponse = {
-    /** The requested product option data. A choice that defines a product's variants. */
-    "data": ProductOption;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/** One value of a product option, such as a size or color. */
-export type ProductOptionValue = {
-    /**
-     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "created_at"?: string;
-    /**
-     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /** Stable identifier of the option value. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F". */
-    "option_value_id": string;
-    /** Display order among the option's values, starting at zero. Format: int32. */
-    "position": number;
-    /**
-     * Option value lifecycle status. Only active values can be newly selected by active variants.
-     * Value enum: "active", "inactive", "archived".
-     */
-    "status"?: "active" | "inactive" | "archived" | (string & {});
-    /**
-     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at"?: string;
-    /** Option value shown to buyers, such as Medium. */
-    "value": string;
-};
-export type ProductOptionValuePreviousAttributes = {
-    /**
-     * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "created_at"?: ((string) | (null));
-    /**
-     * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link MetadataMap}.
-     * anyOf[2] (Value): null.
-     */
-    "metadata"?: ((MetadataMap) | (null));
-    /**
-     * Stable identifier of the option value. anyOf[1] (Value): string. Stable identifier of the
-     * option value. Example: "optv_01KEZF7C0078SVZ1T7PVRXQK7F". anyOf[2] (Value): null.
-     */
-    "option_value_id"?: ((string) | (null));
-    /**
-     * Display order among the option's values, starting at zero. anyOf[1] (Value): integer.
-     * Display order among the option's values, starting at zero. Format: int32. anyOf[2] (Value):
-     * null.
-     */
-    "position"?: ((number) | (null));
-    /**
-     * Option value lifecycle status. Only active values can be newly selected by active variants.
-     * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Option value
-     * lifecycle status. Only active values can be newly selected by active variants. Value enum:
-     * "active", "inactive", "archived". anyOf[2] (Value): null.
-     */
-    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-    /**
-     * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string. When
-     * this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Option value shown to buyers, such as Medium. anyOf[1] (Value): string. Option value shown
-     * to buyers, such as Medium. anyOf[2] (Value): null.
-     */
-    "value"?: ((string) | (null));
-};
-/** The lowest and highest unit prices across a product's variants. */
-export type ProductPriceRange = {
-    /**
-     * Highest unit price among the product's active variants. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "max_unit_price_money": MoneyValue;
-    /**
-     * Lowest unit price among the product's active variants. Monetary amount represented as
-     * integer minor units plus an ISO 4217 currency code.
-     */
-    "min_unit_price_money": MoneyValue;
-};
-export type ProductPriceRangePreviousAttributes = {
-    /**
-     * Highest unit price among the product's active variants. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "max_unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Lowest unit price among the product's active variants. anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "min_unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-};
-/** A response containing `Product` data. */
-export type ProductResponse = {
-    /** The requested product data. An item offered in the merchant's catalog. */
-    "data": Product;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-export type ProductUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProduct;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "active_variant_count"?: ((number) | (null));
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            "created_at"?: ((string) | (null));
-            "default_variant"?: ((ProductVariantPreviousAttributes) | (null));
-            "default_variant_id"?: ((string) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "option_count"?: ((number) | (null));
-            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
-            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
-            "product_id"?: ((string) | (null));
-            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_count"?: ((number) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "product.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProduct;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "active_variant_count"?: ((number) | (null));
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            "created_at"?: ((string) | (null));
-            "default_variant"?: ((ProductVariantPreviousAttributes) | (null));
-            "default_variant_id"?: ((string) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "description"?: ((string) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "option_count"?: ((number) | (null));
-            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
-            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
-            "product_id"?: ((string) | (null));
-            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_count"?: ((number) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "product.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
+export type PaymentReviewsApproveParams = DisputesAcceptParams;
+export type PaymentReviewsDeclineParams = (InputValue<DeclinePaymentReviewRequestInput> | {
+    "add_to_block_lists"?: never;
+})
     & {
-    "event_type": "product.updated";
-});
-/**
- * The `product.updated` webhook payload for the `installed_merchants` event source. Fields shared
- * by partner webhook payloads.
- */
-export type ProductUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
     /**
-     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_variant_count (Optional): integer or null. Number of active
-     * variants belonging to the product. previous_attributes.active_variant_count.anyOf[1]
-     * (Value): integer. Number of active variants belonging to the product. Format: int32.
-     * previous_attributes.active_variant_count.anyOf[2] (Value): null.
-     * previous_attributes.categories (Optional): Array of {@link
-     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
-     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
-     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
-     * previous_attributes.categories.anyOf[1][] (Value): {@link
-     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When this resource was created,
-     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.default_variant (Optional): {@link ProductVariantPreviousAttributes} or
-     * null. The product's default variant, when one is set.
-     * previous_attributes.default_variant.anyOf[1] (Value): {@link
-     * ProductVariantPreviousAttributes}. previous_attributes.default_variant.anyOf[2] (Value):
-     * null. previous_attributes.default_variant_id (Optional): string or null. Identifier of the
-     * variant chosen as this product's default, when one is set.
-     * previous_attributes.default_variant_id.anyOf[1] (Value): string. Identifier of the variant
-     * chosen as this product's default, when one is set. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.default_variant_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
-     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
-     * "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
-     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
-     * "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.description (Optional): string or null. Description of the product shown
-     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
-     * product shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
-     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
-     * this resource, in display order. The first image is primary.
-     * previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
-     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the product
-     * is active and has at least one active variant.
-     * previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is
-     * active and has at least one active variant.
-     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the product. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the product. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Product name shown to
-     * buyers. previous_attributes.name.anyOf[1] (Value): string. Product name shown to buyers.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.option_count
-     * (Optional): integer or null. Number of active options belonging to the product.
-     * previous_attributes.option_count.anyOf[1] (Value): integer. Number of active options
-     * belonging to the product. Format: int32. previous_attributes.option_count.anyOf[2] (Value):
-     * null. previous_attributes.options (Optional): Array of {@link
-     * ProductOptionPreviousAttributes} or null. Product options and their non-archived values.
-     * Empty when the product has no options. previous_attributes.options.anyOf[1] (Value): Array
-     * of {@link ProductOptionPreviousAttributes}. Product options and their non-archived values.
-     * Empty when the product has no options. previous_attributes.options.anyOf[1][] (Value):
-     * {@link ProductOptionPreviousAttributes}. previous_attributes.options.anyOf[2] (Value): null.
-     * previous_attributes.price_range (Optional): {@link ProductPriceRangePreviousAttributes} or
-     * null. Lowest and highest base unit prices among active variants, before any quantity price
-     * breaks. Omitted when there are no active variants or their currencies differ.
-     * previous_attributes.price_range.anyOf[1] (Value): {@link
-     * ProductPriceRangePreviousAttributes}. previous_attributes.price_range.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. Stable identifier of the
-     * product. previous_attributes.product_id.anyOf[1] (Value): string. Stable identifier of the
-     * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
-     * (Value): null. previous_attributes.product_type (Optional): string or null. Kind of goods or
-     * service this product represents. New variants of digital products store digital_goods when
-     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-     * "physical", "service", "fee", "digital", "gift_card".
-     * previous_attributes.product_type.anyOf[1] (Value): string. Kind of goods or service this
-     * product represents. New variants of digital products store digital_goods when
-     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-     * "physical", "service", "fee", "digital", "gift_card".
-     * previous_attributes.product_type.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Product lifecycle status. Archived products remain readable and
-     * cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[1] (Value): string. Product lifecycle status. Archived
-     * products remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_count
-     * (Optional): integer or null. Number of non-archived variants belonging to the product.
-     * previous_attributes.variant_count.anyOf[1] (Value): integer. Number of non-archived variants
-     * belonging to the product. Format: int32. previous_attributes.variant_count.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Current resource version.
-     * Send it as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
-         * `matched_variant`, `modifier_set`.
-         */
-        "object": WebhookProduct;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. active_variant_count (Optional): integer or
-         * null. Number of active variants belonging to the product. active_variant_count.anyOf[1]
-         * (Value): integer. Number of active variants belonging to the product. Format: int32.
-         * active_variant_count.anyOf[2] (Value): null. categories (Optional): Array of {@link
-         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
-         * returned as []. categories.anyOf[1] (Value): Array of {@link
-         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
-         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-         * categories.anyOf[2] (Value): null. created_at (Optional): string or null. When this
-         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
-         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. default_variant (Optional):
-         * {@link ProductVariantPreviousAttributes} or null. The product's default variant, when
-         * one is set. default_variant.anyOf[1] (Value): {@link ProductVariantPreviousAttributes}.
-         * default_variant.anyOf[2] (Value): null. default_variant_id (Optional): string or null.
-         * Identifier of the variant chosen as this product's default, when one is set.
-         * default_variant_id.anyOf[1] (Value): string. Identifier of the variant chosen as this
-         * product's default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * default_variant_id.anyOf[2] (Value): null. delivery_configuration_status (Optional):
-         * string or null. Delivery readiness aggregated across the product's non-archived
-         * variants. Value enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[1] (Value): string. Delivery readiness aggregated
-         * across the product's non-archived variants. Value enum: "configured", "action_required",
-         * "not_applicable". delivery_configuration_status.anyOf[2] (Value): null. description
-         * (Optional): string or null. Description of the product shown to buyers.
-         * description.anyOf[1] (Value): string. Description of the product shown to buyers.
-         * description.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
-         * Caller-owned identifier for this resource in an external system.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. images (Optional): Array of {@link
-         * ImageAttachmentPreviousAttributes} or null. Images attached to this resource, in display
-         * order. The first image is primary. images.anyOf[1] (Value): Array of {@link
-         * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order.
-         * The first image is primary. images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
-         * (Optional): boolean or null. Whether the product is active and has at least one active
-         * variant. is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is active
-         * and has at least one active variant. is_available_for_sale.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Identifier of the merchant that owns this
-         * resource. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
-         * this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
-         * null. metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on
-         * this resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
-         * (Value): null. modifier_set_id (Optional): string or null. ID of the modifier set
-         * attached to the product. `null` when no modifier set is attached.
-         * modifier_set_id.anyOf[1] (Value): string. ID of the modifier set attached to the
-         * product. `null` when no modifier set is attached. Example:
-         * "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value): null. name
-         * (Optional): string or null. Product name shown to buyers. name.anyOf[1] (Value): string.
-         * Product name shown to buyers. name.anyOf[2] (Value): null. option_count (Optional):
-         * integer or null. Number of active options belonging to the product.
-         * option_count.anyOf[1] (Value): integer. Number of active options belonging to the
-         * product. Format: int32. option_count.anyOf[2] (Value): null. options (Optional): Array
-         * of {@link ProductOptionPreviousAttributes} or null. Product options and their
-         * non-archived values. Empty when the product has no options. options.anyOf[1] (Value):
-         * Array of {@link ProductOptionPreviousAttributes}. Product options and their non-archived
-         * values. Empty when the product has no options. options.anyOf[1][] (Value): {@link
-         * ProductOptionPreviousAttributes}. options.anyOf[2] (Value): null. price_range
-         * (Optional): {@link ProductPriceRangePreviousAttributes} or null. Lowest and highest base
-         * unit prices among active variants, before any quantity price breaks. Omitted when there
-         * are no active variants or their currencies differ. price_range.anyOf[1] (Value): {@link
-         * ProductPriceRangePreviousAttributes}. price_range.anyOf[2] (Value): null. product_id
-         * (Optional): string or null. Stable identifier of the product. product_id.anyOf[1]
-         * (Value): string. Stable identifier of the product. Example:
-         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. product_type
-         * (Optional): string or null. Kind of goods or service this product represents. New
-         * variants of digital products store digital_goods when line_item_tax_category is omitted;
-         * explicit categories are preserved. Value enum: "physical", "service", "fee", "digital",
-         * "gift_card". product_type.anyOf[1] (Value): string. Kind of goods or service this
-         * product represents. New variants of digital products store digital_goods when
-         * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-         * "physical", "service", "fee", "digital", "gift_card". product_type.anyOf[2] (Value):
-         * null. status (Optional): string or null. Product lifecycle status. Archived products
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Product lifecycle status. Archived products remain
-         * readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When this resource
-         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
-         * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_count (Optional):
-         * integer or null. Number of non-archived variants belonging to the product.
-         * variant_count.anyOf[1] (Value): integer. Number of non-archived variants belonging to
-         * the product. Format: int32. variant_count.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current resource version. Send it as expected_version to reject a write
-         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Number of active variants belonging to the product. anyOf[1] (Value): integer.
-             * Number of active variants belonging to the product. Format: int32. anyOf[2] (Value):
-             * null.
-             */
-            "active_variant_count"?: ((number) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
-             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The product's default variant, when one is set. anyOf[1] (Value): {@link
-             * ProductVariantPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "default_variant"?: ((ProductVariantPreviousAttributes) | (null));
-            /**
-             * Identifier of the variant chosen as this product's default, when one is set.
-             * anyOf[1] (Value): string. Identifier of the variant chosen as this product's
-             * default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
-             * (Value): null.
-             */
-            "default_variant_id"?: ((string) | (null));
-            /**
-             * Delivery readiness aggregated across the product's non-archived variants. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
-             * Delivery readiness aggregated across the product's non-archived variants. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Description of the product shown to buyers. anyOf[1] (Value): string. Description of
-             * the product shown to buyers. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Images attached to this resource, in display order. The first image is primary.
-             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
-             * attached to this resource, in display order. The first image is primary. anyOf[1][]
-             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Whether the product is active and has at least one active variant. anyOf[1] (Value):
-             * boolean. Whether the product is active and has at least one active variant. anyOf[2]
-             * (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the product. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the product.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Product name shown to buyers. anyOf[1] (Value): string. Product name shown to
-             * buyers. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Number of active options belonging to the product. anyOf[1] (Value): integer. Number
-             * of active options belonging to the product. Format: int32. anyOf[2] (Value): null.
-             */
-            "option_count"?: ((number) | (null));
-            /**
-             * Product options and their non-archived values. Empty when the product has no
-             * options. anyOf[1] (Value): Array of {@link ProductOptionPreviousAttributes}. Product
-             * options and their non-archived values. Empty when the product has no options.
-             * anyOf[1][] (Value): {@link ProductOptionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
-            /**
-             * Lowest and highest base unit prices among active variants, before any quantity price
-             * breaks. Omitted when there are no active variants or their currencies differ.
-             * anyOf[1] (Value): {@link ProductPriceRangePreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
-            /**
-             * Stable identifier of the product. anyOf[1] (Value): string. Stable identifier of the
-             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
-             */
-            "product_id"?: ((string) | (null));
-            /**
-             * Kind of goods or service this product represents. New variants of digital products
-             * store digital_goods when line_item_tax_category is omitted; explicit categories are
-             * preserved. Value enum: "physical", "service", "fee", "digital", "gift_card".
-             * anyOf[1] (Value): string. Kind of goods or service this product represents. New
-             * variants of digital products store digital_goods when line_item_tax_category is
-             * omitted; explicit categories are preserved. Value enum: "physical", "service",
-             * "fee", "digital", "gift_card". anyOf[2] (Value): null.
-             */
-            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
-            /**
-             * Product lifecycle status. Archived products remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Product
-             * lifecycle status. Archived products remain readable and cannot be edited. Value
-             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Number of non-archived variants belonging to the product. anyOf[1] (Value): integer.
-             * Number of non-archived variants belonging to the product. Format: int32. anyOf[2]
-             * (Value): null.
-             */
-            "variant_count"?: ((number) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "product.updated". */
-    "event_type"?: "product.updated";
+    "Flint-Merchant-Id"?: InputValue<string>;
     /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
      */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `product.updated` webhook payload for the `merchant` event source. Fields shared by merchant
- * webhook payloads.
- */
-export type ProductUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+    "Flint-Mode"?: InputValue<"test" | "live">;
     /**
-     *  object (Required): {@link WebhookProduct}. The resource snapshot, without expansions.
-     * Webhooks omit these fields: `variants`, `matched_variant`, `modifier_set`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.active_variant_count (Optional): integer or null. Number of active
-     * variants belonging to the product. previous_attributes.active_variant_count.anyOf[1]
-     * (Value): integer. Number of active variants belonging to the product. Format: int32.
-     * previous_attributes.active_variant_count.anyOf[2] (Value): null.
-     * previous_attributes.categories (Optional): Array of {@link
-     * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are returned
-     * as []. previous_attributes.categories.anyOf[1] (Value): Array of {@link
-     * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as [].
-     * previous_attributes.categories.anyOf[1][] (Value): {@link
-     * CategoryReferencePreviousAttributes}. previous_attributes.categories.anyOf[2] (Value): null.
-     * previous_attributes.created_at (Optional): string or null. When this resource was created,
-     * as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.default_variant (Optional): {@link ProductVariantPreviousAttributes} or
-     * null. The product's default variant, when one is set.
-     * previous_attributes.default_variant.anyOf[1] (Value): {@link
-     * ProductVariantPreviousAttributes}. previous_attributes.default_variant.anyOf[2] (Value):
-     * null. previous_attributes.default_variant_id (Optional): string or null. Identifier of the
-     * variant chosen as this product's default, when one is set.
-     * previous_attributes.default_variant_id.anyOf[1] (Value): string. Identifier of the variant
-     * chosen as this product's default, when one is set. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.default_variant_id.anyOf[2] (Value):
-     * null. previous_attributes.delivery_configuration_status (Optional): string or null. Delivery
-     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
-     * "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Delivery
-     * readiness aggregated across the product's non-archived variants. Value enum: "configured",
-     * "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.description (Optional): string or null. Description of the product shown
-     * to buyers. previous_attributes.description.anyOf[1] (Value): string. Description of the
-     * product shown to buyers. previous_attributes.description.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null. previous_attributes.images
-     * (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null. Images attached to
-     * this resource, in display order. The first image is primary.
-     * previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order. The
-     * first image is primary. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the product
-     * is active and has at least one active variant.
-     * previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is
-     * active and has at least one active variant.
-     * previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the product. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the product. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Product name shown to
-     * buyers. previous_attributes.name.anyOf[1] (Value): string. Product name shown to buyers.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.option_count
-     * (Optional): integer or null. Number of active options belonging to the product.
-     * previous_attributes.option_count.anyOf[1] (Value): integer. Number of active options
-     * belonging to the product. Format: int32. previous_attributes.option_count.anyOf[2] (Value):
-     * null. previous_attributes.options (Optional): Array of {@link
-     * ProductOptionPreviousAttributes} or null. Product options and their non-archived values.
-     * Empty when the product has no options. previous_attributes.options.anyOf[1] (Value): Array
-     * of {@link ProductOptionPreviousAttributes}. Product options and their non-archived values.
-     * Empty when the product has no options. previous_attributes.options.anyOf[1][] (Value):
-     * {@link ProductOptionPreviousAttributes}. previous_attributes.options.anyOf[2] (Value): null.
-     * previous_attributes.price_range (Optional): {@link ProductPriceRangePreviousAttributes} or
-     * null. Lowest and highest base unit prices among active variants, before any quantity price
-     * breaks. Omitted when there are no active variants or their currencies differ.
-     * previous_attributes.price_range.anyOf[1] (Value): {@link
-     * ProductPriceRangePreviousAttributes}. previous_attributes.price_range.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. Stable identifier of the
-     * product. previous_attributes.product_id.anyOf[1] (Value): string. Stable identifier of the
-     * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". previous_attributes.product_id.anyOf[2]
-     * (Value): null. previous_attributes.product_type (Optional): string or null. Kind of goods or
-     * service this product represents. New variants of digital products store digital_goods when
-     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-     * "physical", "service", "fee", "digital", "gift_card".
-     * previous_attributes.product_type.anyOf[1] (Value): string. Kind of goods or service this
-     * product represents. New variants of digital products store digital_goods when
-     * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-     * "physical", "service", "fee", "digital", "gift_card".
-     * previous_attributes.product_type.anyOf[2] (Value): null. previous_attributes.status
-     * (Optional): string or null. Product lifecycle status. Archived products remain readable and
-     * cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[1] (Value): string. Product lifecycle status. Archived
-     * products remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_count
-     * (Optional): integer or null. Number of non-archived variants belonging to the product.
-     * previous_attributes.variant_count.anyOf[1] (Value): integer. Number of non-archived variants
-     * belonging to the product. Format: int32. previous_attributes.variant_count.anyOf[2] (Value):
-     * null. previous_attributes.version (Optional): integer or null. Current resource version.
-     * Send it as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `variants`,
-         * `matched_variant`, `modifier_set`.
-         */
-        "object": WebhookProduct;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. active_variant_count (Optional): integer or
-         * null. Number of active variants belonging to the product. active_variant_count.anyOf[1]
-         * (Value): integer. Number of active variants belonging to the product. Format: int32.
-         * active_variant_count.anyOf[2] (Value): null. categories (Optional): Array of {@link
-         * CategoryReferencePreviousAttributes} or null. Always present. Empty collections are
-         * returned as []. categories.anyOf[1] (Value): Array of {@link
-         * CategoryReferencePreviousAttributes}. Always present. Empty collections are returned as
-         * []. categories.anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-         * categories.anyOf[2] (Value): null. created_at (Optional): string or null. When this
-         * resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value): string. When
-         * this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null. default_variant (Optional):
-         * {@link ProductVariantPreviousAttributes} or null. The product's default variant, when
-         * one is set. default_variant.anyOf[1] (Value): {@link ProductVariantPreviousAttributes}.
-         * default_variant.anyOf[2] (Value): null. default_variant_id (Optional): string or null.
-         * Identifier of the variant chosen as this product's default, when one is set.
-         * default_variant_id.anyOf[1] (Value): string. Identifier of the variant chosen as this
-         * product's default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * default_variant_id.anyOf[2] (Value): null. delivery_configuration_status (Optional):
-         * string or null. Delivery readiness aggregated across the product's non-archived
-         * variants. Value enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[1] (Value): string. Delivery readiness aggregated
-         * across the product's non-archived variants. Value enum: "configured", "action_required",
-         * "not_applicable". delivery_configuration_status.anyOf[2] (Value): null. description
-         * (Optional): string or null. Description of the product shown to buyers.
-         * description.anyOf[1] (Value): string. Description of the product shown to buyers.
-         * description.anyOf[2] (Value): null. external_reference_id (Optional): string or null.
-         * Caller-owned identifier for this resource in an external system.
-         * external_reference_id.anyOf[1] (Value): string. Caller-owned identifier for this
-         * resource in an external system. maxLength: 255. Example: "warehouse-1842".
-         * external_reference_id.anyOf[2] (Value): null. images (Optional): Array of {@link
-         * ImageAttachmentPreviousAttributes} or null. Images attached to this resource, in display
-         * order. The first image is primary. images.anyOf[1] (Value): Array of {@link
-         * ImageAttachmentPreviousAttributes}. Images attached to this resource, in display order.
-         * The first image is primary. images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. images.anyOf[2] (Value): null. is_available_for_sale
-         * (Optional): boolean or null. Whether the product is active and has at least one active
-         * variant. is_available_for_sale.anyOf[1] (Value): boolean. Whether the product is active
-         * and has at least one active variant. is_available_for_sale.anyOf[2] (Value): null.
-         * merchant_id (Optional): string or null. Identifier of the merchant that owns this
-         * resource. merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns
-         * this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value):
-         * null. metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on
-         * this resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2]
-         * (Value): null. modifier_set_id (Optional): string or null. ID of the modifier set
-         * attached to the product. `null` when no modifier set is attached.
-         * modifier_set_id.anyOf[1] (Value): string. ID of the modifier set attached to the
-         * product. `null` when no modifier set is attached. Example:
-         * "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value): null. name
-         * (Optional): string or null. Product name shown to buyers. name.anyOf[1] (Value): string.
-         * Product name shown to buyers. name.anyOf[2] (Value): null. option_count (Optional):
-         * integer or null. Number of active options belonging to the product.
-         * option_count.anyOf[1] (Value): integer. Number of active options belonging to the
-         * product. Format: int32. option_count.anyOf[2] (Value): null. options (Optional): Array
-         * of {@link ProductOptionPreviousAttributes} or null. Product options and their
-         * non-archived values. Empty when the product has no options. options.anyOf[1] (Value):
-         * Array of {@link ProductOptionPreviousAttributes}. Product options and their non-archived
-         * values. Empty when the product has no options. options.anyOf[1][] (Value): {@link
-         * ProductOptionPreviousAttributes}. options.anyOf[2] (Value): null. price_range
-         * (Optional): {@link ProductPriceRangePreviousAttributes} or null. Lowest and highest base
-         * unit prices among active variants, before any quantity price breaks. Omitted when there
-         * are no active variants or their currencies differ. price_range.anyOf[1] (Value): {@link
-         * ProductPriceRangePreviousAttributes}. price_range.anyOf[2] (Value): null. product_id
-         * (Optional): string or null. Stable identifier of the product. product_id.anyOf[1]
-         * (Value): string. Stable identifier of the product. Example:
-         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null. product_type
-         * (Optional): string or null. Kind of goods or service this product represents. New
-         * variants of digital products store digital_goods when line_item_tax_category is omitted;
-         * explicit categories are preserved. Value enum: "physical", "service", "fee", "digital",
-         * "gift_card". product_type.anyOf[1] (Value): string. Kind of goods or service this
-         * product represents. New variants of digital products store digital_goods when
-         * line_item_tax_category is omitted; explicit categories are preserved. Value enum:
-         * "physical", "service", "fee", "digital", "gift_card". product_type.anyOf[2] (Value):
-         * null. status (Optional): string or null. Product lifecycle status. Archived products
-         * remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[1] (Value): string. Product lifecycle status. Archived products remain
-         * readable and cannot be edited. Value enum: "active", "inactive", "archived".
-         * status.anyOf[2] (Value): null. updated_at (Optional): string or null. When this resource
-         * last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string. When this
-         * resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_count (Optional):
-         * integer or null. Number of non-archived variants belonging to the product.
-         * variant_count.anyOf[1] (Value): integer. Number of non-archived variants belonging to
-         * the product. Format: int32. variant_count.anyOf[2] (Value): null. version (Optional):
-         * integer or null. Current resource version. Send it as expected_version to reject a write
-         * if the resource has changed. version.anyOf[1] (Value): integer. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * Format: uint64. minimum: 0. version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Number of active variants belonging to the product. anyOf[1] (Value): integer.
-             * Number of active variants belonging to the product. Format: int32. anyOf[2] (Value):
-             * null.
-             */
-            "active_variant_count"?: ((number) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link CategoryReferencePreviousAttributes}. Always present. Empty collections are
-             * returned as []. anyOf[1][] (Value): {@link CategoryReferencePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "categories"?: ((Array<CategoryReferencePreviousAttributes>) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * The product's default variant, when one is set. anyOf[1] (Value): {@link
-             * ProductVariantPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "default_variant"?: ((ProductVariantPreviousAttributes) | (null));
-            /**
-             * Identifier of the variant chosen as this product's default, when one is set.
-             * anyOf[1] (Value): string. Identifier of the variant chosen as this product's
-             * default, when one is set. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2]
-             * (Value): null.
-             */
-            "default_variant_id"?: ((string) | (null));
-            /**
-             * Delivery readiness aggregated across the product's non-archived variants. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
-             * Delivery readiness aggregated across the product's non-archived variants. Value
-             * enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Description of the product shown to buyers. anyOf[1] (Value): string. Description of
-             * the product shown to buyers. anyOf[2] (Value): null.
-             */
-            "description"?: ((string) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Images attached to this resource, in display order. The first image is primary.
-             * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images
-             * attached to this resource, in display order. The first image is primary. anyOf[1][]
-             * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Whether the product is active and has at least one active variant. anyOf[1] (Value):
-             * boolean. Whether the product is active and has at least one active variant. anyOf[2]
-             * (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the product. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the product.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Product name shown to buyers. anyOf[1] (Value): string. Product name shown to
-             * buyers. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Number of active options belonging to the product. anyOf[1] (Value): integer. Number
-             * of active options belonging to the product. Format: int32. anyOf[2] (Value): null.
-             */
-            "option_count"?: ((number) | (null));
-            /**
-             * Product options and their non-archived values. Empty when the product has no
-             * options. anyOf[1] (Value): Array of {@link ProductOptionPreviousAttributes}. Product
-             * options and their non-archived values. Empty when the product has no options.
-             * anyOf[1][] (Value): {@link ProductOptionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "options"?: ((Array<ProductOptionPreviousAttributes>) | (null));
-            /**
-             * Lowest and highest base unit prices among active variants, before any quantity price
-             * breaks. Omitted when there are no active variants or their currencies differ.
-             * anyOf[1] (Value): {@link ProductPriceRangePreviousAttributes}. anyOf[2] (Value):
-             * null.
-             */
-            "price_range"?: ((ProductPriceRangePreviousAttributes) | (null));
-            /**
-             * Stable identifier of the product. anyOf[1] (Value): string. Stable identifier of the
-             * product. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
-             */
-            "product_id"?: ((string) | (null));
-            /**
-             * Kind of goods or service this product represents. New variants of digital products
-             * store digital_goods when line_item_tax_category is omitted; explicit categories are
-             * preserved. Value enum: "physical", "service", "fee", "digital", "gift_card".
-             * anyOf[1] (Value): string. Kind of goods or service this product represents. New
-             * variants of digital products store digital_goods when line_item_tax_category is
-             * omitted; explicit categories are preserved. Value enum: "physical", "service",
-             * "fee", "digital", "gift_card". anyOf[2] (Value): null.
-             */
-            "product_type"?: (("physical" | "service" | "fee" | "digital" | "gift_card" | (string & {})) | (null));
-            /**
-             * Product lifecycle status. Archived products remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Product
-             * lifecycle status. Archived products remain readable and cannot be edited. Value
-             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Number of non-archived variants belonging to the product. anyOf[1] (Value): integer.
-             * Number of non-archived variants belonging to the product. Format: int32. anyOf[2]
-             * (Value): null.
-             */
-            "variant_count"?: ((number) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "product.updated". */
-    "event_type"?: "product.updated";
-});
-/** A specific purchasable version of a product. */
-export type ProductVariant = {
-    /** Barcode assigned to this sellable item. */
-    "barcode"?: string;
-    /**
-     * Reference unit price for sale display, in the same currency and strictly greater than
-     * unit_price_money. Null when no compare-at price is set. Does not affect charges or quantity
-     * price breaks. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
-     */
-    "compare_at_price_money": ((MoneyValue) | (null));
-    /**
-     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "created_at"?: string;
-    /**
-     * Reason the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive".
-     */
-    "delivery_configuration_reason"?: "delivery_profile_missing" | "delivery_profile_inactive" | (string & {});
-    /**
-     * Whether the variant's delivery configuration is ready, needs attention, or does not apply.
-     * Value enum: "configured", "action_required", "not_applicable".
-     */
-    "delivery_configuration_status": "configured" | "action_required" | "not_applicable" | (string & {});
-    /**
-     * Identifier of the assigned delivery profile. Digital and service variants opt in to manual
-     * delivery with a required manual profile whose allowed_types is exactly [digital] or
-     * [service], matching the product type. Without a profile, delivery does not apply. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0".
-     */
-    "delivery_profile_id"?: string;
-    /**
-     * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-     * gallery. [] (Value): {@link ImageAttachment}. An image attached to a resource, with its
-     * display properties and attachment metadata.
-     */
-    "effective_images": Array<ImageAttachment>;
-    /**
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Gift card issuance terms. face_value_money is the reference denomination; unit_price_money
-     * is its price. Custom amounts use that price-to-value ratio, rounded to the nearest cent with
-     * ties up. Gift card settings on a product variant: its `face_value_money`, price mode (face
-     * value or discounted), and bounds for custom amounts.
-     */
-    "gift_card_configuration"?: GiftCardProductConfiguration;
-    /**
-     * The variant's own images in display order. An empty gallery inherits the product's images.
-     * [] (Value): {@link ImageAttachment}. An image attached to a resource, with its display
-     * properties and attachment metadata.
-     */
-    "images": Array<ImageAttachment>;
-    /**
-     * Whether one order line can buy this variant now. Imported license keys draw from the pool's
-     * available keys. Generated keys have no stock limit of their own. For tracked inventory,
-     * Flint uses `settings.inventory.default_routing_source` when set or the active Location in
-     * the current environment that has had inventory allocation enabled the longest. Returned by
-     * `GET /v1/products/{product_id}/variants/{variant_id}`, `GET
-     * /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product
-     * reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find
-     * the stock gone. Variants that share an inventory item or pool are each evaluated alone.
-     * Check `is_available_for_sale` for the variant's sale status. Availability has no effect on
-     * `version`. Routed inventory and license key stock for one order line, computed at read time.
-     * Reads hold no stock.
-     */
-    "inventory_availability"?: InventoryAvailability;
-    /**
-     * The inventory item this variant consumes. Present exactly when inventory_tracking is
-     * tracked. Several variants may share one inventory item. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id"?: string;
-    /**
-     * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-     * "tracked".
-     */
-    "inventory_tracking": "not_tracked" | "tracked" | (string & {});
-    /**
-     * Whether the variant and its product are both active. Stock isn't considered;
-     * `inventory_availability` reports it on reads.
-     */
-    "is_available_for_sale": boolean;
-    /**
-     * Whether effective_images comes from the product's gallery because this variant's gallery is
-     * empty.
-     */
-    "is_inheriting_product_images": boolean;
-    /**
-     * License key terms. Null when the variant has no license key setting. Replaced as a whole.
-     * Send every field you want to keep. Supported on physical, digital, and service products.
-     * Payment triggers issuance for one-time orders, independent of delivery. Subscription plans
-     * accept generated keys. A pool variant can also track an inventory item. Both sources must
-     * have stock for checkout. Send null to clear the setting. Omission preserves it on update.
-     * anyOf[1] (Value): {@link LicenseKeyConfiguration}. License key terms. Null limits mean
-     * unlimited activations or no expiry. A null generated key prefix means no prefix. anyOf[2]
-     * (Value): null.
-     */
-    "license_key_configuration": ((LicenseKeyConfiguration) | (null) | (unknown));
-    /**
-     * Stored Flint line-item tax category. New digital-product variants default to digital_goods
-     * when omitted. The stored value remains editable. Unset uses the merchant default. Value
-     * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
-     * "professional_services", "food", "prepared_food", "clothing", "medical_goods", "admission".
-     */
-    "line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
-        | (string & {});
-    /**
-     * Identifier of the merchant that owns this resource. Example:
-     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     */
-    "merchant_id"?: string;
-    /**
-     * Caller-owned metadata stored on this resource. Caller-owned key-value data stored on a
-     * resource. Keys starting with flint_ are reserved for Flint and are not returned. Writes
-     * follow the limits on MetadataInput and MetadataPatchInput; maps written before those limits
-     * may not satisfy them.
-     */
-    "metadata"?: MetadataMap;
-    /**
-     * Attached modifier set, included when expand=modifier_set is requested. Requires
-     * commerce.catalog.read in addition to the resource's read scope. Present only when `expand`
-     * includes `modifier_set`; `null` when expanded and there is no related modifier set. Also
-     * included when `expand` includes `variants.modifier_set`. anyOf[1] (Value): {@link
-     * ModifierSet}. A reusable collection of customization groups. anyOf[2] (Value): null.
-     */
-    "modifier_set"?: ((ModifierSet) | (null));
-    /**
-     * ID of the modifier set attached to the variant. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id": string | null;
-    /** Variant name that distinguishes it from the product's other variants. */
-    "name"?: string;
-    /** Display order among the product's variants, starting at zero. Format: int32. */
-    "position": number;
-    /**
-     * Identifier of the product this variant belongs to. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
-     */
-    "product_id": string;
-    /**
-     * Net unit prices in ascending minimum_quantity order. The largest minimum not above the line
-     * quantity applies; otherwise the base unit price applies. Empty when no breaks are
-     * configured. Gift card variants have no breaks. maxItems: 10. [] (Value): {@link
-     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
-     * minimum_quantity.
-     */
-    "quantity_price_breaks": Array<QuantityPriceBreak>;
-    /**
-     * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines created
-     * while this date is after today in the merchant timezone are pre-orders. Existing order lines
-     * keep their release date. Format: date. Example: "2026-08-02".
-     */
-    "release_date": string | null;
-    /**
-     * Always present. Empty collections are returned as []. [] (Value): {@link
-     * SelectedProductOption}. An option and value chosen for a product variant, such as size
-     * Large.
-     */
-    "selected_options": Array<SelectedProductOption>;
-    /** Stock keeping unit assigned to this sellable item. */
-    "sku"?: string;
-    /**
-     * Variant lifecycle status. Archived variants remain readable and cannot be edited. Value
-     * enum: "active", "inactive", "archived".
-     */
-    "status": "active" | "inactive" | "archived" | (string & {});
-    /** Whether this item is subject to tax. */
-    "taxable"?: boolean;
-    /**
-     * Per-unit measurement. Omitted when unknown. Package or item dimensions as `length`, `width`,
-     * and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Base unit price before quantity price breaks, in the currency's smallest unit. Monetary
-     * amount represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "unit_price_money": MoneyValue;
-    /**
-     * Per-unit measurement. Omitted when unknown. A weight value in grams, kilograms, ounces, or
-     * pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-    /**
-     * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "updated_at"?: string;
-    /** Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". */
-    "variant_id": string;
-    /**
-     * Current resource version. Send it as expected_version to reject a write if the resource has
-     * changed. Format: uint64. minimum: 0.
-     */
-    "version": number;
+    "Flint-Sandbox-Id"?: InputValue<string>;
 };
-export type ProductVariantArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProductVariant;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "barcode"?: ((string) | (null));
-            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "delivery_profile_id"?: ((string) | (null));
-            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "inventory_item_id"?: ((string) | (null));
-            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "is_inheriting_product_images"?: ((boolean) | (null));
-            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-            "line_item_tax_category"?: (("general"
-                | "physical_goods"
-                | "digital_goods"
-                | "software"
-                | "saas"
-                | "services"
-                | "professional_services"
-                | "food"
-                | "prepared_food"
-                | "clothing"
-                | "medical_goods"
-                | "admission"
-                | (string & {}))
-                | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "position"?: ((number) | (null));
-            "product_id"?: ((string) | (null));
-            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-            "release_date"?: ((string) | (null));
-            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-            "sku"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "taxable"?: ((boolean) | (null));
-            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "unit_weight"?: ((WeightPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_id"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "product_variant.archived";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProductVariant;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "barcode"?: ((string) | (null));
-            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "delivery_profile_id"?: ((string) | (null));
-            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "inventory_item_id"?: ((string) | (null));
-            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "is_inheriting_product_images"?: ((boolean) | (null));
-            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-            "line_item_tax_category"?: (("general"
-                | "physical_goods"
-                | "digital_goods"
-                | "software"
-                | "saas"
-                | "services"
-                | "professional_services"
-                | "food"
-                | "prepared_food"
-                | "clothing"
-                | "medical_goods"
-                | "admission"
-                | (string & {}))
-                | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "position"?: ((number) | (null));
-            "product_id"?: ((string) | (null));
-            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-            "release_date"?: ((string) | (null));
-            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-            "sku"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "taxable"?: ((boolean) | (null));
-            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "unit_weight"?: ((WeightPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_id"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "product_variant.archived";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "product_variant.archived";
-});
-/**
- * The `product_variant.archived` webhook payload for the `installed_merchants` event source.
- * Fields shared by partner webhook payloads.
- */
-export type ProductVariantArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+export type PaymentReviewsGetParams = {
     /**
-     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
-     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
-     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
-     * previous_attributes.compare_at_price_money (Optional): {@link MoneyValuePreviousAttributes}
-     * or null. Reference unit price for sale display, in the same currency and strictly greater
-     * than unit_price_money. Null when no compare-at price is set. Does not affect charges or
-     * quantity price breaks. previous_attributes.compare_at_price_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.compare_at_price_money.anyOf[2] (Value):
-     * null. previous_attributes.created_at (Optional): string or null. When this resource was
-     * created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
-     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_reason (Optional): string or null. Reason the
-     * variant's delivery configuration needs attention. Value enum: "delivery_profile_missing",
-     * "delivery_profile_inactive". previous_attributes.delivery_configuration_reason.anyOf[1]
-     * (Value): string. Reason the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive".
-     * previous_attributes.delivery_configuration_reason.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_status (Optional): string or null. Whether the
-     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
-     * "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Whether the
-     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
-     * "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.delivery_profile_id (Optional): string or null. Identifier of the
-     * assigned delivery profile. Digital and service variants opt in to manual delivery with a
-     * required manual profile whose allowed_types is exactly [digital] or [service], matching the
-     * product type. Without a profile, delivery does not apply.
-     * previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
-     * delivery profile. Digital and service variants opt in to manual delivery with a required
-     * manual profile whose allowed_types is exactly [digital] or [service], matching the product
-     * type. Without a profile, delivery does not apply. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0". previous_attributes.delivery_profile_id.anyOf[2]
-     * (Value): null. previous_attributes.effective_images (Optional): Array of {@link
-     * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own gallery
-     * when nonempty, otherwise the product's gallery.
-     * previous_attributes.effective_images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
-     * nonempty, otherwise the product's gallery. previous_attributes.effective_images.anyOf[1][]
-     * (Value): {@link ImageAttachmentPreviousAttributes}.
-     * previous_attributes.effective_images.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.gift_card_configuration (Optional): {@link
-     * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
-     * face_value_money is the reference denomination; unit_price_money is its price. Custom
-     * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
-     * previous_attributes.gift_card_configuration.anyOf[1] (Value): {@link
-     * GiftCardProductConfigurationPreviousAttributes}.
-     * previous_attributes.gift_card_configuration.anyOf[2] (Value): null.
-     * previous_attributes.images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
-     * null. The variant's own images in display order. An empty gallery inherits the product's
-     * images. previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. The variant's own images in display order. An empty
-     * gallery inherits the product's images. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.inventory_item_id (Optional): string or null. The inventory item this
-     * variant consumes. Present exactly when inventory_tracking is tracked. Several variants may
-     * share one inventory item. previous_attributes.inventory_item_id.anyOf[1] (Value): string.
-     * The inventory item this variant consumes. Present exactly when inventory_tracking is
-     * tracked. Several variants may share one inventory item. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". previous_attributes.inventory_item_id.anyOf[2] (Value):
-     * null. previous_attributes.inventory_tracking (Optional): string or null. Whether sales of
-     * this variant consume an inventory item. Value enum: "not_tracked", "tracked".
-     * previous_attributes.inventory_tracking.anyOf[1] (Value): string. Whether sales of this
-     * variant consume an inventory item. Value enum: "not_tracked", "tracked".
-     * previous_attributes.inventory_tracking.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the variant
-     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
-     * on reads. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the
-     * variant and its product are both active. Stock isn't considered; `inventory_availability`
-     * reports it on reads. previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.is_inheriting_product_images (Optional): boolean or null. Whether
-     * effective_images comes from the product's gallery because this variant's gallery is empty.
-     * previous_attributes.is_inheriting_product_images.anyOf[1] (Value): boolean. Whether
-     * effective_images comes from the product's gallery because this variant's gallery is empty.
-     * previous_attributes.is_inheriting_product_images.anyOf[2] (Value): null.
-     * previous_attributes.license_key_configuration (Optional): ({@link
-     * LicenseKeyConfigurationPreviousAttributes} or null) or null. License key terms. Null when
-     * the variant has no license key setting. Replaced as a whole. Send every field you want to
-     * keep. Supported on physical, digital, and service products. Payment triggers issuance for
-     * one-time orders, independent of delivery. Subscription plans accept generated keys. A pool
-     * variant can also track an inventory item. Both sources must have stock for checkout. Send
-     * null to clear the setting. Omission preserves it on update.
-     * previous_attributes.license_key_configuration.anyOf[1] (Value): ({@link
-     * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
-     * variant has no license key setting. Replaced as a whole. Send every field you want to keep.
-     * Supported on physical, digital, and service products. Payment triggers issuance for one-time
-     * orders, independent of delivery. Subscription plans accept generated keys. A pool variant
-     * can also track an inventory item. Both sources must have stock for checkout. Send null to
-     * clear the setting. Omission preserves it on update.
-     * previous_attributes.license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
-     * LicenseKeyConfigurationPreviousAttributes}.
-     * previous_attributes.license_key_configuration.anyOf[1].anyOf[2] (Value): null.
-     * previous_attributes.license_key_configuration.anyOf[2] (Value): null.
-     * previous_attributes.line_item_tax_category (Optional): string or null. Stored Flint
-     * line-item tax category. New digital-product variants default to digital_goods when omitted.
-     * The stored value remains editable. Unset uses the merchant default. Value enum: "general",
-     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
-     * "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * previous_attributes.line_item_tax_category.anyOf[1] (Value): string. Stored Flint line-item
-     * tax category. New digital-product variants default to digital_goods when omitted. The stored
-     * value remains editable. Unset uses the merchant default. Value enum: "general",
-     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
-     * "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * previous_attributes.line_item_tax_category.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the variant. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the variant. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Variant name that
-     * distinguishes it from the product's other variants. previous_attributes.name.anyOf[1]
-     * (Value): string. Variant name that distinguishes it from the product's other variants.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.position (Optional):
-     * integer or null. Display order among the product's variants, starting at zero.
-     * previous_attributes.position.anyOf[1] (Value): integer. Display order among the product's
-     * variants, starting at zero. Format: int32. previous_attributes.position.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. Identifier of the product
-     * this variant belongs to. previous_attributes.product_id.anyOf[1] (Value): string. Identifier
-     * of the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     * previous_attributes.product_id.anyOf[2] (Value): null.
-     * previous_attributes.quantity_price_breaks (Optional): Array of {@link
-     * QuantityPriceBreakPreviousAttributes} or null. Net unit prices in ascending minimum_quantity
-     * order. The largest minimum not above the line quantity applies; otherwise the base unit
-     * price applies. Empty when no breaks are configured. Gift card variants have no breaks.
-     * previous_attributes.quantity_price_breaks.anyOf[1] (Value): Array of {@link
-     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
-     * The largest minimum not above the line quantity applies; otherwise the base unit price
-     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
-     * 10. previous_attributes.quantity_price_breaks.anyOf[1][] (Value): {@link
-     * QuantityPriceBreakPreviousAttributes}. previous_attributes.quantity_price_breaks.anyOf[2]
-     * (Value): null. previous_attributes.release_date (Optional): string or null. Calendar release
-     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
-     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
-     * release date. previous_attributes.release_date.anyOf[1] (Value): string. Calendar release
-     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
-     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
-     * release date. Format: date. Example: "2026-08-02". previous_attributes.release_date.anyOf[2]
-     * (Value): null. previous_attributes.selected_options (Optional): Array of {@link
-     * SelectedProductOptionPreviousAttributes} or null. Always present. Empty collections are
-     * returned as []. previous_attributes.selected_options.anyOf[1] (Value): Array of {@link
-     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
-     * []. previous_attributes.selected_options.anyOf[1][] (Value): {@link
-     * SelectedProductOptionPreviousAttributes}. previous_attributes.selected_options.anyOf[2]
-     * (Value): null. previous_attributes.sku (Optional): string or null. Stock keeping unit
-     * assigned to this sellable item. previous_attributes.sku.anyOf[1] (Value): string. Stock
-     * keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Variant lifecycle status. Archived
-     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[1] (Value): string. Variant lifecycle status. Archived
-     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.taxable (Optional):
-     * boolean or null. Whether this item is subject to tax. previous_attributes.taxable.anyOf[1]
-     * (Value): boolean. Whether this item is subject to tax. previous_attributes.taxable.anyOf[2]
-     * (Value): null. previous_attributes.unit_dimensions (Optional): {@link
-     * DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when unknown.
-     * previous_attributes.unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-     * previous_attributes.unit_dimensions.anyOf[2] (Value): null.
-     * previous_attributes.unit_price_money (Optional): {@link MoneyValuePreviousAttributes} or
-     * null. Base unit price before quantity price breaks, in the currency's smallest unit.
-     * previous_attributes.unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.unit_price_money.anyOf[2] (Value): null. previous_attributes.unit_weight
-     * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
-     * unknown. previous_attributes.unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
-     * previous_attributes.unit_weight.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
-     * (Optional): string or null. Stable identifier of the product variant.
-     * previous_attributes.variant_id.anyOf[1] (Value): string. Stable identifier of the product
-     * variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current resource
-     * version. Send it as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * Include related objects in the response. Supported expansions: customer, order,
+     * payment_intent. Expansion requires risk.read plus the read scope for each expanded resource.
+     * Limits: at most 10 unique expand paths per request. [] enum: "customer", "order",
+     * "payment_intent". Value enum: "customer", "order", "payment_intent". anyOf[1] (Value): Array
+     * of string. [] enum: "customer", "order", "payment_intent". anyOf[1][] (Value): string. Value
+     * enum: "customer", "order", "payment_intent". anyOf[2] (Value): string. Value enum:
+     * "customer", "order", "payment_intent".
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
-         * `inventory_availability`.
-         */
-        "object": WebhookProductVariant;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. barcode (Optional): string or null. Barcode
-         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
-         * this sellable item. barcode.anyOf[2] (Value): null. compare_at_price_money (Optional):
-         * {@link MoneyValuePreviousAttributes} or null. Reference unit price for sale display, in
-         * the same currency and strictly greater than unit_price_money. Null when no compare-at
-         * price is set. Does not affect charges or quantity price breaks.
-         * compare_at_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * compare_at_price_money.anyOf[2] (Value): null. created_at (Optional): string or null.
-         * When this resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value):
-         * string. When this resource was created, as an RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * delivery_configuration_reason (Optional): string or null. Reason the variant's delivery
-         * configuration needs attention. Value enum: "delivery_profile_missing",
-         * "delivery_profile_inactive". delivery_configuration_reason.anyOf[1] (Value): string.
-         * Reason the variant's delivery configuration needs attention. Value enum:
-         * "delivery_profile_missing", "delivery_profile_inactive".
-         * delivery_configuration_reason.anyOf[2] (Value): null. delivery_configuration_status
-         * (Optional): string or null. Whether the variant's delivery configuration is ready, needs
-         * attention, or does not apply. Value enum: "configured", "action_required",
-         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Whether the
-         * variant's delivery configuration is ready, needs attention, or does not apply. Value
-         * enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[2] (Value): null. delivery_profile_id (Optional):
-         * string or null. Identifier of the assigned delivery profile. Digital and service
-         * variants opt in to manual delivery with a required manual profile whose allowed_types is
-         * exactly [digital] or [service], matching the product type. Without a profile, delivery
-         * does not apply. delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
-         * delivery profile. Digital and service variants opt in to manual delivery with a required
-         * manual profile whose allowed_types is exactly [digital] or [service], matching the
-         * product type. Without a profile, delivery does not apply. Example:
-         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
-         * effective_images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null.
-         * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-         * gallery. effective_images.anyOf[1] (Value): Array of {@link
-         * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
-         * nonempty, otherwise the product's gallery. effective_images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. effective_images.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * gift_card_configuration (Optional): {@link
-         * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
-         * face_value_money is the reference denomination; unit_price_money is its price. Custom
-         * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
-         * gift_card_configuration.anyOf[1] (Value): {@link
-         * GiftCardProductConfigurationPreviousAttributes}. gift_card_configuration.anyOf[2]
-         * (Value): null. images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
-         * null. The variant's own images in display order. An empty gallery inherits the product's
-         * images. images.anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
-         * variant's own images in display order. An empty gallery inherits the product's images.
-         * images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. images.anyOf[2]
-         * (Value): null. inventory_item_id (Optional): string or null. The inventory item this
-         * variant consumes. Present exactly when inventory_tracking is tracked. Several variants
-         * may share one inventory item. inventory_item_id.anyOf[1] (Value): string. The inventory
-         * item this variant consumes. Present exactly when inventory_tracking is tracked. Several
-         * variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-         * inventory_item_id.anyOf[2] (Value): null. inventory_tracking (Optional): string or null.
-         * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-         * "tracked". inventory_tracking.anyOf[1] (Value): string. Whether sales of this variant
-         * consume an inventory item. Value enum: "not_tracked", "tracked".
-         * inventory_tracking.anyOf[2] (Value): null. is_available_for_sale (Optional): boolean or
-         * null. Whether the variant and its product are both active. Stock isn't considered;
-         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[1] (Value):
-         * boolean. Whether the variant and its product are both active. Stock isn't considered;
-         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[2] (Value):
-         * null. is_inheriting_product_images (Optional): boolean or null. Whether effective_images
-         * comes from the product's gallery because this variant's gallery is empty.
-         * is_inheriting_product_images.anyOf[1] (Value): boolean. Whether effective_images comes
-         * from the product's gallery because this variant's gallery is empty.
-         * is_inheriting_product_images.anyOf[2] (Value): null. license_key_configuration
-         * (Optional): ({@link LicenseKeyConfigurationPreviousAttributes} or null) or null. License
-         * key terms. Null when the variant has no license key setting. Replaced as a whole. Send
-         * every field you want to keep. Supported on physical, digital, and service products.
-         * Payment triggers issuance for one-time orders, independent of delivery. Subscription
-         * plans accept generated keys. A pool variant can also track an inventory item. Both
-         * sources must have stock for checkout. Send null to clear the setting. Omission preserves
-         * it on update. license_key_configuration.anyOf[1] (Value): ({@link
-         * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
-         * variant has no license key setting. Replaced as a whole. Send every field you want to
-         * keep. Supported on physical, digital, and service products. Payment triggers issuance
-         * for one-time orders, independent of delivery. Subscription plans accept generated keys.
-         * A pool variant can also track an inventory item. Both sources must have stock for
-         * checkout. Send null to clear the setting. Omission preserves it on update.
-         * license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
-         * LicenseKeyConfigurationPreviousAttributes}. license_key_configuration.anyOf[1].anyOf[2]
-         * (Value): null. license_key_configuration.anyOf[2] (Value): null. line_item_tax_category
-         * (Optional): string or null. Stored Flint line-item tax category. New digital-product
-         * variants default to digital_goods when omitted. The stored value remains editable. Unset
-         * uses the merchant default. Value enum: "general", "physical_goods", "digital_goods",
-         * "software", "saas", "services", "professional_services", "food", "prepared_food",
-         * "clothing", "medical_goods", "admission". line_item_tax_category.anyOf[1] (Value):
-         * string. Stored Flint line-item tax category. New digital-product variants default to
-         * digital_goods when omitted. The stored value remains editable. Unset uses the merchant
-         * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
-         * "services", "professional_services", "food", "prepared_food", "clothing",
-         * "medical_goods", "admission". line_item_tax_category.anyOf[2] (Value): null. merchant_id
-         * (Optional): string or null. Identifier of the merchant that owns this resource.
-         * merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns this
-         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
-         * metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this
-         * resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
-         * null. modifier_set_id (Optional): string or null. ID of the modifier set attached to the
-         * variant. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
-         * string. ID of the modifier set attached to the variant. `null` when no modifier set is
-         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
-         * null. name (Optional): string or null. Variant name that distinguishes it from the
-         * product's other variants. name.anyOf[1] (Value): string. Variant name that distinguishes
-         * it from the product's other variants. name.anyOf[2] (Value): null. position (Optional):
-         * integer or null. Display order among the product's variants, starting at zero.
-         * position.anyOf[1] (Value): integer. Display order among the product's variants, starting
-         * at zero. Format: int32. position.anyOf[2] (Value): null. product_id (Optional): string
-         * or null. Identifier of the product this variant belongs to. product_id.anyOf[1] (Value):
-         * string. Identifier of the product this variant belongs to. Example:
-         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null.
-         * quantity_price_breaks (Optional): Array of {@link QuantityPriceBreakPreviousAttributes}
-         * or null. Net unit prices in ascending minimum_quantity order. The largest minimum not
-         * above the line quantity applies; otherwise the base unit price applies. Empty when no
-         * breaks are configured. Gift card variants have no breaks. quantity_price_breaks.anyOf[1]
-         * (Value): Array of {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in
-         * ascending minimum_quantity order. The largest minimum not above the line quantity
-         * applies; otherwise the base unit price applies. Empty when no breaks are configured.
-         * Gift card variants have no breaks. maxItems: 10. quantity_price_breaks.anyOf[1][]
-         * (Value): {@link QuantityPriceBreakPreviousAttributes}. quantity_price_breaks.anyOf[2]
-         * (Value): null. release_date (Optional): string or null. Calendar release date in
-         * YYYY-MM-DD format. Null when no release date is set. Lines created while this date is
-         * after today in the merchant timezone are pre-orders. Existing order lines keep their
-         * release date. release_date.anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
-         * format. Null when no release date is set. Lines created while this date is after today
-         * in the merchant timezone are pre-orders. Existing order lines keep their release date.
-         * Format: date. Example: "2026-08-02". release_date.anyOf[2] (Value): null.
-         * selected_options (Optional): Array of {@link SelectedProductOptionPreviousAttributes} or
-         * null. Always present. Empty collections are returned as []. selected_options.anyOf[1]
-         * (Value): Array of {@link SelectedProductOptionPreviousAttributes}. Always present. Empty
-         * collections are returned as []. selected_options.anyOf[1][] (Value): {@link
-         * SelectedProductOptionPreviousAttributes}. selected_options.anyOf[2] (Value): null. sku
-         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[2] (Value): null. status (Optional): string or null. Variant lifecycle status.
-         * Archived variants remain readable and cannot be edited. Value enum: "active",
-         * "inactive", "archived". status.anyOf[1] (Value): string. Variant lifecycle status.
-         * Archived variants remain readable and cannot be edited. Value enum: "active",
-         * "inactive", "archived". status.anyOf[2] (Value): null. taxable (Optional): boolean or
-         * null. Whether this item is subject to tax. taxable.anyOf[1] (Value): boolean. Whether
-         * this item is subject to tax. taxable.anyOf[2] (Value): null. unit_dimensions (Optional):
-         * {@link DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when
-         * unknown. unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-         * unit_dimensions.anyOf[2] (Value): null. unit_price_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Base unit price before quantity price breaks, in
-         * the currency's smallest unit. unit_price_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. unit_price_money.anyOf[2] (Value): null. unit_weight
-         * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
-         * unknown. unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
-         * unit_weight.anyOf[2] (Value): null. updated_at (Optional): string or null. When this
-         * resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
-         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
-         * or null. Stable identifier of the product variant. variant_id.anyOf[1] (Value): string.
-         * Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * version.anyOf[1] (Value): integer. Current resource version. Send it as expected_version
-         * to reject a write if the resource has changed. Format: uint64. minimum: 0.
-         * version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
-             * to this sellable item. anyOf[2] (Value): null.
-             */
-            "barcode"?: ((string) | (null));
-            /**
-             * Reference unit price for sale display, in the same currency and strictly greater
-             * than unit_price_money. Null when no compare-at price is set. Does not affect charges
-             * or quantity price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Reason the variant's delivery configuration needs attention. Value enum:
-             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string.
-             * Reason the variant's delivery configuration needs attention. Value enum:
-             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-            /**
-             * Whether the variant's delivery configuration is ready, needs attention, or does not
-             * apply. Value enum: "configured", "action_required", "not_applicable". anyOf[1]
-             * (Value): string. Whether the variant's delivery configuration is ready, needs
-             * attention, or does not apply. Value enum: "configured", "action_required",
-             * "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Identifier of the assigned delivery profile. Digital and service variants opt in to
-             * manual delivery with a required manual profile whose allowed_types is exactly
-             * [digital] or [service], matching the product type. Without a profile, delivery does
-             * not apply. anyOf[1] (Value): string. Identifier of the assigned delivery profile.
-             * Digital and service variants opt in to manual delivery with a required manual
-             * profile whose allowed_types is exactly [digital] or [service], matching the product
-             * type. Without a profile, delivery does not apply. Example:
-             * "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
-             */
-            "delivery_profile_id"?: ((string) | (null));
-            /**
-             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-             * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}.
-             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-             * gallery. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Gift card issuance terms. face_value_money is the reference denomination;
-             * unit_price_money is its price. Custom amounts use that price-to-value ratio, rounded
-             * to the nearest cent with ties up. anyOf[1] (Value): {@link
-             * GiftCardProductConfigurationPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
-            /**
-             * The variant's own images in display order. An empty gallery inherits the product's
-             * images. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
-             * variant's own images in display order. An empty gallery inherits the product's
-             * images. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * The inventory item this variant consumes. Present exactly when inventory_tracking is
-             * tracked. Several variants may share one inventory item. anyOf[1] (Value): string.
-             * The inventory item this variant consumes. Present exactly when inventory_tracking is
-             * tracked. Several variants may share one inventory item. Example:
-             * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
-             */
-            "inventory_item_id"?: ((string) | (null));
-            /**
-             * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-             * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an
-             * inventory item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
-             */
-            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-            /**
-             * Whether the variant and its product are both active. Stock isn't considered;
-             * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the
-             * variant and its product are both active. Stock isn't considered;
-             * `inventory_availability` reports it on reads. anyOf[2] (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Whether effective_images comes from the product's gallery because this variant's
-             * gallery is empty. anyOf[1] (Value): boolean. Whether effective_images comes from the
-             * product's gallery because this variant's gallery is empty. anyOf[2] (Value): null.
-             */
-            "is_inheriting_product_images"?: ((boolean) | (null));
-            /**
-             * License key terms. Null when the variant has no license key setting. Replaced as a
-             * whole. Send every field you want to keep. Supported on physical, digital, and
-             * service products. Payment triggers issuance for one-time orders, independent of
-             * delivery. Subscription plans accept generated keys. A pool variant can also track an
-             * inventory item. Both sources must have stock for checkout. Send null to clear the
-             * setting. Omission preserves it on update. anyOf[1] (Value): ({@link
-             * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when
-             * the variant has no license key setting. Replaced as a whole. Send every field you
-             * want to keep. Supported on physical, digital, and service products. Payment triggers
-             * issuance for one-time orders, independent of delivery. Subscription plans accept
-             * generated keys. A pool variant can also track an inventory item. Both sources must
-             * have stock for checkout. Send null to clear the setting. Omission preserves it on
-             * update. anyOf[1].anyOf[1] (Value): {@link
-             * LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null.
-             * anyOf[2] (Value): null.
-             */
-            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-            /**
-             * Stored Flint line-item tax category. New digital-product variants default to
-             * digital_goods when omitted. The stored value remains editable. Unset uses the
-             * merchant default. Value enum: "general", "physical_goods", "digital_goods",
-             * "software", "saas", "services", "professional_services", "food", "prepared_food",
-             * "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Stored Flint
-             * line-item tax category. New digital-product variants default to digital_goods when
-             * omitted. The stored value remains editable. Unset uses the merchant default. Value
-             * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
-             * "professional_services", "food", "prepared_food", "clothing", "medical_goods",
-             * "admission". anyOf[2] (Value): null.
-             */
-            "line_item_tax_category"?: (("general"
-                | "physical_goods"
-                | "digital_goods"
-                | "software"
-                | "saas"
-                | "services"
-                | "professional_services"
-                | "food"
-                | "prepared_food"
-                | "clothing"
-                | "medical_goods"
-                | "admission"
-                | (string & {}))
-                | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the variant. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the variant.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Variant name that distinguishes it from the product's other variants. anyOf[1]
-             * (Value): string. Variant name that distinguishes it from the product's other
-             * variants. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Display order among the product's variants, starting at zero. anyOf[1] (Value):
-             * integer. Display order among the product's variants, starting at zero. Format:
-             * int32. anyOf[2] (Value): null.
-             */
-            "position"?: ((number) | (null));
-            /**
-             * Identifier of the product this variant belongs to. anyOf[1] (Value): string.
-             * Identifier of the product this variant belongs to. Example:
-             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
-             */
-            "product_id"?: ((string) | (null));
-            /**
-             * Net unit prices in ascending minimum_quantity order. The largest minimum not above
-             * the line quantity applies; otherwise the base unit price applies. Empty when no
-             * breaks are configured. Gift card variants have no breaks. anyOf[1] (Value): Array of
-             * {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending
-             * minimum_quantity order. The largest minimum not above the line quantity applies;
-             * otherwise the base unit price applies. Empty when no breaks are configured. Gift
-             * card variants have no breaks. maxItems: 10. anyOf[1][] (Value): {@link
-             * QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-            /**
-             * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines
-             * created while this date is after today in the merchant timezone are pre-orders.
-             * Existing order lines keep their release date. anyOf[1] (Value): string. Calendar
-             * release date in YYYY-MM-DD format. Null when no release date is set. Lines created
-             * while this date is after today in the merchant timezone are pre-orders. Existing
-             * order lines keep their release date. Format: date. Example: "2026-08-02". anyOf[2]
-             * (Value): null.
-             */
-            "release_date"?: ((string) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link SelectedProductOptionPreviousAttributes}. Always present. Empty collections
-             * are returned as []. anyOf[1][] (Value): {@link
-             * SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-            /**
-             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
-             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
-             */
-            "sku"?: ((string) | (null));
-            /**
-             * Variant lifecycle status. Archived variants remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant
-             * lifecycle status. Archived variants remain readable and cannot be edited. Value
-             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is
-             * subject to tax. anyOf[2] (Value): null.
-             */
-            "taxable"?: ((boolean) | (null));
-            /**
-             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            /**
-             * Base unit price before quantity price breaks, in the currency's smallest unit.
-             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-             * WeightPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_weight"?: ((WeightPreviousAttributes) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Stable identifier of the product variant. anyOf[1] (Value): string. Stable
-             * identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-             * anyOf[2] (Value): null.
-             */
-            "variant_id"?: ((string) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "product_variant.archived". */
-    "event_type"?: "product_variant.archived";
+    "expand"?: InputValue<("customer" | "order" | "payment_intent") | readonly ("customer" | "order" | "payment_intent")[]>;
     /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
      */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `product_variant.archived` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type ProductVariantArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+    "Flint-Merchant-Id"?: InputValue<string>;
     /**
-     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
-     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
-     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
-     * previous_attributes.compare_at_price_money (Optional): {@link MoneyValuePreviousAttributes}
-     * or null. Reference unit price for sale display, in the same currency and strictly greater
-     * than unit_price_money. Null when no compare-at price is set. Does not affect charges or
-     * quantity price breaks. previous_attributes.compare_at_price_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.compare_at_price_money.anyOf[2] (Value):
-     * null. previous_attributes.created_at (Optional): string or null. When this resource was
-     * created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
-     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_reason (Optional): string or null. Reason the
-     * variant's delivery configuration needs attention. Value enum: "delivery_profile_missing",
-     * "delivery_profile_inactive". previous_attributes.delivery_configuration_reason.anyOf[1]
-     * (Value): string. Reason the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive".
-     * previous_attributes.delivery_configuration_reason.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_status (Optional): string or null. Whether the
-     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
-     * "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Whether the
-     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
-     * "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.delivery_profile_id (Optional): string or null. Identifier of the
-     * assigned delivery profile. Digital and service variants opt in to manual delivery with a
-     * required manual profile whose allowed_types is exactly [digital] or [service], matching the
-     * product type. Without a profile, delivery does not apply.
-     * previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
-     * delivery profile. Digital and service variants opt in to manual delivery with a required
-     * manual profile whose allowed_types is exactly [digital] or [service], matching the product
-     * type. Without a profile, delivery does not apply. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0". previous_attributes.delivery_profile_id.anyOf[2]
-     * (Value): null. previous_attributes.effective_images (Optional): Array of {@link
-     * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own gallery
-     * when nonempty, otherwise the product's gallery.
-     * previous_attributes.effective_images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
-     * nonempty, otherwise the product's gallery. previous_attributes.effective_images.anyOf[1][]
-     * (Value): {@link ImageAttachmentPreviousAttributes}.
-     * previous_attributes.effective_images.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.gift_card_configuration (Optional): {@link
-     * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
-     * face_value_money is the reference denomination; unit_price_money is its price. Custom
-     * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
-     * previous_attributes.gift_card_configuration.anyOf[1] (Value): {@link
-     * GiftCardProductConfigurationPreviousAttributes}.
-     * previous_attributes.gift_card_configuration.anyOf[2] (Value): null.
-     * previous_attributes.images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
-     * null. The variant's own images in display order. An empty gallery inherits the product's
-     * images. previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. The variant's own images in display order. An empty
-     * gallery inherits the product's images. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.inventory_item_id (Optional): string or null. The inventory item this
-     * variant consumes. Present exactly when inventory_tracking is tracked. Several variants may
-     * share one inventory item. previous_attributes.inventory_item_id.anyOf[1] (Value): string.
-     * The inventory item this variant consumes. Present exactly when inventory_tracking is
-     * tracked. Several variants may share one inventory item. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". previous_attributes.inventory_item_id.anyOf[2] (Value):
-     * null. previous_attributes.inventory_tracking (Optional): string or null. Whether sales of
-     * this variant consume an inventory item. Value enum: "not_tracked", "tracked".
-     * previous_attributes.inventory_tracking.anyOf[1] (Value): string. Whether sales of this
-     * variant consume an inventory item. Value enum: "not_tracked", "tracked".
-     * previous_attributes.inventory_tracking.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the variant
-     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
-     * on reads. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the
-     * variant and its product are both active. Stock isn't considered; `inventory_availability`
-     * reports it on reads. previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.is_inheriting_product_images (Optional): boolean or null. Whether
-     * effective_images comes from the product's gallery because this variant's gallery is empty.
-     * previous_attributes.is_inheriting_product_images.anyOf[1] (Value): boolean. Whether
-     * effective_images comes from the product's gallery because this variant's gallery is empty.
-     * previous_attributes.is_inheriting_product_images.anyOf[2] (Value): null.
-     * previous_attributes.license_key_configuration (Optional): ({@link
-     * LicenseKeyConfigurationPreviousAttributes} or null) or null. License key terms. Null when
-     * the variant has no license key setting. Replaced as a whole. Send every field you want to
-     * keep. Supported on physical, digital, and service products. Payment triggers issuance for
-     * one-time orders, independent of delivery. Subscription plans accept generated keys. A pool
-     * variant can also track an inventory item. Both sources must have stock for checkout. Send
-     * null to clear the setting. Omission preserves it on update.
-     * previous_attributes.license_key_configuration.anyOf[1] (Value): ({@link
-     * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
-     * variant has no license key setting. Replaced as a whole. Send every field you want to keep.
-     * Supported on physical, digital, and service products. Payment triggers issuance for one-time
-     * orders, independent of delivery. Subscription plans accept generated keys. A pool variant
-     * can also track an inventory item. Both sources must have stock for checkout. Send null to
-     * clear the setting. Omission preserves it on update.
-     * previous_attributes.license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
-     * LicenseKeyConfigurationPreviousAttributes}.
-     * previous_attributes.license_key_configuration.anyOf[1].anyOf[2] (Value): null.
-     * previous_attributes.license_key_configuration.anyOf[2] (Value): null.
-     * previous_attributes.line_item_tax_category (Optional): string or null. Stored Flint
-     * line-item tax category. New digital-product variants default to digital_goods when omitted.
-     * The stored value remains editable. Unset uses the merchant default. Value enum: "general",
-     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
-     * "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * previous_attributes.line_item_tax_category.anyOf[1] (Value): string. Stored Flint line-item
-     * tax category. New digital-product variants default to digital_goods when omitted. The stored
-     * value remains editable. Unset uses the merchant default. Value enum: "general",
-     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
-     * "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * previous_attributes.line_item_tax_category.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the variant. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the variant. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Variant name that
-     * distinguishes it from the product's other variants. previous_attributes.name.anyOf[1]
-     * (Value): string. Variant name that distinguishes it from the product's other variants.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.position (Optional):
-     * integer or null. Display order among the product's variants, starting at zero.
-     * previous_attributes.position.anyOf[1] (Value): integer. Display order among the product's
-     * variants, starting at zero. Format: int32. previous_attributes.position.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. Identifier of the product
-     * this variant belongs to. previous_attributes.product_id.anyOf[1] (Value): string. Identifier
-     * of the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     * previous_attributes.product_id.anyOf[2] (Value): null.
-     * previous_attributes.quantity_price_breaks (Optional): Array of {@link
-     * QuantityPriceBreakPreviousAttributes} or null. Net unit prices in ascending minimum_quantity
-     * order. The largest minimum not above the line quantity applies; otherwise the base unit
-     * price applies. Empty when no breaks are configured. Gift card variants have no breaks.
-     * previous_attributes.quantity_price_breaks.anyOf[1] (Value): Array of {@link
-     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
-     * The largest minimum not above the line quantity applies; otherwise the base unit price
-     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
-     * 10. previous_attributes.quantity_price_breaks.anyOf[1][] (Value): {@link
-     * QuantityPriceBreakPreviousAttributes}. previous_attributes.quantity_price_breaks.anyOf[2]
-     * (Value): null. previous_attributes.release_date (Optional): string or null. Calendar release
-     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
-     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
-     * release date. previous_attributes.release_date.anyOf[1] (Value): string. Calendar release
-     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
-     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
-     * release date. Format: date. Example: "2026-08-02". previous_attributes.release_date.anyOf[2]
-     * (Value): null. previous_attributes.selected_options (Optional): Array of {@link
-     * SelectedProductOptionPreviousAttributes} or null. Always present. Empty collections are
-     * returned as []. previous_attributes.selected_options.anyOf[1] (Value): Array of {@link
-     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
-     * []. previous_attributes.selected_options.anyOf[1][] (Value): {@link
-     * SelectedProductOptionPreviousAttributes}. previous_attributes.selected_options.anyOf[2]
-     * (Value): null. previous_attributes.sku (Optional): string or null. Stock keeping unit
-     * assigned to this sellable item. previous_attributes.sku.anyOf[1] (Value): string. Stock
-     * keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Variant lifecycle status. Archived
-     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[1] (Value): string. Variant lifecycle status. Archived
-     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.taxable (Optional):
-     * boolean or null. Whether this item is subject to tax. previous_attributes.taxable.anyOf[1]
-     * (Value): boolean. Whether this item is subject to tax. previous_attributes.taxable.anyOf[2]
-     * (Value): null. previous_attributes.unit_dimensions (Optional): {@link
-     * DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when unknown.
-     * previous_attributes.unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-     * previous_attributes.unit_dimensions.anyOf[2] (Value): null.
-     * previous_attributes.unit_price_money (Optional): {@link MoneyValuePreviousAttributes} or
-     * null. Base unit price before quantity price breaks, in the currency's smallest unit.
-     * previous_attributes.unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.unit_price_money.anyOf[2] (Value): null. previous_attributes.unit_weight
-     * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
-     * unknown. previous_attributes.unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
-     * previous_attributes.unit_weight.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
-     * (Optional): string or null. Stable identifier of the product variant.
-     * previous_attributes.variant_id.anyOf[1] (Value): string. Stable identifier of the product
-     * variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current resource
-     * version. Send it as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
-         * `inventory_availability`.
-         */
-        "object": WebhookProductVariant;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. barcode (Optional): string or null. Barcode
-         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
-         * this sellable item. barcode.anyOf[2] (Value): null. compare_at_price_money (Optional):
-         * {@link MoneyValuePreviousAttributes} or null. Reference unit price for sale display, in
-         * the same currency and strictly greater than unit_price_money. Null when no compare-at
-         * price is set. Does not affect charges or quantity price breaks.
-         * compare_at_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * compare_at_price_money.anyOf[2] (Value): null. created_at (Optional): string or null.
-         * When this resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value):
-         * string. When this resource was created, as an RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * delivery_configuration_reason (Optional): string or null. Reason the variant's delivery
-         * configuration needs attention. Value enum: "delivery_profile_missing",
-         * "delivery_profile_inactive". delivery_configuration_reason.anyOf[1] (Value): string.
-         * Reason the variant's delivery configuration needs attention. Value enum:
-         * "delivery_profile_missing", "delivery_profile_inactive".
-         * delivery_configuration_reason.anyOf[2] (Value): null. delivery_configuration_status
-         * (Optional): string or null. Whether the variant's delivery configuration is ready, needs
-         * attention, or does not apply. Value enum: "configured", "action_required",
-         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Whether the
-         * variant's delivery configuration is ready, needs attention, or does not apply. Value
-         * enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[2] (Value): null. delivery_profile_id (Optional):
-         * string or null. Identifier of the assigned delivery profile. Digital and service
-         * variants opt in to manual delivery with a required manual profile whose allowed_types is
-         * exactly [digital] or [service], matching the product type. Without a profile, delivery
-         * does not apply. delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
-         * delivery profile. Digital and service variants opt in to manual delivery with a required
-         * manual profile whose allowed_types is exactly [digital] or [service], matching the
-         * product type. Without a profile, delivery does not apply. Example:
-         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
-         * effective_images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null.
-         * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-         * gallery. effective_images.anyOf[1] (Value): Array of {@link
-         * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
-         * nonempty, otherwise the product's gallery. effective_images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. effective_images.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * gift_card_configuration (Optional): {@link
-         * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
-         * face_value_money is the reference denomination; unit_price_money is its price. Custom
-         * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
-         * gift_card_configuration.anyOf[1] (Value): {@link
-         * GiftCardProductConfigurationPreviousAttributes}. gift_card_configuration.anyOf[2]
-         * (Value): null. images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
-         * null. The variant's own images in display order. An empty gallery inherits the product's
-         * images. images.anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
-         * variant's own images in display order. An empty gallery inherits the product's images.
-         * images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. images.anyOf[2]
-         * (Value): null. inventory_item_id (Optional): string or null. The inventory item this
-         * variant consumes. Present exactly when inventory_tracking is tracked. Several variants
-         * may share one inventory item. inventory_item_id.anyOf[1] (Value): string. The inventory
-         * item this variant consumes. Present exactly when inventory_tracking is tracked. Several
-         * variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-         * inventory_item_id.anyOf[2] (Value): null. inventory_tracking (Optional): string or null.
-         * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-         * "tracked". inventory_tracking.anyOf[1] (Value): string. Whether sales of this variant
-         * consume an inventory item. Value enum: "not_tracked", "tracked".
-         * inventory_tracking.anyOf[2] (Value): null. is_available_for_sale (Optional): boolean or
-         * null. Whether the variant and its product are both active. Stock isn't considered;
-         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[1] (Value):
-         * boolean. Whether the variant and its product are both active. Stock isn't considered;
-         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[2] (Value):
-         * null. is_inheriting_product_images (Optional): boolean or null. Whether effective_images
-         * comes from the product's gallery because this variant's gallery is empty.
-         * is_inheriting_product_images.anyOf[1] (Value): boolean. Whether effective_images comes
-         * from the product's gallery because this variant's gallery is empty.
-         * is_inheriting_product_images.anyOf[2] (Value): null. license_key_configuration
-         * (Optional): ({@link LicenseKeyConfigurationPreviousAttributes} or null) or null. License
-         * key terms. Null when the variant has no license key setting. Replaced as a whole. Send
-         * every field you want to keep. Supported on physical, digital, and service products.
-         * Payment triggers issuance for one-time orders, independent of delivery. Subscription
-         * plans accept generated keys. A pool variant can also track an inventory item. Both
-         * sources must have stock for checkout. Send null to clear the setting. Omission preserves
-         * it on update. license_key_configuration.anyOf[1] (Value): ({@link
-         * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
-         * variant has no license key setting. Replaced as a whole. Send every field you want to
-         * keep. Supported on physical, digital, and service products. Payment triggers issuance
-         * for one-time orders, independent of delivery. Subscription plans accept generated keys.
-         * A pool variant can also track an inventory item. Both sources must have stock for
-         * checkout. Send null to clear the setting. Omission preserves it on update.
-         * license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
-         * LicenseKeyConfigurationPreviousAttributes}. license_key_configuration.anyOf[1].anyOf[2]
-         * (Value): null. license_key_configuration.anyOf[2] (Value): null. line_item_tax_category
-         * (Optional): string or null. Stored Flint line-item tax category. New digital-product
-         * variants default to digital_goods when omitted. The stored value remains editable. Unset
-         * uses the merchant default. Value enum: "general", "physical_goods", "digital_goods",
-         * "software", "saas", "services", "professional_services", "food", "prepared_food",
-         * "clothing", "medical_goods", "admission". line_item_tax_category.anyOf[1] (Value):
-         * string. Stored Flint line-item tax category. New digital-product variants default to
-         * digital_goods when omitted. The stored value remains editable. Unset uses the merchant
-         * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
-         * "services", "professional_services", "food", "prepared_food", "clothing",
-         * "medical_goods", "admission". line_item_tax_category.anyOf[2] (Value): null. merchant_id
-         * (Optional): string or null. Identifier of the merchant that owns this resource.
-         * merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns this
-         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
-         * metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this
-         * resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
-         * null. modifier_set_id (Optional): string or null. ID of the modifier set attached to the
-         * variant. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
-         * string. ID of the modifier set attached to the variant. `null` when no modifier set is
-         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
-         * null. name (Optional): string or null. Variant name that distinguishes it from the
-         * product's other variants. name.anyOf[1] (Value): string. Variant name that distinguishes
-         * it from the product's other variants. name.anyOf[2] (Value): null. position (Optional):
-         * integer or null. Display order among the product's variants, starting at zero.
-         * position.anyOf[1] (Value): integer. Display order among the product's variants, starting
-         * at zero. Format: int32. position.anyOf[2] (Value): null. product_id (Optional): string
-         * or null. Identifier of the product this variant belongs to. product_id.anyOf[1] (Value):
-         * string. Identifier of the product this variant belongs to. Example:
-         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null.
-         * quantity_price_breaks (Optional): Array of {@link QuantityPriceBreakPreviousAttributes}
-         * or null. Net unit prices in ascending minimum_quantity order. The largest minimum not
-         * above the line quantity applies; otherwise the base unit price applies. Empty when no
-         * breaks are configured. Gift card variants have no breaks. quantity_price_breaks.anyOf[1]
-         * (Value): Array of {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in
-         * ascending minimum_quantity order. The largest minimum not above the line quantity
-         * applies; otherwise the base unit price applies. Empty when no breaks are configured.
-         * Gift card variants have no breaks. maxItems: 10. quantity_price_breaks.anyOf[1][]
-         * (Value): {@link QuantityPriceBreakPreviousAttributes}. quantity_price_breaks.anyOf[2]
-         * (Value): null. release_date (Optional): string or null. Calendar release date in
-         * YYYY-MM-DD format. Null when no release date is set. Lines created while this date is
-         * after today in the merchant timezone are pre-orders. Existing order lines keep their
-         * release date. release_date.anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
-         * format. Null when no release date is set. Lines created while this date is after today
-         * in the merchant timezone are pre-orders. Existing order lines keep their release date.
-         * Format: date. Example: "2026-08-02". release_date.anyOf[2] (Value): null.
-         * selected_options (Optional): Array of {@link SelectedProductOptionPreviousAttributes} or
-         * null. Always present. Empty collections are returned as []. selected_options.anyOf[1]
-         * (Value): Array of {@link SelectedProductOptionPreviousAttributes}. Always present. Empty
-         * collections are returned as []. selected_options.anyOf[1][] (Value): {@link
-         * SelectedProductOptionPreviousAttributes}. selected_options.anyOf[2] (Value): null. sku
-         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[2] (Value): null. status (Optional): string or null. Variant lifecycle status.
-         * Archived variants remain readable and cannot be edited. Value enum: "active",
-         * "inactive", "archived". status.anyOf[1] (Value): string. Variant lifecycle status.
-         * Archived variants remain readable and cannot be edited. Value enum: "active",
-         * "inactive", "archived". status.anyOf[2] (Value): null. taxable (Optional): boolean or
-         * null. Whether this item is subject to tax. taxable.anyOf[1] (Value): boolean. Whether
-         * this item is subject to tax. taxable.anyOf[2] (Value): null. unit_dimensions (Optional):
-         * {@link DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when
-         * unknown. unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-         * unit_dimensions.anyOf[2] (Value): null. unit_price_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Base unit price before quantity price breaks, in
-         * the currency's smallest unit. unit_price_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. unit_price_money.anyOf[2] (Value): null. unit_weight
-         * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
-         * unknown. unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
-         * unit_weight.anyOf[2] (Value): null. updated_at (Optional): string or null. When this
-         * resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
-         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
-         * or null. Stable identifier of the product variant. variant_id.anyOf[1] (Value): string.
-         * Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * version.anyOf[1] (Value): integer. Current resource version. Send it as expected_version
-         * to reject a write if the resource has changed. Format: uint64. minimum: 0.
-         * version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
-             * to this sellable item. anyOf[2] (Value): null.
-             */
-            "barcode"?: ((string) | (null));
-            /**
-             * Reference unit price for sale display, in the same currency and strictly greater
-             * than unit_price_money. Null when no compare-at price is set. Does not affect charges
-             * or quantity price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Reason the variant's delivery configuration needs attention. Value enum:
-             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string.
-             * Reason the variant's delivery configuration needs attention. Value enum:
-             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-            /**
-             * Whether the variant's delivery configuration is ready, needs attention, or does not
-             * apply. Value enum: "configured", "action_required", "not_applicable". anyOf[1]
-             * (Value): string. Whether the variant's delivery configuration is ready, needs
-             * attention, or does not apply. Value enum: "configured", "action_required",
-             * "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Identifier of the assigned delivery profile. Digital and service variants opt in to
-             * manual delivery with a required manual profile whose allowed_types is exactly
-             * [digital] or [service], matching the product type. Without a profile, delivery does
-             * not apply. anyOf[1] (Value): string. Identifier of the assigned delivery profile.
-             * Digital and service variants opt in to manual delivery with a required manual
-             * profile whose allowed_types is exactly [digital] or [service], matching the product
-             * type. Without a profile, delivery does not apply. Example:
-             * "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
-             */
-            "delivery_profile_id"?: ((string) | (null));
-            /**
-             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-             * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}.
-             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-             * gallery. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Gift card issuance terms. face_value_money is the reference denomination;
-             * unit_price_money is its price. Custom amounts use that price-to-value ratio, rounded
-             * to the nearest cent with ties up. anyOf[1] (Value): {@link
-             * GiftCardProductConfigurationPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
-            /**
-             * The variant's own images in display order. An empty gallery inherits the product's
-             * images. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
-             * variant's own images in display order. An empty gallery inherits the product's
-             * images. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * The inventory item this variant consumes. Present exactly when inventory_tracking is
-             * tracked. Several variants may share one inventory item. anyOf[1] (Value): string.
-             * The inventory item this variant consumes. Present exactly when inventory_tracking is
-             * tracked. Several variants may share one inventory item. Example:
-             * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
-             */
-            "inventory_item_id"?: ((string) | (null));
-            /**
-             * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-             * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an
-             * inventory item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
-             */
-            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-            /**
-             * Whether the variant and its product are both active. Stock isn't considered;
-             * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the
-             * variant and its product are both active. Stock isn't considered;
-             * `inventory_availability` reports it on reads. anyOf[2] (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Whether effective_images comes from the product's gallery because this variant's
-             * gallery is empty. anyOf[1] (Value): boolean. Whether effective_images comes from the
-             * product's gallery because this variant's gallery is empty. anyOf[2] (Value): null.
-             */
-            "is_inheriting_product_images"?: ((boolean) | (null));
-            /**
-             * License key terms. Null when the variant has no license key setting. Replaced as a
-             * whole. Send every field you want to keep. Supported on physical, digital, and
-             * service products. Payment triggers issuance for one-time orders, independent of
-             * delivery. Subscription plans accept generated keys. A pool variant can also track an
-             * inventory item. Both sources must have stock for checkout. Send null to clear the
-             * setting. Omission preserves it on update. anyOf[1] (Value): ({@link
-             * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when
-             * the variant has no license key setting. Replaced as a whole. Send every field you
-             * want to keep. Supported on physical, digital, and service products. Payment triggers
-             * issuance for one-time orders, independent of delivery. Subscription plans accept
-             * generated keys. A pool variant can also track an inventory item. Both sources must
-             * have stock for checkout. Send null to clear the setting. Omission preserves it on
-             * update. anyOf[1].anyOf[1] (Value): {@link
-             * LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null.
-             * anyOf[2] (Value): null.
-             */
-            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-            /**
-             * Stored Flint line-item tax category. New digital-product variants default to
-             * digital_goods when omitted. The stored value remains editable. Unset uses the
-             * merchant default. Value enum: "general", "physical_goods", "digital_goods",
-             * "software", "saas", "services", "professional_services", "food", "prepared_food",
-             * "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Stored Flint
-             * line-item tax category. New digital-product variants default to digital_goods when
-             * omitted. The stored value remains editable. Unset uses the merchant default. Value
-             * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
-             * "professional_services", "food", "prepared_food", "clothing", "medical_goods",
-             * "admission". anyOf[2] (Value): null.
-             */
-            "line_item_tax_category"?: (("general"
-                | "physical_goods"
-                | "digital_goods"
-                | "software"
-                | "saas"
-                | "services"
-                | "professional_services"
-                | "food"
-                | "prepared_food"
-                | "clothing"
-                | "medical_goods"
-                | "admission"
-                | (string & {}))
-                | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the variant. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the variant.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Variant name that distinguishes it from the product's other variants. anyOf[1]
-             * (Value): string. Variant name that distinguishes it from the product's other
-             * variants. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Display order among the product's variants, starting at zero. anyOf[1] (Value):
-             * integer. Display order among the product's variants, starting at zero. Format:
-             * int32. anyOf[2] (Value): null.
-             */
-            "position"?: ((number) | (null));
-            /**
-             * Identifier of the product this variant belongs to. anyOf[1] (Value): string.
-             * Identifier of the product this variant belongs to. Example:
-             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
-             */
-            "product_id"?: ((string) | (null));
-            /**
-             * Net unit prices in ascending minimum_quantity order. The largest minimum not above
-             * the line quantity applies; otherwise the base unit price applies. Empty when no
-             * breaks are configured. Gift card variants have no breaks. anyOf[1] (Value): Array of
-             * {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending
-             * minimum_quantity order. The largest minimum not above the line quantity applies;
-             * otherwise the base unit price applies. Empty when no breaks are configured. Gift
-             * card variants have no breaks. maxItems: 10. anyOf[1][] (Value): {@link
-             * QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-            /**
-             * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines
-             * created while this date is after today in the merchant timezone are pre-orders.
-             * Existing order lines keep their release date. anyOf[1] (Value): string. Calendar
-             * release date in YYYY-MM-DD format. Null when no release date is set. Lines created
-             * while this date is after today in the merchant timezone are pre-orders. Existing
-             * order lines keep their release date. Format: date. Example: "2026-08-02". anyOf[2]
-             * (Value): null.
-             */
-            "release_date"?: ((string) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link SelectedProductOptionPreviousAttributes}. Always present. Empty collections
-             * are returned as []. anyOf[1][] (Value): {@link
-             * SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-            /**
-             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
-             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
-             */
-            "sku"?: ((string) | (null));
-            /**
-             * Variant lifecycle status. Archived variants remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant
-             * lifecycle status. Archived variants remain readable and cannot be edited. Value
-             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is
-             * subject to tax. anyOf[2] (Value): null.
-             */
-            "taxable"?: ((boolean) | (null));
-            /**
-             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            /**
-             * Base unit price before quantity price breaks, in the currency's smallest unit.
-             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-             * WeightPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_weight"?: ((WeightPreviousAttributes) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Stable identifier of the product variant. anyOf[1] (Value): string. Stable
-             * identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-             * anyOf[2] (Value): null.
-             */
-            "variant_id"?: ((string) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "product_variant.archived". */
-    "event_type"?: "product_variant.archived";
-});
-export type ProductVariantCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProductVariant;
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "product_variant.created";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProductVariant;
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "product_variant.created";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "product_variant.created";
-});
-/**
- * The `product_variant.created` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
- */
-export type ProductVariantCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+    "Flint-Mode"?: InputValue<"test" | "live">;
     /**
-     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
-         * `inventory_availability`.
-         */
-        "object": WebhookProductVariant;
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "product_variant.created". */
-    "event_type"?: "product_variant.created";
+    "Flint-Sandbox-Id"?: InputValue<string>;
+};
+export type PaymentReviewsListParams = {
     /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     * Filter by review status. Repeat or comma-separate values. Values are trimmed and
+     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
+     * filter are ORed; separate filters are ANDed. [] enum: "open", "resolving", "closed". Value
+     * enum: "open", "resolving", "closed". anyOf[1] (Value): Array of string. minItems: 1. []
+     * enum: "open", "resolving", "closed". anyOf[1][] (Value): string. Value enum: "open",
+     * "resolving", "closed". anyOf[2] (Value): string. Value enum: "open", "resolving", "closed".
      */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
-/**
- * The `product_variant.created` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
- */
-export type ProductVariantCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+    "status"?: InputValue<("open" | "resolving" | "closed") | readonly ("open" | "resolving" | "closed")[]>;
     /**
-     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
+     * Filter by immutable review risk level. Repeat or comma-separate values. Values are trimmed
+     * and deduplicated in first-seen order; empty or unknown entries are rejected. Values within
+     * this filter are ORed; separate filters are ANDed. [] enum: "normal", "elevated", "highest",
+     * "not_assessed". Value enum: "normal", "elevated", "highest", "not_assessed". anyOf[1]
+     * (Value): Array of string. minItems: 1. [] enum: "normal", "elevated", "highest",
+     * "not_assessed". anyOf[1][] (Value): string. Value enum: "normal", "elevated", "highest",
+     * "not_assessed". anyOf[2] (Value): string. Value enum: "normal", "elevated", "highest",
+     * "not_assessed".
      */
-    "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
-         * `inventory_availability`.
-         */
-        "object": WebhookProductVariant;
-    };
-    /** Value enum: "merchant". */
-    "event_source"?: "merchant" | (string & {});
-    /** Value enum: "product_variant.created". */
-    "event_type"?: "product_variant.created";
-});
-/** A page of `ProductVariant` objects. */
-export type ProductVariantListResponse = {
+    "risk_level"?: InputValue<("normal" | "elevated" | "highest" | "not_assessed")
+        | readonly ("normal" | "elevated" | "highest" | "not_assessed")[]>;
     /**
-     * The requested product variant data. [] (Value): {@link ProductVariant}. A specific
-     * purchasable version of a product.
+     * Filter by immutable payment flow. Repeat or comma-separate values. Values are trimmed and
+     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
+     * filter are ORed; separate filters are ANDed. [] enum: "checkout", "payment_link", "shop",
+     * "invoice", "subscription_initial", "subscription_renewal", "virtual_terminal", "api". Value
+     * enum: "checkout", "payment_link", "shop", "invoice", "subscription_initial",
+     * "subscription_renewal", "virtual_terminal", "api". anyOf[1] (Value): Array of string.
+     * minItems: 1. [] enum: "checkout", "payment_link", "shop", "invoice", "subscription_initial",
+     * "subscription_renewal", "virtual_terminal", "api". anyOf[1][] (Value): string. Value enum:
+     * "checkout", "payment_link", "shop", "invoice", "subscription_initial",
+     * "subscription_renewal", "virtual_terminal", "api". anyOf[2] (Value): string. Value enum:
+     * "checkout", "payment_link", "shop", "invoice", "subscription_initial",
+     * "subscription_renewal", "virtual_terminal", "api".
      */
-    "data": Array<ProductVariant>;
+    "payment_flow"?: InputValue<("checkout"
+        | "payment_link"
+        | "shop"
+        | "invoice"
+        | "subscription_initial"
+        | "subscription_renewal"
+        | "virtual_terminal"
+        | "api")
+        | readonly ("checkout"
+        | "payment_link"
+        | "shop"
+        | "invoice"
+        | "subscription_initial"
+        | "subscription_renewal"
+        | "virtual_terminal"
+        | "api")[]>;
     /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     * Filter by Flint payment intent ID. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
      */
-    "meta"?: ResponseMeta;
-    /** Token for the next page. Omitted when there are no more results. */
-    "next_page_token"?: string;
+    "payment_intent_id"?: InputValue<string>;
     /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     * Filter by Flint order ID. pattern: ^ord_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "ord_01KEZF7C0054GQKJ142A8X367A".
      */
-    "request_id": string;
+    "order_id"?: InputValue<string>;
+    /**
+     * Filter by Flint customer ID. pattern: ^cus_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "cus_01KEZF7C006X9JK6NZNA2SM9XD".
+     */
+    "customer_id"?: InputValue<string>;
+    /** Inclusive lower bound on opened_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "opened_after"?: InputValue<string | globalThis.Date>;
+    /** Exclusive upper bound on opened_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
+    "opened_before"?: InputValue<string | globalThis.Date>;
+    /**
+     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
+     * 100. Default: 20.
+     */
+    "page_size"?: InputValue<number>;
+    /**
+     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
+     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
+     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
+     * invalid, expired, or mismatched token returns a validation error.
+     */
+    "page_token"?: InputValue<string>;
+    /**
+     * Include related objects in the response. Supported expansions: customer, order,
+     * payment_intent. Include the requested related resources using scoped batch reads for this
+     * page. Each relationship requires its existing target read scopes. Expansion changes the
+     * representation without changing pagination tokens. Limits: at most 10 unique expand paths
+     * per request. [] enum: "customer", "order", "payment_intent". Value enum: "customer",
+     * "order", "payment_intent". anyOf[1] (Value): Array of string. [] enum: "customer", "order",
+     * "payment_intent". anyOf[1][] (Value): string. Value enum: "customer", "order",
+     * "payment_intent". anyOf[2] (Value): string. Value enum: "customer", "order",
+     * "payment_intent".
+     */
+    "expand"?: InputValue<("customer" | "order" | "payment_intent") | readonly ("customer" | "order" | "payment_intent")[]>;
+    /**
+     * Merchant this request acts for. Required with an app-level partner app token; optional with
+     * a merchant-bound one, which it must match. Other credentials may send it only with their own
+     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Merchant-Id"?: InputValue<string>;
+    /**
+     * Mode of the request context, live or test. Optional; it must match the credential's mode.
+     * Value enum: "test", "live".
+     */
+    "Flint-Mode"?: InputValue<"test" | "live">;
+    /**
+     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
+     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
+     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
+     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     */
+    "Flint-Sandbox-Id"?: InputValue<string>;
 };
 /**
- * A single variant witness on product list rows only. With exact variant filters, the first
- * variant by position, then variant_id, satisfying every exact predicate. Otherwise, the first
- * variant in that order whose SKU matches query. Use the paginated nested variant list to
- * enumerate every match.
+ * The risk assessment for a payment intent, with its risk level, score, outcome, and any matched
+ * rule or review.
  */
-export type ProductVariantMatch = {
-    /** Name of the matching variant, when set. */
-    "name"?: string;
+export type PaymentRisk = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "evaluated_at": string;
     /**
-     * Identifier of the product the matching variant belongs to. Example:
-     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     * Fraud risk level from the card processor's screening of the payment intent's latest payment
+     * attempt. Value enum: "normal", "elevated", "highest", "not_assessed".
      */
-    "product_id": string;
-    /** Stock keeping unit of the matching variant, when set. */
-    "sku"?: string;
+    "level": "normal" | "elevated" | "highest" | "not_assessed" | (string & {});
     /**
-     * Identifier of the variant that matched the product list's variant filters or query. Example:
-     * "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     * The risk rule that decided the outcome. Absent when no risk rule did. Example:
+     * "rule_01KEZF7C00FWGAQJXXA8CRA319".
      */
-    "variant_id": string;
+    "matched_risk_rule_id"?: string;
+    /**
+     * What the risk evaluation decided about the payment intent's latest payment attempt. `null`
+     * when the evaluation has no outcome to report, such as when the attempt was canceled. Value
+     * enum: "authorized", "manual_review", "blocked", "issuer_declined", "invalid", null.
+     */
+    "outcome"?: "authorized"
+        | "manual_review"
+        | "blocked"
+        | "issuer_declined"
+        | "invalid"
+        | null
+        | (string & {})
+        | null;
+    /**
+     * Why the evaluation reached its outcome. `null` when the evaluation has no reason to report,
+     * such as an authorized payment that raised no flags. Value enum: "highest_risk",
+     * "elevated_risk", "low_authorization_probability", "risk_rule", "risk_policy", null.
+     */
+    "outcome_reason"?: "highest_risk"
+        | "elevated_risk"
+        | "low_authorization_probability"
+        | "risk_rule"
+        | "risk_policy"
+        | null
+        | (string & {})
+        | null;
+    /**
+     * The payment review opened for the attempt. Present only when the outcome is manual_review.
+     * Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6".
+     */
+    "payment_review_id"?: string;
+    /**
+     * Opens the payment in the merchant's own processor dashboard, where they can inspect the rule
+     * that blocked it.
+     */
+    "processor_dashboard_url"?: string;
+    /**
+     * Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent
+     * when no score is available, which isn't a score of 0. Format: int32. minimum: 0. maximum:
+     * 99.
+     */
+    "score"?: number;
+    /** A plain-language summary of the evaluation. */
+    "statement": string;
 };
-export type ProductVariantPreviousAttributes = {
+export type PaymentRiskPreviousAttributes = {
     /**
-     * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned to this
-     * sellable item. anyOf[2] (Value): null.
-     */
-    "barcode"?: ((string) | (null));
-    /**
-     * Reference unit price for sale display, in the same currency and strictly greater than
-     * unit_price_money. Null when no compare-at price is set. Does not affect charges or quantity
-     * price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string. When this
-     * resource was created, as an RFC3339 timestamp. Format: date-time. Example:
+     * RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example:
      * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      */
-    "created_at"?: ((string) | (null));
+    "evaluated_at"?: ((string) | (null));
     /**
-     * Reason the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string. Reason
-     * the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
-     */
-    "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-    /**
-     * Whether the variant's delivery configuration is ready, needs attention, or does not apply.
-     * Value enum: "configured", "action_required", "not_applicable". anyOf[1] (Value): string.
-     * Whether the variant's delivery configuration is ready, needs attention, or does not apply.
-     * Value enum: "configured", "action_required", "not_applicable". anyOf[2] (Value): null.
-     */
-    "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-    /**
-     * Identifier of the assigned delivery profile. Digital and service variants opt in to manual
-     * delivery with a required manual profile whose allowed_types is exactly [digital] or
-     * [service], matching the product type. Without a profile, delivery does not apply. anyOf[1]
-     * (Value): string. Identifier of the assigned delivery profile. Digital and service variants
-     * opt in to manual delivery with a required manual profile whose allowed_types is exactly
-     * [digital] or [service], matching the product type. Without a profile, delivery does not
-     * apply. Example: "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
-     */
-    "delivery_profile_id"?: ((string) | (null));
-    /**
-     * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-     * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. Images shown
-     * for the variant: its own gallery when nonempty, otherwise the product's gallery. anyOf[1][]
-     * (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-    /**
-     * Caller-owned identifier for this resource in an external system. anyOf[1] (Value): string.
-     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
-     * "warehouse-1842". anyOf[2] (Value): null.
-     */
-    "external_reference_id"?: ((string) | (null));
-    /**
-     * Gift card issuance terms. face_value_money is the reference denomination; unit_price_money
-     * is its price. Custom amounts use that price-to-value ratio, rounded to the nearest cent with
-     * ties up. anyOf[1] (Value): {@link GiftCardProductConfigurationPreviousAttributes}. anyOf[2]
+     * Fraud risk level from the card processor's screening of the payment intent's latest payment
+     * attempt. Value enum: "normal", "elevated", "highest", "not_assessed". anyOf[1] (Value):
+     * string. Fraud risk level from the card processor's screening of the payment intent's latest
+     * payment attempt. Value enum: "normal", "elevated", "highest", "not_assessed". anyOf[2]
      * (Value): null.
      */
-    "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
+    "level"?: (("normal" | "elevated" | "highest" | "not_assessed" | (string & {})) | (null));
     /**
-     * The variant's own images in display order. An empty gallery inherits the product's images.
-     * anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The variant's own
-     * images in display order. An empty gallery inherits the product's images. anyOf[1][] (Value):
-     * {@link ImageAttachmentPreviousAttributes}. anyOf[2] (Value): null.
+     * The risk rule that decided the outcome. Absent when no risk rule did. anyOf[1] (Value):
+     * string. The risk rule that decided the outcome. Absent when no risk rule did. Example:
+     * "rule_01KEZF7C00FWGAQJXXA8CRA319". anyOf[2] (Value): null.
      */
-    "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
+    "matched_risk_rule_id"?: ((string) | (null));
     /**
-     * Whether one order line can buy this variant now. Imported license keys draw from the pool's
-     * available keys. Generated keys have no stock limit of their own. For tracked inventory,
-     * Flint uses `settings.inventory.default_routing_source` when set or the active Location in
-     * the current environment that has had inventory allocation enabled the longest. Returned by
-     * `GET /v1/products/{product_id}/variants/{variant_id}`, `GET
-     * /v1/products/{product_id}/variants`, and variants included by `expand=variants` on product
-     * reads. Write responses and webhooks omit it. The check holds no stock, so pay can still find
-     * the stock gone. Variants that share an inventory item or pool are each evaluated alone.
-     * Check `is_available_for_sale` for the variant's sale status. Availability has no effect on
-     * `version`. anyOf[1] (Value): {@link InventoryAvailabilityPreviousAttributes}. anyOf[2]
-     * (Value): null.
+     * What the risk evaluation decided about the payment intent's latest payment attempt. `null`
+     * when the evaluation has no outcome to report, such as when the attempt was canceled. Value
+     * enum: "authorized", "manual_review", "blocked", "issuer_declined", "invalid", null. anyOf[1]
+     * (Value): string. What the risk evaluation decided about the payment intent's latest payment
+     * attempt. `null` when the evaluation has no outcome to report, such as when the attempt was
+     * canceled. Value enum: "authorized", "manual_review", "blocked", "issuer_declined",
+     * "invalid", null. anyOf[2] (Value): null.
      */
-    "inventory_availability"?: ((InventoryAvailabilityPreviousAttributes) | (null));
+    "outcome"?: (("authorized" | "manual_review" | "blocked" | "issuer_declined" | "invalid" | null | (string & {}))
+        | (null));
     /**
-     * The inventory item this variant consumes. Present exactly when inventory_tracking is
-     * tracked. Several variants may share one inventory item. anyOf[1] (Value): string. The
-     * inventory item this variant consumes. Present exactly when inventory_tracking is tracked.
-     * Several variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     * anyOf[2] (Value): null.
+     * Why the evaluation reached its outcome. `null` when the evaluation has no reason to report,
+     * such as an authorized payment that raised no flags. Value enum: "highest_risk",
+     * "elevated_risk", "low_authorization_probability", "risk_rule", "risk_policy", null. anyOf[1]
+     * (Value): string. Why the evaluation reached its outcome. `null` when the evaluation has no
+     * reason to report, such as an authorized payment that raised no flags. Value enum:
+     * "highest_risk", "elevated_risk", "low_authorization_probability", "risk_rule",
+     * "risk_policy", null. anyOf[2] (Value): null.
      */
-    "inventory_item_id"?: ((string) | (null));
-    /**
-     * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-     * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an inventory
-     * item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
-     */
-    "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-    /**
-     * Whether the variant and its product are both active. Stock isn't considered;
-     * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the variant
-     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
-     * on reads. anyOf[2] (Value): null.
-     */
-    "is_available_for_sale"?: ((boolean) | (null));
-    /**
-     * Whether effective_images comes from the product's gallery because this variant's gallery is
-     * empty. anyOf[1] (Value): boolean. Whether effective_images comes from the product's gallery
-     * because this variant's gallery is empty. anyOf[2] (Value): null.
-     */
-    "is_inheriting_product_images"?: ((boolean) | (null));
-    /**
-     * License key terms. Null when the variant has no license key setting. Replaced as a whole.
-     * Send every field you want to keep. Supported on physical, digital, and service products.
-     * Payment triggers issuance for one-time orders, independent of delivery. Subscription plans
-     * accept generated keys. A pool variant can also track an inventory item. Both sources must
-     * have stock for checkout. Send null to clear the setting. Omission preserves it on update.
-     * anyOf[1] (Value): ({@link LicenseKeyConfigurationPreviousAttributes} or null). License key
-     * terms. Null when the variant has no license key setting. Replaced as a whole. Send every
-     * field you want to keep. Supported on physical, digital, and service products. Payment
-     * triggers issuance for one-time orders, independent of delivery. Subscription plans accept
-     * generated keys. A pool variant can also track an inventory item. Both sources must have
-     * stock for checkout. Send null to clear the setting. Omission preserves it on update.
-     * anyOf[1].anyOf[1] (Value): {@link LicenseKeyConfigurationPreviousAttributes}.
-     * anyOf[1].anyOf[2] (Value): null. anyOf[2] (Value): null.
-     */
-    "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-    /**
-     * Stored Flint line-item tax category. New digital-product variants default to digital_goods
-     * when omitted. The stored value remains editable. Unset uses the merchant default. Value
-     * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
-     * "professional_services", "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * anyOf[1] (Value): string. Stored Flint line-item tax category. New digital-product variants
-     * default to digital_goods when omitted. The stored value remains editable. Unset uses the
-     * merchant default. Value enum: "general", "physical_goods", "digital_goods", "software",
-     * "saas", "services", "professional_services", "food", "prepared_food", "clothing",
-     * "medical_goods", "admission". anyOf[2] (Value): null.
-     */
-    "line_item_tax_category"?: (("general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
+    "outcome_reason"?: (("highest_risk"
+        | "elevated_risk"
+        | "low_authorization_probability"
+        | "risk_rule"
+        | "risk_policy"
+        | null
         | (string & {}))
         | (null));
     /**
-     * Identifier of the merchant that owns this resource. anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2]
-     * (Value): null.
+     * The payment review opened for the attempt. Present only when the outcome is manual_review.
+     * anyOf[1] (Value): string. The payment review opened for the attempt. Present only when the
+     * outcome is manual_review. Example: "rev_01KEZF7C00BVBQ00XDFNKB1EF6". anyOf[2] (Value): null.
      */
-    "merchant_id"?: ((string) | (null));
+    "payment_review_id"?: ((string) | (null));
     /**
-     * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link MetadataMap}.
+     * Opens the payment in the merchant's own processor dashboard, where they can inspect the rule
+     * that blocked it. anyOf[1] (Value): string. Opens the payment in the merchant's own processor
+     * dashboard, where they can inspect the rule that blocked it. anyOf[2] (Value): null.
+     */
+    "processor_dashboard_url"?: ((string) | (null));
+    /**
+     * Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent
+     * when no score is available, which isn't a score of 0. anyOf[1] (Value): integer. Fraud score
+     * from the card processor's screening, from 0 to 99. Higher means riskier. Absent when no
+     * score is available, which isn't a score of 0. Format: int32. minimum: 0. maximum: 99.
      * anyOf[2] (Value): null.
      */
-    "metadata"?: ((MetadataMap) | (null));
+    "score"?: ((number) | (null));
     /**
-     * Attached modifier set, included when expand=modifier_set is requested. Requires
-     * commerce.catalog.read in addition to the resource's read scope. Present only when `expand`
-     * includes `modifier_set`; `null` when expanded and there is no related modifier set. Also
-     * included when `expand` includes `variants.modifier_set`. anyOf[1] (Value): {@link
-     * ModifierSetPreviousAttributes}. anyOf[2] (Value): null.
+     * A plain-language summary of the evaluation. anyOf[1] (Value): string. A plain-language
+     * summary of the evaluation. anyOf[2] (Value): null.
      */
-    "modifier_set"?: ((ModifierSetPreviousAttributes) | (null));
-    /**
-     * ID of the modifier set attached to the variant. `null` when no modifier set is attached.
-     * anyOf[1] (Value): string. ID of the modifier set attached to the variant. `null` when no
-     * modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". anyOf[2] (Value): null.
-     */
-    "modifier_set_id"?: ((string) | (null));
-    /**
-     * Variant name that distinguishes it from the product's other variants. anyOf[1] (Value):
-     * string. Variant name that distinguishes it from the product's other variants. anyOf[2]
-     * (Value): null.
-     */
-    "name"?: ((string) | (null));
-    /**
-     * Display order among the product's variants, starting at zero. anyOf[1] (Value): integer.
-     * Display order among the product's variants, starting at zero. Format: int32. anyOf[2]
-     * (Value): null.
-     */
-    "position"?: ((number) | (null));
-    /**
-     * Identifier of the product this variant belongs to. anyOf[1] (Value): string. Identifier of
-     * the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2]
-     * (Value): null.
-     */
-    "product_id"?: ((string) | (null));
-    /**
-     * Net unit prices in ascending minimum_quantity order. The largest minimum not above the line
-     * quantity applies; otherwise the base unit price applies. Empty when no breaks are
-     * configured. Gift card variants have no breaks. anyOf[1] (Value): Array of {@link
-     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
-     * The largest minimum not above the line quantity applies; otherwise the base unit price
-     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
-     * 10. anyOf[1][] (Value): {@link QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-    /**
-     * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines created
-     * while this date is after today in the merchant timezone are pre-orders. Existing order lines
-     * keep their release date. anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
-     * format. Null when no release date is set. Lines created while this date is after today in
-     * the merchant timezone are pre-orders. Existing order lines keep their release date. Format:
-     * date. Example: "2026-08-02". anyOf[2] (Value): null.
-     */
-    "release_date"?: ((string) | (null));
-    /**
-     * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of {@link
-     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
-     * []. anyOf[1][] (Value): {@link SelectedProductOptionPreviousAttributes}. anyOf[2] (Value):
-     * null.
-     */
-    "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-    /**
-     * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock keeping
-     * unit assigned to this sellable item. anyOf[2] (Value): null.
-     */
-    "sku"?: ((string) | (null));
-    /**
-     * Variant lifecycle status. Archived variants remain readable and cannot be edited. Value
-     * enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant lifecycle status.
-     * Archived variants remain readable and cannot be edited. Value enum: "active", "inactive",
-     * "archived". anyOf[2] (Value): null.
-     */
-    "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-    /**
-     * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is subject
-     * to tax. anyOf[2] (Value): null.
-     */
-    "taxable"?: ((boolean) | (null));
-    /**
-     * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-     * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-    /**
-     * Base unit price before quantity price breaks, in the currency's smallest unit. anyOf[1]
-     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-    /**
-     * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-     * WeightPreviousAttributes}. anyOf[2] (Value): null.
-     */
-    "unit_weight"?: ((WeightPreviousAttributes) | (null));
-    /**
-     * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string. When
-     * this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-     */
-    "updated_at"?: ((string) | (null));
-    /**
-     * Stable identifier of the product variant. anyOf[1] (Value): string. Stable identifier of the
-     * product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". anyOf[2] (Value): null.
-     */
-    "variant_id"?: ((string) | (null));
-    /**
-     * Current resource version. Send it as expected_version to reject a write if the resource has
-     * changed. anyOf[1] (Value): integer. Current resource version. Send it as expected_version to
-     * reject a write if the resource has changed. Format: uint64. minimum: 0. anyOf[2] (Value):
-     * null.
-     */
-    "version"?: ((number) | (null));
+    "statement"?: ((string) | (null));
 };
-/** The request body for: Create product variant. */
-export type ProductVariantRequest = ({
-    /** Barcode assigned to this sellable item. minLength: 1. maxLength: 100. */
-    "barcode"?: string;
+/**
+ * Settings for the statement text on new payments. Omitted when payments_account.owner is
+ * merchant. Manage the descriptor in your Stripe Dashboard on your own account.
+ */
+export type PaymentSettings = {
     /**
-     * Optional reference unit price for sale display. Must use the same currency and be strictly
-     * greater than unit_price_money. Omit or send null for none. anyOf[1] (Value): {@link
-     * MoneyValue}. Monetary amount represented as integer minor units plus an ISO 4217 currency
-     * code. anyOf[2] (Value): null.
+     * Static text shown on buyers' statements for new payments. `null` when the provider default
+     * is used. Changing it does not change past payments. Once this setting has been applied,
+     * changes made directly in the processor are overwritten by Flint's applied value.
      */
-    "compare_at_price_money"?: ((MoneyValue) | (null));
+    "statement_descriptor": string | null;
     /**
-     * Delivery profile to assign. Digital and service products require requirement required,
-     * resolution_mode manual, and allowed_types exactly [digital] or [service], matching the
-     * product type. Omit it to leave delivery not_applicable with no delivery requirement; digital
-     * and service products never use a default. Physical products retain their default profile
-     * behavior. Fees and gift cards reject profiles. minLength: 1. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0".
+     * Stripe's current decision, returned by GET /v1/settings and GET /v1/settings/effective. A
+     * successful save does not guarantee Stripe will accept the name. Stripe's current decision
+     * about the card statement name.
      */
-    "delivery_profile_id"?: string;
+    "statement_descriptor_status"?: StatementDescriptorStatus;
+};
+/**
+ * Changes to the statement text for new payments. When payments_account.owner is merchant,
+ * changing or clearing the descriptor returns 409 ACTION_NOT_ALLOWED with reason
+ * managed_externally.
+ */
+export type PaymentSettingsPatch = {
     /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
+     * Static text for new payments: 5 to 22 Latin characters, including at least one letter,
+     * without < > \ ' " * or control characters. Omit to leave unchanged. Send null to restore the
+     * provider default. minLength: 5. maxLength: 22.
+     */
+    "statement_descriptor"?: string | null;
+};
+/**
+ * Changes to the statement text for new payments. When payments_account.owner is merchant,
+ * changing or clearing the descriptor returns 409 ACTION_NOT_ALLOWED with reason
+ * managed_externally.
+ */
+export type PaymentSettingsPatchInput = PaymentSettingsPatch;
+/**
+ * Display details for a bank account payment source: account type, bank name, and last four
+ * digits.
+ */
+export type PaymentSourceAchDebitSummary = {
+    /** The kind of bank account. Value enum: "checking", "savings", "other". */
+    "account_type"?: "checking" | "savings" | "other" | (string & {});
+    /** Name of the bank that holds the account. */
+    "bank_name"?: string;
+    /** Last four digits of the bank account number. */
+    "last4"?: string;
+};
+export type PaymentSourceAchDebitSummaryPreviousAttributes = {
+    /**
+     * The kind of bank account. Value enum: "checking", "savings", "other". anyOf[1] (Value):
+     * string. The kind of bank account. Value enum: "checking", "savings", "other". anyOf[2]
+     * (Value): null.
+     */
+    "account_type"?: (("checking" | "savings" | "other" | (string & {})) | (null));
+    /**
+     * Name of the bank that holds the account. anyOf[1] (Value): string. Name of the bank that
+     * holds the account. anyOf[2] (Value): null.
+     */
+    "bank_name"?: ((string) | (null));
+    /**
+     * Last four digits of the bank account number. anyOf[1] (Value): string. Last four digits of
+     * the bank account number. anyOf[2] (Value): null.
+     */
+    "last4"?: ((string) | (null));
+};
+/** Card and wallet details recorded when a payment is presented on a reader. */
+export type PaymentSourceCardPresentDetails = {
+    /**
+     * EMV application identifier (AID). Null when absent or outside the supported shape. pattern:
+     * ^[0-9A-F]{10,32}$. Example: "A0000000031010".
+     */
+    "application_id": string | null;
+    /**
+     * Card application's label, such as VISA CREDIT. Null when absent or outside the supported
+     * shape. pattern: ^[ -~]{1,16}$.
+     */
+    "application_name": string | null;
+    /**
+     * Issuer's authorization code. Null when absent or outside the supported shape. pattern:
+     * ^[0-9A-Za-z]{1,12}$.
+     */
+    "authorization_code": string | null;
+    /**
+     * How the buyer was verified. consumer_device means the phone verified the buyer. Unrecognized
+     * methods are other. Value enum: "pin", "signature", "consumer_device", "none", "other".
+     */
+    "cardholder_verification": "pin" | "signature" | "consumer_device" | "none" | "other" | (string & {});
+    /**
+     * How the card was read. swipe_fallback means a swipe after a failed chip read. Unrecognized
+     * methods are other. Value enum: "contactless", "chip", "swipe", "swipe_fallback", "other".
+     */
+    "read_method": "contactless" | "chip" | "swipe" | "swipe_fallback" | "other" | (string & {});
+    /**
+     * Wallet used on the reader. Absent when a card was used; unrecognized wallets are other.
+     * Value enum: "apple_pay", "google_pay", "samsung_pay", "other".
+     */
+    "wallet"?: "apple_pay" | "google_pay" | "samsung_pay" | "other" | (string & {});
+};
+export type PaymentSourceCardPresentDetailsPreviousAttributes = {
+    /**
+     * EMV application identifier (AID). Null when absent or outside the supported shape. anyOf[1]
+     * (Value): string. EMV application identifier (AID). Null when absent or outside the supported
+     * shape. pattern: ^[0-9A-F]{10,32}$. Example: "A0000000031010". anyOf[2] (Value): null.
+     */
+    "application_id"?: ((string) | (null));
+    /**
+     * Card application's label, such as VISA CREDIT. Null when absent or outside the supported
+     * shape. anyOf[1] (Value): string. Card application's label, such as VISA CREDIT. Null when
+     * absent or outside the supported shape. pattern: ^[ -~]{1,16}$. anyOf[2] (Value): null.
+     */
+    "application_name"?: ((string) | (null));
+    /**
+     * Issuer's authorization code. Null when absent or outside the supported shape. anyOf[1]
+     * (Value): string. Issuer's authorization code. Null when absent or outside the supported
+     * shape. pattern: ^[0-9A-Za-z]{1,12}$. anyOf[2] (Value): null.
+     */
+    "authorization_code"?: ((string) | (null));
+    /**
+     * How the buyer was verified. consumer_device means the phone verified the buyer. Unrecognized
+     * methods are other. Value enum: "pin", "signature", "consumer_device", "none", "other".
+     * anyOf[1] (Value): string. How the buyer was verified. consumer_device means the phone
+     * verified the buyer. Unrecognized methods are other. Value enum: "pin", "signature",
+     * "consumer_device", "none", "other". anyOf[2] (Value): null.
+     */
+    "cardholder_verification"?: (("pin" | "signature" | "consumer_device" | "none" | "other" | (string & {})) | (null));
+    /**
+     * How the card was read. swipe_fallback means a swipe after a failed chip read. Unrecognized
+     * methods are other. Value enum: "contactless", "chip", "swipe", "swipe_fallback", "other".
+     * anyOf[1] (Value): string. How the card was read. swipe_fallback means a swipe after a failed
+     * chip read. Unrecognized methods are other. Value enum: "contactless", "chip", "swipe",
+     * "swipe_fallback", "other". anyOf[2] (Value): null.
+     */
+    "read_method"?: (("contactless" | "chip" | "swipe" | "swipe_fallback" | "other" | (string & {})) | (null));
+    /**
+     * Wallet used on the reader. Absent when a card was used; unrecognized wallets are other.
+     * Value enum: "apple_pay", "google_pay", "samsung_pay", "other". anyOf[1] (Value): string.
+     * Wallet used on the reader. Absent when a card was used; unrecognized wallets are other.
+     * Value enum: "apple_pay", "google_pay", "samsung_pay", "other". anyOf[2] (Value): null.
+     */
+    "wallet"?: (("apple_pay" | "google_pay" | "samsung_pay" | "other" | (string & {})) | (null));
+};
+/**
+ * Display details for a card payment source: brand, last four digits, issuing country, funding
+ * type, and payment method ID.
+ */
+export type PaymentSourceCardSummary = {
+    /**
+     * The card network. Value enum: "visa", "mastercard", "amex", "discover", "diners", "jcb",
+     * "unionpay".
+     */
+    "brand"?: "visa" | "mastercard" | "amex" | "discover" | "diners" | "jcb" | "unionpay" | (string & {});
+    /**
+     * Details of a card read on a reader, present once the card was read. Card-present cards are
+     * not saved, so payment_method_id is absent. Card and wallet details recorded when a payment
+     * is presented on a reader.
+     */
+    "card_present"?: PaymentSourceCardPresentDetails;
+    /**
+     * ISO 3166-1 alpha-2 issuing country. `null` when the issuing country was not recorded,
+     * including older payments. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US".
+     */
+    "country": string | null;
+    /**
+     * How the card is funded. `null` when no recognized funding type was recorded. Value enum:
+     * "credit", "debit", "prepaid", null.
+     */
+    "funding": "credit" | "debit" | "prepaid" | null | (string & {}) | null;
+    /** Last four digits of the card number. */
+    "last4"?: string;
+    /**
+     * ID of the saved Flint payment method for this card. Absent when the card isn't saved, as
+     * with a card read on a reader. Example: "pm_01KEZF7C0034B248TXXE4NXYFZ".
+     */
+    "payment_method_id"?: string;
+};
+export type PaymentSourceCardSummaryPreviousAttributes = {
+    /**
+     * The card network. Value enum: "visa", "mastercard", "amex", "discover", "diners", "jcb",
+     * "unionpay". anyOf[1] (Value): string. The card network. Value enum: "visa", "mastercard",
+     * "amex", "discover", "diners", "jcb", "unionpay". anyOf[2] (Value): null.
+     */
+    "brand"?: (("visa" | "mastercard" | "amex" | "discover" | "diners" | "jcb" | "unionpay" | (string & {}))
+        | (null));
+    /**
+     * Details of a card read on a reader, present once the card was read. Card-present cards are
+     * not saved, so payment_method_id is absent. anyOf[1] (Value): {@link
+     * PaymentSourceCardPresentDetailsPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "card_present"?: ((PaymentSourceCardPresentDetailsPreviousAttributes) | (null));
+    /**
+     * ISO 3166-1 alpha-2 issuing country. `null` when the issuing country was not recorded,
+     * including older payments. anyOf[1] (Value): string. ISO 3166-1 alpha-2 issuing country.
+     * `null` when the issuing country was not recorded, including older payments. minLength: 2.
+     * maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US". anyOf[2] (Value): null.
+     */
+    "country"?: ((string) | (null));
+    /**
+     * How the card is funded. `null` when no recognized funding type was recorded. Value enum:
+     * "credit", "debit", "prepaid", null. anyOf[1] (Value): string. How the card is funded. `null`
+     * when no recognized funding type was recorded. Value enum: "credit", "debit", "prepaid",
+     * null. anyOf[2] (Value): null.
+     */
+    "funding"?: (("credit" | "debit" | "prepaid" | null | (string & {})) | (null));
+    /**
+     * Last four digits of the card number. anyOf[1] (Value): string. Last four digits of the card
+     * number. anyOf[2] (Value): null.
+     */
+    "last4"?: ((string) | (null));
+    /**
+     * ID of the saved Flint payment method for this card. Absent when the card isn't saved, as
+     * with a card read on a reader. anyOf[1] (Value): string. ID of the saved Flint payment method
+     * for this card. Absent when the card isn't saved, as with a card read on a reader. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ". anyOf[2] (Value): null.
+     */
+    "payment_method_id"?: ((string) | (null));
+};
+/**
+ * The credential you provide to pay an order: a payment source token, a saved payment method ID,
+ * or a Stripe confirmation token.
+ */
+export type PaymentSourceCredential = ((PaymentSourceCredentialPaymentMethod)
+    | (PaymentSourceCredentialStripeConfirmationToken)
+    | (PaymentSourceCredentialStripePaymentMethod)
+    | (PaymentSourceCredentialReader)
+    | (Record<string, unknown>));
+/**
+ * The credential you provide to pay an order: a payment source token, a saved payment method ID,
+ * or a Stripe confirmation token.
+ */
+export type PaymentSourceCredentialInput = ((PaymentSourceCredentialPaymentMethodInput)
+    | (PaymentSourceCredentialStripeConfirmationTokenInput)
+    | (PaymentSourceCredentialStripePaymentMethodInput)
+    | (PaymentSourceCredentialReaderInput));
+/** The `payment_method` variant of `PaymentSourceCredential`. */
+export type PaymentSourceCredentialPaymentMethod = {
+    /** Selects the credential supplied for this payment. Value enum: "payment_method". */
+    "credential_type": "payment_method" | (string & {});
+    /**
+     * Whether the customer is present for this payment. Defaults to present. Send absent to charge
+     * a saved card while the customer is away, such as for a no-show fee, damages, or a top-up.
+     * Flint then sends the charge to the card network as merchant-initiated, using the card's
+     * stored credential, so the bank can't ask the customer to authenticate. absent can be sent
+     * only with an API key or partner token, and only for a saved card whose usage is off_session;
+     * a card the customer saved for checkout only returns 409 ACTION_NOT_ALLOWED with reason
+     * payment_method_not_reusable. If the bank still requires authentication, the payment fails
+     * with status requires_payment_method and last_payment_error.code authentication_required. Ask
+     * the customer to pay while present instead of retrying. Default: "present". Value enum:
+     * "present", "absent".
+     */
+    "customer_presence"?: "present" | "absent" | (string & {});
+    /**
+     * A payment method saved in Flint for the customer making this payment. minLength: 1. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ".
+     */
+    "payment_method_id": string;
+};
+/** The `payment_method` variant of `PaymentSourceCredential`. */
+export type PaymentSourceCredentialPaymentMethodInput = {
+    /** Selects the credential supplied for this payment. Value enum: "payment_method". */
+    "credential_type": "payment_method";
+    /**
+     * Whether the customer is present for this payment. Defaults to present. Send absent to charge
+     * a saved card while the customer is away, such as for a no-show fee, damages, or a top-up.
+     * Flint then sends the charge to the card network as merchant-initiated, using the card's
+     * stored credential, so the bank can't ask the customer to authenticate. absent can be sent
+     * only with an API key or partner token, and only for a saved card whose usage is off_session;
+     * a card the customer saved for checkout only returns 409 ACTION_NOT_ALLOWED with reason
+     * payment_method_not_reusable. If the bank still requires authentication, the payment fails
+     * with status requires_payment_method and last_payment_error.code authentication_required. Ask
+     * the customer to pay while present instead of retrying. Default: "present". Value enum:
+     * "present", "absent".
+     */
+    "customer_presence"?: "present" | "absent";
+    /**
+     * A payment method saved in Flint for the customer making this payment. minLength: 1. Example:
+     * "pm_01KEZF7C0034B248TXXE4NXYFZ".
+     */
+    "payment_method_id": string;
+};
+/** The `reader` variant of `PaymentSourceCredential`. */
+export type PaymentSourceCredentialReader = {
+    /** Selects the credential supplied for this payment. Value enum: "reader". */
+    "credential_type": "reader" | (string & {});
+    /**
+     * Active reader in this merchant and environment. Requires payments.readers.write in addition
+     * to this operation's scopes. minLength: 1. pattern: ^rdr_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "rdr_01KEZF7C007JA0G24M7SD6P46C".
+     */
+    "reader_id": string;
+    /**
+     * Optional tip collection on a supported smart reader. Tip collection settings for a payment
+     * presented on a smart reader.
+     */
+    "tip"?: ReaderPaymentSourceTip;
+};
+/** The `reader` variant of `PaymentSourceCredential`. */
+export type PaymentSourceCredentialReaderInput = {
+    /** Selects the credential supplied for this payment. Value enum: "reader". */
+    "credential_type": "reader";
+    /**
+     * Active reader in this merchant and environment. Requires payments.readers.write in addition
+     * to this operation's scopes. minLength: 1. pattern: ^rdr_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "rdr_01KEZF7C007JA0G24M7SD6P46C".
+     */
+    "reader_id": string;
+    /**
+     * Optional tip collection on a supported smart reader. Tip collection settings for a payment
+     * presented on a smart reader.
+     */
+    "tip"?: ReaderPaymentSourceTipInput;
+};
+/** The `stripe_confirmation_token` variant of `PaymentSourceCredential`. */
+export type PaymentSourceCredentialStripeConfirmationToken = {
+    /**
+     * Selects the credential supplied for this payment. Value enum: "stripe_confirmation_token".
+     */
+    "credential_type": "stripe_confirmation_token" | (string & {});
+    /**
+     * Stripe credential collected for this payment. confirmation_token (Required): string. A
+     * Stripe ConfirmationToken your page created with Stripe.js createConfirmationToken. Use this
+     * for cards, wallets, ACH and Affirm collected in the browser. minLength: 1.
+     */
+    "stripe": {
+        /**
+         * A Stripe ConfirmationToken your page created with Stripe.js createConfirmationToken. Use
+         * this for cards, wallets, ACH and Affirm collected in the browser. minLength: 1.
+         */
+        "confirmation_token": string;
+    };
+};
+/** The `stripe_confirmation_token` variant of `PaymentSourceCredential`. */
+export type PaymentSourceCredentialStripeConfirmationTokenInput = {
+    /**
+     * Selects the credential supplied for this payment. Value enum: "stripe_confirmation_token".
+     */
+    "credential_type": "stripe_confirmation_token";
+    /**
+     * Stripe credential collected for this payment. confirmation_token (Required): string. A
+     * Stripe ConfirmationToken your page created with Stripe.js createConfirmationToken. Use this
+     * for cards, wallets, ACH and Affirm collected in the browser. minLength: 1.
+     */
+    "stripe": {
+        /**
+         * A Stripe ConfirmationToken your page created with Stripe.js createConfirmationToken. Use
+         * this for cards, wallets, ACH and Affirm collected in the browser. minLength: 1.
+         */
+        "confirmation_token": string;
+    };
+};
+/** The `stripe_payment_method` variant of `PaymentSourceCredential`. */
+export type PaymentSourceCredentialStripePaymentMethod = {
+    /** Selects the credential supplied for this payment. Value enum: "stripe_payment_method". */
+    "credential_type": "stripe_payment_method" | (string & {});
+    /**
+     * Stripe credential collected for this payment. payment_method (Required): string. A Stripe
+     * PaymentMethod your app created with createPaymentMethod, or a Stripe test payment method
+     * such as pm_card_visa in a sandbox. It isn't a Flint saved payment method; send those as
+     * payment_method. minLength: 1.
+     */
+    "stripe": {
+        /**
+         * A Stripe PaymentMethod your app created with createPaymentMethod, or a Stripe test
+         * payment method such as pm_card_visa in a sandbox. It isn't a Flint saved payment method;
+         * send those as payment_method. minLength: 1.
+         */
+        "payment_method": string;
+    };
+};
+/** The `stripe_payment_method` variant of `PaymentSourceCredential`. */
+export type PaymentSourceCredentialStripePaymentMethodInput = {
+    /** Selects the credential supplied for this payment. Value enum: "stripe_payment_method". */
+    "credential_type": "stripe_payment_method";
+    /**
+     * Stripe credential collected for this payment. payment_method (Required): string. A Stripe
+     * PaymentMethod your app created with createPaymentMethod, or a Stripe test payment method
+     * such as pm_card_visa in a sandbox. It isn't a Flint saved payment method; send those as
+     * payment_method. minLength: 1.
+     */
+    "stripe": {
+        /**
+         * A Stripe PaymentMethod your app created with createPaymentMethod, or a Stripe test
+         * payment method such as pm_card_visa in a sandbox. It isn't a Flint saved payment method;
+         * send those as payment_method. minLength: 1.
+         */
+        "payment_method": string;
+    };
+};
+/**
+ * A summary of the payment source used for a payment, by funding-method family, with card or bank
+ * account display details.
+ */
+export type PaymentSourceSummary = {
+    /**
+     * Bank account details. Present when type is ach_debit. Display details for a bank account
+     * payment source: account type, bank name, and last four digits.
+     */
+    "ach_debit"?: PaymentSourceAchDebitSummary;
+    /**
+     * Card details. Present when type is card. Display details for a card payment source: brand,
+     * last four digits, issuing country, funding type, and payment method ID.
+     */
+    "card"?: PaymentSourceCardSummary;
+    /**
+     * Funding-method family. Wallet payment options use card because their underlying funding
+     * source is a card. Value enum: "card", "ach_debit", "affirm".
+     */
+    "type": "card" | "ach_debit" | "affirm" | (string & {});
+};
+export type PaymentSourceSummaryPreviousAttributes = {
+    /**
+     * Bank account details. Present when type is ach_debit. anyOf[1] (Value): {@link
+     * PaymentSourceAchDebitSummaryPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "ach_debit"?: ((PaymentSourceAchDebitSummaryPreviousAttributes) | (null));
+    /**
+     * Card details. Present when type is card. anyOf[1] (Value): {@link
+     * PaymentSourceCardSummaryPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "card"?: ((PaymentSourceCardSummaryPreviousAttributes) | (null));
+    /**
+     * Funding-method family. Wallet payment options use card because their underlying funding
+     * source is a card. Value enum: "card", "ach_debit", "affirm". anyOf[1] (Value): string.
+     * Funding-method family. Wallet payment options use card because their underlying funding
+     * source is a card. Value enum: "card", "ach_debit", "affirm". anyOf[2] (Value): null.
+     */
+    "type"?: (("card" | "ach_debit" | "affirm" | (string & {})) | (null));
+};
+/**
+ * A top-level child of a payment intent dividing the collecting merchant's payment funds with one
+ * seller. Both parties read this same resource with their own credentials.
+ */
+export type PaymentSplit = {
+    /**
+     * The admitted amount, or its final amount set at capture. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Present when status is canceled. Can gain values. Value enum: "payment_not_completed",
+     * "install_revoked", "fully_reversed".
+     */
+    "canceled_reason"?: "payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {});
+    /**
+     * The merchant of record that collected the payment. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     */
+    "collecting_merchant_id": string;
+    /**
+     * When the payment's create recorded the split. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "created_at": string;
+    /** The collecting merchant's description, shown to the seller. */
+    "description"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. Shown to the seller. Exact,
+     * case-sensitive matching. maxLength: 255. Example: "warehouse-1842".
      */
     "external_reference_id"?: string;
     /**
-     * Only valid for product_type gift_card. Omission creates a fixed denomination at
-     * unit_price_money. Discounted pricing requires an explicit face_value_money and price_mode
-     * discounted. Gift card settings on a product variant: its `face_value_money`, price mode
-     * (face value or discounted), and bounds for custom amounts.
+     * Present when status is failed. Can gain values; unknown reasons use split_failed. Value
+     * enum: "seller_cannot_receive", "split_failed".
      */
-    "gift_card_configuration"?: GiftCardProductConfiguration;
+    "failure_reason"?: "seller_cannot_receive" | "split_failed" | (string & {});
     /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequest}. An image you supply
-     * by `source_url`, with optional `alt` text and external reference.
+     * When the funds become available on Flint's balance. Null when Stripe has not reported it or
+     * the payment never succeeded. Can move later after a won dispute; frozen at release. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
      */
-    "images"?: Array<ImageRequest>;
+    "funds_available_at": string | null;
+    /** The collecting merchant's partner app. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV". */
+    "partner_app_id": string;
+    /** The seller's install of the app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". */
+    "partner_app_install_id": string;
     /**
-     * New inventory item to create and track for this variant. Send either inventory_item or
-     * inventory_item_id. Inventory item details you supply when creating an inventory item for a
-     * product variant: `name`, `sku`, `barcode`, and metadata.
+     * The collecting merchant's payment. Sellers can read the split, but not the payment. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
      */
-    "inventory_item"?: InventoryItemCreateRequest;
+    "payment_intent_id": string;
+    /** Unique identifier for the split. Example: "psplit_01KEZF7C00Y5HA4Z8D4KRA07K8". */
+    "payment_split_id": string;
     /**
-     * Identifier of an existing inventory item to track for this variant. Send either
-     * inventory_item_id or inventory_item. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
+     * Present when status is pending. Can gain values. Value enum: "awaiting_payment",
+     * "dispute_open", "reversals_pending", "awaiting_funds".
      */
-    "inventory_item_id"?: string;
+    "pending_reason"?: "awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {});
     /**
-     * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
-     * service products. Payment triggers issuance for one-time orders, independent of delivery.
-     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
-     * Both sources must have stock for checkout. Send null to clear the setting. Omission
-     * preserves it on update. anyOf[1] (Value): {@link LicenseKeyConfigurationRequest}. Replaced
-     * as a whole. Send every field you want to keep. Supported on physical, digital, and service
-     * products. Payment triggers issuance for one-time orders, independent of delivery.
-     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
-     * Both sources must have stock for checkout. Send null to clear the setting. Omission
-     * preserves it on update. anyOf[2] (Value): null.
+     * Read-only nested children created by Flint, embedded whole. Empty when none. At most one per
+     * refund and one per dispute. [] (Value): {@link PaymentSplitReversal}. A read-only nested
+     * child of a payment split, created by Flint for a refund or dispute. Embedded whole in
+     * PaymentSplit.reversals; no routes of its own.
      */
-    "license_key_configuration"?: ((LicenseKeyConfigurationRequest) | (null) | (unknown));
+    "reversals": Array<PaymentSplitReversal>;
     /**
-     * Flint line-item tax category to store. Omit for a digital product to store digital_goods;
-     * explicit categories are preserved. For other product types, omission uses the merchant
-     * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
-     * "services", "professional_services", "food", "prepared_food", "clothing", "medical_goods",
-     * "admission".
+     * Reversals' total amount minus their reinstated amounts, capped at the split amount. Monetary
+     * amount represented as integer minor units plus an ISO 4217 currency code.
      */
-    "line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission"
-        | (string & {});
+    "reversed_money": MoneyValue;
+    /** The merchant receiving the split. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "seller_merchant_id": string;
     /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
+     * Reversed funds the collecting merchant covered for the seller, less reinstatements. The
+     * seller's net is amount_money minus reversed_money plus shortfall_money. Monetary amount
+     * represented as integer minor units plus an ISO 4217 currency code.
      */
-    "metadata"?: MetadataMap;
+    "shortfall_money": MoneyValue;
     /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
+     * The split lifecycle status. Value enum: "pending", "processing", "succeeded", "failed",
+     * "canceled".
      */
-    "modifier_set_id"?: string | null;
+    "status": "pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {});
     /**
-     * Variant name that distinguishes it from the product's other variants. Surrounding whitespace
-     * is trimmed before length validation. A supplied value cannot be blank; use null where
-     * clearing is supported. minLength: 1. maxLength: 255.
+     * When the split reached the seller's balance. Present when succeeded. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z".
      */
-    "name"?: string;
+    "succeeded_at"?: string;
+    /** When the split last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
     /**
-     * Display order among the product's variants, starting at zero. When omitted in the variants
-     * array on product create, defaults to the variant's array index. For default_variant,
-     * defaults to zero. When creating a variant separately, defaults to the highest position among
-     * the product's variants plus one, or zero for the first variant. Format: int32.
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
      */
-    "position"?: number;
-    /**
-     * Up to 10 quantity price breaks. Omit the field or send [] for none. Each minimum_quantity is
-     * at least 2 and strictly increases. Each unit price is positive, strictly decreases from the
-     * previous price starting with the base unit price, and uses the base price's currency. Gift
-     * card variants reject a nonempty array. null is invalid. maxItems: 10. [] (Value): {@link
-     * QuantityPriceBreak}. A net unit price that applies when one catalog line reaches
-     * minimum_quantity.
-     */
-    "quantity_price_breaks"?: Array<QuantityPriceBreak>;
-    /**
-     * Calendar release date in YYYY-MM-DD format. Omit or send null for no release date. Lines
-     * created before this date in the merchant timezone are pre-orders. Format: date. minLength:
-     * 1. Example: "2026-08-02".
-     */
-    "release_date"?: string | null;
-    /**
-     * Option name and value selections for this variant. When present on an update, replaces the
-     * entire selection. Omit to leave unchanged. Select one active value for every active option.
-     * null is invalid. [] (Value): {@link ProductVariantSelectedOptionRequest}. An option name and
-     * value you choose to identify a product variant, such as Size and Large.
-     */
-    "selected_options"?: Array<ProductVariantSelectedOptionRequest>;
-    /** Stock keeping unit assigned to this sellable item. minLength: 1. maxLength: 100. */
-    "sku"?: string;
-    /**
-     * Whether the variant is active or inactive. An inactive variant cannot be sold. Default:
-     * "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive" | (string & {});
-    /** Whether this item is subject to tax. */
-    "taxable"?: boolean;
-    /**
-     * Per-unit measurement. Omitted when unknown. Package or item dimensions as `length`, `width`,
-     * and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: Dimensions;
-    /**
-     * Base unit price in the currency's smallest unit. It applies below the first quantity price
-     * break. amount (Required): integer string. Positive amount in the currency's minor unit, such
-     * as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * Example: "USD".
-     */
-    "unit_price_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}`;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * Per-unit measurement. Omitted when unknown. A weight value in grams, kilograms, ounces, or
-     * pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: Weight;
-});
-/** The request body for: Create product variant. */
-export type ProductVariantRequestInput = ({
-    /** Barcode assigned to this sellable item. minLength: 1. maxLength: 100. */
-    "barcode"?: string;
-    /**
-     * Optional reference unit price for sale display. Must use the same currency and be strictly
-     * greater than unit_price_money. Omit or send null for none. anyOf[1] (Value): {@link
-     * MoneyValueInput}. Monetary amount represented as integer minor units plus an ISO 4217
-     * currency code. anyOf[2] (Value): null.
-     */
-    "compare_at_price_money"?: ((MoneyValueInput) | (null));
-    /**
-     * Delivery profile to assign. Digital and service products require requirement required,
-     * resolution_mode manual, and allowed_types exactly [digital] or [service], matching the
-     * product type. Omit it to leave delivery not_applicable with no delivery requirement; digital
-     * and service products never use a default. Physical products retain their default profile
-     * behavior. Fees and gift cards reject profiles. minLength: 1. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0".
-     */
-    "delivery_profile_id"?: string;
-    /**
-     * Caller-owned identifier for this resource in an external system. minLength: 1. maxLength:
-     * 255. Example: "warehouse-1842".
-     */
-    "external_reference_id"?: string;
-    /**
-     * Only valid for product_type gift_card. Omission creates a fixed denomination at
-     * unit_price_money. Discounted pricing requires an explicit face_value_money and price_mode
-     * discounted. Gift card settings on a product variant: its `face_value_money`, price mode
-     * (face value or discounted), and bounds for custom amounts.
-     */
-    "gift_card_configuration"?: GiftCardProductConfigurationRequestInput;
-    /**
-     * The complete desired gallery in display order. The first image is primary. Send [] to clear
-     * the gallery. minItems: 0. maxItems: 8. [] (Value): {@link ImageRequestInput}. An image you
-     * supply by `source_url`, with optional `alt` text and external reference.
-     */
-    "images"?: Array<ImageRequestInput>;
-    /**
-     * New inventory item to create and track for this variant. Send either inventory_item or
-     * inventory_item_id. Inventory item details you supply when creating an inventory item for a
-     * product variant: `name`, `sku`, `barcode`, and metadata.
-     */
-    "inventory_item"?: InventoryItemCreateRequestInput;
-    /**
-     * Identifier of an existing inventory item to track for this variant. Send either
-     * inventory_item_id or inventory_item. minLength: 1. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id"?: string;
-    /**
-     * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
-     * service products. Payment triggers issuance for one-time orders, independent of delivery.
-     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
-     * Both sources must have stock for checkout. Send null to clear the setting. Omission
-     * preserves it on update. anyOf[1] (Value): {@link LicenseKeyConfigurationRequestInput}.
-     * Replaced as a whole. Send every field you want to keep. Supported on physical, digital, and
-     * service products. Payment triggers issuance for one-time orders, independent of delivery.
-     * Subscription plans accept generated keys. A pool variant can also track an inventory item.
-     * Both sources must have stock for checkout. Send null to clear the setting. Omission
-     * preserves it on update. anyOf[2] (Value): null.
-     */
-    "license_key_configuration"?: ((LicenseKeyConfigurationRequestInput) | (null));
-    /**
-     * Flint line-item tax category to store. Omit for a digital product to store digital_goods;
-     * explicit categories are preserved. For other product types, omission uses the merchant
-     * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
-     * "services", "professional_services", "food", "prepared_food", "clothing", "medical_goods",
-     * "admission".
-     */
-    "line_item_tax_category"?: "general"
-        | "physical_goods"
-        | "digital_goods"
-        | "software"
-        | "saas"
-        | "services"
-        | "professional_services"
-        | "food"
-        | "prepared_food"
-        | "clothing"
-        | "medical_goods"
-        | "admission";
-    /**
-     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
-     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
-     * key-value data for a new or replaced map. Omit it for no metadata. Up to 50 key-value pairs.
-     * Keys are 1 to 256 Unicode code points, values are 1 to 4096 Unicode code points, and keys
-     * plus values total at most 32768 UTF-8 bytes. Values can't be empty strings, and keys
-     * starting with flint_ are reserved for Flint. maxProperties: 50.
-     */
-    "metadata"?: MetadataRequestInput;
-    /**
-     * Attached modifier set. Send null on update to remove it. minLength: 1. Example:
-     * "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-     */
-    "modifier_set_id"?: string | null;
-    /**
-     * Variant name that distinguishes it from the product's other variants. Surrounding whitespace
-     * is trimmed before length validation. A supplied value cannot be blank; use null where
-     * clearing is supported. minLength: 1. maxLength: 255.
-     */
-    "name"?: string;
-    /**
-     * Display order among the product's variants, starting at zero. When omitted in the variants
-     * array on product create, defaults to the variant's array index. For default_variant,
-     * defaults to zero. When creating a variant separately, defaults to the highest position among
-     * the product's variants plus one, or zero for the first variant. Format: int32.
-     */
-    "position"?: number;
-    /**
-     * Up to 10 quantity price breaks. Omit the field or send [] for none. Each minimum_quantity is
-     * at least 2 and strictly increases. Each unit price is positive, strictly decreases from the
-     * previous price starting with the base unit price, and uses the base price's currency. Gift
-     * card variants reject a nonempty array. null is invalid. maxItems: 10. [] (Value): {@link
-     * QuantityPriceBreakRequestInput}. A net unit price that applies when one catalog line reaches
-     * minimum_quantity.
-     */
-    "quantity_price_breaks"?: Array<QuantityPriceBreakRequestInput>;
-    /**
-     * Calendar release date in YYYY-MM-DD format. Omit or send null for no release date. Lines
-     * created before this date in the merchant timezone are pre-orders. Format: date. minLength:
-     * 1. Example: "2026-08-02".
-     */
-    "release_date"?: string | null;
-    /**
-     * Option name and value selections for this variant. When present on an update, replaces the
-     * entire selection. Omit to leave unchanged. Select one active value for every active option.
-     * null is invalid. [] (Value): {@link ProductVariantSelectedOptionRequestInput}. An option
-     * name and value you choose to identify a product variant, such as Size and Large.
-     */
-    "selected_options"?: Array<ProductVariantSelectedOptionRequestInput>;
-    /** Stock keeping unit assigned to this sellable item. minLength: 1. maxLength: 100. */
-    "sku"?: string;
-    /**
-     * Whether the variant is active or inactive. An inactive variant cannot be sold. Default:
-     * "active". Value enum: "active", "inactive".
-     */
-    "status"?: "active" | "inactive";
-    /** Whether this item is subject to tax. */
-    "taxable"?: boolean;
-    /**
-     * Per-unit measurement. Omitted when unknown. Package or item dimensions as `length`, `width`,
-     * and `height` in the given `unit`.
-     */
-    "unit_dimensions"?: DimensionsRequestInput;
-    /**
-     * Base unit price in the currency's smallest unit. It applies below the first quantity price
-     * break. amount (Required): integer string. Positive amount in the currency's minor unit, such
-     * as cents for USD. Use an integer string (decimal digits), not a floating-point number.
-     * Format: int64. minimum: 1. currency (Required): string. Three-letter uppercase ISO 4217
-     * currency code for this amount, such as USD. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
-     * Example: "USD".
-     */
-    "unit_price_money": {
-        /**
-         * Positive amount in the currency's minor unit, such as cents for USD. Use an integer
-         * string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
-         */
-        "amount": `${bigint}` | bigint;
-        /**
-         * Three-letter uppercase ISO 4217 currency code for this amount, such as USD. minLength:
-         * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
-         */
-        "currency": string;
-    };
-    /**
-     * Per-unit measurement. Omitted when unknown. A weight value in grams, kilograms, ounces, or
-     * pounds, used in delivery profile configuration.
-     */
-    "unit_weight"?: WeightRequestInput;
-})
+    "version": number;
+};
+export type PaymentSplitCanceledEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
     & ({
-    "inventory_item"?: never;
-} | {
-    "inventory_item_id"?: never;
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "canceled_reason"?: "payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {});
+            "collecting_merchant_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "failure_reason"?: "seller_cannot_receive" | "split_failed" | (string & {});
+            "funds_available_at": string | null;
+            "partner_app_id": string;
+            "partner_app_install_id": string;
+            "payment_intent_id": string;
+            "payment_split_id": string;
+            "pending_reason"?: "awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {});
+            "reversals": Array<PaymentSplitReversal>;
+            "reversed_money": MoneyValue;
+            "seller_merchant_id": string;
+            "shortfall_money": MoneyValue;
+            "status": "pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {});
+            "succeeded_at"?: string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "canceled_reason"?: (("payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {})) | (null));
+            "collecting_merchant_id"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_reason"?: (("seller_cannot_receive" | "split_failed" | (string & {})) | (null));
+            "funds_available_at"?: ((string) | (null));
+            "partner_app_id"?: ((string) | (null));
+            "partner_app_install_id"?: ((string) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_split_id"?: ((string) | (null));
+            "pending_reason"?: (("awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {}))
+                | (null));
+            "reversals"?: ((Array<PaymentSplitReversalPreviousAttributes>) | (null));
+            "reversed_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "seller_merchant_id"?: ((string) | (null));
+            "shortfall_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "status"?: (("pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "succeeded_at"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "payment_split.canceled";
+})
+    & {
+    "event_type": "payment_split.canceled";
 });
-/** A response containing `ProductVariant` data. */
-export type ProductVariantResponse = {
-    /** The requested product variant data. A specific purchasable version of a product. */
-    "data": ProductVariant;
+export type PaymentSplitCreatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "canceled_reason"?: "payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {});
+            "collecting_merchant_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "failure_reason"?: "seller_cannot_receive" | "split_failed" | (string & {});
+            "funds_available_at": string | null;
+            "partner_app_id": string;
+            "partner_app_install_id": string;
+            "payment_intent_id": string;
+            "payment_split_id": string;
+            "pending_reason"?: "awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {});
+            "reversals": Array<PaymentSplitReversal>;
+            "reversed_money": MoneyValue;
+            "seller_merchant_id": string;
+            "shortfall_money": MoneyValue;
+            "status": "pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {});
+            "succeeded_at"?: string;
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "payment_split.created";
+})
+    & {
+    "event_type": "payment_split.created";
+});
+export type PaymentSplitFailedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "canceled_reason"?: "payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {});
+            "collecting_merchant_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "failure_reason"?: "seller_cannot_receive" | "split_failed" | (string & {});
+            "funds_available_at": string | null;
+            "partner_app_id": string;
+            "partner_app_install_id": string;
+            "payment_intent_id": string;
+            "payment_split_id": string;
+            "pending_reason"?: "awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {});
+            "reversals": Array<PaymentSplitReversal>;
+            "reversed_money": MoneyValue;
+            "seller_merchant_id": string;
+            "shortfall_money": MoneyValue;
+            "status": "pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {});
+            "succeeded_at"?: string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "canceled_reason"?: (("payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {})) | (null));
+            "collecting_merchant_id"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_reason"?: (("seller_cannot_receive" | "split_failed" | (string & {})) | (null));
+            "funds_available_at"?: ((string) | (null));
+            "partner_app_id"?: ((string) | (null));
+            "partner_app_install_id"?: ((string) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_split_id"?: ((string) | (null));
+            "pending_reason"?: (("awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {}))
+                | (null));
+            "reversals"?: ((Array<PaymentSplitReversalPreviousAttributes>) | (null));
+            "reversed_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "seller_merchant_id"?: ((string) | (null));
+            "shortfall_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "status"?: (("pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "succeeded_at"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "payment_split.failed";
+})
+    & {
+    "event_type": "payment_split.failed";
+});
+/** A page of `PaymentSplit` objects. */
+export type PaymentSplitListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * PaymentSplit}. A top-level child of a payment intent dividing the collecting merchant's
+     * payment funds with one seller. Both parties read this same resource with their own
+     * credentials.
+     */
+    "data": Array<PaymentSplit>;
     /**
      * Additional information about this response. Metadata returned with a response: the
      * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
      */
     "meta"?: ResponseMeta;
     /**
-     * Identifier of this API request, useful when contacting support. maxLength: 128. pattern:
-     * ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
      */
     "request_id": string;
 };
-/** An option name and value you choose to identify a product variant, such as Size and Large. */
-export type ProductVariantSelectedOptionRequest = {
+export type PaymentSplitPreviousAttributes = {
     /**
-     * Name of one of the product's options. Limited to 255 characters (Unicode code points) before
-     * trimming surrounding whitespace. Matches case-insensitively after trimming surrounding
-     * whitespace. On a variant update, an option that is no longer active is accepted only when
-     * the entry matches the variant's current selection for that option; omit it to keep that
-     * selection. minLength: 1. maxLength: 255.
+     * The admitted amount, or its final amount set at capture. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
      */
-    "option_name": string;
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
     /**
-     * Value of the named option. Limited to 255 characters (Unicode code points) before trimming
-     * surrounding whitespace. Matches the option's values case-insensitively after trimming
-     * surrounding whitespace. A value that is no longer active is accepted only on a variant
-     * update, when it matches the variant's current selection for that option. minLength: 1.
-     * maxLength: 255.
+     * Present when status is canceled. Can gain values. Value enum: "payment_not_completed",
+     * "install_revoked", "fully_reversed". anyOf[1] (Value): string. Present when status is
+     * canceled. Can gain values. Value enum: "payment_not_completed", "install_revoked",
+     * "fully_reversed". anyOf[2] (Value): null.
      */
-    "value": string;
+    "canceled_reason"?: (("payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {})) | (null));
+    /**
+     * The merchant of record that collected the payment. anyOf[1] (Value): string. The merchant of
+     * record that collected the payment. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2]
+     * (Value): null.
+     */
+    "collecting_merchant_id"?: ((string) | (null));
+    /**
+     * When the payment's create recorded the split. anyOf[1] (Value): string. When the payment's
+     * create recorded the split. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2]
+     * (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * The collecting merchant's description, shown to the seller. anyOf[1] (Value): string. The
+     * collecting merchant's description, shown to the seller. anyOf[2] (Value): null.
+     */
+    "description"?: ((string) | (null));
+    /**
+     * Caller-owned identifier for this resource in an external system. Shown to the seller. Exact,
+     * case-sensitive matching. anyOf[1] (Value): string. Caller-owned identifier for this resource
+     * in an external system. Shown to the seller. Exact, case-sensitive matching. maxLength: 255.
+     * Example: "warehouse-1842". anyOf[2] (Value): null.
+     */
+    "external_reference_id"?: ((string) | (null));
+    /**
+     * Present when status is failed. Can gain values; unknown reasons use split_failed. Value
+     * enum: "seller_cannot_receive", "split_failed". anyOf[1] (Value): string. Present when status
+     * is failed. Can gain values; unknown reasons use split_failed. Value enum:
+     * "seller_cannot_receive", "split_failed". anyOf[2] (Value): null.
+     */
+    "failure_reason"?: (("seller_cannot_receive" | "split_failed" | (string & {})) | (null));
+    /**
+     * When the funds become available on Flint's balance. Null when Stripe has not reported it or
+     * the payment never succeeded. Can move later after a won dispute; frozen at release. anyOf[1]
+     * (Value): string. When the funds become available on Flint's balance. Null when Stripe has
+     * not reported it or the payment never succeeded. Can move later after a won dispute; frozen
+     * at release. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "funds_available_at"?: ((string) | (null));
+    /**
+     * The collecting merchant's partner app. anyOf[1] (Value): string. The collecting merchant's
+     * partner app. Example: "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV". anyOf[2] (Value): null.
+     */
+    "partner_app_id"?: ((string) | (null));
+    /**
+     * The seller's install of the app. anyOf[1] (Value): string. The seller's install of the app.
+     * Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". anyOf[2] (Value): null.
+     */
+    "partner_app_install_id"?: ((string) | (null));
+    /**
+     * The collecting merchant's payment. Sellers can read the split, but not the payment. anyOf[1]
+     * (Value): string. The collecting merchant's payment. Sellers can read the split, but not the
+     * payment. Example: "pi_01KEZF7C00G8H9D509YEV22P7R". anyOf[2] (Value): null.
+     */
+    "payment_intent_id"?: ((string) | (null));
+    /**
+     * Unique identifier for the split. anyOf[1] (Value): string. Unique identifier for the split.
+     * Example: "psplit_01KEZF7C00Y5HA4Z8D4KRA07K8". anyOf[2] (Value): null.
+     */
+    "payment_split_id"?: ((string) | (null));
+    /**
+     * Present when status is pending. Can gain values. Value enum: "awaiting_payment",
+     * "dispute_open", "reversals_pending", "awaiting_funds". anyOf[1] (Value): string. Present
+     * when status is pending. Can gain values. Value enum: "awaiting_payment", "dispute_open",
+     * "reversals_pending", "awaiting_funds". anyOf[2] (Value): null.
+     */
+    "pending_reason"?: (("awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {}))
+        | (null));
+    /**
+     * Read-only nested children created by Flint, embedded whole. Empty when none. At most one per
+     * refund and one per dispute. anyOf[1] (Value): Array of {@link
+     * PaymentSplitReversalPreviousAttributes}. Read-only nested children created by Flint,
+     * embedded whole. Empty when none. At most one per refund and one per dispute. anyOf[1][]
+     * (Value): {@link PaymentSplitReversalPreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "reversals"?: ((Array<PaymentSplitReversalPreviousAttributes>) | (null));
+    /**
+     * Reversals' total amount minus their reinstated amounts, capped at the split amount. anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "reversed_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The merchant receiving the split. anyOf[1] (Value): string. The merchant receiving the
+     * split. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+     */
+    "seller_merchant_id"?: ((string) | (null));
+    /**
+     * Reversed funds the collecting merchant covered for the seller, less reinstatements. The
+     * seller's net is amount_money minus reversed_money plus shortfall_money. anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "shortfall_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The split lifecycle status. Value enum: "pending", "processing", "succeeded", "failed",
+     * "canceled". anyOf[1] (Value): string. The split lifecycle status. Value enum: "pending",
+     * "processing", "succeeded", "failed", "canceled". anyOf[2] (Value): null.
+     */
+    "status"?: (("pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+    /**
+     * When the split reached the seller's balance. Present when succeeded. anyOf[1] (Value):
+     * string. When the split reached the seller's balance. Present when succeeded. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "succeeded_at"?: ((string) | (null));
+    /**
+     * When the split last changed. anyOf[1] (Value): string. When the split last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "updated_at"?: ((string) | (null));
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. anyOf[1] (Value): integer. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+     */
+    "version"?: ((number) | (null));
 };
-/** An option name and value you choose to identify a product variant, such as Size and Large. */
-export type ProductVariantSelectedOptionRequestInput = ProductVariantSelectedOptionRequest;
-export type ProductVariantUpdatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProductVariant;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "barcode"?: ((string) | (null));
-            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "delivery_profile_id"?: ((string) | (null));
-            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "inventory_item_id"?: ((string) | (null));
-            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "is_inheriting_product_images"?: ((boolean) | (null));
-            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-            "line_item_tax_category"?: (("general"
-                | "physical_goods"
-                | "digital_goods"
-                | "software"
-                | "saas"
-                | "services"
-                | "professional_services"
-                | "food"
-                | "prepared_food"
-                | "clothing"
-                | "medical_goods"
-                | "admission"
-                | (string & {}))
-                | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "position"?: ((number) | (null));
-            "product_id"?: ((string) | (null));
-            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-            "release_date"?: ((string) | (null));
-            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-            "sku"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "taxable"?: ((boolean) | (null));
-            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "unit_weight"?: ((WeightPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_id"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("merchant") & ("merchant");
-    "event_type"?: "product_variant.updated";
-}))
-    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
-    "data"?: {
-        "object": WebhookProductVariant;
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            "barcode"?: ((string) | (null));
-            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "created_at"?: ((string) | (null));
-            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            "delivery_profile_id"?: ((string) | (null));
-            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "external_reference_id"?: ((string) | (null));
-            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            "inventory_item_id"?: ((string) | (null));
-            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-            "is_available_for_sale"?: ((boolean) | (null));
-            "is_inheriting_product_images"?: ((boolean) | (null));
-            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-            "line_item_tax_category"?: (("general"
-                | "physical_goods"
-                | "digital_goods"
-                | "software"
-                | "saas"
-                | "services"
-                | "professional_services"
-                | "food"
-                | "prepared_food"
-                | "clothing"
-                | "medical_goods"
-                | "admission"
-                | (string & {}))
-                | (null));
-            "merchant_id"?: ((string) | (null));
-            "metadata"?: ((MetadataMap) | (null));
-            "modifier_set_id"?: ((string) | (null));
-            "name"?: ((string) | (null));
-            "position"?: ((number) | (null));
-            "product_id"?: ((string) | (null));
-            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-            "release_date"?: ((string) | (null));
-            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-            "sku"?: ((string) | (null));
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            "taxable"?: ((boolean) | (null));
-            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            "unit_weight"?: ((WeightPreviousAttributes) | (null));
-            "updated_at"?: ((string) | (null));
-            "variant_id"?: ((string) | (null));
-            "version"?: ((number) | (null));
-        });
-    };
-    "event_source"?: ("installed_merchants") & ("installed_merchants");
-    "event_type"?: "product_variant.updated";
-    "source"?: ({
-        "environment_grant_id": string;
-        "merchant_id": string;
-        "mode": "test" | "live" | (string & {});
-        "partner_app_install_id": string;
-        "sandbox_id"?: string;
-    });
-})))
-    & {
-    "event_type": "product_variant.updated";
-});
 /**
- * The `product_variant.updated` webhook payload for the `installed_merchants` event source. Fields
- * shared by partner webhook payloads.
+ * A seller's fixed share of one payment, created with that payment. This divides the payment's
+ * funds; split tender divides how the buyer pays.
  */
-export type ProductVariantUpdatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+export type PaymentSplitRequest = {
     /**
-     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
-     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
-     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
-     * previous_attributes.compare_at_price_money (Optional): {@link MoneyValuePreviousAttributes}
-     * or null. Reference unit price for sale display, in the same currency and strictly greater
-     * than unit_price_money. Null when no compare-at price is set. Does not affect charges or
-     * quantity price breaks. previous_attributes.compare_at_price_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.compare_at_price_money.anyOf[2] (Value):
-     * null. previous_attributes.created_at (Optional): string or null. When this resource was
-     * created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
-     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_reason (Optional): string or null. Reason the
-     * variant's delivery configuration needs attention. Value enum: "delivery_profile_missing",
-     * "delivery_profile_inactive". previous_attributes.delivery_configuration_reason.anyOf[1]
-     * (Value): string. Reason the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive".
-     * previous_attributes.delivery_configuration_reason.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_status (Optional): string or null. Whether the
-     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
-     * "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Whether the
-     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
-     * "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.delivery_profile_id (Optional): string or null. Identifier of the
-     * assigned delivery profile. Digital and service variants opt in to manual delivery with a
-     * required manual profile whose allowed_types is exactly [digital] or [service], matching the
-     * product type. Without a profile, delivery does not apply.
-     * previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
-     * delivery profile. Digital and service variants opt in to manual delivery with a required
-     * manual profile whose allowed_types is exactly [digital] or [service], matching the product
-     * type. Without a profile, delivery does not apply. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0". previous_attributes.delivery_profile_id.anyOf[2]
-     * (Value): null. previous_attributes.effective_images (Optional): Array of {@link
-     * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own gallery
-     * when nonempty, otherwise the product's gallery.
-     * previous_attributes.effective_images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
-     * nonempty, otherwise the product's gallery. previous_attributes.effective_images.anyOf[1][]
-     * (Value): {@link ImageAttachmentPreviousAttributes}.
-     * previous_attributes.effective_images.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.gift_card_configuration (Optional): {@link
-     * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
-     * face_value_money is the reference denomination; unit_price_money is its price. Custom
-     * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
-     * previous_attributes.gift_card_configuration.anyOf[1] (Value): {@link
-     * GiftCardProductConfigurationPreviousAttributes}.
-     * previous_attributes.gift_card_configuration.anyOf[2] (Value): null.
-     * previous_attributes.images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
-     * null. The variant's own images in display order. An empty gallery inherits the product's
-     * images. previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. The variant's own images in display order. An empty
-     * gallery inherits the product's images. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.inventory_item_id (Optional): string or null. The inventory item this
-     * variant consumes. Present exactly when inventory_tracking is tracked. Several variants may
-     * share one inventory item. previous_attributes.inventory_item_id.anyOf[1] (Value): string.
-     * The inventory item this variant consumes. Present exactly when inventory_tracking is
-     * tracked. Several variants may share one inventory item. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". previous_attributes.inventory_item_id.anyOf[2] (Value):
-     * null. previous_attributes.inventory_tracking (Optional): string or null. Whether sales of
-     * this variant consume an inventory item. Value enum: "not_tracked", "tracked".
-     * previous_attributes.inventory_tracking.anyOf[1] (Value): string. Whether sales of this
-     * variant consume an inventory item. Value enum: "not_tracked", "tracked".
-     * previous_attributes.inventory_tracking.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the variant
-     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
-     * on reads. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the
-     * variant and its product are both active. Stock isn't considered; `inventory_availability`
-     * reports it on reads. previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.is_inheriting_product_images (Optional): boolean or null. Whether
-     * effective_images comes from the product's gallery because this variant's gallery is empty.
-     * previous_attributes.is_inheriting_product_images.anyOf[1] (Value): boolean. Whether
-     * effective_images comes from the product's gallery because this variant's gallery is empty.
-     * previous_attributes.is_inheriting_product_images.anyOf[2] (Value): null.
-     * previous_attributes.license_key_configuration (Optional): ({@link
-     * LicenseKeyConfigurationPreviousAttributes} or null) or null. License key terms. Null when
-     * the variant has no license key setting. Replaced as a whole. Send every field you want to
-     * keep. Supported on physical, digital, and service products. Payment triggers issuance for
-     * one-time orders, independent of delivery. Subscription plans accept generated keys. A pool
-     * variant can also track an inventory item. Both sources must have stock for checkout. Send
-     * null to clear the setting. Omission preserves it on update.
-     * previous_attributes.license_key_configuration.anyOf[1] (Value): ({@link
-     * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
-     * variant has no license key setting. Replaced as a whole. Send every field you want to keep.
-     * Supported on physical, digital, and service products. Payment triggers issuance for one-time
-     * orders, independent of delivery. Subscription plans accept generated keys. A pool variant
-     * can also track an inventory item. Both sources must have stock for checkout. Send null to
-     * clear the setting. Omission preserves it on update.
-     * previous_attributes.license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
-     * LicenseKeyConfigurationPreviousAttributes}.
-     * previous_attributes.license_key_configuration.anyOf[1].anyOf[2] (Value): null.
-     * previous_attributes.license_key_configuration.anyOf[2] (Value): null.
-     * previous_attributes.line_item_tax_category (Optional): string or null. Stored Flint
-     * line-item tax category. New digital-product variants default to digital_goods when omitted.
-     * The stored value remains editable. Unset uses the merchant default. Value enum: "general",
-     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
-     * "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * previous_attributes.line_item_tax_category.anyOf[1] (Value): string. Stored Flint line-item
-     * tax category. New digital-product variants default to digital_goods when omitted. The stored
-     * value remains editable. Unset uses the merchant default. Value enum: "general",
-     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
-     * "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * previous_attributes.line_item_tax_category.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the variant. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the variant. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Variant name that
-     * distinguishes it from the product's other variants. previous_attributes.name.anyOf[1]
-     * (Value): string. Variant name that distinguishes it from the product's other variants.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.position (Optional):
-     * integer or null. Display order among the product's variants, starting at zero.
-     * previous_attributes.position.anyOf[1] (Value): integer. Display order among the product's
-     * variants, starting at zero. Format: int32. previous_attributes.position.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. Identifier of the product
-     * this variant belongs to. previous_attributes.product_id.anyOf[1] (Value): string. Identifier
-     * of the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     * previous_attributes.product_id.anyOf[2] (Value): null.
-     * previous_attributes.quantity_price_breaks (Optional): Array of {@link
-     * QuantityPriceBreakPreviousAttributes} or null. Net unit prices in ascending minimum_quantity
-     * order. The largest minimum not above the line quantity applies; otherwise the base unit
-     * price applies. Empty when no breaks are configured. Gift card variants have no breaks.
-     * previous_attributes.quantity_price_breaks.anyOf[1] (Value): Array of {@link
-     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
-     * The largest minimum not above the line quantity applies; otherwise the base unit price
-     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
-     * 10. previous_attributes.quantity_price_breaks.anyOf[1][] (Value): {@link
-     * QuantityPriceBreakPreviousAttributes}. previous_attributes.quantity_price_breaks.anyOf[2]
-     * (Value): null. previous_attributes.release_date (Optional): string or null. Calendar release
-     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
-     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
-     * release date. previous_attributes.release_date.anyOf[1] (Value): string. Calendar release
-     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
-     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
-     * release date. Format: date. Example: "2026-08-02". previous_attributes.release_date.anyOf[2]
-     * (Value): null. previous_attributes.selected_options (Optional): Array of {@link
-     * SelectedProductOptionPreviousAttributes} or null. Always present. Empty collections are
-     * returned as []. previous_attributes.selected_options.anyOf[1] (Value): Array of {@link
-     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
-     * []. previous_attributes.selected_options.anyOf[1][] (Value): {@link
-     * SelectedProductOptionPreviousAttributes}. previous_attributes.selected_options.anyOf[2]
-     * (Value): null. previous_attributes.sku (Optional): string or null. Stock keeping unit
-     * assigned to this sellable item. previous_attributes.sku.anyOf[1] (Value): string. Stock
-     * keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Variant lifecycle status. Archived
-     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[1] (Value): string. Variant lifecycle status. Archived
-     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.taxable (Optional):
-     * boolean or null. Whether this item is subject to tax. previous_attributes.taxable.anyOf[1]
-     * (Value): boolean. Whether this item is subject to tax. previous_attributes.taxable.anyOf[2]
-     * (Value): null. previous_attributes.unit_dimensions (Optional): {@link
-     * DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when unknown.
-     * previous_attributes.unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-     * previous_attributes.unit_dimensions.anyOf[2] (Value): null.
-     * previous_attributes.unit_price_money (Optional): {@link MoneyValuePreviousAttributes} or
-     * null. Base unit price before quantity price breaks, in the currency's smallest unit.
-     * previous_attributes.unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.unit_price_money.anyOf[2] (Value): null. previous_attributes.unit_weight
-     * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
-     * unknown. previous_attributes.unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
-     * previous_attributes.unit_weight.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
-     * (Optional): string or null. Stable identifier of the product variant.
-     * previous_attributes.variant_id.anyOf[1] (Value): string. Stable identifier of the product
-     * variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current resource
-     * version. Send it as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * Seller's share above zero, in the payment's currency. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code. amount (Required): integer string. Use an
+     * integer string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+     * Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 0. currency (Required):
+     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
      */
-    "data"?: {
+    "amount_money": ({
         /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
-         * `inventory_availability`.
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
          */
-        "object": WebhookProductVariant;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. barcode (Optional): string or null. Barcode
-         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
-         * this sellable item. barcode.anyOf[2] (Value): null. compare_at_price_money (Optional):
-         * {@link MoneyValuePreviousAttributes} or null. Reference unit price for sale display, in
-         * the same currency and strictly greater than unit_price_money. Null when no compare-at
-         * price is set. Does not affect charges or quantity price breaks.
-         * compare_at_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * compare_at_price_money.anyOf[2] (Value): null. created_at (Optional): string or null.
-         * When this resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value):
-         * string. When this resource was created, as an RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * delivery_configuration_reason (Optional): string or null. Reason the variant's delivery
-         * configuration needs attention. Value enum: "delivery_profile_missing",
-         * "delivery_profile_inactive". delivery_configuration_reason.anyOf[1] (Value): string.
-         * Reason the variant's delivery configuration needs attention. Value enum:
-         * "delivery_profile_missing", "delivery_profile_inactive".
-         * delivery_configuration_reason.anyOf[2] (Value): null. delivery_configuration_status
-         * (Optional): string or null. Whether the variant's delivery configuration is ready, needs
-         * attention, or does not apply. Value enum: "configured", "action_required",
-         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Whether the
-         * variant's delivery configuration is ready, needs attention, or does not apply. Value
-         * enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[2] (Value): null. delivery_profile_id (Optional):
-         * string or null. Identifier of the assigned delivery profile. Digital and service
-         * variants opt in to manual delivery with a required manual profile whose allowed_types is
-         * exactly [digital] or [service], matching the product type. Without a profile, delivery
-         * does not apply. delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
-         * delivery profile. Digital and service variants opt in to manual delivery with a required
-         * manual profile whose allowed_types is exactly [digital] or [service], matching the
-         * product type. Without a profile, delivery does not apply. Example:
-         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
-         * effective_images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null.
-         * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-         * gallery. effective_images.anyOf[1] (Value): Array of {@link
-         * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
-         * nonempty, otherwise the product's gallery. effective_images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. effective_images.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * gift_card_configuration (Optional): {@link
-         * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
-         * face_value_money is the reference denomination; unit_price_money is its price. Custom
-         * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
-         * gift_card_configuration.anyOf[1] (Value): {@link
-         * GiftCardProductConfigurationPreviousAttributes}. gift_card_configuration.anyOf[2]
-         * (Value): null. images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
-         * null. The variant's own images in display order. An empty gallery inherits the product's
-         * images. images.anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
-         * variant's own images in display order. An empty gallery inherits the product's images.
-         * images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. images.anyOf[2]
-         * (Value): null. inventory_item_id (Optional): string or null. The inventory item this
-         * variant consumes. Present exactly when inventory_tracking is tracked. Several variants
-         * may share one inventory item. inventory_item_id.anyOf[1] (Value): string. The inventory
-         * item this variant consumes. Present exactly when inventory_tracking is tracked. Several
-         * variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-         * inventory_item_id.anyOf[2] (Value): null. inventory_tracking (Optional): string or null.
-         * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-         * "tracked". inventory_tracking.anyOf[1] (Value): string. Whether sales of this variant
-         * consume an inventory item. Value enum: "not_tracked", "tracked".
-         * inventory_tracking.anyOf[2] (Value): null. is_available_for_sale (Optional): boolean or
-         * null. Whether the variant and its product are both active. Stock isn't considered;
-         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[1] (Value):
-         * boolean. Whether the variant and its product are both active. Stock isn't considered;
-         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[2] (Value):
-         * null. is_inheriting_product_images (Optional): boolean or null. Whether effective_images
-         * comes from the product's gallery because this variant's gallery is empty.
-         * is_inheriting_product_images.anyOf[1] (Value): boolean. Whether effective_images comes
-         * from the product's gallery because this variant's gallery is empty.
-         * is_inheriting_product_images.anyOf[2] (Value): null. license_key_configuration
-         * (Optional): ({@link LicenseKeyConfigurationPreviousAttributes} or null) or null. License
-         * key terms. Null when the variant has no license key setting. Replaced as a whole. Send
-         * every field you want to keep. Supported on physical, digital, and service products.
-         * Payment triggers issuance for one-time orders, independent of delivery. Subscription
-         * plans accept generated keys. A pool variant can also track an inventory item. Both
-         * sources must have stock for checkout. Send null to clear the setting. Omission preserves
-         * it on update. license_key_configuration.anyOf[1] (Value): ({@link
-         * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
-         * variant has no license key setting. Replaced as a whole. Send every field you want to
-         * keep. Supported on physical, digital, and service products. Payment triggers issuance
-         * for one-time orders, independent of delivery. Subscription plans accept generated keys.
-         * A pool variant can also track an inventory item. Both sources must have stock for
-         * checkout. Send null to clear the setting. Omission preserves it on update.
-         * license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
-         * LicenseKeyConfigurationPreviousAttributes}. license_key_configuration.anyOf[1].anyOf[2]
-         * (Value): null. license_key_configuration.anyOf[2] (Value): null. line_item_tax_category
-         * (Optional): string or null. Stored Flint line-item tax category. New digital-product
-         * variants default to digital_goods when omitted. The stored value remains editable. Unset
-         * uses the merchant default. Value enum: "general", "physical_goods", "digital_goods",
-         * "software", "saas", "services", "professional_services", "food", "prepared_food",
-         * "clothing", "medical_goods", "admission". line_item_tax_category.anyOf[1] (Value):
-         * string. Stored Flint line-item tax category. New digital-product variants default to
-         * digital_goods when omitted. The stored value remains editable. Unset uses the merchant
-         * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
-         * "services", "professional_services", "food", "prepared_food", "clothing",
-         * "medical_goods", "admission". line_item_tax_category.anyOf[2] (Value): null. merchant_id
-         * (Optional): string or null. Identifier of the merchant that owns this resource.
-         * merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns this
-         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
-         * metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this
-         * resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
-         * null. modifier_set_id (Optional): string or null. ID of the modifier set attached to the
-         * variant. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
-         * string. ID of the modifier set attached to the variant. `null` when no modifier set is
-         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
-         * null. name (Optional): string or null. Variant name that distinguishes it from the
-         * product's other variants. name.anyOf[1] (Value): string. Variant name that distinguishes
-         * it from the product's other variants. name.anyOf[2] (Value): null. position (Optional):
-         * integer or null. Display order among the product's variants, starting at zero.
-         * position.anyOf[1] (Value): integer. Display order among the product's variants, starting
-         * at zero. Format: int32. position.anyOf[2] (Value): null. product_id (Optional): string
-         * or null. Identifier of the product this variant belongs to. product_id.anyOf[1] (Value):
-         * string. Identifier of the product this variant belongs to. Example:
-         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null.
-         * quantity_price_breaks (Optional): Array of {@link QuantityPriceBreakPreviousAttributes}
-         * or null. Net unit prices in ascending minimum_quantity order. The largest minimum not
-         * above the line quantity applies; otherwise the base unit price applies. Empty when no
-         * breaks are configured. Gift card variants have no breaks. quantity_price_breaks.anyOf[1]
-         * (Value): Array of {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in
-         * ascending minimum_quantity order. The largest minimum not above the line quantity
-         * applies; otherwise the base unit price applies. Empty when no breaks are configured.
-         * Gift card variants have no breaks. maxItems: 10. quantity_price_breaks.anyOf[1][]
-         * (Value): {@link QuantityPriceBreakPreviousAttributes}. quantity_price_breaks.anyOf[2]
-         * (Value): null. release_date (Optional): string or null. Calendar release date in
-         * YYYY-MM-DD format. Null when no release date is set. Lines created while this date is
-         * after today in the merchant timezone are pre-orders. Existing order lines keep their
-         * release date. release_date.anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
-         * format. Null when no release date is set. Lines created while this date is after today
-         * in the merchant timezone are pre-orders. Existing order lines keep their release date.
-         * Format: date. Example: "2026-08-02". release_date.anyOf[2] (Value): null.
-         * selected_options (Optional): Array of {@link SelectedProductOptionPreviousAttributes} or
-         * null. Always present. Empty collections are returned as []. selected_options.anyOf[1]
-         * (Value): Array of {@link SelectedProductOptionPreviousAttributes}. Always present. Empty
-         * collections are returned as []. selected_options.anyOf[1][] (Value): {@link
-         * SelectedProductOptionPreviousAttributes}. selected_options.anyOf[2] (Value): null. sku
-         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[2] (Value): null. status (Optional): string or null. Variant lifecycle status.
-         * Archived variants remain readable and cannot be edited. Value enum: "active",
-         * "inactive", "archived". status.anyOf[1] (Value): string. Variant lifecycle status.
-         * Archived variants remain readable and cannot be edited. Value enum: "active",
-         * "inactive", "archived". status.anyOf[2] (Value): null. taxable (Optional): boolean or
-         * null. Whether this item is subject to tax. taxable.anyOf[1] (Value): boolean. Whether
-         * this item is subject to tax. taxable.anyOf[2] (Value): null. unit_dimensions (Optional):
-         * {@link DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when
-         * unknown. unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-         * unit_dimensions.anyOf[2] (Value): null. unit_price_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Base unit price before quantity price breaks, in
-         * the currency's smallest unit. unit_price_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. unit_price_money.anyOf[2] (Value): null. unit_weight
-         * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
-         * unknown. unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
-         * unit_weight.anyOf[2] (Value): null. updated_at (Optional): string or null. When this
-         * resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
-         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
-         * or null. Stable identifier of the product variant. variant_id.anyOf[1] (Value): string.
-         * Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * version.anyOf[1] (Value): integer. Current resource version. Send it as expected_version
-         * to reject a write if the resource has changed. Format: uint64. minimum: 0.
-         * version.anyOf[2] (Value): null.
-         */
-        "previous_attributes"?: ({
-            [key: string]: unknown;
-        })
-            & ({
-            /**
-             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
-             * to this sellable item. anyOf[2] (Value): null.
-             */
-            "barcode"?: ((string) | (null));
-            /**
-             * Reference unit price for sale display, in the same currency and strictly greater
-             * than unit_price_money. Null when no compare-at price is set. Does not affect charges
-             * or quantity price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "created_at"?: ((string) | (null));
-            /**
-             * Reason the variant's delivery configuration needs attention. Value enum:
-             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string.
-             * Reason the variant's delivery configuration needs attention. Value enum:
-             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-            /**
-             * Whether the variant's delivery configuration is ready, needs attention, or does not
-             * apply. Value enum: "configured", "action_required", "not_applicable". anyOf[1]
-             * (Value): string. Whether the variant's delivery configuration is ready, needs
-             * attention, or does not apply. Value enum: "configured", "action_required",
-             * "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Identifier of the assigned delivery profile. Digital and service variants opt in to
-             * manual delivery with a required manual profile whose allowed_types is exactly
-             * [digital] or [service], matching the product type. Without a profile, delivery does
-             * not apply. anyOf[1] (Value): string. Identifier of the assigned delivery profile.
-             * Digital and service variants opt in to manual delivery with a required manual
-             * profile whose allowed_types is exactly [digital] or [service], matching the product
-             * type. Without a profile, delivery does not apply. Example:
-             * "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
-             */
-            "delivery_profile_id"?: ((string) | (null));
-            /**
-             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-             * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}.
-             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-             * gallery. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
-            "external_reference_id"?: ((string) | (null));
-            /**
-             * Gift card issuance terms. face_value_money is the reference denomination;
-             * unit_price_money is its price. Custom amounts use that price-to-value ratio, rounded
-             * to the nearest cent with ties up. anyOf[1] (Value): {@link
-             * GiftCardProductConfigurationPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
-            /**
-             * The variant's own images in display order. An empty gallery inherits the product's
-             * images. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
-             * variant's own images in display order. An empty gallery inherits the product's
-             * images. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * The inventory item this variant consumes. Present exactly when inventory_tracking is
-             * tracked. Several variants may share one inventory item. anyOf[1] (Value): string.
-             * The inventory item this variant consumes. Present exactly when inventory_tracking is
-             * tracked. Several variants may share one inventory item. Example:
-             * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
-             */
-            "inventory_item_id"?: ((string) | (null));
-            /**
-             * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-             * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an
-             * inventory item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
-             */
-            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-            /**
-             * Whether the variant and its product are both active. Stock isn't considered;
-             * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the
-             * variant and its product are both active. Stock isn't considered;
-             * `inventory_availability` reports it on reads. anyOf[2] (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Whether effective_images comes from the product's gallery because this variant's
-             * gallery is empty. anyOf[1] (Value): boolean. Whether effective_images comes from the
-             * product's gallery because this variant's gallery is empty. anyOf[2] (Value): null.
-             */
-            "is_inheriting_product_images"?: ((boolean) | (null));
-            /**
-             * License key terms. Null when the variant has no license key setting. Replaced as a
-             * whole. Send every field you want to keep. Supported on physical, digital, and
-             * service products. Payment triggers issuance for one-time orders, independent of
-             * delivery. Subscription plans accept generated keys. A pool variant can also track an
-             * inventory item. Both sources must have stock for checkout. Send null to clear the
-             * setting. Omission preserves it on update. anyOf[1] (Value): ({@link
-             * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when
-             * the variant has no license key setting. Replaced as a whole. Send every field you
-             * want to keep. Supported on physical, digital, and service products. Payment triggers
-             * issuance for one-time orders, independent of delivery. Subscription plans accept
-             * generated keys. A pool variant can also track an inventory item. Both sources must
-             * have stock for checkout. Send null to clear the setting. Omission preserves it on
-             * update. anyOf[1].anyOf[1] (Value): {@link
-             * LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null.
-             * anyOf[2] (Value): null.
-             */
-            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-            /**
-             * Stored Flint line-item tax category. New digital-product variants default to
-             * digital_goods when omitted. The stored value remains editable. Unset uses the
-             * merchant default. Value enum: "general", "physical_goods", "digital_goods",
-             * "software", "saas", "services", "professional_services", "food", "prepared_food",
-             * "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Stored Flint
-             * line-item tax category. New digital-product variants default to digital_goods when
-             * omitted. The stored value remains editable. Unset uses the merchant default. Value
-             * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
-             * "professional_services", "food", "prepared_food", "clothing", "medical_goods",
-             * "admission". anyOf[2] (Value): null.
-             */
-            "line_item_tax_category"?: (("general"
-                | "physical_goods"
-                | "digital_goods"
-                | "software"
-                | "saas"
-                | "services"
-                | "professional_services"
-                | "food"
-                | "prepared_food"
-                | "clothing"
-                | "medical_goods"
-                | "admission"
-                | (string & {}))
-                | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the variant. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the variant.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Variant name that distinguishes it from the product's other variants. anyOf[1]
-             * (Value): string. Variant name that distinguishes it from the product's other
-             * variants. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Display order among the product's variants, starting at zero. anyOf[1] (Value):
-             * integer. Display order among the product's variants, starting at zero. Format:
-             * int32. anyOf[2] (Value): null.
-             */
-            "position"?: ((number) | (null));
-            /**
-             * Identifier of the product this variant belongs to. anyOf[1] (Value): string.
-             * Identifier of the product this variant belongs to. Example:
-             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
-             */
-            "product_id"?: ((string) | (null));
-            /**
-             * Net unit prices in ascending minimum_quantity order. The largest minimum not above
-             * the line quantity applies; otherwise the base unit price applies. Empty when no
-             * breaks are configured. Gift card variants have no breaks. anyOf[1] (Value): Array of
-             * {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending
-             * minimum_quantity order. The largest minimum not above the line quantity applies;
-             * otherwise the base unit price applies. Empty when no breaks are configured. Gift
-             * card variants have no breaks. maxItems: 10. anyOf[1][] (Value): {@link
-             * QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-            /**
-             * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines
-             * created while this date is after today in the merchant timezone are pre-orders.
-             * Existing order lines keep their release date. anyOf[1] (Value): string. Calendar
-             * release date in YYYY-MM-DD format. Null when no release date is set. Lines created
-             * while this date is after today in the merchant timezone are pre-orders. Existing
-             * order lines keep their release date. Format: date. Example: "2026-08-02". anyOf[2]
-             * (Value): null.
-             */
-            "release_date"?: ((string) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link SelectedProductOptionPreviousAttributes}. Always present. Empty collections
-             * are returned as []. anyOf[1][] (Value): {@link
-             * SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-            /**
-             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
-             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
-             */
-            "sku"?: ((string) | (null));
-            /**
-             * Variant lifecycle status. Archived variants remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant
-             * lifecycle status. Archived variants remain readable and cannot be edited. Value
-             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is
-             * subject to tax. anyOf[2] (Value): null.
-             */
-            "taxable"?: ((boolean) | (null));
-            /**
-             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            /**
-             * Base unit price before quantity price breaks, in the currency's smallest unit.
-             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-             * WeightPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_weight"?: ((WeightPreviousAttributes) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
-            "updated_at"?: ((string) | (null));
-            /**
-             * Stable identifier of the product variant. anyOf[1] (Value): string. Stable
-             * identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-             * anyOf[2] (Value): null.
-             */
-            "variant_id"?: ((string) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
-            "version"?: ((number) | (null));
-        });
-    };
-    /** Value enum: "installed_merchants". */
-    "event_source"?: "installed_merchants" | (string & {});
-    /** Value enum: "product_variant.updated". */
-    "event_type"?: "product_variant.updated";
+        "amount"?: `${bigint}`;
+    })
+        & (Exclude<MoneyValue & object, readonly unknown[]>);
+    /** Description shown to the seller, 1 to 500 characters. minLength: 1. maxLength: 500. */
+    "description"?: string;
     /**
-     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
-     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
-     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
-     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
-     * "test", "live". partner_app_install_id (Required): string. The install connecting the
-     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
-     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     * Caller-owned identifier for this resource in an external system. Shown to the seller. Exact,
+     * case-sensitive matching. Must contain 1 to 255 characters (Unicode code points). minLength:
+     * 1. maxLength: 255. Example: "warehouse-1842".
      */
-    "source"?: ({
-        /**
-         * The grant authorizing delivery from this merchant environment. Example:
-         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
-         */
-        "environment_grant_id": string;
-        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-        "merchant_id": string;
-        /**
-         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
-         * "test", "live".
-         */
-        "mode": "test" | "live" | (string & {});
-        /**
-         * The install connecting the merchant to the partner app. Example:
-         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
-         */
-        "partner_app_install_id": string;
-        /**
-         * The sandbox the event came from, present only in test mode. Example:
-         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-         */
-        "sandbox_id"?: string;
-    });
-});
+    "external_reference_id"?: string;
+    /**
+     * Seller install of the collecting merchant's partner app. At most one split per install.
+     * minLength: 1. pattern: ^pinst_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+     */
+    "partner_app_install_id": string;
+};
 /**
- * The `product_variant.updated` webhook payload for the `merchant` event source. Fields shared by
- * merchant webhook payloads.
+ * A seller's fixed share of one payment, created with that payment. This divides the payment's
+ * funds; split tender divides how the buyer pays.
  */
-export type ProductVariantUpdatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
-    & ({
+export type PaymentSplitRequestInput = {
     /**
-     *  object (Required): {@link WebhookProductVariant}. The resource snapshot, without
-     * expansions. Webhooks omit these fields: `modifier_set`, `inventory_availability`.
-     * previous_attributes (Optional): object. Previous values of changed top-level fields in
-     * data.object, at this delivery's API version. Nested changes include the whole previous
-     * top-level value. A value is null when the field was absent before the change. Omitted when
-     * Flint did not record the previous state, including synthetic test events.
-     * previous_attributes.barcode (Optional): string or null. Barcode assigned to this sellable
-     * item. previous_attributes.barcode.anyOf[1] (Value): string. Barcode assigned to this
-     * sellable item. previous_attributes.barcode.anyOf[2] (Value): null.
-     * previous_attributes.compare_at_price_money (Optional): {@link MoneyValuePreviousAttributes}
-     * or null. Reference unit price for sale display, in the same currency and strictly greater
-     * than unit_price_money. Null when no compare-at price is set. Does not affect charges or
-     * quantity price breaks. previous_attributes.compare_at_price_money.anyOf[1] (Value): {@link
-     * MoneyValuePreviousAttributes}. previous_attributes.compare_at_price_money.anyOf[2] (Value):
-     * null. previous_attributes.created_at (Optional): string or null. When this resource was
-     * created, as an RFC3339 timestamp. previous_attributes.created_at.anyOf[1] (Value): string.
-     * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_reason (Optional): string or null. Reason the
-     * variant's delivery configuration needs attention. Value enum: "delivery_profile_missing",
-     * "delivery_profile_inactive". previous_attributes.delivery_configuration_reason.anyOf[1]
-     * (Value): string. Reason the variant's delivery configuration needs attention. Value enum:
-     * "delivery_profile_missing", "delivery_profile_inactive".
-     * previous_attributes.delivery_configuration_reason.anyOf[2] (Value): null.
-     * previous_attributes.delivery_configuration_status (Optional): string or null. Whether the
-     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
-     * "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[1] (Value): string. Whether the
-     * variant's delivery configuration is ready, needs attention, or does not apply. Value enum:
-     * "configured", "action_required", "not_applicable".
-     * previous_attributes.delivery_configuration_status.anyOf[2] (Value): null.
-     * previous_attributes.delivery_profile_id (Optional): string or null. Identifier of the
-     * assigned delivery profile. Digital and service variants opt in to manual delivery with a
-     * required manual profile whose allowed_types is exactly [digital] or [service], matching the
-     * product type. Without a profile, delivery does not apply.
-     * previous_attributes.delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
-     * delivery profile. Digital and service variants opt in to manual delivery with a required
-     * manual profile whose allowed_types is exactly [digital] or [service], matching the product
-     * type. Without a profile, delivery does not apply. Example:
-     * "dprof_01KEZF7C0020J13FQYNY9854R0". previous_attributes.delivery_profile_id.anyOf[2]
-     * (Value): null. previous_attributes.effective_images (Optional): Array of {@link
-     * ImageAttachmentPreviousAttributes} or null. Images shown for the variant: its own gallery
-     * when nonempty, otherwise the product's gallery.
-     * previous_attributes.effective_images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
-     * nonempty, otherwise the product's gallery. previous_attributes.effective_images.anyOf[1][]
-     * (Value): {@link ImageAttachmentPreviousAttributes}.
-     * previous_attributes.effective_images.anyOf[2] (Value): null.
-     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
-     * identifier for this resource in an external system.
-     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
-     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
-     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
-     * previous_attributes.gift_card_configuration (Optional): {@link
-     * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
-     * face_value_money is the reference denomination; unit_price_money is its price. Custom
-     * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
-     * previous_attributes.gift_card_configuration.anyOf[1] (Value): {@link
-     * GiftCardProductConfigurationPreviousAttributes}.
-     * previous_attributes.gift_card_configuration.anyOf[2] (Value): null.
-     * previous_attributes.images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
-     * null. The variant's own images in display order. An empty gallery inherits the product's
-     * images. previous_attributes.images.anyOf[1] (Value): Array of {@link
-     * ImageAttachmentPreviousAttributes}. The variant's own images in display order. An empty
-     * gallery inherits the product's images. previous_attributes.images.anyOf[1][] (Value): {@link
-     * ImageAttachmentPreviousAttributes}. previous_attributes.images.anyOf[2] (Value): null.
-     * previous_attributes.inventory_item_id (Optional): string or null. The inventory item this
-     * variant consumes. Present exactly when inventory_tracking is tracked. Several variants may
-     * share one inventory item. previous_attributes.inventory_item_id.anyOf[1] (Value): string.
-     * The inventory item this variant consumes. Present exactly when inventory_tracking is
-     * tracked. Several variants may share one inventory item. Example:
-     * "invi_01KEZF7C00A6YEM25MTHW2MPZY". previous_attributes.inventory_item_id.anyOf[2] (Value):
-     * null. previous_attributes.inventory_tracking (Optional): string or null. Whether sales of
-     * this variant consume an inventory item. Value enum: "not_tracked", "tracked".
-     * previous_attributes.inventory_tracking.anyOf[1] (Value): string. Whether sales of this
-     * variant consume an inventory item. Value enum: "not_tracked", "tracked".
-     * previous_attributes.inventory_tracking.anyOf[2] (Value): null.
-     * previous_attributes.is_available_for_sale (Optional): boolean or null. Whether the variant
-     * and its product are both active. Stock isn't considered; `inventory_availability` reports it
-     * on reads. previous_attributes.is_available_for_sale.anyOf[1] (Value): boolean. Whether the
-     * variant and its product are both active. Stock isn't considered; `inventory_availability`
-     * reports it on reads. previous_attributes.is_available_for_sale.anyOf[2] (Value): null.
-     * previous_attributes.is_inheriting_product_images (Optional): boolean or null. Whether
-     * effective_images comes from the product's gallery because this variant's gallery is empty.
-     * previous_attributes.is_inheriting_product_images.anyOf[1] (Value): boolean. Whether
-     * effective_images comes from the product's gallery because this variant's gallery is empty.
-     * previous_attributes.is_inheriting_product_images.anyOf[2] (Value): null.
-     * previous_attributes.license_key_configuration (Optional): ({@link
-     * LicenseKeyConfigurationPreviousAttributes} or null) or null. License key terms. Null when
-     * the variant has no license key setting. Replaced as a whole. Send every field you want to
-     * keep. Supported on physical, digital, and service products. Payment triggers issuance for
-     * one-time orders, independent of delivery. Subscription plans accept generated keys. A pool
-     * variant can also track an inventory item. Both sources must have stock for checkout. Send
-     * null to clear the setting. Omission preserves it on update.
-     * previous_attributes.license_key_configuration.anyOf[1] (Value): ({@link
-     * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
-     * variant has no license key setting. Replaced as a whole. Send every field you want to keep.
-     * Supported on physical, digital, and service products. Payment triggers issuance for one-time
-     * orders, independent of delivery. Subscription plans accept generated keys. A pool variant
-     * can also track an inventory item. Both sources must have stock for checkout. Send null to
-     * clear the setting. Omission preserves it on update.
-     * previous_attributes.license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
-     * LicenseKeyConfigurationPreviousAttributes}.
-     * previous_attributes.license_key_configuration.anyOf[1].anyOf[2] (Value): null.
-     * previous_attributes.license_key_configuration.anyOf[2] (Value): null.
-     * previous_attributes.line_item_tax_category (Optional): string or null. Stored Flint
-     * line-item tax category. New digital-product variants default to digital_goods when omitted.
-     * The stored value remains editable. Unset uses the merchant default. Value enum: "general",
-     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
-     * "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * previous_attributes.line_item_tax_category.anyOf[1] (Value): string. Stored Flint line-item
-     * tax category. New digital-product variants default to digital_goods when omitted. The stored
-     * value remains editable. Unset uses the merchant default. Value enum: "general",
-     * "physical_goods", "digital_goods", "software", "saas", "services", "professional_services",
-     * "food", "prepared_food", "clothing", "medical_goods", "admission".
-     * previous_attributes.line_item_tax_category.anyOf[2] (Value): null.
-     * previous_attributes.merchant_id (Optional): string or null. Identifier of the merchant that
-     * owns this resource. previous_attributes.merchant_id.anyOf[1] (Value): string. Identifier of
-     * the merchant that owns this resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
-     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
-     * (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this resource.
-     * previous_attributes.metadata.anyOf[1] (Value): {@link MetadataMap}.
-     * previous_attributes.metadata.anyOf[2] (Value): null. previous_attributes.modifier_set_id
-     * (Optional): string or null. ID of the modifier set attached to the variant. `null` when no
-     * modifier set is attached. previous_attributes.modifier_set_id.anyOf[1] (Value): string. ID
-     * of the modifier set attached to the variant. `null` when no modifier set is attached.
-     * Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". previous_attributes.modifier_set_id.anyOf[2]
-     * (Value): null. previous_attributes.name (Optional): string or null. Variant name that
-     * distinguishes it from the product's other variants. previous_attributes.name.anyOf[1]
-     * (Value): string. Variant name that distinguishes it from the product's other variants.
-     * previous_attributes.name.anyOf[2] (Value): null. previous_attributes.position (Optional):
-     * integer or null. Display order among the product's variants, starting at zero.
-     * previous_attributes.position.anyOf[1] (Value): integer. Display order among the product's
-     * variants, starting at zero. Format: int32. previous_attributes.position.anyOf[2] (Value):
-     * null. previous_attributes.product_id (Optional): string or null. Identifier of the product
-     * this variant belongs to. previous_attributes.product_id.anyOf[1] (Value): string. Identifier
-     * of the product this variant belongs to. Example: "prod_01KEZF7C00BVSHCNWVH528HB66".
-     * previous_attributes.product_id.anyOf[2] (Value): null.
-     * previous_attributes.quantity_price_breaks (Optional): Array of {@link
-     * QuantityPriceBreakPreviousAttributes} or null. Net unit prices in ascending minimum_quantity
-     * order. The largest minimum not above the line quantity applies; otherwise the base unit
-     * price applies. Empty when no breaks are configured. Gift card variants have no breaks.
-     * previous_attributes.quantity_price_breaks.anyOf[1] (Value): Array of {@link
-     * QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending minimum_quantity order.
-     * The largest minimum not above the line quantity applies; otherwise the base unit price
-     * applies. Empty when no breaks are configured. Gift card variants have no breaks. maxItems:
-     * 10. previous_attributes.quantity_price_breaks.anyOf[1][] (Value): {@link
-     * QuantityPriceBreakPreviousAttributes}. previous_attributes.quantity_price_breaks.anyOf[2]
-     * (Value): null. previous_attributes.release_date (Optional): string or null. Calendar release
-     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
-     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
-     * release date. previous_attributes.release_date.anyOf[1] (Value): string. Calendar release
-     * date in YYYY-MM-DD format. Null when no release date is set. Lines created while this date
-     * is after today in the merchant timezone are pre-orders. Existing order lines keep their
-     * release date. Format: date. Example: "2026-08-02". previous_attributes.release_date.anyOf[2]
-     * (Value): null. previous_attributes.selected_options (Optional): Array of {@link
-     * SelectedProductOptionPreviousAttributes} or null. Always present. Empty collections are
-     * returned as []. previous_attributes.selected_options.anyOf[1] (Value): Array of {@link
-     * SelectedProductOptionPreviousAttributes}. Always present. Empty collections are returned as
-     * []. previous_attributes.selected_options.anyOf[1][] (Value): {@link
-     * SelectedProductOptionPreviousAttributes}. previous_attributes.selected_options.anyOf[2]
-     * (Value): null. previous_attributes.sku (Optional): string or null. Stock keeping unit
-     * assigned to this sellable item. previous_attributes.sku.anyOf[1] (Value): string. Stock
-     * keeping unit assigned to this sellable item. previous_attributes.sku.anyOf[2] (Value): null.
-     * previous_attributes.status (Optional): string or null. Variant lifecycle status. Archived
-     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[1] (Value): string. Variant lifecycle status. Archived
-     * variants remain readable and cannot be edited. Value enum: "active", "inactive", "archived".
-     * previous_attributes.status.anyOf[2] (Value): null. previous_attributes.taxable (Optional):
-     * boolean or null. Whether this item is subject to tax. previous_attributes.taxable.anyOf[1]
-     * (Value): boolean. Whether this item is subject to tax. previous_attributes.taxable.anyOf[2]
-     * (Value): null. previous_attributes.unit_dimensions (Optional): {@link
-     * DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when unknown.
-     * previous_attributes.unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-     * previous_attributes.unit_dimensions.anyOf[2] (Value): null.
-     * previous_attributes.unit_price_money (Optional): {@link MoneyValuePreviousAttributes} or
-     * null. Base unit price before quantity price breaks, in the currency's smallest unit.
-     * previous_attributes.unit_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-     * previous_attributes.unit_price_money.anyOf[2] (Value): null. previous_attributes.unit_weight
-     * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
-     * unknown. previous_attributes.unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
-     * previous_attributes.unit_weight.anyOf[2] (Value): null. previous_attributes.updated_at
-     * (Optional): string or null. When this resource last changed, as an RFC3339 timestamp.
-     * previous_attributes.updated_at.anyOf[1] (Value): string. When this resource last changed, as
-     * an RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
-     * previous_attributes.updated_at.anyOf[2] (Value): null. previous_attributes.variant_id
-     * (Optional): string or null. Stable identifier of the product variant.
-     * previous_attributes.variant_id.anyOf[1] (Value): string. Stable identifier of the product
-     * variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX". previous_attributes.variant_id.anyOf[2]
-     * (Value): null. previous_attributes.version (Optional): integer or null. Current resource
-     * version. Send it as expected_version to reject a write if the resource has changed.
-     * previous_attributes.version.anyOf[1] (Value): integer. Current resource version. Send it as
-     * expected_version to reject a write if the resource has changed. Format: uint64. minimum: 0.
-     * previous_attributes.version.anyOf[2] (Value): null.
+     * Seller's share above zero, in the payment's currency. Monetary amount represented as integer
+     * minor units plus an ISO 4217 currency code. amount (Required): integer string. Use an
+     * integer string (decimal digits), not a floating-point number. Format: int64. minimum: 1.
+     * Amount in the currency's minor unit, such as cents for USD. Use an integer string (decimal
+     * digits), not a floating-point number. Format: int64. minimum: 0. currency (Required):
+     * string. Three-letter uppercase ISO 4217 currency code for this amount, such as USD.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
      */
+    "amount_money": ({
+        /**
+         * Use an integer string (decimal digits), not a floating-point number. Format: int64.
+         * minimum: 1.
+         */
+        "amount"?: `${bigint}` | bigint;
+    })
+        & (Exclude<MoneyValueInput & object, readonly unknown[]>);
+    /** Description shown to the seller, 1 to 500 characters. minLength: 1. maxLength: 500. */
+    "description"?: string;
+    /**
+     * Caller-owned identifier for this resource in an external system. Shown to the seller. Exact,
+     * case-sensitive matching. Must contain 1 to 255 characters (Unicode code points). minLength:
+     * 1. maxLength: 255. Example: "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Seller install of the collecting merchant's partner app. At most one split per install.
+     * minLength: 1. pattern: ^pinst_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+     */
+    "partner_app_install_id": string;
+};
+/** A response containing `PaymentSplit` data. */
+export type PaymentSplitResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A top-level child of a
+     * payment intent dividing the collecting merchant's payment funds with one seller. Both
+     * parties read this same resource with their own credentials.
+     */
+    "data": PaymentSplit;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * A read-only nested child of a payment split, created by Flint for a refund or dispute. Embedded
+ * whole in PaymentSplit.reversals; no routes of its own.
+ */
+export type PaymentSplitReversal = {
+    /**
+     * The split's share taken back. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /** When the reversal was recorded. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** Unique identifier for the reversal. Example: "psrev_01KEZF7C00XC1HA7S8YCQJDBDM". */
+    "payment_split_reversal_id": string;
+    /** Why Flint created the reversal. Value enum: "refund", "dispute", "other". */
+    "reason": "refund" | "dispute" | "other" | (string & {});
+    /**
+     * Funds returned to whoever funded the reversal, such as after a won dispute or failed refund.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "reinstated_money": MoneyValue;
+    /**
+     * The part the collecting merchant covered. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code.
+     */
+    "shortfall_money": MoneyValue;
+    /**
+     * The refund or dispute behind the reversal. A reference to another resource by
+     * `resource_type` and `resource_id`.
+     */
+    "source": ResourceReference;
+    /** The reversal lifecycle status. Value enum: "pending", "succeeded", "canceled". */
+    "status": "pending" | "succeeded" | "canceled" | (string & {});
+    /**
+     * When the split's share was recovered. Present when succeeded. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "succeeded_at"?: string;
+};
+export type PaymentSplitReversalPreviousAttributes = {
+    /**
+     * The split's share taken back. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+     * anyOf[2] (Value): null.
+     */
+    "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * When the reversal was recorded. anyOf[1] (Value): string. When the reversal was recorded.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "created_at"?: ((string) | (null));
+    /**
+     * Unique identifier for the reversal. anyOf[1] (Value): string. Unique identifier for the
+     * reversal. Example: "psrev_01KEZF7C00XC1HA7S8YCQJDBDM". anyOf[2] (Value): null.
+     */
+    "payment_split_reversal_id"?: ((string) | (null));
+    /**
+     * Why Flint created the reversal. Value enum: "refund", "dispute", "other". anyOf[1] (Value):
+     * string. Why Flint created the reversal. Value enum: "refund", "dispute", "other". anyOf[2]
+     * (Value): null.
+     */
+    "reason"?: (("refund" | "dispute" | "other" | (string & {})) | (null));
+    /**
+     * Funds returned to whoever funded the reversal, such as after a won dispute or failed refund.
+     * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "reinstated_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The part the collecting merchant covered. anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "shortfall_money"?: ((MoneyValuePreviousAttributes) | (null));
+    /**
+     * The refund or dispute behind the reversal. anyOf[1] (Value): {@link
+     * ResourceReferencePreviousAttributes}. anyOf[2] (Value): null.
+     */
+    "source"?: ((ResourceReferencePreviousAttributes) | (null));
+    /**
+     * The reversal lifecycle status. Value enum: "pending", "succeeded", "canceled". anyOf[1]
+     * (Value): string. The reversal lifecycle status. Value enum: "pending", "succeeded",
+     * "canceled". anyOf[2] (Value): null.
+     */
+    "status"?: (("pending" | "succeeded" | "canceled" | (string & {})) | (null));
+    /**
+     * When the split's share was recovered. Present when succeeded. anyOf[1] (Value): string. When
+     * the split's share was recovered. Present when succeeded. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+     */
+    "succeeded_at"?: ((string) | (null));
+};
+export type PaymentSplitSucceededEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
     "data"?: {
-        /**
-         * The resource snapshot, without expansions. Webhooks omit these fields: `modifier_set`,
-         * `inventory_availability`.
-         */
-        "object": WebhookProductVariant;
-        /**
-         * Previous values of changed top-level fields in data.object, at this delivery's API
-         * version. Nested changes include the whole previous top-level value. A value is null when
-         * the field was absent before the change. Omitted when Flint did not record the previous
-         * state, including synthetic test events. barcode (Optional): string or null. Barcode
-         * assigned to this sellable item. barcode.anyOf[1] (Value): string. Barcode assigned to
-         * this sellable item. barcode.anyOf[2] (Value): null. compare_at_price_money (Optional):
-         * {@link MoneyValuePreviousAttributes} or null. Reference unit price for sale display, in
-         * the same currency and strictly greater than unit_price_money. Null when no compare-at
-         * price is set. Does not affect charges or quantity price breaks.
-         * compare_at_price_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-         * compare_at_price_money.anyOf[2] (Value): null. created_at (Optional): string or null.
-         * When this resource was created, as an RFC3339 timestamp. created_at.anyOf[1] (Value):
-         * string. When this resource was created, as an RFC3339 timestamp. Format: date-time.
-         * Example: "2026-08-02T16:00:00Z". created_at.anyOf[2] (Value): null.
-         * delivery_configuration_reason (Optional): string or null. Reason the variant's delivery
-         * configuration needs attention. Value enum: "delivery_profile_missing",
-         * "delivery_profile_inactive". delivery_configuration_reason.anyOf[1] (Value): string.
-         * Reason the variant's delivery configuration needs attention. Value enum:
-         * "delivery_profile_missing", "delivery_profile_inactive".
-         * delivery_configuration_reason.anyOf[2] (Value): null. delivery_configuration_status
-         * (Optional): string or null. Whether the variant's delivery configuration is ready, needs
-         * attention, or does not apply. Value enum: "configured", "action_required",
-         * "not_applicable". delivery_configuration_status.anyOf[1] (Value): string. Whether the
-         * variant's delivery configuration is ready, needs attention, or does not apply. Value
-         * enum: "configured", "action_required", "not_applicable".
-         * delivery_configuration_status.anyOf[2] (Value): null. delivery_profile_id (Optional):
-         * string or null. Identifier of the assigned delivery profile. Digital and service
-         * variants opt in to manual delivery with a required manual profile whose allowed_types is
-         * exactly [digital] or [service], matching the product type. Without a profile, delivery
-         * does not apply. delivery_profile_id.anyOf[1] (Value): string. Identifier of the assigned
-         * delivery profile. Digital and service variants opt in to manual delivery with a required
-         * manual profile whose allowed_types is exactly [digital] or [service], matching the
-         * product type. Without a profile, delivery does not apply. Example:
-         * "dprof_01KEZF7C0020J13FQYNY9854R0". delivery_profile_id.anyOf[2] (Value): null.
-         * effective_images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or null.
-         * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-         * gallery. effective_images.anyOf[1] (Value): Array of {@link
-         * ImageAttachmentPreviousAttributes}. Images shown for the variant: its own gallery when
-         * nonempty, otherwise the product's gallery. effective_images.anyOf[1][] (Value): {@link
-         * ImageAttachmentPreviousAttributes}. effective_images.anyOf[2] (Value): null.
-         * external_reference_id (Optional): string or null. Caller-owned identifier for this
-         * resource in an external system. external_reference_id.anyOf[1] (Value): string.
-         * Caller-owned identifier for this resource in an external system. maxLength: 255.
-         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null.
-         * gift_card_configuration (Optional): {@link
-         * GiftCardProductConfigurationPreviousAttributes} or null. Gift card issuance terms.
-         * face_value_money is the reference denomination; unit_price_money is its price. Custom
-         * amounts use that price-to-value ratio, rounded to the nearest cent with ties up.
-         * gift_card_configuration.anyOf[1] (Value): {@link
-         * GiftCardProductConfigurationPreviousAttributes}. gift_card_configuration.anyOf[2]
-         * (Value): null. images (Optional): Array of {@link ImageAttachmentPreviousAttributes} or
-         * null. The variant's own images in display order. An empty gallery inherits the product's
-         * images. images.anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
-         * variant's own images in display order. An empty gallery inherits the product's images.
-         * images.anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. images.anyOf[2]
-         * (Value): null. inventory_item_id (Optional): string or null. The inventory item this
-         * variant consumes. Present exactly when inventory_tracking is tracked. Several variants
-         * may share one inventory item. inventory_item_id.anyOf[1] (Value): string. The inventory
-         * item this variant consumes. Present exactly when inventory_tracking is tracked. Several
-         * variants may share one inventory item. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-         * inventory_item_id.anyOf[2] (Value): null. inventory_tracking (Optional): string or null.
-         * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-         * "tracked". inventory_tracking.anyOf[1] (Value): string. Whether sales of this variant
-         * consume an inventory item. Value enum: "not_tracked", "tracked".
-         * inventory_tracking.anyOf[2] (Value): null. is_available_for_sale (Optional): boolean or
-         * null. Whether the variant and its product are both active. Stock isn't considered;
-         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[1] (Value):
-         * boolean. Whether the variant and its product are both active. Stock isn't considered;
-         * `inventory_availability` reports it on reads. is_available_for_sale.anyOf[2] (Value):
-         * null. is_inheriting_product_images (Optional): boolean or null. Whether effective_images
-         * comes from the product's gallery because this variant's gallery is empty.
-         * is_inheriting_product_images.anyOf[1] (Value): boolean. Whether effective_images comes
-         * from the product's gallery because this variant's gallery is empty.
-         * is_inheriting_product_images.anyOf[2] (Value): null. license_key_configuration
-         * (Optional): ({@link LicenseKeyConfigurationPreviousAttributes} or null) or null. License
-         * key terms. Null when the variant has no license key setting. Replaced as a whole. Send
-         * every field you want to keep. Supported on physical, digital, and service products.
-         * Payment triggers issuance for one-time orders, independent of delivery. Subscription
-         * plans accept generated keys. A pool variant can also track an inventory item. Both
-         * sources must have stock for checkout. Send null to clear the setting. Omission preserves
-         * it on update. license_key_configuration.anyOf[1] (Value): ({@link
-         * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when the
-         * variant has no license key setting. Replaced as a whole. Send every field you want to
-         * keep. Supported on physical, digital, and service products. Payment triggers issuance
-         * for one-time orders, independent of delivery. Subscription plans accept generated keys.
-         * A pool variant can also track an inventory item. Both sources must have stock for
-         * checkout. Send null to clear the setting. Omission preserves it on update.
-         * license_key_configuration.anyOf[1].anyOf[1] (Value): {@link
-         * LicenseKeyConfigurationPreviousAttributes}. license_key_configuration.anyOf[1].anyOf[2]
-         * (Value): null. license_key_configuration.anyOf[2] (Value): null. line_item_tax_category
-         * (Optional): string or null. Stored Flint line-item tax category. New digital-product
-         * variants default to digital_goods when omitted. The stored value remains editable. Unset
-         * uses the merchant default. Value enum: "general", "physical_goods", "digital_goods",
-         * "software", "saas", "services", "professional_services", "food", "prepared_food",
-         * "clothing", "medical_goods", "admission". line_item_tax_category.anyOf[1] (Value):
-         * string. Stored Flint line-item tax category. New digital-product variants default to
-         * digital_goods when omitted. The stored value remains editable. Unset uses the merchant
-         * default. Value enum: "general", "physical_goods", "digital_goods", "software", "saas",
-         * "services", "professional_services", "food", "prepared_food", "clothing",
-         * "medical_goods", "admission". line_item_tax_category.anyOf[2] (Value): null. merchant_id
-         * (Optional): string or null. Identifier of the merchant that owns this resource.
-         * merchant_id.anyOf[1] (Value): string. Identifier of the merchant that owns this
-         * resource. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null.
-         * metadata (Optional): {@link MetadataMap} or null. Caller-owned metadata stored on this
-         * resource. metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value):
-         * null. modifier_set_id (Optional): string or null. ID of the modifier set attached to the
-         * variant. `null` when no modifier set is attached. modifier_set_id.anyOf[1] (Value):
-         * string. ID of the modifier set attached to the variant. `null` when no modifier set is
-         * attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR". modifier_set_id.anyOf[2] (Value):
-         * null. name (Optional): string or null. Variant name that distinguishes it from the
-         * product's other variants. name.anyOf[1] (Value): string. Variant name that distinguishes
-         * it from the product's other variants. name.anyOf[2] (Value): null. position (Optional):
-         * integer or null. Display order among the product's variants, starting at zero.
-         * position.anyOf[1] (Value): integer. Display order among the product's variants, starting
-         * at zero. Format: int32. position.anyOf[2] (Value): null. product_id (Optional): string
-         * or null. Identifier of the product this variant belongs to. product_id.anyOf[1] (Value):
-         * string. Identifier of the product this variant belongs to. Example:
-         * "prod_01KEZF7C00BVSHCNWVH528HB66". product_id.anyOf[2] (Value): null.
-         * quantity_price_breaks (Optional): Array of {@link QuantityPriceBreakPreviousAttributes}
-         * or null. Net unit prices in ascending minimum_quantity order. The largest minimum not
-         * above the line quantity applies; otherwise the base unit price applies. Empty when no
-         * breaks are configured. Gift card variants have no breaks. quantity_price_breaks.anyOf[1]
-         * (Value): Array of {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in
-         * ascending minimum_quantity order. The largest minimum not above the line quantity
-         * applies; otherwise the base unit price applies. Empty when no breaks are configured.
-         * Gift card variants have no breaks. maxItems: 10. quantity_price_breaks.anyOf[1][]
-         * (Value): {@link QuantityPriceBreakPreviousAttributes}. quantity_price_breaks.anyOf[2]
-         * (Value): null. release_date (Optional): string or null. Calendar release date in
-         * YYYY-MM-DD format. Null when no release date is set. Lines created while this date is
-         * after today in the merchant timezone are pre-orders. Existing order lines keep their
-         * release date. release_date.anyOf[1] (Value): string. Calendar release date in YYYY-MM-DD
-         * format. Null when no release date is set. Lines created while this date is after today
-         * in the merchant timezone are pre-orders. Existing order lines keep their release date.
-         * Format: date. Example: "2026-08-02". release_date.anyOf[2] (Value): null.
-         * selected_options (Optional): Array of {@link SelectedProductOptionPreviousAttributes} or
-         * null. Always present. Empty collections are returned as []. selected_options.anyOf[1]
-         * (Value): Array of {@link SelectedProductOptionPreviousAttributes}. Always present. Empty
-         * collections are returned as []. selected_options.anyOf[1][] (Value): {@link
-         * SelectedProductOptionPreviousAttributes}. selected_options.anyOf[2] (Value): null. sku
-         * (Optional): string or null. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[1] (Value): string. Stock keeping unit assigned to this sellable item.
-         * sku.anyOf[2] (Value): null. status (Optional): string or null. Variant lifecycle status.
-         * Archived variants remain readable and cannot be edited. Value enum: "active",
-         * "inactive", "archived". status.anyOf[1] (Value): string. Variant lifecycle status.
-         * Archived variants remain readable and cannot be edited. Value enum: "active",
-         * "inactive", "archived". status.anyOf[2] (Value): null. taxable (Optional): boolean or
-         * null. Whether this item is subject to tax. taxable.anyOf[1] (Value): boolean. Whether
-         * this item is subject to tax. taxable.anyOf[2] (Value): null. unit_dimensions (Optional):
-         * {@link DimensionsPreviousAttributes} or null. Per-unit measurement. Omitted when
-         * unknown. unit_dimensions.anyOf[1] (Value): {@link DimensionsPreviousAttributes}.
-         * unit_dimensions.anyOf[2] (Value): null. unit_price_money (Optional): {@link
-         * MoneyValuePreviousAttributes} or null. Base unit price before quantity price breaks, in
-         * the currency's smallest unit. unit_price_money.anyOf[1] (Value): {@link
-         * MoneyValuePreviousAttributes}. unit_price_money.anyOf[2] (Value): null. unit_weight
-         * (Optional): {@link WeightPreviousAttributes} or null. Per-unit measurement. Omitted when
-         * unknown. unit_weight.anyOf[1] (Value): {@link WeightPreviousAttributes}.
-         * unit_weight.anyOf[2] (Value): null. updated_at (Optional): string or null. When this
-         * resource last changed, as an RFC3339 timestamp. updated_at.anyOf[1] (Value): string.
-         * When this resource last changed, as an RFC3339 timestamp. Format: date-time. Example:
-         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. variant_id (Optional): string
-         * or null. Stable identifier of the product variant. variant_id.anyOf[1] (Value): string.
-         * Stable identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-         * variant_id.anyOf[2] (Value): null. version (Optional): integer or null. Current resource
-         * version. Send it as expected_version to reject a write if the resource has changed.
-         * version.anyOf[1] (Value): integer. Current resource version. Send it as expected_version
-         * to reject a write if the resource has changed. Format: uint64. minimum: 0.
-         * version.anyOf[2] (Value): null.
-         */
+        "object": {
+            "amount_money": MoneyValue;
+            "canceled_reason"?: "payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {});
+            "collecting_merchant_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "failure_reason"?: "seller_cannot_receive" | "split_failed" | (string & {});
+            "funds_available_at": string | null;
+            "partner_app_id": string;
+            "partner_app_install_id": string;
+            "payment_intent_id": string;
+            "payment_split_id": string;
+            "pending_reason"?: "awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {});
+            "reversals": Array<PaymentSplitReversal>;
+            "reversed_money": MoneyValue;
+            "seller_merchant_id": string;
+            "shortfall_money": MoneyValue;
+            "status": "pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {});
+            "succeeded_at"?: string;
+            "updated_at": string;
+            "version": number;
+        };
         "previous_attributes"?: ({
             [key: string]: unknown;
         })
             & ({
-            /**
-             * Barcode assigned to this sellable item. anyOf[1] (Value): string. Barcode assigned
-             * to this sellable item. anyOf[2] (Value): null.
-             */
-            "barcode"?: ((string) | (null));
-            /**
-             * Reference unit price for sale display, in the same currency and strictly greater
-             * than unit_price_money. Null when no compare-at price is set. Does not affect charges
-             * or quantity price breaks. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
-             * anyOf[2] (Value): null.
-             */
-            "compare_at_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * When this resource was created, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource was created, as an RFC3339 timestamp. Format: date-time. Example:
-             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "canceled_reason"?: (("payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {})) | (null));
+            "collecting_merchant_id"?: ((string) | (null));
             "created_at"?: ((string) | (null));
-            /**
-             * Reason the variant's delivery configuration needs attention. Value enum:
-             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[1] (Value): string.
-             * Reason the variant's delivery configuration needs attention. Value enum:
-             * "delivery_profile_missing", "delivery_profile_inactive". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_reason"?: (("delivery_profile_missing" | "delivery_profile_inactive" | (string & {})) | (null));
-            /**
-             * Whether the variant's delivery configuration is ready, needs attention, or does not
-             * apply. Value enum: "configured", "action_required", "not_applicable". anyOf[1]
-             * (Value): string. Whether the variant's delivery configuration is ready, needs
-             * attention, or does not apply. Value enum: "configured", "action_required",
-             * "not_applicable". anyOf[2] (Value): null.
-             */
-            "delivery_configuration_status"?: (("configured" | "action_required" | "not_applicable" | (string & {})) | (null));
-            /**
-             * Identifier of the assigned delivery profile. Digital and service variants opt in to
-             * manual delivery with a required manual profile whose allowed_types is exactly
-             * [digital] or [service], matching the product type. Without a profile, delivery does
-             * not apply. anyOf[1] (Value): string. Identifier of the assigned delivery profile.
-             * Digital and service variants opt in to manual delivery with a required manual
-             * profile whose allowed_types is exactly [digital] or [service], matching the product
-             * type. Without a profile, delivery does not apply. Example:
-             * "dprof_01KEZF7C0020J13FQYNY9854R0". anyOf[2] (Value): null.
-             */
-            "delivery_profile_id"?: ((string) | (null));
-            /**
-             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-             * gallery. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}.
-             * Images shown for the variant: its own gallery when nonempty, otherwise the product's
-             * gallery. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "effective_images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
-             * string. Caller-owned identifier for this resource in an external system. maxLength:
-             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
-             */
+            "description"?: ((string) | (null));
             "external_reference_id"?: ((string) | (null));
-            /**
-             * Gift card issuance terms. face_value_money is the reference denomination;
-             * unit_price_money is its price. Custom amounts use that price-to-value ratio, rounded
-             * to the nearest cent with ties up. anyOf[1] (Value): {@link
-             * GiftCardProductConfigurationPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "gift_card_configuration"?: ((GiftCardProductConfigurationPreviousAttributes) | (null));
-            /**
-             * The variant's own images in display order. An empty gallery inherits the product's
-             * images. anyOf[1] (Value): Array of {@link ImageAttachmentPreviousAttributes}. The
-             * variant's own images in display order. An empty gallery inherits the product's
-             * images. anyOf[1][] (Value): {@link ImageAttachmentPreviousAttributes}. anyOf[2]
-             * (Value): null.
-             */
-            "images"?: ((Array<ImageAttachmentPreviousAttributes>) | (null));
-            /**
-             * The inventory item this variant consumes. Present exactly when inventory_tracking is
-             * tracked. Several variants may share one inventory item. anyOf[1] (Value): string.
-             * The inventory item this variant consumes. Present exactly when inventory_tracking is
-             * tracked. Several variants may share one inventory item. Example:
-             * "invi_01KEZF7C00A6YEM25MTHW2MPZY". anyOf[2] (Value): null.
-             */
-            "inventory_item_id"?: ((string) | (null));
-            /**
-             * Whether sales of this variant consume an inventory item. Value enum: "not_tracked",
-             * "tracked". anyOf[1] (Value): string. Whether sales of this variant consume an
-             * inventory item. Value enum: "not_tracked", "tracked". anyOf[2] (Value): null.
-             */
-            "inventory_tracking"?: (("not_tracked" | "tracked" | (string & {})) | (null));
-            /**
-             * Whether the variant and its product are both active. Stock isn't considered;
-             * `inventory_availability` reports it on reads. anyOf[1] (Value): boolean. Whether the
-             * variant and its product are both active. Stock isn't considered;
-             * `inventory_availability` reports it on reads. anyOf[2] (Value): null.
-             */
-            "is_available_for_sale"?: ((boolean) | (null));
-            /**
-             * Whether effective_images comes from the product's gallery because this variant's
-             * gallery is empty. anyOf[1] (Value): boolean. Whether effective_images comes from the
-             * product's gallery because this variant's gallery is empty. anyOf[2] (Value): null.
-             */
-            "is_inheriting_product_images"?: ((boolean) | (null));
-            /**
-             * License key terms. Null when the variant has no license key setting. Replaced as a
-             * whole. Send every field you want to keep. Supported on physical, digital, and
-             * service products. Payment triggers issuance for one-time orders, independent of
-             * delivery. Subscription plans accept generated keys. A pool variant can also track an
-             * inventory item. Both sources must have stock for checkout. Send null to clear the
-             * setting. Omission preserves it on update. anyOf[1] (Value): ({@link
-             * LicenseKeyConfigurationPreviousAttributes} or null). License key terms. Null when
-             * the variant has no license key setting. Replaced as a whole. Send every field you
-             * want to keep. Supported on physical, digital, and service products. Payment triggers
-             * issuance for one-time orders, independent of delivery. Subscription plans accept
-             * generated keys. A pool variant can also track an inventory item. Both sources must
-             * have stock for checkout. Send null to clear the setting. Omission preserves it on
-             * update. anyOf[1].anyOf[1] (Value): {@link
-             * LicenseKeyConfigurationPreviousAttributes}. anyOf[1].anyOf[2] (Value): null.
-             * anyOf[2] (Value): null.
-             */
-            "license_key_configuration"?: (((((LicenseKeyConfigurationPreviousAttributes) | (null)))) | (null) | (unknown));
-            /**
-             * Stored Flint line-item tax category. New digital-product variants default to
-             * digital_goods when omitted. The stored value remains editable. Unset uses the
-             * merchant default. Value enum: "general", "physical_goods", "digital_goods",
-             * "software", "saas", "services", "professional_services", "food", "prepared_food",
-             * "clothing", "medical_goods", "admission". anyOf[1] (Value): string. Stored Flint
-             * line-item tax category. New digital-product variants default to digital_goods when
-             * omitted. The stored value remains editable. Unset uses the merchant default. Value
-             * enum: "general", "physical_goods", "digital_goods", "software", "saas", "services",
-             * "professional_services", "food", "prepared_food", "clothing", "medical_goods",
-             * "admission". anyOf[2] (Value): null.
-             */
-            "line_item_tax_category"?: (("general"
-                | "physical_goods"
-                | "digital_goods"
-                | "software"
-                | "saas"
-                | "services"
-                | "professional_services"
-                | "food"
-                | "prepared_food"
-                | "clothing"
-                | "medical_goods"
-                | "admission"
-                | (string & {}))
+            "failure_reason"?: (("seller_cannot_receive" | "split_failed" | (string & {})) | (null));
+            "funds_available_at"?: ((string) | (null));
+            "partner_app_id"?: ((string) | (null));
+            "partner_app_install_id"?: ((string) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_split_id"?: ((string) | (null));
+            "pending_reason"?: (("awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {}))
                 | (null));
-            /**
-             * Identifier of the merchant that owns this resource. anyOf[1] (Value): string.
-             * Identifier of the merchant that owns this resource. Example:
-             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
-             */
-            "merchant_id"?: ((string) | (null));
-            /**
-             * Caller-owned metadata stored on this resource. anyOf[1] (Value): {@link
-             * MetadataMap}. anyOf[2] (Value): null.
-             */
-            "metadata"?: ((MetadataMap) | (null));
-            /**
-             * ID of the modifier set attached to the variant. `null` when no modifier set is
-             * attached. anyOf[1] (Value): string. ID of the modifier set attached to the variant.
-             * `null` when no modifier set is attached. Example: "ms_01KEZF7C007EWZVVFAWVJJM8NR".
-             * anyOf[2] (Value): null.
-             */
-            "modifier_set_id"?: ((string) | (null));
-            /**
-             * Variant name that distinguishes it from the product's other variants. anyOf[1]
-             * (Value): string. Variant name that distinguishes it from the product's other
-             * variants. anyOf[2] (Value): null.
-             */
-            "name"?: ((string) | (null));
-            /**
-             * Display order among the product's variants, starting at zero. anyOf[1] (Value):
-             * integer. Display order among the product's variants, starting at zero. Format:
-             * int32. anyOf[2] (Value): null.
-             */
-            "position"?: ((number) | (null));
-            /**
-             * Identifier of the product this variant belongs to. anyOf[1] (Value): string.
-             * Identifier of the product this variant belongs to. Example:
-             * "prod_01KEZF7C00BVSHCNWVH528HB66". anyOf[2] (Value): null.
-             */
-            "product_id"?: ((string) | (null));
-            /**
-             * Net unit prices in ascending minimum_quantity order. The largest minimum not above
-             * the line quantity applies; otherwise the base unit price applies. Empty when no
-             * breaks are configured. Gift card variants have no breaks. anyOf[1] (Value): Array of
-             * {@link QuantityPriceBreakPreviousAttributes}. Net unit prices in ascending
-             * minimum_quantity order. The largest minimum not above the line quantity applies;
-             * otherwise the base unit price applies. Empty when no breaks are configured. Gift
-             * card variants have no breaks. maxItems: 10. anyOf[1][] (Value): {@link
-             * QuantityPriceBreakPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "quantity_price_breaks"?: ((Array<QuantityPriceBreakPreviousAttributes>) | (null));
-            /**
-             * Calendar release date in YYYY-MM-DD format. Null when no release date is set. Lines
-             * created while this date is after today in the merchant timezone are pre-orders.
-             * Existing order lines keep their release date. anyOf[1] (Value): string. Calendar
-             * release date in YYYY-MM-DD format. Null when no release date is set. Lines created
-             * while this date is after today in the merchant timezone are pre-orders. Existing
-             * order lines keep their release date. Format: date. Example: "2026-08-02". anyOf[2]
-             * (Value): null.
-             */
-            "release_date"?: ((string) | (null));
-            /**
-             * Always present. Empty collections are returned as []. anyOf[1] (Value): Array of
-             * {@link SelectedProductOptionPreviousAttributes}. Always present. Empty collections
-             * are returned as []. anyOf[1][] (Value): {@link
-             * SelectedProductOptionPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "selected_options"?: ((Array<SelectedProductOptionPreviousAttributes>) | (null));
-            /**
-             * Stock keeping unit assigned to this sellable item. anyOf[1] (Value): string. Stock
-             * keeping unit assigned to this sellable item. anyOf[2] (Value): null.
-             */
-            "sku"?: ((string) | (null));
-            /**
-             * Variant lifecycle status. Archived variants remain readable and cannot be edited.
-             * Value enum: "active", "inactive", "archived". anyOf[1] (Value): string. Variant
-             * lifecycle status. Archived variants remain readable and cannot be edited. Value
-             * enum: "active", "inactive", "archived". anyOf[2] (Value): null.
-             */
-            "status"?: (("active" | "inactive" | "archived" | (string & {})) | (null));
-            /**
-             * Whether this item is subject to tax. anyOf[1] (Value): boolean. Whether this item is
-             * subject to tax. anyOf[2] (Value): null.
-             */
-            "taxable"?: ((boolean) | (null));
-            /**
-             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-             * DimensionsPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_dimensions"?: ((DimensionsPreviousAttributes) | (null));
-            /**
-             * Base unit price before quantity price breaks, in the currency's smallest unit.
-             * anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_price_money"?: ((MoneyValuePreviousAttributes) | (null));
-            /**
-             * Per-unit measurement. Omitted when unknown. anyOf[1] (Value): {@link
-             * WeightPreviousAttributes}. anyOf[2] (Value): null.
-             */
-            "unit_weight"?: ((WeightPreviousAttributes) | (null));
-            /**
-             * When this resource last changed, as an RFC3339 timestamp. anyOf[1] (Value): string.
-             * When this resource last changed, as an RFC3339 timestamp. Format: date-time.
-             * Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
-             */
+            "reversals"?: ((Array<PaymentSplitReversalPreviousAttributes>) | (null));
+            "reversed_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "seller_merchant_id"?: ((string) | (null));
+            "shortfall_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "status"?: (("pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "succeeded_at"?: ((string) | (null));
             "updated_at"?: ((string) | (null));
-            /**
-             * Stable identifier of the product variant. anyOf[1] (Value): string. Stable
-             * identifier of the product variant. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
-             * anyOf[2] (Value): null.
-             */
-            "variant_id"?: ((string) | (null));
-            /**
-             * Current resource version. Send it as expected_version to reject a write if the
-             * resource has changed. anyOf[1] (Value): integer. Current resource version. Send it
-             * as expected_version to reject a write if the resource has changed. Format: uint64.
-             * minimum: 0. anyOf[2] (Value): null.
-             */
             "version"?: ((number) | (null));
         });
     };
-    /** Value enum: "merchant". */
     "event_source"?: "merchant" | (string & {});
-    /** Value enum: "product_variant.updated". */
-    "event_type"?: "product_variant.updated";
+    "event_type"?: "payment_split.succeeded";
+})
+    & {
+    "event_type": "payment_split.succeeded";
 });
-export type ProductsCreateParams = (CreateProductRequestInput)
+export type PaymentSplitUpdatedEvent = ((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "canceled_reason"?: "payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {});
+            "collecting_merchant_id": string;
+            "created_at": string;
+            "description"?: string;
+            "external_reference_id"?: string;
+            "failure_reason"?: "seller_cannot_receive" | "split_failed" | (string & {});
+            "funds_available_at": string | null;
+            "partner_app_id": string;
+            "partner_app_install_id": string;
+            "payment_intent_id": string;
+            "payment_split_id": string;
+            "pending_reason"?: "awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {});
+            "reversals": Array<PaymentSplitReversal>;
+            "reversed_money": MoneyValue;
+            "seller_merchant_id": string;
+            "shortfall_money": MoneyValue;
+            "status": "pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {});
+            "succeeded_at"?: string;
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "canceled_reason"?: (("payment_not_completed" | "install_revoked" | "fully_reversed" | (string & {})) | (null));
+            "collecting_merchant_id"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_reason"?: (("seller_cannot_receive" | "split_failed" | (string & {})) | (null));
+            "funds_available_at"?: ((string) | (null));
+            "partner_app_id"?: ((string) | (null));
+            "partner_app_install_id"?: ((string) | (null));
+            "payment_intent_id"?: ((string) | (null));
+            "payment_split_id"?: ((string) | (null));
+            "pending_reason"?: (("awaiting_payment" | "dispute_open" | "reversals_pending" | "awaiting_funds" | (string & {}))
+                | (null));
+            "reversals"?: ((Array<PaymentSplitReversalPreviousAttributes>) | (null));
+            "reversed_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "seller_merchant_id"?: ((string) | (null));
+            "shortfall_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "status"?: (("pending" | "processing" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "succeeded_at"?: ((string) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: "merchant" | (string & {});
+    "event_type"?: "payment_split.updated";
+})
     & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ProductsCreateVariantParams = (InputValue<ProductVariantRequestInput>)
-    & {
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ProductsDeleteParams = {
-    /**
-     * Optional product version last read by the caller. Format: uint64. minimum: 1. maximum:
-     * 9007199254740991.
-     */
-    "expected_version"?: InputValue<number>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ProductsDeleteVariantParams = {
-    /**
-     * Optional product variant version last read by the caller. Format: uint64. minimum: 1.
-     * maximum: 9007199254740991.
-     */
-    "expected_version"?: InputValue<number>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ProductsGetOptionParams = DisputesAcceptParams;
-export type ProductsGetParams = {
-    /**
-     * Include related objects in the response. Supported expansions: modifier_set, variants,
-     * variants.modifier_set. Expand the attached modifier set. Limits: at most 10 unique expand
-     * paths per request. To-many expansions are capped at 250 related objects per path. Products
-     * have at most 250 non-archived variants. [] enum: "modifier_set", "variants",
-     * "variants.modifier_set". Value enum: "modifier_set", "variants", "variants.modifier_set".
-     * anyOf[1] (Value): Array of string. [] enum: "modifier_set", "variants",
-     * "variants.modifier_set". anyOf[1][] (Value): string. Value enum: "modifier_set", "variants",
-     * "variants.modifier_set". anyOf[2] (Value): string. Value enum: "modifier_set", "variants",
-     * "variants.modifier_set".
-     */
-    "expand"?: InputValue<("modifier_set" | "variants" | "variants.modifier_set")
-        | readonly ("modifier_set" | "variants" | "variants.modifier_set")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ProductsGetVariantParams = BundlesGetParams;
-export type ProductsListOptionsParams = {
+    "event_type": "payment_split.updated";
+});
+export type PaymentSplitsGetParams = {};
+export type PaymentSplitsListParams = {
     /**
      * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
      * 100. Default: 20.
@@ -6817,175 +1532,5461 @@ export type ProductsListOptionsParams = {
      */
     "page_token"?: InputValue<string>;
     /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
+     * Exact match on the payment intent. pattern: ^pi_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "pi_01KEZF7C00G8H9D509YEV22P7R".
      */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
+    "payment_intent_id"?: InputValue<string>;
     /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Exact match on the collecting merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      */
-    "Flint-Merchant-Id"?: InputValue<string>;
+    "collecting_merchant_id"?: InputValue<string>;
     /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
+     * Exact match on the seller. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
      */
-    "Flint-Mode"?: InputValue<"test" | "live">;
+    "seller_merchant_id"?: InputValue<string>;
     /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
+     * Exact match on the partner app. pattern: ^papp_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "papp_01KEZF7C00Y8VMXYZ1GNPP3WHV".
      */
-    "Flint-Sandbox-Id"?: InputValue<string>;
-};
-export type ProductsListParams = {
+    "partner_app_id"?: InputValue<string>;
     /**
-     * Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: 1. maximum:
-     * 100. Default: 20.
+     * Exact match on the install. pattern: ^pinst_[0-9A-HJKMNP-TV-Z]{26}$. Example:
+     * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
      */
-    "page_size"?: InputValue<number>;
+    "partner_app_install_id"?: InputValue<string>;
     /**
-     * Opaque, signed next_page_token from the previous response, bound to the list and caller.
-     * Omit on the first request. You may change `page_size` between pages. Reuse it with the same
-     * endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered,
-     * invalid, expired, or mismatched token returns a validation error.
-     */
-    "page_token"?: InputValue<string>;
-    /**
-     * Filter by product type. Values are trimmed and deduplicated in first-seen order; empty or
-     * unknown entries are rejected. Values within this filter are ORed; separate filters are
-     * ANDed. [] enum: "physical", "service", "fee", "digital", "gift_card". Value enum:
-     * "physical", "service", "fee", "digital", "gift_card". anyOf[1] (Value): Array of string.
-     * minItems: 1. [] enum: "physical", "service", "fee", "digital", "gift_card". anyOf[1][]
-     * (Value): string. Value enum: "physical", "service", "fee", "digital", "gift_card". anyOf[2]
-     * (Value): string. Value enum: "physical", "service", "fee", "digital", "gift_card".
-     */
-    "product_type"?: InputValue<("physical" | "service" | "fee" | "digital" | "gift_card")
-        | readonly ("physical" | "service" | "fee" | "digital" | "gift_card")[]>;
-    /**
-     * Filter by status. Omitted, the list leaves out archived rows; name archived to include them.
-     * Values are trimmed and deduplicated in first-seen order; empty or unknown entries are
-     * rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "active",
-     * "inactive", "archived". Value enum: "active", "inactive", "archived". anyOf[1] (Value):
-     * Array of string. minItems: 1. [] enum: "active", "inactive", "archived". anyOf[1][] (Value):
-     * string. Value enum: "active", "inactive", "archived". anyOf[2] (Value): string. Value enum:
-     * "active", "inactive", "archived".
-     */
-    "status"?: InputValue<("active" | "inactive" | "archived") | readonly ("active" | "inactive" | "archived")[]>;
-    /** Filter by category handle. maxLength: 100. pattern: ^[a-z0-9]+(-[a-z0-9]+)*$. */
-    "category_handle"?: InputValue<string>;
-    /**
-     * Exact match on the product's own `external_reference_id`. To find a product by a variant's
-     * reference, use `variant_external_reference_id`. minLength: 1. maxLength: 255. Example:
-     * "warehouse-1842".
+     * Exact, case-sensitive match on the collecting merchant's external identifier. minLength: 1.
+     * maxLength: 255. Example: "warehouse-1842".
      */
     "external_reference_id"?: InputValue<string>;
     /**
-     * Full-value match on ProductVariant.sku, ignoring surrounding whitespace, case, and accents.
-     * All exact variant filters must match the same non-archived variant, including inactive
-     * variants. matched_variant is the first matching variant by position, then variant_id; exact
-     * predicates take precedence over query for this witness. minLength: 1. maxLength: 100.
+     * Statuses to include. Omit to include all statuses. Values are trimmed and deduplicated in
+     * first-seen order; empty or unknown entries are rejected. Values within this filter are ORed;
+     * separate filters are ANDed. [] enum: "pending", "processing", "succeeded", "failed",
+     * "canceled". Value enum: "pending", "processing", "succeeded", "failed", "canceled". anyOf[1]
+     * (Value): Array of string. minItems: 1. [] enum: "pending", "processing", "succeeded",
+     * "failed", "canceled". anyOf[1][] (Value): string. Value enum: "pending", "processing",
+     * "succeeded", "failed", "canceled". anyOf[2] (Value): string. Value enum: "pending",
+     * "processing", "succeeded", "failed", "canceled".
      */
-    "sku"?: InputValue<string>;
-    /**
-     * Byte-sensitive whole-value match on ProductVariant.external_reference_id, preserving
-     * whitespace, casing, and Unicode. All exact variant filters must match the same non-archived
-     * variant. matched_variant is one deterministic witness; page the nested variant list to
-     * enumerate all matches. minLength: 1. maxLength: 255. Example: "warehouse-1842".
-     */
-    "variant_external_reference_id"?: InputValue<string>;
-    /**
-     * Full-value match on ProductVariant.barcode, ignoring surrounding whitespace, case, and
-     * accents. All exact variant filters must match the same non-archived variant. Does not search
-     * the inventory item barcode. minLength: 1. maxLength: 100.
-     */
-    "barcode"?: InputValue<string>;
-    /**
-     * Exact match on ProductVariant.inventory_item_id. Multiple variants may share one inventory
-     * item; this does not match or synchronize the inventory item's SKU. On products, all exact
-     * variant filters must match the same non-archived variant. pattern:
-     * ^invi_[0-9A-HJKMNP-TV-Z]{26}$. Example: "invi_01KEZF7C00A6YEM25MTHW2MPZY".
-     */
-    "inventory_item_id"?: InputValue<string>;
-    /**
-     * Search across product ID, external reference ID, name, description, SKU, and barcode. Text
-     * fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards.
-     * IDs match from the start and need the type prefix, such as prod_01. Use a full variant ID to
-     * find its product.
-     */
-    "query"?: InputValue<string>;
-    /**
-     * Filter products with at least one non-deleted variant assigned to this delivery profile.
-     * pattern: ^dprof_[0-9A-HJKMNP-TV-Z]{26}$. Example: "dprof_01KEZF7C0020J13FQYNY9854R0".
-     */
-    "delivery_profile_id"?: InputValue<string>;
-    /**
-     * Filter by aggregated delivery readiness across non-deleted variants. Values are trimmed and
-     * deduplicated in first-seen order; empty or unknown entries are rejected. Values within this
-     * filter are ORed; separate filters are ANDed. [] enum: "configured", "action_required",
-     * "not_applicable". Value enum: "configured", "action_required", "not_applicable". anyOf[1]
-     * (Value): Array of string. minItems: 1. [] enum: "configured", "action_required",
-     * "not_applicable". anyOf[1][] (Value): string. Value enum: "configured", "action_required",
-     * "not_applicable". anyOf[2] (Value): string. Value enum: "configured", "action_required",
-     * "not_applicable".
-     */
-    "delivery_configuration_status"?: InputValue<("configured" | "action_required" | "not_applicable")
-        | readonly ("configured" | "action_required" | "not_applicable")[]>;
-    /**
-     * Field to sort by. Defaults to created_at; ties are broken by product_id. Default:
-     * "created_at". Value enum: "name", "created_at", "updated_at".
-     */
-    "sort_by"?: InputValue<"name" | "created_at" | "updated_at">;
-    /** Sort direction. Defaults to desc. Default: "desc". Value enum: "asc", "desc". */
-    "sort_direction"?: InputValue<"asc" | "desc">;
+    "status"?: InputValue<("pending" | "processing" | "succeeded" | "failed" | "canceled")
+        | readonly ("pending" | "processing" | "succeeded" | "failed" | "canceled")[]>;
     /** Inclusive lower bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
     "created_after"?: InputValue<string | globalThis.Date>;
     /** Exclusive upper bound on created_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
     "created_before"?: InputValue<string | globalThis.Date>;
-    /** Inclusive lower bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_after"?: InputValue<string | globalThis.Date>;
-    /** Exclusive upper bound on updated_at. Format: date-time. Example: "2026-03-17T14:30:00Z". */
-    "updated_before"?: InputValue<string | globalThis.Date>;
-    /**
-     * Include related objects in the response. Supported expansions: modifier_set, variants,
-     * variants.modifier_set. Include the requested related resources using scoped batch reads for
-     * this page. Each relationship requires its existing target read scopes. Expansion changes the
-     * representation without changing pagination tokens. Limits: at most 10 unique expand paths
-     * per request. To-many expansions are capped at 250 related objects per path. Products have at
-     * most 250 non-archived variants. A page includes at most 500 expanded variants and ends
-     * before the first product that would exceed this budget, always returning at least one
-     * product. Follow next_page_token; a product's variants are never split across pages. [] enum:
-     * "modifier_set", "variants", "variants.modifier_set". Value enum: "modifier_set", "variants",
-     * "variants.modifier_set". anyOf[1] (Value): Array of string. [] enum: "modifier_set",
-     * "variants", "variants.modifier_set". anyOf[1][] (Value): string. Value enum: "modifier_set",
-     * "variants", "variants.modifier_set". anyOf[2] (Value): string. Value enum: "modifier_set",
-     * "variants", "variants.modifier_set".
-     */
-    "expand"?: InputValue<("modifier_set" | "variants" | "variants.modifier_set")
-        | readonly ("modifier_set" | "variants" | "variants.modifier_set")[]>;
-    /**
-     * Merchant this request acts for. Required with an app-level partner app token; optional with
-     * a merchant-bound one, which it must match. Other credentials may send it only with their own
-     * merchant. pattern: ^mer_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Merchant-Id"?: InputValue<string>;
-    /**
-     * Mode of the request context, live or test. Optional; it must match the credential's mode.
-     * Value enum: "test", "live".
-     */
-    "Flint-Mode"?: InputValue<"test" | "live">;
-    /**
-     * Sandbox of the request context in test mode. Optional; with a partner app token it must name
-     * the sandbox the merchant granted the app, and a live token can't send it. Send it in test
-     * mode so a grant moved to another sandbox can't silently change where you write. pattern:
-     * ^test_[0-9A-HJKMNP-TV-Z]{26}$.
-     */
-    "Flint-Sandbox-Id"?: InputValue<string>;
 };
+/**
+ * The half-open period [period_start_at, period_end_at) includes its start and excludes its end.
+ * Amounts and payments_count use currency; customer and subscription counts span currencies.
+ */
+export type PaymentVolumeBucket = {
+    /**
+     * Succeeded payments captured in this bucket, restricted to the response currency. The
+     * half-open period [period_start_at, period_end_at) includes its start and excludes its end.
+     * Amounts and payments_count use currency; customer and subscription counts span currencies.
+     * Format: int64.
+     */
+    "payments_count": number;
+    /**
+     * Exclusive bucket end instant, clipped to the resolved period. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "period_end_at": string;
+    /**
+     * Inclusive start instant. The half-open period [period_start_at, period_end_at) includes its
+     * start and excludes its end. Amounts and payments_count use currency; customer and
+     * subscription counts span currencies. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "period_start_at": string;
+    /**
+     * Captured amounts for succeeded payments captured in this bucket, in the response currency.
+     * Excludes gift card and store credit redemptions. The half-open period [period_start_at,
+     * period_end_at) includes its start and excludes its end. Amounts and payments_count use
+     * currency; customer and subscription counts span currencies. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "volume_money": MoneyValue;
+};
+/**
+ * The half-open period [period_start_at, period_end_at) includes its start and excludes its end.
+ * Amounts and payments_count use currency; customer and subscription counts span currencies.
+ */
+export type PaymentVolumeTimeseries = {
+    /**
+     * Payment capture-time buckets clipped to the period, including empty buckets. Repeated local
+     * hours produce two buckets; skipped hours and days produce none. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. [] (Value):
+     * {@link PaymentVolumeBucket}. The half-open period [period_start_at, period_end_at) includes
+     * its start and excludes its end. Amounts and payments_count use currency; customer and
+     * subscription counts span currencies.
+     */
+    "buckets": Array<PaymentVolumeBucket>;
+    /**
+     * Currencies of succeeded payments captured in the period and qualifying refunds that
+     * succeeded in the period, regardless of the currency filter. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. [] (Value):
+     * string.
+     */
+    "currencies": Array<string>;
+    /**
+     * ISO 4217 currency for amounts and payment counts. Defaults to the merchant's default
+     * currency. The half-open period [period_start_at, period_end_at) includes its start and
+     * excludes its end. Amounts and payments_count use currency; customer and subscription counts
+     * span currencies. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     */
+    "currency": string;
+    /**
+     * Local bucket size: hour, day, week starting Monday, or month. Defaults to day. The half-open
+     * period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies. Value enum:
+     * "hour", "day", "week", "month".
+     */
+    "granularity": "hour" | "day" | "week" | "month" | (string & {});
+    /**
+     * Exclusive resolved end instant. Omitted or future request ends resolve to the request time
+     * truncated to the second. The half-open period [period_start_at, period_end_at) includes its
+     * start and excludes its end. Amounts and payments_count use currency; customer and
+     * subscription counts span currencies. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "period_end_at": string;
+    /**
+     * Inclusive start instant. The half-open period [period_start_at, period_end_at) includes its
+     * start and excludes its end. Amounts and payments_count use currency; customer and
+     * subscription counts span currencies. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "period_start_at": string;
+    /**
+     * IANA timezone used only for local bucket boundaries. Defaults to the merchant's timezone,
+     * then UTC. The half-open period [period_start_at, period_end_at) includes its start and
+     * excludes its end. Amounts and payments_count use currency; customer and subscription counts
+     * span currencies.
+     */
+    "timezone": string;
+};
+/** A response containing `PaymentVolumeTimeseries` data. */
+export type PaymentVolumeTimeseriesResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. The half-open period
+     * [period_start_at, period_end_at) includes its start and excludes its end. Amounts and
+     * payments_count use currency; customer and subscription counts span currencies.
+     */
+    "data": PaymentVolumeTimeseries;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/** The account used to process payments in the environment selected by the credential. */
+export type PaymentsAccount = {
+    /** Who controls the payments account. Value enum: "flint", "merchant". */
+    "owner": "flint" | "merchant" | (string & {});
+};
+export type PaymentsAccountPreviousAttributes = {
+    /**
+     * Who controls the payments account. Value enum: "flint", "merchant". anyOf[1] (Value):
+     * string. Who controls the payments account. Value enum: "flint", "merchant". anyOf[2]
+     * (Value): null.
+     */
+    "owner"?: (("flint" | "merchant" | (string & {})) | (null));
+};
+/** Funds sent from a merchant balance to a payout destination. */
+export type Payout = {
+    /**
+     * Amount moved between your bank and Flint. Always positive. Monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code.
+     */
+    "amount_money": MoneyValue;
+    /**
+     * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of the
+     * expected arrival. Format: date. Example: "2026-08-02".
+     */
+    "arrival_date"?: string;
+    /**
+     * Balance source this payout draws from. Flint chooses the source when balance_source_type is
+     * omitted at create. Clients must accept source types added in future releases. Value enum:
+     * "card", "bank_account".
+     */
+    "balance_source_type": "card" | "bank_account" | (string & {});
+    /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /**
+     * The user, API key, partner app, or other credential that created this payout through Flint.
+     * Absent for scheduled and platform-initiated payouts, payouts created outside Flint, and
+     * payouts created before Flint recorded creators. A reference to another resource by
+     * `resource_type` and `resource_id`.
+     */
+    "created_by"?: ResourceReference;
+    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
+    "currency": string;
+    /** Description sent when the payout was created. Absent when there is none. */
+    "description"?: string;
+    /**
+     * Direction of the money movement. Outbound payouts deposit funds in your bank; inbound
+     * payouts withdraw funds to cover a negative Flint balance. Value enum: "outbound", "inbound".
+     */
+    "direction": "outbound" | "inbound" | (string & {});
+    /**
+     * Caller-owned identifier for this resource in an external system. maxLength: 255. Example:
+     * "warehouse-1842".
+     */
+    "external_reference_id"?: string;
+    /**
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed".
+     */
+    "failure_code"?: "account_closed"
+        | "account_frozen"
+        | "bank_account_restricted"
+        | "bank_ownership_changed"
+        | "could_not_process"
+        | "debit_not_authorized"
+        | "declined"
+        | "insufficient_funds"
+        | "invalid_account_number"
+        | "incorrect_account_holder_name"
+        | "incorrect_account_holder_address"
+        | "incorrect_account_holder_tax_id"
+        | "invalid_currency"
+        | "no_account"
+        | "unsupported_card"
+        | "payout_failed"
+        | (string & {});
+    /**
+     * Flint-authored payout failure message. This is stable explanatory text, not a raw provider
+     * message.
+     */
+    "failure_message"?: string;
+    /**
+     * Whether the payout fee is estimated or final. not_applicable means no applicable fee status
+     * is known, including unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     */
+    "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+    /**
+     * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your processor
+     * records the payout. `null` when your processor hasn't recorded the payout yet. anyOf[1]
+     * (Value): {@link MoneyValue}. Monetary amount represented as integer minor units plus an ISO
+     * 4217 currency code. anyOf[2] (Value): null.
+     */
+    "fee_money": ((MoneyValue) | (null));
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     */
+    "idempotency_key": string | null;
+    /**
+     * What started the payout. Inbound payouts are always platform initiated. An outbound payout
+     * imported from your processor follows the processor: scheduled when it sent the payout
+     * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+     * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409 with
+     * reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other".
+     */
+    "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+    /** Merchant whose balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
+     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
+     * written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /**
+     * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant` appears
+     * only on a payout Flint recorded from the processor that was sent outside Flint. `other` is a
+     * method Flint doesn't map. Value enum: "standard", "instant", "other".
+     */
+    "method": "standard" | "instant" | "other" | (string & {});
+    /**
+     * Signed effect of this payout on your Flint balance. Negative for outbound payouts and
+     * positive for inbound payouts. `null` when your processor hasn't recorded the payout yet.
+     * anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+     */
+    "net_money": ((MoneyValue) | (null));
+    /**
+     * The payout this one reverses, inlined when you request expand=original_payout. null when
+     * expanded and original_payout_id is absent. Present only when `expand` includes
+     * `original_payout`; `null` when expanded and there is no related payout. anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. anyOf[2] (Value): null.
+     */
+    "original_payout"?: ((ExpandedPayoutSummary) | (null));
+    /**
+     * On a payout that reverses another payout, the payout it reverses. Present only when Flint
+     * has the matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     */
+    "original_payout_id"?: string;
+    /**
+     * The payout destination, inlined when you request expand=payout_destination. null when
+     * expanded and payout_destination_id is absent. Present only when `expand` includes
+     * `payout_destination`; `null` when expanded and there is no related payout destination.
+     * anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout destination's summary
+     * fields, such as type, bank name, last four digits, and status, returned when the destination
+     * is expanded. anyOf[2] (Value): null.
+     */
+    "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+    /**
+     * Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+     */
+    "payout_destination_id"?: string;
+    /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+    "payout_id": string;
+    /**
+     * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed".
+     */
+    "reversal_status": "none" | "reversed" | (string & {});
+    /**
+     * The payout reversing this one, inlined when you request expand=reversed_by_payout. null when
+     * expanded and reversed_by_payout_id is absent. Present only when `expand` includes
+     * `reversed_by_payout`; `null` when expanded and there is no related payout. anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. anyOf[2] (Value): null.
+     */
+    "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+    /**
+     * The separate payout reversing this one, when Flint has the matching payout. Its presence
+     * does not mean the reversal has completed; read reversal_status. A payout has at most one of
+     * original_payout_id and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     */
+    "reversed_by_payout_id"?: string;
+    /** Text shown on your bank statement for the transfer, when one was set. */
+    "statement_descriptor"?: string;
+    /**
+     * Where the payout is: pending until it is sent, in_transit moving between Flint and your
+     * bank, then succeeded or failed. A succeeded payout can still become failed if the bank
+     * returns the transfer, and canceled means a manual payout was canceled while pending. Value
+     * enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+     */
+    "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+    /**
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * [] (Value): string. Value enum: "cancel".
+     */
+    "supported_actions": Array<"cancel" | (string & {})>;
+    /**
+     * The bank's trace number for the transfer, which your bank can use to locate it. Its status
+     * says whether the number is pending, available, or unsupported, and value holds the number
+     * when Flint has it. Absent when Flint has no trace information. A payout's bank trace ID,
+     * with whether it is pending, available, or unsupported.
+     */
+    "trace_id"?: PayoutTraceID;
+    /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+};
+export type PayoutCanceledEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "created_by"?: ResourceReference;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "arrival_date"?: ((string) | (null));
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "created_by"?: ((ResourceReferencePreviousAttributes) | (null));
+            "currency"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            "failure_message"?: ((string) | (null));
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "original_payout_id"?: ((string) | (null));
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            "payout_destination_id"?: ((string) | (null));
+            "payout_id"?: ((string) | (null));
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "reversed_by_payout_id"?: ((string) | (null));
+            "statement_descriptor"?: ((string) | (null));
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "payout.canceled";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "created_by"?: ResourceReference;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "arrival_date"?: ((string) | (null));
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            "created_at"?: ((string) | (null));
+            "created_by"?: ((ResourceReferencePreviousAttributes) | (null));
+            "currency"?: ((string) | (null));
+            "description"?: ((string) | (null));
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            "external_reference_id"?: ((string) | (null));
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            "failure_message"?: ((string) | (null));
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "idempotency_key"?: ((string) | (null));
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "original_payout_id"?: ((string) | (null));
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            "payout_destination_id"?: ((string) | (null));
+            "payout_id"?: ((string) | (null));
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            "reversed_by_payout_id"?: ((string) | (null));
+            "statement_descriptor"?: ((string) | (null));
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "payout.canceled";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "payout.canceled";
+});
+/**
+ * The `payout.canceled` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
+ */
+export type PayoutCanceledInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount moved between
+     * your bank and Flint. Always positive. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.arrival_date (Optional): string. Expected settlement
+     * date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * Format: date. Example: "2026-08-02". object.balance_source_type (Required): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". object.created_at (Required): string. When the payout was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.created_by (Optional): {@link
+     * ResourceReference}. The user, API key, partner app, or other credential that created this
+     * payout through Flint. Absent for scheduled and platform-initiated payouts, payouts created
+     * outside Flint, and payouts created before Flint recorded creators. A reference to another
+     * resource by `resource_type` and `resource_id`. object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * object.description (Optional): string. Description sent when the payout was created. Absent
+     * when there is none. object.direction (Required): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound". object.external_reference_id
+     * (Optional): string. Caller-owned identifier for this resource in an external system.
+     * maxLength: 255. Example: "warehouse-1842". object.failure_code (Optional): string.
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". object.failure_message (Optional):
+     * string. Flint-authored payout failure message. This is stable explanatory text, not a raw
+     * provider message. object.fee_amount_status (Required): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable". object.fee_money
+     * (Required): {@link MoneyValue} or null. Fee for this payout, never negative. Payouts carry
+     * no fee, so this is 0 once your processor records the payout. `null` when your processor
+     * hasn't recorded the payout yet. object.fee_money.anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.fee_money.anyOf[2] (Value): null. object.idempotency_key (Optional): string or null.
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. object.initiated_by
+     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
+     * An outbound payout imported from your processor follows the processor: scheduled when it
+     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
+     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
+     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
+     * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+     * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.method
+     * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+     * `standard`. `instant` appears only on a payout Flint recorded from the processor that was
+     * sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+     * "instant", "other". object.net_money (Required): {@link MoneyValue} or null. Signed effect
+     * of this payout on your Flint balance. Negative for outbound payouts and positive for inbound
+     * payouts. `null` when your processor hasn't recorded the payout yet.
+     * object.net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. object.net_money.anyOf[2] (Value): null.
+     * object.original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this
+     * one reverses, inlined when you request expand=original_payout. null when expanded and
+     * original_payout_id is absent. Present only when `expand` includes `original_payout`; `null`
+     * when expanded and there is no related payout. object.original_payout.anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. object.original_payout.anyOf[2]
+     * (Value): null. object.original_payout_id (Optional): string. On a payout that reverses
+     * another payout, the payout it reverses. Present only when Flint has the matching original
+     * payout. A payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+     * "po_01KEZF7C00PXK8XREWJA6K4FGV". object.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you request
+     * expand=payout_destination. null when expanded and payout_destination_id is absent. Present
+     * only when `expand` includes `payout_destination`; `null` when expanded and there is no
+     * related payout destination. object.payout_destination.anyOf[1] (Value): {@link
+     * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type, bank
+     * name, last four digits, and status, returned when the destination is expanded.
+     * object.payout_destination.anyOf[2] (Value): null. object.payout_destination_id (Optional):
+     * string. Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.payout_id (Required): string. Stable identifier
+     * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.reversal_status (Required):
+     * string. Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed". object.reversed_by_payout
+     * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. object.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status, and
+     * arrival date, returned when the payout is expanded. object.reversed_by_payout.anyOf[2]
+     * (Value): null. object.reversed_by_payout_id (Optional): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * object.statement_descriptor (Optional): string. Text shown on your bank statement for the
+     * transfer, when one was set. object.status (Required): string. Where the payout is: pending
+     * until it is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
+     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
+     * can use to locate it. Its status says whether the number is pending, available, or
+     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
+     * information. A payout's bank trace ID, with whether it is pending, available, or
+     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.amount_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Amount moved between your bank and Flint. Always
+     * positive. previous_attributes.amount_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.arrival_date (Optional): string or null. Expected settlement date of the
+     * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * previous_attributes.arrival_date.anyOf[1] (Value): string. Expected settlement date of the
+     * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+     * Example: "2026-08-02". previous_attributes.arrival_date.anyOf[2] (Value): null.
+     * previous_attributes.balance_source_type (Optional): string or null. Balance source this
+     * payout draws from. Flint chooses the source when balance_source_type is omitted at create.
+     * Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". previous_attributes.balance_source_type.anyOf[1] (Value): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". previous_attributes.balance_source_type.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the payout was created.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the payout was created.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.created_by (Optional): {@link
+     * ResourceReferencePreviousAttributes} or null. The user, API key, partner app, or other
+     * credential that created this payout through Flint. Absent for scheduled and
+     * platform-initiated payouts, payouts created outside Flint, and payouts created before Flint
+     * recorded creators. previous_attributes.created_by.anyOf[1] (Value): {@link
+     * ResourceReferencePreviousAttributes}. previous_attributes.created_by.anyOf[2] (Value): null.
+     * previous_attributes.currency (Optional): string or null. ISO 4217 currency code.
+     * previous_attributes.currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". previous_attributes.currency.anyOf[2]
+     * (Value): null. previous_attributes.description (Optional): string or null. Description sent
+     * when the payout was created. Absent when there is none.
+     * previous_attributes.description.anyOf[1] (Value): string. Description sent when the payout
+     * was created. Absent when there is none. previous_attributes.description.anyOf[2] (Value):
+     * null. previous_attributes.direction (Optional): string or null. Direction of the money
+     * movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to
+     * cover a negative Flint balance. Value enum: "outbound", "inbound".
+     * previous_attributes.direction.anyOf[1] (Value): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound".
+     * previous_attributes.direction.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.failure_code (Optional): string or null. Flint-normalized payout failure
+     * code. Unknown provider values are returned as payout_failed. Value enum: "account_closed",
+     * "account_frozen", "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+     * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+     * "incorrect_account_holder_name", "incorrect_account_holder_address",
+     * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+     * "payout_failed". previous_attributes.failure_code.anyOf[1] (Value): string. Flint-normalized
+     * payout failure code. Unknown provider values are returned as payout_failed. Value enum:
+     * "account_closed", "account_frozen", "bank_account_restricted", "bank_ownership_changed",
+     * "could_not_process", "debit_not_authorized", "declined", "insufficient_funds",
+     * "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". previous_attributes.failure_code.anyOf[2]
+     * (Value): null. previous_attributes.failure_message (Optional): string or null.
+     * Flint-authored payout failure message. This is stable explanatory text, not a raw provider
+     * message. previous_attributes.failure_message.anyOf[1] (Value): string. Flint-authored payout
+     * failure message. This is stable explanatory text, not a raw provider message.
+     * previous_attributes.failure_message.anyOf[2] (Value): null.
+     * previous_attributes.fee_amount_status (Optional): string or null. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     * previous_attributes.fee_amount_status.anyOf[1] (Value): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     * previous_attributes.fee_amount_status.anyOf[2] (Value): null. previous_attributes.fee_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Fee for this payout, never
+     * negative. Payouts carry no fee, so this is 0 once your processor records the payout. `null`
+     * when your processor hasn't recorded the payout yet. previous_attributes.fee_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.fee_money.anyOf[2]
+     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
+     * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
+     * Inbound payouts are always platform initiated. An outbound payout imported from your
+     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
+     * manual. Only scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+     * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
+     * Inbound payouts are always platform initiated. An outbound payout imported from your
+     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
+     * manual. Only scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+     * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
+     * payout changes. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
+     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
+     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
+     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.method (Optional): string or null. Payouts Flint sends, by API,
+     * Dashboard or schedule, are always `standard`. `instant` appears only on a payout Flint
+     * recorded from the processor that was sent outside Flint. `other` is a method Flint doesn't
+     * map. Value enum: "standard", "instant", "other". previous_attributes.method.anyOf[1]
+     * (Value): string. Payouts Flint sends, by API, Dashboard or schedule, are always `standard`.
+     * `instant` appears only on a payout Flint recorded from the processor that was sent outside
+     * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant", "other".
+     * previous_attributes.method.anyOf[2] (Value): null. previous_attributes.net_money (Optional):
+     * {@link MoneyValuePreviousAttributes} or null. Signed effect of this payout on your Flint
+     * balance. Negative for outbound payouts and positive for inbound payouts. `null` when your
+     * processor hasn't recorded the payout yet. previous_attributes.net_money.anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. previous_attributes.net_money.anyOf[2] (Value): null.
+     * previous_attributes.original_payout (Optional): {@link
+     * ExpandedPayoutSummaryPreviousAttributes} or null. The payout this one reverses, inlined when
+     * you request expand=original_payout. null when expanded and original_payout_id is absent.
+     * Present only when `expand` includes `original_payout`; `null` when expanded and there is no
+     * related payout. previous_attributes.original_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummaryPreviousAttributes}. previous_attributes.original_payout.anyOf[2]
+     * (Value): null. previous_attributes.original_payout_id (Optional): string or null. On a
+     * payout that reverses another payout, the payout it reverses. Present only when Flint has the
+     * matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. previous_attributes.original_payout_id.anyOf[1] (Value): string. On a
+     * payout that reverses another payout, the payout it reverses. Present only when Flint has the
+     * matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * previous_attributes.original_payout_id.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummaryPreviousAttributes} or null. The payout destination, inlined
+     * when you request expand=payout_destination. null when expanded and payout_destination_id is
+     * absent. Present only when `expand` includes `payout_destination`; `null` when expanded and
+     * there is no related payout destination. previous_attributes.payout_destination.anyOf[1]
+     * (Value): {@link ExpandedPayoutDestinationSummaryPreviousAttributes}.
+     * previous_attributes.payout_destination.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination_id (Optional): string or null. Bank account or debit
+     * card used for the payout. Absent when Flint can't match your processor's destination to a
+     * payout destination. previous_attributes.payout_destination_id.anyOf[1] (Value): string. Bank
+     * account or debit card used for the payout. Absent when Flint can't match your processor's
+     * destination to a payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+     * previous_attributes.payout_destination_id.anyOf[2] (Value): null.
+     * previous_attributes.payout_id (Optional): string or null. Stable identifier of the payout.
+     * previous_attributes.payout_id.anyOf[1] (Value): string. Stable identifier of the payout.
+     * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". previous_attributes.payout_id.anyOf[2] (Value):
+     * null. previous_attributes.reversal_status (Optional): string or null. Whether Flint has
+     * pulled a paid payout back from your bank: none until the reversal completes, then reversed.
+     * A payout_reversal balance transaction returns the money, and status stays succeeded. Value
+     * enum: "none", "reversed". previous_attributes.reversal_status.anyOf[1] (Value): string.
+     * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed".
+     * previous_attributes.reversal_status.anyOf[2] (Value): null.
+     * previous_attributes.reversed_by_payout (Optional): {@link
+     * ExpandedPayoutSummaryPreviousAttributes} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. previous_attributes.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummaryPreviousAttributes}. previous_attributes.reversed_by_payout.anyOf[2]
+     * (Value): null. previous_attributes.reversed_by_payout_id (Optional): string or null. The
+     * separate payout reversing this one, when Flint has the matching payout. Its presence does
+     * not mean the reversal has completed; read reversal_status. A payout has at most one of
+     * original_payout_id and reversed_by_payout_id.
+     * previous_attributes.reversed_by_payout_id.anyOf[1] (Value): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * previous_attributes.reversed_by_payout_id.anyOf[2] (Value): null.
+     * previous_attributes.statement_descriptor (Optional): string or null. Text shown on your bank
+     * statement for the transfer, when one was set.
+     * previous_attributes.statement_descriptor.anyOf[1] (Value): string. Text shown on your bank
+     * statement for the transfer, when one was set.
+     * previous_attributes.statement_descriptor.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Where the payout is: pending until it is sent, in_transit moving
+     * between Flint and your bank, then succeeded or failed. A succeeded payout can still become
+     * failed if the bank returns the transfer, and canceled means a manual payout was canceled
+     * while pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the payout is: pending until it
+     * is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
+     * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
+     * transfer, which your bank can use to locate it. Its status says whether the number is
+     * pending, available, or unsupported, and value holds the number when Flint has it. Absent
+     * when Flint has no trace information. previous_attributes.trace_id.anyOf[1] (Value): {@link
+     * PayoutTraceIDPreviousAttributes}. previous_attributes.trace_id.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the payout last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When the payout last changed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount moved between your bank and Flint.
+         * Always positive. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. arrival_date (Optional): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". balance_source_type (Required): string. Balance source this
+         * payout draws from. Flint chooses the source when balance_source_type is omitted at
+         * create. Clients must accept source types added in future releases. Value enum: "card",
+         * "bank_account". created_at (Required): string. When the payout was created. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". created_by (Optional): {@link
+         * ResourceReference}. The user, API key, partner app, or other credential that created
+         * this payout through Flint. Absent for scheduled and platform-initiated payouts, payouts
+         * created outside Flint, and payouts created before Flint recorded creators. A reference
+         * to another resource by `resource_type` and `resource_id`. currency (Required): string.
+         * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * description (Optional): string. Description sent when the payout was created. Absent
+         * when there is none. direction (Required): string. Direction of the money movement.
+         * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+         * negative Flint balance. Value enum: "outbound", "inbound". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". failure_code (Optional): string.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_message (Optional): string. Flint-authored payout failure
+         * message. This is stable explanatory text, not a raw provider message. fee_amount_status
+         * (Required): string. Whether the payout fee is estimated or final. not_applicable means
+         * no applicable fee status is known, including unmapped fee states. Value enum:
+         * "estimated", "final", "not_applicable". fee_money (Required): {@link MoneyValue} or
+         * null. Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+         * processor records the payout. `null` when your processor hasn't recorded the payout yet.
+         * fee_money.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. fee_money.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. initiated_by (Required): string. What
+         * started the payout. Inbound payouts are always platform initiated. An outbound payout
+         * imported from your processor follows the processor: scheduled when it sent the payout
+         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
+         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
+         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
+         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
+         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them. method
+         * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+         * `standard`. `instant` appears only on a payout Flint recorded from the processor that
+         * was sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+         * "instant", "other". net_money (Required): {@link MoneyValue} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. net_money.anyOf[2] (Value): null.
+         * original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this one
+         * reverses, inlined when you request expand=original_payout. null when expanded and
+         * original_payout_id is absent. Present only when `expand` includes `original_payout`;
+         * `null` when expanded and there is no related payout. original_payout.anyOf[1] (Value):
+         * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method,
+         * status, and arrival date, returned when the payout is expanded. original_payout.anyOf[2]
+         * (Value): null. original_payout_id (Optional): string. On a payout that reverses another
+         * payout, the payout it reverses. Present only when Flint has the matching original
+         * payout. A payout has at most one of original_payout_id and reversed_by_payout_id.
+         * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you
+         * request expand=payout_destination. null when expanded and payout_destination_id is
+         * absent. Present only when `expand` includes `payout_destination`; `null` when expanded
+         * and there is no related payout destination. payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type,
+         * bank name, last four digits, and status, returned when the destination is expanded.
+         * payout_destination.anyOf[2] (Value): null. payout_destination_id (Optional): string.
+         * Bank account or debit card used for the payout. Absent when Flint can't match your
+         * processor's destination to a payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_id (Required): string. Stable identifier of
+         * the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". reversal_status (Required):
+         * string. Whether Flint has pulled a paid payout back from your bank: none until the
+         * reversal completes, then reversed. A payout_reversal balance transaction returns the
+         * money, and status stays succeeded. Value enum: "none", "reversed". reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one,
+         * inlined when you request expand=reversed_by_payout. null when expanded and
+         * reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary
+         * fields, including amount, method, status, and arrival date, returned when the payout is
+         * expanded. reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional):
+         * string. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". statement_descriptor (Optional): string. Text shown on
+         * your bank statement for the transfer, when one was set. status (Required): string. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
+         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
+         * while an outbound payout is pending unless it was scheduled automatically. Inbound
+         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
+         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
+         * the transfer, which your bank can use to locate it. Its status says whether the number
+         * is pending, available, or unsupported, and value holds the number when Flint has it.
+         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
+         * pending, available, or unsupported. updated_at (Required): string. When the payout last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount moved between your bank and Flint. Always positive. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. Format: date. Example: "2026-08-02".
+             */
+            "arrival_date"?: string;
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account".
+             */
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * The user, API key, partner app, or other credential that created this payout through
+             * Flint. Absent for scheduled and platform-initiated payouts, payouts created outside
+             * Flint, and payouts created before Flint recorded creators. A reference to another
+             * resource by `resource_type` and `resource_id`.
+             */
+            "created_by"?: ResourceReference;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /** Description sent when the payout was created. Absent when there is none. */
+            "description"?: string;
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound".
+             */
+            "direction": "outbound" | "inbound" | (string & {});
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed".
+             */
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message.
+             */
+            "failure_message"?: string;
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable".
+             */
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "fee_money": ((MoneyValue) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other".
+             */
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            /**
+             * Merchant whose balance the payout changes. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other".
+             */
+            "method": "standard" | "instant" | "other" | (string & {});
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "net_money": ((MoneyValue) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummary}. A payout's summary fields, including amount,
+             * method, status, and arrival date, returned when the payout is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "original_payout_id"?: string;
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout
+             * destination's summary fields, such as type, bank name, last four digits, and status,
+             * returned when the destination is expanded. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id"?: string;
+            /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+            "payout_id": string;
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed".
+             */
+            "reversal_status": "none" | "reversed" | (string & {});
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary fields,
+             * including amount, method, status, and arrival date, returned when the payout is
+             * expanded. anyOf[2] (Value): null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "reversed_by_payout_id"?: string;
+            /** Text shown on your bank statement for the transfer, when one was set. */
+            "statement_descriptor"?: string;
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             */
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             */
+            "supported_actions": Array<"cancel" | (string & {})>;
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information. A
+             * payout's bank trace ID, with whether it is pending, available, or unsupported.
+             */
+            "trace_id"?: PayoutTraceID;
+            /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Amount moved between your bank and Flint. Always
+         * positive. amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * amount_money.anyOf[2] (Value): null. arrival_date (Optional): string or null. Expected
+         * settlement date of the transfer, in YYYY-MM-DD format using the UTC date of the expected
+         * arrival. arrival_date.anyOf[1] (Value): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". arrival_date.anyOf[2] (Value): null. balance_source_type
+         * (Optional): string or null. Balance source this payout draws from. Flint chooses the
+         * source when balance_source_type is omitted at create. Clients must accept source types
+         * added in future releases. Value enum: "card", "bank_account".
+         * balance_source_type.anyOf[1] (Value): string. Balance source this payout draws from.
+         * Flint chooses the source when balance_source_type is omitted at create. Clients must
+         * accept source types added in future releases. Value enum: "card", "bank_account".
+         * balance_source_type.anyOf[2] (Value): null. created_at (Optional): string or null. When
+         * the payout was created. created_at.anyOf[1] (Value): string. When the payout was
+         * created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. created_by (Optional): {@link ResourceReferencePreviousAttributes} or
+         * null. The user, API key, partner app, or other credential that created this payout
+         * through Flint. Absent for scheduled and platform-initiated payouts, payouts created
+         * outside Flint, and payouts created before Flint recorded creators. created_by.anyOf[1]
+         * (Value): {@link ResourceReferencePreviousAttributes}. created_by.anyOf[2] (Value): null.
+         * currency (Optional): string or null. ISO 4217 currency code. currency.anyOf[1] (Value):
+         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         * Example: "USD". currency.anyOf[2] (Value): null. description (Optional): string or null.
+         * Description sent when the payout was created. Absent when there is none.
+         * description.anyOf[1] (Value): string. Description sent when the payout was created.
+         * Absent when there is none. description.anyOf[2] (Value): null. direction (Optional):
+         * string or null. Direction of the money movement. Outbound payouts deposit funds in your
+         * bank; inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+         * "outbound", "inbound". direction.anyOf[1] (Value): string. Direction of the money
+         * movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to
+         * cover a negative Flint balance. Value enum: "outbound", "inbound". direction.anyOf[2]
+         * (Value): null. external_reference_id (Optional): string or null. Caller-owned identifier
+         * for this resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. failure_code
+         * (Optional): string or null. Flint-normalized payout failure code. Unknown provider
+         * values are returned as payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_code.anyOf[1] (Value): string. Flint-normalized payout failure
+         * code. Unknown provider values are returned as payout_failed. Value enum:
+         * "account_closed", "account_frozen", "bank_account_restricted", "bank_ownership_changed",
+         * "could_not_process", "debit_not_authorized", "declined", "insufficient_funds",
+         * "invalid_account_number", "incorrect_account_holder_name",
+         * "incorrect_account_holder_address", "incorrect_account_holder_tax_id",
+         * "invalid_currency", "no_account", "unsupported_card", "payout_failed".
+         * failure_code.anyOf[2] (Value): null. failure_message (Optional): string or null.
+         * Flint-authored payout failure message. This is stable explanatory text, not a raw
+         * provider message. failure_message.anyOf[1] (Value): string. Flint-authored payout
+         * failure message. This is stable explanatory text, not a raw provider message.
+         * failure_message.anyOf[2] (Value): null. fee_amount_status (Optional): string or null.
+         * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+         * status is known, including unmapped fee states. Value enum: "estimated", "final",
+         * "not_applicable". fee_amount_status.anyOf[1] (Value): string. Whether the payout fee is
+         * estimated or final. not_applicable means no applicable fee status is known, including
+         * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+         * fee_amount_status.anyOf[2] (Value): null. fee_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Fee for this payout, never negative. Payouts
+         * carry no fee, so this is 0 once your processor records the payout. `null` when your
+         * processor hasn't recorded the payout yet. fee_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. fee_money.anyOf[2] (Value): null. idempotency_key
+         * (Optional): string or null. The Idempotency-Key of the request that created this
+         * resource. `null` when that request sent no key, Flint created the resource, the reader
+         * isn't the caller that created it (another app install, a buyer, or the merchant reading
+         * an app's or buyer's record), or the caller that created an older record is unknown.
+         * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+         * responses and webhook events, can return `null`. To find a key that a replay returns as
+         * `null`, read the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key
+         * of the request that created this resource. `null` when that request sent no key, Flint
+         * created the resource, the reader isn't the caller that created it (another app install,
+         * a buyer, or the merchant reading an app's or buyer's record), or the caller that created
+         * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
+         * payloads, including replayed responses and webhook events, can return `null`. To find a
+         * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
+         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
+         * payouts are always platform initiated. An outbound payout imported from your processor
+         * follows the processor: scheduled when it sent the payout automatically, otherwise
+         * manual. Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
+         * are always platform initiated. An outbound payout imported from your processor follows
+         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+         * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
+         * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
+         * Merchant whose balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+         * reserved for Flint, are not returned, and cannot be written through the public API.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. method
+         * (Optional): string or null. Payouts Flint sends, by API, Dashboard or schedule, are
+         * always `standard`. `instant` appears only on a payout Flint recorded from the processor
+         * that was sent outside Flint. `other` is a method Flint doesn't map. Value enum:
+         * "standard", "instant", "other". method.anyOf[1] (Value): string. Payouts Flint sends, by
+         * API, Dashboard or schedule, are always `standard`. `instant` appears only on a payout
+         * Flint recorded from the processor that was sent outside Flint. `other` is a method Flint
+         * doesn't map. Value enum: "standard", "instant", "other". method.anyOf[2] (Value): null.
+         * net_money (Optional): {@link MoneyValuePreviousAttributes} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. net_money.anyOf[2]
+         * (Value): null. original_payout (Optional): {@link
+         * ExpandedPayoutSummaryPreviousAttributes} or null. The payout this one reverses, inlined
+         * when you request expand=original_payout. null when expanded and original_payout_id is
+         * absent. Present only when `expand` includes `original_payout`; `null` when expanded and
+         * there is no related payout. original_payout.anyOf[1] (Value): {@link
+         * ExpandedPayoutSummaryPreviousAttributes}. original_payout.anyOf[2] (Value): null.
+         * original_payout_id (Optional): string or null. On a payout that reverses another payout,
+         * the payout it reverses. Present only when Flint has the matching original payout. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id.
+         * original_payout_id.anyOf[1] (Value): string. On a payout that reverses another payout,
+         * the payout it reverses. Present only when Flint has the matching original payout. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". original_payout_id.anyOf[2] (Value): null.
+         * payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummaryPreviousAttributes} or null. The payout destination,
+         * inlined when you request expand=payout_destination. null when expanded and
+         * payout_destination_id is absent. Present only when `expand` includes
+         * `payout_destination`; `null` when expanded and there is no related payout destination.
+         * payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummaryPreviousAttributes}. payout_destination.anyOf[2]
+         * (Value): null. payout_destination_id (Optional): string or null. Bank account or debit
+         * card used for the payout. Absent when Flint can't match your processor's destination to
+         * a payout destination. payout_destination_id.anyOf[1] (Value): string. Bank account or
+         * debit card used for the payout. Absent when Flint can't match your processor's
+         * destination to a payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+         * payout_destination_id.anyOf[2] (Value): null. payout_id (Optional): string or null.
+         * Stable identifier of the payout. payout_id.anyOf[1] (Value): string. Stable identifier
+         * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_id.anyOf[2] (Value):
+         * null. reversal_status (Optional): string or null. Whether Flint has pulled a paid payout
+         * back from your bank: none until the reversal completes, then reversed. A payout_reversal
+         * balance transaction returns the money, and status stays succeeded. Value enum: "none",
+         * "reversed". reversal_status.anyOf[1] (Value): string. Whether Flint has pulled a paid
+         * payout back from your bank: none until the reversal completes, then reversed. A
+         * payout_reversal balance transaction returns the money, and status stays succeeded. Value
+         * enum: "none", "reversed". reversal_status.anyOf[2] (Value): null. reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummaryPreviousAttributes} or null. The payout
+         * reversing this one, inlined when you request expand=reversed_by_payout. null when
+         * expanded and reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummaryPreviousAttributes}.
+         * reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional): string or
+         * null. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. reversed_by_payout_id.anyOf[1]
+         * (Value): string. The separate payout reversing this one, when Flint has the matching
+         * payout. Its presence does not mean the reversal has completed; read reversal_status. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". reversed_by_payout_id.anyOf[2] (Value): null.
+         * statement_descriptor (Optional): string or null. Text shown on your bank statement for
+         * the transfer, when one was set. statement_descriptor.anyOf[1] (Value): string. Text
+         * shown on your bank statement for the transfer, when one was set.
+         * statement_descriptor.anyOf[2] (Value): null. status (Optional): string or null. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". status.anyOf[1] (Value):
+         * string. Where the payout is: pending until it is sent, in_transit moving between Flint
+         * and your bank, then succeeded or failed. A succeeded payout can still become failed if
+         * the bank returns the transfer, and canceled means a manual payout was canceled while
+         * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+         * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
+         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
+         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
+         * which your bank can use to locate it. Its status says whether the number is pending,
+         * available, or unsupported, and value holds the number when Flint has it. Absent when
+         * Flint has no trace information. trace_id.anyOf[1] (Value): {@link
+         * PayoutTraceIDPreviousAttributes}. trace_id.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. When the payout last changed. updated_at.anyOf[1] (Value):
+         * string. When the payout last changed. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Amount moved between your bank and Flint. Always positive. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. anyOf[1] (Value): string. Expected settlement date of the
+             * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format:
+             * date. Example: "2026-08-02". anyOf[2] (Value): null.
+             */
+            "arrival_date"?: ((string) | (null));
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account". anyOf[1] (Value): string.
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account". anyOf[2] (Value): null.
+             */
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            /**
+             * When the payout was created. anyOf[1] (Value): string. When the payout was created.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * The user, API key, partner app, or other credential that created this payout through
+             * Flint. Absent for scheduled and platform-initiated payouts, payouts created outside
+             * Flint, and payouts created before Flint recorded creators. anyOf[1] (Value): {@link
+             * ResourceReferencePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "created_by"?: ((ResourceReferencePreviousAttributes) | (null));
+            /**
+             * ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength:
+             * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: ((string) | (null));
+            /**
+             * Description sent when the payout was created. Absent when there is none. anyOf[1]
+             * (Value): string. Description sent when the payout was created. Absent when there is
+             * none. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound". anyOf[1] (Value): string. Direction of the money movement.
+             * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover
+             * a negative Flint balance. Value enum: "outbound", "inbound". anyOf[2] (Value): null.
+             */
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed". anyOf[1] (Value): string. Flint-normalized
+             * payout failure code. Unknown provider values are returned as payout_failed. Value
+             * enum: "account_closed", "account_frozen", "bank_account_restricted",
+             * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+             * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+             * "incorrect_account_holder_address", "incorrect_account_holder_tax_id",
+             * "invalid_currency", "no_account", "unsupported_card", "payout_failed". anyOf[2]
+             * (Value): null.
+             */
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message. anyOf[1] (Value): string. Flint-authored payout failure message.
+             * This is stable explanatory text, not a raw provider message. anyOf[2] (Value): null.
+             */
+            "failure_message"?: ((string) | (null));
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable". anyOf[1] (Value): string. Whether the payout fee is estimated or
+             * final. not_applicable means no applicable fee status is known, including unmapped
+             * fee states. Value enum: "estimated", "final", "not_applicable". anyOf[2] (Value):
+             * null.
+             */
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             */
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            /**
+             * Merchant whose balance the payout changes. anyOf[1] (Value): string. Merchant whose
+             * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2]
+             * (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other". anyOf[1] (Value): string. Payouts Flint sends, by API, Dashboard or
+             * schedule, are always `standard`. `instant` appears only on a payout Flint recorded
+             * from the processor that was sent outside Flint. `other` is a method Flint doesn't
+             * map. Value enum: "standard", "instant", "other". anyOf[2] (Value): null.
+             */
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. anyOf[1] (Value): string. On a payout
+             * that reverses another payout, the payout it reverses. Present only when Flint has
+             * the matching original payout. A payout has at most one of original_payout_id and
+             * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value):
+             * null.
+             */
+            "original_payout_id"?: ((string) | (null));
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link
+             * ExpandedPayoutDestinationSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. anyOf[1] (Value): string. Bank
+             * account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". anyOf[2] (Value): null.
+             */
+            "payout_destination_id"?: ((string) | (null));
+            /**
+             * Stable identifier of the payout. anyOf[1] (Value): string. Stable identifier of the
+             * payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value): null.
+             */
+            "payout_id"?: ((string) | (null));
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed". anyOf[1] (Value):
+             * string. Whether Flint has pulled a paid payout back from your bank: none until the
+             * reversal completes, then reversed. A payout_reversal balance transaction returns the
+             * money, and status stays succeeded. Value enum: "none", "reversed". anyOf[2] (Value):
+             * null.
+             */
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummaryPreviousAttributes}. anyOf[2] (Value):
+             * null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. anyOf[1] (Value):
+             * string. The separate payout reversing this one, when Flint has the matching payout.
+             * Its presence does not mean the reversal has completed; read reversal_status. A
+             * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value): null.
+             */
+            "reversed_by_payout_id"?: ((string) | (null));
+            /**
+             * Text shown on your bank statement for the transfer, when one was set. anyOf[1]
+             * (Value): string. Text shown on your bank statement for the transfer, when one was
+             * set. anyOf[2] (Value): null.
+             */
+            "statement_descriptor"?: ((string) | (null));
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             * anyOf[1] (Value): string. Where the payout is: pending until it is sent, in_transit
+             * moving between Flint and your bank, then succeeded or failed. A succeeded payout can
+             * still become failed if the bank returns the transfer, and canceled means a manual
+             * payout was canceled while pending. Value enum: "pending", "in_transit", "succeeded",
+             * "failed", "canceled". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
+             * now. cancel is offered while an outbound payout is pending unless it was scheduled
+             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
+             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information.
+             * anyOf[1] (Value): {@link PayoutTraceIDPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            /**
+             * When the payout last changed. anyOf[1] (Value): string. When the payout last
+             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "payout.canceled". */
+    "event_type"?: "payout.canceled";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `payout.canceled` webhook payload for the `merchant` event source. Fields shared by merchant
+ * webhook payloads.
+ */
+export type PayoutCanceledMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount moved between
+     * your bank and Flint. Always positive. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.arrival_date (Optional): string. Expected settlement
+     * date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * Format: date. Example: "2026-08-02". object.balance_source_type (Required): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". object.created_at (Required): string. When the payout was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.created_by (Optional): {@link
+     * ResourceReference}. The user, API key, partner app, or other credential that created this
+     * payout through Flint. Absent for scheduled and platform-initiated payouts, payouts created
+     * outside Flint, and payouts created before Flint recorded creators. A reference to another
+     * resource by `resource_type` and `resource_id`. object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * object.description (Optional): string. Description sent when the payout was created. Absent
+     * when there is none. object.direction (Required): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound". object.external_reference_id
+     * (Optional): string. Caller-owned identifier for this resource in an external system.
+     * maxLength: 255. Example: "warehouse-1842". object.failure_code (Optional): string.
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". object.failure_message (Optional):
+     * string. Flint-authored payout failure message. This is stable explanatory text, not a raw
+     * provider message. object.fee_amount_status (Required): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable". object.fee_money
+     * (Required): {@link MoneyValue} or null. Fee for this payout, never negative. Payouts carry
+     * no fee, so this is 0 once your processor records the payout. `null` when your processor
+     * hasn't recorded the payout yet. object.fee_money.anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.fee_money.anyOf[2] (Value): null. object.idempotency_key (Optional): string or null.
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. object.initiated_by
+     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
+     * An outbound payout imported from your processor follows the processor: scheduled when it
+     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
+     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
+     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
+     * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+     * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.method
+     * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+     * `standard`. `instant` appears only on a payout Flint recorded from the processor that was
+     * sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+     * "instant", "other". object.net_money (Required): {@link MoneyValue} or null. Signed effect
+     * of this payout on your Flint balance. Negative for outbound payouts and positive for inbound
+     * payouts. `null` when your processor hasn't recorded the payout yet.
+     * object.net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. object.net_money.anyOf[2] (Value): null.
+     * object.original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this
+     * one reverses, inlined when you request expand=original_payout. null when expanded and
+     * original_payout_id is absent. Present only when `expand` includes `original_payout`; `null`
+     * when expanded and there is no related payout. object.original_payout.anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. object.original_payout.anyOf[2]
+     * (Value): null. object.original_payout_id (Optional): string. On a payout that reverses
+     * another payout, the payout it reverses. Present only when Flint has the matching original
+     * payout. A payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+     * "po_01KEZF7C00PXK8XREWJA6K4FGV". object.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you request
+     * expand=payout_destination. null when expanded and payout_destination_id is absent. Present
+     * only when `expand` includes `payout_destination`; `null` when expanded and there is no
+     * related payout destination. object.payout_destination.anyOf[1] (Value): {@link
+     * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type, bank
+     * name, last four digits, and status, returned when the destination is expanded.
+     * object.payout_destination.anyOf[2] (Value): null. object.payout_destination_id (Optional):
+     * string. Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.payout_id (Required): string. Stable identifier
+     * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.reversal_status (Required):
+     * string. Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed". object.reversed_by_payout
+     * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. object.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status, and
+     * arrival date, returned when the payout is expanded. object.reversed_by_payout.anyOf[2]
+     * (Value): null. object.reversed_by_payout_id (Optional): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * object.statement_descriptor (Optional): string. Text shown on your bank statement for the
+     * transfer, when one was set. object.status (Required): string. Where the payout is: pending
+     * until it is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
+     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
+     * can use to locate it. Its status says whether the number is pending, available, or
+     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
+     * information. A payout's bank trace ID, with whether it is pending, available, or
+     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". previous_attributes (Optional): object. Previous
+     * values of changed top-level fields in data.object, at this delivery's API version. Nested
+     * changes include the whole previous top-level value. A value is null when the field was
+     * absent before the change. Omitted when Flint did not record the previous state, including
+     * synthetic test events. previous_attributes.amount_money (Optional): {@link
+     * MoneyValuePreviousAttributes} or null. Amount moved between your bank and Flint. Always
+     * positive. previous_attributes.amount_money.anyOf[1] (Value): {@link
+     * MoneyValuePreviousAttributes}. previous_attributes.amount_money.anyOf[2] (Value): null.
+     * previous_attributes.arrival_date (Optional): string or null. Expected settlement date of the
+     * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * previous_attributes.arrival_date.anyOf[1] (Value): string. Expected settlement date of the
+     * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+     * Example: "2026-08-02". previous_attributes.arrival_date.anyOf[2] (Value): null.
+     * previous_attributes.balance_source_type (Optional): string or null. Balance source this
+     * payout draws from. Flint chooses the source when balance_source_type is omitted at create.
+     * Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". previous_attributes.balance_source_type.anyOf[1] (Value): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". previous_attributes.balance_source_type.anyOf[2] (Value): null.
+     * previous_attributes.created_at (Optional): string or null. When the payout was created.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the payout was created.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.created_by (Optional): {@link
+     * ResourceReferencePreviousAttributes} or null. The user, API key, partner app, or other
+     * credential that created this payout through Flint. Absent for scheduled and
+     * platform-initiated payouts, payouts created outside Flint, and payouts created before Flint
+     * recorded creators. previous_attributes.created_by.anyOf[1] (Value): {@link
+     * ResourceReferencePreviousAttributes}. previous_attributes.created_by.anyOf[2] (Value): null.
+     * previous_attributes.currency (Optional): string or null. ISO 4217 currency code.
+     * previous_attributes.currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
+     * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". previous_attributes.currency.anyOf[2]
+     * (Value): null. previous_attributes.description (Optional): string or null. Description sent
+     * when the payout was created. Absent when there is none.
+     * previous_attributes.description.anyOf[1] (Value): string. Description sent when the payout
+     * was created. Absent when there is none. previous_attributes.description.anyOf[2] (Value):
+     * null. previous_attributes.direction (Optional): string or null. Direction of the money
+     * movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to
+     * cover a negative Flint balance. Value enum: "outbound", "inbound".
+     * previous_attributes.direction.anyOf[1] (Value): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound".
+     * previous_attributes.direction.anyOf[2] (Value): null.
+     * previous_attributes.external_reference_id (Optional): string or null. Caller-owned
+     * identifier for this resource in an external system.
+     * previous_attributes.external_reference_id.anyOf[1] (Value): string. Caller-owned identifier
+     * for this resource in an external system. maxLength: 255. Example: "warehouse-1842".
+     * previous_attributes.external_reference_id.anyOf[2] (Value): null.
+     * previous_attributes.failure_code (Optional): string or null. Flint-normalized payout failure
+     * code. Unknown provider values are returned as payout_failed. Value enum: "account_closed",
+     * "account_frozen", "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+     * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+     * "incorrect_account_holder_name", "incorrect_account_holder_address",
+     * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+     * "payout_failed". previous_attributes.failure_code.anyOf[1] (Value): string. Flint-normalized
+     * payout failure code. Unknown provider values are returned as payout_failed. Value enum:
+     * "account_closed", "account_frozen", "bank_account_restricted", "bank_ownership_changed",
+     * "could_not_process", "debit_not_authorized", "declined", "insufficient_funds",
+     * "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". previous_attributes.failure_code.anyOf[2]
+     * (Value): null. previous_attributes.failure_message (Optional): string or null.
+     * Flint-authored payout failure message. This is stable explanatory text, not a raw provider
+     * message. previous_attributes.failure_message.anyOf[1] (Value): string. Flint-authored payout
+     * failure message. This is stable explanatory text, not a raw provider message.
+     * previous_attributes.failure_message.anyOf[2] (Value): null.
+     * previous_attributes.fee_amount_status (Optional): string or null. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     * previous_attributes.fee_amount_status.anyOf[1] (Value): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+     * previous_attributes.fee_amount_status.anyOf[2] (Value): null. previous_attributes.fee_money
+     * (Optional): {@link MoneyValuePreviousAttributes} or null. Fee for this payout, never
+     * negative. Payouts carry no fee, so this is 0 once your processor records the payout. `null`
+     * when your processor hasn't recorded the payout yet. previous_attributes.fee_money.anyOf[1]
+     * (Value): {@link MoneyValuePreviousAttributes}. previous_attributes.fee_money.anyOf[2]
+     * (Value): null. previous_attributes.idempotency_key (Optional): string or null. The
+     * Idempotency-Key of the request that created this resource. `null` when that request sent no
+     * key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource.
+     * previous_attributes.idempotency_key.anyOf[1] (Value): string. The Idempotency-Key of the
+     * request that created this resource. `null` when that request sent no key, Flint created the
+     * resource, the reader isn't the caller that created it (another app install, a buyer, or the
+     * merchant reading an app's or buyer's record), or the caller that created an older record is
+     * unknown. Filter its list with `idempotency_key` to find it. Recorded payloads, including
+     * replayed responses and webhook events, can return `null`. To find a key that a replay
+     * returns as `null`, read the resource. previous_attributes.idempotency_key.anyOf[2] (Value):
+     * null. previous_attributes.initiated_by (Optional): string or null. What started the payout.
+     * Inbound payouts are always platform initiated. An outbound payout imported from your
+     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
+     * manual. Only scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+     * "other". previous_attributes.initiated_by.anyOf[1] (Value): string. What started the payout.
+     * Inbound payouts are always platform initiated. An outbound payout imported from your
+     * processor follows the processor: scheduled when it sent the payout automatically, otherwise
+     * manual. Only scheduled outbound payouts list their balance transactions through GET
+     * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+     * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+     * "other". previous_attributes.initiated_by.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Merchant whose balance the
+     * payout changes. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
+     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
+     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
+     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.method (Optional): string or null. Payouts Flint sends, by API,
+     * Dashboard or schedule, are always `standard`. `instant` appears only on a payout Flint
+     * recorded from the processor that was sent outside Flint. `other` is a method Flint doesn't
+     * map. Value enum: "standard", "instant", "other". previous_attributes.method.anyOf[1]
+     * (Value): string. Payouts Flint sends, by API, Dashboard or schedule, are always `standard`.
+     * `instant` appears only on a payout Flint recorded from the processor that was sent outside
+     * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant", "other".
+     * previous_attributes.method.anyOf[2] (Value): null. previous_attributes.net_money (Optional):
+     * {@link MoneyValuePreviousAttributes} or null. Signed effect of this payout on your Flint
+     * balance. Negative for outbound payouts and positive for inbound payouts. `null` when your
+     * processor hasn't recorded the payout yet. previous_attributes.net_money.anyOf[1] (Value):
+     * {@link MoneyValuePreviousAttributes}. previous_attributes.net_money.anyOf[2] (Value): null.
+     * previous_attributes.original_payout (Optional): {@link
+     * ExpandedPayoutSummaryPreviousAttributes} or null. The payout this one reverses, inlined when
+     * you request expand=original_payout. null when expanded and original_payout_id is absent.
+     * Present only when `expand` includes `original_payout`; `null` when expanded and there is no
+     * related payout. previous_attributes.original_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummaryPreviousAttributes}. previous_attributes.original_payout.anyOf[2]
+     * (Value): null. previous_attributes.original_payout_id (Optional): string or null. On a
+     * payout that reverses another payout, the payout it reverses. Present only when Flint has the
+     * matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. previous_attributes.original_payout_id.anyOf[1] (Value): string. On a
+     * payout that reverses another payout, the payout it reverses. Present only when Flint has the
+     * matching original payout. A payout has at most one of original_payout_id and
+     * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * previous_attributes.original_payout_id.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummaryPreviousAttributes} or null. The payout destination, inlined
+     * when you request expand=payout_destination. null when expanded and payout_destination_id is
+     * absent. Present only when `expand` includes `payout_destination`; `null` when expanded and
+     * there is no related payout destination. previous_attributes.payout_destination.anyOf[1]
+     * (Value): {@link ExpandedPayoutDestinationSummaryPreviousAttributes}.
+     * previous_attributes.payout_destination.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination_id (Optional): string or null. Bank account or debit
+     * card used for the payout. Absent when Flint can't match your processor's destination to a
+     * payout destination. previous_attributes.payout_destination_id.anyOf[1] (Value): string. Bank
+     * account or debit card used for the payout. Absent when Flint can't match your processor's
+     * destination to a payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+     * previous_attributes.payout_destination_id.anyOf[2] (Value): null.
+     * previous_attributes.payout_id (Optional): string or null. Stable identifier of the payout.
+     * previous_attributes.payout_id.anyOf[1] (Value): string. Stable identifier of the payout.
+     * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". previous_attributes.payout_id.anyOf[2] (Value):
+     * null. previous_attributes.reversal_status (Optional): string or null. Whether Flint has
+     * pulled a paid payout back from your bank: none until the reversal completes, then reversed.
+     * A payout_reversal balance transaction returns the money, and status stays succeeded. Value
+     * enum: "none", "reversed". previous_attributes.reversal_status.anyOf[1] (Value): string.
+     * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed".
+     * previous_attributes.reversal_status.anyOf[2] (Value): null.
+     * previous_attributes.reversed_by_payout (Optional): {@link
+     * ExpandedPayoutSummaryPreviousAttributes} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. previous_attributes.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummaryPreviousAttributes}. previous_attributes.reversed_by_payout.anyOf[2]
+     * (Value): null. previous_attributes.reversed_by_payout_id (Optional): string or null. The
+     * separate payout reversing this one, when Flint has the matching payout. Its presence does
+     * not mean the reversal has completed; read reversal_status. A payout has at most one of
+     * original_payout_id and reversed_by_payout_id.
+     * previous_attributes.reversed_by_payout_id.anyOf[1] (Value): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * previous_attributes.reversed_by_payout_id.anyOf[2] (Value): null.
+     * previous_attributes.statement_descriptor (Optional): string or null. Text shown on your bank
+     * statement for the transfer, when one was set.
+     * previous_attributes.statement_descriptor.anyOf[1] (Value): string. Text shown on your bank
+     * statement for the transfer, when one was set.
+     * previous_attributes.statement_descriptor.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Where the payout is: pending until it is sent, in_transit moving
+     * between Flint and your bank, then succeeded or failed. A succeeded payout can still become
+     * failed if the bank returns the transfer, and canceled means a manual payout was canceled
+     * while pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+     * previous_attributes.status.anyOf[1] (Value): string. Where the payout is: pending until it
+     * is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.supported_actions (Optional): Array of string or null. Lifecycle actions
+     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+     * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+     * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
+     * previous_attributes.supported_actions.anyOf[2] (Value): null. previous_attributes.trace_id
+     * (Optional): {@link PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the
+     * transfer, which your bank can use to locate it. Its status says whether the number is
+     * pending, available, or unsupported, and value holds the number when Flint has it. Absent
+     * when Flint has no trace information. previous_attributes.trace_id.anyOf[1] (Value): {@link
+     * PayoutTraceIDPreviousAttributes}. previous_attributes.trace_id.anyOf[2] (Value): null.
+     * previous_attributes.updated_at (Optional): string or null. When the payout last changed.
+     * previous_attributes.updated_at.anyOf[1] (Value): string. When the payout last changed.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2]
+     * (Value): null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount moved between your bank and Flint.
+         * Always positive. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. arrival_date (Optional): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". balance_source_type (Required): string. Balance source this
+         * payout draws from. Flint chooses the source when balance_source_type is omitted at
+         * create. Clients must accept source types added in future releases. Value enum: "card",
+         * "bank_account". created_at (Required): string. When the payout was created. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". created_by (Optional): {@link
+         * ResourceReference}. The user, API key, partner app, or other credential that created
+         * this payout through Flint. Absent for scheduled and platform-initiated payouts, payouts
+         * created outside Flint, and payouts created before Flint recorded creators. A reference
+         * to another resource by `resource_type` and `resource_id`. currency (Required): string.
+         * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * description (Optional): string. Description sent when the payout was created. Absent
+         * when there is none. direction (Required): string. Direction of the money movement.
+         * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+         * negative Flint balance. Value enum: "outbound", "inbound". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". failure_code (Optional): string.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_message (Optional): string. Flint-authored payout failure
+         * message. This is stable explanatory text, not a raw provider message. fee_amount_status
+         * (Required): string. Whether the payout fee is estimated or final. not_applicable means
+         * no applicable fee status is known, including unmapped fee states. Value enum:
+         * "estimated", "final", "not_applicable". fee_money (Required): {@link MoneyValue} or
+         * null. Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+         * processor records the payout. `null` when your processor hasn't recorded the payout yet.
+         * fee_money.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. fee_money.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. initiated_by (Required): string. What
+         * started the payout. Inbound payouts are always platform initiated. An outbound payout
+         * imported from your processor follows the processor: scheduled when it sent the payout
+         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
+         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
+         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
+         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
+         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them. method
+         * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+         * `standard`. `instant` appears only on a payout Flint recorded from the processor that
+         * was sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+         * "instant", "other". net_money (Required): {@link MoneyValue} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. net_money.anyOf[2] (Value): null.
+         * original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this one
+         * reverses, inlined when you request expand=original_payout. null when expanded and
+         * original_payout_id is absent. Present only when `expand` includes `original_payout`;
+         * `null` when expanded and there is no related payout. original_payout.anyOf[1] (Value):
+         * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method,
+         * status, and arrival date, returned when the payout is expanded. original_payout.anyOf[2]
+         * (Value): null. original_payout_id (Optional): string. On a payout that reverses another
+         * payout, the payout it reverses. Present only when Flint has the matching original
+         * payout. A payout has at most one of original_payout_id and reversed_by_payout_id.
+         * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you
+         * request expand=payout_destination. null when expanded and payout_destination_id is
+         * absent. Present only when `expand` includes `payout_destination`; `null` when expanded
+         * and there is no related payout destination. payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type,
+         * bank name, last four digits, and status, returned when the destination is expanded.
+         * payout_destination.anyOf[2] (Value): null. payout_destination_id (Optional): string.
+         * Bank account or debit card used for the payout. Absent when Flint can't match your
+         * processor's destination to a payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_id (Required): string. Stable identifier of
+         * the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". reversal_status (Required):
+         * string. Whether Flint has pulled a paid payout back from your bank: none until the
+         * reversal completes, then reversed. A payout_reversal balance transaction returns the
+         * money, and status stays succeeded. Value enum: "none", "reversed". reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one,
+         * inlined when you request expand=reversed_by_payout. null when expanded and
+         * reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary
+         * fields, including amount, method, status, and arrival date, returned when the payout is
+         * expanded. reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional):
+         * string. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". statement_descriptor (Optional): string. Text shown on
+         * your bank statement for the transfer, when one was set. status (Required): string. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
+         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
+         * while an outbound payout is pending unless it was scheduled automatically. Inbound
+         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
+         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
+         * the transfer, which your bank can use to locate it. Its status says whether the number
+         * is pending, available, or unsupported, and value holds the number when Flint has it.
+         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
+         * pending, available, or unsupported. updated_at (Required): string. When the payout last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount moved between your bank and Flint. Always positive. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. Format: date. Example: "2026-08-02".
+             */
+            "arrival_date"?: string;
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account".
+             */
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * The user, API key, partner app, or other credential that created this payout through
+             * Flint. Absent for scheduled and platform-initiated payouts, payouts created outside
+             * Flint, and payouts created before Flint recorded creators. A reference to another
+             * resource by `resource_type` and `resource_id`.
+             */
+            "created_by"?: ResourceReference;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /** Description sent when the payout was created. Absent when there is none. */
+            "description"?: string;
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound".
+             */
+            "direction": "outbound" | "inbound" | (string & {});
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed".
+             */
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message.
+             */
+            "failure_message"?: string;
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable".
+             */
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "fee_money": ((MoneyValue) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other".
+             */
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            /**
+             * Merchant whose balance the payout changes. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other".
+             */
+            "method": "standard" | "instant" | "other" | (string & {});
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "net_money": ((MoneyValue) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummary}. A payout's summary fields, including amount,
+             * method, status, and arrival date, returned when the payout is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "original_payout_id"?: string;
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout
+             * destination's summary fields, such as type, bank name, last four digits, and status,
+             * returned when the destination is expanded. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id"?: string;
+            /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+            "payout_id": string;
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed".
+             */
+            "reversal_status": "none" | "reversed" | (string & {});
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary fields,
+             * including amount, method, status, and arrival date, returned when the payout is
+             * expanded. anyOf[2] (Value): null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "reversed_by_payout_id"?: string;
+            /** Text shown on your bank statement for the transfer, when one was set. */
+            "statement_descriptor"?: string;
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             */
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             */
+            "supported_actions": Array<"cancel" | (string & {})>;
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information. A
+             * payout's bank trace ID, with whether it is pending, available, or unsupported.
+             */
+            "trace_id"?: PayoutTraceID;
+            /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. amount_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Amount moved between your bank and Flint. Always
+         * positive. amount_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}.
+         * amount_money.anyOf[2] (Value): null. arrival_date (Optional): string or null. Expected
+         * settlement date of the transfer, in YYYY-MM-DD format using the UTC date of the expected
+         * arrival. arrival_date.anyOf[1] (Value): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". arrival_date.anyOf[2] (Value): null. balance_source_type
+         * (Optional): string or null. Balance source this payout draws from. Flint chooses the
+         * source when balance_source_type is omitted at create. Clients must accept source types
+         * added in future releases. Value enum: "card", "bank_account".
+         * balance_source_type.anyOf[1] (Value): string. Balance source this payout draws from.
+         * Flint chooses the source when balance_source_type is omitted at create. Clients must
+         * accept source types added in future releases. Value enum: "card", "bank_account".
+         * balance_source_type.anyOf[2] (Value): null. created_at (Optional): string or null. When
+         * the payout was created. created_at.anyOf[1] (Value): string. When the payout was
+         * created. Format: date-time. Example: "2026-08-02T16:00:00Z". created_at.anyOf[2]
+         * (Value): null. created_by (Optional): {@link ResourceReferencePreviousAttributes} or
+         * null. The user, API key, partner app, or other credential that created this payout
+         * through Flint. Absent for scheduled and platform-initiated payouts, payouts created
+         * outside Flint, and payouts created before Flint recorded creators. created_by.anyOf[1]
+         * (Value): {@link ResourceReferencePreviousAttributes}. created_by.anyOf[2] (Value): null.
+         * currency (Optional): string or null. ISO 4217 currency code. currency.anyOf[1] (Value):
+         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         * Example: "USD". currency.anyOf[2] (Value): null. description (Optional): string or null.
+         * Description sent when the payout was created. Absent when there is none.
+         * description.anyOf[1] (Value): string. Description sent when the payout was created.
+         * Absent when there is none. description.anyOf[2] (Value): null. direction (Optional):
+         * string or null. Direction of the money movement. Outbound payouts deposit funds in your
+         * bank; inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+         * "outbound", "inbound". direction.anyOf[1] (Value): string. Direction of the money
+         * movement. Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to
+         * cover a negative Flint balance. Value enum: "outbound", "inbound". direction.anyOf[2]
+         * (Value): null. external_reference_id (Optional): string or null. Caller-owned identifier
+         * for this resource in an external system. external_reference_id.anyOf[1] (Value): string.
+         * Caller-owned identifier for this resource in an external system. maxLength: 255.
+         * Example: "warehouse-1842". external_reference_id.anyOf[2] (Value): null. failure_code
+         * (Optional): string or null. Flint-normalized payout failure code. Unknown provider
+         * values are returned as payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_code.anyOf[1] (Value): string. Flint-normalized payout failure
+         * code. Unknown provider values are returned as payout_failed. Value enum:
+         * "account_closed", "account_frozen", "bank_account_restricted", "bank_ownership_changed",
+         * "could_not_process", "debit_not_authorized", "declined", "insufficient_funds",
+         * "invalid_account_number", "incorrect_account_holder_name",
+         * "incorrect_account_holder_address", "incorrect_account_holder_tax_id",
+         * "invalid_currency", "no_account", "unsupported_card", "payout_failed".
+         * failure_code.anyOf[2] (Value): null. failure_message (Optional): string or null.
+         * Flint-authored payout failure message. This is stable explanatory text, not a raw
+         * provider message. failure_message.anyOf[1] (Value): string. Flint-authored payout
+         * failure message. This is stable explanatory text, not a raw provider message.
+         * failure_message.anyOf[2] (Value): null. fee_amount_status (Optional): string or null.
+         * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+         * status is known, including unmapped fee states. Value enum: "estimated", "final",
+         * "not_applicable". fee_amount_status.anyOf[1] (Value): string. Whether the payout fee is
+         * estimated or final. not_applicable means no applicable fee status is known, including
+         * unmapped fee states. Value enum: "estimated", "final", "not_applicable".
+         * fee_amount_status.anyOf[2] (Value): null. fee_money (Optional): {@link
+         * MoneyValuePreviousAttributes} or null. Fee for this payout, never negative. Payouts
+         * carry no fee, so this is 0 once your processor records the payout. `null` when your
+         * processor hasn't recorded the payout yet. fee_money.anyOf[1] (Value): {@link
+         * MoneyValuePreviousAttributes}. fee_money.anyOf[2] (Value): null. idempotency_key
+         * (Optional): string or null. The Idempotency-Key of the request that created this
+         * resource. `null` when that request sent no key, Flint created the resource, the reader
+         * isn't the caller that created it (another app install, a buyer, or the merchant reading
+         * an app's or buyer's record), or the caller that created an older record is unknown.
+         * Filter its list with `idempotency_key` to find it. Recorded payloads, including replayed
+         * responses and webhook events, can return `null`. To find a key that a replay returns as
+         * `null`, read the resource. idempotency_key.anyOf[1] (Value): string. The Idempotency-Key
+         * of the request that created this resource. `null` when that request sent no key, Flint
+         * created the resource, the reader isn't the caller that created it (another app install,
+         * a buyer, or the merchant reading an app's or buyer's record), or the caller that created
+         * an older record is unknown. Filter its list with `idempotency_key` to find it. Recorded
+         * payloads, including replayed responses and webhook events, can return `null`. To find a
+         * key that a replay returns as `null`, read the resource. idempotency_key.anyOf[2]
+         * (Value): null. initiated_by (Optional): string or null. What started the payout. Inbound
+         * payouts are always platform initiated. An outbound payout imported from your processor
+         * follows the processor: scheduled when it sent the payout automatically, otherwise
+         * manual. Only scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+         * "other". initiated_by.anyOf[1] (Value): string. What started the payout. Inbound payouts
+         * are always platform initiated. An outbound payout imported from your processor follows
+         * the processor: scheduled when it sent the payout automatically, otherwise manual. Only
+         * scheduled outbound payouts list their balance transactions through GET
+         * /v1/balance-transactions?payout_id=; other payouts return 409 with reason not_itemized.
+         * Unmapped sources are returned as other. Value enum: "manual", "scheduled", "platform",
+         * "other". initiated_by.anyOf[2] (Value): null. merchant_id (Optional): string or null.
+         * Merchant whose balance the payout changes. merchant_id.anyOf[1] (Value): string.
+         * Merchant whose balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+         * merchant_id.anyOf[2] (Value): null. metadata (Optional): {@link MetadataMap} or null.
+         * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+         * reserved for Flint, are not returned, and cannot be written through the public API.
+         * metadata.anyOf[1] (Value): {@link MetadataMap}. metadata.anyOf[2] (Value): null. method
+         * (Optional): string or null. Payouts Flint sends, by API, Dashboard or schedule, are
+         * always `standard`. `instant` appears only on a payout Flint recorded from the processor
+         * that was sent outside Flint. `other` is a method Flint doesn't map. Value enum:
+         * "standard", "instant", "other". method.anyOf[1] (Value): string. Payouts Flint sends, by
+         * API, Dashboard or schedule, are always `standard`. `instant` appears only on a payout
+         * Flint recorded from the processor that was sent outside Flint. `other` is a method Flint
+         * doesn't map. Value enum: "standard", "instant", "other". method.anyOf[2] (Value): null.
+         * net_money (Optional): {@link MoneyValuePreviousAttributes} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. net_money.anyOf[2]
+         * (Value): null. original_payout (Optional): {@link
+         * ExpandedPayoutSummaryPreviousAttributes} or null. The payout this one reverses, inlined
+         * when you request expand=original_payout. null when expanded and original_payout_id is
+         * absent. Present only when `expand` includes `original_payout`; `null` when expanded and
+         * there is no related payout. original_payout.anyOf[1] (Value): {@link
+         * ExpandedPayoutSummaryPreviousAttributes}. original_payout.anyOf[2] (Value): null.
+         * original_payout_id (Optional): string or null. On a payout that reverses another payout,
+         * the payout it reverses. Present only when Flint has the matching original payout. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id.
+         * original_payout_id.anyOf[1] (Value): string. On a payout that reverses another payout,
+         * the payout it reverses. Present only when Flint has the matching original payout. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". original_payout_id.anyOf[2] (Value): null.
+         * payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummaryPreviousAttributes} or null. The payout destination,
+         * inlined when you request expand=payout_destination. null when expanded and
+         * payout_destination_id is absent. Present only when `expand` includes
+         * `payout_destination`; `null` when expanded and there is no related payout destination.
+         * payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummaryPreviousAttributes}. payout_destination.anyOf[2]
+         * (Value): null. payout_destination_id (Optional): string or null. Bank account or debit
+         * card used for the payout. Absent when Flint can't match your processor's destination to
+         * a payout destination. payout_destination_id.anyOf[1] (Value): string. Bank account or
+         * debit card used for the payout. Absent when Flint can't match your processor's
+         * destination to a payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+         * payout_destination_id.anyOf[2] (Value): null. payout_id (Optional): string or null.
+         * Stable identifier of the payout. payout_id.anyOf[1] (Value): string. Stable identifier
+         * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_id.anyOf[2] (Value):
+         * null. reversal_status (Optional): string or null. Whether Flint has pulled a paid payout
+         * back from your bank: none until the reversal completes, then reversed. A payout_reversal
+         * balance transaction returns the money, and status stays succeeded. Value enum: "none",
+         * "reversed". reversal_status.anyOf[1] (Value): string. Whether Flint has pulled a paid
+         * payout back from your bank: none until the reversal completes, then reversed. A
+         * payout_reversal balance transaction returns the money, and status stays succeeded. Value
+         * enum: "none", "reversed". reversal_status.anyOf[2] (Value): null. reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummaryPreviousAttributes} or null. The payout
+         * reversing this one, inlined when you request expand=reversed_by_payout. null when
+         * expanded and reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummaryPreviousAttributes}.
+         * reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional): string or
+         * null. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. reversed_by_payout_id.anyOf[1]
+         * (Value): string. The separate payout reversing this one, when Flint has the matching
+         * payout. Its presence does not mean the reversal has completed; read reversal_status. A
+         * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". reversed_by_payout_id.anyOf[2] (Value): null.
+         * statement_descriptor (Optional): string or null. Text shown on your bank statement for
+         * the transfer, when one was set. statement_descriptor.anyOf[1] (Value): string. Text
+         * shown on your bank statement for the transfer, when one was set.
+         * statement_descriptor.anyOf[2] (Value): null. status (Optional): string or null. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". status.anyOf[1] (Value):
+         * string. Where the payout is: pending until it is sent, in_transit moving between Flint
+         * and your bank, then succeeded or failed. A succeeded payout can still become failed if
+         * the bank returns the transfer, and canceled means a manual payout was canceled while
+         * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+         * status.anyOf[2] (Value): null. supported_actions (Optional): Array of string or null.
+         * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+         * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+         * enum: "cancel". supported_actions.anyOf[1] (Value): Array of string. Lifecycle actions
+         * Flint accepts now. cancel is offered while an outbound payout is pending unless it was
+         * scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+         * supported_actions.anyOf[1][] (Value): string. Value enum: "cancel".
+         * supported_actions.anyOf[2] (Value): null. trace_id (Optional): {@link
+         * PayoutTraceIDPreviousAttributes} or null. The bank's trace number for the transfer,
+         * which your bank can use to locate it. Its status says whether the number is pending,
+         * available, or unsupported, and value holds the number when Flint has it. Absent when
+         * Flint has no trace information. trace_id.anyOf[1] (Value): {@link
+         * PayoutTraceIDPreviousAttributes}. trace_id.anyOf[2] (Value): null. updated_at
+         * (Optional): string or null. When the payout last changed. updated_at.anyOf[1] (Value):
+         * string. When the payout last changed. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Amount moved between your bank and Flint. Always positive. anyOf[1] (Value): {@link
+             * MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "amount_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. anyOf[1] (Value): string. Expected settlement date of the
+             * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format:
+             * date. Example: "2026-08-02". anyOf[2] (Value): null.
+             */
+            "arrival_date"?: ((string) | (null));
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account". anyOf[1] (Value): string.
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account". anyOf[2] (Value): null.
+             */
+            "balance_source_type"?: (("card" | "bank_account" | (string & {})) | (null));
+            /**
+             * When the payout was created. anyOf[1] (Value): string. When the payout was created.
+             * Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * The user, API key, partner app, or other credential that created this payout through
+             * Flint. Absent for scheduled and platform-initiated payouts, payouts created outside
+             * Flint, and payouts created before Flint recorded creators. anyOf[1] (Value): {@link
+             * ResourceReferencePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "created_by"?: ((ResourceReferencePreviousAttributes) | (null));
+            /**
+             * ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength:
+             * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: ((string) | (null));
+            /**
+             * Description sent when the payout was created. Absent when there is none. anyOf[1]
+             * (Value): string. Description sent when the payout was created. Absent when there is
+             * none. anyOf[2] (Value): null.
+             */
+            "description"?: ((string) | (null));
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound". anyOf[1] (Value): string. Direction of the money movement.
+             * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover
+             * a negative Flint balance. Value enum: "outbound", "inbound". anyOf[2] (Value): null.
+             */
+            "direction"?: (("outbound" | "inbound" | (string & {})) | (null));
+            /**
+             * Caller-owned identifier for this resource in an external system. anyOf[1] (Value):
+             * string. Caller-owned identifier for this resource in an external system. maxLength:
+             * 255. Example: "warehouse-1842". anyOf[2] (Value): null.
+             */
+            "external_reference_id"?: ((string) | (null));
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed". anyOf[1] (Value): string. Flint-normalized
+             * payout failure code. Unknown provider values are returned as payout_failed. Value
+             * enum: "account_closed", "account_frozen", "bank_account_restricted",
+             * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+             * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+             * "incorrect_account_holder_address", "incorrect_account_holder_tax_id",
+             * "invalid_currency", "no_account", "unsupported_card", "payout_failed". anyOf[2]
+             * (Value): null.
+             */
+            "failure_code"?: (("account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {}))
+                | (null));
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message. anyOf[1] (Value): string. Flint-authored payout failure message.
+             * This is stable explanatory text, not a raw provider message. anyOf[2] (Value): null.
+             */
+            "failure_message"?: ((string) | (null));
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable". anyOf[1] (Value): string. Whether the payout fee is estimated or
+             * final. not_applicable means no applicable fee status is known, including unmapped
+             * fee states. Value enum: "estimated", "final", "not_applicable". anyOf[2] (Value):
+             * null.
+             */
+            "fee_amount_status"?: (("estimated" | "final" | "not_applicable" | (string & {})) | (null));
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "fee_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource. anyOf[1] (Value): string. The Idempotency-Key of the
+             * request that created this resource. `null` when that request sent no key, Flint
+             * created the resource, the reader isn't the caller that created it (another app
+             * install, a buyer, or the merchant reading an app's or buyer's record), or the caller
+             * that created an older record is unknown. Filter its list with `idempotency_key` to
+             * find it. Recorded payloads, including replayed responses and webhook events, can
+             * return `null`. To find a key that a replay returns as `null`, read the resource.
+             * anyOf[2] (Value): null.
+             */
+            "idempotency_key"?: ((string) | (null));
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other". anyOf[1] (Value): string.
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other". anyOf[2] (Value): null.
+             */
+            "initiated_by"?: (("manual" | "scheduled" | "platform" | "other" | (string & {})) | (null));
+            /**
+             * Merchant whose balance the payout changes. anyOf[1] (Value): string. Merchant whose
+             * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2]
+             * (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other". anyOf[1] (Value): string. Payouts Flint sends, by API, Dashboard or
+             * schedule, are always `standard`. `instant` appears only on a payout Flint recorded
+             * from the processor that was sent outside Flint. `other` is a method Flint doesn't
+             * map. Value enum: "standard", "instant", "other". anyOf[2] (Value): null.
+             */
+            "method"?: (("standard" | "instant" | "other" | (string & {})) | (null));
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValuePreviousAttributes}. anyOf[2]
+             * (Value): null.
+             */
+            "net_money"?: ((MoneyValuePreviousAttributes) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. anyOf[1] (Value): string. On a payout
+             * that reverses another payout, the payout it reverses. Present only when Flint has
+             * the matching original payout. A payout has at most one of original_payout_id and
+             * reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value):
+             * null.
+             */
+            "original_payout_id"?: ((string) | (null));
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link
+             * ExpandedPayoutDestinationSummaryPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummaryPreviousAttributes) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. anyOf[1] (Value): string. Bank
+             * account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". anyOf[2] (Value): null.
+             */
+            "payout_destination_id"?: ((string) | (null));
+            /**
+             * Stable identifier of the payout. anyOf[1] (Value): string. Stable identifier of the
+             * payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value): null.
+             */
+            "payout_id"?: ((string) | (null));
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed". anyOf[1] (Value):
+             * string. Whether Flint has pulled a paid payout back from your bank: none until the
+             * reversal completes, then reversed. A payout_reversal balance transaction returns the
+             * money, and status stays succeeded. Value enum: "none", "reversed". anyOf[2] (Value):
+             * null.
+             */
+            "reversal_status"?: (("none" | "reversed" | (string & {})) | (null));
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummaryPreviousAttributes}. anyOf[2] (Value):
+             * null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummaryPreviousAttributes) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. anyOf[1] (Value):
+             * string. The separate payout reversing this one, when Flint has the matching payout.
+             * Its presence does not mean the reversal has completed; read reversal_status. A
+             * payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV". anyOf[2] (Value): null.
+             */
+            "reversed_by_payout_id"?: ((string) | (null));
+            /**
+             * Text shown on your bank statement for the transfer, when one was set. anyOf[1]
+             * (Value): string. Text shown on your bank statement for the transfer, when one was
+             * set. anyOf[2] (Value): null.
+             */
+            "statement_descriptor"?: ((string) | (null));
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             * anyOf[1] (Value): string. Where the payout is: pending until it is sent, in_transit
+             * moving between Flint and your bank, then succeeded or failed. A succeeded payout can
+             * still become failed if the bank returns the transfer, and canceled means a manual
+             * payout was canceled while pending. Value enum: "pending", "in_transit", "succeeded",
+             * "failed", "canceled". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {})) | (null));
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". anyOf[1] (Value): Array of string. Lifecycle actions Flint accepts
+             * now. cancel is offered while an outbound payout is pending unless it was scheduled
+             * automatically. Inbound payouts offer no actions. [] enum: "cancel". anyOf[1][]
+             * (Value): string. Value enum: "cancel". anyOf[2] (Value): null.
+             */
+            "supported_actions"?: ((Array<"cancel" | (string & {})>) | (null));
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information.
+             * anyOf[1] (Value): {@link PayoutTraceIDPreviousAttributes}. anyOf[2] (Value): null.
+             */
+            "trace_id"?: ((PayoutTraceIDPreviousAttributes) | (null));
+            /**
+             * When the payout last changed. anyOf[1] (Value): string. When the payout last
+             * changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "updated_at"?: ((string) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "payout.canceled". */
+    "event_type"?: "payout.canceled";
+});
+export type PayoutCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "created_by"?: ResourceReference;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "payout.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "amount_money": MoneyValue;
+            "arrival_date"?: string;
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            "created_at": string;
+            "created_by"?: ResourceReference;
+            "currency": string;
+            "description"?: string;
+            "direction": "outbound" | "inbound" | (string & {});
+            "external_reference_id"?: string;
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            "failure_message"?: string;
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            "fee_money": ((MoneyValue) | (null));
+            "idempotency_key"?: string | null;
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "method": "standard" | "instant" | "other" | (string & {});
+            "net_money": ((MoneyValue) | (null));
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            "original_payout_id"?: string;
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            "payout_destination_id"?: string;
+            "payout_id": string;
+            "reversal_status": "none" | "reversed" | (string & {});
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            "reversed_by_payout_id"?: string;
+            "statement_descriptor"?: string;
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            "supported_actions": Array<"cancel" | (string & {})>;
+            "trace_id"?: PayoutTraceID;
+            "updated_at": string;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "payout.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "payout.created";
+});
+/**
+ * The `payout.created` webhook payload for the `installed_merchants` event source. Fields shared
+ * by partner webhook payloads.
+ */
+export type PayoutCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount moved between
+     * your bank and Flint. Always positive. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.arrival_date (Optional): string. Expected settlement
+     * date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * Format: date. Example: "2026-08-02". object.balance_source_type (Required): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". object.created_at (Required): string. When the payout was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.created_by (Optional): {@link
+     * ResourceReference}. The user, API key, partner app, or other credential that created this
+     * payout through Flint. Absent for scheduled and platform-initiated payouts, payouts created
+     * outside Flint, and payouts created before Flint recorded creators. A reference to another
+     * resource by `resource_type` and `resource_id`. object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * object.description (Optional): string. Description sent when the payout was created. Absent
+     * when there is none. object.direction (Required): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound". object.external_reference_id
+     * (Optional): string. Caller-owned identifier for this resource in an external system.
+     * maxLength: 255. Example: "warehouse-1842". object.failure_code (Optional): string.
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". object.failure_message (Optional):
+     * string. Flint-authored payout failure message. This is stable explanatory text, not a raw
+     * provider message. object.fee_amount_status (Required): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable". object.fee_money
+     * (Required): {@link MoneyValue} or null. Fee for this payout, never negative. Payouts carry
+     * no fee, so this is 0 once your processor records the payout. `null` when your processor
+     * hasn't recorded the payout yet. object.fee_money.anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.fee_money.anyOf[2] (Value): null. object.idempotency_key (Optional): string or null.
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. object.initiated_by
+     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
+     * An outbound payout imported from your processor follows the processor: scheduled when it
+     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
+     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
+     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
+     * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+     * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.method
+     * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+     * `standard`. `instant` appears only on a payout Flint recorded from the processor that was
+     * sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+     * "instant", "other". object.net_money (Required): {@link MoneyValue} or null. Signed effect
+     * of this payout on your Flint balance. Negative for outbound payouts and positive for inbound
+     * payouts. `null` when your processor hasn't recorded the payout yet.
+     * object.net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. object.net_money.anyOf[2] (Value): null.
+     * object.original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this
+     * one reverses, inlined when you request expand=original_payout. null when expanded and
+     * original_payout_id is absent. Present only when `expand` includes `original_payout`; `null`
+     * when expanded and there is no related payout. object.original_payout.anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. object.original_payout.anyOf[2]
+     * (Value): null. object.original_payout_id (Optional): string. On a payout that reverses
+     * another payout, the payout it reverses. Present only when Flint has the matching original
+     * payout. A payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+     * "po_01KEZF7C00PXK8XREWJA6K4FGV". object.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you request
+     * expand=payout_destination. null when expanded and payout_destination_id is absent. Present
+     * only when `expand` includes `payout_destination`; `null` when expanded and there is no
+     * related payout destination. object.payout_destination.anyOf[1] (Value): {@link
+     * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type, bank
+     * name, last four digits, and status, returned when the destination is expanded.
+     * object.payout_destination.anyOf[2] (Value): null. object.payout_destination_id (Optional):
+     * string. Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.payout_id (Required): string. Stable identifier
+     * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.reversal_status (Required):
+     * string. Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed". object.reversed_by_payout
+     * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. object.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status, and
+     * arrival date, returned when the payout is expanded. object.reversed_by_payout.anyOf[2]
+     * (Value): null. object.reversed_by_payout_id (Optional): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * object.statement_descriptor (Optional): string. Text shown on your bank statement for the
+     * transfer, when one was set. object.status (Required): string. Where the payout is: pending
+     * until it is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
+     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
+     * can use to locate it. Its status says whether the number is pending, available, or
+     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
+     * information. A payout's bank trace ID, with whether it is pending, available, or
+     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount moved between your bank and Flint.
+         * Always positive. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. arrival_date (Optional): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". balance_source_type (Required): string. Balance source this
+         * payout draws from. Flint chooses the source when balance_source_type is omitted at
+         * create. Clients must accept source types added in future releases. Value enum: "card",
+         * "bank_account". created_at (Required): string. When the payout was created. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". created_by (Optional): {@link
+         * ResourceReference}. The user, API key, partner app, or other credential that created
+         * this payout through Flint. Absent for scheduled and platform-initiated payouts, payouts
+         * created outside Flint, and payouts created before Flint recorded creators. A reference
+         * to another resource by `resource_type` and `resource_id`. currency (Required): string.
+         * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * description (Optional): string. Description sent when the payout was created. Absent
+         * when there is none. direction (Required): string. Direction of the money movement.
+         * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+         * negative Flint balance. Value enum: "outbound", "inbound". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". failure_code (Optional): string.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_message (Optional): string. Flint-authored payout failure
+         * message. This is stable explanatory text, not a raw provider message. fee_amount_status
+         * (Required): string. Whether the payout fee is estimated or final. not_applicable means
+         * no applicable fee status is known, including unmapped fee states. Value enum:
+         * "estimated", "final", "not_applicable". fee_money (Required): {@link MoneyValue} or
+         * null. Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+         * processor records the payout. `null` when your processor hasn't recorded the payout yet.
+         * fee_money.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. fee_money.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. initiated_by (Required): string. What
+         * started the payout. Inbound payouts are always platform initiated. An outbound payout
+         * imported from your processor follows the processor: scheduled when it sent the payout
+         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
+         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
+         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
+         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
+         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them. method
+         * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+         * `standard`. `instant` appears only on a payout Flint recorded from the processor that
+         * was sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+         * "instant", "other". net_money (Required): {@link MoneyValue} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. net_money.anyOf[2] (Value): null.
+         * original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this one
+         * reverses, inlined when you request expand=original_payout. null when expanded and
+         * original_payout_id is absent. Present only when `expand` includes `original_payout`;
+         * `null` when expanded and there is no related payout. original_payout.anyOf[1] (Value):
+         * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method,
+         * status, and arrival date, returned when the payout is expanded. original_payout.anyOf[2]
+         * (Value): null. original_payout_id (Optional): string. On a payout that reverses another
+         * payout, the payout it reverses. Present only when Flint has the matching original
+         * payout. A payout has at most one of original_payout_id and reversed_by_payout_id.
+         * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you
+         * request expand=payout_destination. null when expanded and payout_destination_id is
+         * absent. Present only when `expand` includes `payout_destination`; `null` when expanded
+         * and there is no related payout destination. payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type,
+         * bank name, last four digits, and status, returned when the destination is expanded.
+         * payout_destination.anyOf[2] (Value): null. payout_destination_id (Optional): string.
+         * Bank account or debit card used for the payout. Absent when Flint can't match your
+         * processor's destination to a payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_id (Required): string. Stable identifier of
+         * the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". reversal_status (Required):
+         * string. Whether Flint has pulled a paid payout back from your bank: none until the
+         * reversal completes, then reversed. A payout_reversal balance transaction returns the
+         * money, and status stays succeeded. Value enum: "none", "reversed". reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one,
+         * inlined when you request expand=reversed_by_payout. null when expanded and
+         * reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary
+         * fields, including amount, method, status, and arrival date, returned when the payout is
+         * expanded. reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional):
+         * string. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". statement_descriptor (Optional): string. Text shown on
+         * your bank statement for the transfer, when one was set. status (Required): string. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
+         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
+         * while an outbound payout is pending unless it was scheduled automatically. Inbound
+         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
+         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
+         * the transfer, which your bank can use to locate it. Its status says whether the number
+         * is pending, available, or unsupported, and value holds the number when Flint has it.
+         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
+         * pending, available, or unsupported. updated_at (Required): string. When the payout last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount moved between your bank and Flint. Always positive. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. Format: date. Example: "2026-08-02".
+             */
+            "arrival_date"?: string;
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account".
+             */
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * The user, API key, partner app, or other credential that created this payout through
+             * Flint. Absent for scheduled and platform-initiated payouts, payouts created outside
+             * Flint, and payouts created before Flint recorded creators. A reference to another
+             * resource by `resource_type` and `resource_id`.
+             */
+            "created_by"?: ResourceReference;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /** Description sent when the payout was created. Absent when there is none. */
+            "description"?: string;
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound".
+             */
+            "direction": "outbound" | "inbound" | (string & {});
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed".
+             */
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message.
+             */
+            "failure_message"?: string;
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable".
+             */
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "fee_money": ((MoneyValue) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other".
+             */
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            /**
+             * Merchant whose balance the payout changes. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other".
+             */
+            "method": "standard" | "instant" | "other" | (string & {});
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "net_money": ((MoneyValue) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummary}. A payout's summary fields, including amount,
+             * method, status, and arrival date, returned when the payout is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "original_payout_id"?: string;
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout
+             * destination's summary fields, such as type, bank name, last four digits, and status,
+             * returned when the destination is expanded. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id"?: string;
+            /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+            "payout_id": string;
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed".
+             */
+            "reversal_status": "none" | "reversed" | (string & {});
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary fields,
+             * including amount, method, status, and arrival date, returned when the payout is
+             * expanded. anyOf[2] (Value): null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "reversed_by_payout_id"?: string;
+            /** Text shown on your bank statement for the transfer, when one was set. */
+            "statement_descriptor"?: string;
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             */
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             */
+            "supported_actions": Array<"cancel" | (string & {})>;
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information. A
+             * payout's bank trace ID, with whether it is pending, available, or unsupported.
+             */
+            "trace_id"?: PayoutTraceID;
+            /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "payout.created". */
+    "event_type"?: "payout.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `payout.created` webhook payload for the `merchant` event source. Fields shared by merchant
+ * webhook payloads.
+ */
+export type PayoutCreatedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.amount_money (Required): {@link MoneyValue}. Amount moved between
+     * your bank and Flint. Always positive. Monetary amount represented as integer minor units
+     * plus an ISO 4217 currency code. object.arrival_date (Optional): string. Expected settlement
+     * date of the transfer, in YYYY-MM-DD format using the UTC date of the expected arrival.
+     * Format: date. Example: "2026-08-02". object.balance_source_type (Required): string. Balance
+     * source this payout draws from. Flint chooses the source when balance_source_type is omitted
+     * at create. Clients must accept source types added in future releases. Value enum: "card",
+     * "bank_account". object.created_at (Required): string. When the payout was created. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". object.created_by (Optional): {@link
+     * ResourceReference}. The user, API key, partner app, or other credential that created this
+     * payout through Flint. Absent for scheduled and platform-initiated payouts, payouts created
+     * outside Flint, and payouts created before Flint recorded creators. A reference to another
+     * resource by `resource_type` and `resource_id`. object.currency (Required): string. ISO 4217
+     * currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * object.description (Optional): string. Description sent when the payout was created. Absent
+     * when there is none. object.direction (Required): string. Direction of the money movement.
+     * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+     * negative Flint balance. Value enum: "outbound", "inbound". object.external_reference_id
+     * (Optional): string. Caller-owned identifier for this resource in an external system.
+     * maxLength: 255. Example: "warehouse-1842". object.failure_code (Optional): string.
+     * Flint-normalized payout failure code. Unknown provider values are returned as payout_failed.
+     * Value enum: "account_closed", "account_frozen", "bank_account_restricted",
+     * "bank_ownership_changed", "could_not_process", "debit_not_authorized", "declined",
+     * "insufficient_funds", "invalid_account_number", "incorrect_account_holder_name",
+     * "incorrect_account_holder_address", "incorrect_account_holder_tax_id", "invalid_currency",
+     * "no_account", "unsupported_card", "payout_failed". object.failure_message (Optional):
+     * string. Flint-authored payout failure message. This is stable explanatory text, not a raw
+     * provider message. object.fee_amount_status (Required): string. Whether the payout fee is
+     * estimated or final. not_applicable means no applicable fee status is known, including
+     * unmapped fee states. Value enum: "estimated", "final", "not_applicable". object.fee_money
+     * (Required): {@link MoneyValue} or null. Fee for this payout, never negative. Payouts carry
+     * no fee, so this is 0 once your processor records the payout. `null` when your processor
+     * hasn't recorded the payout yet. object.fee_money.anyOf[1] (Value): {@link MoneyValue}.
+     * Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * object.fee_money.anyOf[2] (Value): null. object.idempotency_key (Optional): string or null.
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. object.initiated_by
+     * (Required): string. What started the payout. Inbound payouts are always platform initiated.
+     * An outbound payout imported from your processor follows the processor: scheduled when it
+     * sent the payout automatically, otherwise manual. Only scheduled outbound payouts list their
+     * balance transactions through GET /v1/balance-transactions?payout_id=; other payouts return
+     * 409 with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+     * "scheduled", "platform", "other". object.merchant_id (Required): string. Merchant whose
+     * balance the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". object.metadata
+     * (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys
+     * starting with flint_ are reserved for Flint, are not returned, and cannot be written through
+     * the public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+     * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput and
+     * MetadataPatchInput; maps written before those limits may not satisfy them. object.method
+     * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+     * `standard`. `instant` appears only on a payout Flint recorded from the processor that was
+     * sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+     * "instant", "other". object.net_money (Required): {@link MoneyValue} or null. Signed effect
+     * of this payout on your Flint balance. Negative for outbound payouts and positive for inbound
+     * payouts. `null` when your processor hasn't recorded the payout yet.
+     * object.net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+     * integer minor units plus an ISO 4217 currency code. object.net_money.anyOf[2] (Value): null.
+     * object.original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this
+     * one reverses, inlined when you request expand=original_payout. null when expanded and
+     * original_payout_id is absent. Present only when `expand` includes `original_payout`; `null`
+     * when expanded and there is no related payout. object.original_payout.anyOf[1] (Value):
+     * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status,
+     * and arrival date, returned when the payout is expanded. object.original_payout.anyOf[2]
+     * (Value): null. object.original_payout_id (Optional): string. On a payout that reverses
+     * another payout, the payout it reverses. Present only when Flint has the matching original
+     * payout. A payout has at most one of original_payout_id and reversed_by_payout_id. Example:
+     * "po_01KEZF7C00PXK8XREWJA6K4FGV". object.payout_destination (Optional): {@link
+     * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you request
+     * expand=payout_destination. null when expanded and payout_destination_id is absent. Present
+     * only when `expand` includes `payout_destination`; `null` when expanded and there is no
+     * related payout destination. object.payout_destination.anyOf[1] (Value): {@link
+     * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type, bank
+     * name, last four digits, and status, returned when the destination is expanded.
+     * object.payout_destination.anyOf[2] (Value): null. object.payout_destination_id (Optional):
+     * string. Bank account or debit card used for the payout. Absent when Flint can't match your
+     * processor's destination to a payout destination. Example:
+     * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.payout_id (Required): string. Stable identifier
+     * of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". object.reversal_status (Required):
+     * string. Whether Flint has pulled a paid payout back from your bank: none until the reversal
+     * completes, then reversed. A payout_reversal balance transaction returns the money, and
+     * status stays succeeded. Value enum: "none", "reversed". object.reversed_by_payout
+     * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one, inlined
+     * when you request expand=reversed_by_payout. null when expanded and reversed_by_payout_id is
+     * absent. Present only when `expand` includes `reversed_by_payout`; `null` when expanded and
+     * there is no related payout. object.reversed_by_payout.anyOf[1] (Value): {@link
+     * ExpandedPayoutSummary}. A payout's summary fields, including amount, method, status, and
+     * arrival date, returned when the payout is expanded. object.reversed_by_payout.anyOf[2]
+     * (Value): null. object.reversed_by_payout_id (Optional): string. The separate payout
+     * reversing this one, when Flint has the matching payout. Its presence does not mean the
+     * reversal has completed; read reversal_status. A payout has at most one of original_payout_id
+     * and reversed_by_payout_id. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV".
+     * object.statement_descriptor (Optional): string. Text shown on your bank statement for the
+     * transfer, when one was set. object.status (Required): string. Where the payout is: pending
+     * until it is sent, in_transit moving between Flint and your bank, then succeeded or failed. A
+     * succeeded payout can still become failed if the bank returns the transfer, and canceled
+     * means a manual payout was canceled while pending. Value enum: "pending", "in_transit",
+     * "succeeded", "failed", "canceled". object.supported_actions (Required): Array of string.
+     * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is pending
+     * unless it was scheduled automatically. Inbound payouts offer no actions. [] enum: "cancel".
+     * object.supported_actions[] (Value): string. Value enum: "cancel". object.trace_id
+     * (Optional): {@link PayoutTraceID}. The bank's trace number for the transfer, which your bank
+     * can use to locate it. Its status says whether the number is pending, available, or
+     * unsupported, and value holds the number when Flint has it. Absent when Flint has no trace
+     * information. A payout's bank trace ID, with whether it is pending, available, or
+     * unsupported. object.updated_at (Required): string. When the payout last changed. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * amount_money (Required): {@link MoneyValue}. Amount moved between your bank and Flint.
+         * Always positive. Monetary amount represented as integer minor units plus an ISO 4217
+         * currency code. arrival_date (Optional): string. Expected settlement date of the
+         * transfer, in YYYY-MM-DD format using the UTC date of the expected arrival. Format: date.
+         * Example: "2026-08-02". balance_source_type (Required): string. Balance source this
+         * payout draws from. Flint chooses the source when balance_source_type is omitted at
+         * create. Clients must accept source types added in future releases. Value enum: "card",
+         * "bank_account". created_at (Required): string. When the payout was created. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". created_by (Optional): {@link
+         * ResourceReference}. The user, API key, partner app, or other credential that created
+         * this payout through Flint. Absent for scheduled and platform-initiated payouts, payouts
+         * created outside Flint, and payouts created before Flint recorded creators. A reference
+         * to another resource by `resource_type` and `resource_id`. currency (Required): string.
+         * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+         * description (Optional): string. Description sent when the payout was created. Absent
+         * when there is none. direction (Required): string. Direction of the money movement.
+         * Outbound payouts deposit funds in your bank; inbound payouts withdraw funds to cover a
+         * negative Flint balance. Value enum: "outbound", "inbound". external_reference_id
+         * (Optional): string. Caller-owned identifier for this resource in an external system.
+         * maxLength: 255. Example: "warehouse-1842". failure_code (Optional): string.
+         * Flint-normalized payout failure code. Unknown provider values are returned as
+         * payout_failed. Value enum: "account_closed", "account_frozen",
+         * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+         * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+         * "incorrect_account_holder_name", "incorrect_account_holder_address",
+         * "incorrect_account_holder_tax_id", "invalid_currency", "no_account", "unsupported_card",
+         * "payout_failed". failure_message (Optional): string. Flint-authored payout failure
+         * message. This is stable explanatory text, not a raw provider message. fee_amount_status
+         * (Required): string. Whether the payout fee is estimated or final. not_applicable means
+         * no applicable fee status is known, including unmapped fee states. Value enum:
+         * "estimated", "final", "not_applicable". fee_money (Required): {@link MoneyValue} or
+         * null. Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+         * processor records the payout. `null` when your processor hasn't recorded the payout yet.
+         * fee_money.anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+         * minor units plus an ISO 4217 currency code. fee_money.anyOf[2] (Value): null.
+         * idempotency_key (Optional): string or null. The Idempotency-Key of the request that
+         * created this resource. `null` when that request sent no key, Flint created the resource,
+         * the reader isn't the caller that created it (another app install, a buyer, or the
+         * merchant reading an app's or buyer's record), or the caller that created an older record
+         * is unknown. Filter its list with `idempotency_key` to find it. Recorded payloads,
+         * including replayed responses and webhook events, can return `null`. To find a key that a
+         * replay returns as `null`, read the resource. initiated_by (Required): string. What
+         * started the payout. Inbound payouts are always platform initiated. An outbound payout
+         * imported from your processor follows the processor: scheduled when it sent the payout
+         * automatically, otherwise manual. Only scheduled outbound payouts list their balance
+         * transactions through GET /v1/balance-transactions?payout_id=; other payouts return 409
+         * with reason not_itemized. Unmapped sources are returned as other. Value enum: "manual",
+         * "scheduled", "platform", "other". merchant_id (Required): string. Merchant whose balance
+         * the payout changes. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional):
+         * {@link MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting
+         * with flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them. method
+         * (Required): string. Payouts Flint sends, by API, Dashboard or schedule, are always
+         * `standard`. `instant` appears only on a payout Flint recorded from the processor that
+         * was sent outside Flint. `other` is a method Flint doesn't map. Value enum: "standard",
+         * "instant", "other". net_money (Required): {@link MoneyValue} or null. Signed effect of
+         * this payout on your Flint balance. Negative for outbound payouts and positive for
+         * inbound payouts. `null` when your processor hasn't recorded the payout yet.
+         * net_money.anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented as
+         * integer minor units plus an ISO 4217 currency code. net_money.anyOf[2] (Value): null.
+         * original_payout (Optional): {@link ExpandedPayoutSummary} or null. The payout this one
+         * reverses, inlined when you request expand=original_payout. null when expanded and
+         * original_payout_id is absent. Present only when `expand` includes `original_payout`;
+         * `null` when expanded and there is no related payout. original_payout.anyOf[1] (Value):
+         * {@link ExpandedPayoutSummary}. A payout's summary fields, including amount, method,
+         * status, and arrival date, returned when the payout is expanded. original_payout.anyOf[2]
+         * (Value): null. original_payout_id (Optional): string. On a payout that reverses another
+         * payout, the payout it reverses. Present only when Flint has the matching original
+         * payout. A payout has at most one of original_payout_id and reversed_by_payout_id.
+         * Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". payout_destination (Optional): {@link
+         * ExpandedPayoutDestinationSummary} or null. The payout destination, inlined when you
+         * request expand=payout_destination. null when expanded and payout_destination_id is
+         * absent. Present only when `expand` includes `payout_destination`; `null` when expanded
+         * and there is no related payout destination. payout_destination.anyOf[1] (Value): {@link
+         * ExpandedPayoutDestinationSummary}. A payout destination's summary fields, such as type,
+         * bank name, last four digits, and status, returned when the destination is expanded.
+         * payout_destination.anyOf[2] (Value): null. payout_destination_id (Optional): string.
+         * Bank account or debit card used for the payout. Absent when Flint can't match your
+         * processor's destination to a payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_id (Required): string. Stable identifier of
+         * the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". reversal_status (Required):
+         * string. Whether Flint has pulled a paid payout back from your bank: none until the
+         * reversal completes, then reversed. A payout_reversal balance transaction returns the
+         * money, and status stays succeeded. Value enum: "none", "reversed". reversed_by_payout
+         * (Optional): {@link ExpandedPayoutSummary} or null. The payout reversing this one,
+         * inlined when you request expand=reversed_by_payout. null when expanded and
+         * reversed_by_payout_id is absent. Present only when `expand` includes
+         * `reversed_by_payout`; `null` when expanded and there is no related payout.
+         * reversed_by_payout.anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary
+         * fields, including amount, method, status, and arrival date, returned when the payout is
+         * expanded. reversed_by_payout.anyOf[2] (Value): null. reversed_by_payout_id (Optional):
+         * string. The separate payout reversing this one, when Flint has the matching payout. Its
+         * presence does not mean the reversal has completed; read reversal_status. A payout has at
+         * most one of original_payout_id and reversed_by_payout_id. Example:
+         * "po_01KEZF7C00PXK8XREWJA6K4FGV". statement_descriptor (Optional): string. Text shown on
+         * your bank statement for the transfer, when one was set. status (Required): string. Where
+         * the payout is: pending until it is sent, in_transit moving between Flint and your bank,
+         * then succeeded or failed. A succeeded payout can still become failed if the bank returns
+         * the transfer, and canceled means a manual payout was canceled while pending. Value enum:
+         * "pending", "in_transit", "succeeded", "failed", "canceled". supported_actions
+         * (Required): Array of string. Lifecycle actions Flint accepts now. cancel is offered
+         * while an outbound payout is pending unless it was scheduled automatically. Inbound
+         * payouts offer no actions. [] enum: "cancel". supported_actions[] (Value): string. Value
+         * enum: "cancel". trace_id (Optional): {@link PayoutTraceID}. The bank's trace number for
+         * the transfer, which your bank can use to locate it. Its status says whether the number
+         * is pending, available, or unsupported, and value holds the number when Flint has it.
+         * Absent when Flint has no trace information. A payout's bank trace ID, with whether it is
+         * pending, available, or unsupported. updated_at (Required): string. When the payout last
+         * changed. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         */
+        "object": {
+            /**
+             * Amount moved between your bank and Flint. Always positive. Monetary amount
+             * represented as integer minor units plus an ISO 4217 currency code.
+             */
+            "amount_money": MoneyValue;
+            /**
+             * Expected settlement date of the transfer, in YYYY-MM-DD format using the UTC date of
+             * the expected arrival. Format: date. Example: "2026-08-02".
+             */
+            "arrival_date"?: string;
+            /**
+             * Balance source this payout draws from. Flint chooses the source when
+             * balance_source_type is omitted at create. Clients must accept source types added in
+             * future releases. Value enum: "card", "bank_account".
+             */
+            "balance_source_type": "card" | "bank_account" | (string & {});
+            /** When the payout was created. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "created_at": string;
+            /**
+             * The user, API key, partner app, or other credential that created this payout through
+             * Flint. Absent for scheduled and platform-initiated payouts, payouts created outside
+             * Flint, and payouts created before Flint recorded creators. A reference to another
+             * resource by `resource_type` and `resource_id`.
+             */
+            "created_by"?: ResourceReference;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /** Description sent when the payout was created. Absent when there is none. */
+            "description"?: string;
+            /**
+             * Direction of the money movement. Outbound payouts deposit funds in your bank;
+             * inbound payouts withdraw funds to cover a negative Flint balance. Value enum:
+             * "outbound", "inbound".
+             */
+            "direction": "outbound" | "inbound" | (string & {});
+            /**
+             * Caller-owned identifier for this resource in an external system. maxLength: 255.
+             * Example: "warehouse-1842".
+             */
+            "external_reference_id"?: string;
+            /**
+             * Flint-normalized payout failure code. Unknown provider values are returned as
+             * payout_failed. Value enum: "account_closed", "account_frozen",
+             * "bank_account_restricted", "bank_ownership_changed", "could_not_process",
+             * "debit_not_authorized", "declined", "insufficient_funds", "invalid_account_number",
+             * "incorrect_account_holder_name", "incorrect_account_holder_address",
+             * "incorrect_account_holder_tax_id", "invalid_currency", "no_account",
+             * "unsupported_card", "payout_failed".
+             */
+            "failure_code"?: "account_closed"
+                | "account_frozen"
+                | "bank_account_restricted"
+                | "bank_ownership_changed"
+                | "could_not_process"
+                | "debit_not_authorized"
+                | "declined"
+                | "insufficient_funds"
+                | "invalid_account_number"
+                | "incorrect_account_holder_name"
+                | "incorrect_account_holder_address"
+                | "incorrect_account_holder_tax_id"
+                | "invalid_currency"
+                | "no_account"
+                | "unsupported_card"
+                | "payout_failed"
+                | (string & {});
+            /**
+             * Flint-authored payout failure message. This is stable explanatory text, not a raw
+             * provider message.
+             */
+            "failure_message"?: string;
+            /**
+             * Whether the payout fee is estimated or final. not_applicable means no applicable fee
+             * status is known, including unmapped fee states. Value enum: "estimated", "final",
+             * "not_applicable".
+             */
+            "fee_amount_status": "estimated" | "final" | "not_applicable" | (string & {});
+            /**
+             * Fee for this payout, never negative. Payouts carry no fee, so this is 0 once your
+             * processor records the payout. `null` when your processor hasn't recorded the payout
+             * yet. anyOf[1] (Value): {@link MoneyValue}. Monetary amount represented as integer
+             * minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "fee_money": ((MoneyValue) | (null));
+            /**
+             * The Idempotency-Key of the request that created this resource. `null` when that
+             * request sent no key, Flint created the resource, the reader isn't the caller that
+             * created it (another app install, a buyer, or the merchant reading an app's or
+             * buyer's record), or the caller that created an older record is unknown. Filter its
+             * list with `idempotency_key` to find it. Recorded payloads, including replayed
+             * responses and webhook events, can return `null`. To find a key that a replay returns
+             * as `null`, read the resource.
+             */
+            "idempotency_key"?: string | null;
+            /**
+             * What started the payout. Inbound payouts are always platform initiated. An outbound
+             * payout imported from your processor follows the processor: scheduled when it sent
+             * the payout automatically, otherwise manual. Only scheduled outbound payouts list
+             * their balance transactions through GET /v1/balance-transactions?payout_id=; other
+             * payouts return 409 with reason not_itemized. Unmapped sources are returned as other.
+             * Value enum: "manual", "scheduled", "platform", "other".
+             */
+            "initiated_by": "manual" | "scheduled" | "platform" | "other" | (string & {});
+            /**
+             * Merchant whose balance the payout changes. Example:
+             * "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+             */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Payouts Flint sends, by API, Dashboard or schedule, are always `standard`. `instant`
+             * appears only on a payout Flint recorded from the processor that was sent outside
+             * Flint. `other` is a method Flint doesn't map. Value enum: "standard", "instant",
+             * "other".
+             */
+            "method": "standard" | "instant" | "other" | (string & {});
+            /**
+             * Signed effect of this payout on your Flint balance. Negative for outbound payouts
+             * and positive for inbound payouts. `null` when your processor hasn't recorded the
+             * payout yet. anyOf[1] (Value): {@link MoneyValue}. Signed monetary amount represented
+             * as integer minor units plus an ISO 4217 currency code. anyOf[2] (Value): null.
+             */
+            "net_money": ((MoneyValue) | (null));
+            /**
+             * The payout this one reverses, inlined when you request expand=original_payout. null
+             * when expanded and original_payout_id is absent. Present only when `expand` includes
+             * `original_payout`; `null` when expanded and there is no related payout. anyOf[1]
+             * (Value): {@link ExpandedPayoutSummary}. A payout's summary fields, including amount,
+             * method, status, and arrival date, returned when the payout is expanded. anyOf[2]
+             * (Value): null.
+             */
+            "original_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * On a payout that reverses another payout, the payout it reverses. Present only when
+             * Flint has the matching original payout. A payout has at most one of
+             * original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "original_payout_id"?: string;
+            /**
+             * The payout destination, inlined when you request expand=payout_destination. null
+             * when expanded and payout_destination_id is absent. Present only when `expand`
+             * includes `payout_destination`; `null` when expanded and there is no related payout
+             * destination. anyOf[1] (Value): {@link ExpandedPayoutDestinationSummary}. A payout
+             * destination's summary fields, such as type, bank name, last four digits, and status,
+             * returned when the destination is expanded. anyOf[2] (Value): null.
+             */
+            "payout_destination"?: ((ExpandedPayoutDestinationSummary) | (null));
+            /**
+             * Bank account or debit card used for the payout. Absent when Flint can't match your
+             * processor's destination to a payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id"?: string;
+            /** Stable identifier of the payout. Example: "po_01KEZF7C00PXK8XREWJA6K4FGV". */
+            "payout_id": string;
+            /**
+             * Whether Flint has pulled a paid payout back from your bank: none until the reversal
+             * completes, then reversed. A payout_reversal balance transaction returns the money,
+             * and status stays succeeded. Value enum: "none", "reversed".
+             */
+            "reversal_status": "none" | "reversed" | (string & {});
+            /**
+             * The payout reversing this one, inlined when you request expand=reversed_by_payout.
+             * null when expanded and reversed_by_payout_id is absent. Present only when `expand`
+             * includes `reversed_by_payout`; `null` when expanded and there is no related payout.
+             * anyOf[1] (Value): {@link ExpandedPayoutSummary}. A payout's summary fields,
+             * including amount, method, status, and arrival date, returned when the payout is
+             * expanded. anyOf[2] (Value): null.
+             */
+            "reversed_by_payout"?: ((ExpandedPayoutSummary) | (null));
+            /**
+             * The separate payout reversing this one, when Flint has the matching payout. Its
+             * presence does not mean the reversal has completed; read reversal_status. A payout
+             * has at most one of original_payout_id and reversed_by_payout_id. Example:
+             * "po_01KEZF7C00PXK8XREWJA6K4FGV".
+             */
+            "reversed_by_payout_id"?: string;
+            /** Text shown on your bank statement for the transfer, when one was set. */
+            "statement_descriptor"?: string;
+            /**
+             * Where the payout is: pending until it is sent, in_transit moving between Flint and
+             * your bank, then succeeded or failed. A succeeded payout can still become failed if
+             * the bank returns the transfer, and canceled means a manual payout was canceled while
+             * pending. Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
+             */
+            "status": "pending" | "in_transit" | "succeeded" | "failed" | "canceled" | (string & {});
+            /**
+             * Lifecycle actions Flint accepts now. cancel is offered while an outbound payout is
+             * pending unless it was scheduled automatically. Inbound payouts offer no actions. []
+             * enum: "cancel". [] (Value): string. Value enum: "cancel".
+             */
+            "supported_actions": Array<"cancel" | (string & {})>;
+            /**
+             * The bank's trace number for the transfer, which your bank can use to locate it. Its
+             * status says whether the number is pending, available, or unsupported, and value
+             * holds the number when Flint has it. Absent when Flint has no trace information. A
+             * payout's bank trace ID, with whether it is pending, available, or unsupported.
+             */
+            "trace_id"?: PayoutTraceID;
+            /** When the payout last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+            "updated_at": string;
+        };
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "payout.created". */
+    "event_type"?: "payout.created";
+});
+/** The account that receives merchant payouts. */
+export type PayoutDestination = {
+    /**
+     * Payout methods available through Flint for this destination. Only standard is currently
+     * available. [] enum: "standard". [] (Value): string. Value enum: "standard".
+     */
+    "available_payout_methods": Array<"standard" | (string & {})>;
+    /** Name of the bank, when your processor reports it. */
+    "bank_name"?: string;
+    /**
+     * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example:
+     * "US".
+     */
+    "country"?: string;
+    /** When the destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". */
+    "currency": string;
+    /**
+     * When the destination was last disabled or archived. Absent if it never was. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z".
+     */
+    "disabled_at"?: string;
+    /**
+     * Flint-normalized reason the payout destination cannot currently be used. Unknown
+     * provider/backend values are returned as destination_unavailable. Value enum:
+     * "destination_disabled", "destination_removed", "destination_unavailable",
+     * "destination_rejected", "destination_under_review", "requirements_past_due",
+     * "requirements_pending_verification".
+     */
+    "disabled_reason"?: "destination_disabled"
+        | "destination_removed"
+        | "destination_unavailable"
+        | "destination_rejected"
+        | "destination_under_review"
+        | "requirements_past_due"
+        | "requirements_pending_verification"
+        | (string & {});
+    /**
+     * Whether this is the default destination for its currency. Scheduled payouts, and payouts
+     * created without payout_destination_id, go to the default, and only an active destination can
+     * be it.
+     */
+    "is_default_for_currency": boolean;
+    /** Last four digits of the account or card number. */
+    "last4"?: string;
+    /** Merchant that owns the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+    "merchant_id": string;
+    /**
+     * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are reserved
+     * for Flint, are not returned, and cannot be written through the public API. Caller-owned
+     * key-value data stored on a resource. Keys starting with flint_ are reserved for Flint and
+     * are not returned. Writes follow the limits on MetadataInput and MetadataPatchInput; maps
+     * written before those limits may not satisfy them.
+     */
+    "metadata"?: MetadataMap;
+    /** Stable identifier of the payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B". */
+    "payout_destination_id": string;
+    /**
+     * Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
+     * "active", "verification_required", "disabled", "archived", "failed".
+     */
+    "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
+    /**
+     * When Flint last recorded the destination's status. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z".
+     */
+    "status_updated_at"?: string;
+    /**
+     * Destination type. Unmapped destination types are returned as other. Value enum:
+     * "bank_account", "debit_card", "other".
+     */
+    "type": "bank_account" | "debit_card" | "other" | (string & {});
+    /** When the destination last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Persisted version of this resource's owned state. Expanded resources and external
+     * observations can change independently. Format: uint64. minimum: 1.
+     */
+    "version": number;
+};
+export type PayoutDestinationArchivedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "available_payout_methods": Array<"standard" | (string & {})>;
+            "bank_name"?: string;
+            "country"?: string;
+            "created_at": string;
+            "currency": string;
+            "disabled_at"?: string;
+            "disabled_reason"?: "destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {});
+            "is_default_for_currency": boolean;
+            "last4"?: string;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "payout_destination_id": string;
+            "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
+            "status_updated_at"?: string;
+            "type": "bank_account" | "debit_card" | "other" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "available_payout_methods"?: ((Array<"standard" | (string & {})>) | (null));
+            "bank_name"?: ((string) | (null));
+            "country"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "disabled_at"?: ((string) | (null));
+            "disabled_reason"?: (("destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {}))
+                | (null));
+            "is_default_for_currency"?: ((boolean) | (null));
+            "last4"?: ((string) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "payout_destination_id"?: ((string) | (null));
+            "status"?: (("pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {}))
+                | (null));
+            "status_updated_at"?: ((string) | (null));
+            "type"?: (("bank_account" | "debit_card" | "other" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "payout_destination.archived";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "available_payout_methods": Array<"standard" | (string & {})>;
+            "bank_name"?: string;
+            "country"?: string;
+            "created_at": string;
+            "currency": string;
+            "disabled_at"?: string;
+            "disabled_reason"?: "destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {});
+            "is_default_for_currency": boolean;
+            "last4"?: string;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "payout_destination_id": string;
+            "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
+            "status_updated_at"?: string;
+            "type": "bank_account" | "debit_card" | "other" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            "available_payout_methods"?: ((Array<"standard" | (string & {})>) | (null));
+            "bank_name"?: ((string) | (null));
+            "country"?: ((string) | (null));
+            "created_at"?: ((string) | (null));
+            "currency"?: ((string) | (null));
+            "disabled_at"?: ((string) | (null));
+            "disabled_reason"?: (("destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {}))
+                | (null));
+            "is_default_for_currency"?: ((boolean) | (null));
+            "last4"?: ((string) | (null));
+            "merchant_id"?: ((string) | (null));
+            "metadata"?: ((MetadataMap) | (null));
+            "payout_destination_id"?: ((string) | (null));
+            "status"?: (("pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {}))
+                | (null));
+            "status_updated_at"?: ((string) | (null));
+            "type"?: (("bank_account" | "debit_card" | "other" | (string & {})) | (null));
+            "updated_at"?: ((string) | (null));
+            "version"?: ((number) | (null));
+        });
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "payout_destination.archived";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "payout_destination.archived";
+});
+/**
+ * The `payout_destination.archived` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type PayoutDestinationArchivedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.available_payout_methods (Required): Array of string. Payout
+     * methods available through Flint for this destination. Only standard is currently available.
+     * [] enum: "standard". object.available_payout_methods[] (Value): string. Value enum:
+     * "standard". object.bank_name (Optional): string. Name of the bank, when your processor
+     * reports it. object.country (Optional): string. ISO 3166-1 alpha-2 country code. minLength:
+     * 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US". object.created_at (Required): string.
+     * When the destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.currency (Required): string. ISO 4217 currency code. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD". object.disabled_at (Optional): string. When the
+     * destination was last disabled or archived. Absent if it never was. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.disabled_reason (Optional): string. Flint-normalized
+     * reason the payout destination cannot currently be used. Unknown provider/backend values are
+     * returned as destination_unavailable. Value enum: "destination_disabled",
+     * "destination_removed", "destination_unavailable", "destination_rejected",
+     * "destination_under_review", "requirements_past_due", "requirements_pending_verification".
+     * object.is_default_for_currency (Required): boolean. Whether this is the default destination
+     * for its currency. Scheduled payouts, and payouts created without payout_destination_id, go
+     * to the default, and only an active destination can be it. object.last4 (Optional): string.
+     * Last four digits of the account or card number. object.merchant_id (Required): string.
+     * Merchant that owns the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * object.metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be
+     * empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and
+     * cannot be written through the public API. Caller-owned key-value data stored on a resource.
+     * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the
+     * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+     * satisfy them. object.payout_destination_id (Required): string. Stable identifier of the
+     * payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.status (Required):
+     * string. Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
+     * "active", "verification_required", "disabled", "archived", "failed".
+     * object.status_updated_at (Optional): string. When Flint last recorded the destination's
+     * status. Format: date-time. Example: "2026-08-02T16:00:00Z". object.type (Required): string.
+     * Destination type. Unmapped destination types are returned as other. Value enum:
+     * "bank_account", "debit_card", "other". object.updated_at (Required): string. When the
+     * destination last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version
+     * (Required): integer. Persisted version of this resource's owned state. Expanded resources
+     * and external observations can change independently. Format: uint64. minimum: 1.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.available_payout_methods (Optional): Array of string or null. Payout
+     * methods available through Flint for this destination. Only standard is currently available.
+     * [] enum: "standard". previous_attributes.available_payout_methods.anyOf[1] (Value): Array of
+     * string. Payout methods available through Flint for this destination. Only standard is
+     * currently available. [] enum: "standard".
+     * previous_attributes.available_payout_methods.anyOf[1][] (Value): string. Value enum:
+     * "standard". previous_attributes.available_payout_methods.anyOf[2] (Value): null.
+     * previous_attributes.bank_name (Optional): string or null. Name of the bank, when your
+     * processor reports it. previous_attributes.bank_name.anyOf[1] (Value): string. Name of the
+     * bank, when your processor reports it. previous_attributes.bank_name.anyOf[2] (Value): null.
+     * previous_attributes.country (Optional): string or null. ISO 3166-1 alpha-2 country code.
+     * previous_attributes.country.anyOf[1] (Value): string. ISO 3166-1 alpha-2 country code.
+     * minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US".
+     * previous_attributes.country.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. When the destination was added.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the destination was added.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.currency (Optional): string or null. ISO 4217 currency
+     * code. previous_attributes.currency.anyOf[1] (Value): string. ISO 4217 currency code.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * previous_attributes.currency.anyOf[2] (Value): null. previous_attributes.disabled_at
+     * (Optional): string or null. When the destination was last disabled or archived. Absent if it
+     * never was. previous_attributes.disabled_at.anyOf[1] (Value): string. When the destination
+     * was last disabled or archived. Absent if it never was. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.disabled_at.anyOf[2] (Value): null.
+     * previous_attributes.disabled_reason (Optional): string or null. Flint-normalized reason the
+     * payout destination cannot currently be used. Unknown provider/backend values are returned as
+     * destination_unavailable. Value enum: "destination_disabled", "destination_removed",
+     * "destination_unavailable", "destination_rejected", "destination_under_review",
+     * "requirements_past_due", "requirements_pending_verification".
+     * previous_attributes.disabled_reason.anyOf[1] (Value): string. Flint-normalized reason the
+     * payout destination cannot currently be used. Unknown provider/backend values are returned as
+     * destination_unavailable. Value enum: "destination_disabled", "destination_removed",
+     * "destination_unavailable", "destination_rejected", "destination_under_review",
+     * "requirements_past_due", "requirements_pending_verification".
+     * previous_attributes.disabled_reason.anyOf[2] (Value): null.
+     * previous_attributes.is_default_for_currency (Optional): boolean or null. Whether this is the
+     * default destination for its currency. Scheduled payouts, and payouts created without
+     * payout_destination_id, go to the default, and only an active destination can be it.
+     * previous_attributes.is_default_for_currency.anyOf[1] (Value): boolean. Whether this is the
+     * default destination for its currency. Scheduled payouts, and payouts created without
+     * payout_destination_id, go to the default, and only an active destination can be it.
+     * previous_attributes.is_default_for_currency.anyOf[2] (Value): null.
+     * previous_attributes.last4 (Optional): string or null. Last four digits of the account or
+     * card number. previous_attributes.last4.anyOf[1] (Value): string. Last four digits of the
+     * account or card number. previous_attributes.last4.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Merchant that owns the
+     * destination. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant that owns
+     * the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
+     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
+     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
+     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination_id (Optional): string or null. Stable identifier of
+     * the payout destination. previous_attributes.payout_destination_id.anyOf[1] (Value): string.
+     * Stable identifier of the payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+     * previous_attributes.payout_destination_id.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Current status. Archived: deleted, and still readable by ID.
+     * Value enum: "pending", "active", "verification_required", "disabled", "archived", "failed".
+     * previous_attributes.status.anyOf[1] (Value): string. Current status. Archived: deleted, and
+     * still readable by ID. Value enum: "pending", "active", "verification_required", "disabled",
+     * "archived", "failed". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.status_updated_at (Optional): string or null. When Flint last recorded
+     * the destination's status. previous_attributes.status_updated_at.anyOf[1] (Value): string.
+     * When Flint last recorded the destination's status. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.status_updated_at.anyOf[2] (Value): null.
+     * previous_attributes.type (Optional): string or null. Destination type. Unmapped destination
+     * types are returned as other. Value enum: "bank_account", "debit_card", "other".
+     * previous_attributes.type.anyOf[1] (Value): string. Destination type. Unmapped destination
+     * types are returned as other. Value enum: "bank_account", "debit_card", "other".
+     * previous_attributes.type.anyOf[2] (Value): null. previous_attributes.updated_at (Optional):
+     * string or null. When the destination last changed. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. When the destination last changed. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * available_payout_methods (Required): Array of string. Payout methods available through
+         * Flint for this destination. Only standard is currently available. [] enum: "standard".
+         * available_payout_methods[] (Value): string. Value enum: "standard". bank_name
+         * (Optional): string. Name of the bank, when your processor reports it. country
+         * (Optional): string. ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2.
+         * pattern: ^[A-Z]{2}$. Example: "US". created_at (Required): string. When the destination
+         * was added. Format: date-time. Example: "2026-08-02T16:00:00Z". currency (Required):
+         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         * Example: "USD". disabled_at (Optional): string. When the destination was last disabled
+         * or archived. Absent if it never was. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * disabled_reason (Optional): string. Flint-normalized reason the payout destination
+         * cannot currently be used. Unknown provider/backend values are returned as
+         * destination_unavailable. Value enum: "destination_disabled", "destination_removed",
+         * "destination_unavailable", "destination_rejected", "destination_under_review",
+         * "requirements_past_due", "requirements_pending_verification". is_default_for_currency
+         * (Required): boolean. Whether this is the default destination for its currency. Scheduled
+         * payouts, and payouts created without payout_destination_id, go to the default, and only
+         * an active destination can be it. last4 (Optional): string. Last four digits of the
+         * account or card number. merchant_id (Required): string. Merchant that owns the
+         * destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them.
+         * payout_destination_id (Required): string. Stable identifier of the payout destination.
+         * Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B". status (Required): string. Current status.
+         * Archived: deleted, and still readable by ID. Value enum: "pending", "active",
+         * "verification_required", "disabled", "archived", "failed". status_updated_at (Optional):
+         * string. When Flint last recorded the destination's status. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". type (Required): string. Destination type. Unmapped destination
+         * types are returned as other. Value enum: "bank_account", "debit_card", "other".
+         * updated_at (Required): string. When the destination last changed. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". version (Required): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /**
+             * Payout methods available through Flint for this destination. Only standard is
+             * currently available. [] enum: "standard". [] (Value): string. Value enum:
+             * "standard".
+             */
+            "available_payout_methods": Array<"standard" | (string & {})>;
+            /** Name of the bank, when your processor reports it. */
+            "bank_name"?: string;
+            /**
+             * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$.
+             * Example: "US".
+             */
+            "country"?: string;
+            /**
+             * When the destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /**
+             * When the destination was last disabled or archived. Absent if it never was. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "disabled_at"?: string;
+            /**
+             * Flint-normalized reason the payout destination cannot currently be used. Unknown
+             * provider/backend values are returned as destination_unavailable. Value enum:
+             * "destination_disabled", "destination_removed", "destination_unavailable",
+             * "destination_rejected", "destination_under_review", "requirements_past_due",
+             * "requirements_pending_verification".
+             */
+            "disabled_reason"?: "destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {});
+            /**
+             * Whether this is the default destination for its currency. Scheduled payouts, and
+             * payouts created without payout_destination_id, go to the default, and only an active
+             * destination can be it.
+             */
+            "is_default_for_currency": boolean;
+            /** Last four digits of the account or card number. */
+            "last4"?: string;
+            /** Merchant that owns the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Stable identifier of the payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id": string;
+            /**
+             * Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
+             * "active", "verification_required", "disabled", "archived", "failed".
+             */
+            "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
+            /**
+             * When Flint last recorded the destination's status. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "status_updated_at"?: string;
+            /**
+             * Destination type. Unmapped destination types are returned as other. Value enum:
+             * "bank_account", "debit_card", "other".
+             */
+            "type": "bank_account" | "debit_card" | "other" | (string & {});
+            /**
+             * When the destination last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. available_payout_methods (Optional): Array of
+         * string or null. Payout methods available through Flint for this destination. Only
+         * standard is currently available. [] enum: "standard". available_payout_methods.anyOf[1]
+         * (Value): Array of string. Payout methods available through Flint for this destination.
+         * Only standard is currently available. [] enum: "standard".
+         * available_payout_methods.anyOf[1][] (Value): string. Value enum: "standard".
+         * available_payout_methods.anyOf[2] (Value): null. bank_name (Optional): string or null.
+         * Name of the bank, when your processor reports it. bank_name.anyOf[1] (Value): string.
+         * Name of the bank, when your processor reports it. bank_name.anyOf[2] (Value): null.
+         * country (Optional): string or null. ISO 3166-1 alpha-2 country code. country.anyOf[1]
+         * (Value): string. ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern:
+         * ^[A-Z]{2}$. Example: "US". country.anyOf[2] (Value): null. created_at (Optional): string
+         * or null. When the destination was added. created_at.anyOf[1] (Value): string. When the
+         * destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. currency (Optional): string or null. ISO 4217
+         * currency code. currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
+         * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". currency.anyOf[2] (Value): null.
+         * disabled_at (Optional): string or null. When the destination was last disabled or
+         * archived. Absent if it never was. disabled_at.anyOf[1] (Value): string. When the
+         * destination was last disabled or archived. Absent if it never was. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". disabled_at.anyOf[2] (Value): null. disabled_reason
+         * (Optional): string or null. Flint-normalized reason the payout destination cannot
+         * currently be used. Unknown provider/backend values are returned as
+         * destination_unavailable. Value enum: "destination_disabled", "destination_removed",
+         * "destination_unavailable", "destination_rejected", "destination_under_review",
+         * "requirements_past_due", "requirements_pending_verification". disabled_reason.anyOf[1]
+         * (Value): string. Flint-normalized reason the payout destination cannot currently be
+         * used. Unknown provider/backend values are returned as destination_unavailable. Value
+         * enum: "destination_disabled", "destination_removed", "destination_unavailable",
+         * "destination_rejected", "destination_under_review", "requirements_past_due",
+         * "requirements_pending_verification". disabled_reason.anyOf[2] (Value): null.
+         * is_default_for_currency (Optional): boolean or null. Whether this is the default
+         * destination for its currency. Scheduled payouts, and payouts created without
+         * payout_destination_id, go to the default, and only an active destination can be it.
+         * is_default_for_currency.anyOf[1] (Value): boolean. Whether this is the default
+         * destination for its currency. Scheduled payouts, and payouts created without
+         * payout_destination_id, go to the default, and only an active destination can be it.
+         * is_default_for_currency.anyOf[2] (Value): null. last4 (Optional): string or null. Last
+         * four digits of the account or card number. last4.anyOf[1] (Value): string. Last four
+         * digits of the account or card number. last4.anyOf[2] (Value): null. merchant_id
+         * (Optional): string or null. Merchant that owns the destination. merchant_id.anyOf[1]
+         * (Value): string. Merchant that owns the destination. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
+         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
+         * be written through the public API. metadata.anyOf[1] (Value): {@link MetadataMap}.
+         * metadata.anyOf[2] (Value): null. payout_destination_id (Optional): string or null.
+         * Stable identifier of the payout destination. payout_destination_id.anyOf[1] (Value):
+         * string. Stable identifier of the payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_destination_id.anyOf[2] (Value): null. status
+         * (Optional): string or null. Current status. Archived: deleted, and still readable by ID.
+         * Value enum: "pending", "active", "verification_required", "disabled", "archived",
+         * "failed". status.anyOf[1] (Value): string. Current status. Archived: deleted, and still
+         * readable by ID. Value enum: "pending", "active", "verification_required", "disabled",
+         * "archived", "failed". status.anyOf[2] (Value): null. status_updated_at (Optional):
+         * string or null. When Flint last recorded the destination's status.
+         * status_updated_at.anyOf[1] (Value): string. When Flint last recorded the destination's
+         * status. Format: date-time. Example: "2026-08-02T16:00:00Z". status_updated_at.anyOf[2]
+         * (Value): null. type (Optional): string or null. Destination type. Unmapped destination
+         * types are returned as other. Value enum: "bank_account", "debit_card", "other".
+         * type.anyOf[1] (Value): string. Destination type. Unmapped destination types are returned
+         * as other. Value enum: "bank_account", "debit_card", "other". type.anyOf[2] (Value):
+         * null. updated_at (Optional): string or null. When the destination last changed.
+         * updated_at.anyOf[1] (Value): string. When the destination last changed. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
+         * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
+         * resources and external observations can change independently. version.anyOf[1] (Value):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Payout methods available through Flint for this destination. Only standard is
+             * currently available. [] enum: "standard". anyOf[1] (Value): Array of string. Payout
+             * methods available through Flint for this destination. Only standard is currently
+             * available. [] enum: "standard". anyOf[1][] (Value): string. Value enum: "standard".
+             * anyOf[2] (Value): null.
+             */
+            "available_payout_methods"?: ((Array<"standard" | (string & {})>) | (null));
+            /**
+             * Name of the bank, when your processor reports it. anyOf[1] (Value): string. Name of
+             * the bank, when your processor reports it. anyOf[2] (Value): null.
+             */
+            "bank_name"?: ((string) | (null));
+            /**
+             * ISO 3166-1 alpha-2 country code. anyOf[1] (Value): string. ISO 3166-1 alpha-2
+             * country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US".
+             * anyOf[2] (Value): null.
+             */
+            "country"?: ((string) | (null));
+            /**
+             * When the destination was added. anyOf[1] (Value): string. When the destination was
+             * added. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength:
+             * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: ((string) | (null));
+            /**
+             * When the destination was last disabled or archived. Absent if it never was. anyOf[1]
+             * (Value): string. When the destination was last disabled or archived. Absent if it
+             * never was. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "disabled_at"?: ((string) | (null));
+            /**
+             * Flint-normalized reason the payout destination cannot currently be used. Unknown
+             * provider/backend values are returned as destination_unavailable. Value enum:
+             * "destination_disabled", "destination_removed", "destination_unavailable",
+             * "destination_rejected", "destination_under_review", "requirements_past_due",
+             * "requirements_pending_verification". anyOf[1] (Value): string. Flint-normalized
+             * reason the payout destination cannot currently be used. Unknown provider/backend
+             * values are returned as destination_unavailable. Value enum: "destination_disabled",
+             * "destination_removed", "destination_unavailable", "destination_rejected",
+             * "destination_under_review", "requirements_past_due",
+             * "requirements_pending_verification". anyOf[2] (Value): null.
+             */
+            "disabled_reason"?: (("destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {}))
+                | (null));
+            /**
+             * Whether this is the default destination for its currency. Scheduled payouts, and
+             * payouts created without payout_destination_id, go to the default, and only an active
+             * destination can be it. anyOf[1] (Value): boolean. Whether this is the default
+             * destination for its currency. Scheduled payouts, and payouts created without
+             * payout_destination_id, go to the default, and only an active destination can be it.
+             * anyOf[2] (Value): null.
+             */
+            "is_default_for_currency"?: ((boolean) | (null));
+            /**
+             * Last four digits of the account or card number. anyOf[1] (Value): string. Last four
+             * digits of the account or card number. anyOf[2] (Value): null.
+             */
+            "last4"?: ((string) | (null));
+            /**
+             * Merchant that owns the destination. anyOf[1] (Value): string. Merchant that owns the
+             * destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Stable identifier of the payout destination. anyOf[1] (Value): string. Stable
+             * identifier of the payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             * anyOf[2] (Value): null.
+             */
+            "payout_destination_id"?: ((string) | (null));
+            /**
+             * Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
+             * "active", "verification_required", "disabled", "archived", "failed". anyOf[1]
+             * (Value): string. Current status. Archived: deleted, and still readable by ID. Value
+             * enum: "pending", "active", "verification_required", "disabled", "archived",
+             * "failed". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {}))
+                | (null));
+            /**
+             * When Flint last recorded the destination's status. anyOf[1] (Value): string. When
+             * Flint last recorded the destination's status. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "status_updated_at"?: ((string) | (null));
+            /**
+             * Destination type. Unmapped destination types are returned as other. Value enum:
+             * "bank_account", "debit_card", "other". anyOf[1] (Value): string. Destination type.
+             * Unmapped destination types are returned as other. Value enum: "bank_account",
+             * "debit_card", "other". anyOf[2] (Value): null.
+             */
+            "type"?: (("bank_account" | "debit_card" | "other" | (string & {})) | (null));
+            /**
+             * When the destination last changed. anyOf[1] (Value): string. When the destination
+             * last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. anyOf[1] (Value): integer. Persisted version
+             * of this resource's owned state. Expanded resources and external observations can
+             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "payout_destination.archived". */
+    "event_type"?: "payout_destination.archived";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});
+/**
+ * The `payout_destination.archived` webhook payload for the `merchant` event source. Fields shared
+ * by merchant webhook payloads.
+ */
+export type PayoutDestinationArchivedMerchantEvent = (Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.available_payout_methods (Required): Array of string. Payout
+     * methods available through Flint for this destination. Only standard is currently available.
+     * [] enum: "standard". object.available_payout_methods[] (Value): string. Value enum:
+     * "standard". object.bank_name (Optional): string. Name of the bank, when your processor
+     * reports it. object.country (Optional): string. ISO 3166-1 alpha-2 country code. minLength:
+     * 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US". object.created_at (Required): string.
+     * When the destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.currency (Required): string. ISO 4217 currency code. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD". object.disabled_at (Optional): string. When the
+     * destination was last disabled or archived. Absent if it never was. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.disabled_reason (Optional): string. Flint-normalized
+     * reason the payout destination cannot currently be used. Unknown provider/backend values are
+     * returned as destination_unavailable. Value enum: "destination_disabled",
+     * "destination_removed", "destination_unavailable", "destination_rejected",
+     * "destination_under_review", "requirements_past_due", "requirements_pending_verification".
+     * object.is_default_for_currency (Required): boolean. Whether this is the default destination
+     * for its currency. Scheduled payouts, and payouts created without payout_destination_id, go
+     * to the default, and only an active destination can be it. object.last4 (Optional): string.
+     * Last four digits of the account or card number. object.merchant_id (Required): string.
+     * Merchant that owns the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * object.metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be
+     * empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and
+     * cannot be written through the public API. Caller-owned key-value data stored on a resource.
+     * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the
+     * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+     * satisfy them. object.payout_destination_id (Required): string. Stable identifier of the
+     * payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.status (Required):
+     * string. Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
+     * "active", "verification_required", "disabled", "archived", "failed".
+     * object.status_updated_at (Optional): string. When Flint last recorded the destination's
+     * status. Format: date-time. Example: "2026-08-02T16:00:00Z". object.type (Required): string.
+     * Destination type. Unmapped destination types are returned as other. Value enum:
+     * "bank_account", "debit_card", "other". object.updated_at (Required): string. When the
+     * destination last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version
+     * (Required): integer. Persisted version of this resource's owned state. Expanded resources
+     * and external observations can change independently. Format: uint64. minimum: 1.
+     * previous_attributes (Optional): object. Previous values of changed top-level fields in
+     * data.object, at this delivery's API version. Nested changes include the whole previous
+     * top-level value. A value is null when the field was absent before the change. Omitted when
+     * Flint did not record the previous state, including synthetic test events.
+     * previous_attributes.available_payout_methods (Optional): Array of string or null. Payout
+     * methods available through Flint for this destination. Only standard is currently available.
+     * [] enum: "standard". previous_attributes.available_payout_methods.anyOf[1] (Value): Array of
+     * string. Payout methods available through Flint for this destination. Only standard is
+     * currently available. [] enum: "standard".
+     * previous_attributes.available_payout_methods.anyOf[1][] (Value): string. Value enum:
+     * "standard". previous_attributes.available_payout_methods.anyOf[2] (Value): null.
+     * previous_attributes.bank_name (Optional): string or null. Name of the bank, when your
+     * processor reports it. previous_attributes.bank_name.anyOf[1] (Value): string. Name of the
+     * bank, when your processor reports it. previous_attributes.bank_name.anyOf[2] (Value): null.
+     * previous_attributes.country (Optional): string or null. ISO 3166-1 alpha-2 country code.
+     * previous_attributes.country.anyOf[1] (Value): string. ISO 3166-1 alpha-2 country code.
+     * minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US".
+     * previous_attributes.country.anyOf[2] (Value): null. previous_attributes.created_at
+     * (Optional): string or null. When the destination was added.
+     * previous_attributes.created_at.anyOf[1] (Value): string. When the destination was added.
+     * Format: date-time. Example: "2026-08-02T16:00:00Z". previous_attributes.created_at.anyOf[2]
+     * (Value): null. previous_attributes.currency (Optional): string or null. ISO 4217 currency
+     * code. previous_attributes.currency.anyOf[1] (Value): string. ISO 4217 currency code.
+     * minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD".
+     * previous_attributes.currency.anyOf[2] (Value): null. previous_attributes.disabled_at
+     * (Optional): string or null. When the destination was last disabled or archived. Absent if it
+     * never was. previous_attributes.disabled_at.anyOf[1] (Value): string. When the destination
+     * was last disabled or archived. Absent if it never was. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.disabled_at.anyOf[2] (Value): null.
+     * previous_attributes.disabled_reason (Optional): string or null. Flint-normalized reason the
+     * payout destination cannot currently be used. Unknown provider/backend values are returned as
+     * destination_unavailable. Value enum: "destination_disabled", "destination_removed",
+     * "destination_unavailable", "destination_rejected", "destination_under_review",
+     * "requirements_past_due", "requirements_pending_verification".
+     * previous_attributes.disabled_reason.anyOf[1] (Value): string. Flint-normalized reason the
+     * payout destination cannot currently be used. Unknown provider/backend values are returned as
+     * destination_unavailable. Value enum: "destination_disabled", "destination_removed",
+     * "destination_unavailable", "destination_rejected", "destination_under_review",
+     * "requirements_past_due", "requirements_pending_verification".
+     * previous_attributes.disabled_reason.anyOf[2] (Value): null.
+     * previous_attributes.is_default_for_currency (Optional): boolean or null. Whether this is the
+     * default destination for its currency. Scheduled payouts, and payouts created without
+     * payout_destination_id, go to the default, and only an active destination can be it.
+     * previous_attributes.is_default_for_currency.anyOf[1] (Value): boolean. Whether this is the
+     * default destination for its currency. Scheduled payouts, and payouts created without
+     * payout_destination_id, go to the default, and only an active destination can be it.
+     * previous_attributes.is_default_for_currency.anyOf[2] (Value): null.
+     * previous_attributes.last4 (Optional): string or null. Last four digits of the account or
+     * card number. previous_attributes.last4.anyOf[1] (Value): string. Last four digits of the
+     * account or card number. previous_attributes.last4.anyOf[2] (Value): null.
+     * previous_attributes.merchant_id (Optional): string or null. Merchant that owns the
+     * destination. previous_attributes.merchant_id.anyOf[1] (Value): string. Merchant that owns
+     * the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * previous_attributes.merchant_id.anyOf[2] (Value): null. previous_attributes.metadata
+     * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
+     * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be
+     * written through the public API. previous_attributes.metadata.anyOf[1] (Value): {@link
+     * MetadataMap}. previous_attributes.metadata.anyOf[2] (Value): null.
+     * previous_attributes.payout_destination_id (Optional): string or null. Stable identifier of
+     * the payout destination. previous_attributes.payout_destination_id.anyOf[1] (Value): string.
+     * Stable identifier of the payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+     * previous_attributes.payout_destination_id.anyOf[2] (Value): null. previous_attributes.status
+     * (Optional): string or null. Current status. Archived: deleted, and still readable by ID.
+     * Value enum: "pending", "active", "verification_required", "disabled", "archived", "failed".
+     * previous_attributes.status.anyOf[1] (Value): string. Current status. Archived: deleted, and
+     * still readable by ID. Value enum: "pending", "active", "verification_required", "disabled",
+     * "archived", "failed". previous_attributes.status.anyOf[2] (Value): null.
+     * previous_attributes.status_updated_at (Optional): string or null. When Flint last recorded
+     * the destination's status. previous_attributes.status_updated_at.anyOf[1] (Value): string.
+     * When Flint last recorded the destination's status. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.status_updated_at.anyOf[2] (Value): null.
+     * previous_attributes.type (Optional): string or null. Destination type. Unmapped destination
+     * types are returned as other. Value enum: "bank_account", "debit_card", "other".
+     * previous_attributes.type.anyOf[1] (Value): string. Destination type. Unmapped destination
+     * types are returned as other. Value enum: "bank_account", "debit_card", "other".
+     * previous_attributes.type.anyOf[2] (Value): null. previous_attributes.updated_at (Optional):
+     * string or null. When the destination last changed. previous_attributes.updated_at.anyOf[1]
+     * (Value): string. When the destination last changed. Format: date-time. Example:
+     * "2026-08-02T16:00:00Z". previous_attributes.updated_at.anyOf[2] (Value): null.
+     * previous_attributes.version (Optional): integer or null. Persisted version of this
+     * resource's owned state. Expanded resources and external observations can change
+     * independently. previous_attributes.version.anyOf[1] (Value): integer. Persisted version of
+     * this resource's owned state. Expanded resources and external observations can change
+     * independently. Format: uint64. minimum: 1. previous_attributes.version.anyOf[2] (Value):
+     * null.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * available_payout_methods (Required): Array of string. Payout methods available through
+         * Flint for this destination. Only standard is currently available. [] enum: "standard".
+         * available_payout_methods[] (Value): string. Value enum: "standard". bank_name
+         * (Optional): string. Name of the bank, when your processor reports it. country
+         * (Optional): string. ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2.
+         * pattern: ^[A-Z]{2}$. Example: "US". created_at (Required): string. When the destination
+         * was added. Format: date-time. Example: "2026-08-02T16:00:00Z". currency (Required):
+         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         * Example: "USD". disabled_at (Optional): string. When the destination was last disabled
+         * or archived. Absent if it never was. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * disabled_reason (Optional): string. Flint-normalized reason the payout destination
+         * cannot currently be used. Unknown provider/backend values are returned as
+         * destination_unavailable. Value enum: "destination_disabled", "destination_removed",
+         * "destination_unavailable", "destination_rejected", "destination_under_review",
+         * "requirements_past_due", "requirements_pending_verification". is_default_for_currency
+         * (Required): boolean. Whether this is the default destination for its currency. Scheduled
+         * payouts, and payouts created without payout_destination_id, go to the default, and only
+         * an active destination can be it. last4 (Optional): string. Last four digits of the
+         * account or card number. merchant_id (Required): string. Merchant that owns the
+         * destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them.
+         * payout_destination_id (Required): string. Stable identifier of the payout destination.
+         * Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B". status (Required): string. Current status.
+         * Archived: deleted, and still readable by ID. Value enum: "pending", "active",
+         * "verification_required", "disabled", "archived", "failed". status_updated_at (Optional):
+         * string. When Flint last recorded the destination's status. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". type (Required): string. Destination type. Unmapped destination
+         * types are returned as other. Value enum: "bank_account", "debit_card", "other".
+         * updated_at (Required): string. When the destination last changed. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". version (Required): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /**
+             * Payout methods available through Flint for this destination. Only standard is
+             * currently available. [] enum: "standard". [] (Value): string. Value enum:
+             * "standard".
+             */
+            "available_payout_methods": Array<"standard" | (string & {})>;
+            /** Name of the bank, when your processor reports it. */
+            "bank_name"?: string;
+            /**
+             * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$.
+             * Example: "US".
+             */
+            "country"?: string;
+            /**
+             * When the destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /**
+             * When the destination was last disabled or archived. Absent if it never was. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "disabled_at"?: string;
+            /**
+             * Flint-normalized reason the payout destination cannot currently be used. Unknown
+             * provider/backend values are returned as destination_unavailable. Value enum:
+             * "destination_disabled", "destination_removed", "destination_unavailable",
+             * "destination_rejected", "destination_under_review", "requirements_past_due",
+             * "requirements_pending_verification".
+             */
+            "disabled_reason"?: "destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {});
+            /**
+             * Whether this is the default destination for its currency. Scheduled payouts, and
+             * payouts created without payout_destination_id, go to the default, and only an active
+             * destination can be it.
+             */
+            "is_default_for_currency": boolean;
+            /** Last four digits of the account or card number. */
+            "last4"?: string;
+            /** Merchant that owns the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Stable identifier of the payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id": string;
+            /**
+             * Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
+             * "active", "verification_required", "disabled", "archived", "failed".
+             */
+            "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
+            /**
+             * When Flint last recorded the destination's status. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "status_updated_at"?: string;
+            /**
+             * Destination type. Unmapped destination types are returned as other. Value enum:
+             * "bank_account", "debit_card", "other".
+             */
+            "type": "bank_account" | "debit_card" | "other" | (string & {});
+            /**
+             * When the destination last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+        /**
+         * Previous values of changed top-level fields in data.object, at this delivery's API
+         * version. Nested changes include the whole previous top-level value. A value is null when
+         * the field was absent before the change. Omitted when Flint did not record the previous
+         * state, including synthetic test events. available_payout_methods (Optional): Array of
+         * string or null. Payout methods available through Flint for this destination. Only
+         * standard is currently available. [] enum: "standard". available_payout_methods.anyOf[1]
+         * (Value): Array of string. Payout methods available through Flint for this destination.
+         * Only standard is currently available. [] enum: "standard".
+         * available_payout_methods.anyOf[1][] (Value): string. Value enum: "standard".
+         * available_payout_methods.anyOf[2] (Value): null. bank_name (Optional): string or null.
+         * Name of the bank, when your processor reports it. bank_name.anyOf[1] (Value): string.
+         * Name of the bank, when your processor reports it. bank_name.anyOf[2] (Value): null.
+         * country (Optional): string or null. ISO 3166-1 alpha-2 country code. country.anyOf[1]
+         * (Value): string. ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern:
+         * ^[A-Z]{2}$. Example: "US". country.anyOf[2] (Value): null. created_at (Optional): string
+         * or null. When the destination was added. created_at.anyOf[1] (Value): string. When the
+         * destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * created_at.anyOf[2] (Value): null. currency (Optional): string or null. ISO 4217
+         * currency code. currency.anyOf[1] (Value): string. ISO 4217 currency code. minLength: 3.
+         * maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". currency.anyOf[2] (Value): null.
+         * disabled_at (Optional): string or null. When the destination was last disabled or
+         * archived. Absent if it never was. disabled_at.anyOf[1] (Value): string. When the
+         * destination was last disabled or archived. Absent if it never was. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". disabled_at.anyOf[2] (Value): null. disabled_reason
+         * (Optional): string or null. Flint-normalized reason the payout destination cannot
+         * currently be used. Unknown provider/backend values are returned as
+         * destination_unavailable. Value enum: "destination_disabled", "destination_removed",
+         * "destination_unavailable", "destination_rejected", "destination_under_review",
+         * "requirements_past_due", "requirements_pending_verification". disabled_reason.anyOf[1]
+         * (Value): string. Flint-normalized reason the payout destination cannot currently be
+         * used. Unknown provider/backend values are returned as destination_unavailable. Value
+         * enum: "destination_disabled", "destination_removed", "destination_unavailable",
+         * "destination_rejected", "destination_under_review", "requirements_past_due",
+         * "requirements_pending_verification". disabled_reason.anyOf[2] (Value): null.
+         * is_default_for_currency (Optional): boolean or null. Whether this is the default
+         * destination for its currency. Scheduled payouts, and payouts created without
+         * payout_destination_id, go to the default, and only an active destination can be it.
+         * is_default_for_currency.anyOf[1] (Value): boolean. Whether this is the default
+         * destination for its currency. Scheduled payouts, and payouts created without
+         * payout_destination_id, go to the default, and only an active destination can be it.
+         * is_default_for_currency.anyOf[2] (Value): null. last4 (Optional): string or null. Last
+         * four digits of the account or card number. last4.anyOf[1] (Value): string. Last four
+         * digits of the account or card number. last4.anyOf[2] (Value): null. merchant_id
+         * (Optional): string or null. Merchant that owns the destination. merchant_id.anyOf[1]
+         * (Value): string. Merchant that owns the destination. Example:
+         * "mer_01KEZF7C00KPYH1DDFPCCX3B6E". merchant_id.anyOf[2] (Value): null. metadata
+         * (Optional): {@link MetadataMap} or null. Caller-owned metadata. Values can't be empty
+         * strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot
+         * be written through the public API. metadata.anyOf[1] (Value): {@link MetadataMap}.
+         * metadata.anyOf[2] (Value): null. payout_destination_id (Optional): string or null.
+         * Stable identifier of the payout destination. payout_destination_id.anyOf[1] (Value):
+         * string. Stable identifier of the payout destination. Example:
+         * "pdest_01KEZF7C00M55HZDZXZP6YVE6B". payout_destination_id.anyOf[2] (Value): null. status
+         * (Optional): string or null. Current status. Archived: deleted, and still readable by ID.
+         * Value enum: "pending", "active", "verification_required", "disabled", "archived",
+         * "failed". status.anyOf[1] (Value): string. Current status. Archived: deleted, and still
+         * readable by ID. Value enum: "pending", "active", "verification_required", "disabled",
+         * "archived", "failed". status.anyOf[2] (Value): null. status_updated_at (Optional):
+         * string or null. When Flint last recorded the destination's status.
+         * status_updated_at.anyOf[1] (Value): string. When Flint last recorded the destination's
+         * status. Format: date-time. Example: "2026-08-02T16:00:00Z". status_updated_at.anyOf[2]
+         * (Value): null. type (Optional): string or null. Destination type. Unmapped destination
+         * types are returned as other. Value enum: "bank_account", "debit_card", "other".
+         * type.anyOf[1] (Value): string. Destination type. Unmapped destination types are returned
+         * as other. Value enum: "bank_account", "debit_card", "other". type.anyOf[2] (Value):
+         * null. updated_at (Optional): string or null. When the destination last changed.
+         * updated_at.anyOf[1] (Value): string. When the destination last changed. Format:
+         * date-time. Example: "2026-08-02T16:00:00Z". updated_at.anyOf[2] (Value): null. version
+         * (Optional): integer or null. Persisted version of this resource's owned state. Expanded
+         * resources and external observations can change independently. version.anyOf[1] (Value):
+         * integer. Persisted version of this resource's owned state. Expanded resources and
+         * external observations can change independently. Format: uint64. minimum: 1.
+         * version.anyOf[2] (Value): null.
+         */
+        "previous_attributes"?: ({
+            [key: string]: unknown;
+        })
+            & ({
+            /**
+             * Payout methods available through Flint for this destination. Only standard is
+             * currently available. [] enum: "standard". anyOf[1] (Value): Array of string. Payout
+             * methods available through Flint for this destination. Only standard is currently
+             * available. [] enum: "standard". anyOf[1][] (Value): string. Value enum: "standard".
+             * anyOf[2] (Value): null.
+             */
+            "available_payout_methods"?: ((Array<"standard" | (string & {})>) | (null));
+            /**
+             * Name of the bank, when your processor reports it. anyOf[1] (Value): string. Name of
+             * the bank, when your processor reports it. anyOf[2] (Value): null.
+             */
+            "bank_name"?: ((string) | (null));
+            /**
+             * ISO 3166-1 alpha-2 country code. anyOf[1] (Value): string. ISO 3166-1 alpha-2
+             * country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US".
+             * anyOf[2] (Value): null.
+             */
+            "country"?: ((string) | (null));
+            /**
+             * When the destination was added. anyOf[1] (Value): string. When the destination was
+             * added. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "created_at"?: ((string) | (null));
+            /**
+             * ISO 4217 currency code. anyOf[1] (Value): string. ISO 4217 currency code. minLength:
+             * 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example: "USD". anyOf[2] (Value): null.
+             */
+            "currency"?: ((string) | (null));
+            /**
+             * When the destination was last disabled or archived. Absent if it never was. anyOf[1]
+             * (Value): string. When the destination was last disabled or archived. Absent if it
+             * never was. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "disabled_at"?: ((string) | (null));
+            /**
+             * Flint-normalized reason the payout destination cannot currently be used. Unknown
+             * provider/backend values are returned as destination_unavailable. Value enum:
+             * "destination_disabled", "destination_removed", "destination_unavailable",
+             * "destination_rejected", "destination_under_review", "requirements_past_due",
+             * "requirements_pending_verification". anyOf[1] (Value): string. Flint-normalized
+             * reason the payout destination cannot currently be used. Unknown provider/backend
+             * values are returned as destination_unavailable. Value enum: "destination_disabled",
+             * "destination_removed", "destination_unavailable", "destination_rejected",
+             * "destination_under_review", "requirements_past_due",
+             * "requirements_pending_verification". anyOf[2] (Value): null.
+             */
+            "disabled_reason"?: (("destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {}))
+                | (null));
+            /**
+             * Whether this is the default destination for its currency. Scheduled payouts, and
+             * payouts created without payout_destination_id, go to the default, and only an active
+             * destination can be it. anyOf[1] (Value): boolean. Whether this is the default
+             * destination for its currency. Scheduled payouts, and payouts created without
+             * payout_destination_id, go to the default, and only an active destination can be it.
+             * anyOf[2] (Value): null.
+             */
+            "is_default_for_currency"?: ((boolean) | (null));
+            /**
+             * Last four digits of the account or card number. anyOf[1] (Value): string. Last four
+             * digits of the account or card number. anyOf[2] (Value): null.
+             */
+            "last4"?: ((string) | (null));
+            /**
+             * Merchant that owns the destination. anyOf[1] (Value): string. Merchant that owns the
+             * destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". anyOf[2] (Value): null.
+             */
+            "merchant_id"?: ((string) | (null));
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * anyOf[1] (Value): {@link MetadataMap}. anyOf[2] (Value): null.
+             */
+            "metadata"?: ((MetadataMap) | (null));
+            /**
+             * Stable identifier of the payout destination. anyOf[1] (Value): string. Stable
+             * identifier of the payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             * anyOf[2] (Value): null.
+             */
+            "payout_destination_id"?: ((string) | (null));
+            /**
+             * Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
+             * "active", "verification_required", "disabled", "archived", "failed". anyOf[1]
+             * (Value): string. Current status. Archived: deleted, and still readable by ID. Value
+             * enum: "pending", "active", "verification_required", "disabled", "archived",
+             * "failed". anyOf[2] (Value): null.
+             */
+            "status"?: (("pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {}))
+                | (null));
+            /**
+             * When Flint last recorded the destination's status. anyOf[1] (Value): string. When
+             * Flint last recorded the destination's status. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
+             */
+            "status_updated_at"?: ((string) | (null));
+            /**
+             * Destination type. Unmapped destination types are returned as other. Value enum:
+             * "bank_account", "debit_card", "other". anyOf[1] (Value): string. Destination type.
+             * Unmapped destination types are returned as other. Value enum: "bank_account",
+             * "debit_card", "other". anyOf[2] (Value): null.
+             */
+            "type"?: (("bank_account" | "debit_card" | "other" | (string & {})) | (null));
+            /**
+             * When the destination last changed. anyOf[1] (Value): string. When the destination
+             * last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value):
+             * null.
+             */
+            "updated_at"?: ((string) | (null));
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. anyOf[1] (Value): integer. Persisted version
+             * of this resource's owned state. Expanded resources and external observations can
+             * change independently. Format: uint64. minimum: 1. anyOf[2] (Value): null.
+             */
+            "version"?: ((number) | (null));
+        });
+    };
+    /** Value enum: "merchant". */
+    "event_source"?: "merchant" | (string & {});
+    /** Value enum: "payout_destination.archived". */
+    "event_type"?: "payout_destination.archived";
+});
+export type PayoutDestinationCreatedEvent = ((((Exclude<MerchantWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "available_payout_methods": Array<"standard" | (string & {})>;
+            "bank_name"?: string;
+            "country"?: string;
+            "created_at": string;
+            "currency": string;
+            "disabled_at"?: string;
+            "disabled_reason"?: "destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {});
+            "is_default_for_currency": boolean;
+            "last4"?: string;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "payout_destination_id": string;
+            "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
+            "status_updated_at"?: string;
+            "type": "bank_account" | "debit_card" | "other" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("merchant") & ("merchant");
+    "event_type"?: "payout_destination.created";
+}))
+    | ((Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    "data"?: {
+        "object": {
+            "available_payout_methods": Array<"standard" | (string & {})>;
+            "bank_name"?: string;
+            "country"?: string;
+            "created_at": string;
+            "currency": string;
+            "disabled_at"?: string;
+            "disabled_reason"?: "destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {});
+            "is_default_for_currency": boolean;
+            "last4"?: string;
+            "merchant_id": string;
+            "metadata"?: MetadataMap;
+            "payout_destination_id": string;
+            "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
+            "status_updated_at"?: string;
+            "type": "bank_account" | "debit_card" | "other" | (string & {});
+            "updated_at": string;
+            "version": number;
+        };
+    };
+    "event_source"?: ("installed_merchants") & ("installed_merchants");
+    "event_type"?: "payout_destination.created";
+    "source"?: ({
+        "environment_grant_id": string;
+        "merchant_id": string;
+        "mode": "test" | "live" | (string & {});
+        "partner_app_install_id": string;
+        "sandbox_id"?: string;
+    });
+})))
+    & {
+    "event_type": "payout_destination.created";
+});
+/**
+ * The `payout_destination.created` webhook payload for the `installed_merchants` event source.
+ * Fields shared by partner webhook payloads.
+ */
+export type PayoutDestinationCreatedInstalledMerchantsEvent = (Exclude<PartnerWebhookEnvelope & object, readonly unknown[]>)
+    & ({
+    /**
+     *  object (Required): object. The resource snapshot, without expansions. Webhooks omit no
+     * additional fields. object.available_payout_methods (Required): Array of string. Payout
+     * methods available through Flint for this destination. Only standard is currently available.
+     * [] enum: "standard". object.available_payout_methods[] (Value): string. Value enum:
+     * "standard". object.bank_name (Optional): string. Name of the bank, when your processor
+     * reports it. object.country (Optional): string. ISO 3166-1 alpha-2 country code. minLength:
+     * 2. maxLength: 2. pattern: ^[A-Z]{2}$. Example: "US". object.created_at (Required): string.
+     * When the destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * object.currency (Required): string. ISO 4217 currency code. minLength: 3. maxLength: 3.
+     * pattern: ^[A-Z]{3}$. Example: "USD". object.disabled_at (Optional): string. When the
+     * destination was last disabled or archived. Absent if it never was. Format: date-time.
+     * Example: "2026-08-02T16:00:00Z". object.disabled_reason (Optional): string. Flint-normalized
+     * reason the payout destination cannot currently be used. Unknown provider/backend values are
+     * returned as destination_unavailable. Value enum: "destination_disabled",
+     * "destination_removed", "destination_unavailable", "destination_rejected",
+     * "destination_under_review", "requirements_past_due", "requirements_pending_verification".
+     * object.is_default_for_currency (Required): boolean. Whether this is the default destination
+     * for its currency. Scheduled payouts, and payouts created without payout_destination_id, go
+     * to the default, and only an active destination can be it. object.last4 (Optional): string.
+     * Last four digits of the account or card number. object.merchant_id (Required): string.
+     * Merchant that owns the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E".
+     * object.metadata (Optional): {@link MetadataMap}. Caller-owned metadata. Values can't be
+     * empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and
+     * cannot be written through the public API. Caller-owned key-value data stored on a resource.
+     * Keys starting with flint_ are reserved for Flint and are not returned. Writes follow the
+     * limits on MetadataInput and MetadataPatchInput; maps written before those limits may not
+     * satisfy them. object.payout_destination_id (Required): string. Stable identifier of the
+     * payout destination. Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B". object.status (Required):
+     * string. Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
+     * "active", "verification_required", "disabled", "archived", "failed".
+     * object.status_updated_at (Optional): string. When Flint last recorded the destination's
+     * status. Format: date-time. Example: "2026-08-02T16:00:00Z". object.type (Required): string.
+     * Destination type. Unmapped destination types are returned as other. Value enum:
+     * "bank_account", "debit_card", "other". object.updated_at (Required): string. When the
+     * destination last changed. Format: date-time. Example: "2026-08-02T16:00:00Z". object.version
+     * (Required): integer. Persisted version of this resource's owned state. Expanded resources
+     * and external observations can change independently. Format: uint64. minimum: 1.
+     */
+    "data"?: {
+        /**
+         * The resource snapshot, without expansions. Webhooks omit no additional fields.
+         * available_payout_methods (Required): Array of string. Payout methods available through
+         * Flint for this destination. Only standard is currently available. [] enum: "standard".
+         * available_payout_methods[] (Value): string. Value enum: "standard". bank_name
+         * (Optional): string. Name of the bank, when your processor reports it. country
+         * (Optional): string. ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2.
+         * pattern: ^[A-Z]{2}$. Example: "US". created_at (Required): string. When the destination
+         * was added. Format: date-time. Example: "2026-08-02T16:00:00Z". currency (Required):
+         * string. ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$.
+         * Example: "USD". disabled_at (Optional): string. When the destination was last disabled
+         * or archived. Absent if it never was. Format: date-time. Example: "2026-08-02T16:00:00Z".
+         * disabled_reason (Optional): string. Flint-normalized reason the payout destination
+         * cannot currently be used. Unknown provider/backend values are returned as
+         * destination_unavailable. Value enum: "destination_disabled", "destination_removed",
+         * "destination_unavailable", "destination_rejected", "destination_under_review",
+         * "requirements_past_due", "requirements_pending_verification". is_default_for_currency
+         * (Required): boolean. Whether this is the default destination for its currency. Scheduled
+         * payouts, and payouts created without payout_destination_id, go to the default, and only
+         * an active destination can be it. last4 (Optional): string. Last four digits of the
+         * account or card number. merchant_id (Required): string. Merchant that owns the
+         * destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". metadata (Optional): {@link
+         * MetadataMap}. Caller-owned metadata. Values can't be empty strings. Keys starting with
+         * flint_ are reserved for Flint, are not returned, and cannot be written through the
+         * public API. Caller-owned key-value data stored on a resource. Keys starting with flint_
+         * are reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+         * and MetadataPatchInput; maps written before those limits may not satisfy them.
+         * payout_destination_id (Required): string. Stable identifier of the payout destination.
+         * Example: "pdest_01KEZF7C00M55HZDZXZP6YVE6B". status (Required): string. Current status.
+         * Archived: deleted, and still readable by ID. Value enum: "pending", "active",
+         * "verification_required", "disabled", "archived", "failed". status_updated_at (Optional):
+         * string. When Flint last recorded the destination's status. Format: date-time. Example:
+         * "2026-08-02T16:00:00Z". type (Required): string. Destination type. Unmapped destination
+         * types are returned as other. Value enum: "bank_account", "debit_card", "other".
+         * updated_at (Required): string. When the destination last changed. Format: date-time.
+         * Example: "2026-08-02T16:00:00Z". version (Required): integer. Persisted version of this
+         * resource's owned state. Expanded resources and external observations can change
+         * independently. Format: uint64. minimum: 1.
+         */
+        "object": {
+            /**
+             * Payout methods available through Flint for this destination. Only standard is
+             * currently available. [] enum: "standard". [] (Value): string. Value enum:
+             * "standard".
+             */
+            "available_payout_methods": Array<"standard" | (string & {})>;
+            /** Name of the bank, when your processor reports it. */
+            "bank_name"?: string;
+            /**
+             * ISO 3166-1 alpha-2 country code. minLength: 2. maxLength: 2. pattern: ^[A-Z]{2}$.
+             * Example: "US".
+             */
+            "country"?: string;
+            /**
+             * When the destination was added. Format: date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "created_at": string;
+            /**
+             * ISO 4217 currency code. minLength: 3. maxLength: 3. pattern: ^[A-Z]{3}$. Example:
+             * "USD".
+             */
+            "currency": string;
+            /**
+             * When the destination was last disabled or archived. Absent if it never was. Format:
+             * date-time. Example: "2026-08-02T16:00:00Z".
+             */
+            "disabled_at"?: string;
+            /**
+             * Flint-normalized reason the payout destination cannot currently be used. Unknown
+             * provider/backend values are returned as destination_unavailable. Value enum:
+             * "destination_disabled", "destination_removed", "destination_unavailable",
+             * "destination_rejected", "destination_under_review", "requirements_past_due",
+             * "requirements_pending_verification".
+             */
+            "disabled_reason"?: "destination_disabled"
+                | "destination_removed"
+                | "destination_unavailable"
+                | "destination_rejected"
+                | "destination_under_review"
+                | "requirements_past_due"
+                | "requirements_pending_verification"
+                | (string & {});
+            /**
+             * Whether this is the default destination for its currency. Scheduled payouts, and
+             * payouts created without payout_destination_id, go to the default, and only an active
+             * destination can be it.
+             */
+            "is_default_for_currency": boolean;
+            /** Last four digits of the account or card number. */
+            "last4"?: string;
+            /** Merchant that owns the destination. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+            "merchant_id": string;
+            /**
+             * Caller-owned metadata. Values can't be empty strings. Keys starting with flint_ are
+             * reserved for Flint, are not returned, and cannot be written through the public API.
+             * Caller-owned key-value data stored on a resource. Keys starting with flint_ are
+             * reserved for Flint and are not returned. Writes follow the limits on MetadataInput
+             * and MetadataPatchInput; maps written before those limits may not satisfy them.
+             */
+            "metadata"?: MetadataMap;
+            /**
+             * Stable identifier of the payout destination. Example:
+             * "pdest_01KEZF7C00M55HZDZXZP6YVE6B".
+             */
+            "payout_destination_id": string;
+            /**
+             * Current status. Archived: deleted, and still readable by ID. Value enum: "pending",
+             * "active", "verification_required", "disabled", "archived", "failed".
+             */
+            "status": "pending" | "active" | "verification_required" | "disabled" | "archived" | "failed" | (string & {});
+            /**
+             * When Flint last recorded the destination's status. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "status_updated_at"?: string;
+            /**
+             * Destination type. Unmapped destination types are returned as other. Value enum:
+             * "bank_account", "debit_card", "other".
+             */
+            "type": "bank_account" | "debit_card" | "other" | (string & {});
+            /**
+             * When the destination last changed. Format: date-time. Example:
+             * "2026-08-02T16:00:00Z".
+             */
+            "updated_at": string;
+            /**
+             * Persisted version of this resource's owned state. Expanded resources and external
+             * observations can change independently. Format: uint64. minimum: 1.
+             */
+            "version": number;
+        };
+    };
+    /** Value enum: "installed_merchants". */
+    "event_source"?: "installed_merchants" | (string & {});
+    /** Value enum: "payout_destination.created". */
+    "event_type"?: "payout_destination.created";
+    /**
+     *  environment_grant_id (Required): string. The grant authorizing delivery from this merchant
+     * environment. Example: "egrt_01KEZF7C00MQQDDB7YWGXV3MXY". merchant_id (Required): string. The
+     * merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". mode (Required):
+     * string. Whether the installed merchant event came from live mode or a sandbox. Value enum:
+     * "test", "live". partner_app_install_id (Required): string. The install connecting the
+     * merchant to the partner app. Example: "pinst_01KEZF7C003HVKZR3GZAW6AFAZ". sandbox_id
+     * (Optional): string. The sandbox the event came from, present only in test mode. Example:
+     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+     */
+    "source"?: ({
+        /**
+         * The grant authorizing delivery from this merchant environment. Example:
+         * "egrt_01KEZF7C00MQQDDB7YWGXV3MXY".
+         */
+        "environment_grant_id": string;
+        /** The merchant the event concerns. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
+        "merchant_id": string;
+        /**
+         * Whether the installed merchant event came from live mode or a sandbox. Value enum:
+         * "test", "live".
+         */
+        "mode": "test" | "live" | (string & {});
+        /**
+         * The install connecting the merchant to the partner app. Example:
+         * "pinst_01KEZF7C003HVKZR3GZAW6AFAZ".
+         */
+        "partner_app_install_id": string;
+        /**
+         * The sandbox the event came from, present only in test mode. Example:
+         * "test_01KEZF7C00JC77HTMTB2XHNPE0".
+         */
+        "sandbox_id"?: string;
+    });
+});

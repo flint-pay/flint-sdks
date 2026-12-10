@@ -37,6 +37,7 @@ Resource, collection, or operation result returned by this request. A merchant's
 | `origin` | Required | string | `flint` for a customer created in Flint, or `imported` for a customer imported from your payment provider account. Values: `"flint"`, `"provider_dashboard"`, `"imported"`. |
 | `phone` | Required | string or null | Customer phone number. `null` when none is set. |
 | `price_list_id` | Required | string or null | ID of the customer's direct wholesale price list. `null` when none is set. An inactive list can be assigned but does not apply. Not returned to customer sessions. pattern: `^prl_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"prl_01KEZF7C00EH39P59GN3XMGS2Q"`. |
+| `purchases` | Optional | [CustomerPurchases](../models/CustomerPurchases.md#customerpurchases) | Paid order counts, most recent purchase, and settlement totals computed when read. Present when expand includes purchases. A customer’s paid order activity and settlement totals, computed when read. `purchases`: [field definitions](../models/CustomerResponse.md#customerresponsedatapurchases). |
 | `receivables` | Optional | [CustomerReceivables](../models/CustomerReceivables.md#customerreceivables) | What this customer owes you on invoices: the outstanding and overdue amounts, one balance per currency. Present only when `expand` includes `receivables`. A customer's receivable balances by currency and when they were observed. `receivables`: [field definitions](../models/CustomerResponse.md#customerresponsedatareceivables). |
 | `segment` | Required | string or null | Free-form label you assign, such as wholesale, so promotion and delivery rules can match groups of customers. It is not an ID; Flint does not check it against any resource. `null` when none is set. Not returned to customer sessions. |
 | `shipping_address` | Required | [Address](../models/Address.md#address) or null | The customer's default shipping address: a copy of the address of the saved address marked is_default_shipping. Read-only; change it through /v1/customers/{customer_id}/addresses. Checkout prefills it. `null` when no saved address is the shipping default. `shipping_address`: [declared alternatives](../models/CustomerResponse.md#customerresponsedatashipping_address). |
@@ -96,6 +97,21 @@ Field definitions: [shared fields](MarketingConsentInput.md#marketingconsentinpu
 ### CustomerResponse.data.metadata
 
 Field definitions: [OrderResponse.data.charges[].metadata](../models/OrderResponse.md#orderresponsedatachargesmetadata).
+
+### CustomerResponse.data.purchases
+
+Paid order counts, most recent purchase, and settlement totals computed when read. Present when expand includes purchases. A customer’s paid order activity and settlement totals, computed when read.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `currencies` | Required | Array of string | Every currency the customer has paid orders in, sorted. Empty when there are none. Orders in other currencies contribute to this list, paid_order_count, and last_purchase_at. |
+| `currency` | Required | string | Your account's default currency. The money fields count only paid orders in this currency. Uses ISO 4217 currency codes. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. |
+| `last_purchase_at` | Required | string or null | When collection completed on the customer's most recent paid order, in any currency. Null when the customer has no paid order. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `net_collected_money` | Required | [SignedMoney](../models/SignedMoney.md#signedmoney) | paid_money minus refunded_money minus money lost to disputes. The sum of the orders' settlement_amounts.net_collected_money. Can be negative. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `observed_at` | Required | string | UTC time the summary was computed, at second precision. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `paid_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Collected on paid orders in currency, net of reversed payments, before refunds. The sum of their settlement_amounts.paid_money. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `paid_order_count` | Required | integer | Count of paid orders in every currency. These are orders for this customer whose collection has completed. Refunded and disputed orders still count. Format: `int64`. minimum: `0`. |
+| `refunded_money` | Required | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Refunded on those orders, whenever the refund happened. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
 
 ### CustomerResponse.data.receivables
 

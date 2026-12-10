@@ -1,0 +1,32 @@
+import { responsePayload as _sdkPayload, payloadPages as _sdkPayloadPages } from '../response.js';
+import { requestInput as _sdkRequestInput } from '../request.js';
+import { configuredDefaultCredentials, configuredWorkloadIdentityCredentials } from '../runtime.js';
+export function defaultCredentials() { return configuredDefaultCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, "https://api.withflintpay.com" ?? undefined); }
+export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
+import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
+export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
+import r0 from '../descriptors/resources/loyaltyRewardPreviews.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { DescriptorSource } from '../descriptor-source.js';
+import settings from '../descriptors/settings.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+
+const _sdkDescriptors = new DescriptorSource(settings, {["createLoyaltyRewardPreview"]:r0});
+export class Client {
+#runtime;
+constructor(options = {}) {
+this.#runtime = runtimeFromPlan(_sdkDescriptors, options);
+this.loyaltyRewardPreviews = Object.freeze({
+      create: async (params, options) => this.#runtime.request("createLoyaltyRewardPreview", _sdkRequestInput([], [], [
+  "Flint-Merchant-Id",
+  "Flint-Mode",
+  "Flint-Sandbox-Id"
+], true, true, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createLoyaltyRewardPreview", result, path))),
+    });
+}
+[Symbol.for('nodejs.util.inspect.custom')]() { return { resources: Object.keys(this).length }; }
+close() { return this.#runtime.close(); }
+}
+export { makeLoyaltyRewardPreviewRequest } from '../models/LoyaltyRewardPreviewRequest.js';
+export { makeMoneyValue } from '../models/MoneyValue.js';

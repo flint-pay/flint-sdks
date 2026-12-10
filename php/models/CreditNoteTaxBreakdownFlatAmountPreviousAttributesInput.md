@@ -16,9 +16,22 @@ Request input.
 | `percent` | Optional | number or null | The original tax rate in percentage points, with up to four decimal places. Present on percentage rows. `percent`: [declared alternatives](../models/CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput.md#creditnotetaxbreakdownflatamountpreviousattributesinputpercent). |
 | `price_mode` | Optional | string or null | Whether the invoice price already included the tax. Values: `"additive"`, `"inclusive"`. `price_mode`: [declared alternatives](../models/CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput.md#creditnotetaxbreakdownflatamountpreviousattributesinputprice_mode). |
 | `tax_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | The tax amount credited by this row in the invoice currency. |
-| `tax_type` | Optional | string or null | The kind of tax credited by this row. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`. `tax_type`: [declared alternatives](../models/CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput.md#creditnotetaxbreakdownflatamountpreviousattributesinputtax_type). |
-| `taxability_reason` | Optional | string or null | Why the source invoice charged tax at this rate or charged no tax. Values: `"standard_rated"`, `"not_taxable"`, `"customer_exempt"`, `"tax_disabled"`, `"location_required"`, `"calculation_incomplete"`, `"reverse_charge"`. `taxability_reason`: [declared alternatives](../models/CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput.md#creditnotetaxbreakdownflatamountpreviousattributesinputtaxability_reason). |
+| `tax_type` | Optional | string or null | The kind of tax credited by this row. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`, `"none"`. `tax_type`: [declared alternatives](../models/CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput.md#creditnotetaxbreakdownflatamountpreviousattributesinputtax_type). |
+| `taxability_reason` | Optional | string or null | Why the source invoice charged tax at this rate or charged no tax. Values: [10 declared values](#creditnotetaxbreakdownflatamountpreviousattributesinput-taxability_reason-values). `taxability_reason`: [declared alternatives](../models/CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput.md#creditnotetaxbreakdownflatamountpreviousattributesinputtaxability_reason). |
 | `taxable_money` | Optional | [MoneyValuePreviousAttributesInput](../models/MoneyValuePreviousAttributesInput.md#moneyvaluepreviousattributesinput) or null | The taxable amount credited by this row in the invoice currency. |
+
+#### CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput taxability_reason values
+
+- `"standard_rated"`
+- `"not_taxable"`
+- `"customer_exempt"`
+- `"tax_disabled"`
+- `"location_required"`
+- `"calculation_incomplete"`
+- `"reverse_charge"`
+- `"not_collecting"`
+- `"not_supported"`
+- `"not_subject_to_tax"`
 
 ### CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput.calculation_type
 
@@ -96,7 +109,7 @@ anyOf variant 2.
 
 anyOf variant 1: The kind of tax credited by this row..
 
-- Value shape: string. The kind of tax credited by this row. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`.
+- Value shape: string. The kind of tax credited by this row. Values: `"sales_tax"`, `"use_tax"`, `"retail_delivery_fee"`, `"vat"`, `"gst"`, `"hst"`, `"pst"`, `"qst"`, `"none"`.
 
 ### CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput.tax_type variant 2
 
@@ -110,7 +123,7 @@ anyOf variant 2.
 
 anyOf variant 1: Why the source invoice charged tax at this rate or charged no tax..
 
-- Value shape: string. Why the source invoice charged tax at this rate or charged no tax. Values: `"standard_rated"`, `"not_taxable"`, `"customer_exempt"`, `"tax_disabled"`, `"location_required"`, `"calculation_incomplete"`, `"reverse_charge"`.
+- Value shape: string. Why the source invoice charged tax at this rate or charged no tax. Values: `"standard_rated"`, `"not_taxable"`, `"customer_exempt"`, `"tax_disabled"`, `"location_required"`, `"calculation_incomplete"`, `"reverse_charge"`, `"not_collecting"`, `"not_supported"`, `"not_subject_to_tax"`.
 
 ### CreditNoteTaxBreakdownFlatAmountPreviousAttributesInput.taxability_reason variant 2
 

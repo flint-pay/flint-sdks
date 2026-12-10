@@ -75,6 +75,10 @@ Field definitions: [OrderResponse.data.available_store_credit[]](../models/Order
 
 Field definitions: [BuyerSubscriptionPlanChangeResultResponse.data.order variant 1.line_items[]](../models/BuyerSubscriptionPlanChangeResultResponse.md#buyersubscriptionplanchangeresultresponsedataorder-variant-1line_items).
 
+### BuyerOrderListResponse.data[].loyalty
+
+Declared alternatives: [OrderResponse.data.loyalty](../models/OrderResponse.md#orderresponsedataloyalty).
+
 ### BuyerOrderListResponse.data[].return_credit_settlements[]
 
 Field definitions: [OrderResponse.data.return_credit_settlements[]](../models/OrderResponse.md#orderresponsedatareturn_credit_settlements).

@@ -16,7 +16,7 @@ Request input.
 | `pause` | Optional | [BuyerPauseActionOptionsInput](../models/BuyerPauseActionOptionsInput.md#buyerpauseactionoptionsinput) | Present only on an available pause action. The pause lengths this subscription accepts from its buyer. |
 | `pay_balance` | Optional | [BuyerPayBalanceActionOptionsInput](../models/BuyerPayBalanceActionOptionsInput.md#buyerpaybalanceactionoptionsinput) | Present only on an available pay_balance action. The return resolutions the buyer can pay now. |
 | `retry_payment` | Optional | [BuyerRetryPaymentActionOptionsInput](../models/BuyerRetryPaymentActionOptionsInput.md#buyerretrypaymentactionoptionsinput) | How many payment retries the buyer has left this billing period, and the retry that is running. Present while the subscription is past due, including when the action is unavailable. How many payment retries the buyer has left this billing period, and the retry that is running. |
-| `unavailable_reason` | Optional | string | Why the action can't be taken now. Present exactly when is_available is false. New reasons may be added; show a general message for a reason you don't recognize. Values: [9 declared values](#buyeractioninput-unavailable_reason-values). |
+| `unavailable_reason` | Optional | string | Why the action can't be taken now. Present exactly when is_available is false. New reasons may be added; show a general message for a reason you don't recognize. Values: [11 declared values](#buyeractioninput-unavailable_reason-values). |
 
 #### BuyerActionInput kind values
 
@@ -54,4 +54,6 @@ Request input.
 - `"limit_reached"`
 - `"delivery_hold"`
 - `"in_progress"`
+- `"store_unavailable"`
+- `"bank_payments_unavailable"`
 

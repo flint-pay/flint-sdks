@@ -8,11 +8,12 @@ namespace Flint;
  * @property-read string|null $outcome
  * @property-read string|null $outcome_reason
  * @property-read string $payment_review_id
+ * @property-read string $processor_dashboard_url
  * @property-read int $score
  * @property-read string $statement
  * Presence-aware input; omitted fields throw when accessed. */
 final class PaymentRiskInput extends Model {
-    /** @param array{'evaluated_at': string|\DateTimeInterface, 'level': string, 'matched_risk_rule_id'?: string, 'outcome'?: string|null, 'outcome_reason'?: string|null, 'payment_review_id'?: string, 'score'?: int, 'statement': string, ...}|object $values */
+    /** @param array{'evaluated_at': string|\DateTimeInterface, 'level': string, 'matched_risk_rule_id'?: string, 'outcome'?: string|null, 'outcome_reason'?: string|null, 'payment_review_id'?: string, 'processor_dashboard_url'?: string, 'score'?: int, 'statement': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PaymentRiskInput')); }
     /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
@@ -50,6 +51,12 @@ final class PaymentRiskInput extends Model {
      */
     public function getPaymentReviewId(): string { return $this->get('payment_review_id'); }
     public function hasPaymentReviewId(): bool { return $this->has('payment_review_id'); }
+    /** Opens the payment in the merchant's own processor dashboard, where they can inspect the rule that blocked it.
+     * @return string
+     * @throws SdkError When processor_dashboard_url is omitted; use hasProcessorDashboardUrl() or valueOrDefault().
+     */
+    public function getProcessorDashboardUrl(): string { return $this->get('processor_dashboard_url'); }
+    public function hasProcessorDashboardUrl(): bool { return $this->has('processor_dashboard_url'); }
     /** Fraud score from the card processor's screening, from 0 to 99. Higher means riskier. Absent when no score is available, which isn't a score of 0. Format: int32. minimum: 0. maximum: 99.
      * @return int
      * @throws SdkError When score is omitted; use hasScore() or valueOrDefault().

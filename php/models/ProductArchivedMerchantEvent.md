@@ -49,7 +49,7 @@ Field definitions: [OrderResponse.data.line_items[].categories[]](../models/Orde
 
 ### ProductArchivedMerchantEvent.data fields 1.object.default_variant
 
-Field definitions: [ProductResponse.data.default_variant](../models/ProductResponse.md#productresponsedatadefault_variant).
+Field definitions: [ProductArchivedMerchantEventDataObject.default_variant](../models/ProductArchivedMerchantEventDataObject.md#productarchivedmerchanteventdataobjectdefault_variant).
 
 ### ProductArchivedMerchantEvent.data fields 1.object.images[]
 
@@ -99,7 +99,7 @@ Declared alternatives: [ProductArchivedMerchantEventDataPreviousAttributes.descr
 
 ### ProductArchivedMerchantEvent.data fields 1.previous_attributes.external_reference_id
 
-Declared alternatives: [TaxCalculationCallbackActivatedEvent.data fields 1.previous_attributes.external_reference_id](../models/TaxCalculationCallbackActivatedEvent.md#taxcalculationcallbackactivatedeventdata-fields-1previous_attributesexternal_reference_id).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.external_reference_id](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesexternal_reference_id).
 
 ### ProductArchivedMerchantEvent.data fields 1.previous_attributes.images
 

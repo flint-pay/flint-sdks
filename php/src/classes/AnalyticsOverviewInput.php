@@ -4,7 +4,11 @@ namespace Flint;
 /**
  * @property-read list<string> $currencies
  * @property-read string $currency
+ * @property-read SignedMoneyInput|array<array-key, mixed>|\stdClass $disputed_money
+ * @property-read SignedMoneyInput|array<array-key, mixed>|\stdClass $fees_money
+ * @property-read int $fees_pending_payments_count
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $gross_volume_money
+ * @property-read SignedMoneyInput|array<array-key, mixed>|\stdClass $net_volume_money
  * @property-read int $new_customers_count
  * @property-read int $payments_count
  * @property-read string|\DateTimeInterface $period_end_at
@@ -12,9 +16,9 @@ namespace Flint;
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $refunded_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class AnalyticsOverviewInput extends Model {
-    /** @param array{'currencies': list<string>, 'currency': string, 'gross_volume_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'new_customers_count': int, 'payments_count': int, 'period_end_at': string|\DateTimeInterface, 'period_start_at': string|\DateTimeInterface, 'refunded_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
+    /** @param array{'currencies': list<string>, 'currency': string, 'disputed_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'fees_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'fees_pending_payments_count': int, 'gross_volume_money': MoneyValueInput|array<array-key, mixed>|\stdClass, 'net_volume_money': SignedMoneyInput|array<array-key, mixed>|\stdClass, 'new_customers_count': int, 'payments_count': int, 'period_end_at': string|\DateTimeInterface, 'period_start_at': string|\DateTimeInterface, 'refunded_money': MoneyValueInput|array<array-key, mixed>|\stdClass, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('AnalyticsOverviewInput')); }
-    /** Currencies of succeeded payments captured in the period and qualifying refunds that succeeded in the period, regardless of the currency filter. The half-open period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and payments_count use currency; customer and subscription counts span currencies. [] (Value): string.
+    /** Currencies of succeeded payments captured in the period, qualifying refunds that succeeded in the period, and the refund, fee return, and dispute balance movements counted in fees_money and disputed_money, regardless of the currency filter. The half-open period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and payments_count use currency; customer and subscription counts span currencies. [] (Value): string.
      * @return list<string>
      * @throws SdkError When currencies is omitted; use hasCurrencies() or valueOrDefault().
      */
@@ -26,12 +30,36 @@ final class AnalyticsOverviewInput extends Model {
      */
     public function getCurrency(): string { return $this->get('currency'); }
     public function hasCurrency(): bool { return $this->has('currency'); }
+    /** Money disputes took from your balance in the period, including dispute fees, minus money that dispute reversals returned in the period, selected by when each balance movement occurred. Negative when reversals returned more than disputes took. The half-open period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and payments_count use currency; customer and subscription counts span currencies.  Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return SignedMoneyInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When disputed_money is omitted; use hasDisputedMoney() or valueOrDefault().
+     */
+    public function getDisputedMoney(): mixed { return $this->get('disputed_money'); }
+    public function hasDisputedMoney(): bool { return $this->has('disputed_money'); }
+    /** Fees on the payments counted in gross_volume_money, as your balance recorded them: Flint's processing fee, add-on fees such as automatic tax and invoice or subscription collection, a partner app's platform fee, and your processor's fee when it bills your account directly. Fees returned to you in the period, such as a platform fee refunded with a refund, are subtracted, so the value can be negative. Refunds don't return processing fees. Dispute fees are in disputed_money. Flint billing, such as monthly products and event fees, isn't included. A payment whose fees your balance hasn't recorded yet adds nothing; fees_pending_payments_count counts them. The half-open period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and payments_count use currency; customer and subscription counts span currencies.  Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return SignedMoneyInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When fees_money is omitted; use hasFeesMoney() or valueOrDefault().
+     */
+    public function getFeesMoney(): mixed { return $this->get('fees_money'); }
+    public function hasFeesMoney(): bool { return $this->has('fees_money'); }
+    /** Payments counted in payments_count whose fees your balance hasn't recorded yet, so fees_money and net_volume_money leave them out. A payment captured moments ago, or one from before your balance history finished importing, can be pending. Usually 0. The half-open period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and payments_count use currency; customer and subscription counts span currencies.  Format: int64.
+     * @return int
+     * @throws SdkError When fees_pending_payments_count is omitted; use hasFeesPendingPaymentsCount() or valueOrDefault().
+     */
+    public function getFeesPendingPaymentsCount(): int { return $this->get('fees_pending_payments_count'); }
+    public function hasFeesPendingPaymentsCount(): bool { return $this->has('fees_pending_payments_count'); }
     /** Sum of captured amounts for succeeded payments captured in the period, in currency. Excludes gift card and store credit redemptions. The half-open period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and payments_count use currency; customer and subscription counts span currencies.  Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When gross_volume_money is omitted; use hasGrossVolumeMoney() or valueOrDefault().
      */
     public function getGrossVolumeMoney(): mixed { return $this->get('gross_volume_money'); }
     public function hasGrossVolumeMoney(): bool { return $this->has('gross_volume_money'); }
+    /** gross_volume_money minus refunded_money, fees_money, and disputed_money. Amounts you pass to other sellers with payment splits aren't subtracted. Can be negative. The half-open period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and payments_count use currency; customer and subscription counts span currencies.  Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return SignedMoneyInput|array<array-key, mixed>|\stdClass
+     * @throws SdkError When net_volume_money is omitted; use hasNetVolumeMoney() or valueOrDefault().
+     */
+    public function getNetVolumeMoney(): mixed { return $this->get('net_volume_money'); }
+    public function hasNetVolumeMoney(): bool { return $this->has('net_volume_money'); }
     /** Customers selected by customer created_at in the period, across all currencies. The half-open period [period_start_at, period_end_at) includes its start and excludes its end. Amounts and payments_count use currency; customer and subscription counts span currencies.  Format: int64.
      * @return int
      * @throws SdkError When new_customers_count is omitted; use hasNewCustomersCount() or valueOrDefault().

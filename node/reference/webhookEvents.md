@@ -72,9 +72,9 @@ Signature: `list(params?: WebhookEventsListParams, options?: _SdkWithoutIdempote
 | `delivery_status` | Optional | Array of string or string | Filter to events that have a delivery with this status. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"pending"`, `"delivered"`, `"failed"`, `"suppressed"`. Values: `"pending"`, `"delivered"`, `"failed"`, `"suppressed"`. |
 | `event_source` | Optional | Array of string or string | Filter by webhook event source. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"merchant"`, `"partner_app"`, `"installed_merchants"`. Values: `"merchant"`, `"partner_app"`, `"installed_merchants"`. |
 | `partner_app_id` | Optional | string | Filter by partner app ID for partner-source webhook events. pattern: `^papp_[0-9A-HJKMNP-TV-Z]{26}$`. |
-| `event_type` | Optional | Array of string or string | Filter by webhook event type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [315 declared values](../models/CreateWebhookTestEventRequest.md#createwebhooktesteventrequest-event_type-values). Values: [315 declared values](../models/CreateWebhookTestEventRequest.md#createwebhooktesteventrequest-event_type-values). |
-| `resource_type` | Optional | Array of string or string | Filter by affected resource type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [85 declared values](#webhookeventslist-input-resource_type--values). Values: [85 declared values](#webhookeventslist-input-resource_type--values). |
-| `resource_id` | Optional | string | Filter by affected resource ID. pattern: `^((ad\|afri\|ba\|bag\|bal\|bam\|baoa\|basa\|bav\|bepevt\|betr\|bses\|btxn\|bue\|bun\|bunc\|bup\|busrc\|caddr\|cagr\|capsnap\|catid\|ccaevt\|ccop\|cdel\|cdom\|cecr\|ch\|clg\|clla\|cn\|cna\|cnart\|cnlease\|cnli\|cnmut\|cof\|cpoc\|cpop\|cs\|cscv\|cses\|cslimr\|csrt\|ctex\|ctg\|cus\|cver\|dca\|dcb\|dcbr\|dcgrp\|ddiag\|defc\|deff\|demo\|dev\|dleg\|dls\|dlsr\|dmet\|dmetr\|dms\|dmsevt\|dmslink\|dmsopen\|dopt\|dp\|dprof\|dprofr\|dqt\|drate\|drev\|dreval\|dsel\|dsle\|dti\|du\|dzone\|dzoner\|edat\|edel\|egrt\|fbc\|fbr\|fev\|file\|fnt\|frw\|fsu\|ful\|fw\|fwad\|fwcmd\|fwcon\|fwph\|fwpm\|fwss\|gc\|gcg\|gcia\|gcl\|gcn\|gcpra\|gcr\|gct\|gfd\|hat\|hce\|hcr\|hev\|hin\|hlk\|hnt\|hrp\|hsl\|hsr\|hth\|hwm\|iacr\|iaevt\|iksevt\|iksop\|img\|imp\|impe\|indel\|inevt\|inlf\|inv\|inv_cmd\|invadj\|invapp\|invart\|invc\|invcln\|invi\|invl\|invlease\|invli\|invm\|invp\|invpa\|invpay\|invpv\|invr\|invrea\|invrec\|invrecln\|invrln\|invse\|invt\|invtr\|invtrln\|iomevt\|ipt\|ivat\|key\|li\|lk\|lka\|lkp\|lkpa\|lkpk\|lkr\|loc\|mac\|mace\|mbbal\|mbclaim\|mbe\|mbin\|mbout\|mca\|mcdchg\|mcdsub\|mcfr\|mcr\|mcra\|mcrecon\|mcrve\|menv\|mer\|mfa\|mfce\|mg\|mod\|mpafc\|mpagr\|mpfa\|mpfc\|mre\|mrecv\|mrp\|ms\|msa\|msg\|msinv\|msinvl\|mso\|msu\|mtac\|ntc\|ntf\|oacr\|oact\|oalk\|och\|ocra\|oed\|olim\|olimas\|olra\|omp\|opahold\|opaleg\|opaobs\|opaop\|opard\|oparp\|opasd\|opasgen\|opasm\|opasp\|opat\|opaum\|opcred\|opra\|oprhold\|opsa\|opt\|optv\|ord\|ordisp\|org\|orp\|orr\|otpial\|otra\|ovst\|pac\|pacr\|pact\|paog\|papp\|pasg\|pat\|patok\|pava\|pavc\|pcae\|pcal\|pcb\|pcfg\|pchkr\|pcode\|pcri\|pcrr\|pcsch\|pdest\|peat\|pendact\|pfbal\|pfbt\|pfee\|pfhi\|pfhold\|pfi\|pfinc\|pfloss\|pflrec\|pfpo\|pfr\|pfrb\|pfrf\|pfrl\|pfs\|phold\|pi\|pia\|pilm\|pinst\|piop\|pipf\|pkg\|pki\|pl\|plan\|plcf\|ple\|plli\|plog\|pm\|pmcr\|pmdom\|po\|poe\|polog\|ppac\|ppd\|pppa\|pppr\|ppta\|pra\|pref\|prl\|prlp\|prod\|promo\|prrc\|prt\|prtn\|psact\|pses\|pset\|psetop\|psinc\|psplit\|psrev\|psu\|pvimg\|pvlaunch\|pvscn\|pvses\|pvshare\|pvw\|ra\|rbuy\|rcaa\|rcs\|rdl\|rdr\|rdrcfg\|rdrpres\|recon\|ref\|rep\|ret\|retact\|retadj\|retcmd\|retdsp\|retfx\|retinli\|retins\|retli\|retrc\|retrcli\|retrepli\|retres\|retresli\|retshli\|rev\|rl\|rli\|rlia\|rliar\|rlima\|rlog\|rpoe\|rpol\|rpolv\|rprev\|rra\|rrq\|rrsn\|rta\|rtba\|rule\|saa\|sdmig\|sdts\|sdtu\|set\|sfba\|sfpd\|shl\|shop\|shp\|sli\|smf\|soffer\|spc\|spcc\|spli\|spol\|sppd\|spr\|ssu\|sub\|tac\|tae\|tcae\|tcb\|tcbr\|tce\|tclk\|tcn\|test\|tip\|tkt\|trg\|txb\|usr\|var\|watt\|wdel\|whcl\|whep\|whev\|whout\|whrc\|wid\|ws)_[0-9A-HJKMNP-TV-Z]{26}\|fwa_[A-Z2-7]+\|fwc_[A-Z2-7]+\|fwin_[0-9a-f]+\|req_([0-9a-f]+\|caller_supplied_rate\|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$`. |
+| `event_type` | Optional | Array of string or string | Filter by webhook event type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [327 declared values](../models/CreateWebhookTestEventRequest.md#createwebhooktesteventrequest-event_type-values). Values: [327 declared values](../models/CreateWebhookTestEventRequest.md#createwebhooktesteventrequest-event_type-values). |
+| `resource_type` | Optional | Array of string or string | Filter by affected resource type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [89 declared values](#webhookeventslist-input-resource_type--values). Values: [89 declared values](#webhookeventslist-input-resource_type--values). |
+| `resource_id` | Optional | string | Filter by affected resource ID. pattern: `^((ad\|afri\|ba\|bag\|bal\|bam\|baoa\|basa\|bav\|bepevt\|betr\|bses\|btxn\|bue\|bun\|bunc\|bup\|busrc\|caddr\|cagr\|capsnap\|catid\|ccaevt\|ccop\|cdel\|cdom\|cecr\|ch\|clg\|clla\|cn\|cna\|cnart\|cnlease\|cnli\|cnmut\|cof\|cpoc\|cpop\|cs\|cscv\|cses\|cslimr\|csrt\|ctex\|ctg\|cus\|cver\|dca\|dcb\|dcbr\|dcgrp\|ddiag\|defa\|defc\|deff\|demo\|dev\|dleg\|dls\|dlsr\|dmet\|dmetr\|dms\|dmsevt\|dmslink\|dmsopen\|dopt\|dp\|dprof\|dprofr\|dqt\|drate\|drev\|dreval\|dsel\|dsle\|dti\|du\|dzone\|dzoner\|edat\|edel\|egrt\|fbc\|fbr\|fev\|file\|fnt\|frw\|fsu\|ful\|fw\|fwad\|fwcmd\|fwcon\|fwph\|fwpm\|fwss\|gc\|gcg\|gcia\|gcl\|gcn\|gcpra\|gcr\|gct\|gfd\|hat\|hce\|hcr\|hev\|hin\|hlk\|hnt\|hrp\|hsl\|hsr\|hth\|hwm\|iacr\|iaevt\|iksevt\|iksop\|img\|imp\|impe\|indel\|inevt\|inlf\|inv\|inv_cmd\|invadj\|invapp\|invart\|invc\|invcln\|invi\|invl\|invlease\|invli\|invm\|invp\|invpa\|invpay\|invpv\|invr\|invrea\|invrec\|invrecln\|invrln\|invse\|invt\|invtr\|invtrln\|iomevt\|ipt\|ivat\|key\|li\|lk\|lka\|lkp\|lkpa\|lkpk\|lkr\|loc\|lya\|lyer\|lyp\|lyr\|lyt\|mac\|mace\|mbbal\|mbclaim\|mbe\|mbin\|mbout\|mca\|mcdchg\|mcdsub\|mcfr\|mcl\|mcr\|mcra\|mcrecon\|mcrve\|menv\|mer\|mfa\|mfce\|mg\|mod\|mpafc\|mpagr\|mpfa\|mpfc\|mre\|mrecv\|mrp\|ms\|msa\|msg\|msinv\|msinvl\|mso\|msu\|msus\|mtac\|ntc\|ntf\|oacr\|oact\|oalk\|och\|ocra\|oed\|olim\|olimas\|olra\|omp\|opahold\|opaleg\|opaobs\|opaop\|opard\|oparp\|opasd\|opasgen\|opasm\|opasp\|opat\|opaum\|opcred\|opra\|oprhold\|opsa\|opt\|optv\|ord\|ordisp\|org\|orp\|orr\|otpial\|otra\|ovst\|pac\|pacr\|pact\|paog\|papp\|pasg\|pat\|patok\|pava\|pavc\|pcae\|pcal\|pcb\|pcfg\|pchkr\|pcode\|pcri\|pcrr\|pcsch\|pdest\|peat\|pendact\|pfbal\|pfbt\|pfee\|pfhi\|pfhold\|pfi\|pfinc\|pfloss\|pflrec\|pfpo\|pfr\|pfrb\|pfrf\|pfrl\|pfs\|phold\|pi\|pia\|pilm\|pinst\|piop\|pipf\|pkg\|pki\|pl\|plan\|plcf\|ple\|plli\|plog\|pm\|pmcr\|pmdom\|po\|poe\|polog\|ppac\|ppd\|pppa\|pppr\|ppta\|pra\|pref\|prl\|prlp\|prod\|promo\|prrc\|prt\|prtn\|psact\|pses\|pset\|psetop\|psinc\|psplit\|psrev\|psu\|pvimg\|pvlaunch\|pvscn\|pvses\|pvshare\|pvw\|ra\|rae\|rag\|rbuy\|rcaa\|rcs\|rdl\|rdr\|rdrcfg\|rdrpres\|recon\|ref\|rep\|ret\|retact\|retadj\|retcmd\|retdsp\|retfx\|retinli\|retins\|retli\|retrc\|retrcli\|retrepli\|retres\|retresli\|retshli\|rev\|rl\|rli\|rlia\|rliar\|rlima\|rlog\|rpoe\|rpol\|rpolv\|rprev\|rra\|rrq\|rrsn\|rta\|rtba\|rule\|saa\|sdmig\|sdts\|sdtu\|set\|sfba\|sfpd\|shl\|shop\|shp\|sli\|smf\|soffer\|spc\|spcc\|spli\|spol\|sppd\|spr\|ssu\|sub\|tac\|tae\|tcae\|tcb\|tcbr\|tce\|tclk\|tcn\|test\|tip\|tkt\|trg\|txb\|usr\|var\|watt\|wdel\|whcl\|whep\|whev\|whout\|whrc\|wid\|ws)_[0-9A-HJKMNP-TV-Z]{26}\|fwa_[A-Z2-7]+\|fwc_[A-Z2-7]+\|fwin_[0-9a-f]+\|req_([0-9a-f]+\|caller_supplied_rate\|pickup_distance_loc_[0-9A-HJKMNP-TV-Z]{26}))$`. |
 | `api_request_log_id` | Optional | string | Filter by API request log ID associated with the event. pattern: `^rlog_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `request_id` | Optional | string | Filter by request ID associated with the event. pattern: `^req_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `created_after` | Optional | string | Inclusive lower bound on created_at. Format: `date-time`. |
@@ -129,6 +129,10 @@ Signature: `list(params?: WebhookEventsListParams, options?: _SdkWithoutIdempote
 - `"license_key"`
 - `"license_key_activation"`
 - `"license_key_pool"`
+- `"loyalty_account"`
+- `"loyalty_program"`
+- `"loyalty_reward"`
+- `"loyalty_transaction"`
 - `"merchant"`
 - `"merchant_billing_balance"`
 - `"merchant_billing_invoice"`
@@ -221,7 +225,7 @@ Signature: `stream(params?: WebhookEventsStreamParams, options?: _SdkWithoutIdem
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `event_type` | Optional | Array of string or string | Filter by canonical merchant webhook event type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [308 declared values](#webhookeventsstream-input-event_type--values). Values: [308 declared values](#webhookeventsstream-input-event_type--values). |
+| `event_type` | Optional | Array of string or string | Filter by canonical merchant webhook event type. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [320 declared values](#webhookeventsstream-input-event_type--values). Values: [320 declared values](#webhookeventsstream-input-event_type--values). |
 | `test` | Optional | boolean | Filter by whether the event is synthetic: true returns only synthetic test events, false excludes them. Omit to return all events. |
 | `after_event_id` | Optional | string | Webhook event ID to resume after. Last-Event-ID is preferred when reconnecting. pattern: `^whev_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Last-Event-ID` | Optional | string | Webhook event cursor received from the previous SSE connection. |
@@ -249,6 +253,7 @@ Signature: `stream(params?: WebhookEventsStreamParams, options?: _SdkWithoutIdem
 - `"checkout_session.invalidated"`
 - `"checkout_session.paid"`
 - `"checkout_session.partially_paid"`
+- `"checkout_session.placed"`
 - `"checkout_session.updated"`
 - `"credit_note.balance_updated"`
 - `"credit_note.created"`
@@ -380,6 +385,16 @@ Signature: `stream(params?: WebhookEventsStreamParams, options?: _SdkWithoutIdem
 - `"license_key_pool.low_stock"`
 - `"license_key_pool.out_of_stock"`
 - `"license_key_pool.updated"`
+- `"loyalty_account.archived"`
+- `"loyalty_account.created"`
+- `"loyalty_account.updated"`
+- `"loyalty_program.archived"`
+- `"loyalty_program.created"`
+- `"loyalty_program.updated"`
+- `"loyalty_reward.archived"`
+- `"loyalty_reward.created"`
+- `"loyalty_reward.updated"`
+- `"loyalty_transaction.created"`
 - `"merchant.readiness_updated"`
 - `"merchant.updated"`
 - `"merchant_billing_balance.updated"`
@@ -398,6 +413,7 @@ Signature: `stream(params?: WebhookEventsStreamParams, options?: _SdkWithoutIdem
 - `"order.paid"`
 - `"order.partially_paid"`
 - `"order.partially_refunded"`
+- `"order.placed_on_account"`
 - `"order.refunded"`
 - `"order.updated"`
 - `"order_edit.canceled"`

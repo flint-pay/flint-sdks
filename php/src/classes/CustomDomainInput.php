@@ -72,7 +72,7 @@ final class CustomDomainInput extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
-    /** Machine-readable detail for the current status. `null` when no reason is reported, including for active and archived domains. Value enum: "dns_record_missing", "dns_record_mismatch", "ownership_record_missing", "ownership_record_mismatch", "caa_record_blocks_certificate", "proxied_by_another_provider", "certificate_pending", "payment_methods_pending", "custom_domains_inactive", "other", null.
+    /** Machine-readable detail for the current status. An active checkout hostname reports payment_methods_pending when its wallets are unavailable. Null when the hostname is archived or has no status detail. Value enum: "dns_record_missing", "dns_record_mismatch", "ownership_record_missing", "ownership_record_mismatch", "caa_record_blocks_certificate", "proxied_by_another_provider", "certificate_pending", "payment_methods_pending", "custom_domains_inactive", "other", null.
      * @return string|null
      * @throws SdkError When status_reason is omitted; use hasStatusReason() or valueOrDefault().
      */

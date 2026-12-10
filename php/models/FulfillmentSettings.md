@@ -2,9 +2,12 @@
 
 ## FulfillmentSettings
 
-Merchant fulfillment settings, including whether fulfillments require approval (`approval_required`).
+Merchant fulfillment settings for approval and automatic shipment completion.
 
 Response model.
 
-Fields, types, descriptions and enum values: [FulfillmentSettingsRequestInput](../models/FulfillmentSettingsRequestInput.md#fulfillmentsettingsrequestinput).
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `approval_required` | Optional | boolean | Whether a new fulfillment must be accepted before it can move into preparation, movement, or completion. Defaults to false. |
+| `automatic_shipment_completion` | Optional | [AutomaticShipmentCompletionSettings](../models/AutomaticShipmentCompletionSettings.md#automaticshipmentcompletionsettings) | Patch object: fields you send are applied, fields you omit are unchanged. Controls automatic completion of dispatched shipment fulfillments. Patch object: fields you send are applied, fields you omit are unchanged. Controls when Flint marks a dispatched shipment delivered automatically. minProperties: `1`. |
 

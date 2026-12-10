@@ -47,7 +47,7 @@ Field definitions: [shared fields](MoneyValueInput.md#moneyvalueinput).
 
 Collected principal: paid_money minus refunded_money minus dispute_lost_money. Can be negative when refunds and lost disputes exceed payments. Excludes processing and dispute fees; open disputes do not reduce this amount. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](Balance.md#balanceavailable_by_source_type).
+Field definitions: [shared fields](AnalyticsOverview.md#analyticsoverviewdisputed_money).
 
 ### OrderSettlementAmounts.overpaid_money
 

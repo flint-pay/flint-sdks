@@ -37,7 +37,7 @@ A record of a change to a gift card's balance.
 
 Signed change to the card's balance: positive amounts add value and negative amounts remove it. `funding_loss_accepted` records a decision and moves 0. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](Balance.md#balanceavailable_by_source_type).
+Field definitions: [shared fields](AnalyticsOverview.md#analyticsoverviewdisputed_money).
 
 ### BuyerGiftCardTransaction.balance_after_money
 

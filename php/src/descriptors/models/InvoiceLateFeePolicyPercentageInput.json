@@ -1,1 +1,1 @@
-{"shared":"InvoiceLateFeePolicyPercentageRequest","dependencies":["InvoiceLateFeePolicyPercentageRequest","MoneyValue","SharedCodec125"]}
+{"shared":"InvoiceLateFeePolicyPercentageRequest","dependencies":["InvoiceLateFeePolicyPercentageRequest","MoneyValue","SharedCodec128"]}

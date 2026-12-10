@@ -8,6 +8,7 @@ namespace Flint;
  * @property-read string $buyer_ip_address
  * @property-read string $client_action_type
  * @property-read array{'company_name'?: string, 'custom_field_values'?: array<array-key, string>|\stdClass, 'marketing_opt_in'?: array{'accepted': bool, 'consent_text': string}|object}|object $expected_checkout_buyer_inputs
+ * @property-read array{'address'?: DeliveryAddressRequestInput|array<array-key, mixed>|\stdClass}|object $expected_delivery
  * @property-read MoneyValueInput|array<array-key, mixed>|\stdClass $expected_outstanding_money
  * @property-read int $expected_version
  * @property-read string $payment_return_url
@@ -19,7 +20,7 @@ namespace Flint;
  * @property-read list<PaymentSplitRequestInput|array<array-key, mixed>|\stdClass> $splits
  * Presence-aware input; omitted fields throw when accessed. */
 final class PayOrderRequestPayInput extends Model {
-    /** @param array{'accepted_gift_card_allocation'?: OrderGiftCardAllocationAcceptanceInput|array<array-key, mixed>|\stdClass, 'action': string, 'buyer_contact'?: array{'email'?: string, 'phone'?: string}|object, 'buyer_ip_address'?: string, 'client_action_type'?: string, 'expected_checkout_buyer_inputs'?: array{'company_name'?: string, 'custom_field_values'?: array<array-key, string>|\stdClass, 'marketing_opt_in'?: array{'accepted': bool, 'consent_text': string}|object}|object, 'expected_outstanding_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'expected_version'?: int, 'payment_return_url'?: string, 'payment_source'?: PaymentSourceCredentialInput|array<array-key, mixed>|\stdClass, 'platform_fee'?: PlatformFeeRequestInput|array<array-key, mixed>|\stdClass, 'save_payment_method'?: bool, 'save_payment_method_consent_text'?: string, 'save_payment_method_phone'?: string, 'splits'?: list<PaymentSplitRequestInput|array<array-key, mixed>|\stdClass>}|object $values */
+    /** @param array{'accepted_gift_card_allocation'?: OrderGiftCardAllocationAcceptanceInput|array<array-key, mixed>|\stdClass, 'action': string, 'buyer_contact'?: array{'email'?: string, 'phone'?: string}|object, 'buyer_ip_address'?: string, 'client_action_type'?: string, 'expected_checkout_buyer_inputs'?: array{'company_name'?: string, 'custom_field_values'?: array<array-key, string>|\stdClass, 'marketing_opt_in'?: array{'accepted': bool, 'consent_text': string}|object}|object, 'expected_delivery'?: array{'address'?: DeliveryAddressRequestInput|array<array-key, mixed>|\stdClass}|object, 'expected_outstanding_money'?: MoneyValueInput|array<array-key, mixed>|\stdClass, 'expected_version'?: int, 'payment_return_url'?: string, 'payment_source'?: PaymentSourceCredentialInput|array<array-key, mixed>|\stdClass, 'platform_fee'?: PlatformFeeRequestInput|array<array-key, mixed>|\stdClass, 'save_payment_method'?: bool, 'save_payment_method_consent_text'?: string, 'save_payment_method_phone'?: string, 'splits'?: list<PaymentSplitRequestInput|array<array-key, mixed>|\stdClass>}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PayOrderRequestPayInput')); }
     /** The gift card allocation to apply to this payment. Send `order_version`, `gift_cards`, `gift_card_money`, and `processor_money` as they appear in the order's current `gift_card_estimate`. Accept the exact gift_card_estimate returned on the current order, including all selected cards and both totals. Requires an Idempotency-Key. Gift card payments collect the full amount due and may use one processor payment intent for the processor_money remainder. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply.
      * @return OrderGiftCardAllocationAcceptanceInput|array<array-key, mixed>|\stdClass
@@ -57,13 +58,19 @@ final class PayOrderRequestPayInput extends Model {
      */
     public function getExpectedCheckoutBuyerInputs(): array|object { return $this->get('expected_checkout_buyer_inputs'); }
     public function hasExpectedCheckoutBuyerInputs(): bool { return $this->has('expected_checkout_buyer_inputs'); }
+    /** The delivery address the buyer reviewed. Send an empty object for pickup. Requires expected_version. Payment does not start if the order is priced for a different address. address (Optional): {@see DeliveryAddressRequestInput}. Destination address the buyer reviewed. Omit for pickup. A partial address for delivery quotes, previews, and buyer locations. Country is required when any member is present.
+     * @return array{'address'?: DeliveryAddressRequestInput|array<array-key, mixed>|\stdClass}|object
+     * @throws SdkError When expected_delivery is omitted; use hasExpectedDelivery() or valueOrDefault().
+     */
+    public function getExpectedDelivery(): array|object { return $this->get('expected_delivery'); }
+    public function hasExpectedDelivery(): bool { return $this->has('expected_delivery'); }
     /** The amount the buyer approved for this payment. For a new invoice checkout payment, send payment_collection.expected_outstanding_money from the order read. When gift cards cover the whole collection, use gift_card_estimate.gift_card_money. Required with checkout credentials, and with an API key or partner token when the order has an open checkout session. Optional otherwise. The amount and every computed order amount must not exceed 99999999 minor units ($999,999.99 USD). Flint rejects an input or calculation above this ceiling with INVALID_REQUEST and detail INVALID_VALUE at the responsible input field. Lower payment option limits can apply. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValueInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When expected_outstanding_money is omitted; use hasExpectedOutstandingMoney() or valueOrDefault().
      */
     public function getExpectedOutstandingMoney(): mixed { return $this->get('expected_outstanding_money'); }
     public function hasExpectedOutstandingMoney(): bool { return $this->has('expected_outstanding_money'); }
-    /** Optional version from the order you reviewed. A mismatch returns VERSION_CONFLICT, even when the outstanding amount is unchanged. Starting a payment advances the order's version. After a declined or failed attempt, use the order returned in the pay response or read the order again before retrying. When accepted_gift_card_allocation is sent, its order_version must match this value. Format: int64. minimum: 1.
+    /** Version from the order you reviewed. Required when you send expected_delivery. A mismatch returns VERSION_CONFLICT, even when the outstanding amount is unchanged. Starting a payment advances the order's version. After a declined or failed attempt, use the order returned in the pay response or read the order again before retrying. When accepted_gift_card_allocation is sent, its order_version must match this value. Format: int64. minimum: 1.
      * @return int
      * @throws SdkError When expected_version is omitted; use hasExpectedVersion() or valueOrDefault().
      */

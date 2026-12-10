@@ -12,7 +12,7 @@ Fields shared by partner webhook payloads.
 | --- | --- | --- | --- |
 | `api_version` | Required | string | API version used to render this delivery attempt. The older of the event version and the endpoint version when the attempt runs, with default resolved to the merchant pin. Format: `date`. Example: `"2026-08-02"`. |
 | `created_at` | Required | string | When Flint recorded the event. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `data` | Required | object | The resource snapshot recorded for this event and rendered at the delivery API version. `data`: [field definitions](../models/InvoiceCreatedInstalledMerchantsEvent.md#invoicecreatedinstalledmerchantseventdata). |
+| `data` | Required | object | The resource snapshot recorded for this event and rendered at the delivery API version. `data`: [field definitions](../models/InvoiceLateFeeDueInstalledMerchantsEvent.md#invoicelatefeedueinstalledmerchantseventdata). |
 | `event_source` | Required | string | The origin of the event. Selects the webhook envelope and the fields in source. Values: `"installed_merchants"`. |
 | `event_type` | Required | string | The resource change or condition this event announces. Values: `"invoice.late_fee_due"`. |
 | `partner_app_id` | Required | string | ID of the partner app that owns the receiving endpoint. Example: `"papp_01KEZF7C00Y8VMXYZ1GNPP3WHV"`. |
@@ -23,7 +23,18 @@ Fields shared by partner webhook payloads.
 
 ### InvoiceLateFeeDueInstalledMerchantsEvent.data
 
-Field definitions: [InvoiceCreatedInstalledMerchantsEvent.data](../models/InvoiceCreatedInstalledMerchantsEvent.md#invoicecreatedinstalledmerchantseventdata).
+The resource snapshot recorded for this event and rendered at the delivery API version.
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `actor` | Optional | [ReturnActor](../models/ReturnActor.md#returnactor) | Who caused this event, captured when the change commits. Omitted when the event predates actor attribution or attribution is unavailable. Who performed a return action: a buyer, merchant, integration, or the system, with an optional ID. |
+| `object` | Required | object and [WebhookInvoice](../models/WebhookInvoice.md#webhookinvoice) | The affected public resource without expansions, client authority fields, or fields computed for an individual caller. The resource snapshot, without expansions. Webhooks omit these fields: `public_url`. `object`: [field definitions](../models/InvoiceCollectionBlockedInstalledMerchantsEvent.md#invoicecollectionblockedinstalledmerchantseventdataobject). |
+| `previous_attributes` | Optional | object | Previous values of changed top-level fields in data.object, at this delivery's API version. Nested changes include the whole previous top-level value. A value is null when the field was absent before the change. Omitted when Flint did not record the previous state, including synthetic test events. |
+| `invoice_schedule_entry_id` | Optional | string | The payment schedule entry this notice concerns. Omitted for invoices without a payment schedule. Example: `"invse_01KEZF7C006JCPQBD8VZ0RNT6R"`. |
+
+### InvoiceLateFeeDueInstalledMerchantsEvent.data.object
+
+Field definitions: [InvoiceCollectionBlockedInstalledMerchantsEvent.data.object](../models/InvoiceCollectionBlockedInstalledMerchantsEvent.md#invoicecollectionblockedinstalledmerchantseventdataobject).
 
 ### InvoiceLateFeeDueInstalledMerchantsEvent.source
 

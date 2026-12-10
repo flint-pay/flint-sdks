@@ -18,14 +18,17 @@ Response model.
 | `failed_count` | Optional | integer or null | The number of entries the caller rejected or Flint could not validate or process. `failed_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesfailed_count). |
 | `import_id` | Optional | string or null | Unique identifier for this import, prefixed `imp_`. `import_id`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesimport_id). |
 | `import_type` | Optional | string or null | The type of records this import creates. Values: `"customers"`, `"products"`, `"gift_cards"`. `import_type`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesimport_type). |
+| `kept_count` | Optional | integer or null | The number of records kept in the current or most recent removal run. Zero until removal runs. `kept_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributeskept_count). |
 | `name` | Optional | string or null | The label supplied when this import was created. Null when the caller omitted the label. `name`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesname). |
 | `pending_count` | Optional | integer or null | The number of entries waiting to be processed. `pending_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributespending_count). |
 | `pending_reason` | Optional | string or null | Why this import is waiting. Present only while pending. Values: `"queued"`, `"approval_required"`. `pending_reason`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributespending_reason). |
 | `pending_value_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The value of entries still pending. Present on gift card imports. |
-| `send_webhook_events` | Optional | boolean or null | Whether to send ordinary events for records created by this import. `send_webhook_events`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributessend_webhook_events). |
+| `removal_status` | Optional | string or null | The state of record removal. Null when removal has not been requested. Values: `"processing"`, `"completed"`, `null`. `removal_status`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesremoval_status). |
+| `removed_count` | Optional | integer or null | The number of records removed across removal runs. Zero until removal runs. `removed_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesremoved_count). |
+| `send_webhook_events` | Optional | boolean or null | Whether Flint sends ordinary events for records created or removed by this import. `send_webhook_events`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributessend_webhook_events). |
 | `started_at` | Optional | string or null | RFC3339 timestamp. `started_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 | `status` | Optional | string or null | The current state of the import. Values: `"draft"`, `"pending"`, `"processing"`, `"completed"`, `"canceled"`, `"expired"`. `status`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesstatus). |
-| `supported_actions` | Optional | Array of string or null | Actions the current import can take. Items values: `"cancel"`, `"start"`. `supported_actions`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributessupported_actions). |
+| `supported_actions` | Optional | Array of string or null | Actions the current import can take. Items values: `"cancel"`, `"remove_records"`, `"start"`. `supported_actions`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributessupported_actions). |
 | `total_count` | Optional | integer or null | The number of entries added to this import. `total_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributestotal_count). |
 | `updated_at` | Optional | string or null | RFC3339 timestamp. `updated_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdata-fields-1previous_attributescreated_at). |
 
@@ -69,6 +72,10 @@ Declared alternatives: [ImportCanceledEvent.data fields 1.previous_attributes.im
 
 Declared alternatives: [ImportCanceledEvent.data fields 1.previous_attributes.import_type](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesimport_type).
 
+### ImportCanceledEventDataPreviousAttributes.kept_count
+
+Declared alternatives: [ImportCanceledEvent.data fields 1.previous_attributes.kept_count](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributeskept_count).
+
 ### ImportCanceledEventDataPreviousAttributes.name
 
 Declared alternatives: [ImportCanceledEvent.data fields 1.previous_attributes.name](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesname).
@@ -80,6 +87,14 @@ Declared alternatives: [ImportCanceledEvent.data fields 1.previous_attributes.pe
 ### ImportCanceledEventDataPreviousAttributes.pending_reason
 
 Declared alternatives: [ImportCanceledEvent.data fields 1.previous_attributes.pending_reason](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributespending_reason).
+
+### ImportCanceledEventDataPreviousAttributes.removal_status
+
+Declared alternatives: [ImportCanceledEvent.data fields 1.previous_attributes.removal_status](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesremoval_status).
+
+### ImportCanceledEventDataPreviousAttributes.removed_count
+
+Declared alternatives: [ImportCanceledEvent.data fields 1.previous_attributes.removed_count](../models/ImportCanceledEvent.md#importcanceledeventdata-fields-1previous_attributesremoved_count).
 
 ### ImportCanceledEventDataPreviousAttributes.send_webhook_events
 

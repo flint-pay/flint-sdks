@@ -10,49 +10,47 @@
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `ends_at` | Optional | string or null | Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time. `ends_at`: [declared alternatives](../models/PromotionSchedulePreviousAttributes.md#promotionschedulepreviousattributesends_at). |
-| `starts_at` | Optional | string or null | Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time. `starts_at`: [declared alternatives](../models/PromotionSchedulePreviousAttributes.md#promotionschedulepreviousattributesstarts_at). |
-| `timezone` | Optional | string or null | IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends. `timezone`: [declared alternatives](../models/PromotionSchedulePreviousAttributes.md#promotionschedulepreviousattributestimezone). |
+| `ends_at` | Optional | string or null | `ends_at`: [declared alternatives](../models/LoyaltyEarningRulePreviousAttributes.md#loyaltyearningrulepreviousattributesschedule-variant-1ends_at), [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule-variant-1ends_at). |
+| `starts_at` | Optional | string or null | `starts_at`: [declared alternatives](../models/LoyaltyEarningRulePreviousAttributes.md#loyaltyearningrulepreviousattributesschedule-variant-1starts_at), [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule-variant-1starts_at). |
+| `timezone` | Optional | string or null | `timezone`: [declared alternatives](../models/LoyaltyEarningRulePreviousAttributes.md#loyaltyearningrulepreviousattributesschedule-variant-1timezone), [declared alternatives](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule-variant-1timezone). |
 
-### PromotionSchedulePreviousAttributes.ends_at
+### PromotionSchedulePreviousAttributes variant 1
 
-### PromotionSchedulePreviousAttributes.ends_at variant 1
+anyOf variant 1: Declared schema LoyaltyEarningSchedulePreviousAttributes. .
 
-anyOf variant 1: Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time..
+- Constraints for `ends_at`: Time when the rule stops applying. Omit for no end time.
+- Constraints for `starts_at`: Earliest time the rule applies. Omit for no start time.
+- Constraints for `timezone`: IANA timezone used for display. The timestamps are absolute.
 
-- Value shape: string. Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time. Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time. Format: `date-time`. minLength: `1`. Example: `"2026-08-02T16:00:00Z"`. 
+### PromotionSchedulePreviousAttributes variant 2
 
-### PromotionSchedulePreviousAttributes.ends_at variant 2
+anyOf variant 2: Declared schema PromotionSchedulePreviousAttributes. .
 
-anyOf variant 2.
+- Constraints for `ends_at`: Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time.
+- Constraints for `starts_at`: Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time.
+- Constraints for `timezone`: IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends.
 
-- Value shape: null. Time after which the promotion can no longer apply, as an absolute RFC3339 timestamp. Omitted when it has no end time. 
+### PromotionSchedulePreviousAttributes variant 1.ends_at
 
-### PromotionSchedulePreviousAttributes.starts_at
+Declared alternatives: [LoyaltyEarningRulePreviousAttributes.schedule variant 1.ends_at](../models/LoyaltyEarningRulePreviousAttributes.md#loyaltyearningrulepreviousattributesschedule-variant-1ends_at).
 
-### PromotionSchedulePreviousAttributes.starts_at variant 1
+### PromotionSchedulePreviousAttributes variant 1.starts_at
 
-anyOf variant 1: Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time..
+Declared alternatives: [LoyaltyEarningRulePreviousAttributes.schedule variant 1.starts_at](../models/LoyaltyEarningRulePreviousAttributes.md#loyaltyearningrulepreviousattributesschedule-variant-1starts_at).
 
-- Value shape: string. Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time. Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time. Format: `date-time`. minLength: `1`. Example: `"2026-08-02T16:00:00Z"`. 
+### PromotionSchedulePreviousAttributes variant 1.timezone
 
-### PromotionSchedulePreviousAttributes.starts_at variant 2
+Declared alternatives: [LoyaltyEarningRulePreviousAttributes.schedule variant 1.timezone](../models/LoyaltyEarningRulePreviousAttributes.md#loyaltyearningrulepreviousattributesschedule-variant-1timezone).
 
-anyOf variant 2.
+### PromotionSchedulePreviousAttributes variant 2.ends_at
 
-- Value shape: null. Earliest time the promotion can apply, as an absolute RFC3339 timestamp. Omitted when it has no start time. 
+Declared alternatives: [PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.ends_at](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule-variant-1ends_at).
 
-### PromotionSchedulePreviousAttributes.timezone
+### PromotionSchedulePreviousAttributes variant 2.starts_at
 
-### PromotionSchedulePreviousAttributes.timezone variant 1
+Declared alternatives: [PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.starts_at](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule-variant-1starts_at).
 
-anyOf variant 1: IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends..
+### PromotionSchedulePreviousAttributes variant 2.timezone
 
-- Value shape: string. IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends. IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends. minLength: `1`. maxLength: `255`. 
-
-### PromotionSchedulePreviousAttributes.timezone variant 2
-
-anyOf variant 2.
-
-- Value shape: null. IANA zone the schedule was entered in, used for display. starts_at and ends_at are absolute timestamps, so this does not change when the promotion starts or ends. 
+Declared alternatives: [PromotionArchivedInstalledMerchantsEvent.data.previous_attributes.schedule variant 1.timezone](../models/PromotionArchivedInstalledMerchantsEvent.md#promotionarchivedinstalledmerchantseventdataprevious_attributesschedule-variant-1timezone).
 

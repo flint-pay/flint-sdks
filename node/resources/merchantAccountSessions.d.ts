@@ -5,8 +5,8 @@ import type {
     MerchantAccountSessionResponse,
     MerchantAccountSessionsCreateParams,
     MerchantAccountSessionsRefreshParams
-} from '../declarations/types-44.js';
-import type { RequestOptions } from '../declarations/types-64.js';
+} from '../declarations/types-47.js';
+import type { RequestOptions } from '../declarations/types-67.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -35,20 +35,21 @@ export type {
     MerchantAccountSessionEffectivePolicy,
     MerchantAccountSessionRefreshRequestInput,
     MerchantAccountSessionRefreshRequest
-} from '../declarations/types-44.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+} from '../declarations/types-47.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
+export type { Credentials } from '../declarations/types-16.js';
 export type { DisputeResponseSessionStripeAccountSession } from '../declarations/types-27.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue } from '../declarations/types-48.js';
 export {
     makeMerchantAccountSessionCreateRequest,
     makeMerchantAccountSessionRefreshRequest,
     makeMoneyValue
-} from '../declarations/types-92.js';
+} from '../declarations/types-96.js';
 export interface MerchantAccountSessionsResource {
     /**
  * Creates an embedded browser handoff for one or more allowlisted account components. Balances and

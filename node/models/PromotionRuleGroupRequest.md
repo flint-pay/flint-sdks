@@ -10,8 +10,8 @@ A rule group is an object with exactly one nonempty all (AND) or any (OR) array 
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `all` | Conditional | Array of ([PromotionRule](../models/PromotionRule.md#promotionrule) or [PromotionRuleGroupRequest](../models/PromotionRuleGroupRequest.md#promotionrulegrouprequest)) | Rules and nested groups that must all match. minItems: `1`. `all[]`: [declared alternatives](../models/PromotionApplicationMethodPatch.md#promotionapplicationmethodpatchdiscounted_item_rules-variant-1all-variant-2all). |
-| `any` | Conditional | Array of ([PromotionRule](../models/PromotionRule.md#promotionrule) or [PromotionRuleGroupRequest](../models/PromotionRuleGroupRequest.md#promotionrulegrouprequest)) | Rules and nested groups of which at least one must match. minItems: `1`. `any[]`: [declared alternatives](../models/PromotionApplicationMethodPatch.md#promotionapplicationmethodpatchdiscounted_item_rules-variant-1all-variant-2all). |
+| `all` | Conditional | Array of ([PromotionRule](../models/PromotionRule.md#promotionrule) or [PromotionRuleGroupRequest](../models/PromotionRuleGroupRequest.md#promotionrulegrouprequest)) | Rules and nested groups that must all match. minItems: `1`. `all[]`: [declared alternatives](../models/LoyaltyEarningRuleCreateRequest.md#loyaltyearningrulecreaterequest-variant-1eligibility_rules-variant-1all-variant-2all). |
+| `any` | Conditional | Array of ([PromotionRule](../models/PromotionRule.md#promotionrule) or [PromotionRuleGroupRequest](../models/PromotionRuleGroupRequest.md#promotionrulegrouprequest)) | Rules and nested groups of which at least one must match. minItems: `1`. `any[]`: [declared alternatives](../models/LoyaltyEarningRuleCreateRequest.md#loyaltyearningrulecreaterequest-variant-1eligibility_rules-variant-1all-variant-2all). |
 
 ### PromotionRuleGroupRequest variant 1
 
@@ -29,9 +29,9 @@ oneOf Any.
 
 ### PromotionRuleGroupRequest variant 1.all[]
 
-Declared alternatives: [PromotionApplicationMethodPatch.discounted_item_rules variant 1.all[] variant 2.all[]](../models/PromotionApplicationMethodPatch.md#promotionapplicationmethodpatchdiscounted_item_rules-variant-1all-variant-2all).
+Declared alternatives: [LoyaltyEarningRuleCreateRequest variant 1.eligibility_rules variant 1.all[] variant 2.all[]](../models/LoyaltyEarningRuleCreateRequest.md#loyaltyearningrulecreaterequest-variant-1eligibility_rules-variant-1all-variant-2all).
 
 ### PromotionRuleGroupRequest variant 2.any[]
 
-Declared alternatives: [PromotionApplicationMethodPatch.discounted_item_rules variant 1.all[] variant 2.all[]](../models/PromotionApplicationMethodPatch.md#promotionapplicationmethodpatchdiscounted_item_rules-variant-1all-variant-2all).
+Declared alternatives: [LoyaltyEarningRuleCreateRequest variant 1.eligibility_rules variant 1.all[] variant 2.all[]](../models/LoyaltyEarningRuleCreateRequest.md#loyaltyearningrulecreaterequest-variant-1eligibility_rules-variant-1all-variant-2all).
 

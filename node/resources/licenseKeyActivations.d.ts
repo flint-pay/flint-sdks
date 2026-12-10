@@ -8,9 +8,9 @@ import type {
     LicenseKeyActivationsGetParams,
     LicenseKeyActivationsListParams,
     LicenseKeyActivationsReleaseParams
-} from '../declarations/types-40.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-41.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -33,25 +33,22 @@ export type {
     LicenseKeyActivationsListParams,
     LicenseKeyActivationListResponse,
     LicenseKeyActivationsReleaseParams
-} from '../declarations/types-40.js';
-export type {
-    RequestOptions,
-    ResourceReference,
-    ReleaseLicenseKeyActivationRequestInput,
-    ReleaseLicenseKeyActivationRequest
-} from '../declarations/types-64.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-41.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateLicenseKeyActivationRequestInput, CreateLicenseKeyActivationRequest } from '../declarations/types-11.js';
+export type { CreateLicenseKeyActivationRequestInput, CreateLicenseKeyActivationRequest } from '../declarations/types-12.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue } from '../declarations/types-48.js';
+export type { ReleaseLicenseKeyActivationRequestInput, ReleaseLicenseKeyActivationRequest } from '../declarations/types-66.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateLicenseKeyActivationRequest } from '../declarations/types-86.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeReleaseLicenseKeyActivationRequest } from '../declarations/types-95.js';
+export { makeCreateLicenseKeyActivationRequest } from '../declarations/types-90.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
+export { makeReleaseLicenseKeyActivationRequest } from '../declarations/types-98.js';
 export interface LicenseKeyActivationsResource {
     /**
  * Registers a device for a key in one of the listed products. Returns 201 for a new activation or

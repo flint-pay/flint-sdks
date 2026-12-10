@@ -13,16 +13,16 @@
 | `adjustment_refunds` | Optional | Array of [RefundLineItemAdjustmentRefundPreviousAttributes](../models/RefundLineItemAdjustmentRefundPreviousAttributes.md#refundlineitemadjustmentrefundpreviousattributes) or null | Amounts refunded back against adjustments withheld by earlier refunds of this line. `adjustment_refunds`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributesadjustment_refunds). |
 | `adjustments` | Optional | Array of [RefundLineItemAdjustmentPreviousAttributes](../models/RefundLineItemAdjustmentPreviousAttributes.md#refundlineitemadjustmentpreviousattributes) or null | Amounts withheld from this line's refund, such as a restocking fee. `adjustments`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributesadjustments). |
 | `automatic_refund` | Optional | [RefundLineItemAutomaticRefundPreviousAttributes](../models/RefundLineItemAutomaticRefundPreviousAttributes.md#refundlineitemautomaticrefundpreviousattributes) or null | What Flint calculated for the refunded portion of the line before adjustments. |
-| `bundle_id` | Optional | string or null | ID of the bundle the line was sold from. `bundle_id`: [declared alternatives](../models/OrderLineItemPreviousAttributes.md#orderlineitempreviousattributesbundle_id). |
-| `categories` | Optional | Array of [CategoryReferencePreviousAttributes](../models/CategoryReferencePreviousAttributes.md#categoryreferencepreviousattributes) or null | Catalog categories of the item. `categories`: [declared alternatives](../models/OrderLineItemPreviousAttributes.md#orderlineitempreviousattributescategories). |
+| `bundle_id` | Optional | string or null | ID of the bundle the line was sold from. `bundle_id`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributesbundle_id). |
+| `categories` | Optional | Array of [CategoryReferencePreviousAttributes](../models/CategoryReferencePreviousAttributes.md#categoryreferencepreviousattributes) or null | Catalog categories of the item. `categories`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributescategories). |
 | `modifiers` | Optional | Array of [RefundLineItemModifierAllocationPreviousAttributes](../models/RefundLineItemModifierAllocationPreviousAttributes.md#refundlineitemmodifierallocationpreviousattributes) or null | The part of the refund that applies to each modifier on the line. `modifiers`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributesmodifiers). |
 | `order_id` | Optional | string or null | ID of the order that owns the refunded line item. `order_id`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributesorder_id). |
 | `order_line_item_id` | Optional | string or null | ID of the order line item this allocation refunded. `order_line_item_id`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributesorder_line_item_id). |
 | `product_id` | Optional | string or null | ID of the catalog product the line was sold from. `product_id`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributesproduct_id). |
 | `quantity` | Optional | integer or null | Whole-number quantity; fractional quantities are not supported. `quantity`: [declared alternatives](../models/DeliveryQuoteLineItemResourcePreviousAttributes.md#deliveryquotelineitemresourcepreviousattributesquantity). |
 | `refunded_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Amount refunded for this line: the automatic refund less adjustments, plus any refunds back against earlier adjustments. `refunded_money`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributesrefunded_money). |
-| `selected_options` | Optional | Array of [SelectedProductOptionPreviousAttributes](../models/SelectedProductOptionPreviousAttributes.md#selectedproductoptionpreviousattributes) or null | Variant options selected for the item, such as size and color. `selected_options`: [declared alternatives](../models/OrderLineItemPreviousAttributes.md#orderlineitempreviousattributesselected_options). |
-| `sku` | Optional | string or null | SKU of the item as sold. `sku`: [declared alternatives](../models/OrderLineItemPreviousAttributes.md#orderlineitempreviousattributessku). |
+| `selected_options` | Optional | Array of [SelectedProductOptionPreviousAttributes](../models/SelectedProductOptionPreviousAttributes.md#selectedproductoptionpreviousattributes) or null | Variant options selected for the item, such as size and color. `selected_options`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributesselected_options). |
+| `sku` | Optional | string or null | SKU of the item as sold. `sku`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributessku). |
 | `source_type` | Optional | string or null | Whether the line was sold as a catalog `variant` or a `bundle`. Values: `"variant"`, `"bundle"`. `source_type`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributessource_type). |
 | `tax_breakdown_refunds` | Optional | Array of [RefundTaxBreakdownRefundPreviousAttributes](../models/RefundTaxBreakdownRefundPreviousAttributes.md#refundtaxbreakdownrefundpreviousattributes) or null | Tax reversed for each jurisdiction on this line. `tax_breakdown_refunds`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributestax_breakdown_refunds). |
 | `tax_refund_mode` | Optional | string or null | Whether Flint calculated the tax refunded (`automatic`) or you set it (`explicit`). Values: `"automatic"`, `"explicit"`. `tax_refund_mode`: [declared alternatives](../models/RefundLineItemAllocationPreviousAttributes.md#refundlineitemallocationpreviousattributestax_refund_mode). |
@@ -58,11 +58,31 @@ anyOf variant 2.
 
 ### RefundLineItemAllocationPreviousAttributes.bundle_id
 
-Declared alternatives: [OrderLineItemPreviousAttributes.bundle_id](../models/OrderLineItemPreviousAttributes.md#orderlineitempreviousattributesbundle_id).
+### RefundLineItemAllocationPreviousAttributes.bundle_id variant 1
+
+anyOf variant 1: ID of the bundle the line was sold from..
+
+- Value shape: string. ID of the bundle the line was sold from. ID of the bundle the line was sold from. Example: `"bun_01KEZF7C00TQ6S76Z6CVQF5SVN"`. 
+
+### RefundLineItemAllocationPreviousAttributes.bundle_id variant 2
+
+anyOf variant 2.
+
+- Value shape: null. ID of the bundle the line was sold from. 
 
 ### RefundLineItemAllocationPreviousAttributes.categories
 
-Declared alternatives: [OrderLineItemPreviousAttributes.categories](../models/OrderLineItemPreviousAttributes.md#orderlineitempreviousattributescategories).
+### RefundLineItemAllocationPreviousAttributes.categories variant 1
+
+anyOf variant 1: Catalog categories of the item..
+
+- Value shape: Array of [CategoryReferencePreviousAttributes](../models/CategoryReferencePreviousAttributes.md#categoryreferencepreviousattributes). Catalog categories of the item. 
+
+### RefundLineItemAllocationPreviousAttributes.categories variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Catalog categories of the item. 
 
 ### RefundLineItemAllocationPreviousAttributes.modifiers
 
@@ -153,11 +173,31 @@ Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_mon
 
 ### RefundLineItemAllocationPreviousAttributes.selected_options
 
-Declared alternatives: [OrderLineItemPreviousAttributes.selected_options](../models/OrderLineItemPreviousAttributes.md#orderlineitempreviousattributesselected_options).
+### RefundLineItemAllocationPreviousAttributes.selected_options variant 1
+
+anyOf variant 1: Variant options selected for the item, such as size and color..
+
+- Value shape: Array of [SelectedProductOptionPreviousAttributes](../models/SelectedProductOptionPreviousAttributes.md#selectedproductoptionpreviousattributes). Variant options selected for the item, such as size and color. 
+
+### RefundLineItemAllocationPreviousAttributes.selected_options variant 2
+
+anyOf variant 2.
+
+- Value shape: null. Variant options selected for the item, such as size and color. 
 
 ### RefundLineItemAllocationPreviousAttributes.sku
 
-Declared alternatives: [OrderLineItemPreviousAttributes.sku](../models/OrderLineItemPreviousAttributes.md#orderlineitempreviousattributessku).
+### RefundLineItemAllocationPreviousAttributes.sku variant 1
+
+anyOf variant 1: SKU of the item as sold..
+
+- Value shape: string. SKU of the item as sold. 
+
+### RefundLineItemAllocationPreviousAttributes.sku variant 2
+
+anyOf variant 2.
+
+- Value shape: null. SKU of the item as sold. 
 
 ### RefundLineItemAllocationPreviousAttributes.source_type
 

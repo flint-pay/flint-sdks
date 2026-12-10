@@ -1,0 +1,1 @@
+{"shared":"LoyaltyTransactionCreatedInstalledMerchantsEvent","dependencies":["LoyaltyTransaction","LoyaltyTransactionCreatedInstalledMerchantsEvent","LoyaltyTransactionEarning","MetadataMap","ReturnActor","SharedCodec12","SharedCodec2003","SharedCodec2004","SharedCodec2297","SharedCodec47","SharedCodec48","SharedCodec51","SharedCodec9","WebhookEventSource"]}

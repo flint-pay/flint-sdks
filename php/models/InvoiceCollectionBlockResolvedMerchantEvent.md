@@ -107,7 +107,7 @@ Declared alternatives: [InvoiceCollectionBlockResolvedMerchantEventDataPreviousA
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.collection_block_status
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.collection_block_status](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributescollection_block_status).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.collection_block_status](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1collection_block_status).
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.created_at
 
@@ -139,7 +139,7 @@ Declared alternatives: [InvoiceCollectionBlockResolvedMerchantEventDataPreviousA
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.idempotency_key
 
-Declared alternatives: [WebhookSnapshotOrderPaymentAttemptPreviousAttributes.idempotency_key](../models/WebhookSnapshotOrderPaymentAttemptPreviousAttributes.md#webhooksnapshotorderpaymentattemptpreviousattributesidempotency_key).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.active_payment_attempt variant 1.idempotency_key](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesactive_payment_attempt-variant-1idempotency_key).
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.invoice_id
 
@@ -193,6 +193,10 @@ Declared alternatives: [InvoiceCollectionBlockResolvedMerchantEventDataPreviousA
 
 Declared alternatives: [InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.payment_terms_snapshot](../models/InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.md#invoicecollectionblockresolvedmerchanteventdatapreviousattributespayment_terms_snapshot).
 
+### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.placing_checkout_session_id
+
+Declared alternatives: [InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.placing_checkout_session_id](../models/InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.md#invoicecollectionblockresolvedmerchanteventdatapreviousattributesplacing_checkout_session_id).
+
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.platform_fee_rule
 
 Declared alternatives: [InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.platform_fee_rule](../models/InvoiceCollectionBlockResolvedMerchantEventDataPreviousAttributes.md#invoicecollectionblockresolvedmerchanteventdatapreviousattributesplatform_fee_rule).
@@ -211,7 +215,7 @@ Declared alternatives: [InvoiceCollectionBlockResolvedMerchantEventDataPreviousA
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.refund_status
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.refund_status](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributesrefund_status).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.refund_status](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1refund_status).
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.reminders_paused
 
@@ -239,7 +243,7 @@ Declared alternatives: [InvoiceCollectionBlockResolvedMerchantEventDataPreviousA
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.status
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.status](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributesstatus).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.status](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1status).
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.subscription_id
 
@@ -247,7 +251,7 @@ Declared alternatives: [InvoiceCollectionBlockResolvedMerchantEventDataPreviousA
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.supported_actions
 
-Declared alternatives: [ExpandedInvoiceSummaryPreviousAttributes.supported_actions](../models/ExpandedInvoiceSummaryPreviousAttributes.md#expandedinvoicesummarypreviousattributessupported_actions).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.invoice variant 1.supported_actions](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesinvoice-variant-1supported_actions).
 
 ### InvoiceCollectionBlockResolvedMerchantEvent.data fields 1.previous_attributes.timezone
 

@@ -72,13 +72,13 @@ final class ProductsUpdateParams extends Model {
      */
     public function getName(): string { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
-    /** Replaces all product options and values atomically. Include existing option_id and option_value_id values to retain members. Omitted members are archived. Null is not accepted. [] (Value): {@see UpdateProductOptionRequestInput}. A product option to keep or add when updating a product, with its name, position, status, and values.
+    /** Replaces all product options and values atomically. Include existing option_id and option_value_id values to retain members. Omitted members are archived. Generated names on active variants follow changes to their option values or order. Null is not accepted. [] (Value): {@see UpdateProductOptionRequestInput}. A product option to keep or add when updating a product, with its name, position, status, and values.
      * @return list<UpdateProductOptionRequestInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When options is omitted; use hasOptions() or valueOrDefault().
      */
     public function getOptions(): array { return $this->get('options'); }
     public function hasOptions(): bool { return $this->has('options'); }
-    /** Kind of goods or service this product represents. Changing to digital fills variants' unset line_item_tax_category with digital_goods and advances their versions. Explicit categories are preserved. Returns 409 ACTION_NOT_ALLOWED with reason mixed_tax_treatment and blocking_resources if a containing bundle would become mixed. Value enum: "physical", "service", "fee", "digital", "gift_card".
+    /** Kind of goods or service this product represents. Changing to digital fills unset line_item_tax_category on non-archived variants with digital_goods. Changing away clears categories Flint recorded as set by the type change. Explicit categories are preserved and category changes advance variant versions. Returns 409 ACTION_NOT_ALLOWED with reason mixed_tax_treatment and blocking_resources if a containing bundle would become mixed. Value enum: "physical", "service", "fee", "digital", "gift_card".
      * @return string
      * @throws SdkError When product_type is omitted; use hasProductType() or valueOrDefault().
      */

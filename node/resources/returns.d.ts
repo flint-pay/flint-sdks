@@ -2,15 +2,15 @@ import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { AccessLink, AccessLinkResponse, AddReturnLineItemResponse } from '../declarations/types-0.js';
 import type { CancelReturnLineItemResponse, CancelReturnResponse } from '../declarations/types-5.js';
 import type { ClientOptions, CompleteReturnResponse } from '../declarations/types-8.js';
-import type { CreateReturnResponse } from '../declarations/types-14.js';
-import type { DecideReturnResponse, DeleteReturnLineItemResponse } from '../declarations/types-18.js';
-import type { GetReturnLineItemResponse, GetReturnResponse } from '../declarations/types-29.js';
+import type { CreateReturnResponse } from '../declarations/types-15.js';
+import type { DecideReturnResponse, DeleteReturnLineItemResponse } from '../declarations/types-19.js';
+import type { GetReturnLineItemResponse, GetReturnResponse } from '../declarations/types-30.js';
 import type { ListReturnActivitiesResponse, ListReturnLineItemsResponse, ListReturnsResponse } from '../declarations/types-42.js';
-import type { ProcessExistingReturnResponse } from '../declarations/types-59.js';
-import type { ReopenReturnResponse, RequestOptions } from '../declarations/types-64.js';
-import type { ReturnActivity } from '../declarations/types-65.js';
-import type { ReturnLineItem } from '../declarations/types-66.js';
-import type { ReturnProcessResult } from '../declarations/types-67.js';
+import type { ProcessExistingReturnResponse } from '../declarations/types-62.js';
+import type { ReopenReturnResponse, RequestOptions } from '../declarations/types-67.js';
+import type { ReturnActivity } from '../declarations/types-68.js';
+import type { ReturnLineItem } from '../declarations/types-69.js';
+import type { ReturnProcessResult } from '../declarations/types-70.js';
 import type {
     ReturnResource,
     ReturnsCancelLineItemParams,
@@ -25,19 +25,17 @@ import type {
     ReturnsGetParams,
     ReturnsListActivitiesParams,
     ReturnsListLineItemsParams,
-    ReturnsListParams
-} from '../declarations/types-68.js';
-import type {
+    ReturnsListParams,
     ReturnsProcessParams,
     ReturnsReopenParams,
     ReturnsUpdateLineItemParams,
     ReturnsUpdateParams,
     ReturnsWaiveLineItemInspectionParams
-} from '../declarations/types-69.js';
-import type { UpdateReturnLineItemResponse } from '../declarations/types-80.js';
-import type { UpdateReturnResponse } from '../declarations/types-81.js';
-import type { WaiveReturnLineInspectionResponse } from '../declarations/types-82.js';
-import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-71.js';
+import type { UpdateReturnLineItemResponse } from '../declarations/types-83.js';
+import type { UpdateReturnResponse } from '../declarations/types-84.js';
+import type { WaiveReturnLineInspectionResponse } from '../declarations/types-85.js';
+import type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -67,29 +65,29 @@ export type {
     ReturnsListActivitiesParams,
     ReturnsListLineItemsParams,
     ReturnsListParams,
+    ReturnsProcessParams,
+    ReturnsReopenParams,
+    ReturnsUpdateParams,
+    ReturnsUpdateLineItemParams,
+    ReturnsWaiveLineItemInspectionParams,
     ReturnSourceSystem,
     ReturnUnverifiedItem,
-    ReturnResolution,
     ReturnResolutionAdjustment,
     ReturnResolutionExecutionBlocker,
     ReturnResolutionLineItem,
     ReturnResolutionAdjustmentRequestInput,
-    ReturnReplacementLineItemRequestInput,
-    ReturnReplacementTaxRequestInput,
-    ReturnReplacementLineItemInputVariantInput,
     ReturnSourceSystemRequestInput
-} from '../declarations/types-68.js';
-export type { RequestOptions, ReopenReturnResponse, ResourceReference, ReopenReturnRequestInput } from '../declarations/types-64.js';
+} from '../declarations/types-71.js';
+export type { RequestOptions, ReopenReturnResponse, ResourceReference, ReopenReturnRequestInput } from '../declarations/types-67.js';
 export type {
     CancelReturnResponse,
     CancelReturnLineItemResponse,
     CancelReturnRequestInput,
-    CategoryReference,
     CancelReturnLineItemRequestInput
 } from '../declarations/types-5.js';
 export type { CompleteReturnResponse, ClientOptions, CompleteReturnRequestInput } from '../declarations/types-8.js';
-export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { CreateReturnResponse, CreateReturnRequestInput } from '../declarations/types-14.js';
+export type { _SdkRequiredIdempotency, _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { CreateReturnResponse } from '../declarations/types-15.js';
 export type {
     AccessLink,
     AccessLinkResponse,
@@ -97,13 +95,10 @@ export type {
     Address,
     AddReturnLineItemRequestInput
 } from '../declarations/types-0.js';
-export type { DecideReturnResponse, DeleteReturnLineItemResponse, DeferredPromotion, DecideReturnRequestInput } from '../declarations/types-18.js';
-export type { GetReturnResponse, GetReturnLineItemResponse, FulfillmentOutcome, FulfillmentRecipient } from '../declarations/types-29.js';
+export type { DecideReturnResponse, DeleteReturnLineItemResponse, DeferredPromotion, DecideReturnRequestInput } from '../declarations/types-19.js';
+export type { GetReturnResponse, GetReturnLineItemResponse } from '../declarations/types-30.js';
 export type {
     ReturnLineItem,
-    ReturnFinancialSummary,
-    ReturnHandoffRequirement,
-    ReturnHandoffDestination,
     ReturnHandoffRequirementLineItem,
     ReturnPolicyEvaluation,
     ReturnPolicyEvaluationLineItem,
@@ -115,7 +110,7 @@ export type {
     ReturnLineItemEligibility,
     ReturnLineItemDecisionProposal,
     ReturnLineItemValue
-} from '../declarations/types-66.js';
+} from '../declarations/types-69.js';
 export type {
     ListReturnActivitiesResponse,
     ListReturnLineItemsResponse,
@@ -127,67 +122,71 @@ export type {
     ReturnActivity,
     ReturnActor,
     ReturnCompletionBlocker,
+    ReturnFinancialSummary,
+    ReturnHandoffRequirement,
+    ReturnHandoffDestination,
     ReturnDisposition,
     ResponseMeta,
     ResponseWarning
-} from '../declarations/types-65.js';
-export type {
-    ReturnsProcessParams,
-    ReturnsReopenParams,
-    ReturnsUpdateParams,
-    ReturnsUpdateLineItemParams,
-    ReturnsWaiveLineItemInspectionParams
-} from '../declarations/types-69.js';
+} from '../declarations/types-68.js';
 export type {
     ReturnProcessResult,
     ReturnReceipt,
     ReturnReceiptLineItem,
+    ReturnResolution,
     ReturnReplacementLineItem,
     ReturnReason,
     ReturnProcessDecisionInput,
     ReturnProcessDispositionRequestInput,
     ReturnProcessInspectionRequestInput,
     ReturnProcessResolutionRequestInput,
+    ReturnReplacementLineItemRequestInput,
+    ReturnReplacementTaxRequestInput,
+    ReturnReplacementLineItemInputVariantInput,
     ReturnReplacementLineItemInputBundleInput,
     ReturnReplacementLineItemInputCustomInput,
     ReturnProcessReceiptRequestInput
-} from '../declarations/types-67.js';
+} from '../declarations/types-70.js';
 export type {
     ProcessExistingReturnResponse,
-    PricingAmounts,
     ProcessExistingReturnRequestInput,
     ProcessExistingReturnLineItemRequestInput
-} from '../declarations/types-59.js';
-export type { UpdateReturnResponse, UpdateReturnRequestInput } from '../declarations/types-81.js';
-export type { UpdateReturnLineItemResponse, UpdateReturnLineItemRequestInput } from '../declarations/types-80.js';
-export type { WaiveReturnLineInspectionResponse, WaiveReturnLineInspectionRequestInput } from '../declarations/types-82.js';
+} from '../declarations/types-62.js';
+export type { UpdateReturnResponse, UpdateReturnRequestInput } from '../declarations/types-84.js';
+export type { UpdateReturnLineItemResponse, UpdateReturnLineItemRequestInput } from '../declarations/types-83.js';
+export type { WaiveReturnLineInspectionResponse, WaiveReturnLineInspectionRequestInput } from '../declarations/types-85.js';
 export type { AuthMode, BundleComponent, BundleComponentVariantSummary } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
+export type { Credentials } from '../declarations/types-16.js';
 export type {
     ExpandedCustomerSummary,
     ExpandedOrderSummary,
     ExpandedPaymentIntentSummary,
     ExpandedShipmentSummary,
-    ExpandedPackageSummary,
-    DisputesAcceptParams
-} from '../declarations/types-27.js';
-export type { MoneyValue, NextAction, MoneyValueInput } from '../declarations/types-46.js';
-export type { MetadataMap, MetadataRequestInput, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
-export type { CheckoutBuyerContact } from '../declarations/types-6.js';
-export type { OrderSettlementAmounts } from '../declarations/types-49.js';
-export type { SettlementAmounts, SelectedProductOption, ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from '../declarations/types-70.js';
-export type { Image, ImportsCancelParams } from '../declarations/types-32.js';
-export type { OrderLineItemModifier, OrderGiftCardAllocation } from '../declarations/types-48.js';
-export type { TextModifierRequest } from '../declarations/types-78.js';
+    ExpandedPackageSummary
+} from '../declarations/types-28.js';
+export type {
+    MoneyValue,
+    MetadataMap,
+    MetadataRequestInput,
+    MoneyValueInput,
+    MetadataPatchRequestInput,
+    MetadataPatchRequest
+} from '../declarations/types-48.js';
+export type { CheckoutBuyerContact, CategoryReference } from '../declarations/types-6.js';
+export type { PricingAmounts } from '../declarations/types-61.js';
+export type { OrderSettlementAmounts } from '../declarations/types-52.js';
+export type { SettlementAmounts, SelectedProductOption, ServiceFulfillmentDetails, ShipmentFulfillmentDetails } from '../declarations/types-73.js';
+export type { Image } from '../declarations/types-32.js';
+export type { OrderLineItemModifier, OrderGiftCardAllocation } from '../declarations/types-51.js';
+export type { TextModifierRequest } from '../declarations/types-81.js';
 export type {
     PaymentSourceSummary,
     PaymentSourceAchDebitSummary,
     PaymentSourceCardSummary,
     PaymentSourceCardPresentDetails
-} from '../declarations/types-56.js';
-export type { Refund, RefundAdjustmentReason, ReadinessMerchantAccountSession } from '../declarations/types-62.js';
+} from '../declarations/types-59.js';
+export type { Refund, RefundChargeAllocation, RefundAdjustmentReason, ReadinessMerchantAccountSession } from '../declarations/types-65.js';
 export type {
-    RefundChargeAllocation,
     RefundLineItemAllocation,
     RefundLineItemAdjustmentRefund,
     RefundLineItemAdjustment,
@@ -196,35 +195,43 @@ export type {
     RefundTaxBreakdownRefund,
     RefundTenderAllocation,
     RefundUnissuedGiftCardRecovery
-} from '../declarations/types-63.js';
-export type { PaymentRefund } from '../declarations/types-55.js';
-export type { SplitReversalReference } from '../declarations/types-72.js';
-export type { Fulfillment, FulfillmentHold, FulfillmentChargeLink, FulfillmentLineItem } from '../declarations/types-28.js';
-export type { DigitalFulfillmentDetails } from '../declarations/types-26.js';
+} from '../declarations/types-66.js';
+export type { PaymentRefund } from '../declarations/types-58.js';
+export type { SplitReversalReference } from '../declarations/types-74.js';
+export type { CreateReturnRequestInput } from '../declarations/types-14.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type {
+    Fulfillment,
+    FulfillmentHold,
+    FulfillmentChargeLink,
+    FulfillmentLineItem,
+    FulfillmentOutcome,
+    FulfillmentRecipient
+} from '../declarations/types-29.js';
+export type { DigitalFulfillmentDetails, DisputesAcceptParams } from '../declarations/types-27.js';
 export type { DeliveryFulfillmentDetails } from '../declarations/types-20.js';
-export type { PickupFulfillmentDetails } from '../declarations/types-57.js';
+export type { PickupFulfillmentDetails } from '../declarations/types-60.js';
 export type {
     OrderDraftLineItemTaxCalculationRequestModelInput,
     OrderDraftTaxComponentRequestModelInput,
     OrderDraftTaxJurisdictionRequestModelInput
-} from '../declarations/types-47.js';
-export { makeAddReturnLineItemRequest } from '../declarations/types-83.js';
-export { makeCancelReturnLineItemRequest, makeCancelReturnRequest } from '../declarations/types-84.js';
-export { makeCompleteReturnRequest } from '../declarations/types-85.js';
-export { makeCreateReturnRequest, makeDecideReturnRequest } from '../declarations/types-88.js';
+} from '../declarations/types-50.js';
+export type { ImportsCancelParams } from '../declarations/types-33.js';
+export { makeAddReturnLineItemRequest } from '../declarations/types-86.js';
+export { makeCancelReturnLineItemRequest, makeCancelReturnRequest } from '../declarations/types-87.js';
+export { makeCompleteReturnRequest } from '../declarations/types-88.js';
+export { makeCreateReturnRequest } from '../declarations/types-91.js';
+export { makeDecideReturnRequest } from '../declarations/types-92.js';
+export { makeLineItemFulfillmentOriginRequestModel, makeLineItemFulfillmentRequestModel } from '../declarations/types-95.js';
 export {
-    makeLineItemFulfillmentOriginRequestModel,
-    makeLineItemFulfillmentRequestModel,
     makeMetadataPatchRequest,
     makeMetadataRequest,
-    makeMoneyValue
-} from '../declarations/types-92.js';
-export {
+    makeMoneyValue,
     makeOrderDraftLineItemTaxCalculationRequestModel,
     makeOrderDraftTaxComponentRequestModel,
     makeOrderDraftTaxJurisdictionRequestModel
-} from '../declarations/types-93.js';
-export { makeProcessExistingReturnLineItemRequest, makeProcessExistingReturnRequest } from '../declarations/types-94.js';
+} from '../declarations/types-96.js';
+export { makeProcessExistingReturnLineItemRequest, makeProcessExistingReturnRequest } from '../declarations/types-98.js';
 export {
     makeReopenReturnRequest,
     makeReturnLineDecision,
@@ -235,19 +242,17 @@ export {
     makeReturnProcessReceiptRequest,
     makeReturnProcessResolutionRequest,
     makeReturnReplacementLineItemInputBundle,
-    makeReturnReplacementLineItemInputCustom
-} from '../declarations/types-95.js';
-export {
+    makeReturnReplacementLineItemInputCustom,
     makeReturnReplacementLineItemInputVariant,
     makeReturnReplacementLineItemRequest,
     makeReturnReplacementTaxRequest,
     makeReturnResolutionAdjustmentRequest,
     makeReturnSourceSystemRequest,
     makeReturnUnverifiedItem
-} from '../declarations/types-96.js';
-export { makeTextModifierRequest } from '../declarations/types-97.js';
-export { makeUpdateReturnLineItemRequest, makeUpdateReturnRequest } from '../declarations/types-98.js';
-export { makeWaiveReturnLineInspectionRequest } from '../declarations/types-99.js';
+} from '../declarations/types-99.js';
+export { makeTextModifierRequest } from '../declarations/types-101.js';
+export { makeUpdateReturnLineItemRequest, makeUpdateReturnRequest } from '../declarations/types-102.js';
+export { makeWaiveReturnLineInspectionRequest } from '../declarations/types-103.js';
 export interface ReturnsResource {
     /**
  * Cancel a Return before any merchandise or value work commits. Cancellation is refused once a
@@ -310,7 +315,8 @@ export interface ReturnsResource {
     /**
  * Create a requested Return. Every line needs the return_reason_id of an active reason. With an
  * API key, a Return that no policy matches stays available for merchant review rather than failing
- * creation.
+ * creation. Triggering a policy's automatic refund or store credit requires
+ * commerce.refunds.write.
  *
  * `POST /v1/returns`
  * @see https://developers.withflintpay.com/docs/api/returns#createReturn
@@ -355,6 +361,7 @@ export interface ReturnsResource {
     createAccessLink(return_id: InputValue<string>, params?: ReturnsCreateAccessLinkParams, options?: RequestOptions<"merchant">): Promise<WithResponseInfo<AccessLink, AccessLinkResponse>>;
     /**
  * Add a line item to a requested Return. The response is the updated Return, not the new line.
+ * Triggering a policy's automatic refund or store credit requires commerce.refunds.write.
  *
  * `POST /v1/returns/{return_id}/line-items`
  * @param return_id Flint return id. Must be a valid ID with prefix ret_. Malformed IDs return 400
@@ -378,10 +385,11 @@ export interface ReturnsResource {
  * sets a mode; disagreeing policies require an explicit completion_mode. completion_blockers
  * reports uncovered approved quantity as resolution_not_selected alongside blockers for unfinished
  * resolutions. Start from each buildable pinned policy proposal or the no-policy defaults, replace
- * every supplied decision field, fill release_timing, and validate the result. When an automatic
- * refund can no longer run through the original payment's provider, the request fails with
- * `ACTION_NOT_ALLOWED`; send automatic_resolution_type as null to resolve manually, or choose
- * no_monetary_action.
+ * every supplied decision field, fill release_timing, and validate the result. An approved line
+ * with an automatic refund or store_credit outcome also requires commerce.refunds.write, including
+ * an outcome inherited from a pinned policy. When an automatic refund can no longer run through
+ * the original payment's provider, the request fails with `ACTION_NOT_ALLOWED`; send
+ * automatic_resolution_type as null to resolve manually, or choose no_monetary_action.
  *
  * `POST /v1/returns/{return_id}/decide`
  * @param return_id Flint return id. Must be a valid ID with prefix ret_. Malformed IDs return 400
@@ -400,6 +408,7 @@ export interface ReturnsResource {
     /**
  * Remove a line item from a requested Return. Send optional expected_version as one query
  * parameter to fence against the parent Return version. The response is the updated Return.
+ * Triggering a policy's automatic refund or store credit requires commerce.refunds.write.
  *
  * `DELETE /v1/returns/{return_id}/line-items/{return_line_item_id}`
  * @param return_id Flint return id. Must be a valid ID with prefix ret_. Malformed IDs return 400
@@ -538,7 +547,10 @@ export interface ReturnsResource {
  * `ACTION_NOT_ALLOWED`; on a decision, send automatic_resolution_type as null to resolve manually;
  * on a resolution, choose another resolution_type, such as no_monetary_action, and reimburse the
  * buyer another way. Requires an idempotency key and all three scopes: commerce.returns.write,
- * commerce.returns.operations.write, and commerce.returns.resolutions.write.
+ * commerce.returns.operations.write, and commerce.returns.resolutions.write. An automatic refund
+ * or store_credit outcome in a new decision, including one inherited from a pinned policy, or an
+ * inline resolution that is a refund, store_credit, or pays out to the buyer, also requires
+ * commerce.refunds.write.
  *
  * `POST /v1/returns/{return_id}/process`
  * @param return_id Flint return id. Must be a valid ID with prefix ret_. Malformed IDs return 400
@@ -592,7 +604,8 @@ export interface ReturnsResource {
     /**
  * Update a requested Return line item. Send null to clear buyer_note, requested_resolution_type,
  * or requested_variant. Send requested_variant as null when changing the requested outcome away
- * from exchange on a line with a requested variant. The response is the updated Return.
+ * from exchange on a line with a requested variant. The response is the updated Return. Triggering
+ * a policy's automatic refund or store credit requires commerce.refunds.write.
  *
  * `PATCH /v1/returns/{return_id}/line-items/{return_line_item_id}`
  * @param return_id Flint return id. Must be a valid ID with prefix ret_. Malformed IDs return 400
@@ -614,7 +627,8 @@ export interface ReturnsResource {
     /**
  * Waive the inspection requirement on a Return line item so received quantity can be dispositioned
  * and resolved without an inspection observation. Received quantity on a waived line satisfies
- * after_inspection release timing.
+ * after_inspection release timing. Waiving inspection that gates a payout requires
+ * commerce.refunds.write.
  *
  * `POST /v1/returns/{return_id}/line-items/{return_line_item_id}/waive-inspection`
  * @param return_id Flint return id. Must be a valid ID with prefix ret_. Malformed IDs return 400

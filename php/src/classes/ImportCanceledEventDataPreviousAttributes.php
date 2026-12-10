@@ -12,10 +12,13 @@ namespace Flint;
  * @property-read int|null $failed_count
  * @property-read string|null $import_id
  * @property-read string|null $import_type
+ * @property-read int|null $kept_count
  * @property-read string|null $name
  * @property-read int|null $pending_count
  * @property-read string|null $pending_reason
  * @property-read MoneyValuePreviousAttributes|null $pending_value_money
+ * @property-read string|null $removal_status
+ * @property-read int|null $removed_count
  * @property-read bool|null $send_webhook_events
  * @property-read string|null $started_at
  * @property-read string|null $status
@@ -24,7 +27,7 @@ namespace Flint;
  * @property-read string|null $updated_at
  * Presence-aware response; omitted optional fields return null. */
 final class ImportCanceledEventDataPreviousAttributes extends Model {
-    /** @param array{'canceled_at'?: mixed, 'canceled_count'?: mixed, 'completed_at'?: mixed, 'created_at'?: mixed, 'created_count'?: mixed, 'existing_count'?: mixed, 'expires_at'?: mixed, 'failed_count'?: mixed, 'import_id'?: mixed, 'import_type'?: mixed, 'name'?: mixed, 'pending_count'?: mixed, 'pending_reason'?: mixed, 'pending_value_money'?: mixed, 'send_webhook_events'?: mixed, 'started_at'?: mixed, 'status'?: mixed, 'supported_actions'?: mixed, 'total_count'?: mixed, 'updated_at'?: mixed, ...}|object $values */
+    /** @param array{'canceled_at'?: mixed, 'canceled_count'?: mixed, 'completed_at'?: mixed, 'created_at'?: mixed, 'created_count'?: mixed, 'existing_count'?: mixed, 'expires_at'?: mixed, 'failed_count'?: mixed, 'import_id'?: mixed, 'import_type'?: mixed, 'kept_count'?: mixed, 'name'?: mixed, 'pending_count'?: mixed, 'pending_reason'?: mixed, 'pending_value_money'?: mixed, 'removal_status'?: mixed, 'removed_count'?: mixed, 'send_webhook_events'?: mixed, 'started_at'?: mixed, 'status'?: mixed, 'supported_actions'?: mixed, 'total_count'?: mixed, 'updated_at'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ImportCanceledEventDataPreviousAttributes')); }
     /** RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
@@ -76,6 +79,11 @@ final class ImportCanceledEventDataPreviousAttributes extends Model {
      */
     public function getImportType(): string|null { return $this->get('import_type'); }
     public function hasImportType(): bool { return $this->has('import_type'); }
+    /** The number of records kept in the current or most recent removal run. Zero until removal runs. anyOf[1] (Value): integer. The number of records kept in the current or most recent removal run. Zero until removal runs. Format: int32. anyOf[2] (Value): null.
+     * @return int|null
+     */
+    public function getKeptCount(): int|null { return $this->get('kept_count'); }
+    public function hasKeptCount(): bool { return $this->has('kept_count'); }
     /** The label supplied when this import was created. Null when the caller omitted the label. anyOf[1] (Value): string. The label supplied when this import was created. Null when the caller omitted the label. anyOf[2] (Value): null.
      * @return string|null
      */
@@ -96,7 +104,17 @@ final class ImportCanceledEventDataPreviousAttributes extends Model {
      */
     public function getPendingValueMoney(): MoneyValuePreviousAttributes|null { return $this->get('pending_value_money'); }
     public function hasPendingValueMoney(): bool { return $this->has('pending_value_money'); }
-    /** Whether to send ordinary events for records created by this import. anyOf[1] (Value): boolean. Whether to send ordinary events for records created by this import. anyOf[2] (Value): null.
+    /** The state of record removal. Null when removal has not been requested. Value enum: "processing", "completed", null. anyOf[1] (Value): string. The state of record removal. Null when removal has not been requested. Value enum: "processing", "completed", null. anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getRemovalStatus(): string|null { return $this->get('removal_status'); }
+    public function hasRemovalStatus(): bool { return $this->has('removal_status'); }
+    /** The number of records removed across removal runs. Zero until removal runs. anyOf[1] (Value): integer. The number of records removed across removal runs. Zero until removal runs. Format: int32. anyOf[2] (Value): null.
+     * @return int|null
+     */
+    public function getRemovedCount(): int|null { return $this->get('removed_count'); }
+    public function hasRemovedCount(): bool { return $this->has('removed_count'); }
+    /** Whether Flint sends ordinary events for records created or removed by this import. anyOf[1] (Value): boolean. Whether Flint sends ordinary events for records created or removed by this import. anyOf[2] (Value): null.
      * @return bool|null
      */
     public function getSendWebhookEvents(): bool|null { return $this->get('send_webhook_events'); }
@@ -111,7 +129,7 @@ final class ImportCanceledEventDataPreviousAttributes extends Model {
      */
     public function getStatus(): string|null { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
-    /** Actions the current import can take. [] enum: "cancel", "start". anyOf[1] (Value): Array of string. Actions the current import can take. [] enum: "cancel", "start". anyOf[1][] (Value): string.  Value enum: "cancel", "start". anyOf[2] (Value): null.
+    /** Actions the current import can take. [] enum: "cancel", "remove_records", "start". anyOf[1] (Value): Array of string. Actions the current import can take. [] enum: "cancel", "remove_records", "start". anyOf[1][] (Value): string.  Value enum: "cancel", "remove_records", "start". anyOf[2] (Value): null.
      * @return list<string>|null
      */
     public function getSupportedActions(): array|null { return $this->get('supported_actions'); }

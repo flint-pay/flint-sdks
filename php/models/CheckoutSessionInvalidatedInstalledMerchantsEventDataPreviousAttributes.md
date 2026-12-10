@@ -6,5 +6,5 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 
 Response model.
 
-Fields, types, descriptions and enum values: [CheckoutSessionClosedMerchantEventDataPreviousAttributes](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributes).
+Fields, types, descriptions and enum values: [CheckoutSessionPlacedEventDataPreviousAttributes](../models/CheckoutSessionPlacedEventDataPreviousAttributes.md#checkoutsessionplacedeventdatapreviousattributes).
 

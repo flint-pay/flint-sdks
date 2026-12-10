@@ -5,6 +5,7 @@ namespace Flint;
  * @property-read string|null $barcode
  * @property-read array{'amount': string, 'currency': string}|object|null $compare_at_price_money
  * @property-read string|null $delivery_profile_id
+ * @property-read string|null $digital_delivery_url
  * @property-read int $expected_version
  * @property-read string|null $external_reference_id
  * @property-read GiftCardProductConfigurationRequestInput|array<array-key, mixed>|\stdClass $gift_card_configuration
@@ -28,7 +29,7 @@ namespace Flint;
  * @property-read array{'unit': string, 'value': int|float}|object|null $unit_weight
  * Presence-aware input; omitted fields throw when accessed. */
 final class UpdateProductVariantRequestInput extends Model {
-    /** @param array{'barcode'?: string|null, 'compare_at_price_money'?: array{'amount': string, 'currency': string}|object|null, 'delivery_profile_id'?: string|null, 'expected_version'?: int, 'external_reference_id'?: string|null, 'gift_card_configuration'?: GiftCardProductConfigurationRequestInput|array<array-key, mixed>|\stdClass, 'images'?: list<ImageRequestInput|array<array-key, mixed>|\stdClass>, 'inventory_item'?: InventoryItemCreateRequestInput|array<array-key, mixed>|\stdClass, 'inventory_item_id'?: string|null, 'license_key_configuration'?: array{'activation_limit'?: int|null, 'email_delivery_enabled'?: bool, 'key_prefix'?: string, 'source': string, 'validity_period_days'?: int|null}|object|array{'activation_limit'?: int|null, 'email_delivery_enabled'?: bool, 'license_key_pool_id': string, 'source': string, 'validity_period_days'?: int|null}|object|null, 'line_item_tax_category'?: string|null, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'modifier_set_id'?: string|null, 'name'?: string|null, 'position'?: int, 'quantity_price_breaks'?: list<QuantityPriceBreakRequestInput|array<array-key, mixed>|\stdClass>, 'release_date'?: string|null, 'selected_options'?: list<ProductVariantSelectedOptionRequestInput|array<array-key, mixed>|\stdClass>, 'sku'?: string|null, 'status'?: string, 'taxable'?: bool, 'unit_dimensions'?: array{'height': int|float, 'length': int|float, 'unit': string, 'width': int|float}|object|null, 'unit_price_money'?: array{'amount': string, 'currency': string}|object, 'unit_weight'?: array{'unit': string, 'value': int|float}|object|null}|object $values */
+    /** @param array{'barcode'?: string|null, 'compare_at_price_money'?: array{'amount': string, 'currency': string}|object|null, 'delivery_profile_id'?: string|null, 'digital_delivery_url'?: string|null, 'expected_version'?: int, 'external_reference_id'?: string|null, 'gift_card_configuration'?: GiftCardProductConfigurationRequestInput|array<array-key, mixed>|\stdClass, 'images'?: list<ImageRequestInput|array<array-key, mixed>|\stdClass>, 'inventory_item'?: InventoryItemCreateRequestInput|array<array-key, mixed>|\stdClass, 'inventory_item_id'?: string|null, 'license_key_configuration'?: array{'activation_limit'?: int|null, 'email_delivery_enabled'?: bool, 'key_prefix'?: string, 'source': string, 'validity_period_days'?: int|null}|object|array{'activation_limit'?: int|null, 'email_delivery_enabled'?: bool, 'license_key_pool_id': string, 'source': string, 'validity_period_days'?: int|null}|object|null, 'line_item_tax_category'?: string|null, 'metadata'?: array<array-key, string|null>|\stdClass|null, 'modifier_set_id'?: string|null, 'name'?: string|null, 'position'?: int, 'quantity_price_breaks'?: list<QuantityPriceBreakRequestInput|array<array-key, mixed>|\stdClass>, 'release_date'?: string|null, 'selected_options'?: list<ProductVariantSelectedOptionRequestInput|array<array-key, mixed>|\stdClass>, 'sku'?: string|null, 'status'?: string, 'taxable'?: bool, 'unit_dimensions'?: array{'height': int|float, 'length': int|float, 'unit': string, 'width': int|float}|object|null, 'unit_price_money'?: array{'amount': string, 'currency': string}|object, 'unit_weight'?: array{'unit': string, 'value': int|float}|object|null}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('UpdateProductVariantRequestInput')); }
     /** Send null to clear it. minLength: 1. maxLength: 100.
      * @return string|null
@@ -48,6 +49,12 @@ final class UpdateProductVariantRequestInput extends Model {
      */
     public function getDeliveryProfileId(): string|null { return $this->get('delivery_profile_id'); }
     public function hasDeliveryProfileId(): bool { return $this->has('delivery_profile_id'); }
+    /** HTTPS link buyers receive once their order is paid. Omit to keep it. Send null to remove it. Existing order lines keep their links. Format: uri. minLength: 1. maxLength: 2048. Example: "https://downloads.example.com/guide.pdf".
+     * @return string|null
+     * @throws SdkError When digital_delivery_url is omitted; use hasDigitalDeliveryUrl() or valueOrDefault().
+     */
+    public function getDigitalDeliveryUrl(): string|null { return $this->get('digital_delivery_url'); }
+    public function hasDigitalDeliveryUrl(): bool { return $this->has('digital_delivery_url'); }
     /** Resource version last read by the caller. Required when images is present. Format: uint64. minimum: 1.
      * @return int
      * @throws SdkError When expected_version is omitted; use hasExpectedVersion() or valueOrDefault().
@@ -132,7 +139,7 @@ final class UpdateProductVariantRequestInput extends Model {
      */
     public function getReleaseDate(): string|null { return $this->get('release_date'); }
     public function hasReleaseDate(): bool { return $this->has('release_date'); }
-    /** Option name and value selections for this variant. When present on an update, replaces the entire selection. Omit to leave unchanged. Select one active value for every active option. null is invalid. [] (Value): {@see ProductVariantSelectedOptionRequestInput}. An option name and value you choose to identify a product variant, such as Size and Large.
+    /** Option name and value selections for this variant. When present on an update, replaces the entire selection. Omit to leave unchanged. Select one active value for every active option. If you omit name, Flint updates a variant name that still matches its previous option values or the default name. null is invalid. [] (Value): {@see ProductVariantSelectedOptionRequestInput}. An option name and value you choose to identify a product variant, such as Size and Large.
      * @return list<ProductVariantSelectedOptionRequestInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When selected_options is omitted; use hasSelectedOptions() or valueOrDefault().
      */

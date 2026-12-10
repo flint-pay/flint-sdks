@@ -5,11 +5,11 @@ export function defaultCredentials() { return configuredDefaultCredentials({"env
 export function workloadIdentityCredentials(options) { return configuredWorkloadIdentityCredentials({"environment":{"apiKey":"FLINT_API_KEY","token":"FLINT_ACCESS_TOKEN"},"mode":"merchant","scheme":"BearerAuth","workloadIdentity":{"credentialParameter":"workload_identity_id","envPrefix":"FLINT","tokenPath":"/v1/oauth/token"}}, options, "https://api.withflintpay.com" ?? undefined); }
 import { runtimeFromPlan, modelFromCodec, isKnownCodec, verifyWebhookFromPlan, verifyWebhookAsyncFromPlan } from '../runtime.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
-import r0 from '../descriptors/resources/me.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import r0 from '../descriptors/resources/me.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { DescriptorSource } from '../descriptor-source.js';
-import settings from '../descriptors/settings.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import settings from '../descriptors/settings.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 
-const _sdkDescriptors = new DescriptorSource(settings, {["cancelMeReturn"]:r0,["cancelMeSubscription"]:r0,["changeMeSubscriptionPlan"]:r0,["changeMeSubscriptionQuantity"]:r0,["confirmMeEmailChangeRequest"]:r0,["createMeAddress"]:r0,["createMeCheckoutSession"]:r0,["createMeDeletionRequest"]:r0,["createMeEmailChangeRequest"]:r0,["createMeFlintWalletStoreSetup"]:r0,["createMePaymentMethod"]:r0,["createMePricePreview"]:r0,["createMeReturn"]:r0,["createMeReturnPreview"]:r0,["createMeSubscriptionPaymentRetry"]:r0,["createMeSubscriptionPreview"]:r0,["deleteMeAddress"]:r0,["deleteMePaymentMethod"]:r0,["getMe"]:r0,["getMeAddress"]:r0,["getMeCreditNote"]:r0,["getMeCreditNotePDF"]:r0,["getMeDeletionRequest"]:r0,["getMeEmailChangeRequest"]:r0,["getMeEmailPreferences"]:r0,["getMeFulfillment"]:r0,["getMeGiftCard"]:r0,["getMeInvoice"]:r0,["getMeInvoicePDF"]:r0,["getMeOrder"]:r0,["getMeOrderReceiptPDF"]:r0,["getMePackage"]:r0,["getMePaymentIntent"]:r0,["getMePaymentMethod"]:r0,["getMeRefund"]:r0,["getMeReturn"]:r0,["getMeReturnResolution"]:r0,["getMeShipment"]:r0,["getMeSubscription"]:r0,["getMeSubscriptionPaymentRetry"]:r0,["listMeAddresses"]:r0,["listMeCreditNotes"]:r0,["listMeDeletionRequests"]:r0,["listMeEmailChangeRequests"]:r0,["listMeFlintWalletCards"]:r0,["listMeFulfillmentEvents"]:r0,["listMeFulfillments"]:r0,["listMeGiftCards"]:r0,["listMeGiftCardTransactions"]:r0,["listMeInvoices"]:r0,["listMeLicenseKeyActivations"]:r0,["listMeLicenseKeys"]:r0,["listMeOrderActivities"]:r0,["listMeOrders"]:r0,["listMePackages"]:r0,["listMePaymentIntents"]:r0,["listMePaymentMethods"]:r0,["listMeRefunds"]:r0,["listMeRememberedBuyers"]:r0,["listMeReturns"]:r0,["listMeShipments"]:r0,["listMeSubscriptionPaymentRetries"]:r0,["listMeSubscriptions"]:r0,["listMeTickets"]:r0,["pauseMeSubscription"]:r0,["releaseMeLicenseKeyActivation"]:r0,["removeMeGiftCard"]:r0,["renewMeSubscription"]:r0,["resendMeLicenseKey"]:r0,["resumeMeSubscription"]:r0,["revokeMeRememberedBuyer"]:r0,["revokeMeSession"]:r0,["saveMeGiftCard"]:r0,["sendMeOrderReceipt"]:r0,["skipMeSubscriptionCycle"]:r0,["updateMe"]:r0,["updateMeAddress"]:r0,["updateMeEmailPreferences"]:r0,["updateMeSubscription"]:r0,["updateMeSubscriptionLineItem"]:r0});
+const _sdkDescriptors = new DescriptorSource(settings, {["cancelMeReturn"]:r0,["cancelMeSubscription"]:r0,["changeMeSubscriptionPlan"]:r0,["changeMeSubscriptionQuantity"]:r0,["confirmMeEmailChangeRequest"]:r0,["createMeAddress"]:r0,["createMeCheckoutSession"]:r0,["createMeDeletionRequest"]:r0,["createMeEmailChangeRequest"]:r0,["createMeFlintWalletStoreSetup"]:r0,["createMeLoyaltyAccount"]:r0,["createMePaymentMethod"]:r0,["createMePricePreview"]:r0,["createMeReturn"]:r0,["createMeReturnPreview"]:r0,["createMeSubscriptionPaymentRetry"]:r0,["createMeSubscriptionPreview"]:r0,["deleteMeAddress"]:r0,["deleteMeLoyaltyAccount"]:r0,["deleteMePaymentMethod"]:r0,["getMe"]:r0,["getMeAddress"]:r0,["getMeCreditNote"]:r0,["getMeCreditNotePDF"]:r0,["getMeDeletionRequest"]:r0,["getMeEmailChangeRequest"]:r0,["getMeEmailPreferences"]:r0,["getMeFulfillment"]:r0,["getMeGiftCard"]:r0,["getMeInvoice"]:r0,["getMeInvoicePDF"]:r0,["getMeOrder"]:r0,["getMeOrderReceiptPDF"]:r0,["getMePackage"]:r0,["getMePaymentIntent"]:r0,["getMePaymentMethod"]:r0,["getMeRefund"]:r0,["getMeReturn"]:r0,["getMeReturnResolution"]:r0,["getMeShipment"]:r0,["getMeSubscription"]:r0,["getMeSubscriptionPaymentRetry"]:r0,["listMeAddresses"]:r0,["listMeCreditNotes"]:r0,["listMeDeletionRequests"]:r0,["listMeEmailChangeRequests"]:r0,["listMeFlintWalletCards"]:r0,["listMeFulfillmentEvents"]:r0,["listMeFulfillments"]:r0,["listMeGiftCards"]:r0,["listMeGiftCardTransactions"]:r0,["listMeInvoices"]:r0,["listMeLicenseKeyActivations"]:r0,["listMeLicenseKeys"]:r0,["listMeLoyaltyAccounts"]:r0,["listMeLoyaltyPrograms"]:r0,["listMeLoyaltyRewards"]:r0,["listMeLoyaltyTransactions"]:r0,["listMeOrderActivities"]:r0,["listMeOrders"]:r0,["listMePackages"]:r0,["listMePaymentIntents"]:r0,["listMePaymentMethods"]:r0,["listMeRefunds"]:r0,["listMeRememberedBuyers"]:r0,["listMeReturns"]:r0,["listMeShipments"]:r0,["listMeSubscriptionPaymentRetries"]:r0,["listMeSubscriptions"]:r0,["listMeTickets"]:r0,["pauseMeSubscription"]:r0,["releaseMeLicenseKeyActivation"]:r0,["removeMeGiftCard"]:r0,["renewMeSubscription"]:r0,["resendMeLicenseKey"]:r0,["resumeMeSubscription"]:r0,["revokeMeRememberedBuyer"]:r0,["revokeMeSession"]:r0,["saveMeGiftCard"]:r0,["sendMeOrderReceipt"]:r0,["skipMeSubscriptionCycle"]:r0,["updateMe"]:r0,["updateMeAddress"]:r0,["updateMeEmailPreferences"]:r0,["updateMeSubscription"]:r0,["updateMeSubscriptionLineItem"]:r0});
 export class Client {
 #runtime;
 constructor(options = {}) {
@@ -77,6 +77,11 @@ this.me = Object.freeze({
   "Flint-Version",
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createMeFlintWalletStoreSetup", result, path))),
+      createLoyaltyAccount: async (params, options) => this.#runtime.request("createMeLoyaltyAccount", _sdkRequestInput([], [], [], true, true, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("createMeLoyaltyAccount", result, path))),
       createPaymentMethod: async (params, options) => this.#runtime.request("createMePaymentMethod", _sdkRequestInput([], [], [], true, false, params, [
   "Idempotency-Key",
   "Flint-Version",
@@ -115,6 +120,15 @@ this.me = Object.freeze({
   "Flint-Version",
   "X-Request-Id"
 ]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("deleteMeAddress", result, path))),
+      deleteLoyaltyAccount: async (loyalty_account_id, params, options) => this.#runtime.request("deleteMeLoyaltyAccount", _sdkRequestInput([
+  "loyalty_account_id"
+], [loyalty_account_id], [
+  "expected_version"
+], false, false, params, [
+  "Idempotency-Key",
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, ["data"], (result, path) => this.#runtime.decodePayload("deleteMeLoyaltyAccount", result, path))),
       deletePaymentMethod: async (payment_method_id, params, options) => this.#runtime.request("deleteMePaymentMethod", _sdkRequestInput([
   "payment_method_id"
 ], [payment_method_id], [], false, false, params, [
@@ -578,6 +592,114 @@ this.me = Object.freeze({
   "order_id",
   "subscription_id",
   "status"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      listLoyaltyAccounts: async (params, options) => this.#runtime.request("listMeLoyaltyAccounts", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyAccounts", result, path))),
+      listLoyaltyAccountsPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listMeLoyaltyAccounts", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyAccounts", result, path)),
+      listLoyaltyAccountsItems: (params, options) => this.#runtime.items("listMeLoyaltyAccounts", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      listLoyaltyPrograms: async (params, options) => this.#runtime.request("listMeLoyaltyPrograms", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyPrograms", result, path))),
+      listLoyaltyProgramsPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listMeLoyaltyPrograms", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyPrograms", result, path)),
+      listLoyaltyProgramsItems: (params, options) => this.#runtime.items("listMeLoyaltyPrograms", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      listLoyaltyRewards: async (params, options) => this.#runtime.request("listMeLoyaltyRewards", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyRewards", result, path))),
+      listLoyaltyRewardsPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listMeLoyaltyRewards", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyRewards", result, path)),
+      listLoyaltyRewardsItems: (params, options) => this.#runtime.items("listMeLoyaltyRewards", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_program_id"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options),
+      listLoyaltyTransactions: async (params, options) => this.#runtime.request("listMeLoyaltyTransactions", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_account_id",
+  "order_id",
+  "transaction_type",
+  "origin",
+  "created_after",
+  "created_before"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options).then(result => _sdkPayload(result, [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyTransactions", result, path))),
+      listLoyaltyTransactionsPages: (params, options) => _sdkPayloadPages(this.#runtime.pages("listMeLoyaltyTransactions", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_account_id",
+  "order_id",
+  "transaction_type",
+  "origin",
+  "created_after",
+  "created_before"
+], false, false, params, [
+  "Flint-Version",
+  "X-Request-Id"
+]), options), [], (result, path) => this.#runtime.decodePayload("listMeLoyaltyTransactions", result, path)),
+      listLoyaltyTransactionsItems: (params, options) => this.#runtime.items("listMeLoyaltyTransactions", _sdkRequestInput([], [], [
+  "page_size",
+  "page_token",
+  "loyalty_account_id",
+  "order_id",
+  "transaction_type",
+  "origin",
+  "created_after",
+  "created_before"
 ], false, false, params, [
   "Flint-Version",
   "X-Request-Id"
@@ -1250,6 +1372,7 @@ export { makeCreateEmailChangeRequest } from '../models/CreateEmailChangeRequest
 export { makeCreateMeCheckoutSessionInvoice } from '../models/CreateMeCheckoutSessionInvoice.js';
 export { makeCreateMeCheckoutSessionRequest } from '../models/CreateMeCheckoutSessionRequest.js';
 export { makeCreateMeCheckoutSessionReturnResolution } from '../models/CreateMeCheckoutSessionReturnResolution.js';
+export { makeCreateMeLoyaltyAccountRequest } from '../models/CreateMeLoyaltyAccountRequest.js';
 export { makeCreateMePricePreviewRequest } from '../models/CreateMePricePreviewRequest.js';
 export { makeCreateMerchantSignupRequest } from '../models/CreateMerchantSignupRequest.js';
 export { makeCreateMeSubscriptionPreviewRequest } from '../models/CreateMeSubscriptionPreviewRequest.js';

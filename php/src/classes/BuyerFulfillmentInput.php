@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read string|\DateTimeInterface|null $automatic_completion_at
  * @property-read list<FulfillmentChargeLinkInput|array<array-key, mixed>|\stdClass> $charges
  * @property-read string|\DateTimeInterface $completed_at
  * @property-read string|\DateTimeInterface $created_at
@@ -30,8 +31,14 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class BuyerFulfillmentInput extends Model {
-    /** @param array{'charges'?: list<FulfillmentChargeLinkInput|array<array-key, mixed>|\stdClass>, 'completed_at'?: string|\DateTimeInterface, 'created_at': string|\DateTimeInterface, 'customer_id'?: string, 'digital_details'?: BuyerDigitalFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'dispatched_at'?: string|\DateTimeInterface, 'fulfillment_id': string, 'line_items': list<BuyerFulfillmentLineItemInput|array<array-key, mixed>|\stdClass>, 'local_delivery_details'?: BuyerDeliveryFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'order_id': string, 'order_number'?: string, 'outcome'?: BuyerFulfillmentOutcomeInput|array<array-key, mixed>|\stdClass, 'packages'?: list<BuyerExpandedPackageSummaryInput|array<array-key, mixed>|\stdClass>, 'packed_at'?: string|\DateTimeInterface, 'picked_at'?: string|\DateTimeInterface, 'pickup_details'?: PickupFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'recipient'?: FulfillmentRecipientInput|array<array-key, mixed>|\stdClass, 'scheduled_start_at': string|\DateTimeInterface|null, 'service_details'?: ServiceFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'shipment_details'?: ShipmentFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'shipments'?: list<BuyerExpandedShipmentSummaryInput|array<array-key, mixed>|\stdClass>, 'status': string, 'terminal_at'?: string|\DateTimeInterface, 'type': string, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
+    /** @param array{'automatic_completion_at'?: string|\DateTimeInterface|null, 'charges'?: list<FulfillmentChargeLinkInput|array<array-key, mixed>|\stdClass>, 'completed_at'?: string|\DateTimeInterface, 'created_at': string|\DateTimeInterface, 'customer_id'?: string, 'digital_details'?: BuyerDigitalFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'dispatched_at'?: string|\DateTimeInterface, 'fulfillment_id': string, 'line_items': list<BuyerFulfillmentLineItemInput|array<array-key, mixed>|\stdClass>, 'local_delivery_details'?: BuyerDeliveryFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'order_id': string, 'order_number'?: string, 'outcome'?: BuyerFulfillmentOutcomeInput|array<array-key, mixed>|\stdClass, 'packages'?: list<BuyerExpandedPackageSummaryInput|array<array-key, mixed>|\stdClass>, 'packed_at'?: string|\DateTimeInterface, 'picked_at'?: string|\DateTimeInterface, 'pickup_details'?: PickupFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'recipient'?: FulfillmentRecipientInput|array<array-key, mixed>|\stdClass, 'scheduled_start_at': string|\DateTimeInterface|null, 'service_details'?: ServiceFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'shipment_details'?: ShipmentFulfillmentDetailsInput|array<array-key, mixed>|\stdClass, 'shipments'?: list<BuyerExpandedShipmentSummaryInput|array<array-key, mixed>|\stdClass>, 'status': string, 'terminal_at'?: string|\DateTimeInterface, 'type': string, 'updated_at': string|\DateTimeInterface, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerFulfillmentInput')); }
+    /** Earliest time Flint can complete this shipment fulfillment automatically. Null when automatic completion does not apply. A timestamp in the past means the shipment is due for the next hourly run. Format: date-time. Example: "2026-08-02T16:00:00Z".
+     * @return string|\DateTimeInterface|null
+     * @throws SdkError When automatic_completion_at is omitted; use hasAutomaticCompletionAt() or valueOrDefault().
+     */
+    public function getAutomaticCompletionAt(): string|\DateTimeInterface|null { return $this->get('automatic_completion_at'); }
+    public function hasAutomaticCompletionAt(): bool { return $this->has('automatic_completion_at'); }
     /** Order charges associated with this fulfillment. [] (Value): {@see FulfillmentChargeLinkInput}. Links a fulfillment to an order charge by `order_charge_id`.
      * @return list<FulfillmentChargeLinkInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When charges is omitted; use hasCharges() or valueOrDefault().

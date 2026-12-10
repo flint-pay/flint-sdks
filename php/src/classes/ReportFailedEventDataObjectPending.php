@@ -37,7 +37,7 @@ final class ReportFailedEventDataObjectPending extends Model {
      */
     public function getDownload(): ?ReportFailedEventDataObjectPendingDownload { return $this->get('download'); }
     public function hasDownload(): bool { return $this->has('download'); }
-    /** Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, and generation_failed for other errors. Treat an unknown value like generation_failed. Value enum: "generation_failed", "data_unavailable", "limit_exceeded".
+    /** Why the report failed. Present only when status is failed: limit_exceeded when the report hit a size or time limit, data_unavailable when data it needs wasn't available yet, unsupported_activity when the report type can't represent activity in the interval, and generation_failed for other errors. Treat an unknown value like generation_failed. Value enum: "generation_failed", "data_unavailable", "limit_exceeded", "unsupported_activity".
      * @return ?string
      */
     public function getFailureReason(): ?string { return $this->get('failure_reason'); }

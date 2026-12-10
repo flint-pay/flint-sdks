@@ -1,1 +1,1 @@
-{"shared":"DeliveryTieredPricingStrategyInputQuantityOrMoney","dependencies":["DeliveryPricingTierBandRequest","DeliveryTieredPricingStrategyInputQuantityOrMoney","MoneyValue","SharedCodec1145"]}
+{"shared":"DeliveryTieredPricingStrategyInputQuantityOrMoney","dependencies":["DeliveryPricingTierBandRequest","DeliveryTieredPricingStrategyInputQuantityOrMoney","MoneyValue","SharedCodec1170"]}

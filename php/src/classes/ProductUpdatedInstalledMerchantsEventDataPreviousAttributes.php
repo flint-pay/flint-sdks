@@ -5,7 +5,7 @@ namespace Flint;
  * @property-read int|null $active_variant_count
  * @property-read list<CategoryReferencePreviousAttributes>|null $categories
  * @property-read string|null $created_at
- * @property-read ProductVariantPreviousAttributes|null $default_variant
+ * @property-read WebhookSnapshotProductVariantPreviousAttributes|null $default_variant
  * @property-read string|null $default_variant_id
  * @property-read string|null $delivery_configuration_status
  * @property-read string|null $description
@@ -44,10 +44,10 @@ final class ProductUpdatedInstalledMerchantsEventDataPreviousAttributes extends 
      */
     public function getCreatedAt(): string|null { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
-    /** The product's default variant, when one is set. anyOf[1] (Value): {@see ProductVariantPreviousAttributes}. anyOf[2] (Value): null.
-     * @return ProductVariantPreviousAttributes|null
+    /** The product's default variant, when one is set. anyOf[1] (Value): {@see WebhookSnapshotProductVariantPreviousAttributes}. anyOf[2] (Value): null.
+     * @return WebhookSnapshotProductVariantPreviousAttributes|null
      */
-    public function getDefaultVariant(): ProductVariantPreviousAttributes|null { return $this->get('default_variant'); }
+    public function getDefaultVariant(): WebhookSnapshotProductVariantPreviousAttributes|null { return $this->get('default_variant'); }
     public function hasDefaultVariant(): bool { return $this->has('default_variant'); }
     /** Identifier of the variant chosen as this product's default, when one is set. anyOf[1] (Value): string. Identifier of the variant chosen as this product's default, when one is set. anyOf[2] (Value): null.
      * @return string|null

@@ -5,7 +5,7 @@ namespace Flint;
  * @property-read string $buyer_note
  * @property-read string $customer_id
  * @property-read OrderDeliveryDestinationRequestInput|array<array-key, mixed>|\stdClass $delivery_destination
- * @property-read list<CreateOrderDiscountInput|array<array-key, mixed>|\stdClass> $discounts
+ * @property-read list<InvoiceOrderDiscountInput|array<array-key, mixed>|\stdClass> $discounts
  * @property-read string $internal_note
  * @property-read InventoryRoutingSourceRequestInput|array<array-key, mixed>|\stdClass $inventory_routing_source
  * @property-read list<CreateOrderLineItemRequestInput|array<array-key, mixed>|\stdClass> $line_items
@@ -13,7 +13,7 @@ namespace Flint;
  * @property-read OrderTaxRequestInput|array<array-key, mixed>|\stdClass $tax
  * Presence-aware input; omitted fields throw when accessed. */
 final class CreateInvoiceQuickPayRequestInput extends Model {
-    /** @param array{'buyer_note'?: string, 'customer_id'?: string, 'delivery_destination'?: OrderDeliveryDestinationRequestInput|array<array-key, mixed>|\stdClass, 'discounts'?: list<CreateOrderDiscountInput|array<array-key, mixed>|\stdClass>, 'internal_note'?: string, 'inventory_routing_source'?: InventoryRoutingSourceRequestInput|array<array-key, mixed>|\stdClass, 'line_items': list<CreateOrderLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'requested_tip'?: CreateOrderTipInput|array<array-key, mixed>|\stdClass, 'tax'?: OrderTaxRequestInput|array<array-key, mixed>|\stdClass}|object $values */
+    /** @param array{'buyer_note'?: string, 'customer_id'?: string, 'delivery_destination'?: OrderDeliveryDestinationRequestInput|array<array-key, mixed>|\stdClass, 'discounts'?: list<InvoiceOrderDiscountInput|array<array-key, mixed>|\stdClass>, 'internal_note'?: string, 'inventory_routing_source'?: InventoryRoutingSourceRequestInput|array<array-key, mixed>|\stdClass, 'line_items': list<CreateOrderLineItemRequestInput|array<array-key, mixed>|\stdClass>, 'requested_tip'?: CreateOrderTipInput|array<array-key, mixed>|\stdClass, 'tax'?: OrderTaxRequestInput|array<array-key, mixed>|\stdClass}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CreateInvoiceQuickPayRequestInput')); }
     /** A note to the buyer on the backing order, captured in snapshot.buyer_note. Surrounding whitespace is trimmed before length validation. A supplied value cannot be blank; use null where clearing is supported. minLength: 1.
      * @return string
@@ -33,8 +33,8 @@ final class CreateInvoiceQuickPayRequestInput extends Model {
      */
     public function getDeliveryDestination(): mixed { return $this->get('delivery_destination'); }
     public function hasDeliveryDestination(): bool { return $this->has('delivery_destination'); }
-    /** Discounts to apply to the backing order, in the shape order creation accepts. [] (Value): {@see CreateOrderDiscountInput}. A discount to apply when creating an order: either a manual discount or a reference to a promotion.
-     * @return list<CreateOrderDiscountInput|array<array-key, mixed>|\stdClass>
+    /** Discounts to apply to the backing order, in the shape order creation accepts. [] (Value): {@see InvoiceOrderDiscountInput}. A promotion or manual discount applied to the invoice's order.
+     * @return list<InvoiceOrderDiscountInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When discounts is omitted; use hasDiscounts() or valueOrDefault().
      */
     public function getDiscounts(): array { return $this->get('discounts'); }

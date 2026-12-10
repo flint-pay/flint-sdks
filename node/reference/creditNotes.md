@@ -657,7 +657,7 @@ const result = await client.creditNotes.update("cn_01ARZ3NDEKTSV4RRFFQ69G5FAV", 
 
 ### creditNotes.void
 
-Voids an issued credit note. Reverse every allocation first. A credit note with a pending or succeeded refund can't be voided. Blockers fail with `RESOURCE_IN_USE`, and `details[0].blocking_resources` lists the allocations and refunds. Void is terminal, and an invoice cannot be voided while an issued credit note stands against it.
+Voids a draft or issued credit note. Reverse every allocation on an issued note first. A credit note with a pending or succeeded refund can't be voided. Blockers fail with `RESOURCE_IN_USE`, and `details[0].blocking_resources` lists the allocations and refunds. Void is terminal, and an invoice cannot be voided while an issued credit note stands against it.
 
 `POST /v1/credit-notes/{credit_note_id}/void`
 

@@ -50,7 +50,7 @@ $result = $client->payoutSettings->get([], new RequestOptions());
 
 ### payoutSettings.update
 
-Updates mutable payout settings for the authenticated merchant, including the default payout destination for each currency. Changing defaults requires expected_version, and each new default must be an active destination in its currency. Safe to retry with the same idempotency key. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
+Updates mutable payout settings for the authenticated merchant, including the default payout destination for each currency. Changing defaults requires expected_version, and each new default must be an active destination in its currency. Safe to retry with the same idempotency key. New live accounts created by Flint start with weekly payouts and move to daily automatically after $2,000 USD in payments over 30 days. If you set the schedule yourself, Flint keeps it as you set it. When payments_account.owner is merchant, this operation returns 409 ACTION_NOT_ALLOWED with reason managed_externally. Manage it in the payment provider's dashboard.
 
 `PATCH /v1/payout-settings`
 

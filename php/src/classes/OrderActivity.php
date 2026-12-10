@@ -18,14 +18,15 @@ namespace Flint;
  * @property-read ?string $order_tip_id
  * @property-read ?string $origin
  * @property-read ?string $payment_intent_id
+ * @property-read ?MoneyValue $payment_money
  * @property-read ?string $payment_review_id
  * @property-read ?string $refund_id
  * @property-read SignedMoney $running_balance_money
  * Presence-aware response; omitted optional fields return null. */
 final class OrderActivity extends Model {
-    /** @param array{'activity_type'?: string, 'actor'?: mixed, 'balance_delta_money': mixed, 'checkout_session_id'?: string, 'created_at': string, 'description': string, 'dispute_id'?: string, 'fulfillment_id'?: string, 'order_activity_id': string, 'order_charge_id'?: string, 'order_discount_id'?: string, 'order_id': string, 'order_line_item_id'?: string, 'order_tip_id'?: string, 'origin'?: string, 'payment_intent_id'?: string, 'payment_review_id'?: string, 'refund_id'?: string, 'running_balance_money': mixed, ...}|object $values */
+    /** @param array{'activity_type'?: string, 'actor'?: mixed, 'balance_delta_money': mixed, 'checkout_session_id'?: string, 'created_at': string, 'description': string, 'dispute_id'?: string, 'fulfillment_id'?: string, 'order_activity_id': string, 'order_charge_id'?: string, 'order_discount_id'?: string, 'order_id': string, 'order_line_item_id'?: string, 'order_tip_id'?: string, 'origin'?: string, 'payment_intent_id'?: string, 'payment_money'?: mixed, 'payment_review_id'?: string, 'refund_id'?: string, 'running_balance_money': mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OrderActivity')); }
-    /** The action recorded on the order. Omitted when the activity type cannot be identified. Clients must accept values added in future releases. Value enum: "created", "dispute_opened", "dispute_closed", "line_item_added", "line_item_updated", "line_item_removed", "discount_applied", "discount_removed", "tax_updated", "requested_tip_added", "requested_tip_updated", "requested_tip_removed", "charge_added", "charge_updated", "charge_removed", "charge_fulfillment_updated", "order_edited", "payment_review_opened", "payment_review_closed", "order_updated", "customer_prices_applied", "adjustment", "closed", "payment", "payment_failed", "refund", "refund_failed", "checkout_session_created", "checkout_session_expired", "checkout_session_invalidated", "fulfillment_created", "fulfillment_updated", "fulfillment_state_changed".
+    /** The action recorded on the order. Omitted when the activity type cannot be identified. Clients must accept values added in future releases. Value enum: "created", "dispute_opened", "dispute_closed", "line_item_added", "line_item_updated", "line_item_removed", "discount_applied", "discount_removed", "tax_updated", "requested_tip_added", "requested_tip_updated", "requested_tip_removed", "charge_added", "charge_updated", "charge_removed", "charge_fulfillment_updated", "order_edited", "payment_review_opened", "payment_review_closed", "order_updated", "customer_prices_applied", "placed_on_account", "adjustment", "closed", "payment", "payment_failed", "refund", "refund_failed", "checkout_session_created", "checkout_session_expired", "checkout_session_invalidated", "fulfillment_created", "fulfillment_updated", "fulfillment_state_changed".
      * @return ?string
      */
     public function getActivityType(): ?string { return $this->get('activity_type'); }
@@ -105,6 +106,11 @@ final class OrderActivity extends Model {
      */
     public function getPaymentIntentId(): ?string { return $this->get('payment_intent_id'); }
     public function hasPaymentIntentId(): bool { return $this->has('payment_intent_id'); }
+    /** Money collected by a payment that included an invoice late fee. Omitted for other activity rows. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     * @return ?MoneyValue
+     */
+    public function getPaymentMoney(): ?MoneyValue { return $this->get('payment_money'); }
+    public function hasPaymentMoney(): bool { return $this->has('payment_money'); }
     /** Payment review recorded by this row. Omitted for activities unrelated to payment reviews.
      * @return ?string
      */

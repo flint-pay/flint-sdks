@@ -19,6 +19,10 @@ Funds sent from a merchant balance to a payout destination.
 
 Field definitions: [shared fields](PayoutResponse.md#payoutresponsedata).
 
+### PayoutListResponse.data[].created_by
+
+Field definitions: [PayoutResponse.data.created_by](../models/PayoutResponse.md#payoutresponsedatacreated_by).
+
 ### PayoutListResponse.data[].metadata
 
 Field definitions: [FulfillmentResponse.data.line_items[].modifiers[].metadata](../models/FulfillmentResponse.md#fulfillmentresponsedataline_itemsmodifiersmetadata).

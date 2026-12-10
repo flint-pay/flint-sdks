@@ -13,6 +13,7 @@ namespace Flint;
  * @property-read string|null $order_payment_attempt_id
  * @property-read list<PaymentAttemptPaymentIntentPreviousAttributes>|null $payment_intents
  * @property-read OrderPaymentAttemptPaymentMethodSavePreviousAttributes|null $payment_method_save
+ * @property-read string|null $payment_return_status
  * @property-read list<PendingPaymentActionPreviousAttributes>|null $pending_actions
  * @property-read string|null $started_at
  * @property-read string|null $status
@@ -20,7 +21,7 @@ namespace Flint;
  * @property-read list<string>|null $supported_actions
  * Presence-aware response; omitted optional fields return null. */
 final class WebhookSnapshotOrderPaymentAttemptPreviousAttributes extends Model {
-    /** @param array{'completed_at'?: mixed, 'expected_outstanding_money'?: mixed, 'gift_card_redemptions'?: mixed, 'idempotency_key'?: mixed, 'is_resumable'?: mixed, 'last_payment_error'?: mixed, 'mode'?: mixed, 'order_id'?: mixed, 'order_payment_attempt_id'?: mixed, 'payment_intents'?: mixed, 'payment_method_save'?: mixed, 'pending_actions'?: mixed, 'started_at'?: mixed, 'status'?: mixed, 'status_reason'?: mixed, 'supported_actions'?: mixed, ...}|object $values */
+    /** @param array{'completed_at'?: mixed, 'expected_outstanding_money'?: mixed, 'gift_card_redemptions'?: mixed, 'idempotency_key'?: mixed, 'is_resumable'?: mixed, 'last_payment_error'?: mixed, 'mode'?: mixed, 'order_id'?: mixed, 'order_payment_attempt_id'?: mixed, 'payment_intents'?: mixed, 'payment_method_save'?: mixed, 'payment_return_status'?: mixed, 'pending_actions'?: mixed, 'started_at'?: mixed, 'status'?: mixed, 'status_reason'?: mixed, 'supported_actions'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookSnapshotOrderPaymentAttemptPreviousAttributes')); }
     /** RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. anyOf[2] (Value): null.
      * @return string|null
@@ -77,6 +78,11 @@ final class WebhookSnapshotOrderPaymentAttemptPreviousAttributes extends Model {
      */
     public function getPaymentMethodSave(): OrderPaymentAttemptPaymentMethodSavePreviousAttributes|null { return $this->get('payment_method_save'); }
     public function hasPaymentMethodSave(): bool { return $this->has('payment_method_save'); }
+    /** Current return outcome from Get order payment attempt. Absent when no return is known. Value enum: "pending", "refunded", "authorization_released", "needs_attention", "not_charged". anyOf[1] (Value): string. Current return outcome from Get order payment attempt. Absent when no return is known. Value enum: "pending", "refunded", "authorization_released", "needs_attention", "not_charged". anyOf[2] (Value): null.
+     * @return string|null
+     */
+    public function getPaymentReturnStatus(): string|null { return $this->get('payment_return_status'); }
+    public function hasPaymentReturnStatus(): bool { return $this->has('payment_return_status'); }
     /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. anyOf[1] (Value): Array of {@see PendingPaymentActionPreviousAttributes}. Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. anyOf[1][] (Value): {@see PendingPaymentActionPreviousAttributes}. anyOf[2] (Value): null.
      * @return list<PendingPaymentActionPreviousAttributes>|null
      */

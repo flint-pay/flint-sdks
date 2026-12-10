@@ -20,14 +20,17 @@ Response model.
 | `failed_count` | Required | integer | The number of entries the caller rejected or Flint could not validate or process. Format: `int32`. |
 | `import_id` | Required | string | Unique identifier for this import, prefixed `imp_`. |
 | `import_type` | Required | string | The type of records this import creates. Values: `"customers"`, `"products"`, `"gift_cards"`. |
+| `kept_count` | Required | integer | The number of records kept in the current or most recent removal run. Zero until removal runs. Format: `int32`. |
 | `name` | Required | string or null | The label supplied when this import was created. Null when the caller omitted the label. |
 | `pending_count` | Required | integer | The number of entries waiting to be processed. Format: `int32`. |
 | `pending_reason` | Optional | string | Why this import is waiting. Present only while pending. Values: `"queued"`, `"approval_required"`. |
 | `pending_value_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | The value of entries still pending. Present on gift card imports. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
-| `send_webhook_events` | Required | boolean | Whether to send ordinary events for records created by this import. |
+| `removal_status` | Required | string or null | The state of record removal. Null when removal has not been requested. Values: `"processing"`, `"completed"`, `null`. |
+| `removed_count` | Required | integer | The number of records removed across removal runs. Zero until removal runs. Format: `int32`. |
+| `send_webhook_events` | Required | boolean | Whether Flint sends ordinary events for records created or removed by this import. |
 | `started_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. |
 | `status` | Required | string | The current state of the import. Values: `"draft"`, `"pending"`, `"processing"`, `"completed"`, `"canceled"`, `"expired"`. |
-| `supported_actions` | Required | Array of string | Actions the current import can take. Items values: `"cancel"`, `"start"`. |
+| `supported_actions` | Required | Array of string | Actions the current import can take. Items values: `"cancel"`, `"remove_records"`, `"start"`. |
 | `total_count` | Required | integer | The number of entries added to this import. Format: `int32`. |
 | `updated_at` | Required | string | RFC3339 timestamp. Format: `date-time`. |
 

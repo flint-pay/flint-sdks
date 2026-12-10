@@ -5,7 +5,7 @@ namespace Flint;
  * @property-read int $active_variant_count
  * @property-read list<CategoryReferenceInput|array<array-key, mixed>|\stdClass> $categories
  * @property-read string|\DateTimeInterface $created_at
- * @property-read ProductVariantInput|array<array-key, mixed>|\stdClass $default_variant
+ * @property-read WebhookSnapshotProductVariantInput|array<array-key, mixed>|\stdClass $default_variant
  * @property-read string $default_variant_id
  * @property-read string $delivery_configuration_status
  * @property-read string $description
@@ -27,7 +27,7 @@ namespace Flint;
  * @property-read int $version
  * Presence-aware input; omitted fields throw when accessed. */
 final class WebhookProductInput extends Model {
-    /** @param array{'active_variant_count'?: int, 'categories': list<CategoryReferenceInput|array<array-key, mixed>|\stdClass>, 'created_at'?: string|\DateTimeInterface, 'default_variant'?: ProductVariantInput|array<array-key, mixed>|\stdClass, 'default_variant_id'?: string, 'delivery_configuration_status': string, 'description'?: string, 'external_reference_id'?: string, 'images': list<ImageAttachmentInput|array<array-key, mixed>|\stdClass>, 'is_available_for_sale'?: bool, 'merchant_id'?: string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'modifier_set_id': string|null, 'name': string, 'option_count'?: int, 'options': list<ProductOptionInput|array<array-key, mixed>|\stdClass>, 'price_range'?: ProductPriceRangeInput|array<array-key, mixed>|\stdClass, 'product_id': string, 'product_type': string, 'status': string, 'updated_at'?: string|\DateTimeInterface, 'variant_count'?: int, 'version': int, ...}|object $values */
+    /** @param array{'active_variant_count'?: int, 'categories': list<CategoryReferenceInput|array<array-key, mixed>|\stdClass>, 'created_at'?: string|\DateTimeInterface, 'default_variant'?: WebhookSnapshotProductVariantInput|array<array-key, mixed>|\stdClass, 'default_variant_id'?: string, 'delivery_configuration_status': string, 'description'?: string, 'external_reference_id'?: string, 'images': list<ImageAttachmentInput|array<array-key, mixed>|\stdClass>, 'is_available_for_sale'?: bool, 'merchant_id'?: string, 'metadata'?: MetadataMapInput|array<array-key, mixed>|\stdClass, 'modifier_set_id': string|null, 'name': string, 'option_count'?: int, 'options': list<ProductOptionInput|array<array-key, mixed>|\stdClass>, 'price_range'?: ProductPriceRangeInput|array<array-key, mixed>|\stdClass, 'product_id': string, 'product_type': string, 'status': string, 'updated_at'?: string|\DateTimeInterface, 'variant_count'?: int, 'version': int, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookProductInput')); }
     /** Number of active variants belonging to the product. Format: int32.
      * @return int
@@ -48,7 +48,7 @@ final class WebhookProductInput extends Model {
     public function getCreatedAt(): string|\DateTimeInterface { return $this->get('created_at'); }
     public function hasCreatedAt(): bool { return $this->has('created_at'); }
     /** The product's default variant, when one is set. A specific purchasable version of a product.
-     * @return ProductVariantInput|array<array-key, mixed>|\stdClass
+     * @return WebhookSnapshotProductVariantInput|array<array-key, mixed>|\stdClass
      * @throws SdkError When default_variant is omitted; use hasDefaultVariant() or valueOrDefault().
      */
     public function getDefaultVariant(): mixed { return $this->get('default_variant'); }

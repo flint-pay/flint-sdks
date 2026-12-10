@@ -141,7 +141,7 @@ The inventory item this level belongs to. Present only when the list request ask
 | `backorder` | Conditional | [BackorderPolicyPreviousAttributes](../models/BackorderPolicyPreviousAttributes.md#backorderpolicypreviousattributes) or null | Backorder settings shared by every variant using this inventory item. `backorder`: [declared alternatives](../models/InventoryItemPreviousAttributes.md#inventoryitempreviousattributesbackorder). |
 | `barcode` | Conditional | string or null | Optional searchable barcode. `barcode`: [declared alternatives](../models/InventoryItemPreviousAttributes.md#inventoryitempreviousattributesbarcode). |
 | `created_at` | Conditional | string or null | Time the inventory item was created. `created_at`: [declared alternatives](../models/InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.md#inventorylevelshortagedetectedmerchanteventdatapreviousattributesinventory_item-variant-1created_at). |
-| `external_reference_id` | Conditional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.md#inventorylevelshortagedetectedmerchanteventdatapreviousattributesinventory_item-variant-1external_reference_id). |
+| `external_reference_id` | Conditional | string or null | Caller-owned identifier for this resource in an external system. `external_reference_id`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1external_reference_id). |
 | `inventory_item_id` | Conditional | string or null | Stable inventory item ID. `inventory_item_id`: [declared alternatives](../models/InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.md#inventorylevelshortagedetectedmerchanteventdatapreviousattributesinventory_item-variant-1inventory_item_id). |
 | `metadata` | Conditional | Map of string or null | Caller-owned metadata. `metadata`: [declared alternatives](../models/DeliveryLocationSetArchivedMerchantEventDataPreviousAttributes.md#deliverylocationsetarchivedmerchanteventdatapreviousattributesmetadata). |
 | `name` | Conditional | string or null | Merchant-facing inventory item name. `name`: [declared alternatives](../models/InventoryItemPreviousAttributes.md#inventoryitempreviousattributesname). |
@@ -187,17 +187,7 @@ anyOf variant 2.
 
 ### InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.inventory_item variant 1.external_reference_id
 
-### InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.inventory_item variant 1.external_reference_id variant 1
-
-anyOf variant 1: Caller-owned identifier for this resource in an external system..
-
-- Value shape: string. Caller-owned identifier for this resource in an external system. Caller-owned identifier for this resource in an external system. maxLength: `255`. Example: `"warehouse-1842"`. 
-
-### InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.inventory_item variant 1.external_reference_id variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Caller-owned identifier for this resource in an external system. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.fulfillments variant 1.[] fields 1.external_reference_id](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributesfulfillments-variant-1-fields-1external_reference_id).
 
 ### InventoryLevelShortageDetectedMerchantEventDataPreviousAttributes.inventory_item variant 1.inventory_item_id
 

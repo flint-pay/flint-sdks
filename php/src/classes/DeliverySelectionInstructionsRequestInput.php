@@ -14,7 +14,7 @@ final class DeliverySelectionInstructionsRequestInput extends Model {
      */
     public function getDeliveryWindowId(): string { return $this->get('delivery_window_id'); }
     public function hasDeliveryWindowId(): bool { return $this->has('delivery_window_id'); }
-    /** Buyer instructions for the selected option, without leading or trailing whitespace. Send this field only when buyer_instructions.enabled is true. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. minLength: 1. maxLength: 2000.
+    /** Buyer instructions for the selected option, without leading or trailing whitespace or Unicode bidirectional embedding, override, or isolate characters. Send this field only when buyer_instructions.enabled is true. Omitted for a checkout session credential that doesn't act for the customer the buyer verified. minLength: 1. maxLength: 2000.
      * @return string
      * @throws SdkError When instructions is omitted; use hasInstructions() or valueOrDefault().
      */

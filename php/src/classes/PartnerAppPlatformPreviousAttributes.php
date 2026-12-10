@@ -13,7 +13,7 @@ namespace Flint;
 final class PartnerAppPlatformPreviousAttributes extends Model {
     /** @param array{'capabilities'?: mixed, 'current_terms'?: mixed, 'limits'?: mixed, 'requirements'?: mixed, 'reserve'?: mixed, 'status'?: mixed, 'terms_acceptance'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PartnerAppPlatformPreviousAttributes')); }
-    /** One entry per platform capability, in the same order for every app. anyOf[1] (Value): Array of {@see PartnerAppPlatformCapabilityPreviousAttributes}. One entry per platform capability, in the same order for every app. anyOf[1][] (Value): {@see PartnerAppPlatformCapabilityPreviousAttributes}. anyOf[2] (Value): null.
+    /** One entry per platform capability in the published order. payment_splits appears only when the app declares it. anyOf[1] (Value): Array of {@see PartnerAppPlatformCapabilityPreviousAttributes}. One entry per platform capability in the published order. payment_splits appears only when the app declares it. anyOf[1][] (Value): {@see PartnerAppPlatformCapabilityPreviousAttributes}. anyOf[2] (Value): null.
      * @return list<PartnerAppPlatformCapabilityPreviousAttributes>|null
      */
     public function getCapabilities(): array|null { return $this->get('capabilities'); }

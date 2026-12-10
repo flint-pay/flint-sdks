@@ -8,9 +8,9 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `contract_url` | Optional | string or null | Send null to clear it. minLength: `1`. maxLength: `2048`. |
-| `refund_policy_url` | Optional | string or null | Send null to clear it. minLength: `1`. maxLength: `2048`. |
+| `contract_url` | Optional | string or null | Use an HTTPS URL without a username or password. Send null to clear it. minLength: `1`. maxLength: `2048`. |
+| `refund_policy_url` | Optional | string or null | Use an HTTPS URL without a username or password. Send null to clear it. minLength: `1`. maxLength: `2048`. |
 | `require_terms_of_service` | Optional | boolean | Whether the buyer must accept the terms of service before paying. |
-| `shipping_policy_url` | Optional | string or null | Send null to clear it. minLength: `1`. maxLength: `2048`. |
-| `terms_of_service_url` | Optional | string or null | Send null to clear it. minLength: `1`. maxLength: `2048`. |
+| `shipping_policy_url` | Optional | string or null | Use an HTTPS URL without a username or password. Send null to clear it. minLength: `1`. maxLength: `2048`. |
+| `terms_of_service_url` | Optional | string or null | Use an HTTPS URL without a username or password. Send null to clear it. minLength: `1`. maxLength: `2048`. |
 

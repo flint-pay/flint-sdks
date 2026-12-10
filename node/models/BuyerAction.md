@@ -18,7 +18,7 @@ One thing a buyer can do with an order, subscription, invoice or return they rea
 | `pause` | Optional | [BuyerPauseActionOptions](../models/BuyerPauseActionOptions.md#buyerpauseactionoptions) | Present only on an available pause action. The pause lengths this subscription accepts from its buyer. |
 | `pay_balance` | Optional | [BuyerPayBalanceActionOptions](../models/BuyerPayBalanceActionOptions.md#buyerpaybalanceactionoptions) | Present only on an available pay_balance action. The return resolutions the buyer can pay now. |
 | `retry_payment` | Optional | [BuyerRetryPaymentActionOptions](../models/BuyerRetryPaymentActionOptions.md#buyerretrypaymentactionoptions) | How many payment retries the buyer has left this billing period, and the retry that is running. Present while the subscription is past due, including when the action is unavailable. How many payment retries the buyer has left this billing period, and the retry that is running. |
-| `unavailable_reason` | Optional | string | Why the action can't be taken now. Present exactly when is_available is false. New reasons may be added; show a general message for a reason you don't recognize. Values: [9 declared values](#buyeraction-unavailable_reason-values). |
+| `unavailable_reason` | Optional | string | Why the action can't be taken now. Present exactly when is_available is false. New reasons may be added; show a general message for a reason you don't recognize. Values: [11 declared values](#buyeraction-unavailable_reason-values). |
 
 #### BuyerAction kind values
 
@@ -56,4 +56,6 @@ One thing a buyer can do with an order, subscription, invoice or return they rea
 - `"limit_reached"`
 - `"delivery_hold"`
 - `"in_progress"`
+- `"store_unavailable"`
+- `"bank_payments_unavailable"`
 

@@ -17,7 +17,7 @@ final class OnboardingProfileRequestInput extends Model {
      */
     public function getEmail(): string|null { return $this->get('email'); }
     public function hasEmail(): bool { return $this->has('email'); }
-    /** Buyers see this address on receipts and in their account. A support email is required before initial live activation. Send null to clear it. Once the merchant can accept live payments, clearing is available only to merchants exempt from the support email requirement. minLength: 1.
+    /** Buyers see this address on receipts and in their account. Use your own support address. withflintpay.com and its subdomains are reserved for Flint. A support email is required before initial live activation. Send null to clear it. Once the merchant can accept live payments, clearing is available only to merchants exempt from the support email requirement. minLength: 1.
      * @return string|null
      * @throws SdkError When support_email is omitted; use hasSupportEmail() or valueOrDefault().
      */

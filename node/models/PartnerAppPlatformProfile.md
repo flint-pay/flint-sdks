@@ -31,7 +31,7 @@ anyOf variant 1: Declared schema PartnerAppPlatformProfile. What the platform te
 
 anyOf variant 2: Declared schema PartnerAppPlatformProfileRequest. The whole platform profile. support_email, website_url and support_phone are shown to merchants on the consent screen and install resource. Every field is required except support_phone, and a write replaces the profile whole..
 
-- Constraints for `support_email`: Where the platform's merchants get support. The local part before @ must be at most 64 octets (UTF-8 bytes). minLength: `1`. maxLength: `320`.
+- Constraints for `support_email`: Where the platform's merchants get support. Use your own support address. withflintpay.com and its subdomains are reserved for Flint. The local part before @ must be at most 64 octets (UTF-8 bytes). minLength: `1`. maxLength: `320`.
 - Constraints for `support_phone`: minLength: `1`. pattern: `^\+[1-9][0-9]{1,14}$`.
 - Constraints for `website_url`: minLength: `1`. maxLength: `2048`.
 

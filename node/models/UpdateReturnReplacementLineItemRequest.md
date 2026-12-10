@@ -17,7 +17,7 @@ A replacement item to keep or add when updating a return resolution. Include `re
 | `quantity` | Required | integer | Whole-number quantity; fractional quantities are not supported. Format: `int64`. |
 | `return_replacement_line_item_id` | Optional | string | ID of an existing replacement line to keep. Leave out to add a new line. minLength: `1`. Example: `"retrepli_01KEZF7C00F6P8VWG80G0JC8W2"`. |
 | `sku` | Optional | string | SKU of the replacement item. minLength: `1`. |
-| `tax` | Optional | Varies by condition | Merchant-supplied external tax. Omit to keep a proposed line's frozen calculation or reuse an unambiguous original calculation for matching returned merchandise at the original destination. Automatic and callback orders calculate their own tax. External tax for replacement merchandise. Allowed only on merchant requests for external-tax orders. `tax`: [field definitions](../models/ReturnReplacementLineItemInputBundle.md#returnreplacementlineiteminputbundletax). |
+| `tax` | Optional | Varies by condition | Tax inputs for this replacement. Omit on a proposed line edit to keep its tax inputs. Automatic tax accepts taxability and category for custom merchandise. External tax can reuse an unambiguous original calculation for matching returned merchandise at the original destination. Tax inputs for replacement merchandise. Only merchants can supply these inputs. `tax`: [field definitions](../models/ReturnReplacementLineItemInputBundle.md#returnreplacementlineiteminputbundletax), [field definitions](../models/ReturnReplacementLineItemInputCustom.md#returnreplacementlineiteminputcustomtax). |
 | `type` | Required | string | The source of the replacement merchandise: variant, bundle, or custom. Values: `"variant"`, `"bundle"`, `"custom"`. |
 | `unit_price_money` | Optional | [MoneyValue](../models/MoneyValue.md#moneyvalue) | Price of one replacement unit. Required when `type` is `custom` or `pricing_basis` is `merchant_agreed_price`. Monetary amount represented as integer minor units plus an ISO 4217 currency code. `unit_price_money`: [field definitions](../models/ReturnReplacementLineItemInputBundle.md#returnreplacementlineiteminputbundleunit_price_money). |
 | `variant_id` | Conditional | string | ID of the variant to send. Used when `type` is `variant`. minLength: `1`. Example: `"var_01KEZF7C004GSH2KT8CNYVMHGX"`. |
@@ -29,7 +29,7 @@ oneOf with type: "variant": The `variant` variant of `UpdateReturnReplacementLin
 - Condition: not (at least one(present(`bundle_id`); present(`name`); present(`fulfillment`))).
 - Required: `variant_id`.
 - Optional: `bundle_id`, `fulfillment`, `name`.
-- Constraints for `tax`: [ReturnReplacementTaxRequest](../models/ReturnReplacementTaxRequest.md#returnreplacementtaxrequest) and object. External tax calculation for this catalog replacement. Its taxability comes from the catalog.
+- Constraints for `tax`: [OrderCalculatedLineItemTax](../models/OrderCalculatedLineItemTax.md#ordercalculatedlineitemtax) and object. External tax calculation for this catalog replacement. Its taxability comes from the catalog.
 - Constraints for `type`: Values: `"variant"`.
 
 ### UpdateReturnReplacementLineItemRequest variant 2: `type` = `"bundle"`
@@ -39,7 +39,7 @@ oneOf with type: "bundle": The `bundle` variant of `UpdateReturnReplacementLineI
 - Condition: not (at least one(present(`variant_id`); present(`name`); present(`fulfillment`))).
 - Required: `bundle_id`.
 - Optional: `fulfillment`, `name`, `variant_id`.
-- Constraints for `tax`: [ReturnReplacementTaxRequest](../models/ReturnReplacementTaxRequest.md#returnreplacementtaxrequest) and object. External tax calculation for this catalog replacement. Its taxability comes from the catalog.
+- Constraints for `tax`: [OrderCalculatedLineItemTax](../models/OrderCalculatedLineItemTax.md#ordercalculatedlineitemtax) and object. External tax calculation for this catalog replacement. Its taxability comes from the catalog.
 - Constraints for `type`: Values: `"bundle"`.
 
 ### UpdateReturnReplacementLineItemRequest variant 3: `type` = `"custom"`
@@ -49,7 +49,7 @@ oneOf with type: "custom": The `custom` variant of `UpdateReturnReplacementLineI
 - Condition: not (at least one(present(`variant_id`); present(`bundle_id`))).
 - Required: `fulfillment`, `name`.
 - Optional: `bundle_id`, `variant_id`.
-- Constraints for `tax`: [ReturnReplacementTaxRequest](../models/ReturnReplacementTaxRequest.md#returnreplacementtaxrequest).
+- Constraints for `tax`: [OrderCalculatedLineItemTax](../models/OrderCalculatedLineItemTax.md#ordercalculatedlineitemtax).
 - Constraints for `type`: Values: `"custom"`.
 
 ### UpdateReturnReplacementLineItemRequest.fulfillment
@@ -67,4 +67,8 @@ Field definitions: [ReturnReplacementLineItemInputBundle.unit_price_money](../mo
 ### UpdateReturnReplacementLineItemRequest variant 2.tax
 
 Field definitions: [ReturnReplacementLineItemInputBundle.tax](../models/ReturnReplacementLineItemInputBundle.md#returnreplacementlineiteminputbundletax).
+
+### UpdateReturnReplacementLineItemRequest variant 3.tax
+
+Field definitions: [ReturnReplacementLineItemInputCustom.tax](../models/ReturnReplacementLineItemInputCustom.md#returnreplacementlineiteminputcustomtax).
 

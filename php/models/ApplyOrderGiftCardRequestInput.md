@@ -10,7 +10,7 @@ Request input.
 | --- | --- | --- | --- |
 | `code` | Conditional | string | The gift card's code. Case, spaces and hyphens are ignored. minLength: `1`. maxLength: `64`. Input only. |
 | `expected_version` | Optional | integer | Optional order version from the last order read. The mutation fails if the order changed. Format: `int64`. minimum: `1`. |
-| `store_credit_id` | Conditional | string | ID of a card in available_store_credit. Requires a checkout credential issued by email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"gc_01KEZF7C00RT1618WYBM1Y94CG"`. |
+| `store_credit_id` | Conditional | string | ID of a card in available_store_credit. Use the headless checkout token for the customer you attached to the order, or the credential issued by checkout email confirmation. Send either this field or code. minLength: `1`. pattern: `^gc_[0-9A-HJKMNP-TV-Z]{26}$`. Example: `"gc_01KEZF7C00RT1618WYBM1Y94CG"`. |
 
 ### ApplyOrderGiftCardRequestInput variant 1
 

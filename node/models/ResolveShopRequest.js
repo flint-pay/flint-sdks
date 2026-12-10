@@ -1,12 +1,12 @@
-import { d10641 as c0, d10642 as c1, d10645 as c2, d10652 as c5, d10653 as c6 } from '../descriptors/data/504.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d11305 as c3 } from '../descriptors/data/543.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d1824 as c4 } from '../descriptors/data/90.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9013 as c7, d9014 as c8, d9015 as c9 } from '../descriptors/data/408.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d1824 as d1824 } from '../descriptors/data/90.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d11089 as c0, d11090 as c1, d11093 as c2, d11100 as c5, d11101 as c6 } from '../descriptors/data/527.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d11737 as c3 } from '../descriptors/data/566.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d1915 as c4 } from '../descriptors/data/95.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9336 as c7, d9337 as c8, d9338 as c9 } from '../descriptors/data/423.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d1915 as d1915 } from '../descriptors/data/95.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d1824;
+const read = d1915;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["PaymentLinkResolvePrefillRequest"]:c0(),["PublicCatalogModifierRequest"]:c1(),["PublicCatalogTextModifierRequest"]:c2(),["ResolveShopLineItemRequest"]:c3(),["ResolveShopRequest"]:c4(),["SharedCodec2613"]:c5(),["SharedCodec2614"]:c6(),["SharedCodec503"]:c7(),["SharedCodec505"]:c8(),["SharedCodec506"]:c9()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["PaymentLinkResolvePrefillRequest"]:c0(),["PublicCatalogModifierRequest"]:c1(),["PublicCatalogTextModifierRequest"]:c2(),["ResolveShopLineItemRequest"]:c3(),["ResolveShopRequest"]:c4(),["SharedCodec2725"]:c5(),["SharedCodec2726"]:c6(),["SharedCodec526"]:c7(),["SharedCodec528"]:c8(),["SharedCodec529"]:c9()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeResolveShopRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

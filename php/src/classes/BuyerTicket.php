@@ -26,7 +26,7 @@ final class BuyerTicket extends Model {
      */
     public function getAttendeeName(): string|null { return $this->get('attendee_name'); }
     public function hasAttendeeName(): bool { return $this->has('attendee_name'); }
-    /** When the ticket was admitted. Null when the ticket is not checked in. Format: date-time.
+    /** When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there is no check-in on record. Format: date-time.
      * @return string|null
      */
     public function getCheckedInAt(): string|null { return $this->get('checked_in_at'); }

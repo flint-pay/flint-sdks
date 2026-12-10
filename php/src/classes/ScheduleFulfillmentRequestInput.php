@@ -25,7 +25,7 @@ final class ScheduleFulfillmentRequestInput extends Model {
      */
     public function getExpectedVersion(): int { return $this->get('expected_version'); }
     public function hasExpectedVersion(): bool { return $this->has('expected_version'); }
-    /** When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
+    /** When the action occurred, as an RFC 3339 timestamp. On complete, also records completion evidence. Use a time on or after the order's creation. Format: date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When occurred_at is omitted; use hasOccurredAt() or valueOrDefault().
      */
@@ -49,7 +49,7 @@ final class ScheduleFulfillmentRequestInput extends Model {
      */
     public function getScheduledStartAt(): string|\DateTimeInterface { return $this->get('scheduled_start_at'); }
     public function hasScheduledStartAt(): bool { return $this->has('scheduled_start_at'); }
-    /** IANA timezone of the service appointment. minLength: 1.
+    /** IANA timezone of the service appointment. Required if the fulfillment has no stored timezone. minLength: 1.
      * @return string
      * @throws SdkError When timezone is omitted; use hasTimezone() or valueOrDefault().
      */

@@ -33,14 +33,14 @@ Field definitions: [shared fields](BuyerSubscriptionPlanChangeResultResponse.md#
 
 anyOf BuyerOrder: A customer's purchase and its payment and fulfillment progress..
 
-- Required: `buyer_actions`, `charges`, `checkout_session_ids`, `created_at`, `deferred_promotions`, `discounts`, `fulfillments`, `gift_card_settlements`, `gift_card_tender_enabled`, `gift_cards`, `governing_delivery_selection_id`, `invoice_id`, `is_on_payment_terms`, `line_items`, `merchant_id`, `order_id`, `paid_at`, `payment_intent_ids`, `payment_status`, `prepayment_order_id`, `pricing_amounts`, `refund_ids`, `refund_status`, `return_credit_settlements`, `settlement_amounts`, `status`, `subscription_delivery_number`, `tax`, `tips`, `updated_at`, `version`.
+- Required: `buyer_actions`, `charges`, `checkout_session_ids`, `created_at`, `deferred_promotions`, `discounts`, `fulfillments`, `gift_card_settlements`, `gift_card_tender_enabled`, `gift_cards`, `governing_delivery_selection_id`, `has_unshipped_quantity`, `invoice_id`, `is_on_payment_terms`, `line_items`, `loyalty`, `merchant_id`, `order_id`, `paid_at`, `payment_intent_ids`, `payment_status`, `placed_on_account_at`, `prepayment_order_id`, `pricing_amounts`, `refund_ids`, `refund_status`, `return_credit_settlements`, `settlement_amounts`, `status`, `subscription_delivery_number`, `tax`, `tips`, `updated_at`, `version`.
 - Optional: `active_payment_attempt`, `authorization_amounts`, `available_store_credit`, `buyer_contact`, `buyer_note`, `closed_at`, `closed_reason`, `customer_id`, `delivery`, `delivery_destination`, `fulfillment_status`, `gift_card_estimate`, `order_number`, `origin`, `payment_collection`, `payment_link_id`, `return_resolution_id`, `setup_collection`, `shop_id`, `subscription_cycle`, `subscription_delivery_changed_at`, `subscription_id`, `subscription_plan_id`, `ticketed_event`.
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 2
 
 anyOf variant 2.
 
-- Undeclared: `active_payment_attempt`, `authorization_amounts`, `available_store_credit`, `buyer_actions`, `buyer_contact`, `buyer_note`, `charges`, `checkout_session_ids`, `closed_at`, `closed_reason`, `created_at`, `customer_id`, `deferred_promotions`, `delivery`, `delivery_destination`, `discounts`, `fulfillment_status`, `fulfillments`, `gift_card_estimate`, `gift_card_settlements`, `gift_card_tender_enabled`, `gift_cards`, `governing_delivery_selection_id`, `invoice_id`, `is_on_payment_terms`, `line_items`, `merchant_id`, `order_id`, `order_number`, `origin`, `paid_at`, `payment_collection`, `payment_intent_ids`, `payment_link_id`, `payment_status`, `prepayment_order_id`, `pricing_amounts`, `refund_ids`, `refund_status`, `return_credit_settlements`, `return_resolution_id`, `settlement_amounts`, `setup_collection`, `shop_id`, `status`, `subscription_cycle`, `subscription_delivery_changed_at`, `subscription_delivery_number`, `subscription_id`, `subscription_plan_id`, `tax`, `ticketed_event`, `tips`, `updated_at`, `version`.
+- Undeclared: `active_payment_attempt`, `authorization_amounts`, `available_store_credit`, `buyer_actions`, `buyer_contact`, `buyer_note`, `charges`, `checkout_session_ids`, `closed_at`, `closed_reason`, `created_at`, `customer_id`, `deferred_promotions`, `delivery`, `delivery_destination`, `discounts`, `fulfillment_status`, `fulfillments`, `gift_card_estimate`, `gift_card_settlements`, `gift_card_tender_enabled`, `gift_cards`, `governing_delivery_selection_id`, `has_unshipped_quantity`, `invoice_id`, `is_on_payment_terms`, `line_items`, `loyalty`, `merchant_id`, `order_id`, `order_number`, `origin`, `paid_at`, `payment_collection`, `payment_intent_ids`, `payment_link_id`, `payment_status`, `placed_on_account_at`, `prepayment_order_id`, `pricing_amounts`, `refund_ids`, `refund_status`, `return_credit_settlements`, `return_resolution_id`, `settlement_amounts`, `setup_collection`, `shop_id`, `status`, `subscription_cycle`, `subscription_delivery_changed_at`, `subscription_delivery_number`, `subscription_id`, `subscription_plan_id`, `tax`, `ticketed_event`, `tips`, `updated_at`, `version`.
 - Value shape: null. The proration order, including a closed unpaid order on decline. Null when billing_starts is next_renewal or period_end, or the net charge is zero. 
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.active_payment_attempt
@@ -99,6 +99,10 @@ Field definitions: [OrderResponse.data.available_store_credit[]](../models/Order
 
 Field definitions: [BuyerSubscriptionPlanChangeResultResponse.data.order variant 1.line_items[]](../models/BuyerSubscriptionPlanChangeResultResponse.md#buyersubscriptionplanchangeresultresponsedataorder-variant-1line_items).
 
+### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.loyalty
+
+Declared alternatives: [OrderResponse.data.loyalty](../models/OrderResponse.md#orderresponsedataloyalty).
+
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order variant 1.return_credit_settlements[]
 
 Field definitions: [OrderResponse.data.return_credit_settlements[]](../models/OrderResponse.md#orderresponsedatareturn_credit_settlements).
@@ -126,13 +130,13 @@ Field definitions: [shared fields](BuyerSubscriptionPlanChangeResultResponse.md#
 anyOf BuyerOrderPaymentAttempt: An attempt to pay an order..
 
 - Required: `expected_outstanding_money`, `gift_card_redemptions`, `idempotency_key`, `is_resumable`, `mode`, `order_id`, `order_payment_attempt_id`, `payment_intents`, `pending_actions`, `status`.
-- Optional: `completed_at`, `last_payment_error`, `payment_method_save`, `started_at`, `status_reason`.
+- Optional: `completed_at`, `last_payment_error`, `payment_method_save`, `payment_return_status`, `started_at`, `status_reason`.
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order_payment_attempt variant 2
 
 anyOf variant 2.
 
-- Undeclared: `completed_at`, `expected_outstanding_money`, `gift_card_redemptions`, `idempotency_key`, `is_resumable`, `last_payment_error`, `mode`, `order_id`, `order_payment_attempt_id`, `payment_intents`, `payment_method_save`, `pending_actions`, `started_at`, `status`, `status_reason`.
+- Undeclared: `completed_at`, `expected_outstanding_money`, `gift_card_redemptions`, `idempotency_key`, `is_resumable`, `last_payment_error`, `mode`, `order_id`, `order_payment_attempt_id`, `payment_intents`, `payment_method_save`, `payment_return_status`, `pending_actions`, `started_at`, `status`, `status_reason`.
 - Value shape: null. The payment attempt, including declines. Null when billing_starts is next_renewal or period_end, or the net charge is zero. 
 
 ### BuyerSubscriptionQuantityChangeResultResponse.data.order_payment_attempt variant 1.gift_card_redemptions[]

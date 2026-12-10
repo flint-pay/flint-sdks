@@ -33,6 +33,7 @@ namespace Flint;
  * @property-read ?Image $merchant_logo
  * @property-read ?string $merchant_name
  * @property-read ?CheckoutMerchantSupport $merchant_support
+ * @property-read ?string $on_account_invoice_id
  * @property-read ?CheckoutOnAccountTerms $on_account_terms
  * @property-read string|null $on_account_unavailable_reason
  * @property-read ?string $order_id
@@ -75,7 +76,7 @@ namespace Flint;
  * @property-read ?BuyerOrder $checkout_order
  * Presence-aware response; omitted optional fields return null. */
 final class ResolvedPaymentLinkCheckout extends Model {
-    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_customer_prices'?: bool, 'can_apply_promotion_code': bool, 'can_identify_customer'?: bool, 'can_place_on_account'?: bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_session_id': string, 'created_at': string, 'custom_fields'?: list<mixed>, 'custom_text'?: mixed, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: mixed, 'delivery'?: mixed, 'delivery_method_ids': list<string>, 'delivery_selection_required': bool, 'expires_at'?: string, 'expires_in_seconds'?: int, 'gift_card_challenge'?: mixed, 'inventory_availability'?: mixed, 'invoice_id'?: string, 'is_in_recovery': bool, 'legal'?: mixed, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'on_account_terms'?: mixed, 'on_account_unavailable_reason'?: string|null, 'order_id'?: string, 'page_origin'?: string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: mixed, 'payment_intent_ids'?: list<string>, 'payment_link_id'?: string, 'payment_link_image'?: mixed, 'payment_method_save'?: mixed, 'payment_return_url'?: string, 'payments'?: mixed, 'prefill'?: mixed, 'problems': list<mixed>, 'promotion_config'?: mixed, 'recovery_expires_at'?: string|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: mixed, 'refunds'?: list<mixed>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: mixed, 'shop_id'?: string, 'show_flint_mark'?: bool, 'status': string, 'subscription_plan_id'?: string, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: string, 'surface': string, 'tax'?: mixed, 'terminal_reason'?: string, 'theme'?: mixed, 'tip'?: mixed, 'type': string, 'updated_at': string, 'url'?: string, 'version': int, 'checkout_auth_token'?: string, 'remembered_buyer_token'?: string, 'checkout_order'?: mixed, ...}|object $values */
+    /** @param array{'active_payment_attempt'?: mixed, 'buyer_contact'?: mixed, 'buyer_fields'?: mixed, 'can_apply_customer_prices'?: bool, 'can_apply_promotion_code': bool, 'can_identify_customer'?: bool, 'can_place_on_account'?: bool, 'can_save_payment_method'?: bool, 'can_save_payment_method_with_phone'?: bool, 'checkout_session_id': string, 'created_at': string, 'custom_fields'?: list<mixed>, 'custom_text'?: mixed, 'customer_account_url'?: string, 'customer_id'?: string, 'customer_prefill'?: mixed, 'delivery'?: mixed, 'delivery_method_ids': list<string>, 'delivery_selection_required': bool, 'expires_at'?: string, 'expires_in_seconds'?: int, 'gift_card_challenge'?: mixed, 'inventory_availability'?: mixed, 'invoice_id'?: string, 'is_in_recovery': bool, 'legal'?: mixed, 'merchant_icon'?: mixed, 'merchant_id': string, 'merchant_logo'?: mixed, 'merchant_name'?: string, 'merchant_support'?: mixed, 'on_account_invoice_id'?: string, 'on_account_terms'?: mixed, 'on_account_unavailable_reason'?: string|null, 'order_id'?: string, 'page_origin'?: string, 'pay_to_new_address_requires_verification'?: bool, 'payment_collection'?: mixed, 'payment_intent_ids'?: list<string>, 'payment_link_id'?: string, 'payment_link_image'?: mixed, 'payment_method_save'?: mixed, 'payment_return_url'?: string, 'payments'?: mixed, 'prefill'?: mixed, 'problems': list<mixed>, 'promotion_config'?: mixed, 'recovery_expires_at'?: string|null, 'recovery_payment_attempt_id'?: string, 'redirects'?: mixed, 'refunds'?: list<mixed>, 'save_payment_method_requires_verification'?: bool, 'save_payment_method_types'?: list<string>, 'setup_collection'?: mixed, 'shop_id'?: string, 'show_flint_mark'?: bool, 'status': string, 'subscription_plan_id'?: string, 'subscription_terms'?: mixed, 'superseding_checkout_session_id'?: string, 'surface': string, 'tax'?: mixed, 'terminal_reason'?: string, 'theme'?: mixed, 'tip'?: mixed, 'type': string, 'updated_at': string, 'url'?: string, 'version': int, 'checkout_auth_token'?: string, 'remembered_buyer_token'?: string, 'checkout_order'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('ResolvedPaymentLinkCheckout')); }
     /** The payment attempt now collecting this checkout's order, the same attempt as the order's active_payment_attempt. Read it to recover after losing a pay response, and resume it only when is_resumable is true. Omitted when no attempt is active. Pending actions that open a URL are left out; the pay response carries them. An attempt to pay an order.
      * @return ?BuyerOrderPaymentAttempt
@@ -107,7 +108,7 @@ final class ResolvedPaymentLinkCheckout extends Model {
      */
     public function getCanIdentifyCustomer(): ?bool { return $this->get('can_identify_customer'); }
     public function hasCanIdentifyCustomer(): bool { return $this->has('can_identify_customer'); }
-    /** Whether this credential can place the order on account now. Present when payments.on_account_enabled is true. Returned only to the checkout credential; never in webhook payloads.
+    /** Whether the buyer is eligible to order on account with this credential. The order is ready to place on account now when supported_actions includes place_on_account. Present when payments.on_account_enabled is true. Returned only to the checkout credential; never in webhook payloads.
      * @return ?bool
      */
     public function getCanPlaceOnAccount(): ?bool { return $this->get('can_place_on_account'); }
@@ -192,7 +193,7 @@ final class ResolvedPaymentLinkCheckout extends Model {
      */
     public function getInventoryAvailability(): ?LicenseKeyInventoryAvailability { return $this->get('inventory_availability'); }
     public function hasInventoryAvailability(): bool { return $this->has('inventory_availability'); }
-    /** ID of the invoice a session of type `invoice` collects payment for. Absent for other types.
+    /** ID of the invoice a session of type invoice collects payment for.
      * @return ?string
      */
     public function getInvoiceId(): ?string { return $this->get('invoice_id'); }
@@ -232,12 +233,17 @@ final class ResolvedPaymentLinkCheckout extends Model {
      */
     public function getMerchantSupport(): ?CheckoutMerchantSupport { return $this->get('merchant_support'); }
     public function hasMerchantSupport(): bool { return $this->has('merchant_support'); }
-    /** The invoice terms shown to the buyer. Present when can_place_on_account is true. Returned only to the checkout credential; never in webhook payloads. Invoice terms for an eligible on-account order.
+    /** ID of the invoice Flint issued when the buyer placed the order on account.
+     * @return ?string
+     */
+    public function getOnAccountInvoiceId(): ?string { return $this->get('on_account_invoice_id'); }
+    public function hasOnAccountInvoiceId(): bool { return $this->has('on_account_invoice_id'); }
+    /** The invoice terms shown to the buyer. Present when can_place_on_account is true, or after placement when the credential acts for the customer and the terms are available. If the placement response omits them, read the placed checkout session to retrieve them. Returned only to the checkout credential; never in webhook payloads. Invoice terms for an eligible on-account order.
      * @return ?CheckoutOnAccountTerms
      */
     public function getOnAccountTerms(): ?CheckoutOnAccountTerms { return $this->get('on_account_terms'); }
     public function hasOnAccountTerms(): bool { return $this->has('on_account_terms'); }
-    /** The first reason this credential cannot place the order on account. Null when can_place_on_account is true. Present when payments.on_account_enabled is true. Returned only to the checkout credential; never in webhook payloads. Value enum: "verification_required", "customer_not_approved", "payment_terms_missing", "order_not_eligible", "gift_card_applied", "currency_not_supported", "credit_limit_exceeded", "payment_in_progress", null.
+    /** The first reason this credential cannot place the order on account. Null when can_place_on_account is true. Present when payments.on_account_enabled is true. Returned only to the checkout credential; never in webhook payloads. Value enum: "verification_required", "customer_not_approved", "payment_terms_missing", "customer_email_missing", "order_not_eligible", "gift_card_applied", "currency_not_supported", "credit_limit_exceeded", "payment_in_progress", null.
      * @return string|null
      */
     public function getOnAccountUnavailableReason(): string|null { return $this->get('on_account_unavailable_reason'); }
@@ -352,7 +358,7 @@ final class ResolvedPaymentLinkCheckout extends Model {
      */
     public function getShowFlintMark(): ?bool { return $this->get('show_flint_mark'); }
     public function hasShowFlintMark(): bool { return $this->has('show_flint_mark'); }
-    /** Where the session is in its lifecycle. Only an `open` session accepts payment. `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated".
+    /** Where the session is in its lifecycle. Only an `open` session accepts payment. `terminal_reason` says why a session that is not open ended. Value enum: "open", "paid", "partially_paid", "expired", "closed", "invalidated", "placed".
      * @return string
      */
     public function getStatus(): string { return $this->get('status'); }
@@ -382,7 +388,7 @@ final class ResolvedPaymentLinkCheckout extends Model {
      */
     public function getTax(): ?CheckoutSessionTax { return $this->get('tax'); }
     public function hasTax(): bool { return $this->has('tax'); }
-    /** Why the session ended. The checkout credential can still read its own closed or expired session; every other call is refused because the session is not open. order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially succeeds outside the session. order_mutated applies when an edit closes or completes its order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A session already past expires_at ends with expired before the edit is applied. Value enum: "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible", "invoice_balance_changed".
+    /** Why the session ended. The checkout credential can still read its own closed, expired, or placed session. placed_on_account means the buyer placed the order and Flint issued its invoice. order_paid_elsewhere applies only to invalidated sessions when payment succeeds or partially succeeds outside the session. order_mutated applies when an edit closes or completes its order, or ends an invoice, return-resolution, or subscription-plan session. Other merchant edits keep hosted and headless sessions open. A session already past expires_at ends with expired before the edit is applied. Value enum: "payment_succeeded", "payment_partially_succeeded", "expired", "closed_by_merchant", "order_mutated", "superseded", "order_paid_elsewhere", "invoice_paid_elsewhere", "invoice_voided", "invoice_uncollectible", "invoice_balance_changed", "placed_on_account".
      * @return ?string
      */
     public function getTerminalReason(): ?string { return $this->get('terminal_reason'); }

@@ -1,0 +1,1 @@
+{"shared":"LoyaltyPointsNamePreviousAttributes","phpRepresentation":{"kind":"record","fields":{"plural":{"kind":"nullable","value":{"kind":"value","type":"string"}},"singular":{"kind":"nullable","value":{"kind":"value","type":"string"}}}},"dependencies":["LoyaltyPointsNamePreviousAttributes","SharedCodec1952"]}

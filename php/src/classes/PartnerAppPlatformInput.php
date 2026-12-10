@@ -13,7 +13,7 @@ namespace Flint;
 final class PartnerAppPlatformInput extends Model {
     /** @param array{'capabilities': list<PartnerAppPlatformCapabilityInput|array<array-key, mixed>|\stdClass>, 'current_terms': PartnerAppPlatformCurrentTermsInput|array<array-key, mixed>|\stdClass, 'limits'?: PartnerAppPlatformLimitsInput|array<array-key, mixed>|\stdClass, 'requirements': list<string>, 'reserve'?: PartnerAppPlatformReserveInput|array<array-key, mixed>|\stdClass, 'status': string, 'terms_acceptance': array{'accepted_at': string|\DateTimeInterface, 'accepted_by': ResourceReferenceInput|array<array-key, mixed>|\stdClass, 'platform_terms_version': string, ...}|object|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PartnerAppPlatformInput')); }
-    /** One entry per platform capability, in the same order for every app. [] (Value): {@see PartnerAppPlatformCapabilityInput}. One platform capability and whether the app can use it in live mode.
+    /** One entry per platform capability in the published order. payment_splits appears only when the app declares it. [] (Value): {@see PartnerAppPlatformCapabilityInput}. One platform capability and whether the app can use it in live mode.
      * @return list<PartnerAppPlatformCapabilityInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When capabilities is omitted; use hasCapabilities() or valueOrDefault().
      */

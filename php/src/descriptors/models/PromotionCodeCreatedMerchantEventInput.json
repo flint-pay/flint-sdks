@@ -1,1 +1,1 @@
-{"shared":"PromotionCodeCreatedMerchantEvent","dependencies":["MetadataMap","PromotionCodeCreatedMerchantEvent","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec2568","SharedCodec8","SharedCodec9","WebhookPromotionCode"]}
+{"shared":"PromotionCodeCreatedMerchantEvent","dependencies":["MetadataMap","PromotionCodeCreatedMerchantEvent","ReturnActor","SharedCodec10","SharedCodec11","SharedCodec12","SharedCodec2685","SharedCodec8","SharedCodec9","WebhookPromotionCode"]}

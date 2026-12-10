@@ -1,11 +1,11 @@
-import { d9098 as c0, d9099 as c5 } from '../descriptors/data/413.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d11538 as c1, d11539 as c2, d11540 as c3 } from '../descriptors/data/557.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d8077 as c4 } from '../descriptors/data/345.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d8077 as d8077 } from '../descriptors/data/345.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d9421 as c0, d9422 as c5 } from '../descriptors/data/428.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d11970 as c1, d11971 as c2, d11972 as c3 } from '../descriptors/data/580.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d8383 as c4 } from '../descriptors/data/357.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d8383 as d8383 } from '../descriptors/data/357.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d8077;
+const read = d8383;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3213"]:c0(),["SharedCodec3347"]:c1(),["SharedCodec3348"]:c2(),["SharedCodec3349"]:c3(),["UpdateWebhookEndpointRequest"]:c4(),["WebhookSigningMethod"]:c5()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["SharedCodec3325"]:c0(),["SharedCodec3464"]:c1(),["SharedCodec3465"]:c2(),["SharedCodec3466"]:c3(),["UpdateWebhookEndpointRequest"]:c4(),["WebhookSigningMethod"]:c5()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeUpdateWebhookEndpointRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

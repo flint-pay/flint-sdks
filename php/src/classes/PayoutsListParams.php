@@ -11,6 +11,8 @@ namespace Flint;
  * @property-read string $payout_destination_id
  * @property-read string $external_reference_id
  * @property-read string $query
+ * @property-read int $min_amount
+ * @property-read int $max_amount
  * @property-read list<string>|string $status
  * @property-read string|\DateTimeInterface $created_after
  * @property-read string|\DateTimeInterface $created_before
@@ -20,7 +22,7 @@ namespace Flint;
  * @property-read string $page_token
  * Presence-aware input; omitted fields throw when accessed. */
 final class PayoutsListParams extends Model {
-    /** @param array{'idempotency_key'?: string, 'currency'?: string, 'expand'?: list<string>|string, 'method'?: list<string>|string, 'direction'?: list<string>|string, 'balance_source_type'?: list<string>|string, 'payout_destination_id'?: string, 'external_reference_id'?: string, 'query'?: string, 'status'?: list<string>|string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'arrival_date_from'?: string, 'arrival_date_to'?: string, 'page_size'?: int, 'page_token'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
+    /** @param array{'idempotency_key'?: string, 'currency'?: string, 'expand'?: list<string>|string, 'method'?: list<string>|string, 'direction'?: list<string>|string, 'balance_source_type'?: list<string>|string, 'payout_destination_id'?: string, 'external_reference_id'?: string, 'query'?: string, 'min_amount'?: int, 'max_amount'?: int, 'status'?: list<string>|string, 'created_after'?: string|\DateTimeInterface, 'created_before'?: string|\DateTimeInterface, 'arrival_date_from'?: string, 'arrival_date_to'?: string, 'page_size'?: int, 'page_token'?: string, 'Flint-Merchant-Id'?: string, 'Flint-Mode'?: string, 'Flint-Sandbox-Id'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('PayoutsListParams')); }
     /** Filter by the original Idempotency-Key within the authenticated merchant and environment. Matching is exact and case-sensitive. Returns current authorized payouts, not the recorded response. Partner app installs cannot create payouts. A match can show `idempotency_key: null` when that request sent no key, Flint created the resource, the reader isn't the caller that created it (another app install, a buyer, or the merchant reading an app's or buyer's record), or the caller that created an older record is unknown. minLength: 1. maxLength: 255. pattern: ^[^\x00\r\n]*[^\x00\t\n\v\f\r ][^\x00\r\n]*$.
      * @return string
@@ -70,12 +72,24 @@ final class PayoutsListParams extends Model {
      */
     public function getExternalReferenceId(): string { return $this->get('external_reference_id'); }
     public function hasExternalReferenceId(): bool { return $this->has('external_reference_id'); }
-    /** Search across payout ID, external reference ID, description, and statement descriptor. Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as po_01.
+    /** Search across payout ID, external reference ID, description, statement descriptor, and bank trace number (trace_id.value). Text fields match any part of the value, and %, _ and \ are ordinary characters, not wildcards. IDs match from the start and need the type prefix, such as po_01.
      * @return string
      * @throws SdkError When query is omitted; use hasQuery() or valueOrDefault().
      */
     public function getQuery(): string { return $this->get('query'); }
     public function hasQuery(): bool { return $this->has('query'); }
+    /** Inclusive lower bound on amount_money.amount. Requires currency. Format: int64. minimum: 1. Example: 500.
+     * @return int
+     * @throws SdkError When min_amount is omitted; use hasMinAmount() or valueOrDefault().
+     */
+    public function getMinAmount(): int { return $this->get('min_amount'); }
+    public function hasMinAmount(): bool { return $this->has('min_amount'); }
+    /** Inclusive upper bound on amount_money.amount. Requires currency. Format: int64. minimum: 1. Example: 500.
+     * @return int
+     * @throws SdkError When max_amount is omitted; use hasMaxAmount() or valueOrDefault().
+     */
+    public function getMaxAmount(): int { return $this->get('max_amount'); }
+    public function hasMaxAmount(): bool { return $this->has('max_amount'); }
     /** Optional payout status filter. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. [] enum: "pending", "in_transit", "succeeded", "failed", "canceled". Value enum: "pending", "in_transit", "succeeded", "failed", "canceled". anyOf[1] (Value): Array of string. minItems: 1. [] enum: "pending", "in_transit", "succeeded", "failed", "canceled". anyOf[1][] (Value): string.  Value enum: "pending", "in_transit", "succeeded", "failed", "canceled". anyOf[2] (Value): string.  Value enum: "pending", "in_transit", "succeeded", "failed", "canceled".
      * @return list<string>|string
      * @throws SdkError When status is omitted; use hasStatus() or valueOrDefault().

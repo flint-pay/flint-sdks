@@ -33,7 +33,7 @@ namespace Flint;
  * @property-read ?CheckoutRedirects $redirects
  * @property-read ?string $sales_end_at
  * @property-read ?string $sales_start_at
- * @property-read ?PaymentLinkSalesSummary $sales_summary
+ * @property-read ?WebhookSnapshotPaymentLinkSalesSummary $sales_summary
  * @property-read string $status
  * @property-read ExpandedSubscriptionPlanSummary|null $subscription_plan
  * @property-read ?string $subscription_plan_id
@@ -78,7 +78,7 @@ final class PaymentLinkCreatedMerchantEventDataObject extends Model {
      */
     public function getCustomText(): ?CheckoutCustomTextConfig { return $this->get('custom_text'); }
     public function hasCustomText(): bool { return $this->has('custom_text'); }
-    /** Delivery methods the link offers. Empty when the link has none, and then its checkouts offer settings.checkout.default_delivery_method_ids when the order has items to deliver. [] (Value): string.
+    /** Delivery methods the link offers. Empty when the link has none, and then its checkouts offer settings.checkout.default_delivery_methods when the order has items to deliver. [] (Value): string.
      * @return list<string>
      */
     public function getDeliveryMethodIds(): array { return $this->get('delivery_method_ids'); }
@@ -128,7 +128,7 @@ final class PaymentLinkCreatedMerchantEventDataObject extends Model {
      */
     public function getInventoryRoutingSource(): ?InventoryRoutingSource { return $this->get('inventory_routing_source'); }
     public function hasInventoryRoutingSource(): bool { return $this->has('inventory_routing_source'); }
-    /** True when event capacity is exhausted, every event tier is sold out, or a required catalog line cannot be bought at its minimum. A choice line is sold out when every offered variant is sold out. Evaluated independently of status and the sales window on reads. Omitted when stock could not be read, on write responses, and in webhooks.
+    /** True when event capacity is exhausted, every event tier is sold out, or a required catalog line cannot be bought at its minimum. A choice line is sold out when every offered variant is sold out. Evaluated independently of status and the sales window on reads and when Flint renders a webhook. Omitted when stock could not be read and on write responses.
      * @return ?bool
      */
     public function getIsSoldOut(): ?bool { return $this->get('is_sold_out'); }
@@ -204,9 +204,9 @@ final class PaymentLinkCreatedMerchantEventDataObject extends Model {
     public function getSalesStartAt(): ?string { return $this->get('sales_start_at'); }
     public function hasSalesStartAt(): bool { return $this->has('sales_start_at'); }
     /** Present only with expand=sales_summary on GET /v1/payment-links or GET /v1/payment-links/{payment_link_id}. Available to merchant callers, including dashboard sessions and API keys with checkouts.payment_links.read. Uses the same paid-order definition as the merchant sales summary. Paid-order sales totals for a payment link, computed on request. Paid means the order's collection has completed. Fully and partially refunded orders still count, and paid_totals reports the amount collected before refunds. Each order counts once even if it has multiple checkout sessions.
-     * @return ?PaymentLinkSalesSummary
+     * @return ?WebhookSnapshotPaymentLinkSalesSummary
      */
-    public function getSalesSummary(): ?PaymentLinkSalesSummary { return $this->get('sales_summary'); }
+    public function getSalesSummary(): ?WebhookSnapshotPaymentLinkSalesSummary { return $this->get('sales_summary'); }
     public function hasSalesSummary(): bool { return $this->has('sales_summary'); }
     /** Whether the link can start new checkouts. Value enum: "active", "inactive".
      * @return string

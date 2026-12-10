@@ -1,6 +1,6 @@
 # SDK 8.0.0
 
-This guide covers upgrading from `7.0.0` to the `8.0.0-beta.16` prerelease. The breaking changes have no deprecated aliases or compatibility overloads. Install `@flintpay/node@8.0.0-beta.16` or `flintpay/flint:8.0.0-beta.16`. The API date is `2026-09-07`; see `sdk.lock.json` for the pinned Flint `main` revision. Stable releases pin the backend commit serving production.
+This guide covers upgrading from `7.0.0` to the `8.0.0-beta.17` prerelease. The breaking changes have no deprecated aliases or compatibility overloads. Install `@flintpay/node@8.0.0-beta.17` or `flintpay/flint:8.0.0-beta.17`. The API date is `2026-09-07`; see `sdk.lock.json` for the pinned Flint `main` revision. Stable releases pin the backend commit serving production.
 
 TypeScript reports most of these changes as compile errors, so run `tsc` after upgrading and work through the output. PHP reports them when the call runs; use the search patterns in [Finding call sites](#finding-call-sites).
 
@@ -14,6 +14,17 @@ What changed, most common first:
 - [Results](#results-carry-lastresponse): results carry `lastResponse`, and the `*WithResponse` methods are removed.
 - [Credentials](#credentials): a credential option passed empty throws instead of falling back to the environment.
 - [Type names](#type-names), [examples](#examples-and-the-default-host), [packaging](#packaging) and [API contract changes](#api-contract-changes-in-800).
+
+## Changes in 8.0.0-beta.17
+
+The generator recorded 207 breaking-class findings against beta.16 across models, fixtures, and dispatch. Existing operation names are unchanged.
+
+- For `orders.create` handovers, supply `handover.type`. Use `carry_out` for the previous immediate handover and `pickup` for a pickup with optional time or window fields.
+- Replace `checkout.default_delivery_method_ids` in settings with `checkout.default_delivery_methods`. Use `{ mode: "listed", delivery_method_ids: [...] }` for specific methods or `{ mode: "all_active" }` to offer active compatible methods. Settings responses include `checkout`.
+- Update exhaustive order discount handlers for `loyalty_reward`. Use `loyaltyRewardPreviews.create({ order_id })` to check which rewards apply. Pass `{ loyalty_reward: { loyalty_reward_id } }` to `orders.applyDiscount(orderId, params, options)` or put it in `orders.create`'s `discounts` array.
+- Update REST fixtures and model construction for required fields. Orders include `has_unshipped_quantity`, nullable `loyalty`, and nullable `placed_on_account_at`. Discounts include nullable `loyalty_account_id`, `loyalty_points`, and `loyalty_reward_id`. Order line items and product variants include nullable `digital_delivery_url`. Invoices include nullable `placing_checkout_session_id`. Import records, merchant readiness, and the sales summaries add fields as well. Retained webhook snapshots accept the older optional-field and carry-out shapes.
+- Use `WebhookSnapshotOrderDiscountPreviousAttributes`, `WebhookSnapshotOrderLineItemPreviousAttributes`, and `WebhookSnapshotProductVariantPreviousAttributes` in place of the previous unprefixed model names and helpers. In PHP, use the generated handover variant models and check the getter return types for nested order, delivery selection, settings, and webhook fields. In Node, use `OrderCalculatedLineItemTax` for responses typed as `ReturnReplacementTaxRequest` in beta.16.
+- Review code that dispatches on `ErrorDetail.current_resource`, filters related resource IDs in request logs, balance transactions or webhook events, or handles delivery buyer reasons and streamed webhook payloads. Onboarding first and last names now allow up to 100 characters.
 
 ## Changes in 8.0.0-beta.16
 

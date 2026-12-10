@@ -15,31 +15,31 @@ namespace Flint;
 final class OnboardingStartParams extends Model {
     /** @param array{'business_name'?: string, 'email': string, 'first_name': string, 'last_name': string, 'support_email'?: string, 'support_phone'?: string, 'support_url'?: string, 'timezone'?: string, 'website_url'?: string}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('OnboardingStartParams')); }
-    /** Business name buyers see. Applied only when verification creates a merchant; existing merchants keep their profile. Surrounding whitespace is trimmed. minLength: 1. maxLength: 120.
+    /** Business name buyers see. Applied only when verification creates a merchant; existing merchants keep their profile. Use a single line without links, phone numbers, email addresses, an @ sign, or angle brackets. Surrounding whitespace is trimmed. Choose a name distinct from Flint Pay and its teams, including look-alike spellings. minLength: 1. maxLength: 120.
      * @return string
      * @throws SdkError When business_name is omitted; use hasBusinessName() or valueOrDefault().
      */
     public function getBusinessName(): string { return $this->get('business_name'); }
     public function hasBusinessName(): bool { return $this->has('business_name'); }
-    /** Email address to verify. Flint emails a verification code to it. minLength: 1.
+    /** Email address to verify. Use a full domain name, such as example.com. The address can be up to 254 bytes, with up to 64 bytes before the @. Surrounding spaces are trimmed. minLength: 1.
      * @return string
      * @throws SdkError When email is omitted; use hasEmail() or valueOrDefault().
      */
     public function getEmail(): string { return $this->get('email'); }
     public function hasEmail(): bool { return $this->has('email'); }
-    /** First name of the person signing up. minLength: 1.
+    /** First name, up to 100 characters before trimming, without links, angle brackets, or control characters. Surrounding spaces are trimmed. minLength: 1. maxLength: 100.
      * @return string
      * @throws SdkError When first_name is omitted; use hasFirstName() or valueOrDefault().
      */
     public function getFirstName(): string { return $this->get('first_name'); }
     public function hasFirstName(): bool { return $this->has('first_name'); }
-    /** Last name of the person signing up. minLength: 1.
+    /** Last name, up to 100 characters before trimming, without links, angle brackets, or control characters. Surrounding spaces are trimmed. minLength: 1. maxLength: 100.
      * @return string
      * @throws SdkError When last_name is omitted; use hasLastName() or valueOrDefault().
      */
     public function getLastName(): string { return $this->get('last_name'); }
     public function hasLastName(): bool { return $this->has('last_name'); }
-    /** Support email shown to buyers. Applied only to a newly created merchant. minLength: 1.
+    /** Support email shown to buyers. Applied only to a newly created merchant. Use your own support address. withflintpay.com and its subdomains are reserved for Flint. minLength: 1.
      * @return string
      * @throws SdkError When support_email is omitted; use hasSupportEmail() or valueOrDefault().
      */

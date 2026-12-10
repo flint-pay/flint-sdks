@@ -1,9 +1,18 @@
-import type { MoneyValue, MoneyValueInput } from './types-46.js';
-import type { ReturnRefundTenderEstimate, ReturnReplacementLineItem } from './types-67.js';
-import type { ReturnResolutionLineItem } from './types-68.js';
-import type { ResponseMeta } from './types-65.js';
+import type { BuyerAction, BundleComponent } from './types-1.js';
+import type { ReturnFinancialSummary, ReturnEligibilitySelection, ReturnExchangeVariant, ResponseMeta } from './types-68.js';
+import type { Image } from './types-32.js';
+import type { ReturnReasonSummary, ReturnRefundTenderEstimate, ReturnReplacementLineItem } from './types-70.js';
+import type { SelectedProductOption } from './types-73.js';
+import type { Address } from './types-0.js';
 import type {
-    BuyerReturn,
+    ReturnHandoffRequirementLineItem,
+    ReturnLineItemValue,
+    ReturnLineItemDecisionProposal,
+    ReturnPolicyAdjustmentProposal
+} from './types-69.js';
+import type { MoneyValue } from './types-48.js';
+import type { ReturnResolutionLineItem } from './types-71.js';
+import type {
     BuyerPaymentMethodWithSetup,
     BuyerPaymentCollection,
     BuyerPaymentErrorSummary,
@@ -12,32 +21,1056 @@ import type {
     BuyerOrder,
     BuyerOrderPaymentAttempt
 } from './types-3.js';
-import type { ReturnHandoffRequirementLineItem } from './types-66.js';
-import type { BuyerAction } from './types-1.js';
 import type { BuyerExpandedSubscriptionPlanSummary } from './types-2.js';
-import type { SubscriptionDelivery, SubscriptionDeliveryHold, SubscriptionEndAfter, SubscriptionGiftRecipient } from './types-73.js';
-import type { SubscriptionIntervalOption, SubscriptionPausedDeliveryHold, SubscriptionPlanChangePreview } from './types-74.js';
+import type { SubscriptionDelivery } from './types-75.js';
+import type {
+    SubscriptionDeliveryHold,
+    SubscriptionEndAfter,
+    SubscriptionGiftRecipient,
+    SubscriptionIntervalOption
+} from './types-76.js';
+import type { SubscriptionPausedDeliveryHold, SubscriptionPlanChangePreview } from './types-77.js';
 import type {
     SubscriptionPromotion,
     SubscriptionPlanSwapVariant,
     SubscriptionPreview,
     SubscriptionQuantityChangePreview,
     SubscriptionRenewalPreview
-} from './types-75.js';
-import type { SubscriptionUpcomingDeliveryHold } from './types-76.js';
-import type {
-    CategoryReference,
-    CallerSuppliedDeliveryOutcomeRequestInput,
-    CallerSuppliedDeliveryOutcomeRequestUnavailable
-} from './types-5.js';
-import type { Image } from './types-32.js';
-import type { SelectedProductOption } from './types-70.js';
-import type { PaymentErrorSummary } from './types-53.js';
-import type { OrderLineItemTax } from './types-48.js';
-import type { Address } from './types-0.js';
-import type { TipPaymentIntentAllocation, TipValueSettlementAllocation } from './types-78.js';
-import type { ContextSummary } from './types-8.js';
-import type { DeliveryWindowRequest, DeliveryWindowRequestInput } from './types-25.js';
+} from './types-78.js';
+import type { SubscriptionUpcomingDeliveryHold } from './types-79.js';
+import type { CategoryReference } from './types-6.js';
+import type { PaymentErrorSummary } from './types-56.js';
+import type { OrderLineItemTax } from './types-51.js';
+import type { BuyerTicketEvent } from './types-5.js';
+/** The offer a buyer sees before canceling. Send at least one field. minProperties: 1. */
+export type BuyerRetentionOfferRequestInput = {
+    /**
+     * none: no offer. pause_instead: offer to pause for pause_cycles billing periods instead of
+     * canceling. pause_instead needs pausing turned on. Default: "none". Value enum: "none",
+     * "pause_instead".
+     */
+    "kind"?: "none" | "pause_instead";
+    /**
+     * Billing periods the offered pause lasts. Required when kind is pause_instead, and at most
+     * pause.max_cycles when that is set. Not allowed with kind none. Format: int32. minimum: 1.
+     * maximum: 12.
+     */
+    "pause_cycles"?: number;
+};
+/**
+ * How many payment retries the buyer has left this billing period, and the retry that is running.
+ */
+export type BuyerRetryPaymentActionOptions = {
+    /**
+     * The retry that is pending or processing. Read it with GET
+     * /v1/me/subscriptions/{subscription_id}/payment-retries/{subscription_payment_retry_id} until
+     * its status is succeeded or failed. Example: "spr_01KEZF7C00YXMSBXGYEMYDD0AA".
+     */
+    "active_subscription_payment_retry_id"?: string;
+    /** The buyer limit per billing period. Currently 3. Format: int32. minimum: 1. */
+    "max_retries": number;
+    /**
+     * Retries left this billing period. Retries the store starts count too. The count starts again
+     * when a later billing period becomes past due. Format: int32. minimum: 0. maximum: 3.
+     */
+    "remaining_retries": number;
+};
+/** A request to send purchased items back. */
+export type BuyerReturn = {
+    /**
+     * What the buyer can do with the return, in this order: withdraw, ship_items, then
+     * pay_balance. A buyer's read or change through a customer session on /v1/me, or in Flint's
+     * buyer account, lists all three every time. Merchant responses and webhooks omit this field.
+     * ship_items is required while handoff_requirements is not empty, due by the earliest
+     * expires_at there. pay_balance is required while a resolution waits for the buyer's payment.
+     * Example: []. [] (Value): {@link BuyerAction}. One thing a buyer can do with an order,
+     * subscription, invoice or return they read through /v1/me. Show the actions with is_required
+     * as what needs the buyer's attention, and the first available action as the primary action on
+     * the resource's page in your account.
+     */
+    "buyer_actions": Array<BuyerAction>;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "canceled_at"?: string;
+    /**
+     * Why the Return was canceled. Value enum: "buyer_request", "merchant_request", "duplicate",
+     * "expired", "created_in_error", "other".
+     */
+    "cancellation_reason"?: "buyer_request"
+        | "merchant_request"
+        | "duplicate"
+        | "expired"
+        | "created_in_error"
+        | "other"
+        | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "completed_at"?: string;
+    /**
+     * What is still owed before the Return can complete. Empty when nothing is. [] (Value): {@link
+     * BuyerReturnCompletionBlocker}. A condition the buyer can resolve before the Return can
+     * complete.
+     */
+    "completion_blockers": Array<BuyerReturnCompletionBlocker>;
+    /**
+     * automatic completes the Return when the last completion blocker clears; manual waits for
+     * POST /v1/returns/{return_id}/complete. Reopening a Return sets it to manual. Value enum:
+     * "manual", "automatic".
+     */
+    "completion_mode"?: "manual" | "automatic" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "decision_at"?: string;
+    /**
+     * Whether the requested units were approved. `pending` until one decision covers every line.
+     * Value enum: "pending", "approved", "partially_approved", "declined".
+     */
+    "decision_status": "pending" | "approved" | "partially_approved" | "declined" | (string & {});
+    /**
+     * The Return's money in one place: the value of the returned lines, deductions and credits,
+     * and what has been refunded or collected. The money for a return: returned value, deductions,
+     * credits, replacement total, and amounts due to or from the buyer.
+     */
+    "financial_summary": ReturnFinancialSummary;
+    /**
+     * What the buyer still has to send back and where. Each entry leaves the list once it is
+     * satisfied, so an empty list means nothing is waiting on the buyer. [] (Value): {@link
+     * BuyerReturnHandoffRequirement}. The merchandise quantities the buyer must hand off, with
+     * their destination, instructions, and handoff status.
+     */
+    "handoff_requirements": Array<BuyerReturnHandoffRequirement>;
+    /**
+     * The Idempotency-Key of the request that created this resource. `null` when that request sent
+     * no key, Flint created the resource, the reader isn't the caller that created it (another app
+     * install, a buyer, or the merchant reading an app's or buyer's record), or the caller that
+     * created an older record is unknown. Filter its list with `idempotency_key` to find it.
+     * Recorded payloads, including replayed responses and webhook events, can return `null`. To
+     * find a key that a replay returns as `null`, read the resource. Buyer routes return only keys
+     * from your buyer namespace.
+     */
+    "idempotency_key": string | null;
+    /**
+     * Who created the Return: buyer for a customer session on /v1/me or Flint's hosted account,
+     * merchant for a Dashboard user, integration for an API key or partner app, or system for
+     * Flint automation. It cannot be sent. Value enum: "buyer", "merchant", "integration",
+     * "system".
+     */
+    "initiated_by": "buyer" | "merchant" | "integration" | "system" | (string & {});
+    /**
+     * The lines being returned. [] (Value): {@link BuyerReturnLineItem}. An item included in a
+     * return request.
+     */
+    "line_items": Array<BuyerReturnLineItem>;
+    /**
+     * On the Return, the least-finished line's value. Value enum: "not_required",
+     * "awaiting_handoff", "in_transit", "partially_received", "inspection_required",
+     * "partially_inspected", "inspection_review_required", "disposition_required", "resolved",
+     * "exception".
+     */
+    "merchandise_status": "not_required"
+        | "awaiting_handoff"
+        | "in_transit"
+        | "partially_received"
+        | "inspection_required"
+        | "partially_inspected"
+        | "inspection_review_required"
+        | "disposition_required"
+        | "resolved"
+        | "exception"
+        | (string & {});
+    /** Always empty for buyer credentials. maxProperties: 0. */
+    "metadata": {
+        [key: string]: unknown;
+    };
+    /** ID of the Order the Return is against. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /**
+     * Whether the buyer has received the value they are owed. Combines the Return's resolutions
+     * and its unsettled corrections. Value enum: "not_selected", "pending", "partially_completed",
+     * "requires_action", "completed", "failed".
+     */
+    "resolution_status": "not_selected"
+        | "pending"
+        | "partially_completed"
+        | "requires_action"
+        | "completed"
+        | "failed"
+        | (string & {});
+    /**
+     * Unique identifier for this return, prefixed `ret_`. Example:
+     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
+     */
+    "return_id": string;
+    /** Human-readable number for the Return. */
+    "return_number": string;
+    /**
+     * IDs of every resolution created for this Return, oldest first, including failed and canceled
+     * resolutions. Expand `return_resolutions` on `GET /v1/returns/{return_id}` to read them
+     * inline. [] (Value): string. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_ids": Array<string>;
+    /**
+     * Where the whole Return stands. Read `decision_status`, `merchandise_status`, and
+     * `resolution_status` for the part you need. Value enum: "requested", "open", "completed",
+     * "declined", "canceled".
+     */
+    "status": "requested" | "open" | "completed" | "declined" | "canceled" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * Goes up with every change to the Return. Each activity's `return_version` is the version
+     * that activity produced. A write that takes `expected_version` or `expected_return_version`
+     * for this Return compares it with this value. Format: int64. minimum: 0.
+     */
+    "version": number;
+};
+/** A condition the buyer can resolve before the Return can complete. */
+export type BuyerReturnCompletionBlocker = {
+    /**
+     * A blocker the buyer can resolve. resolution_pending is included only for a payable
+     * resolution. Value enum: "resolution_pending", "handoff_pending", "resolution_not_selected",
+     * "resolution_requires_action", "resolution_failed".
+     */
+    "code": "resolution_pending"
+        | "handoff_pending"
+        | "resolution_not_selected"
+        | "resolution_requires_action"
+        | "resolution_failed"
+        | (string & {});
+    /** Explanation of what is still owed. */
+    "message": string;
+    /**
+     * Return that owns return_line_item_id. `null` when return_line_item_id is null. Example:
+     * "ret_01KEZF7C00PG93650ZKVQNGF7X".
+     */
+    "return_id": string | null;
+    /** ID of the Return line the entry is about. Example: "retli_01KEZF7C00R813VR7ECXS062QG". */
+    "return_line_item_id"?: string;
+    /**
+     * ID of the resolution holding this blocker up. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_id"?: string;
+};
+/**
+ * The buyer's Return eligibility preview for an order, including eligible items and policy
+ * evaluation results.
+ */
+export type BuyerReturnEligibilityPreview = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "evaluated_at": string;
+    /**
+     * Eligibility of each line asked about. [] (Value): {@link
+     * BuyerReturnEligibilityPreviewLineItem}. An order line item's Return eligibility, catalog
+     * details, and suggested return reasons shown to the buyer.
+     */
+    "line_items": Array<BuyerReturnEligibilityPreviewLineItem>;
+    /** ID of the Order the units come from. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /**
+     * How the active return policies judged the lines. Return policy evaluation results shown to
+     * the buyer, including eligibility and results for individual order lines.
+     */
+    "policy_evaluation": BuyerReturnPolicyEvaluation;
+    /**
+     * Estimate for selected eligible quantities requested as refund, or with no requested
+     * resolution when refund is allowed. Also includes explicitly requested eligible store credit.
+     * Null when no selected line qualifies for refund or store credit. The store's inspection and
+     * its final decision can change the refund. Nothing is reserved. anyOf[1] (Value): {@link
+     * BuyerReturnRefundEstimate}. Estimated refund for the selected eligible quantities. The
+     * store's inspection and its final decision can change the refund. Nothing is reserved.
+     * anyOf[2] (Value): null.
+     */
+    "refund_estimate": ((BuyerReturnRefundEstimate) | (null));
+    /**
+     * The selection the preview was run for. Which order lines to check for return eligibility:
+     * all remaining fulfilled lines, or a specific list of lines.
+     */
+    "selection": ReturnEligibilitySelection;
+    /**
+     * Overall result for the selection. `review_required` when the lines differ. Value enum:
+     * "eligible", "ineligible", "review_required".
+     */
+    "status": "eligible" | "ineligible" | "review_required" | (string & {});
+};
+/**
+ * An order line item's Return eligibility, catalog details, and suggested return reasons shown to
+ * the buyer.
+ */
+export type BuyerReturnEligibilityPreviewLineItem = {
+    /**
+     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
+     * item included in a bundle.
+     */
+    "bundle_components": Array<BundleComponent>;
+    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id"?: string;
+    /**
+     * Whether the buyer can request this line themselves, through a customer session, right now.
+     * False when no policy covers the item, when it is not eligible, or when the store offers no
+     * reason for it. Read eligibility.reason and ineligibility_reason to say why.
+     */
+    "can_buyer_request": boolean;
+    /** Description of the item as sold. */
+    "description"?: string;
+    /**
+     * How the policy judged this line. An item's Return eligibility, eligible quantity, allowed
+     * resolution types, and eligibility reasons shown to the buyer.
+     */
+    "eligibility": BuyerReturnLineItemEligibility;
+    /**
+     * Available alternatives for an exchange of this product. Empty when alternatives were omitted
+     * from the request or none are available. [] (Value): {@link ReturnExchangeVariant}. One
+     * in-stock or untracked alternative variant of the returned product. Price and stock can
+     * change before resolution.
+     */
+    "exchange_variants": Array<ReturnExchangeVariant>;
+    /**
+     * ID of the fulfillment the units were delivered in. Example:
+     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     */
+    "fulfillment_id": string;
+    /** Image of the item as sold. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /**
+     * Modifiers selected on the order line, with their prices. [] (Value): {@link
+     * BuyerReturnLineItemModifier}. A selected modifier recorded on an item in the buyer's Return,
+     * including its modifier group name and price.
+     */
+    "modifiers": Array<BuyerReturnLineItemModifier>;
+    /** Name of the item as sold. */
+    "name": string;
+    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
+    "order_line_item_id": string;
+    /**
+     * ID of the catalog product the item was sold from. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "requested_quantity"?: number;
+    /**
+     * Variant options selected for the item, such as size and color. [] (Value): {@link
+     * SelectedProductOption}. An option and value chosen for a product variant, such as size
+     * Large.
+     */
+    "selected_options": Array<SelectedProductOption>;
+    /** SKU of the item as sold. */
+    "sku"?: string;
+    /**
+     * Active reasons that apply to this item, up to 20. Category-scoped reasons come first, then
+     * reasons that apply to every item. Each group sorts by handle ascending, with
+     * return_reason_id ascending as the tiebreak. maxItems: 20. [] (Value): {@link
+     * ReturnReasonSummary}. A return reason a buyer can pick for a line, with its `handle` and
+     * whether a note is required.
+     */
+    "suggested_return_reasons": Array<ReturnReasonSummary>;
+    /**
+     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+};
+/** The destination name, address, and type shown to the buyer for returning merchandise. */
+export type BuyerReturnHandoffDestination = {
+    /**
+     * Postal address the buyer sends the merchandise to. A postal address. Every address has
+     * country. Addresses Flint checked as complete (customer and saved addresses, merchant,
+     * location, invoice, order delivery destination, tax identity, fulfillment recipient and
+     * pickup addresses) always have line1 and city, and US ones always have state and postal_code.
+     * Delivery quote destinations, buyer locations and postal-code tax locations hold only what
+     * was provided, such as postal_code and country.
+     */
+    "address"?: Address;
+    /**
+     * What kind of place the destination is. Value enum: "buyer_address", "location",
+     * "external_location".
+     */
+    "destination_type": "buyer_address" | "location" | "external_location" | (string & {});
+    /** Name of the destination. */
+    "name"?: string;
+};
+/**
+ * The merchandise quantities the buyer must hand off, with their destination, instructions, and
+ * handoff status.
+ */
+export type BuyerReturnHandoffRequirement = {
+    /**
+     * Where the buyer sends the merchandise. The destination name, address, and type shown to the
+     * buyer for returning merchandise.
+     */
+    "destination": BuyerReturnHandoffDestination;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /** Instructions for the buyer on sending the merchandise. */
+    "instructions"?: string;
+    /**
+     * Return lines and the quantities still expected. [] (Value): {@link
+     * ReturnHandoffRequirementLineItem}. A return line and the quantity the buyer must hand back.
+     */
+    "line_items": Array<ReturnHandoffRequirementLineItem>;
+    /** Reserved. Flint doesn't set it today, so it's always omitted. Format: int64. */
+    "shipment_count"?: number;
+    /**
+     * Whether the buyer has started sending merchandise back. A requirement leaves
+     * handoff_requirements entirely once it is satisfied, so there is no terminal status and an
+     * empty array means nothing is waiting on the buyer. Value enum: "pending", "in_progress".
+     */
+    "status": "pending" | "in_progress" | (string & {});
+};
+/** An item included in a return request. */
+export type BuyerReturnLineItem = {
+    /**
+     * Inspected units that were accepted. Whole-number quantity; fractional quantities are not
+     * supported. Format: int64.
+     */
+    "accepted_quantity": number;
+    /**
+     * Resolution types that can settle this line's approved quantity. [] enum: "refund",
+     * "exchange", "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value
+     * enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
+     */
+    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
+    /**
+     * Units the decision approved. Whole-number quantity; fractional quantities are not supported.
+     * Format: int64.
+     */
+    "approved_quantity": number;
+    /**
+     * The refund, store_credit, or no_monetary_action resolution Flint creates and confirms
+     * automatically. Absent when the merchant resolves manually. Example: "refund". Value enum:
+     * "refund", "store_credit", "no_monetary_action".
+     */
+    "automatic_resolution_type"?: "refund" | "store_credit" | "no_monetary_action" | (string & {});
+    /**
+     * Approved quantity that can still be assigned to a new resolution. Every non-canceled
+     * resolution reserves its line quantity, including proposed, pending, action-required, failed,
+     * and completed resolutions. Whole-number quantity; fractional quantities are not supported.
+     * Format: int64.
+     */
+    "available_resolution_quantity": number;
+    /**
+     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
+     * item included in a bundle.
+     */
+    "bundle_components": Array<BundleComponent>;
+    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id"?: string;
+    /** Note the buyer gave about this line. Some return reasons require one. */
+    "buyer_note"?: string;
+    /**
+     * Approved units canceled later. Whole-number quantity; fractional quantities are not
+     * supported. Format: int64.
+     */
+    "canceled_quantity": number;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "created_at": string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "decision_at"?: string;
+    /**
+     * Why the line's declined quantity was declined. Value enum: "not_eligible",
+     * "quantity_unavailable", "evidence_missing", "suspected_abuse", "merchant_discretion",
+     * "other".
+     */
+    "decline_reason"?: "not_eligible"
+        | "quantity_unavailable"
+        | "evidence_missing"
+        | "suspected_abuse"
+        | "merchant_discretion"
+        | "other"
+        | (string & {});
+    /** Detail sent with the decline. */
+    "decline_reason_message"?: string;
+    /**
+     * Units the decision declined. Whole-number quantity; fractional quantities are not supported.
+     * Format: int64.
+     */
+    "declined_quantity": number;
+    /** Description of the item as sold. */
+    "description"?: string;
+    /**
+     * Units with a successful disposition. Whole-number quantity; fractional quantities are not
+     * supported. Format: int64.
+     */
+    "dispositioned_quantity": number;
+    /**
+     * How the pinned return policy judged this line when the Return was created, with the policy
+     * revision it used. An item's Return eligibility, eligible quantity, allowed resolution types,
+     * and eligibility reasons shown to the buyer.
+     */
+    "eligibility": BuyerReturnLineItemEligibility;
+    /**
+     * ID of the fulfillment the units were delivered in. Example:
+     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     */
+    "fulfillment_id": string;
+    /**
+     * Units the buyer handed off for the trip back. Whole-number quantity; fractional quantities
+     * are not supported. Format: int64.
+     */
+    "handed_off_quantity": number;
+    /** Image of the item as sold. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /**
+     * Units that have been inspected. Whole-number quantity; fractional quantities are not
+     * supported. Format: int64.
+     */
+    "inspected_quantity": number;
+    /** Whether returned units of this line must be inspected. */
+    "is_inspection_required"?: boolean;
+    /**
+     * Whether the decision overrode the pinned return policy's proposal. `override_reason` says
+     * why.
+     */
+    "is_policy_overridden": boolean;
+    /**
+     * Where this line's merchandise stands, from handoff through disposition. Value enum:
+     * "not_required", "awaiting_handoff", "in_transit", "partially_received",
+     * "inspection_required", "partially_inspected", "inspection_review_required",
+     * "disposition_required", "resolved".
+     */
+    "merchandise_status": "not_required"
+        | "awaiting_handoff"
+        | "in_transit"
+        | "partially_received"
+        | "inspection_required"
+        | "partially_inspected"
+        | "inspection_review_required"
+        | "disposition_required"
+        | "resolved"
+        | (string & {});
+    /**
+     * Modifiers selected on the order line, with their prices. [] (Value): {@link
+     * BuyerReturnLineItemModifier}. A selected modifier recorded on an item in the buyer's Return,
+     * including its modifier group name and price.
+     */
+    "modifiers": Array<BuyerReturnLineItemModifier>;
+    /** Name of the item as sold. */
+    "name": string;
+    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
+    "order_line_item_id": string;
+    /**
+     * ID of the catalog product the item was sold from. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /**
+     * Units that arrived. Whole-number quantity; fractional quantities are not supported. Format:
+     * int64.
+     */
+    "received_quantity": number;
+    /**
+     * Inspected units that were rejected. Whole-number quantity; fractional quantities are not
+     * supported. Format: int64.
+     */
+    "rejected_quantity": number;
+    /**
+     * Committed resolution execution gate, filled for every approved line: after_inspection when
+     * merchandise and inspection are required, after_receipt when merchandise is required without
+     * inspection, or after_approval when merchandise is not required, unless the policy or
+     * decision sets a timing explicitly. Applies to every resolution type, including exchanges and
+     * replacements. manual is held until a merchant calls POST
+     * /v1/return-resolutions/{id}/release. Value enum: "after_approval", "after_handoff",
+     * "after_receipt", "after_inspection", "manual".
+     */
+    "release_timing"?: "after_approval" | "after_handoff" | "after_receipt" | "after_inspection" | "manual" | (string & {});
+    /**
+     * Units the request asked to return. Whole-number quantity; fractional quantities are not
+     * supported. Format: int64.
+     */
+    "requested_quantity": number;
+    /**
+     * Outcome requested for this line when it was created. Absent when none was requested. Value
+     * enum: "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
+     */
+    "requested_resolution_type"?: "refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {});
+    /**
+     * ID of the variant requested for this exchange. The merchant chooses the replacement and
+     * confirms its price during resolution.
+     */
+    "requested_variant"?: string;
+    /**
+     * Catalog name of the variant requested for this exchange, when available on a return detail
+     * read.
+     */
+    "requested_variant_name"?: string;
+    /**
+     * Whether the value for this line's approved quantity has been delivered. Value enum:
+     * "not_selected", "pending", "requires_action", "completed", "failed".
+     */
+    "resolution_status": "not_selected" | "pending" | "requires_action" | "completed" | "failed" | (string & {});
+    /**
+     * Units whose resolution has finished. Whole-number quantity; fractional quantities are not
+     * supported. Format: int64.
+     */
+    "resolved_quantity": number;
+    /** ID of the Return this line belongs to. Example: "ret_01KEZF7C00PG93650ZKVQNGF7X". */
+    "return_id": string;
+    /**
+     * Unique identifier for this return line item, prefixed `retli_`. Example:
+     * "retli_01KEZF7C00R813VR7ECXS062QG".
+     */
+    "return_line_item_id": string;
+    /**
+     * Handle of the chosen reason, captured when the line is created or its reason changes. Later
+     * renames, deactivation or archiving don't change it.
+     */
+    "return_reason_handle": string;
+    /** ID of the reason chosen for this line. Example: "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E". */
+    "return_reason_id": string;
+    /**
+     * Name of the chosen reason, captured when the line is created or its reason changes. Later
+     * renames, deactivation or archiving don't change it.
+     */
+    "return_reason_name": string;
+    /**
+     * How much of the approved quantity the buyer must physically send back; fractional quantities
+     * are not supported. Set 0 for a returnless refund, where the buyer keeps the merchandise and
+     * the Return still settles the money. Format: int64.
+     */
+    "return_required_quantity": number;
+    /**
+     * IDs of the resolutions that include this line, oldest first, including failed and canceled
+     * resolutions. [] (Value): string. Example: "retres_01KEZF7C00C7RZJN31W9SGMEQ3".
+     */
+    "return_resolution_ids": Array<string>;
+    /**
+     * Value of the line's units, fixed when the line was created: what the buyer paid for them,
+     * less what was already refunded or returned. The value of a return line: unit price,
+     * subtotal, discount, tax, and total.
+     */
+    "return_value": ReturnLineItemValue;
+    /**
+     * Inspected units still waiting for an acceptance decision. Whole-number quantity; fractional
+     * quantities are not supported. Format: int64.
+     */
+    "review_required_quantity": number;
+    /**
+     * Variant options selected for the item, such as size and color. [] (Value): {@link
+     * SelectedProductOption}. An option and value chosen for a product variant, such as size
+     * Large.
+     */
+    "selected_options": Array<SelectedProductOption>;
+    /** SKU of the item as sold. */
+    "sku"?: string;
+    /**
+     * Where this line stands. Same values and meanings as the Return's `status`, applied to the
+     * line. Value enum: "requested", "open", "completed", "declined", "canceled".
+     */
+    "status": "requested" | "open" | "completed" | "declined" | "canceled" | (string & {});
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "updated_at": string;
+    /**
+     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+};
+/**
+ * An item's Return eligibility, eligible quantity, allowed resolution types, and eligibility
+ * reasons shown to the buyer.
+ */
+export type BuyerReturnLineItemEligibility = {
+    /**
+     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
+     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
+     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
+     */
+    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
+    /**
+     * Terms the policy proposes if the line is approved. Absent when the policy can't propose any.
+     * The pinned policy decision recomputed for based_on_quantity. A decide with only
+     * approved_quantity commits these values. Policy automatic resolution selects the policy
+     * automatic_resolution_type for policy_default or the line's requested_resolution_type for
+     * buyer_requested. When buyer_requested has no requested_resolution_type, the proposal still
+     * exists without automatic_resolution_type, so resolution is manual. Manual policy resolution
+     * also has no automatic_resolution_type. An unset release_timing is filled with
+     * after_inspection when merchandise and inspection are required, after_receipt when
+     * merchandise is required without inspection, or after_approval when no merchandise is
+     * required.
+     */
+    "decision_proposal"?: ReturnLineItemDecisionProposal;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "eligible_quantity": number;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "evaluated_at"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /**
+     * The matched policy's declared exclusion reason. Present exactly when reason is
+     * policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
+     * "market_restricted", "channel_restricted", "outside_return_window", "other".
+     */
+    "ineligibility_reason"?: "final_sale"
+        | "product_excluded"
+        | "category_excluded"
+        | "market_restricted"
+        | "channel_restricted"
+        | "outside_return_window"
+        | "other"
+        | (string & {});
+    /**
+     * Fees or credits the policy proposes for this line, to add to a resolution as adjustments. []
+     * (Value): {@link ReturnPolicyAdjustmentProposal}. A fee or credit a return policy proposes
+     * for a line, calculated as a flat amount or a percent.
+     */
+    "policy_adjustment_proposals": Array<ReturnPolicyAdjustmentProposal>;
+    /**
+     * Why the line got this result. Value enum: "eligible_under_policy", "manual_review_required",
+     * "return_window_expired", "quantity_unavailable", "policy_ineligible",
+     * "resolution_not_allowed", "reason_not_allowed", "policy_conflict", "no_matching_policy".
+     */
+    "reason": "eligible_under_policy"
+        | "manual_review_required"
+        | "return_window_expired"
+        | "quantity_unavailable"
+        | "policy_ineligible"
+        | "resolution_not_allowed"
+        | "reason_not_allowed"
+        | "policy_conflict"
+        | "no_matching_policy"
+        | (string & {});
+    /** Explanation of `reason`. */
+    "reason_message": string;
+    /**
+     * Who pays return shipping under the policy. Null when the line is not eligible, requires no
+     * merchandise return, or the policy does not specify a payer. This field does not promise a
+     * prepaid label. Value enum: "merchant", "buyer", null.
+     */
+    "return_shipping_payer": "merchant" | "buyer" | null | (string & {}) | null;
+    /**
+     * Whether the policy lets the buyer return this. `review_required` means the merchant decides.
+     * Value enum: "eligible", "ineligible", "review_required".
+     */
+    "status": "eligible" | "ineligible" | "review_required" | (string & {});
+};
+/**
+ * A selected modifier recorded on an item in the buyer's Return, including its modifier group name
+ * and price.
+ */
+export type BuyerReturnLineItemModifier = {
+    /** Always empty for buyer credentials. maxProperties: 0. */
+    "metadata": {};
+    /** Name of the modifier group recorded when this selection was added to the order line item. */
+    "modifier_group_name": string;
+    /** Name of the selected modifier recorded on the order line item. */
+    "name": string;
+    /**
+     * Whether this selection's price applies to each unit of the line item or once to the whole
+     * line. Value enum: "per_item", "per_line".
+     */
+    "pricing_scope": "per_item" | "per_line" | (string & {});
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "quantity": number;
+    /** Whether this selection appears in fulfillment details, recorded when selected. */
+    "show_on_fulfillment": boolean;
+    /** Whether this selection appears on buyer receipts, recorded when selected. */
+    "show_on_receipt": boolean;
+    /** Buyer-entered text recorded for a text modifier selection. */
+    "text_value"?: string;
+    /**
+     * Total price this selection adds to the line. Monetary amount represented as integer minor
+     * units plus an ISO 4217 currency code.
+     */
+    "total_money": MoneyValue;
+    /**
+     * Amount added to the item's unit price for each unit of this selection, recorded when
+     * selected. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
+     */
+    "unit_price_delta_money": MoneyValue;
+};
+/** A page of `BuyerReturn` objects. */
+export type BuyerReturnListResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. [] (Value): {@link
+     * BuyerReturn}. A request to send purchased items back.
+     */
+    "data": Array<BuyerReturn>;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
+     * next page.
+     */
+    "next_page_token"?: string;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
+/**
+ * Return policy evaluation results shown to the buyer, including eligibility and results for
+ * individual order lines.
+ */
+export type BuyerReturnPolicyEvaluation = {
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "evaluated_at"?: string;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /**
+     * Eligibility of each line asked about. [] (Value): {@link
+     * BuyerReturnPolicyEvaluationLineItem}. An order line's eligibility, allowed resolutions,
+     * return requirements, and catalog details from the buyer's Return policy evaluation.
+     */
+    "line_items": Array<BuyerReturnPolicyEvaluationLineItem>;
+    /**
+     * Why the selection got this result. Value enum: "eligible_under_policy",
+     * "manual_review_required", "return_window_expired", "quantity_unavailable",
+     * "policy_ineligible", "resolution_not_allowed", "reason_not_allowed", "policy_conflict",
+     * "no_matching_policy".
+     */
+    "reason": "eligible_under_policy"
+        | "manual_review_required"
+        | "return_window_expired"
+        | "quantity_unavailable"
+        | "policy_ineligible"
+        | "resolution_not_allowed"
+        | "reason_not_allowed"
+        | "policy_conflict"
+        | "no_matching_policy"
+        | (string & {});
+    /** Explanation of `reason`. */
+    "reason_message": string;
+    /**
+     * ID of the policy that judged the lines. Absent when none matched. Example:
+     * "rpol_01KEZF7C00H8C042BEK6HBRANX".
+     */
+    "return_policy_id"?: string;
+    /**
+     * ID of the policy revision that judged the lines. Absent when none matched. Example:
+     * "rpolv_01KEZF7C007AWH6P4QC14Q25TC".
+     */
+    "return_policy_revision_id"?: string;
+    /**
+     * Overall result for the selection. `review_required` when the lines differ. Value enum:
+     * "eligible", "ineligible", "review_required".
+     */
+    "status": "eligible" | "ineligible" | "review_required" | (string & {});
+};
+/**
+ * An order line's eligibility, allowed resolutions, return requirements, and catalog details from
+ * the buyer's Return policy evaluation.
+ */
+export type BuyerReturnPolicyEvaluationLineItem = {
+    /**
+     * Resolution types the policy allows for this line. [] enum: "refund", "exchange",
+     * "replacement", "no_monetary_action", "store_credit". [] (Value): string. Value enum:
+     * "refund", "exchange", "replacement", "no_monetary_action", "store_credit".
+     */
+    "allowed_resolution_types": Array<"refund" | "exchange" | "replacement" | "no_monetary_action" | "store_credit" | (string & {})>;
+    /**
+     * Components of the bundle the line was sold from. [] (Value): {@link BundleComponent}. An
+     * item included in a bundle.
+     */
+    "bundle_components": Array<BundleComponent>;
+    /** ID of the bundle the line was sold from. Example: "bun_01KEZF7C00TQ6S76Z6CVQF5SVN". */
+    "bundle_id"?: string;
+    /** Description of the item as sold. */
+    "description"?: string;
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "eligible_quantity": number;
+    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
+    "expires_at"?: string;
+    /**
+     * ID of the fulfillment the units were delivered in. Example:
+     * "ful_01KEZF7C00F24WVSTTWR1FQX5T".
+     */
+    "fulfillment_id": string;
+    /** Image of the item as sold. An image with its URL, size, and alt text. */
+    "image"?: Image;
+    /**
+     * The matched policy's declared exclusion reason. Present exactly when reason is
+     * policy_ineligible. Value enum: "final_sale", "product_excluded", "category_excluded",
+     * "market_restricted", "channel_restricted", "outside_return_window", "other".
+     */
+    "ineligibility_reason"?: "final_sale"
+        | "product_excluded"
+        | "category_excluded"
+        | "market_restricted"
+        | "channel_restricted"
+        | "outside_return_window"
+        | "other"
+        | (string & {});
+    /** Whether the policy requires inspection of the returned units. */
+    "is_inspection_required": boolean;
+    /** Whether the policy requires the buyer to send the merchandise back. */
+    "is_merchandise_return_required": boolean;
+    /**
+     * Modifiers selected on the order line, with their prices. [] (Value): {@link
+     * BuyerReturnLineItemModifier}. A selected modifier recorded on an item in the buyer's Return,
+     * including its modifier group name and price.
+     */
+    "modifiers": Array<BuyerReturnLineItemModifier>;
+    /** Name of the item as sold. */
+    "name": string;
+    /** Order that owns order_line_item_id. Example: "ord_01KEZF7C0054GQKJ142A8X367A". */
+    "order_id": string;
+    /** ID of the order line item the units come from. Example: "li_01KEZF7C008YPRCK7VDKTGWR31". */
+    "order_line_item_id": string;
+    /**
+     * Fees or credits the policy proposes for this line, to add to a resolution as adjustments. []
+     * (Value): {@link ReturnPolicyAdjustmentProposal}. A fee or credit a return policy proposes
+     * for a line, calculated as a flat amount or a percent.
+     */
+    "policy_adjustment_proposals": Array<ReturnPolicyAdjustmentProposal>;
+    /**
+     * ID of the catalog product the item was sold from. Example:
+     * "prod_01KEZF7C00BVSHCNWVH528HB66".
+     */
+    "product_id"?: string;
+    /**
+     * Why the line got this result. Value enum: "eligible_under_policy", "manual_review_required",
+     * "return_window_expired", "quantity_unavailable", "policy_ineligible",
+     * "resolution_not_allowed", "reason_not_allowed", "policy_conflict", "no_matching_policy".
+     */
+    "reason": "eligible_under_policy"
+        | "manual_review_required"
+        | "return_window_expired"
+        | "quantity_unavailable"
+        | "policy_ineligible"
+        | "resolution_not_allowed"
+        | "reason_not_allowed"
+        | "policy_conflict"
+        | "no_matching_policy"
+        | (string & {});
+    /**
+     * ID of the Location the policy sends returned merchandise to. Example:
+     * "loc_01KEZF7C00CMHRRYA3MV996JB2".
+     */
+    "receiving_location_id"?: string;
+    /**
+     * Release gate for every resolution type, including exchanges and replacements. Released after
+     * the Return is approved. Released after the buyer hands back the required merchandise.
+     * Released after the required merchandise is received. Released after the required merchandise
+     * passes inspection. Held until a merchant calls POST /v1/return-resolutions/{id}/release. The
+     * policy evaluation did not assign a release gate to this line. Value enum: "after_approval",
+     * "after_handoff", "after_receipt", "after_inspection", "manual", "unspecified".
+     */
+    "release_timing": "after_approval"
+        | "after_handoff"
+        | "after_receipt"
+        | "after_inspection"
+        | "manual"
+        | "unspecified"
+        | (string & {});
+    /** Whole-number quantity; fractional quantities are not supported. Format: int64. */
+    "requested_quantity": number;
+    /**
+     * Variant options selected for the item, such as size and color. [] (Value): {@link
+     * SelectedProductOption}. An option and value chosen for a product variant, such as size
+     * Large.
+     */
+    "selected_options": Array<SelectedProductOption>;
+    /** SKU of the item as sold. */
+    "sku"?: string;
+    /**
+     * Whether the policy lets the buyer return this. `review_required` means the merchant decides.
+     * Value enum: "eligible", "ineligible", "review_required".
+     */
+    "status": "eligible" | "ineligible" | "review_required" | (string & {});
+    /**
+     * IDs of up to 20 active reasons that apply to this line: category-matched reasons first, then
+     * reasons with no categories, each group sorted by handle. [] (Value): string. Example:
+     * "rrsn_01KEZF7C00SEE2T4EYP1NXAH3E".
+     */
+    "suggested_return_reason_ids": Array<string>;
+    /**
+     * ID of the catalog variant the item was sold from. Example: "var_01KEZF7C004GSH2KT8CNYVMHGX".
+     */
+    "variant_id"?: string;
+};
+/** A Return eligibility or resolution preview shown to the buyer, selected by mode. */
+export type BuyerReturnPreview = ({
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. The buyer's Return eligibility
+     * preview for an order, including eligible items and policy evaluation results.
+     */
+    "eligibility"?: BuyerReturnEligibilityPreview;
+    /** Which preview to run. Value enum: "eligibility", "resolution". */
+    "mode": "eligibility" | "resolution" | (string & {});
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. The buyer's preview of a Return
+     * resolution, including returned items, replacements, adjustments, and the amounts to refund
+     * or collect.
+     */
+    "resolution"?: BuyerReturnResolutionPreview;
+})
+    & ((Exclude<BuyerReturnPreviewEligibility & object, readonly unknown[]>)
+    | (Exclude<BuyerReturnPreviewResolution & object, readonly unknown[]>)
+    | (Record<string, unknown>));
+/** The `eligibility` variant of `BuyerReturnPreview`. */
+export type BuyerReturnPreviewEligibility = ({
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. The buyer's Return eligibility
+     * preview for an order, including eligible items and policy evaluation results.
+     */
+    "eligibility": BuyerReturnEligibilityPreview;
+    /** Which preview to run. Value enum: "eligibility". */
+    "mode": "eligibility" | (string & {});
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. The buyer's preview of a Return
+     * resolution, including returned items, replacements, adjustments, and the amounts to refund
+     * or collect.
+     */
+    "resolution"?: BuyerReturnResolutionPreview;
+})
+    & (({
+    /** Which preview to run. Value enum: "eligibility". */
+    "mode": unknown;
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. The buyer's Return eligibility
+     * preview for an order, including eligible items and policy evaluation results.
+     */
+    "eligibility": BuyerReturnEligibilityPreview;
+}));
+/** The `resolution` variant of `BuyerReturnPreview`. */
+export type BuyerReturnPreviewResolution = ({
+    /**
+     * The eligibility check. Present when `mode` is `eligibility`. The buyer's Return eligibility
+     * preview for an order, including eligible items and policy evaluation results.
+     */
+    "eligibility"?: BuyerReturnEligibilityPreview;
+    /** Which preview to run. Value enum: "resolution". */
+    "mode": "resolution" | (string & {});
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. The buyer's preview of a Return
+     * resolution, including returned items, replacements, adjustments, and the amounts to refund
+     * or collect.
+     */
+    "resolution": BuyerReturnResolutionPreview;
+})
+    & (({
+    /** Which preview to run. Value enum: "resolution". */
+    "mode": unknown;
+    /**
+     * The priced resolution. Present when `mode` is `resolution`. The buyer's preview of a Return
+     * resolution, including returned items, replacements, adjustments, and the amounts to refund
+     * or collect.
+     */
+    "resolution": BuyerReturnResolutionPreview;
+}));
+/** A response containing `BuyerReturnPreview` data. */
+export type BuyerReturnPreviewResponse = {
+    /**
+     * Resource, collection, or operation result returned by this request. A Return eligibility or
+     * resolution preview shown to the buyer, selected by mode.
+     */
+    "data": BuyerReturnPreview;
+    /**
+     * Additional information about this response. Metadata returned with a response: the
+     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
+     */
+    "meta"?: ResponseMeta;
+    /**
+     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
+     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
+     */
+    "request_id": string;
+};
 /**
  * Estimated refund for the selected eligible quantities. The store's inspection and its final
  * decision can change the refund. Nothing is reserved.
@@ -315,21 +1348,23 @@ export type BuyerReturnResolution = {
     /**
      * Reason code for a failed Return resolution, when available.
      * refund_payment_balance_unavailable means the original payments cannot fund the resolution;
-     * cancel it, then add an explicit deduction or settle the shortfall outside Flint.
-     * refund_line_value_unavailable means another refund already returned part of an order line,
-     * so retrying cannot succeed; cancel the resolution and resolve the line for fewer units or
-     * without a refund. replacement_fulfillment_canceled means the replacement Order's fulfillment
-     * was canceled, so it won't be sent. gift_card_refund_destination_required means the original
-     * gift card cannot accept the refund; retry with gift_card_refund_destination set to
-     * new_gift_card. store_credit_unavailable means the original payment cannot fund store credit;
-     * cancel the resolution and create a refund resolution. Value enum:
-     * "refund_payment_balance_unavailable", "gift_card_refund_destination_required",
-     * "store_credit_unavailable", "refund_creation_failed", "refund_failed",
-     * "refund_line_value_unavailable", "payment_intent_creation_failed", "payment_failed",
-     * "replacement_order_creation_failed", "replacement_fulfillment_canceled",
-     * "resolution_effect_failed".
+     * check for disputes and previous refunds before adjusting the resolution.
+     * refund_payment_disputed means a dispute blocked the refund. Retry after the dispute closes
+     * in your favor. refund_line_value_unavailable means another refund already returned part of
+     * an order line, so retrying cannot succeed; cancel the resolution and resolve the line for
+     * fewer units or without a refund. replacement_fulfillment_canceled means the replacement
+     * Order's fulfillment was canceled, so it won't be sent. gift_card_refund_destination_required
+     * means the original gift card cannot accept the refund; retry with
+     * gift_card_refund_destination set to new_gift_card. store_credit_unavailable means the
+     * original payment cannot fund store credit; cancel the resolution and create a refund
+     * resolution. Value enum: "refund_payment_balance_unavailable", "refund_payment_disputed",
+     * "gift_card_refund_destination_required", "store_credit_unavailable",
+     * "refund_creation_failed", "refund_failed", "refund_line_value_unavailable",
+     * "payment_intent_creation_failed", "payment_failed", "replacement_order_creation_failed",
+     * "replacement_fulfillment_canceled", "resolution_effect_failed".
      */
     "failure_code"?: "refund_payment_balance_unavailable"
+        | "refund_payment_disputed"
         | "gift_card_refund_destination_required"
         | "store_credit_unavailable"
         | "refund_creation_failed"
@@ -1081,10 +2116,12 @@ export type BuyerSubscription = {
      * "incorrect_cvc", "processing_error", "payment_method_unavailable",
      * "payment_method_declined", "payment_not_completed", "payment_action_expired",
      * "payment_method_temporarily_unavailable", "incorrect_pin", "pin_try_exceeded",
-     * "pin_required", "confirmation_token_account_mismatch", "payment_failed". failed_at
-     * (Required): string. Time the payment attempt concluded in failure. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z". message (Required): string. Flint-authored payment failure
-     * message written for the buyer. This is stable explanatory text, not raw provider copy.
+     * "pin_required", "confirmation_token_account_mismatch",
+     * "confirmation_token_options_mismatch", "merchant_not_accepting_payments", "payment_failed".
+     * failed_at (Required): string. Time the payment attempt concluded in failure. Format:
+     * date-time. Example: "2026-08-02T16:00:00Z". message (Required): string. Flint-authored
+     * payment failure message written for the buyer. This is stable explanatory text, not raw
+     * provider copy.
      */
     "last_payment_error"?: {
         /**
@@ -1096,7 +2133,9 @@ export type BuyerSubscription = {
          * "processing_error", "payment_method_unavailable", "payment_method_declined",
          * "payment_not_completed", "payment_action_expired",
          * "payment_method_temporarily_unavailable", "incorrect_pin", "pin_try_exceeded",
-         * "pin_required", "confirmation_token_account_mismatch", "payment_failed".
+         * "pin_required", "confirmation_token_account_mismatch",
+         * "confirmation_token_options_mismatch", "merchant_not_accepting_payments",
+         * "payment_failed".
          */
         "code": "card_declined"
             | "card_details_outdated"
@@ -1120,6 +2159,8 @@ export type BuyerSubscription = {
             | "pin_try_exceeded"
             | "pin_required"
             | "confirmation_token_account_mismatch"
+            | "confirmation_token_options_mismatch"
+            | "merchant_not_accepting_payments"
             | "payment_failed"
             | (string & {});
         /**
@@ -2397,8 +3438,8 @@ export type BuyerTicket = {
     /** Attendee name. Null when none was given. minLength: 1. maxLength: 200. */
     "attendee_name": string | null;
     /**
-     * When the ticket was admitted. Null when the ticket is not checked in. Format: date-time.
-     * Example: "2026-08-02T16:00:00Z".
+     * When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there
+     * is no check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z".
      */
     "checked_in_at": string | null;
     /** When the ticket was issued. Format: date-time. Example: "2026-08-02T16:00:00Z". */
@@ -2419,847 +3460,3 @@ export type BuyerTicket = {
     /** Name of the ticket tier on the purchased order line. */
     "tier_name"?: string;
 };
-/** Event details captured when the ticket's order was placed. */
-export type BuyerTicketEvent = {
-    /** Where the event takes place. */
-    "location"?: string;
-    /** Event name when the order was placed. */
-    "name": string;
-    /**
-     * When the event starts. RFC 3339 timestamp. Format: date-time. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "starts_at"?: string;
-    /** IANA time zone Flint shows the event in. */
-    "timezone"?: string;
-};
-/** A page of `BuyerTicket` objects. */
-export type BuyerTicketListResponse = {
-    /**
-     * Resource, collection, or operation result returned by this request. [] (Value): {@link
-     * BuyerTicket}. One of the buyer's event tickets, with the admission code its QR code holds.
-     */
-    "data": Array<BuyerTicket>;
-    /**
-     * Additional information about this response. Metadata returned with a response: the
-     * `api_version`, `trace_id`, whether an idempotent request was replayed, and any warnings.
-     */
-    "meta"?: ResponseMeta;
-    /**
-     * Opaque token to send as `page_token` to retrieve the next page. Omitted when there is no
-     * next page.
-     */
-    "next_page_token"?: string;
-    /**
-     * Identifier of this API request, used to correlate logs and support requests. maxLength: 128.
-     * pattern: ^req_[0-9A-HJKMNP-TV-Z]{26}$. Example: "req_01KWM6WAHG3N9Q8T2V5XRZ7C4D".
-     */
-    "request_id": string;
-};
-/**
- * A tip on a buyer's order, with its requested, effective, settled, and refunded amounts and how
- * it was allocated to payments.
- */
-export type BuyerTip = {
-    /**
-     * Fixed tip amount, when the tip is set as an amount. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "amount_money"?: MoneyValue;
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "created_at": string;
-    /** Optional description that stays on the tip for your reporting. */
-    "description"?: string;
-    /**
-     * The tip amount the order collects. For a percent tip, the resolved amount. Monetary amount
-     * represented as integer minor units plus an ISO 4217 currency code.
-     */
-    "effective_amount_money": MoneyValue;
-    /** Optional name that stays on the tip for your reporting. */
-    "name"?: string;
-    /** ID of the tip, prefixed `tip_`. Example: "tip_01KEZF7C00JRPYP11RTMB97MYH". */
-    "order_tip_id": string;
-    /**
-     * How much of the tip each payment intent paid, one entry per payment intent. Flint adds an
-     * entry when it records that payment's tip on the order. [] (Value): {@link
-     * TipPaymentIntentAllocation}. The part of a tip paid through one payment intent.
-     */
-    "payment_intent_allocations": Array<TipPaymentIntentAllocation>;
-    /**
-     * Tip percentage in percentage points, such as `18` for 18%, when the tip is set as a percent.
-     * multipleOf: 0.0001.
-     */
-    "percent"?: number;
-    /**
-     * How much of the tip has been refunded. Monetary amount represented as integer minor units
-     * plus an ISO 4217 currency code.
-     */
-    "refunded_money": MoneyValue;
-    /**
-     * How much of the tip has been paid. Monetary amount represented as integer minor units plus
-     * an ISO 4217 currency code.
-     */
-    "settled_amount_money": MoneyValue;
-    /**
-     * Whether the tip is awaiting payment, paid in full, refunded in part or in full, or canceled
-     * before collection. Value enum: "requested", "paid", "partially_refunded", "refunded",
-     * "canceled".
-     */
-    "status": "requested" | "paid" | "partially_refunded" | "refunded" | "canceled" | (string & {});
-    /** RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". */
-    "updated_at": string;
-    /**
-     * How much of the tip gift cards paid, one entry per gift card redemption that included tip
-     * money. Empty when no gift card paid any of the tip. [] (Value): {@link
-     * TipValueSettlementAllocation}. The part of a tip paid through one value settlement.
-     */
-    "value_settlement_allocations": Array<TipValueSettlementAllocation>;
-};
-/** The request body for: List authorized CLI contexts. */
-export type CLIContextsRequest = ({
-    /**
-     * The public client ID, always `flint-cli`. The client has no secret: a client_secret field or
-     * an Authorization header returns invalid_client. Example: "flint-cli". Value enum:
-     * "flint-cli".
-     */
-    "client_id": "flint-cli" | (string & {});
-    /**
-     * The session's current refresh token. This request reads the session and doesn't rotate the
-     * token. An unknown, expired, or revoked token returns invalid_grant.
-     */
-    "refresh_token": string;
-});
-/** The request body for: List authorized CLI contexts. */
-export type CLIContextsRequestInput = ({
-    /**
-     * The public client ID, always `flint-cli`. The client has no secret: a client_secret field or
-     * an Authorization header returns invalid_client. Example: "flint-cli". Value enum:
-     * "flint-cli".
-     */
-    "client_id": "flint-cli";
-    /**
-     * The session's current refresh token. This request reads the session and doesn't rotate the
-     * token. An unknown, expired, or revoked token returns invalid_grant.
-     */
-    "refresh_token": string;
-})
-    & ({
-    "client_secret"?: never;
-});
-/** The response for: List authorized CLI contexts. */
-export type CLIContextsResponse = {
-    /**
-     * The contexts the user can use in this session, each a merchant and environment they
-     * approved. Contexts that were removed or that the user can no longer access are left out. At
-     * most 100. maxItems: 100. [] (Value): {@link ContextSummary}. A context the CLI is authorized
-     * to use: a sandbox or live account, with its ID, merchant ID, and name.
-     */
-    "contexts": Array<ContextSummary>;
-    /**
-     * ID of the CLI session that holds these contexts. Token responses for the session carry the
-     * same ID. Example:
-     * "session_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".
-     */
-    "oauth_session_id": string;
-};
-/** The request body for: Start CLI browser login. */
-export type CLIDeviceRequest = ({
-    /**
-     * The public client ID, always `flint-cli`. The client has no secret: a client_secret field or
-     * an Authorization header returns invalid_client. Example: "flint-cli". Value enum:
-     * "flint-cli".
-     */
-    "client_id": "flint-cli" | (string & {});
-    /**
-     * Optional compatibility field for the computer name sent by released Flint CLI versions.
-     * Accepted and ignored.
-     */
-    "device_name"?: string;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id"?: string;
-    /** Environment used for this resource or request. Value enum: "test", "live". */
-    "mode"?: "test" | "live" | (string & {});
-    /**
-     * Optional compatibility field for the operating system sent by released Flint CLI versions.
-     * Accepted and ignored.
-     */
-    "platform"?: string;
-    /** ID of the sandbox this resource belongs to. Example: "test_01KEZF7C00JC77HTMTB2XHNPE0". */
-    "sandbox_id"?: string;
-    /**
-     * Required space-separated public API scope names. Only requested scopes approved in the
-     * browser are granted. Request the scopes the CLI needs from x-flint-cli-allowed-scopes.
-     * Unsupported scopes return invalid_scope. minLength: 1.
-     */
-    "scope": string;
-    /**
-     * Creates a session with selectable merchant and environment contexts. Defaults to contexts
-     * when omitted. Default: "contexts". Value enum: "contexts".
-     */
-    "session_mode"?: "contexts" | (string & {});
-});
-/** The request body for: Start CLI browser login. */
-export type CLIDeviceRequestInput = ({
-    /**
-     * The public client ID, always `flint-cli`. The client has no secret: a client_secret field or
-     * an Authorization header returns invalid_client. Example: "flint-cli". Value enum:
-     * "flint-cli".
-     */
-    "client_id": "flint-cli";
-    /**
-     * Optional compatibility field for the computer name sent by released Flint CLI versions.
-     * Accepted and ignored.
-     */
-    "device_name"?: string;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id"?: string;
-    /** Environment used for this resource or request. Value enum: "test", "live". */
-    "mode"?: "test" | "live";
-    /**
-     * Optional compatibility field for the operating system sent by released Flint CLI versions.
-     * Accepted and ignored.
-     */
-    "platform"?: string;
-    /** ID of the sandbox this resource belongs to. Example: "test_01KEZF7C00JC77HTMTB2XHNPE0". */
-    "sandbox_id"?: string;
-    /**
-     * Required space-separated public API scope names. Only requested scopes approved in the
-     * browser are granted. Request the scopes the CLI needs from x-flint-cli-allowed-scopes.
-     * Unsupported scopes return invalid_scope. minLength: 1.
-     */
-    "scope": string;
-    /**
-     * Creates a session with selectable merchant and environment contexts. Defaults to contexts
-     * when omitted. Default: "contexts". Value enum: "contexts".
-     */
-    "session_mode"?: "contexts";
-})
-    & ({
-    "client_secret"?: never;
-});
-/** The response for: Review CLI session consent; Start CLI browser login. */
-export type CLIDeviceResponse = {
-    /**
-     * Secret code the CLI sends to the token endpoint with the device_code grant to collect the
-     * tokens once the user approves. It stops working after expires_in seconds. minLength: 1.
-     * maxLength: 4096.
-     */
-    "device_code": string;
-    /**
-     * Seconds until device_code and user_code expire. Flint issues 600, which is 10 minutes.
-     * minimum: 1. maximum: 1800.
-     */
-    "expires_in": number;
-    /**
-     * Minimum seconds between the CLI's polls of the token endpoint. Flint issues 5. Polling
-     * faster returns slow_down and adds five seconds to the interval. minimum: 1. maximum: 60.
-     */
-    "interval": number;
-    /**
-     * Short code, such as `ABCD-EFGH`, that the user checks against the browser approval page. It
-     * stops working after expires_in seconds. minLength: 4. maxLength: 32. pattern: ^[!-~]+$.
-     */
-    "user_code": string;
-    /** The page where the user enters user_code and approves or denies the login. */
-    "verification_uri": string;
-    /**
-     * The verification_uri with user_code already filled in, for opening directly or showing as a
-     * QR code.
-     */
-    "verification_uri_complete": string;
-};
-/** Non-secret metadata for the calling credential, selected by auth_type. */
-export type CLILoginAuthContext = ({
-    /**
-     * Access level; scoped tokens always have restricted access. Value enum: "full", "read_only",
-     * "restricted".
-     */
-    "access": "full" | "read_only" | "restricted" | (string & {});
-    /** Credential type that selects this object's fields. Value enum: "cli_login". */
-    "auth_type": "cli_login" | (string & {});
-    /**
-     * ID of the selected CLI context. Example:
-     * "ctx_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb".
-     */
-    "context_id": string;
-    /** Merchant the credential acts for. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id": string;
-    /** Whether the credential acts in test or live mode. Value enum: "test", "live". */
-    "mode": "test" | "live" | (string & {});
-    /** Name of the key, CLI context, or workload identity. */
-    "name": string;
-    /**
-     * ID of the authorization grant backing the CLI login or assistant connection. Example:
-     * "clg_01KEZF7C00F8Q8XM1TZ6Y1GB31".
-     */
-    "oauth_grant_id": string;
-    /**
-     * Stable ID of the CLI session or assistant connection. It matches oauth_session_id in the
-     * token response. Example:
-     * "session_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".
-     */
-    "oauth_session_id": string;
-    /**
-     * Sandbox the credential is bound to, present only in test mode. Example:
-     * "test_01KEZF7C00JC77HTMTB2XHNPE0".
-     */
-    "sandbox_id"?: string;
-    /**
-     * Current granted API scopes, resolved at request time for full and read_only keys. []
-     * (Value): string.
-     */
-    "scopes": Array<string>;
-    /** User the session acts for. Example: "usr_01KEZF7C00YC8757ZYP9727JM0". */
-    "user_id": string;
-})
-    & ({
-    /** Value enum: "restricted". */
-    "access"?: unknown;
-});
-/** The request body for: Review CLI session consent. */
-export type CLIReauthorizeRequest = ({
-    /**
-     * The public client ID, always `flint-cli`. The client has no secret: a client_secret field or
-     * an Authorization header returns invalid_client. Example: "flint-cli". Value enum:
-     * "flint-cli".
-     */
-    "client_id": "flint-cli" | (string & {});
-    /**
-     * ID of one of the session's contexts, from the `id` of an entry in the contexts list. An ID
-     * that isn't in the session returns invalid_context. Required with scope_mode. minLength: 1.
-     * Example: "ctx_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb".
-     */
-    "context_id"?: string;
-    /**
-     * Optional compatibility field for the computer name sent by released Flint CLI versions.
-     * Accepted and ignored.
-     */
-    "device_name"?: string;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id"?: string;
-    /** Environment used for this resource or request. Value enum: "test", "live". */
-    "mode"?: "test" | "live" | (string & {});
-    /**
-     * Optional compatibility field for the operating system sent by released Flint CLI versions.
-     * Accepted and ignored.
-     */
-    "platform"?: string;
-    /**
-     * The session's current refresh token. This request reads the session and doesn't rotate the
-     * token. An unknown, expired, or revoked token returns invalid_grant.
-     */
-    "refresh_token": string;
-    /** ID of the sandbox this resource belongs to. Example: "test_01KEZF7C00JC77HTMTB2XHNPE0". */
-    "sandbox_id"?: string;
-    /**
-     * Required space-separated public API scope names. Only requested scopes approved in the
-     * browser are granted. Request the scopes the CLI needs from x-flint-cli-allowed-scopes.
-     * Unsupported scopes return invalid_scope. minLength: 1.
-     */
-    "scope": string;
-    /**
-     * Set to `additive` to ask for more scopes in the one context named by context_id. The
-     * approved scopes are added to the scopes the context already has, and the session's other
-     * contexts are kept. Set to `preserve` to review every context starting from its current
-     * permissions; scopes can be retained only in the same active context. Requires context_id.
-     * Value enum: "additive", "preserve".
-     */
-    "scope_mode"?: "additive" | "preserve" | (string & {});
-    /**
-     * Required, and must be `contexts`. Unless scope_mode is `additive`, the contexts the user
-     * approves become the session's contexts: any other context is removed and its tokens stop
-     * working. Value enum: "contexts".
-     */
-    "session_mode": "contexts" | (string & {});
-});
-/** The request body for: Review CLI session consent. */
-export type CLIReauthorizeRequestInput = ({
-    /**
-     * The public client ID, always `flint-cli`. The client has no secret: a client_secret field or
-     * an Authorization header returns invalid_client. Example: "flint-cli". Value enum:
-     * "flint-cli".
-     */
-    "client_id": "flint-cli";
-    /**
-     * ID of one of the session's contexts, from the `id` of an entry in the contexts list. An ID
-     * that isn't in the session returns invalid_context. Required with scope_mode. minLength: 1.
-     * Example: "ctx_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb".
-     */
-    "context_id"?: string;
-    /**
-     * Optional compatibility field for the computer name sent by released Flint CLI versions.
-     * Accepted and ignored.
-     */
-    "device_name"?: string;
-    /** ID of the merchant this resource belongs to. Example: "mer_01KEZF7C00KPYH1DDFPCCX3B6E". */
-    "merchant_id"?: string;
-    /** Environment used for this resource or request. Value enum: "test", "live". */
-    "mode"?: "test" | "live";
-    /**
-     * Optional compatibility field for the operating system sent by released Flint CLI versions.
-     * Accepted and ignored.
-     */
-    "platform"?: string;
-    /**
-     * The session's current refresh token. This request reads the session and doesn't rotate the
-     * token. An unknown, expired, or revoked token returns invalid_grant.
-     */
-    "refresh_token": string;
-    /** ID of the sandbox this resource belongs to. Example: "test_01KEZF7C00JC77HTMTB2XHNPE0". */
-    "sandbox_id"?: string;
-    /**
-     * Required space-separated public API scope names. Only requested scopes approved in the
-     * browser are granted. Request the scopes the CLI needs from x-flint-cli-allowed-scopes.
-     * Unsupported scopes return invalid_scope. minLength: 1.
-     */
-    "scope": string;
-    /**
-     * Set to `additive` to ask for more scopes in the one context named by context_id. The
-     * approved scopes are added to the scopes the context already has, and the session's other
-     * contexts are kept. Set to `preserve` to review every context starting from its current
-     * permissions; scopes can be retained only in the same active context. Requires context_id.
-     * Value enum: "additive", "preserve".
-     */
-    "scope_mode"?: "additive" | "preserve";
-    /**
-     * Required, and must be `contexts`. Unless scope_mode is `additive`, the contexts the user
-     * approves become the session's contexts: any other context is removed and its tokens stop
-     * working. Value enum: "contexts".
-     */
-    "session_mode": "contexts";
-})
-    & ({
-    "client_secret"?: never;
-});
-/**
- * The rate result you supply for one delivery method and choice group when creating a delivery
- * quote with caller-supplied pricing.
- */
-export type CallerSuppliedDeliveryMethodResultRequest = {
-    /**
-     * Choice group the outcome is for. minLength: 1. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
-     */
-    "delivery_choice_group_id": string;
-    /**
-     * Revision of the delivery method the outcome is for. minLength: 1. Example:
-     * "dmetr_01KEZF7C001ZF9D92DY1G51GV9".
-     */
-    "delivery_method_revision_id": string;
-    /**
-     * Rate your integration supplies for this method and choice group. Your outcome for a
-     * caller-priced delivery method, selected by `type`: available with a price and windows,
-     * unavailable with a reason, or cannot calculate.
-     */
-    "outcome": CallerSuppliedDeliveryOutcomeRequest;
-};
-/**
- * The rate result you supply for one delivery method and choice group when creating a delivery
- * quote with caller-supplied pricing.
- */
-export type CallerSuppliedDeliveryMethodResultRequestInput = {
-    /**
-     * Choice group the outcome is for. minLength: 1. Example: "dcgrp_01KEZF7C00KYKJQ897HWM86AT8".
-     */
-    "delivery_choice_group_id": string;
-    /**
-     * Revision of the delivery method the outcome is for. minLength: 1. Example:
-     * "dmetr_01KEZF7C001ZF9D92DY1G51GV9".
-     */
-    "delivery_method_revision_id": string;
-    /**
-     * Rate your integration supplies for this method and choice group. Your outcome for a
-     * caller-priced delivery method, selected by `type`: available with a price and windows,
-     * unavailable with a reason, or cannot calculate.
-     */
-    "outcome": CallerSuppliedDeliveryOutcomeRequestInput;
-};
-/**
- * Your outcome for a caller-priced delivery method, selected by `type`: available with a price and
- * windows, unavailable with a reason, or cannot calculate.
- */
-export type CallerSuppliedDeliveryOutcomeRequest = ({
-    /**
-     * Price of the delivery. Send it with type `available`. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "amount_money"?: MoneyValue;
-    /**
-     * Last moment this rate can be offered in the quote. It must be later than the evaluation time
-     * plus the method's minimum_option_lifetime_seconds and no later than the quote's expires_at.
-     * Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at"?: string;
-    /**
-     * Why Flint could not calculate the method and the action that can make calculation succeed. -
-     * `dependency_failure`: Retry after the dependent service recovers. - `timeout`: Retry after
-     * the timed-out dependency recovers. - `malformed_response`: Fix the callback response so it
-     * matches the documented response schema, then retry. - `pricing_failure`: Fix the method
-     * pricing configuration or matching rate, then retry. - `schedule_failure`: Fix the method
-     * schedule, timezone, or requested window, then retry. - `geography_failure`: Fix the
-     * destination, origin, or geographic configuration, then retry. - `routing_failure`: Fix
-     * inventory routing or origin assignment, then retry. - `address_verification_failed`: Correct
-     * the address fields rejected by verification, then retry. - `address_could_not_be_verified`:
-     * Confirm or correct the address, or retry when address verification is available. Value enum:
-     * "dependency_failure", "timeout", "malformed_response", "pricing_failure",
-     * "schedule_failure", "geography_failure", "routing_failure", "address_verification_failed",
-     * "address_could_not_be_verified".
-     */
-    "failure_category"?: "dependency_failure"
-        | "timeout"
-        | "malformed_response"
-        | "pricing_failure"
-        | "schedule_failure"
-        | "geography_failure"
-        | "routing_failure"
-        | "address_verification_failed"
-        | "address_could_not_be_verified"
-        | (string & {});
-    /**
-     * Your private reference for this rate, up to 500 characters, with no leading or trailing
-     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
-     * 1. maxLength: 500.
-     */
-    "merchant_reference"?: string;
-    /**
-     * Delivery windows the buyer can choose from. Send either `offered_windows` or both
-     * `window_start_at` and `window_end_at` with type `available`. [] (Value): {@link
-     * DeliveryWindowRequest}. A delivery window you supply in a caller-supplied delivery outcome,
-     * with its time range, price, and the last moment a buyer can choose it.
-     */
-    "offered_windows"?: Array<DeliveryWindowRequest>;
-    /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
-    "retryable"?: boolean;
-    /**
-     * Last moment a delivery selection can lock this rate for payment. It must be at or after
-     * expires_at. Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "selection_guarantee_expires_at"?: string;
-    /** Buyer-visible service level of the rate. Send it with type `available`. minLength: 1. */
-    "service_level"?: string;
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "available", "unavailable", "cannot_calculate".
-     */
-    "type": "available" | "unavailable" | "cannot_calculate" | (string & {});
-    /**
-     * Why the method is unavailable and the action that can make it eligible. -
-     * `destination_not_served`: Use a destination covered by this method or choose another method.
-     * - `pickup_unavailable`: Choose an available pickup method or location. -
-     * `no_window_available`: Choose another offered window or a method with availability for the
-     * requested time. - `eligibility_no_match`: Inspect eligibility_mismatches, then change the
-     * relevant buyer facts or method eligibility rule. - `pricing_unavailable`: Add or activate a
-     * matching rate, or provide the required caller-supplied price. - `inventory_unavailable`: The
-     * origin or pickup location cannot supply the requested inventory. Reduce the quantity,
-     * replenish inventory, or choose another origin or method. Value enum:
-     * "destination_not_served", "pickup_unavailable", "no_window_available",
-     * "eligibility_no_match", "pricing_unavailable", "inventory_unavailable".
-     */
-    "unavailable_reason"?: "destination_not_served"
-        | "pickup_unavailable"
-        | "no_window_available"
-        | "eligibility_no_match"
-        | "pricing_unavailable"
-        | "inventory_unavailable"
-        | (string & {});
-    /**
-     * End of the delivery window for this rate. When present, send it with window_start_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_end_at"?: string;
-    /**
-     * Start of the delivery window for this rate. When present, send it with window_end_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_start_at"?: string;
-})
-    & ((Exclude<CallerSuppliedDeliveryOutcomeRequestAvailable & object, readonly unknown[]>)
-    | (Exclude<CallerSuppliedDeliveryOutcomeRequestUnavailable & object, readonly unknown[]>)
-    | (Exclude<CallerSuppliedDeliveryOutcomeRequestCannotCalculate & object, readonly unknown[]>)
-    | (Record<string, unknown>));
-/** The `available` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
-export type CallerSuppliedDeliveryOutcomeRequestAvailable = ({
-    /**
-     * Price of the delivery. Send it with type `available`. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Last moment this rate can be offered in the quote. It must be later than the evaluation time
-     * plus the method's minimum_option_lifetime_seconds and no later than the quote's expires_at.
-     * Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /**
-     * Your private reference for this rate, up to 500 characters, with no leading or trailing
-     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
-     * 1. maxLength: 500.
-     */
-    "merchant_reference"?: string;
-    /**
-     * Delivery windows the buyer can choose from. Send either `offered_windows` or both
-     * `window_start_at` and `window_end_at` with type `available`. [] (Value): {@link
-     * DeliveryWindowRequest}. A delivery window you supply in a caller-supplied delivery outcome,
-     * with its time range, price, and the last moment a buyer can choose it.
-     */
-    "offered_windows"?: Array<DeliveryWindowRequest>;
-    /**
-     * Last moment a delivery selection can lock this rate for payment. It must be at or after
-     * expires_at. Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "selection_guarantee_expires_at": string;
-    /** Buyer-visible service level of the rate. Send it with type `available`. minLength: 1. */
-    "service_level"?: string;
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "available".
-     */
-    "type": "available" | (string & {});
-    /**
-     * End of the delivery window for this rate. When present, send it with window_start_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_end_at"?: string;
-    /**
-     * Start of the delivery window for this rate. When present, send it with window_end_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_start_at"?: string;
-})
-    & (({
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "available".
-     */
-    "type": "available" | (string & {});
-    /**
-     * Price of the delivery. Send it with type `available`. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValue;
-    /**
-     * Last moment this rate can be offered in the quote. It must be later than the evaluation time
-     * plus the method's minimum_option_lifetime_seconds and no later than the quote's expires_at.
-     * Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string;
-    /**
-     * Last moment a delivery selection can lock this rate for payment. It must be at or after
-     * expires_at. Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "selection_guarantee_expires_at": string;
-})
-    & (({
-    /**
-     * Start of the delivery window for this rate. When present, send it with window_end_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_start_at": string;
-    /**
-     * End of the delivery window for this rate. When present, send it with window_start_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_end_at": string;
-})
-    | ({
-    /**
-     * Delivery windows the buyer can choose from. Send either `offered_windows` or both
-     * `window_start_at` and `window_end_at` with type `available`. minItems: 1.
-     */
-    "offered_windows": unknown;
-})
-    | (Record<string, unknown>)));
-/** The `available` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
-export type CallerSuppliedDeliveryOutcomeRequestAvailableInput = ({
-    /**
-     * Price of the delivery. Send it with type `available`. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValueInput;
-    /**
-     * Last moment this rate can be offered in the quote. It must be later than the evaluation time
-     * plus the method's minimum_option_lifetime_seconds and no later than the quote's expires_at.
-     * Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | globalThis.Date;
-    /**
-     * Your private reference for this rate, up to 500 characters, with no leading or trailing
-     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
-     * 1. maxLength: 500.
-     */
-    "merchant_reference"?: string;
-    /**
-     * Delivery windows the buyer can choose from. Send either `offered_windows` or both
-     * `window_start_at` and `window_end_at` with type `available`. [] (Value): {@link
-     * DeliveryWindowRequestInput}. A delivery window you supply in a caller-supplied delivery
-     * outcome, with its time range, price, and the last moment a buyer can choose it.
-     */
-    "offered_windows"?: Array<DeliveryWindowRequestInput>;
-    /**
-     * Last moment a delivery selection can lock this rate for payment. It must be at or after
-     * expires_at. Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "selection_guarantee_expires_at": string | globalThis.Date;
-    /** Buyer-visible service level of the rate. Send it with type `available`. minLength: 1. */
-    "service_level"?: string;
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "available".
-     */
-    "type": "available";
-    /**
-     * End of the delivery window for this rate. When present, send it with window_start_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_end_at"?: string | globalThis.Date;
-    /**
-     * Start of the delivery window for this rate. When present, send it with window_end_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_start_at"?: string | globalThis.Date;
-})
-    & (({
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "available".
-     */
-    "type": "available";
-    /**
-     * Price of the delivery. Send it with type `available`. Monetary amount represented as integer
-     * minor units plus an ISO 4217 currency code.
-     */
-    "amount_money": MoneyValueInput;
-    /**
-     * Last moment this rate can be offered in the quote. It must be later than the evaluation time
-     * plus the method's minimum_option_lifetime_seconds and no later than the quote's expires_at.
-     * Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "expires_at": string | globalThis.Date;
-    /**
-     * Last moment a delivery selection can lock this rate for payment. It must be at or after
-     * expires_at. Send it with type available. Format: date-time. minLength: 1. Example:
-     * "2026-08-02T16:00:00Z".
-     */
-    "selection_guarantee_expires_at": string | globalThis.Date;
-})
-    & (({
-    /**
-     * Start of the delivery window for this rate. When present, send it with window_end_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_start_at": string | globalThis.Date;
-    /**
-     * End of the delivery window for this rate. When present, send it with window_start_at,
-     * including when offered_windows is supplied. Send it only with type available. Format:
-     * date-time. minLength: 1. Example: "2026-08-02T16:00:00Z".
-     */
-    "window_end_at": string | globalThis.Date;
-})
-    | ({
-    /**
-     * Delivery windows the buyer can choose from. Send either `offered_windows` or both
-     * `window_start_at` and `window_end_at` with type `available`. minItems: 1.
-     */
-    "offered_windows": unknown;
-}))
-    & (({
-    "unavailable_reason"?: never;
-})
-    & ({
-    "failure_category"?: never;
-})
-    & ({
-    "retryable"?: never;
-})));
-/** The `cannot_calculate` variant of `CallerSuppliedDeliveryOutcomeRequest`. */
-export type CallerSuppliedDeliveryOutcomeRequestCannotCalculate = ({
-    /**
-     * Why Flint could not calculate the method and the action that can make calculation succeed. -
-     * `dependency_failure`: Retry after the dependent service recovers. - `timeout`: Retry after
-     * the timed-out dependency recovers. - `malformed_response`: Fix the callback response so it
-     * matches the documented response schema, then retry. - `pricing_failure`: Fix the method
-     * pricing configuration or matching rate, then retry. - `schedule_failure`: Fix the method
-     * schedule, timezone, or requested window, then retry. - `geography_failure`: Fix the
-     * destination, origin, or geographic configuration, then retry. - `routing_failure`: Fix
-     * inventory routing or origin assignment, then retry. - `address_verification_failed`: Correct
-     * the address fields rejected by verification, then retry. - `address_could_not_be_verified`:
-     * Confirm or correct the address, or retry when address verification is available. Value enum:
-     * "dependency_failure", "timeout", "malformed_response", "pricing_failure",
-     * "schedule_failure", "geography_failure", "routing_failure", "address_verification_failed",
-     * "address_could_not_be_verified".
-     */
-    "failure_category": "dependency_failure"
-        | "timeout"
-        | "malformed_response"
-        | "pricing_failure"
-        | "schedule_failure"
-        | "geography_failure"
-        | "routing_failure"
-        | "address_verification_failed"
-        | "address_could_not_be_verified"
-        | (string & {});
-    /**
-     * Your private reference for this rate, up to 500 characters, with no leading or trailing
-     * spaces. Flint stores it with the buyer's selection and never shows it to buyers. minLength:
-     * 1. maxLength: 500.
-     */
-    "merchant_reference"?: string;
-    /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
-    "retryable": boolean;
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "cannot_calculate".
-     */
-    "type": "cannot_calculate" | (string & {});
-})
-    & (({
-    /**
-     * Whether the method has a rate, is unavailable, or could not be priced. Value enum:
-     * "cannot_calculate".
-     */
-    "type": "cannot_calculate" | (string & {});
-    /**
-     * Why Flint could not calculate the method and the action that can make calculation succeed. -
-     * `dependency_failure`: Retry after the dependent service recovers. - `timeout`: Retry after
-     * the timed-out dependency recovers. - `malformed_response`: Fix the callback response so it
-     * matches the documented response schema, then retry. - `pricing_failure`: Fix the method
-     * pricing configuration or matching rate, then retry. - `schedule_failure`: Fix the method
-     * schedule, timezone, or requested window, then retry. - `geography_failure`: Fix the
-     * destination, origin, or geographic configuration, then retry. - `routing_failure`: Fix
-     * inventory routing or origin assignment, then retry. - `address_verification_failed`: Correct
-     * the address fields rejected by verification, then retry. - `address_could_not_be_verified`:
-     * Confirm or correct the address, or retry when address verification is available. Value enum:
-     * "dependency_failure", "timeout", "malformed_response", "pricing_failure",
-     * "schedule_failure", "geography_failure", "routing_failure", "address_verification_failed",
-     * "address_could_not_be_verified".
-     */
-    "failure_category": "dependency_failure"
-        | "timeout"
-        | "malformed_response"
-        | "pricing_failure"
-        | "schedule_failure"
-        | "geography_failure"
-        | "routing_failure"
-        | "address_verification_failed"
-        | "address_could_not_be_verified"
-        | (string & {});
-    /** Whether trying again later can succeed. Send it with type `cannot_calculate`. */
-    "retryable": boolean;
-}));

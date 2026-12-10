@@ -404,15 +404,5 @@ anyOf variant 2.
 
 ### PaymentSplitCanceledEvent.data fields 1.previous_attributes.version
 
-### PaymentSplitCanceledEvent.data fields 1.previous_attributes.version variant 1
-
-anyOf variant 1: Persisted version of this resource's owned state. Expanded resources and external observations can change independently..
-
-- Value shape: integer. Persisted version of this resource's owned state. Expanded resources and external observations can change independently. Persisted version of this resource's owned state. Expanded resources and external observations can change independently. Format: `uint64`. minimum: `1`. 
-
-### PaymentSplitCanceledEvent.data fields 1.previous_attributes.version variant 2
-
-anyOf variant 2.
-
-- Value shape: null. Persisted version of this resource's owned state. Expanded resources and external observations can change independently. 
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.payment_intents variant 1.[] fields 1.version](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributespayment_intents-variant-1-fields-1version).
 

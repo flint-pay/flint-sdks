@@ -1,11 +1,11 @@
-import { d898 as c0 } from '../descriptors/data/49.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9352 as c1, d9353 as c2, d9354 as c3, d9355 as c4, d9356 as c5, d9357 as c6, d9358 as c7, d9359 as c8, d9360 as c9 } from '../descriptors/data/429.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d9361 as c10, d9362 as c11, d9363 as c12, d9364 as c13, d9365 as c14, d9366 as c15, d9367 as c16, d9368 as c17 } from '../descriptors/data/430.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
-import { d898 as d898 } from '../descriptors/data/49.js?sdk=f47eab873dc35a2bcd2e384eb5054b0a47a80db0745757dbaad0a1270b2e1645';
+import { d918 as c0 } from '../descriptors/data/51.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9680 as c1, d9681 as c2, d9682 as c3, d9683 as c4, d9684 as c5, d9685 as c6, d9686 as c7, d9687 as c8, d9688 as c9, d9689 as c10, d9690 as c11, d9691 as c12, d9692 as c13 } from '../descriptors/data/445.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d9693 as c14, d9694 as c15, d9695 as c16, d9696 as c17 } from '../descriptors/data/446.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
+import { d918 as d918 } from '../descriptors/data/51.js?sdk=fa43ac0ad1a9d4e145584fafeccbb4d0d57b36932c02b6280e53b67555b00a94';
 import { lazyCodec, preparedCodec } from '../descriptor-source.js';
-const read = d898;
+const read = d918;
 let prepared;
-function codec() { return prepared ??= preparedCodec(read(), {["GiftCardFundingSourceRequest"]:c0(),["SharedCodec433"]:c1(),["SharedCodec434"]:c2(),["SharedCodec435"]:c3(),["SharedCodec436"]:c4(),["SharedCodec437"]:c5(),["SharedCodec438"]:c6(),["SharedCodec439"]:c7(),["SharedCodec440"]:c8(),["SharedCodec441"]:c9(),["SharedCodec442"]:c10(),["SharedCodec443"]:c11(),["SharedCodec444"]:c12(),["SharedCodec445"]:c13(),["SharedCodec446"]:c14(),["SharedCodec447"]:c15(),["SharedCodec448"]:c16(),["SharedCodec449"]:c17()}); }
+function codec() { return prepared ??= preparedCodec(read(), {["GiftCardFundingSourceRequest"]:c0(),["SharedCodec456"]:c1(),["SharedCodec457"]:c2(),["SharedCodec458"]:c3(),["SharedCodec459"]:c4(),["SharedCodec460"]:c5(),["SharedCodec461"]:c6(),["SharedCodec462"]:c7(),["SharedCodec463"]:c8(),["SharedCodec464"]:c9(),["SharedCodec465"]:c10(),["SharedCodec466"]:c11(),["SharedCodec467"]:c12(),["SharedCodec468"]:c13(),["SharedCodec469"]:c14(),["SharedCodec470"]:c15(),["SharedCodec471"]:c16(),["SharedCodec472"]:c17()}); }
 export { codec as _validate };
 import { modelFromCodec } from '../runtime.js';
 export function makeGiftCardFundingSourceRequest(value) { return modelFromCodec(value, {...codec(), constraints: true}); }

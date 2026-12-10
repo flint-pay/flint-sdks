@@ -10,5 +10,5 @@ Request input.
 | --- | --- | --- | --- |
 | `accent_color` | Optional | string or null | Send null to clear it. minLength: `1`. maxLength: `50`. |
 | `primary_color` | Optional | string or null | Send null to clear it. minLength: `1`. maxLength: `50`. |
-| `title` | Optional | string or null | Send null to clear it. minLength: `1`. maxLength: `255`. |
+| `title` | Optional | string or null | Title shown in place of the merchant’s business name. Use one line without line breaks, tabs, invisible control characters, links, phone numbers, email addresses, an @ sign, or angle brackets. Choose a name distinct from Flint Pay and its teams, including look-alike spellings. Send null to clear it. minLength: `1`. maxLength: `255`. |
 

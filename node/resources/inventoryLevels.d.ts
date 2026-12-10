@@ -8,8 +8,8 @@ import type {
     InventoryLevelsListParams,
     InventoryLevelsUpdateParams
 } from '../declarations/types-34.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -30,21 +30,21 @@ export type {
     InventoryLevelResponse,
     InventoryLevelsListParams,
     InventoryLevelListResponse,
-    InventoryLevelsUpdateParams
+    InventoryLevelsUpdateParams,
+    InventoryItem
 } from '../declarations/types-34.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { AuthMode, BackorderPolicy } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { InventoryItem } from '../declarations/types-33.js';
-export type { MetadataMap } from '../declarations/types-45.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { UpdateInventoryLevelRequestInput, UpdateInventoryLevelRequest } from '../declarations/types-79.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeUpdateInventoryLevelRequest } from '../declarations/types-98.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { MetadataMap, MoneyValue } from '../declarations/types-48.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { UpdateInventoryLevelRequestInput, UpdateInventoryLevelRequest } from '../declarations/types-82.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
+export { makeUpdateInventoryLevelRequest } from '../declarations/types-101.js';
 export interface InventoryLevelsResource {
     /**
  * Retrieve an inventory level's current quantities and version by ID.

@@ -12,7 +12,7 @@ Request input.
 | --- | --- | --- | --- |
 | `api_version` | Required | string | API version used to render this delivery attempt. The older of the event version and the endpoint version when the attempt runs, with default resolved to the merchant pin. Format: `date`. Example: `"2026-08-02"`. |
 | `created_at` | Required | string | When Flint recorded the event. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
-| `data` | Required | object | The resource snapshot recorded for this event and rendered at the delivery API version. `data`: [field definitions](../models/InvoiceCreatedInstalledMerchantsEventInput.md#invoicecreatedinstalledmerchantseventinputdata). |
+| `data` | Required | object | The resource snapshot recorded for this event and rendered at the delivery API version. `data`: [field definitions](../models/InvoiceLateFeeDueInstalledMerchantsEventInput.md#invoicelatefeedueinstalledmerchantseventinputdata). |
 | `event_source` | Required | string | The origin of the event. Selects the webhook envelope and the fields in source. Values: `"merchant"`. |
 | `event_type` | Required | string | The resource change or condition this event announces. Values: `"invoice.overdue"`. |
 | `merchant_id` | Required | string | ID of the merchant this resource belongs to. Example: `"mer_01KEZF7C00KPYH1DDFPCCX3B6E"`. |
@@ -25,7 +25,7 @@ Request input.
 
 ### InvoiceOverdueMerchantEventInput.data
 
-Field definitions: [InvoiceCreatedInstalledMerchantsEventInput.data](../models/InvoiceCreatedInstalledMerchantsEventInput.md#invoicecreatedinstalledmerchantseventinputdata).
+Field definitions: [InvoiceLateFeeDueInstalledMerchantsEventInput.data](../models/InvoiceLateFeeDueInstalledMerchantsEventInput.md#invoicelatefeedueinstalledmerchantseventinputdata).
 
 ### InvoiceOverdueMerchantEventInput.request
 

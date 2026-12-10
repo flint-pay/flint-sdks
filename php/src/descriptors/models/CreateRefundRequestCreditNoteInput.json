@@ -1,1 +1,1 @@
-{"shared":"CreateRefundRequestCreditNote","dependencies":["CreateRefundRequestCreditNote","MetadataRequest","MoneyValue","SharedCodec562","SharedCodec563"]}
+{"shared":"CreateRefundRequestCreditNote","dependencies":["CreateRefundRequestCreditNote","MetadataRequest","MoneyValue","SharedCodec585","SharedCodec586"]}

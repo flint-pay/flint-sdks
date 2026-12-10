@@ -64,7 +64,7 @@ final class DeliveryRateEvaluationRequestInput extends Model {
      */
     public function getDeliveryFeasibilityPlanFingerprint(): string { return $this->get('delivery_feasibility_plan_fingerprint'); }
     public function hasDeliveryFeasibilityPlanFingerprint(): bool { return $this->has('delivery_feasibility_plan_fingerprint'); }
-    /** When the quote expires, in RFC 3339 format truncated to whole seconds. Every expires_at in the response must be no later than this. It is up to 15 minutes after evaluated_at, or just under 5 minutes for a cart with tracked inventory. Format: date-time. Example: "2026-08-02T16:00:00Z".
+    /** When the quote expires, in RFC 3339 format truncated to whole seconds. Every expires_at in the response must be no later than this. It is up to 15 minutes after evaluated_at. For a cart with tracked inventory and no calculated pricing method, the quote lasts up to 5 minutes. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface
      * @throws SdkError When delivery_quote_expires_at is omitted; use hasDeliveryQuoteExpiresAt() or valueOrDefault().
      */

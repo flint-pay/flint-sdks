@@ -4,9 +4,9 @@
 
 The affected public resource without expansions, client authority fields, or fields computed for an individual caller.
 
-The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`.
+The resource snapshot, without expansions. Webhooks omit these fields: `buyer_actions`, `active_payment_attempt`, `payment_collection`, `setup_collection`, `invoice`, `loyalty`.
 
 Response model.
 
-Fields, types, descriptions and enum values: [OrderClosedMerchantEventDataObject](../models/OrderClosedMerchantEventDataObject.md#orderclosedmerchanteventdataobject).
+Fields, types, descriptions and enum values: [OrderPlacedOnAccountEventDataObject](../models/OrderPlacedOnAccountEventDataObject.md#orderplacedonaccounteventdataobject).
 

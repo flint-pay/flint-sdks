@@ -16,7 +16,7 @@ Response model.
 | `resend_of_notification_id` | Optional | string | ID of the earlier notification this one sends again. |
 | `sent_at` | Optional | string | RFC3339 timestamp. Format: `date-time`. |
 | `status` | Required | string | Where sending the notification stands. Read `delivery` for the attempts and email events behind it. Values: `"scheduled"`, `"pending"`, `"sent"`, `"failed"`, `"unconfirmed"`, `"canceled"`. |
-| `status_reason` | Required | string or null | Why the notification has its current status. credential_rotated means code rotation canceled an unsent notification for the previous code. Null when no reason applies. Values: `"credential_rotated"`, `null`. |
+| `status_reason` | Required | string or null | Why the notification has its current status. credential_rotated means code rotation canceled an unsent notification for the previous code. merchant_not_ready means Flint canceled the email because the merchant's account couldn't send live email to buyers when it was due. Null when no reason applies. Values: `"credential_rotated"`, `"merchant_not_ready"`, `null`. |
 | `supported_actions` | Required | Array of string | Lifecycle actions accepted for this notification's stored state, independent of the caller's credentials. Empty when none are available. Items values: `"cancel"`. |
 | `updated_at` | Required | string | RFC3339 timestamp. Format: `date-time`. |
 | `version` | Required | integer | Current version of this resource's owned state. Send it as `expected_version` when changing the resource to reject a stale write. Format: `int64`. |

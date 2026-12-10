@@ -123,7 +123,7 @@ Declared alternatives: [MerchantReadinessUpdatedMerchantEventDataPreviousAttribu
 
 ### MerchantReadinessUpdatedMerchantEvent.data fields 1.previous_attributes.metadata
 
-Declared alternatives: [CheckoutSessionClosedMerchantEventDataPreviousAttributes.metadata](../models/CheckoutSessionClosedMerchantEventDataPreviousAttributes.md#checkoutsessionclosedmerchanteventdatapreviousattributesmetadata).
+Declared alternatives: [CheckoutSessionPlacedEvent.data fields 1.previous_attributes.metadata](../models/CheckoutSessionPlacedEvent.md#checkoutsessionplacedeventdata-fields-1previous_attributesmetadata).
 
 ### MerchantReadinessUpdatedMerchantEvent.data fields 1.previous_attributes.phone
 

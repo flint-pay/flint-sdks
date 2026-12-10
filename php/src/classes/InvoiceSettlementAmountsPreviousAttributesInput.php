@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
+ * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $billed_total_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $credited_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $currently_due_money
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $late_fee_money
@@ -12,8 +13,14 @@ namespace Flint;
  * @property-read MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $written_off_money
  * Presence-aware input; omitted fields throw when accessed. */
 final class InvoiceSettlementAmountsPreviousAttributesInput extends Model {
-    /** @param array{'credited_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'currently_due_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'late_fee_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'net_collected_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'outstanding_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'paid_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'refunded_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'written_off_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
+    /** @param array{'billed_total_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'credited_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'currently_due_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'late_fee_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'net_collected_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'outstanding_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'paid_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'refunded_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'written_off_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('InvoiceSettlementAmountsPreviousAttributesInput')); }
+    /** The invoice price plus late fees after waivers, before payments, allocated credit notes, or write-offs. Use outstanding_money for the remaining balance. Older webhook events may omit this field. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
+     * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
+     * @throws SdkError When billed_total_money is omitted; use hasBilledTotalMoney() or valueOrDefault().
+     */
+    public function getBilledTotalMoney(): mixed { return $this->get('billed_total_money'); }
+    public function hasBilledTotalMoney(): bool { return $this->has('billed_total_money'); }
     /** Credit note credit allocated to this invoice, minus reversed allocations. Unallocated credit is not included. anyOf[1] (Value): {@see MoneyValuePreviousAttributesInput}. anyOf[2] (Value): null.
      * @return MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null
      * @throws SdkError When credited_money is omitted; use hasCreditedMoney() or valueOrDefault().

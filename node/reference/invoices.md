@@ -149,7 +149,7 @@ const result = await client.invoices.collect("inv_01KEZF7C00A5GEBMWHEAJFSAR4", u
 
 ### invoices.create
 
-Creates an invoice draft from exactly one source: order_id for an order-backed invoice, or quick_pay for an invoice with a new backing order. Include issue to issue it immediately, using merchant_default delivery when issue is empty. An idempotency key is required for every request because issuing an automatic-collection invoice can charge the buyer. Replays preserve the original invoice result and recover its current public_url only within 24 hours of the original request; later replays omit public_url. Use GET /v1/invoices/{invoice_id} for the current invoice. If Flint returns IDEMPOTENCY_RECOVERY_REQUIRED, look up the original with GET /v1/invoices?idempotency_key={key}. Send the create again under a new key only after confirming it created no invoice, and contact Flint support with the request_id if you can't tell.
+Creates an invoice draft from exactly one source: order_id for an order-backed invoice, or quick_pay for an invoice with a new backing order. Remove any loyalty reward from an existing order before creating an invoice from it. Include issue to issue it immediately, using merchant_default delivery when issue is empty. Issuing in live mode requires the merchant to be able to accept payments. An idempotency key is required for every request because issuing an automatic-collection invoice can charge the buyer. Replays preserve the original invoice result and recover its current public_url only within 24 hours of the original request; later replays omit public_url. Use GET /v1/invoices/{invoice_id} for the current invoice. If Flint returns IDEMPOTENCY_RECOVERY_REQUIRED, look up the original with GET /v1/invoices?idempotency_key={key}. Send the create again under a new key only after confirming it created no invoice, and contact Flint support with the request_id if you can't tell.
 
 `POST /v1/invoices`
 
@@ -185,7 +185,7 @@ Body model: [CreateInvoiceRequestInput](../models/CreateInvoiceRequest.md#create
 | `recipient_email` | Optional | string or null | Where Flint emails the invoice and its reminders. Defaults to the linked customer's email when omitted at creation. Send null to leave it unset at creation; PATCH null clears it. Required at issue when delivery resolves to email, and when you schedule the issue. minLength: `1`. |
 | `reference` | Optional | string | Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase order number in po_number instead. minLength: `1`. maxLength: `255`. |
 | `remit_to_address` | Optional | [AddressRequestInput](../models/AddressRequest.md#addressrequest) | Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice settings remit-to address. A complete postal address. State and postal_code are required for US addresses and optional for other countries. Send null or omit line2, state, and postal_code when the address has none. |
-| `schedule_entries` | Optional | Array of [InvoiceScheduleEntryWriteInput](../models/InvoiceScheduleEntryWrite.md#invoicescheduleentrywrite) | Complete draft payment schedule with at most 14 entries. Validation errors identify the entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain surrounding whitespace. Omission preserves the current or default schedule; [] clears the authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent edits. maxItems: `14`. |
+| `schedule_entries` | Optional | Array of [InvoiceScheduleEntryWriteInput](../models/InvoiceScheduleEntryWrite.md#invoicescheduleentrywrite) | Complete draft payment schedule with at most 14 entries. With buyer_initiated or automatic collection, each schedule entry, including the final balance, must resolve to at least the card payment minimum for the invoice currency (USD 0.50 for USD invoices). External collection allows smaller positive entries. Validation errors identify the entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain surrounding whitespace. Omission preserves the current or default schedule; [] clears the authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent edits. maxItems: `14`. |
 | `scheduled_issue_at` | Optional | string or null | When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A scheduled issue delivers by email, so the draft needs recipient_email. Cannot be combined with issue. null is the same as omitting it. Format: `date-time`. minLength: `1`. |
 | `service_date` | Optional | string | The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion. Format: `date`. minLength: `1`. |
 | `type` | Required | string | Selects the type branch. Values: `"order"`, `"quick_pay"`. |
@@ -611,7 +611,7 @@ const result = await client.invoices.getPDF("inv_01KEZF7C00A5GEBMWHEAJFSAR4", {}
 
 ### invoices.issue
 
-Issues the invoice, creates the buyer-access link, and uses the selected delivery mode. Safe to retry with the same idempotency key.
+Issues the invoice, creates the buyer-access link, and uses the selected delivery mode. Flint revalidates the payment schedule against the final invoice total. With buyer_initiated or automatic collection, each schedule entry, including the final balance, must resolve to at least the card payment minimum for the invoice currency (USD 0.50 for USD invoices). External collection allows smaller positive entries. Remove any loyalty reward from the backing order before issuing its invoice. In live mode, the merchant must be able to accept payments. Safe to retry with the same idempotency key.
 
 `POST /v1/invoices/{invoice_id}/issue`
 
@@ -775,7 +775,7 @@ listActivities(invoice_id: InputValue<string>,
 | `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
 | `sort_direction` | Optional | string | Sort direction. Defaults to desc. Default: `"desc"`. Values: `"asc"`, `"desc"`. |
-| `activity_type` | Optional | Array of string or string | Filter by activity_type. The output-only catch-all other is not accepted. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [29 declared values](#invoiceslistactivities-input-activity_type--values). Values: [29 declared values](#invoiceslistactivities-input-activity_type--values). |
+| `activity_type` | Optional | Array of string or string | Filter by activity_type. The output-only catch-all other is not accepted. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: [30 declared values](#invoiceslistactivities-input-activity_type--values). Values: [30 declared values](#invoiceslistactivities-input-activity_type--values). |
 | `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
 | `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
@@ -811,6 +811,7 @@ listActivities(invoice_id: InputValue<string>,
 - `"payment_returned"`
 - `"reopened"`
 - `"credit_note_allocated"`
+- `"credit_note_allocation_reversed"`
 
 #### Response
 
@@ -1086,7 +1087,7 @@ const result = await client.invoices.listPaymentAttempts("inv_01KEZF7C00A5GEBMWH
 
 ### invoices.markUncollectible
 
-Closes the outstanding balance as a write-off and releases the order's invoice collection authority. Safe to retry with the same idempotency key.
+Closes the outstanding balance as a write-off and releases the order's invoice collection authority. Safe to retry with the same idempotency key. Refused with RESOURCE_IN_USE while the invoice's order has an open fulfillment. Completed, canceled, failed and no_show fulfillments are terminal.
 
 `POST /v1/invoices/{invoice_id}/mark-uncollectible`
 
@@ -1278,7 +1279,7 @@ const result = await client.invoices.reverseManualPayment("inv_01KEZF7C00A5GEBMW
 
 ### invoices.sendReminder
 
-Attempts a reminder email for an already issued collectible invoice. Safe to retry with the same idempotency key. Accepts an empty body or {}.
+Attempts a reminder email for an already issued collectible invoice. In live mode, the merchant must be able to accept payments. Safe to retry with the same idempotency key. Accepts an empty body or {}.
 
 `POST /v1/invoices/{invoice_id}/send-reminder`
 
@@ -1369,7 +1370,7 @@ Body model: [UpdateInvoiceRequestInput](../models/UpdateInvoiceRequest.md#update
 | `reference` | Optional | string or null | Your reference for the invoice, printed on the invoice and PDF. Put the buyer's purchase order number in po_number instead. Send null to clear it. minLength: `1`. maxLength: `255`. |
 | `reminders_paused` | Optional | boolean | Pauses (true) or resumes (false) the automatic reminder cadence. Accepted only on an open or partially paid invoice with a balance remaining, alone or with expected_version and platform_fee_rule. While paused, manual send-reminder calls still work, and invoice.overdue and invoice.late_fee_due still fire. On resume, reminder times that passed while paused do not fire. Sending the current value succeeds without changing the invoice. |
 | `remit_to_address` | Optional | [AddressRequestInput](../models/AddressRequest.md#addressrequest) | Where the buyer sends offline payments, printed on the invoice. Omit it to use the invoice settings remit-to address. A complete postal address. State and postal_code are required for US addresses and optional for other countries. Send null or omit line2, state, and postal_code when the address has none. |
-| `schedule_entries` | Optional | Array of [InvoiceScheduleEntryWriteInput](../models/InvoiceScheduleEntryWrite.md#invoicescheduleentrywrite) | Complete draft payment schedule with at most 14 entries. Validation errors identify the entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain surrounding whitespace. Omission preserves the current or default schedule; [] clears the authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent edits. maxItems: `14`. |
+| `schedule_entries` | Optional | Array of [InvoiceScheduleEntryWriteInput](../models/InvoiceScheduleEntryWrite.md#invoicescheduleentrywrite) | Complete draft payment schedule with at most 14 entries. With buyer_initiated or automatic collection, each schedule entry, including the final balance, must resolve to at least the card payment minimum for the invoice currency (USD 0.50 for USD invoices). External collection allows smaller positive entries. Validation errors identify the entry by index, such as schedule_entries[3].kind. Enum values are case-sensitive and must not contain surrounding whitespace. Omission preserves the current or default schedule; [] clears the authored schedule. Null is not accepted. On PATCH, include invoice_schedule_entry_id to retain an entry and expected_version to detect concurrent edits. maxItems: `14`. |
 | `scheduled_issue_at` | Optional | string or null | When Flint issues and delivers this draft, as an RFC 3339 timestamp in the future. A scheduled issue delivers by email, so the draft needs recipient_email. Clearing it cancels the scheduled issue. Send null to clear it. Format: `date-time`. minLength: `1`. |
 | `service_date` | Optional | string or null | The calendar date of the billed service, in YYYY-MM-DD format. The invoice and PDF print it as written, without timezone conversion. Send null to clear it. Format: `date`. minLength: `1`. |
 
@@ -1417,7 +1418,7 @@ const result = await client.invoices.update("inv_01ARZ3NDEKTSV4RRFFQ69G5FAV", {m
 
 ### invoices.void
 
-Voids a draft, open, or fully refunded partially paid invoice and releases its collection authority, stopping future automatic collection and reminders. For a Quick Pay invoice, also closes the order with closed_reason invoice_voided only when it is open with no retained payment and no fulfillment. Otherwise the order is unchanged. An invoice with an issued credit note against it cannot be voided until that credit note is voided.
+Voids a draft, open, or fully refunded partially paid invoice and releases its collection authority, stopping future automatic collection and reminders. For a Quick Pay invoice, also closes the order with closed_reason invoice_voided when the order is open, collection has never completed, no payment is retained, and no fulfillment exists. The closed order has no outstanding balance. Otherwise the order is unchanged. An invoice with an issued credit note against it cannot be voided until that credit note is voided. Refused with RESOURCE_IN_USE while the invoice's order has an open fulfillment. Completed, canceled, failed and no_show fulfillments are terminal.
 
 `POST /v1/invoices/{invoice_id}/void`
 

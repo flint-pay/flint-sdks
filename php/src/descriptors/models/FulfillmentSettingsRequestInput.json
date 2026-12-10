@@ -1,1 +1,1 @@
-{"shared":"FulfillmentSettingsRequest","dependencies":["FulfillmentSettingsRequest"]}
+{"shared":"FulfillmentSettingsRequest","dependencies":["AutomaticShipmentCompletionSettingsRequest","FulfillmentSettingsRequest"]}

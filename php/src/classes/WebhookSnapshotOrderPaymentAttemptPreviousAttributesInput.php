@@ -13,6 +13,7 @@ namespace Flint;
  * @property-read string|null $order_payment_attempt_id
  * @property-read list<PaymentAttemptPaymentIntentPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null $payment_intents
  * @property-read OrderPaymentAttemptPaymentMethodSavePreviousAttributesInput|array<array-key, mixed>|\stdClass|null $payment_method_save
+ * @property-read string|null $payment_return_status
  * @property-read list<PendingPaymentActionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null $pending_actions
  * @property-read string|\DateTimeInterface|null $started_at
  * @property-read string|null $status
@@ -20,7 +21,7 @@ namespace Flint;
  * @property-read list<string>|null $supported_actions
  * Presence-aware input; omitted fields throw when accessed. */
 final class WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput extends Model {
-    /** @param array{'completed_at'?: string|\DateTimeInterface|null, 'expected_outstanding_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'gift_card_redemptions'?: list<PaymentAttemptGiftCardRedemptionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'idempotency_key'?: string|null, 'is_resumable'?: bool|null, 'last_payment_error'?: PaymentErrorSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'mode'?: string|null, 'order_id'?: string|null, 'order_payment_attempt_id'?: string|null, 'payment_intents'?: list<PaymentAttemptPaymentIntentPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'payment_method_save'?: OrderPaymentAttemptPaymentMethodSavePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'pending_actions'?: list<PendingPaymentActionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'started_at'?: string|\DateTimeInterface|null, 'status'?: string|null, 'status_reason'?: string|null, 'supported_actions'?: list<string>|null, ...}|object $values */
+    /** @param array{'completed_at'?: string|\DateTimeInterface|null, 'expected_outstanding_money'?: MoneyValuePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'gift_card_redemptions'?: list<PaymentAttemptGiftCardRedemptionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'idempotency_key'?: string|null, 'is_resumable'?: bool|null, 'last_payment_error'?: PaymentErrorSummaryPreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'mode'?: string|null, 'order_id'?: string|null, 'order_payment_attempt_id'?: string|null, 'payment_intents'?: list<PaymentAttemptPaymentIntentPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'payment_method_save'?: OrderPaymentAttemptPaymentMethodSavePreviousAttributesInput|array<array-key, mixed>|\stdClass|null, 'payment_return_status'?: string|null, 'pending_actions'?: list<PendingPaymentActionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null, 'started_at'?: string|\DateTimeInterface|null, 'status'?: string|null, 'status_reason'?: string|null, 'supported_actions'?: list<string>|null, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput')); }
     /** RFC3339 timestamp. anyOf[1] (Value): string. RFC3339 timestamp. Format: date-time. Example: "2026-08-02T16:00:00Z". anyOf[2] (Value): null.
      * @return string|\DateTimeInterface|null
@@ -88,6 +89,12 @@ final class WebhookSnapshotOrderPaymentAttemptPreviousAttributesInput extends Mo
      */
     public function getPaymentMethodSave(): mixed { return $this->get('payment_method_save'); }
     public function hasPaymentMethodSave(): bool { return $this->has('payment_method_save'); }
+    /** Current return outcome from Get order payment attempt. Absent when no return is known. Value enum: "pending", "refunded", "authorization_released", "needs_attention", "not_charged". anyOf[1] (Value): string. Current return outcome from Get order payment attempt. Absent when no return is known. Value enum: "pending", "refunded", "authorization_released", "needs_attention", "not_charged". anyOf[2] (Value): null.
+     * @return string|null
+     * @throws SdkError When payment_return_status is omitted; use hasPaymentReturnStatus() or valueOrDefault().
+     */
+    public function getPaymentReturnStatus(): mixed { return $this->get('payment_return_status'); }
+    public function hasPaymentReturnStatus(): bool { return $this->has('payment_return_status'); }
     /** Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. anyOf[1] (Value): Array of {@see PendingPaymentActionPreviousAttributesInput}. Steps the buyer must finish in your client before the attempt can continue, such as authentication. Empty when none is pending. Complete them, then resume the attempt. anyOf[1][] (Value): {@see PendingPaymentActionPreviousAttributesInput}. anyOf[2] (Value): null.
      * @return list<PendingPaymentActionPreviousAttributesInput|array<array-key, mixed>|\stdClass>|null
      * @throws SdkError When pending_actions is omitted; use hasPendingActions() or valueOrDefault().

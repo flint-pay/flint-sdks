@@ -1,1 +1,1 @@
-{"shared":"AnalyticsOverview","dependencies":["AnalyticsOverview","MoneyValue"]}
+{"shared":"AnalyticsOverview","dependencies":["AnalyticsOverview","MoneyValue","SignedMoney"]}

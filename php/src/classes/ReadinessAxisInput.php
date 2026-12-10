@@ -18,7 +18,7 @@ final class ReadinessAxisInput extends Model {
      */
     public function getBlockedSince(): string|\DateTimeInterface|null { return $this->get('blocked_since'); }
     public function hasBlockedSince(): bool { return $this->has('blocked_since'); }
-    /** Steps that move this area toward `ready`. Empty when there is nothing to do. [] (Value): {@see ReadinessActionInput}. A step that moves a merchant capability or readiness axis forward, with the party that must do it (`owner`) and any required fields.
+    /** Steps that move this area toward `ready`. Empty when there is nothing to do. [] (Value): {@see ReadinessActionInput}. A step to advance readiness or complete a recommendation, with the party who takes it (`owner`) and any required fields.
      * @return list<ReadinessActionInput|array<array-key, mixed>|\stdClass>
      * @throws SdkError When next_actions is omitted; use hasNextActions() or valueOrDefault().
      */
@@ -30,7 +30,7 @@ final class ReadinessAxisInput extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
-    /** Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review when Flint pauses payments, payouts, or both for its own review. `null` when no reason applies. Value enum: "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due", "pending_verification", "account_rejected", "disabled_by_platform_policy", "billing_suspended", "platform_review", "processing_not_enabled", "platform_funding_unavailable", "tax_category_required", "service_unavailable", "payment_option_access_not_provisioned", "payment_option_activation_pending", "payment_option_not_in_plan", "payment_option_not_available", "capability_not_active", "payment_account_disconnected", "managed_externally", "business_website_required", "other".
+    /** Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review when Flint pauses payments, payouts, or both for its own review. `null` when no reason applies. Value enum: "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due", "pending_verification", "account_rejected", "disabled_by_platform_policy", "billing_suspended", "platform_review", "processing_not_enabled", "platform_funding_unavailable", "tax_category_required", "service_unavailable", "payment_option_access_not_provisioned", "payment_option_activation_pending", "payment_option_not_in_plan", "payment_option_not_available", "payment_option_declined_by_processor", "capability_not_active", "payment_account_disconnected", "managed_externally", "business_website_required", "other".
      * @return string
      * @throws SdkError When status_reason is omitted; use hasStatusReason() or valueOrDefault().
      */
@@ -42,7 +42,7 @@ final class ReadinessAxisInput extends Model {
      */
     public function getUpcomingBlockAt(): string|\DateTimeInterface|null { return $this->get('upcoming_block_at'); }
     public function hasUpcomingBlockAt(): bool { return $this->has('upcoming_block_at'); }
-    /** The readiness reason expected when a scheduled block takes effect. Omitted when this area is already blocked or no block is expected. Value enum: "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due", "pending_verification", "account_rejected", "disabled_by_platform_policy", "billing_suspended", "platform_review", "processing_not_enabled", "platform_funding_unavailable", "tax_category_required", "service_unavailable", "payment_option_access_not_provisioned", "payment_option_activation_pending", "payment_option_not_in_plan", "payment_option_not_available", "capability_not_active", "payment_account_disconnected", "managed_externally", "business_website_required", "other", null.
+    /** The readiness reason expected when a scheduled block takes effect. Omitted when this area is already blocked or no block is expected. Value enum: "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due", "pending_verification", "account_rejected", "disabled_by_platform_policy", "billing_suspended", "platform_review", "processing_not_enabled", "platform_funding_unavailable", "tax_category_required", "service_unavailable", "payment_option_access_not_provisioned", "payment_option_activation_pending", "payment_option_not_in_plan", "payment_option_not_available", "payment_option_declined_by_processor", "capability_not_active", "payment_account_disconnected", "managed_externally", "business_website_required", "other", null.
      * @return string|null
      * @throws SdkError When upcoming_block_reason is omitted; use hasUpcomingBlockReason() or valueOrDefault().
      */

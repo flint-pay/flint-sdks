@@ -9,7 +9,7 @@ namespace Flint;
 final class MerchantSignupOwnerInput extends Model {
     /** @param array{'email': string, 'first_name': string, 'last_name': string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], false, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('MerchantSignupOwnerInput')); }
-    /** The owner's email address, lowercased, at most 254 characters. Flint emails the code here, and it becomes the new merchant's account email and the owner's Flint login. Send an address the owner gave you, never one on a domain you control.
+    /** The owner's email address, lowercased, at most 254 characters. Flint emails the code here, and it becomes the new merchant's account email and the owner's Flint login. Use the business owner's own address for their signup. To test before Flint approves your app, use an active team member's verified Flint sign-in email.
      * @return string
      * @throws SdkError When email is omitted; use hasEmail() or valueOrDefault().
      */

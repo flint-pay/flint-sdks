@@ -59,14 +59,17 @@ Previous values of changed top-level fields in data.object, at this delivery's A
 | `failed_count` | Optional | integer or null | The number of entries the caller rejected or Flint could not validate or process. `failed_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributesfailed_count). |
 | `import_id` | Optional | string or null | Unique identifier for this import, prefixed `imp_`. `import_id`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributesimport_id). |
 | `import_type` | Optional | string or null | The type of records this import creates. Values: `"customers"`, `"products"`, `"gift_cards"`. `import_type`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributesimport_type). |
+| `kept_count` | Optional | integer or null | The number of records kept in the current or most recent removal run. Zero until removal runs. `kept_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributeskept_count). |
 | `name` | Optional | string or null | The label supplied when this import was created. Null when the caller omitted the label. `name`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributesname). |
 | `pending_count` | Optional | integer or null | The number of entries waiting to be processed. `pending_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributespending_count). |
 | `pending_reason` | Optional | string or null | Why this import is waiting. Present only while pending. Values: `"queued"`, `"approval_required"`. `pending_reason`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributespending_reason). |
 | `pending_value_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | The value of entries still pending. Present on gift card imports. `pending_value_money`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributespending_value_money). |
-| `send_webhook_events` | Optional | boolean or null | Whether to send ordinary events for records created by this import. `send_webhook_events`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributessend_webhook_events). |
+| `removal_status` | Optional | string or null | The state of record removal. Null when removal has not been requested. Values: `"processing"`, `"completed"`, `null`. `removal_status`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributesremoval_status). |
+| `removed_count` | Optional | integer or null | The number of records removed across removal runs. Zero until removal runs. `removed_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributesremoved_count). |
+| `send_webhook_events` | Optional | boolean or null | Whether Flint sends ordinary events for records created or removed by this import. `send_webhook_events`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributessend_webhook_events). |
 | `started_at` | Optional | string or null | RFC3339 timestamp. `started_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
 | `status` | Optional | string or null | The current state of the import. Values: `"draft"`, `"pending"`, `"processing"`, `"completed"`, `"canceled"`, `"expired"`. `status`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributesstatus). |
-| `supported_actions` | Optional | Array of string or null | Actions the current import can take. Items values: `"cancel"`, `"start"`. `supported_actions`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributessupported_actions). |
+| `supported_actions` | Optional | Array of string or null | Actions the current import can take. Items values: `"cancel"`, `"remove_records"`, `"start"`. `supported_actions`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributessupported_actions). |
 | `total_count` | Optional | integer or null | The number of entries added to this import. `total_count`: [declared alternatives](../models/ImportCanceledEvent.md#importcanceledeventdataprevious_attributestotal_count). |
 | `updated_at` | Optional | string or null | RFC3339 timestamp. `updated_at`: [declared alternatives](../models/ApiKeyRevokedEvent.md#apikeyrevokedeventdataprevious_attributescreated_at). |
 
@@ -180,6 +183,20 @@ anyOf variant 2.
 
 - Value shape: null. The type of records this import creates. 
 
+### ImportCanceledEvent.data.previous_attributes.kept_count
+
+### ImportCanceledEvent.data.previous_attributes.kept_count variant 1
+
+anyOf variant 1: The number of records kept in the current or most recent removal run. Zero until removal runs..
+
+- Value shape: integer. The number of records kept in the current or most recent removal run. Zero until removal runs. The number of records kept in the current or most recent removal run. Zero until removal runs. Format: `int32`. 
+
+### ImportCanceledEvent.data.previous_attributes.kept_count variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The number of records kept in the current or most recent removal run. Zero until removal runs. 
+
 ### ImportCanceledEvent.data.previous_attributes.name
 
 ### ImportCanceledEvent.data.previous_attributes.name variant 1
@@ -249,19 +266,47 @@ Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_mon
 
 Declared alternatives: [BalanceTransactionFeeDetailPreviousAttributes.amount_money variant 1.currency](../models/BalanceTransactionFeeDetailPreviousAttributes.md#balancetransactionfeedetailpreviousattributesamount_money-variant-1currency).
 
+### ImportCanceledEvent.data.previous_attributes.removal_status
+
+### ImportCanceledEvent.data.previous_attributes.removal_status variant 1
+
+anyOf variant 1: The state of record removal. Null when removal has not been requested..
+
+- Value shape: string. The state of record removal. Null when removal has not been requested. Values: `"processing"`, `"completed"`, `null`.
+
+### ImportCanceledEvent.data.previous_attributes.removal_status variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The state of record removal. Null when removal has not been requested. 
+
+### ImportCanceledEvent.data.previous_attributes.removed_count
+
+### ImportCanceledEvent.data.previous_attributes.removed_count variant 1
+
+anyOf variant 1: The number of records removed across removal runs. Zero until removal runs..
+
+- Value shape: integer. The number of records removed across removal runs. Zero until removal runs. The number of records removed across removal runs. Zero until removal runs. Format: `int32`. 
+
+### ImportCanceledEvent.data.previous_attributes.removed_count variant 2
+
+anyOf variant 2.
+
+- Value shape: null. The number of records removed across removal runs. Zero until removal runs. 
+
 ### ImportCanceledEvent.data.previous_attributes.send_webhook_events
 
 ### ImportCanceledEvent.data.previous_attributes.send_webhook_events variant 1
 
-anyOf variant 1: Whether to send ordinary events for records created by this import..
+anyOf variant 1: Whether Flint sends ordinary events for records created or removed by this import..
 
-- Value shape: boolean. Whether to send ordinary events for records created by this import. 
+- Value shape: boolean. Whether Flint sends ordinary events for records created or removed by this import. 
 
 ### ImportCanceledEvent.data.previous_attributes.send_webhook_events variant 2
 
 anyOf variant 2.
 
-- Value shape: null. Whether to send ordinary events for records created by this import. 
+- Value shape: null. Whether Flint sends ordinary events for records created or removed by this import. 
 
 ### ImportCanceledEvent.data.previous_attributes.started_at
 
@@ -287,7 +332,7 @@ anyOf variant 2.
 
 anyOf variant 1: Actions the current import can take..
 
-- Value shape: Array of string. Actions the current import can take. Items values: `"cancel"`, `"start"`.
+- Value shape: Array of string. Actions the current import can take. Items values: `"cancel"`, `"remove_records"`, `"start"`.
 
 ### ImportCanceledEvent.data.previous_attributes.supported_actions variant 2
 

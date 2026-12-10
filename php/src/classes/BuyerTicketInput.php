@@ -28,7 +28,7 @@ final class BuyerTicketInput extends Model {
      */
     public function getAttendeeName(): string|null { return $this->get('attendee_name'); }
     public function hasAttendeeName(): bool { return $this->has('attendee_name'); }
-    /** When the ticket was admitted. Null when the ticket is not checked in. Format: date-time. Example: "2026-08-02T16:00:00Z".
+    /** When the ticket was admitted. Voiding a ticket preserves its check-in time. Null when there is no check-in on record. Format: date-time. Example: "2026-08-02T16:00:00Z".
      * @return string|\DateTimeInterface|null
      * @throws SdkError When checked_in_at is omitted; use hasCheckedInAt() or valueOrDefault().
      */

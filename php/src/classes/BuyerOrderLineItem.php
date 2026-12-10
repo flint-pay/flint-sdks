@@ -8,6 +8,7 @@ namespace Flint;
  * @property-read ?string $bundle_id
  * @property-read list<CategoryReference> $categories
  * @property-read ?string $description
+ * @property-read string|null $digital_delivery_url
  * @property-read MoneyValue $discount_money
  * @property-read string|null $expected_ship_date
  * @property-read ?list<OrderLineItemFulfillmentQuantities> $fulfillment_quantities
@@ -48,7 +49,7 @@ namespace Flint;
  * @property-read ?string $variant_id
  * Presence-aware response; omitted optional fields return null. */
 final class BuyerOrderLineItem extends Model {
-    /** @param array{'backordered_quantity': int, 'base_subtotal_money': mixed, 'bundle_components': list<mixed>, 'bundle_id'?: string, 'categories': list<mixed>, 'description'?: string, 'discount_money': mixed, 'expected_ship_date': string|null, 'fulfillment_quantities'?: list<mixed>, 'fulfillment_requirements'?: mixed, 'gift_card_purchase'?: mixed, 'image'?: mixed, 'inventory_snapshot': mixed, 'license_key_quantity': int, 'modifier_total_money': mixed, 'modifiers': list<mixed>, 'name': string, 'order_edit_id': string|null, 'order_id': string, 'order_line_item_id': string, 'payment_link_line_item_key': string|null, 'product_id'?: string, 'product_type': string|null, 'purchased_gift_cards': list<mixed>, 'quantity': int, 'refundable': mixed, 'refunded_money': mixed, 'refunded_quantity': int, 'release_date': string|null, 'removed_quantity': int, 'selected_options': list<mixed>, 'sku'?: string, 'subscription'?: mixed, 'subscription_id'?: string, 'subscription_offer'?: mixed, 'subtotal_money': mixed, 'tax'?: mixed, 'tax_money': mixed, 'total_money': mixed, 'type': string, 'unit_dimensions'?: mixed, 'unit_price_money': mixed, 'unit_weight'?: mixed, 'variant_id'?: string, ...}|object $values */
+    /** @param array{'backordered_quantity': int, 'base_subtotal_money': mixed, 'bundle_components': list<mixed>, 'bundle_id'?: string, 'categories': list<mixed>, 'description'?: string, 'digital_delivery_url': string|null, 'discount_money': mixed, 'expected_ship_date': string|null, 'fulfillment_quantities'?: list<mixed>, 'fulfillment_requirements'?: mixed, 'gift_card_purchase'?: mixed, 'image'?: mixed, 'inventory_snapshot': mixed, 'license_key_quantity': int, 'modifier_total_money': mixed, 'modifiers': list<mixed>, 'name': string, 'order_edit_id': string|null, 'order_id': string, 'order_line_item_id': string, 'payment_link_line_item_key': string|null, 'product_id'?: string, 'product_type': string|null, 'purchased_gift_cards': list<mixed>, 'quantity': int, 'refundable': mixed, 'refunded_money': mixed, 'refunded_quantity': int, 'release_date': string|null, 'removed_quantity': int, 'selected_options': list<mixed>, 'sku'?: string, 'subscription'?: mixed, 'subscription_id'?: string, 'subscription_offer'?: mixed, 'subtotal_money': mixed, 'tax'?: mixed, 'tax_money': mixed, 'total_money': mixed, 'type': string, 'unit_dimensions'?: mixed, 'unit_price_money': mixed, 'unit_weight'?: mixed, 'variant_id'?: string, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('BuyerOrderLineItem')); }
     /** Tracked line units waiting for stock. Always 0 when none are backordered. Whole-number quantity; fractional quantities are not supported. Format: int64. minimum: 0.
      * @return int
@@ -80,6 +81,11 @@ final class BuyerOrderLineItem extends Model {
      */
     public function getDescription(): ?string { return $this->get('description'); }
     public function hasDescription(): bool { return $this->has('description'); }
+    /** The variant's digital delivery link when this line was created. Merchant credentials always receive it. Checkout and Account order reads receive it once the order is paid in full. It is null before then, after the line or order is fully refunded, or if a lost dispute leaves the order underpaid. Buyer mutation replays return null. Null when the line was sold without a link. Format: uri. maxLength: 2048.
+     * @return string|null
+     */
+    public function getDigitalDeliveryUrl(): string|null { return $this->get('digital_delivery_url'); }
+    public function hasDigitalDeliveryUrl(): bool { return $this->has('digital_delivery_url'); }
     /** Discount value allocated to this line item. Monetary amount represented as integer minor units plus an ISO 4217 currency code.
      * @return MoneyValue
      */

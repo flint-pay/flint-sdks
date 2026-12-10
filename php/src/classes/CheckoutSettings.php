@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Flint;
 /**
- * @property-read ?list<string> $default_delivery_method_ids
+ * @property-read CheckoutSettingsDefaultDeliveryMethodsAllActive|CheckoutSettingsDefaultDeliveryMethodsListed|\stdClass $default_delivery_methods
  * @property-read ?int $default_expires_in_seconds
  * @property-read ?list<string> $enabled_payment_options
  * @property-read ?bool $promotion_codes_enabled
@@ -13,13 +13,13 @@ namespace Flint;
  * @property-read ?CheckoutSavedPaymentDetailsSettings $saved_payment_details
  * Presence-aware response; omitted optional fields return null. */
 final class CheckoutSettings extends Model {
-    /** @param array{'default_delivery_method_ids'?: list<string>, 'default_expires_in_seconds'?: int, 'enabled_payment_options'?: list<string>, 'promotion_codes_enabled'?: bool, 'recovery_email'?: mixed, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool, 'saved_payment_details'?: mixed, ...}|object $values */
+    /** @param array{'default_delivery_methods': mixed, 'default_expires_in_seconds'?: int, 'enabled_payment_options'?: list<string>, 'promotion_codes_enabled'?: bool, 'recovery_email'?: mixed, 'require_billing_address'?: bool, 'require_email'?: bool, 'require_phone'?: bool, 'saved_payment_details'?: mixed, ...}|object $values */
     public function __construct(array|object $values = [], array $redactFields = []) { parent::__construct($values, [], true, $redactFields, ['constraints' => true] + SchemaRegistry::source()->model('CheckoutSettings')); }
-    /** Default delivery methods for checkout creation requests that omit delivery_method_ids, payment links without delivery_method_ids, and invoice checkouts. The default applies only when the order has items to deliver; otherwise no methods are assigned. Methods and their dependencies must be active when saved. Send [] to clear this default; null is rejected. Each checkout pins its assigned methods when created. [] (Value): string. minLength: 1.
-     * @return ?list<string>
+    /** Replaced as a whole: send every field you want to keep. Default delivery methods for checkout sessions, payment links, shops, and subscription plans and offers without their own list. Each new checkout pins its assigned methods. Merchant scope only. Replaced as a whole: send every field you want to keep. Omit the object on PATCH to leave it unchanged.
+     * @return CheckoutSettingsDefaultDeliveryMethodsAllActive|CheckoutSettingsDefaultDeliveryMethodsListed|\stdClass
      */
-    public function getDefaultDeliveryMethodIds(): ?array { return $this->get('default_delivery_method_ids'); }
-    public function hasDefaultDeliveryMethodIds(): bool { return $this->has('default_delivery_method_ids'); }
+    public function getDefaultDeliveryMethods(): CheckoutSettingsDefaultDeliveryMethodsAllActive|CheckoutSettingsDefaultDeliveryMethodsListed|\stdClass { return $this->get('default_delivery_methods'); }
+    public function hasDefaultDeliveryMethods(): bool { return $this->has('default_delivery_methods'); }
     /** Default lifetime in seconds for generic checkout sessions. Defaults to 86400. Invoice checkout sessions instead use the fixed deadline of the active invoice public-link generation. Format: int64. minimum: 60. maximum: 86400.
      * @return ?int
      */
@@ -45,7 +45,7 @@ final class CheckoutSettings extends Model {
      */
     public function getRequireBillingAddress(): ?bool { return $this->get('require_billing_address'); }
     public function hasRequireBillingAddress(): bool { return $this->has('require_billing_address'); }
-    /** Whether hosted checkout requires the buyer's email address before payment. Defaults to false; subscription plan checkout always requires email. A checkout session or payment link can override it with `buyer_fields`.
+    /** Whether hosted checkout requires the buyer's email address before payment. Defaults to true for checkout sessions, payment links, and shops. Set `buyer_fields.require_email` on a session, link, or shop to override this setting. Subscription plan and event checkout always require email.
      * @return ?bool
      */
     public function getRequireEmail(): ?bool { return $this->get('require_email'); }

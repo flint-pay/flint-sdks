@@ -66,7 +66,7 @@ final class GiftCardNotificationInput extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
-    /** Why the notification has its current status. credential_rotated means code rotation canceled an unsent notification for the previous code. Null when no reason applies. Value enum: "credential_rotated", null.
+    /** Why the notification has its current status. credential_rotated means code rotation canceled an unsent notification for the previous code. merchant_not_ready means Flint canceled the email because the merchant's account couldn't send live email to buyers when it was due. Null when no reason applies. Value enum: "credential_rotated", "merchant_not_ready", null.
      * @return string|null
      * @throws SdkError When status_reason is omitted; use hasStatusReason() or valueOrDefault().
      */

@@ -1,8 +1,8 @@
 import type { Result, WithResponseInfo, InputValue, WebhookHeaders as _SdkWebhookHeaders } from '../runtime.js';
 import type { ClientOptions } from './types-8.js';
-import type { VerifiedWebhook } from './types-81.js';
-import type { WebhookVerificationOptions } from './types-83.js';
-import type { verifyWebhook, verifyWebhookAsync } from './types-99.js';
+import type { VerifiedWebhook } from './types-84.js';
+import type { WebhookVerificationOptions } from './types-86.js';
+import type { verifyWebhook, verifyWebhookAsync } from './types-103.js';
 /** API client; see README.md and RUNTIME.md#clientoptions. */
 export declare class Client {
     constructor(options?: ClientOptions);
@@ -69,6 +69,11 @@ export declare class Client {
     readonly licenseKeyPools: import('../resources/licenseKeyPools.js').LicenseKeyPoolsResource;
     readonly licenseKeys: import('../resources/licenseKeys.js').LicenseKeysResource;
     readonly locations: import('../resources/locations.js').LocationsResource;
+    readonly loyaltyAccounts: import('../resources/loyaltyAccounts.js').LoyaltyAccountsResource;
+    readonly loyaltyPrograms: import('../resources/loyaltyPrograms.js').LoyaltyProgramsResource;
+    readonly loyaltyRewardPreviews: import('../resources/loyaltyRewardPreviews.js').LoyaltyRewardPreviewsResource;
+    readonly loyaltyRewards: import('../resources/loyaltyRewards.js').LoyaltyRewardsResource;
+    readonly loyaltyTransactions: import('../resources/loyaltyTransactions.js').LoyaltyTransactionsResource;
     readonly me: import('../resources/me.js').MeResource;
     readonly merchant: import('../resources/merchant.js').MerchantResource;
     readonly merchantAccountSessions: import('../resources/merchantAccountSessions.js').MerchantAccountSessionsResource;

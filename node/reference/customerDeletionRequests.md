@@ -177,7 +177,7 @@ const result = await client.customerDeletionRequests.list({}, {  });
 
 ### customerDeletionRequests.resolve
 
-Approves or rejects a pending deletion request. Approval returns processing while account data and buyer credentials are deleted asynchronously. A failed deletion can be approved again but cannot be rejected. Approval is blocked while the customer has non-canceled subscriptions or usable saved payment methods.
+Approves or rejects a pending deletion request. Approval returns processing while account data and buyer credentials are deleted asynchronously. Approve a failed request again to retry with its original cascade options. Flint rechecks current blockers on every approval. Rejecting a pending merchant-started request withdraws it without emailing the buyer.
 
 `POST /v1/customer-deletion-requests/{customer_deletion_request_id}/resolve`
 

@@ -172,7 +172,7 @@ Body model: [CreateCheckoutSessionRequestInput](../models/CreateCheckoutSessionR
 | `custom_fields` | Optional | Array of [CustomFieldRequestInput](../models/CustomFieldRequestInput.md#customfieldrequestinput) | Questions owned by this session, in display order. Keys must be unique. Allowed for order, quick_pay and subscription_plan sessions. Orders from payment links already have the link’s answers. To change an order session’s questions, replace the session. maxItems: `20`. |
 | `custom_text` | Optional | [CheckoutCustomTextWriteConfigInput](../models/CheckoutCustomTextWriteConfigInput.md#checkoutcustomtextwriteconfiginput) | Custom text for this session's checkout: an order summary message and a shipping address label. Custom checkout text you supply when creating a checkout session: an order summary message and a shipping address label. |
 | `customer_id` | Optional | string | Existing customer to link to the order Flint creates. Not allowed with type: order: the session uses the order's customer, so set customer_id on the order first. minLength: `1`. |
-| `delivery_method_ids` | Optional | Array of string | Immutable delivery method assignment for this checkout, 1 to 25 unique IDs. Omit it to use settings.checkout.default_delivery_method_ids when the order has items to deliver; otherwise no methods are assigned. Empty arrays and null are rejected. minItems: `1`. maxItems: `25`. uniqueItems: `true`. Items: minLength: `1`. |
+| `delivery_method_ids` | Optional | Array of string | Immutable delivery method assignment for this checkout, 1 to 25 unique IDs. Omit it to use settings.checkout.default_delivery_methods when the order has items to deliver; otherwise no methods are assigned. Empty arrays and null are rejected. minItems: `1`. maxItems: `25`. uniqueItems: `true`. Items: minLength: `1`. |
 | `discounts` | Optional | Array of [CreateCheckoutSessionDiscountInput](../models/CreateCheckoutSessionDiscountInput.md#createcheckoutsessiondiscountinput) | Promotions to apply to the order Flint creates, using your account promotion settings. Only for quick_pay and subscription_plan. A ranking loss returns a promotion_declined warning; an unredeemable promotion fails the request. Read the result on order.discounts, or order.deferred_promotions for a trial. minItems: `1`. maxItems: `10`. |
 | `expires_in_seconds` | Optional | integer | Seconds the session stays open, from 60 to 86,400. Omit it to use settings.checkout.default_expires_in_seconds, or 24 hours. Format: `int64`. minimum: `60`. maximum: `86400`. |
 | `external_reference_id` | Optional | string | Caller-owned identifier for this resource in an external system. minLength: `1`. maxLength: `255`. |
@@ -505,7 +505,7 @@ Signature: `list(array|Model|null $params = null, ?RequestOptions $options = nul
 | --- | --- | --- | --- |
 | `page_size` | Optional | integer | Maximum number of results to return, from 1 to 100. Defaults to 20. minimum: `1`. maximum: `100`. Default: `20`. |
 | `page_token` | Optional | string | Opaque, signed next_page_token from the previous response, bound to the list and caller. Omit on the first request. You may change `page_size` between pages. Reuse it with the same endpoint, filters, sort, and request context. Do not parse or construct tokens. An altered, invalid, expired, or mismatched token returns a validation error. |
-| `status` | Optional | Array of string or string | Filter by the status each session has when read. A session past expires_at lists as expired even before its stored status is updated, unless payment work keeps it open, in which case it lists as open. A page can hold fewer sessions than page_size. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"open"`, `"paid"`, `"partially_paid"`, `"expired"`, `"closed"`, `"invalidated"`. Values: `"open"`, `"paid"`, `"partially_paid"`, `"expired"`, `"closed"`, `"invalidated"`. |
+| `status` | Optional | Array of string or string | Filter by the status each session has when read. A session past expires_at lists as expired even before its stored status is updated, unless payment work keeps it open, in which case it lists as open. A page can hold fewer sessions than page_size. Values are trimmed and deduplicated in first-seen order; empty or unknown entries are rejected. Values within this filter are ORed; separate filters are ANDed. Items values: `"open"`, `"paid"`, `"partially_paid"`, `"expired"`, `"closed"`, `"invalidated"`, `"placed"`. Values: `"open"`, `"paid"`, `"partially_paid"`, `"expired"`, `"closed"`, `"invalidated"`, `"placed"`. |
 | `order_id` | Optional | string | Filter by Flint order ID. pattern: `^ord_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `shop_id` | Optional | string | Filter by Flint shop ID. pattern: `^shop_[0-9A-HJKMNP-TV-Z]{26}$`. |
 | `payment_link_id` | Optional | string | Filter by Flint payment link ID. pattern: `^pl_[0-9A-HJKMNP-TV-Z]{26}$`. |
@@ -618,6 +618,78 @@ $result = $client->checkoutSessions->listCustomerVerifications('cs_01KEZF7C004JR
 
 [Complete runnable example](../examples/checkoutSessions-listCustomerVerifications.php)
 
+### checkoutSessions.placeOnAccount
+
+Places an approved customer's order on account and issues its invoice without collecting payment. The session must offer ordering on account. Name the customer on the order, or confirm the buyer's email and use the checkout credential returned by confirmation. A merchant credential needs checkout session and invoice write scopes. A closed store is read-only: commerce changes fail with 409 ACTION_NOT_ALLOWED and reason terminal_status. Receipts and order history remain readable.
+
+`POST /v1/checkout-sessions/{checkout_session_id}/place-on-account`
+
+Signature: `placeOnAccount(string|Model $checkout_session_id, array|Model|null $params = null, ?RequestOptions $options = null)`
+
+#### Request fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `checkout_session_id` | Required | string | Flint checkout session ID. Must be a valid ID with prefix cs_. Malformed IDs return 400 INVALID_REQUEST with detail INVALID_VALUE; well-formed IDs that do not exist return 404 RESOURCE_NOT_FOUND. |
+| `Flint-Merchant-Id` | Optional | string | Merchant this request acts for. Required with an app-level partner app token; optional with a merchant-bound one, which it must match. Other credentials may send it only with their own merchant. pattern: `^mer_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `Flint-Mode` | Optional | string | Mode of the request context, live or test. Optional; it must match the credential's mode. Values: `"test"`, `"live"`. |
+| `Flint-Sandbox-Id` | Optional | string | Sandbox of the request context in test mode. Optional; with a partner app token it must name the sandbox the merchant granted the app, and a live token can't send it. Send it in test mode so a grant moved to another sandbox can't silently change where you write. pattern: `^test_[0-9A-HJKMNP-TV-Z]{26}$`. |
+| `body` | Optional | [PlaceCheckoutSessionOnAccountRequestInput](../models/PlaceCheckoutSessionOnAccountRequestInput.md#placecheckoutsessiononaccountrequestinput) | The request body for: Place checkout session on account. |
+
+Body model: [PlaceCheckoutSessionOnAccountRequestInput](../models/PlaceCheckoutSessionOnAccountRequestInput.md#placecheckoutsessiononaccountrequestinput).
+
+#### checkoutSessions.placeOnAccount body fields
+
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `expected_outstanding_money` | Optional | [MoneyValueInput](../models/DeliveryPreviewResponseDataDeliveryOptionsLineItemsItemVariantGiftCardPurchaseFaceValueMoney.md#deliverypreviewresponsedatadeliveryoptionslineitemsitemvariantgiftcardpurchasefacevaluemoney) | The outstanding amount the buyer approved. If the amount or currency has changed, refresh the order before trying again. Monetary amount represented as integer minor units plus an ISO 4217 currency code. |
+| `expected_version` | Optional | integer | Apply the placement only if the checkout session still has this version. Format: `int64`. minimum: `1`. |
+| `po_number` | Optional | string | The buyer's purchase order number. Omit it to use the checkout's po_number custom field answer, if present. minLength: `1`. maxLength: `255`. |
+
+#### Response
+
+Returned payload: [CheckoutSession](../models/CheckoutSession.md#checkoutsession).
+
+#### Errors
+
+| Status | Error class |
+| --- | --- |
+| 400 | InvalidRequestError |
+| 401 | AuthenticationError |
+| 403 | PermissionError |
+| 404 | NotFoundError |
+| 409 | ConflictError |
+| 413 | ApiError |
+| 415 | ApiError |
+| 429 | RateLimitError |
+| 500 | ServerError |
+| 502 | ServerError |
+| 503 | ServerError |
+| 504 | ServerError |
+
+Other failures: [runtime error reference](../RUNTIME.md#error-reference).
+
+#### Request behavior
+
+Attempt limit: 3; retry statuses: 429, 500, 502, 503, 504; transport retries: enabled. See [retries and idempotency](../RUNTIME.md#retries-and-idempotency).
+
+Complete body and metadata: lastResponse. See [response modes](../RUNTIME.md#responses-and-errors).
+
+Idempotent: key automatic, [At least 24 hours. A retry with the same key and request within that window returns the original result instead of repeating it; afterwards the key may run as a new request retention](../RUNTIME.md#idempotency).
+
+Authentication modes: `merchant`, `checkout`. [Credential setup](../RUNTIME.md#authentication).
+
+#### Example
+
+```php
+// Persist this key with the action before sending; reuse it for every resubmission.
+$idempotencyKey = bin2hex(random_bytes(16));
+
+$result = $client->checkoutSessions->placeOnAccount('cs_01KEZF7C004JRWFW43H037MQRN', null, new RequestOptions(idempotencyKey: $idempotencyKey));
+```
+
+[Complete runnable example](../examples/checkoutSessions-placeOnAccount.php)
+
 ### checkoutSessions.update
 
 Updates the mutable fields of a checkout session. A merchant credential can update metadata and external_reference_id, including after the session ends. Send external_reference_id as null to clear it, or metadata as null to clear all metadata. On a session with a subscription_plan_id, either credential can send subscription_terms with the buyer's billing interval and quantity while the session is open and no payment is in progress; a change reprices the signup order and releases the delivery selection. The session's own checkout credential can also send buyer_contact, custom_field_values and timezone while the session is open. Answers can be saved until a payment is in progress. The buyer_contact field saves the buyer’s email, phone, company name and marketing choice. Send null to clear email, phone or company_name. The timezone field records the buyer's IANA time zone, which Flint uses for times in the emails it sends the buyer. Saving the same values again changes nothing.
@@ -643,7 +715,7 @@ Body model: [UpdateCheckoutSessionRequestInput](../models/UpdateCheckoutSessionR
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
 | `buyer_contact` | Optional | [CheckoutSessionBuyerContactRequestInput](../models/CheckoutSessionBuyerContactRequestInput.md#checkoutsessionbuyercontactrequestinput) | Checkout session credentials only. Saves the buyer’s contact and marketing choice while the session is open. Omitted fields are unchanged. Send null to clear email, phone, or company_name. A merchant credential that sends buyer_contact fails with `INVALID_REQUEST` and a `NOT_ALLOWED` detail on `buyer_contact`. Contact details and marketing choice the buyer saves during checkout. Send at least one field. Omitted fields are unchanged. Send null to clear email, phone, or company_name. minProperties: `1`. |
-| `custom_field_values` | Optional | Map of (string or null) | Merged by key. Send a non-empty string to save an answer or null to remove that key. Checkbox answers are exactly true or false as strings. An empty object leaves all answers unchanged. Text and textarea answers containing card numbers return INVALID_REQUEST. Only the session’s own checkout credential can save answers, while the session is open and no payment is in progress. Map values: minLength: `1`. maxLength: `4096`. |
+| `custom_field_values` | Optional | Map of (string or null) | Merged by key. Send a non-empty string to save an answer or null to remove that key. Checkbox answers are exactly true or false as strings. An empty object leaves all answers unchanged. Text answers must be one line without line breaks or control characters. Text and textarea answers cannot contain Unicode bidirectional embedding, override, or isolate characters. Text and textarea answers containing card numbers return INVALID_REQUEST. Only the session’s own checkout credential can save answers, while the session is open and no payment is in progress. Map values: minLength: `1`. maxLength: `4096`. |
 | `expected_version` | Optional | integer | Optional expected version of this resource. A stale value returns 409 VERSION_CONFLICT with the current version. Retrieve the resource and rebuild the request before retrying. Format: `uint64`. minimum: `1`. |
 | `external_reference_id` | Optional | string or null | Caller-owned identifier for this resource in an external system. Omit to leave unchanged; send null to clear. minLength: `1`. maxLength: `255`. |
 | `metadata` | Optional | [MetadataPatchRequestInput](../models/MetadataPatchRequestInput.md#metadatapatchrequestinput) or null | Caller-owned metadata. Omit this field to leave metadata unchanged. Send an object to merge by key, set a key to null to remove it, or set metadata to null to clear all caller-owned metadata. An empty object makes no change. Values can't be empty strings. Keys starting with flint_ are reserved for Flint, are not returned, and cannot be written through the public API. |

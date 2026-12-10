@@ -28,7 +28,7 @@ final class CapabilityReadiness extends Model {
      */
     public function getDomain(): string { return $this->get('domain'); }
     public function hasDomain(): bool { return $this->has('domain'); }
-    /** Actions that can remediate or refresh this capability when Flint can suggest one. [] (Value): {@see ReadinessAction}. A step that moves a merchant capability or readiness axis forward, with the party that must do it (`owner`) and any required fields.
+    /** Actions that can remediate or refresh this capability when Flint can suggest one. [] (Value): {@see ReadinessAction}. A step to advance readiness or complete a recommendation, with the party who takes it (`owner`) and any required fields.
      * @return list<ReadinessAction>
      */
     public function getNextActions(): array { return $this->get('next_actions'); }
@@ -43,7 +43,7 @@ final class CapabilityReadiness extends Model {
      */
     public function getStatus(): string { return $this->get('status'); }
     public function hasStatus(): bool { return $this->has('status'); }
-    /** Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review when Flint pauses payments, payouts, or both for its own review. `null` when no reason applies. Value enum: "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due", "pending_verification", "account_rejected", "disabled_by_platform_policy", "billing_suspended", "platform_review", "processing_not_enabled", "platform_funding_unavailable", "tax_category_required", "service_unavailable", "payment_option_access_not_provisioned", "payment_option_activation_pending", "payment_option_not_in_plan", "payment_option_not_available", "capability_not_active", "payment_account_disconnected", "managed_externally", "business_website_required", "other".
+    /** Why readiness has its current status. MERCHANT_NOT_READY uses onboarding_required for onboarding_not_started, requirements_due, requirements_past_due and pending_verification, and platform_review when Flint pauses payments, payouts, or both for its own review. `null` when no reason applies. Value enum: "provisioning", "onboarding_not_started", "requirements_due", "requirements_past_due", "pending_verification", "account_rejected", "disabled_by_platform_policy", "billing_suspended", "platform_review", "processing_not_enabled", "platform_funding_unavailable", "tax_category_required", "service_unavailable", "payment_option_access_not_provisioned", "payment_option_activation_pending", "payment_option_not_in_plan", "payment_option_not_available", "payment_option_declined_by_processor", "capability_not_active", "payment_account_disconnected", "managed_externally", "business_website_required", "other".
      * @return ?string
      */
     public function getStatusReason(): ?string { return $this->get('status_reason'); }

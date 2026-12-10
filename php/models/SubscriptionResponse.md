@@ -97,7 +97,21 @@ Resource, collection, or operation result returned by this request. A customer's
 
 Why billing is delayed, with the first detection time. Flint retries automatically without starting payment recovery. Cleared when billing succeeds, the schedule is replaced, the subscription is paused or canceled, or a card decline starts payment recovery. Customer-session responses use a separate billing_hold shape with a buyer-safe reason. Why subscription billing is delayed, with the time Flint first detected it. A billing hold does not mean the card was declined.
 
-Field definitions: [shared fields](SubscriptionBillingHoldInput.md#subscriptionbillingholdinput).
+| Field | Presence | Type | Description |
+| --- | --- | --- | --- |
+| `detected_at` | Required | string | When Flint first detected this billing hold. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+| `reason` | Required | string | Why subscription billing cannot proceed. Treat unrecognized values as other. Values: [7 declared values](#subscriptionresponsedatabilling_hold-reason-values). |
+| `retry_at` | Optional | string | When Flint next plans to retry a temporary billing issue, when scheduled. This is not a card decline retry. Format: `date-time`. Example: `"2026-08-02T16:00:00Z"`. |
+
+#### SubscriptionResponse.data.billing_hold reason values
+
+- `"configuration"`
+- `"retrying"`
+- `"platform_review"`
+- `"flint_restriction"`
+- `"payment_account_disconnected"`
+- `"automatic_tax_destination_unsupported"`
+- `"other"`
 
 ### SubscriptionResponse.data.cancellation_details
 

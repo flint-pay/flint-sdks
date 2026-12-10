@@ -1,6 +1,6 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
-import type { RequestOptions } from '../declarations/types-64.js';
+import type { RequestOptions } from '../declarations/types-67.js';
 import type {
     SubscriptionOffer,
     SubscriptionOfferListResponse,
@@ -10,8 +10,8 @@ import type {
     SubscriptionOffersGetParams,
     SubscriptionOffersListParams,
     SubscriptionOffersUpdateParams
-} from '../declarations/types-74.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-77.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -34,25 +34,25 @@ export type {
     SubscriptionOffersGetParams,
     SubscriptionOffersListParams,
     SubscriptionOfferListResponse,
-    SubscriptionOffersUpdateParams,
-    SubscriptionIntervalOptionRequestInput,
-    SubscriptionIntervalOption
-} from '../declarations/types-74.js';
-export type { RequestOptions, ResourceReference } from '../declarations/types-64.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+    SubscriptionOffersUpdateParams
+} from '../declarations/types-77.js';
+export type { RequestOptions, ResourceReference } from '../declarations/types-67.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateSubscriptionOfferRequestInput, Credentials } from '../declarations/types-15.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { CreateSubscriptionOfferRequestInput } from '../declarations/types-15.js';
+export type { SubscriptionIntervalOptionRequestInput, SubscriptionIntervalOption } from '../declarations/types-76.js';
+export type { MetadataRequestInput, MetadataMap, MoneyValue, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { UpdateSubscriptionOfferRequestInput } from '../declarations/types-81.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { UpdateSubscriptionOfferRequestInput } from '../declarations/types-84.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateSubscriptionOfferRequest } from '../declarations/types-88.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeSubscriptionIntervalOptionRequest } from '../declarations/types-97.js';
-export { makeUpdateSubscriptionOfferRequest } from '../declarations/types-99.js';
+export { makeCreateSubscriptionOfferRequest } from '../declarations/types-91.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeSubscriptionIntervalOptionRequest } from '../declarations/types-100.js';
+export { makeUpdateSubscriptionOfferRequest } from '../declarations/types-102.js';
 export interface SubscriptionOffersResource {
     /**
  * Create subscription offer. Offer changes affect new signups only. Existing subscriptions keep

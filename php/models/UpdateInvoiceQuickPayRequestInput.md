@@ -8,7 +8,7 @@ Request input.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `discounts` | Optional | Array of [CreateOrderDiscountInput](../models/CreateOrderDiscountInput.md#createorderdiscountinput) | All discounts to apply. Omit or send an empty list to remove existing discounts. |
+| `discounts` | Optional | Array of [InvoiceOrderDiscountInput](../models/InvoiceOrderDiscountInput.md#invoiceorderdiscountinput) | All discounts to apply. Omit or send an empty list to remove existing discounts. |
 | `line_items` | Required | Array of ([CreateOrderLineItemInputCustomInput](../models/CreateOrderLineItemInputCustomInput.md#createorderlineiteminputcustominput) and object) | All replacement lines. Use custom lines with fulfillment.requirement set to none and the invoice's existing currency. minItems: `1`. Items: The `custom` variant of `CreateOrderLineItemInput`. `line_items[]`: [field definitions](../models/UpdateInvoiceQuickPayRequestInput.md#updateinvoicequickpayrequestinputline_items). |
 | `tax` | Optional | [OrderTaxRequestInput](../models/OrderTaxRequestInput.md#ordertaxrequestinput) | Tax inputs for the replacement lines. Omit to use the merchant's current tax settings. Tax settings for a new order: whether tax is enabled, its calculation, location, and exemption selection. |
 

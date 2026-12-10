@@ -1,10 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
+import type { LicenseKeyPool, LicenseKeyPoolAdditions, LicenseKeyPoolAdditionsResponse, LicenseKeyPoolKey } from '../declarations/types-41.js';
 import type {
-    LicenseKeyPool,
-    LicenseKeyPoolAdditions,
-    LicenseKeyPoolAdditionsResponse,
-    LicenseKeyPoolKey,
     LicenseKeyPoolKeyListResponse,
     LicenseKeyPoolListResponse,
     LicenseKeyPoolRemovals,
@@ -18,9 +15,9 @@ import type {
     LicenseKeyPoolsListParams,
     LicenseKeyPoolsRemoveKeysParams,
     LicenseKeyPoolsUpdateParams
-} from '../declarations/types-41.js';
-import type { RequestOptions } from '../declarations/types-64.js';
-import type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+} from '../declarations/types-42.js';
+import type { RequestOptions } from '../declarations/types-67.js';
+import type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -37,41 +34,43 @@ export type {
 } from '../runtime.js';
 export type {
     LicenseKeyPoolsCreateParams,
-    LicenseKeyPool,
     LicenseKeyPoolResponse,
     LicenseKeyPoolsCreateKeysParams,
-    LicenseKeyPoolAdditions,
-    LicenseKeyPoolAdditionsResponse,
     LicenseKeyPoolsDeleteParams,
     LicenseKeyPoolsGetParams,
     LicenseKeyPoolsListKeysParams,
     LicenseKeyPoolKeyListResponse,
-    LicenseKeyPoolKey,
     LicenseKeyPoolsListParams,
     LicenseKeyPoolListResponse,
     LicenseKeyPoolsRemoveKeysParams,
     LicenseKeyPoolRemovals,
     LicenseKeyPoolRemovalsResponse,
     LicenseKeyPoolsUpdateParams,
-    LicenseKeyPoolKeyAddition,
     LicenseKeyPoolKeyRemoval
+} from '../declarations/types-42.js';
+export type { RequestOptions, ResourceReference, RemoveLicenseKeyPoolKeysRequestInput } from '../declarations/types-67.js';
+export type {
+    LicenseKeyPool,
+    LicenseKeyPoolAdditions,
+    LicenseKeyPoolAdditionsResponse,
+    LicenseKeyPoolKey,
+    LicenseKeyPoolKeyAddition
 } from '../declarations/types-41.js';
-export type { RequestOptions, ResourceReference, RemoveLicenseKeyPoolKeysRequestInput } from '../declarations/types-64.js';
-export type { _SdkWithoutIdempotency } from '../declarations/types-83.js';
+export type { _SdkWithoutIdempotency } from '../declarations/types-86.js';
 export type { ClientOptions } from '../declarations/types-8.js';
-export type { CreateLicenseKeyPoolRequestInput, CreateLicenseKeyPoolKeysRequestInput } from '../declarations/types-11.js';
-export type { MetadataRequestInput, MetadataMap, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-45.js';
+export type { CreateLicenseKeyPoolRequestInput, CreateLicenseKeyPoolKeysRequestInput } from '../declarations/types-12.js';
+export type { MetadataRequestInput, MetadataMap, MoneyValue, MetadataPatchRequestInput, MetadataPatchRequest } from '../declarations/types-48.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export type { UpdateLicenseKeyPoolRequestInput } from '../declarations/types-79.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { UpdateLicenseKeyPoolRequestInput } from '../declarations/types-82.js';
 export type { DisputesAcceptParams } from '../declarations/types-27.js';
-export { makeCreateLicenseKeyPoolKeysRequest, makeCreateLicenseKeyPoolRequest } from '../declarations/types-86.js';
-export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-92.js';
-export { makeRemoveLicenseKeyPoolKeysRequest } from '../declarations/types-95.js';
-export { makeUpdateLicenseKeyPoolRequest } from '../declarations/types-98.js';
+export { makeCreateLicenseKeyPoolKeysRequest, makeCreateLicenseKeyPoolRequest } from '../declarations/types-90.js';
+export { makeMetadataPatchRequest, makeMetadataRequest, makeMoneyValue } from '../declarations/types-96.js';
+export { makeRemoveLicenseKeyPoolKeysRequest } from '../declarations/types-98.js';
+export { makeUpdateLicenseKeyPoolRequest } from '../declarations/types-101.js';
 export interface LicenseKeyPoolsResource {
     /**
  * Creates an empty pool.

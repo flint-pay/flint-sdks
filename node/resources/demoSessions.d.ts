@@ -1,7 +1,7 @@
 import type { WithResponseInfo, InputValue } from '../runtime.js';
 import type { ClientOptions } from '../declarations/types-8.js';
 import type { DemoSession, DemoSessionResponse, DemoSessionsCreateParams, DemoSessionsResetParams } from '../declarations/types-26.js';
-import type { RequestOptions } from '../declarations/types-64.js';
+import type { RequestOptions } from '../declarations/types-67.js';
 export { SdkError, errors, Model, EventStream, ExactNumber, serialize, parseExact, redact } from '../runtime.js';
 export type {
     Result,
@@ -23,17 +23,18 @@ export type {
     DemoSessionsResetParams,
     DemoSessionAPIKey
 } from '../declarations/types-26.js';
-export type { RequestOptions, ResourceReference, ResetDemoSessionRequestInput } from '../declarations/types-64.js';
+export type { RequestOptions, ResourceReference, ResetDemoSessionRequestInput } from '../declarations/types-67.js';
 export type { ClientOptions } from '../declarations/types-8.js';
 export type { CreateDemoSessionRequestInput } from '../declarations/types-10.js';
 export type { AuthMode } from '../declarations/types-1.js';
-export type { Credentials } from '../declarations/types-15.js';
-export type { ResponseMeta, ResponseWarning } from '../declarations/types-65.js';
-export type { NextAction, MoneyValue } from '../declarations/types-46.js';
-export type { ReadinessMerchantAccountSession } from '../declarations/types-62.js';
-export { makeCreateDemoSessionRequest } from '../declarations/types-86.js';
-export { makeMoneyValue } from '../declarations/types-92.js';
-export { makeResetDemoSessionRequest } from '../declarations/types-95.js';
+export type { Credentials } from '../declarations/types-16.js';
+export type { ResponseMeta, ResponseWarning } from '../declarations/types-68.js';
+export type { NextAction } from '../declarations/types-49.js';
+export type { ReadinessMerchantAccountSession } from '../declarations/types-65.js';
+export type { MoneyValue } from '../declarations/types-48.js';
+export { makeCreateDemoSessionRequest } from '../declarations/types-89.js';
+export { makeMoneyValue } from '../declarations/types-96.js';
+export { makeResetDemoSessionRequest } from '../declarations/types-99.js';
 export interface DemoSessionsResource {
     /**
  * Creates a temporary demo sandbox and returns a short-lived test API key. The secret key is

@@ -29,23 +29,13 @@ anyOf variant 2.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `currency` | Optional | string or null | ISO 4217 currency code. `currency`: [declared alternatives](../models/CustomerReceivablesPreviousAttributes.md#customerreceivablespreviousattributesbalances-variant-1-fields-1currency). |
+| `currency` | Optional | string or null | ISO 4217 currency code. `currency`: [declared alternatives](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription_plan-variant-1currency). |
 | `outstanding_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Total still owed across the customer's invoices in this currency: invoice totals minus payments applied and balance reductions. |
 | `overdue_money` | Optional | [MoneyValuePreviousAttributes](../models/MoneyValuePreviousAttributes.md#moneyvaluepreviousattributes) or null | Part of the outstanding amount that is past its due date at `observed_at`. Invoices with a payment schedule count only their past-due installments. |
 
 ### CustomerReceivablesPreviousAttributes.balances variant 1.[] fields 1.currency
 
-### CustomerReceivablesPreviousAttributes.balances variant 1.[] fields 1.currency variant 1
-
-anyOf variant 1: ISO 4217 currency code..
-
-- Value shape: string. ISO 4217 currency code. ISO 4217 currency code. minLength: `3`. maxLength: `3`. pattern: `^[A-Z]{3}$`. Example: `"USD"`. 
-
-### CustomerReceivablesPreviousAttributes.balances variant 1.[] fields 1.currency variant 2
-
-anyOf variant 2.
-
-- Value shape: null. ISO 4217 currency code. 
+Declared alternatives: [OrderPlacedOnAccountEvent.data fields 1.previous_attributes.subscription_plan variant 1.currency](../models/OrderPlacedOnAccountEvent.md#orderplacedonaccounteventdata-fields-1previous_attributessubscription_plan-variant-1currency).
 
 ### CustomerReceivablesPreviousAttributes.observed_at
 

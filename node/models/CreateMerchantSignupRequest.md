@@ -10,7 +10,7 @@ The request body for: Create a merchant signup.
 
 | Field | Presence | Type | Description |
 | --- | --- | --- | --- |
-| `business_name` | Optional | string | The new merchant's display name until onboarding sets its legal name, 1 to 100 characters, without links or email addresses: the code email shows it. Without it, Flint names the merchant from the owner's email. minLength: `1`. maxLength: `100`. |
+| `business_name` | Optional | string | The new merchant's display name until onboarding sets its legal name. Use 1 to 100 characters without line breaks, tabs, invisible control characters, links, or email addresses. Choose a name distinct from Flint Pay and its teams, including look-alike spellings. Without it, Flint names the merchant from the owner's email. minLength: `1`. maxLength: `100`. |
 | `code_challenge` | Required | string | The PKCE S256 challenge: base64url SHA-256 of a verifier you keep. The authorization codes verify returns are bound to it. minLength: `43`. maxLength: `43`. pattern: `^[A-Za-z0-9_-]{43}$`. |
 | `code_challenge_method` | Required | string | Must be `S256`. Values: `"S256"`. |
 | `external_reference_id` | Optional | string | Your identifier for this business, such as your account ID. List signups by it. minLength: `1`. maxLength: `255`. Example: `"warehouse-1842"`. |

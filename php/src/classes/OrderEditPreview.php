@@ -47,7 +47,7 @@ final class OrderEditPreview extends Model {
      */
     public function getChargeRefunds(): array { return $this->get('charge_refunds'); }
     public function hasChargeRefunds(): bool { return $this->has('charge_refunds'); }
-    /** The order whose unassigned units were evaluated.
+    /** The order evaluated by the preview.
      * @return string
      */
     public function getOrderId(): string { return $this->get('order_id'); }

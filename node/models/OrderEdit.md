@@ -62,7 +62,7 @@ Field definitions: [shared fields](MoneyValueInput.md#moneyvalueinput).
 
 Signed noncash adjustment: positive for an edit balance below the payment minimum, negative when removing previously absorbed value. Included in settlement_amounts.written_off_money, never paid or refundable. Signed monetary amount represented as integer minor units plus an ISO 4217 currency code.
 
-Field definitions: [shared fields](Balance.md#balanceavailable_by_source_type).
+Field definitions: [shared fields](AnalyticsOverview.md#analyticsoverviewdisputed_money).
 
 ### OrderEdit.unrefunded_money
 

@@ -21,7 +21,7 @@ final class CreateImportRequestInput extends Model {
      */
     public function getName(): string { return $this->get('name'); }
     public function hasName(): bool { return $this->has('name'); }
-    /** Send the ordinary events for records created by this import. Default: true.
+    /** Send ordinary events for records created or removed by this import. Default: true.
      * @return bool
      * @throws SdkError When send_webhook_events is omitted; use hasSendWebhookEvents() or valueOrDefault().
      */

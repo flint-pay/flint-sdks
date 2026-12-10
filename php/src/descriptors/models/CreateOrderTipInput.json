@@ -1,1 +1,1 @@
-{"shared":"CreateOrderTip","dependencies":["CreateOrderTip","MetadataRequest","MoneyValue","SharedCodec211","SharedCodec524","SharedCodec525","SharedCodec526","SharedCodec527"]}
+{"shared":"CreateOrderTip","dependencies":["CreateOrderTip","MetadataRequest","MoneyValue","SharedCodec229","SharedCodec547","SharedCodec548","SharedCodec549","SharedCodec550"]}

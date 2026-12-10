@@ -14,7 +14,7 @@ final class UpdateDigitalFulfillmentDetailsInput extends Model {
      */
     public function getDeliveredAt(): string|\DateTimeInterface|null { return $this->get('delivered_at'); }
     public function hasDeliveredAt(): bool { return $this->has('delivered_at'); }
-    /** Send null to clear it. minLength: 1.
+    /** Absolute HTTPS URL where the recipient can access the delivered digital goods. Use at most 2048 characters without credentials or whitespace. Send null to clear it. minLength: 1.
      * @return string|null
      * @throws SdkError When delivery_url is omitted; use hasDeliveryUrl() or valueOrDefault().
      */
